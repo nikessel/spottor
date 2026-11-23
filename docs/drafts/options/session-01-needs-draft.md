@@ -27,20 +27,25 @@ Sources in brackets: an old need by number, or a finding (F).
 
 ## B. Decide before the code
 
-- **N7. A requirement can be written before its code.** spottor SHALL let an author put a
-  requirement in force before any code for it exists. [013]
-- **N8. A plan never reads as a product.** spottor SHALL show each item in force that is not yet
-  built, and how many there are. [013, 017]
+- **N7. A requirement can be in force before its content exists.** spottor SHALL let an author
+  put a requirement in force before any code or other content meets it. This is the intended way
+  of working, not a tolerated one. [013, confirmed 2026-11-23]
+- **N8. Unbuilt requirements are shown as unbuilt.** spottor SHALL show each requirement in force
+  that nothing meets yet, and how many there are. [013, 017] *Old title: "a plan never reads as a
+  product".*
 - **N9. Each item shows its grounds.** spottor SHALL show what each item rests on: evidence,
   assumptions with how likely they are, and decisions. [004]
 - **N10. A decision keeps its rejected options.** spottor SHALL let an author record, for each
   decision, each option rejected and why. [purpose: defend decisions]
 - **N11. A claim is checked again.** WHEN a claim's review date has passed, spottor SHALL report
   the claim. [006]
+- **N12a. A commitment rests on a solid basis, or accepts the risk.** spottor SHALL let an author
+  record, for a decision without solid grounds, that no more solid basis can be had, or that the
+  risk of going on without one is accepted. [F24]
 - **N12. Non-goals stop what a builder would add unasked.** spottor SHALL let an author record
   each thing a builder is likely to build unasked that the spec does not want. [005, F16]
 
-## C. Spec and code in step
+## C. Spec and content in step
 
 - **N13. Changed code is caught.** WHEN code tied to an item changes after the item was last
   reviewed, spottor SHALL report the item. [001]
@@ -52,8 +57,11 @@ Sources in brackets: an old need by number, or a finding (F).
   sets, that no item is tied to. [016]
 - **N17. The items for a file are found.** spottor SHALL list the items tied to a given file, and
   the items near it. [018]
-- **N18. Any language, any file.** spottor SHALL let an author tie an item to any file, and to a
-  named part of a file in each language it supports. [010, F14]
+- **N18. Any content, any part of it.** spottor SHALL let an author tie an item to a file, to a
+  range of lines in a file, or to a named part of a file in each language it supports. [010, F14,
+  F21]
+- **N18a. A shift is not a change.** WHEN text is added before an anchored range, spottor SHALL
+  not report the range as changed. [F21]
 
 ## D. Precise text
 
@@ -71,19 +79,22 @@ Sources in brackets: an old need by number, or a finding (F).
   new one under a new id, recording why. [F18, F10]
 - **N24. An item can be deleted.** spottor SHALL let an author delete an item, recording why and
   leaving a tombstone. [F10]
-- **N25. Retired items stay out of the way.** spottor SHALL keep superseded and deleted items out
-  of the main files of a spec, and still read them. [F10]
+- **N25. Retired items stay out of the way.** spottor SHALL keep each retired item (tombstones,
+  superseded items, and other kinds later) out of the main files of a spec, and still read it.
+  Retired is one concept, reused. [F10]
 
 ## F. Files, configuration and versions
 
-- **N26. Hand edits are safe.** IF a file of a spec cannot be read whole, spottor SHALL report the
-  file, not read part of it. [012]
+- **N26. Hand edits to the spec's own files are safe.** IF one of the spec's own files is
+  malformed, for example by a half-finished merge, spottor SHALL report the file rather than load
+  the part that parses. Anchored content is not meant here; it may be read in part (N18). [012]
 - **N27. Other tools read a spec.** spottor SHALL write files that other programs parse with
   common parsers, and that read clearly in a diff. [019]
 - **N28. Any directory, many specs.** spottor SHALL work in any directory of a repository, with
   several specs in one repository. [015, F19]
 - **N29. Configuration cascades.** spottor SHALL read the configuration of the current directory
   and of each directory above it, up to the top of the repository, the nearer winning. [F19]
+- **N30–N34 apply from the first release on crates.io** (F23).
 - **N30. Versions say what they break.** spottor SHALL mark each change to its files as compatible
   or breaking, by semantic versioning from 0.1. [020, F17]
 - **N31. A spec records the version that wrote it.** spottor SHALL record, at the top of each
@@ -101,8 +112,17 @@ Sources in brackets: an old need by number, or a finding (F).
   set size. The numbers come in session 12. [021, F12]
 - **N36. Existing code can be specified.** spottor SHALL let an author write a spec for code that
   already exists, each item saying where it was read from. [027]
+- **N35a. Each file is read once.** spottor SHALL read each file from disk at most once in a run,
+  apart from the files it writes. [F21] *Need, or a requirement under N35?*
+- **N35b. Long output goes to a file.** WHEN its output would pass a set length, spottor SHALL
+  write the output to a file and print where it is. [F22]
 - **N37. A person reads the whole spec.** spottor SHALL render a spec as documents a person reads
   end to end. [022]
+
+## Non-goals so far
+
+- **NG1. No compatibility on disk before the first release.** Until spottor is published on
+  crates.io, it reads only files that its own build writes. [F23]
 
 ## Dropped
 

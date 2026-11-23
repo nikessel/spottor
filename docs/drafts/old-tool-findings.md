@@ -228,6 +228,8 @@ contested. So the research gives no firm number.
 - **Questions** can simply be deleted once settled.
 - Open: where withdrawn items go, since a withdrawn item is kept precisely so that it stays
   readable.
+- **Retired is one general concept (2026-11-23),** reused for tombstones, superseded items and
+  possibly other things later, rather than a separate mechanism for each.
 
 **Status:** open.
 
@@ -282,6 +284,11 @@ kind system. The old spec uses one system, "the tool", everywhere.
 
 Code comes first, but an anchor could in principle point to any file, documents included. The old
 tool anchors non-Rust files only whole, by their bytes.
+
+**Widened (2026-11-23):** an item references content, not code. Example: a requirement that there
+is a privacy policy saying such and such, met by a markdown file in the repo that is served, by a
+link, or by the code that generates the page. So an anchor names a file or a part of a file, and
+the tool hashes that part and reports when it changes. (See F21.)
 
 **Status:** open.
 
@@ -411,6 +418,65 @@ the new path they counted as new. The spec was not on the base revision yet, so 
 hand with `git mv`, and no `formerly` was recorded.
 
 **Wanted:** an error that only moves with a rename is not a new error.
+
+**Status:** open.
+
+## F21. Anchoring parts of files
+
+**Raised by:** nikessel, 2026-11-23.
+
+**Wanted:**
+
+- An anchor can name a range of lines. Only those lines are hashed, and only as much of the file
+  as that needs is read.
+- Each file is read from disk once per run and cached. The tool assumes nothing on disk changes
+  while it runs, unless it is itself writing.
+- Text added after the range does not trigger. Text added before it shifts the lines; the tool
+  should tell a shift from a change to the anchored text, perhaps by recording the offset.
+
+**Facts:**
+
+- A file on disk has no index of its lines. To find line N, a program reads from the start and
+  counts newlines. A recorded byte offset lets it seek straight there, but text inserted before
+  the range moves byte offsets as well as line numbers.
+- The old tool anchors Rust by symbol (`FILE::SYMBOL`), which survives a shift, and other files
+  only whole.
+
+**Status:** open.
+
+## F22. Long output goes to a file
+
+**Raised by:** nikessel, 2026-11-23.
+
+**Wanted:** the tool does not force a lot of context on its caller. When the output would be too
+long, it writes it to a file and says where, so the agent can search it.
+
+**Fact:** Claude Code already does a version of this for any tool. Output over a limit is saved to
+a file and the agent is given the path. The tool doing it itself also serves other agents and
+people.
+
+**Status:** open.
+
+## F23. No compatibility on disk before the first release
+
+**Raised by:** nikessel, 2026-11-23. Amends F17.
+
+**Non-goal:** until spottor is published on crates.io, it keeps no compatibility with files that
+an earlier build wrote. A builder would add it unasked (F16's test), so it is a real non-goal.
+Versioning, the version record and migration (F17) apply from the first release.
+
+**Status:** open.
+
+## F24. Commit on a solid basis, or accept the risk on the record
+
+**Raised by:** nikessel, 2026-11-23, correcting the README story.
+
+**Wanted:** the tool helps correct course before decisions lock in. When a decision is committed,
+it rests on a solid basis, or the author accepts on the record either that no more solid basis
+can be had, or the risk of going on without one.
+
+**Note on the analogy:** the error in degrees does not grow. The distance off target does, and with
+it the work of correcting, the longer the voyage goes on.
 
 **Status:** open.
 

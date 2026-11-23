@@ -16,11 +16,12 @@ without thinking it through. It keeps the thinking with the developer: every dec
 to make and to defend, the agent says when something looks wrong, and check-ins test whether they
 still know what was built and why. The code stays theirs.
 
-**On the voyage.** A spotter also spots trouble early. A course that is off by a few degrees ends
-far from where it was meant to go, and the error grows with every mile. Code works the same way:
-it locks decisions in, and other code comes to depend on them. Code is a liability. spottor
-catches the error while it is still a few degrees: before the code is written, when a reason a
-claim rests on stops holding, and when the code and the spec drift apart.
+**On the voyage.** A spotter also spots trouble early. A heading a few degrees off stays a few
+degrees off, but the distance from where you meant to be grows with every mile, and so does the
+work of getting back. Code works the same way: it locks decisions in, and other code comes to
+depend on them. Code is a liability. spottor helps you correct course early, before decisions
+lock in. When you do commit to one, you do it on a solid basis, or you accept, on the record, that
+no more solid basis can be had, or that you are taking the risk of going on without one.
 
 ### Why not toulmin
 
