@@ -303,6 +303,12 @@ the code") and the rationale, not by the statement.
 **Wanted:** a need states what is wanted specifically enough to be judged on its own. A one-word
 object such as "drift" is not enough.
 
+**Needs are about why; requirements are about how (2026-11-23).** The agent's first draft of
+needs let mechanisms creep in (cascading config, reading each file once, never reusing an id). The
+guide should make the line plain: a need says why something matters to a user; a requirement says
+how the tool meets it. Example: the need is that the tool runs reasonably fast; reading each file
+once is a requirement under it.
+
 **Status:** open.
 
 ## F16. What a non-goal is for
@@ -442,6 +448,21 @@ hand with `git mv`, and no `formerly` was recorded.
 - The old tool anchors Rust by symbol (`FILE::SYMBOL`), which survives a shift, and other files
   only whole.
 
+**Leaning (2026-11-23):** relocate on mismatch. If the hash of the recorded range does not match,
+search the file for the same block; if found, treat it as moved and record the new start line, so
+the search is not repeated. Asking git was judged too heavy.
+
+**The agent's view (F25):** see the session 1 batch 3 options file. Open points raised:
+
+- Recording the new start line is a write. If `check` does it, a check in a hook or in CI changes
+  the working tree.
+- A block that appears twice in the file cannot be relocated without guessing.
+- Where a file has structure (a symbol, a markdown heading), anchoring to the structure needs no
+  relocation.
+
+**Links:** no anchors to links (URLs) for now; they can be added later. If ever added, no fetching
+in the foreground.
+
 **Status:** open.
 
 ## F22. Long output goes to a file
@@ -479,6 +500,40 @@ can be had, or the risk of going on without one.
 it the work of correcting, the longer the voyage goes on.
 
 **Status:** open.
+
+## F25. After the human answers, the agent says what it would have recommended
+
+**Raised by:** nikessel, 2026-11-23.
+
+**Wanted:**
+
+- When the agent gives options without a recommendation and the human answers, the agent then
+  says what its recommendation was, and whether the answer changed it.
+- If it still differs from the human's answer, the agent says why it recommended the other option,
+  and says plainly if it believes the human is wrong or has missed something.
+- The aim is always the most correct spec. The mode only changes how automatic the path to it is.
+  The human never silently picks an option the agent disagrees with.
+- **This project:** the agent's recommendation is written into the committed options file before
+  the question is asked (F11), so what it says afterwards can be checked.
+
+**Status:** open.
+
+## F26. The spec's own files and anchored files need different words
+
+**Raised by:** nikessel, 2026-11-23, after N26 was misread as being about anchored files.
+
+**Wanted:** the vocabulary has one term for the files that make up a spec and another for the
+files that items are anchored to. "A file of a spec" was ambiguous between them.
+
+**Status:** open; the terms are a question in session 1 batch 3.
+
+## F27. The first migration: `toulmin.toml`
+
+**Decided (2026-11-23):** `toulmin.toml` keeps its name while the spec is checked by 0.6.0, which
+hard-codes the name (`src/config.rs:47`). Moving it to spottor's own config is the first migration,
+once the new tool writes its on-disk format.
+
+**Status:** settled for now.
 
 # Session 0 answers (the configuration of this project)
 
