@@ -1,0 +1,7 @@
+# The spec of the new toulmin, written with toulmin 0.6.0 before any of its code. Run
+# `toulmin check` here to check it.
+root = "docs/spec"
+requires = "0.6.0"
+
+[vocabulary]
+file = "docs/spec/words.json"
