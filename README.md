@@ -23,6 +23,8 @@ depend on them. Code is a liability. spottor helps you correct course early, bef
 lock in. When you do commit to one, you do it on a solid basis, or you accept, on the record, that
 no more solid basis can be had, or that you are taking the risk of going on without one.
 
+spottor is also a token saver: the cheapest code is the code you decided not to write.
+
 ### Why not toulmin
 
 The old name came from Stephen Toulmin's model of argument, in which a claim rests on grounds.

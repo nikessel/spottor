@@ -220,6 +220,8 @@ contested. So the research gives no firm number.
   it. A retired item kept in the spec is, at best, context nobody needs, and at worst a cause of
   misunderstanding.
 - Superseding (replacing an item with another) stays.
+- **Withdraw is removed (2026-11-23).** With retired items in hidden files, withdraw and delete
+  would be the same act, so there is only delete.
 - Each of withdraw, supersede and delete records a reason.
 - **Retired items leave the main files (2026-11-23).** Tombstones and superseded items move to a
   hidden dot file (or files) that the tool still reads. The main spec keeps only the items that
@@ -408,7 +410,7 @@ working directory to the nearest config or `.git`.
 - Configuration cascades, as Cargo's does: the tool reads the config in the current directory, then
   each one above it up to the top of the git repository. Higher files hold wider defaults; lower
   files hold more specific settings.
-- The file is TOML, named along the lines of `.config/spottor.toml`. The exact name is open.
+- The file is TOML: `.config/spottor.toml` (settled 2026-11-23).
 
 **Facts:** Cargo reads `.cargo/config.toml` in the current directory and every parent, up to the
 filesystem root and the home directory, with nearer files winning. cargo-nextest uses
@@ -459,6 +461,11 @@ the search is not repeated. Asking git was judged too heavy.
 - A block that appears twice in the file cannot be relocated without guessing.
 - Where a file has structure (a symbol, a markdown heading), anchoring to the structure needs no
   relocation.
+
+**Settled (2026-11-23):** `check` stays read-only. Anything it finds that can be fixed
+automatically is fixed by a separate, general write command (working name `fix`), not one per
+case: relocated ranges, the version record and automatic migrations alike. Duplicate blocks are
+reported, not guessed, and a range in a structured file is anchored by its structure.
 
 **Links:** no anchors to links (URLs) for now; they can be added later. If ever added, no fetching
 in the foreground.
@@ -515,6 +522,11 @@ it the work of correcting, the longer the voyage goes on.
   The human never silently picks an option the agent disagrees with.
 - **This project:** the agent's recommendation is written into the committed options file before
   the question is asked (F11), so what it says afterwards can be checked.
+- **Where it lives (2026-11-23):** in the guide, as how an agent acts at the `options` rung. Not in
+  the agent's own memory.
+- **Open:** where `options` is not worth it. For some questions (naming a term, say), the human
+  gains little from answering first; it is closer to retrieval (F4's exception). The boundary is
+  to be talked through, then written into the guide as an exception.
 
 **Status:** open.
 
@@ -534,6 +546,56 @@ hard-codes the name (`src/config.rs:47`). Moving it to spottor's own config is t
 once the new tool writes its on-disk format.
 
 **Status:** settled for now.
+
+## F28. Anchors use git's hashes
+
+**Raised by:** nikessel, 2026-11-23.
+
+**Wanted:**
+
+- **Directory anchors:** an item can anchor a directory, and any change in it fires. Recursive by
+  default, or top level only.
+- **Git's hashes where git has them:** a directory is compared by its git tree hash and a whole
+  file by its git blob hash, so the tool does not walk or hash them itself.
+- **Inside a file** (a range or a structure), git has no hash, so the tool hashes the part itself,
+  with git's algorithm, for consistency.
+- **Both SHA-1 and SHA-256,** since git is moving to SHA-256 as the default (Git 3, per
+  nikessel).
+
+**Facts to weigh (raised 2026-11-23):**
+
+- Git has tree and blob hashes for what is committed or staged. For edits not yet staged, a hash
+  has to be computed by reading the file, which is what `git status` does. Git's index keeps file
+  sizes and times, so it reads only files that look changed.
+- A tree hash covers its subdirectories too, so "top level only" has no single git hash. It can be
+  built from the hashes of the top-level entries.
+- Reading git's objects means depending on git or a git library.
+
+**Status:** open.
+
+## F29. Version record: warn and fix, no pin
+
+**Decided (2026-11-23):** no human-set pin. The spec records the version that last wrote it.
+`check` warns when the spec was written by an older version, and `fix` migrates where it can (F21's
+general fix command). Open: what a binary older than the record does.
+
+**Status:** open.
+
+## F30. Who spottor is not for
+
+**nikessel, 2026-11-23:**
+
+- Small projects are not excluded. There, spottor is mostly a way to understand the code.
+- Using it is a bet: on needing to explain the code, its reasons and its decisions; on the
+  software being used; and on maintaining it. This rewrite is an example. It was not certain that
+  a spec paid off, but the revisions before any code suggest it did, and coding at once would have
+  built the wrong tool under the wrong name.
+- Not for: getting something working to show as fast as possible, such as a demo, or experimenting
+  without knowing yet what you want. Build that quickly. Once there is a market fit, come back,
+  use the old code as a reference, and write a proper spec.
+- Where this advice lives is open.
+
+**Status:** open.
 
 # Session 0 answers (the configuration of this project)
 
