@@ -82,6 +82,11 @@ every word.
   - If the error is very obvious, it just says it.
   - If the error comes from information the human did not have or did not remember, it gives that
     information and asks the human to find the problem.
+  - **Exception rule (2026-11-23):** it says the answer straight away when finding it alone would
+    teach little, such as an answer that is only a matter of finding the right information. The
+    agent finds information faster, and the human then works from it.
+- So the setting needs exceptions, not just two values: guided, except where the work would be
+  retrieval rather than understanding.
 
 **Candidate need (stated as a goal, 2026-11-23):** both the human and the agent understand the
 software better.
@@ -233,6 +238,43 @@ contested. So the research gives no firm number.
 - **This project:** the options for each batch are committed under `docs/drafts/options/` before
   the questions are asked. The commit shows they came first. nikessel does not open the file
   before answering.
+
+**Status:** open.
+
+## F12. Speed in practice
+
+**Raised by:** nikessel, 2026-11-23.
+
+The old README claims about 150 ms per check in a release build on about 300 items. In nikessel's
+use, though, the old tool took a long time to load its files. Speed is a need of the new tool, not
+a non-goal. The case where it was slow is still to be found and measured.
+
+**Status:** open.
+
+## F13. The subject of a requirement
+
+**Raised by:** nikessel, 2026-11-23.
+
+**What the old tool does:** the check (L05) refuses anything but `the <system> SHALL`, where the system is a term of
+kind system. The old spec uses one system, "the tool", everywhere.
+
+**Wanted:**
+
+- `the` is not forced: a proper name such as `toulmin SHALL …` is possible.
+- Whether there is one system or one per area is perhaps a setting per project.
+- Research is in `briefing-01b-subjects.md`.
+
+**Consequence here:** this spec is written with 0.6.0, so its statements must use
+`the <system> SHALL` whatever the new tool decides.
+
+**Status:** open.
+
+## F14. Anchors to any file
+
+**Raised by:** nikessel, 2026-11-23.
+
+Code comes first, but an anchor could in principle point to any file, documents included. The old
+tool anchors non-Rust files only whole, by their bytes.
 
 **Status:** open.
 
