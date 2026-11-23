@@ -55,10 +55,8 @@ every word.
 - Anything that goes into the spec or the code at this rung is the human's idea, built as close to
   the literal meaning of what they said as it can be.
 - The agent may clean up the wording for clarity, and fixes transcription errors.
-- It gives no opinion on whether a solution is right.
-
-**Open conflict:** see F4. Raising a suspected error in every mode sits against "no opinion" at
-this rung.
+- It proposes no ideas of its own. It still raises a suspected error, as F4 asks of every mode
+  (settled 2026-11-23: F4 wins over "no opinion on correctness").
 
 **Status:** open.
 
@@ -68,15 +66,31 @@ this rung.
 
 **Wanted:**
 
-- In any mode, if the agent believes something the human said is wrong, it raises it. Nothing
-  known to be wrong is written into the spec.
-- How much the agent reveals is a setting:
-  - it says outright what it thinks is wrong and why; or
-  - it says only that it thinks something is wrong, and asks whether to explain or to let the
-    human find it. Finding it themselves costs more work but builds more understanding.
-- Whether the tool records this in its types is still open.
+- In any mode, if the agent believes something is wrong, it raises it at once. Nothing known to
+  be wrong is written into the spec.
+- No mode defers the concern silently. A concern not yet settled is written down (for example, as
+  a question item) so that it survives a cleared context.
+- What the mode changes is how the right answer is reached, by the agent or by the human. The
+  setting has two values:
+  - **direct:** the agent says what is wrong and why;
+  - **guided:** the agent says that something is wrong, gives the facts, and lets the human find
+    the error, asking and researching as they need. It is slower, but the human understands
+    more.
+- Whether the tool records the setting in its types is still open.
+- **This project:** guided by default. The agent says outright that something is wrong, but not
+  why.
+  - If the error is very obvious, it just says it.
+  - If the error comes from information the human did not have or did not remember, it gives that
+    information and asks the human to find the problem.
 
-**Candidate need:** the tool furthers a full understanding, for both the human and the agent, of
+**Candidate need (stated as a goal, 2026-11-23):** both the human and the agent understand the
+software better.
+
+- An agent understands well when the spec is precise.
+- So does a human, but a human understands more when allowed to struggle toward the answer, asking
+  for facts and research, than when served it.
+
+Earlier wording: the tool furthers a full understanding, for both the human and the agent, of
 what the software should and should not do, and how.
 
 **Status:** open.
@@ -88,11 +102,17 @@ what the software should and should not do, and how.
 **Wanted:**
 
 - Quizzes, questionnaires or check-ins, so the human remembers what has been specced and
-  implemented. Remembering it makes later changes better: they know what to reuse and what to
+  implemented: what was built, why it was built that way, and the pros, cons and trade-offs of
+  each decision. Remembering it makes later changes better: they know what to reuse and what to
   rewrite.
 - The agent may gather the facts again, but does not give the answers unless the human says they
   want to skip the check-in.
 - How often check-ins happen is a setting.
+- Higher autonomy warrants more check-ins: the human wrote less of it.
+- Possibly enforced, as a setting. The tool could warn or remind the agent how much work has been
+  done at a given level since the last check-in.
+- **This project:** check-ins are on. The agent picks how often, after a substantial amount of
+  work, not after sessions where nikessel gave every answer.
 
 **Status:** open.
 
@@ -176,11 +196,54 @@ contested. So the research gives no firm number.
 
 **Status:** open.
 
+## F10. Deleting items, with tombstones and reasons
+
+**Raised by:** nikessel, 2026-11-23.
+
+**What the old tool does:**
+
+- An item leaves force only by being superseded or withdrawn, and the file stays in the spec.
+- Its guide says never to delete a file.
+- `cause` records a typed cause for a retired item.
+
+**Wanted:**
+
+- An item can also be deleted.
+  - Its id is never reused: a tombstone records that the id was used.
+  - Git keeps the content.
+- Withdraw only when the withdrawn item should stay readable to future readers. Otherwise delete
+  it. A retired item kept in the spec is, at best, context nobody needs, and at worst a cause of
+  misunderstanding.
+- Superseding (replacing an item with another) stays.
+- Each of withdraw, supersede and delete records a reason.
+
+**Status:** open.
+
+## F11. The agent commits its options before the human answers
+
+**Raised by:** nikessel, 2026-11-23.
+
+**Wanted:**
+
+- Under `human_first`, the agent writes its options down before the human answers, so they cannot
+  be shaped by the answer. Afterwards they are compared: did both arrive at a similar conclusion,
+  and where do they differ?
+- The old tool's `human_first` only says the human commits first. It says nothing about the agent
+  committing too.
+- **This project:** the options for each batch are committed under `docs/drafts/options/` before
+  the questions are asked. The commit shows they came first. nikessel does not open the file
+  before answering.
+
+**Status:** open.
+
 # Session 0 answers (the configuration of this project)
 
 nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
 
-- **Spec text:** `options`, global default. The order is not yet stated (asked again).
+- **Spec text:** `options`, global default. nikessel answers first, but the agent commits its
+  options to the repo before asking (F11).
+- **Disagreement:** guided (F4).
+- **Check-ins:** on; the agent picks how often (F5).
 - **Code:** parked until the spec is further along. Tests are written at the same level as the code
   they test.
 - **By kind of item:** no difference for now. Only spec and code differ.
