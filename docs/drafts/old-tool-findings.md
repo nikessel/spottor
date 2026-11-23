@@ -40,3 +40,161 @@ what `init` says next) should tell the agent this is the first step.
 or `.git` in /tmp or above it". The guide text is static and needs no repository.
 
 **Status:** open.
+
+## F3. What `facts_only` means
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**What the old tool says:** the agent writes only what the human dictated, word for word, apart
+from spelling and speech-to-text errors.
+
+**Wanted:** the point of the rung is that every idea with an effect comes from the human, not
+every word.
+
+- The agent gives facts.
+- Anything that goes into the spec or the code at this rung is the human's idea, built as close to
+  the literal meaning of what they said as it can be.
+- The agent may clean up the wording for clarity, and fixes transcription errors.
+- It gives no opinion on whether a solution is right.
+
+**Open conflict:** see F4. Raising a suspected error in every mode sits against "no opinion" at
+this rung.
+
+**Status:** open.
+
+## F4. Disagreement, in every mode
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Wanted:**
+
+- In any mode, if the agent believes something the human said is wrong, it raises it. Nothing
+  known to be wrong is written into the spec.
+- How much the agent reveals is a setting:
+  - it says outright what it thinks is wrong and why; or
+  - it says only that it thinks something is wrong, and asks whether to explain or to let the
+    human find it. Finding it themselves costs more work but builds more understanding.
+- Whether the tool records this in its types is still open.
+
+**Candidate need:** the tool furthers a full understanding, for both the human and the agent, of
+what the software should and should not do, and how.
+
+**Status:** open.
+
+## F5. Check-ins on what has been built
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Wanted:**
+
+- Quizzes, questionnaires or check-ins, so the human remembers what has been specced and
+  implemented. Remembering it makes later changes better: they know what to reuse and what to
+  rewrite.
+- The agent may gather the facts again, but does not give the answers unless the human says they
+  want to skip the check-in.
+- How often check-ins happen is a setting.
+
+**Status:** open.
+
+## F6. Risk is relative, and autonomy is tracked, not enforced
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Wanted:**
+
+- **Risk nests.**
+  - A spec has a criticality set by its industry: avionics against a browser's styling.
+  - An area's risk is relative to its spec.
+  - A requirement's risk is relative to its area.
+  - Even a low-risk part of an avionics spec weighs more than the highest-risk part of a browser
+    app.
+- **Risk and levels change over time.** The changes are recorded in source control.
+- **Following a mode cannot be enforced on the agent,** beyond prompts and perhaps hooks. The tool
+  can enforce a requirement's declared mode against a ceiling, but not that the agent kept to it.
+- **Modes and risk stay in the types for traceability.** The value is the record of each judgement
+  call. With git history, it later allows statistics: did autonomously written parts have more
+  defects, and how much faster were they?
+
+Note: the container's `lumi:spec` hook already makes the agent read `guide <kind>` before
+`toulmin new` (it fires even on `--help`). That is one existing example of a hook enforcing a
+working rule.
+
+**Status:** open.
+
+## F7. Types or guide
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Principle:** a rule goes into the tool's types when it can be enforced, or when the audit trail
+is wanted. Otherwise it goes into the guide as prose.
+
+**Guide only** (dynamic, set by the human during a session):
+
+- how many questions in a batch;
+- how many items to review at once;
+- how many options to give, and how much trade-off detail.
+
+These depend on the person, the question, and the time of day. The guide should give the agent
+things to weigh and say the human may tell it otherwise. Among those things:
+
+- attention fades over time on task;
+- other sessions may be waiting on this human;
+- switching between sessions has its own cost.
+
+Research on sustained attention finds a vigilance decrement within 10–30 minutes on one task. It
+measures watchfulness, though, not deliberate decisions, and studies of decision fatigue are
+contested. So the research gives no firm number.
+
+**Status:** open.
+
+## F8. Modes change over time, globally and per area
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Wanted:**
+
+- The default and the level of any area can be raised or lowered as the project goes on. One
+  example: an area turns out to be critical and is tightened. Another: an area turns out to be
+  secondary, because another part bears the correctness, and is loosened.
+- Related to F1: the old tool has no spec-wide default to change.
+
+**Status:** open.
+
+## F9. Defaults for options
+
+**Raised by:** nikessel, 2026-11-23 (session 0).
+
+**Wanted:**
+
+- Under `options` and `recommend`, the old tool's approach (more generally, the existing approach)
+  is included as one option by default. It is left out only when the conversation has settled
+  against it.
+- The number of options and the depth of detail are the agent's call, and the human asks for more
+  or less.
+- By default, the agent phrases each item in the controlled language. It knows the vocabulary
+  better than the human does, and the human reads the result.
+
+**Status:** open.
+
+# Session 0 answers (the configuration of this project)
+
+nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
+
+- **Spec text:** `options`, global default. The order is not yet stated (asked again).
+- **Code:** parked until the spec is further along. Tests are written at the same level as the code
+  they test.
+- **By kind of item:** no difference for now. Only spec and code differ.
+- **Areas:** candidate subjects agreed: file format, CLI surface, controlled-language rules, code
+  anchoring, check codes, rendering. Each area's level can later move either way.
+- **Risk:** to be tagged, relative to area and spec (F6). A risk binding is not enforced on the
+  agent.
+- **Wording:** the agent phrases items in the controlled language.
+- **No-ask work:**
+  - adding plain words;
+  - fmt and render;
+  - briefings;
+  - commits on the branch;
+  - opening PRs;
+  - logging findings here.
+- **Question batches:** the first batch (14 questions) was too long for one sitting. Keep batches
+  shorter.
