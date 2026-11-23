@@ -347,6 +347,31 @@ config's author sets by hand. That is a separate record from a version the tool 
 
 **Status:** open.
 
+## F18. A change in meaning gets a new id
+
+**Raised by:** nikessel, 2026-11-23, on old need 002 ("keep the meaning of every id").
+
+**What the old tool does:**
+
+- `status supersede --by NEW` keeps the old item, its id and its text, marked superseded. The
+  replacement is a new item with a new id. So supersede does not change what an id means.
+- `edit --statement` rewrites the central sentence in place, under the same id. Nothing stops a
+  change of meaning there. The only safeguard is that each link stores a hash of what it cites, so
+  the items that rest on the edited one must be reviewed (`ack`). Nothing outside the spec
+  (commits, documents) is told.
+- Need 002's requirements cover ids that vanish or are renumbered, not edited text.
+
+**Wanted:**
+
+- The guide advises against changing an item's meaning in place. An edit only rephrases. A
+  substantial change deletes the item (or supersedes it) and adds a new one with a new id.
+- Git history shows when a citation was made, so a reader can tell which version it meant; the
+  advice still stands.
+- Open: whether an in-place edit is named for what it is (a `rephrase`), and whether citers are
+  told.
+
+**Status:** open.
+
 # Session 0 answers (the configuration of this project)
 
 nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
