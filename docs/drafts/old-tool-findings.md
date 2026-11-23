@@ -278,6 +278,75 @@ tool anchors non-Rust files only whole, by their bytes.
 
 **Status:** open.
 
+## F15. Needs too vague to act on
+
+**Raised by:** nikessel, 2026-11-23, on reading the old needs in full.
+
+**What the old tool has:** need 001 says only "The tool SHALL report drift." "Drift" is not a
+term in the old dictionary. What it means is carried by the title ("The spec does not drift from
+the code") and the rationale, not by the statement.
+
+**Wanted:** a need states what is wanted specifically enough to be judged on its own. A one-word
+object such as "drift" is not enough.
+
+**Status:** open.
+
+## F16. What a non-goal is for
+
+**Raised by:** nikessel, 2026-11-23, on reading the old non-goals.
+
+**Principle:** a non-goal names something a builder (in practice, the agent) is very likely to
+raise or to build unless told not to. It is not a record of every option rejected in design;
+those belong to decisions.
+
+**What went wrong in the old spec:**
+
+- The agent wrote non-goals on its own, with too much automation, and did not step back to ask
+  whether each one was needed.
+- 002 ("checks the words and the links of each item, and not what a statement means") mixes a
+  requirement (checks words and links) with a non-goal (meaning). The non-goal half is weak too:
+  no builder is likely to try to check meaning with deterministic code.
+- 003 (no proof that a person read the code) guards against something no builder would try, and
+  that has no obvious way to be done.
+- 006 says the tool *lets* two requirements anchor the same code. That is a permission, stated as
+  a non-goal. nikessel agrees with the behaviour; it is not a non-goal.
+- Several others (the server and lens group, 007) read as design choices rather than likely
+  assumptions.
+- One good example: 001, "no support for old files". A builder writes compatibility code unless
+  told not to. (It is reversed for the new tool: see F17.)
+
+**Fact about the old shape:** each old non-goal already carries an `inference` field, the wrong
+conclusion a builder would draw. So the shape matched the principle; nothing asked how likely
+that inference was.
+
+**Wanted in the guidance:** principles, not lists of cases. Principles do not go stale and they
+generalize. The guide for non-goals should state the test (would the builder likely do this
+unasked?) rather than examples to copy.
+
+**Status:** open.
+
+## F17. Versions, format changes and migration
+
+**Raised by:** nikessel, 2026-11-23. Reverses old non-goal 001 ("loads only the files that its
+own version writes").
+
+**Wanted:**
+
+- The tool follows semantic versioning, starting at 0.1.
+- A change to the on-disk format is either compatible or breaking, and is versioned as such.
+- A `migrate` command moves a spec forward where that can be done automatically.
+- Where it cannot, the tool provides guidance for upgrading as a conversation with the agent.
+- The spec records, once, at its top level, the version of the tool that wrote it. The tool
+  overwrites that record when it runs, so the record can be used to tell whether a breaking
+  change is to be expected.
+
+**Related, in the old tool:** `toulmin.toml` has `requires = "0.6.0"` (need 020), a pin the
+config's author sets by hand. That is a separate record from a version the tool writes itself.
+
+**Open points:** see the session 1 batch 2 follow-ups in `session-01-answers.md`.
+
+**Status:** open.
+
 # Session 0 answers (the configuration of this project)
 
 nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.

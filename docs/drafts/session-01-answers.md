@@ -26,13 +26,25 @@ become needs and non-goals through `toulmin new` once the batch is settled.
 
 ## Q2. Old needs
 
-nikessel asked to see the old needs themselves, not the groups. They were shown on 2026-11-23.
+nikessel asked to see the old needs themselves, not the groups. The statements were shown on
+2026-11-23; nikessel then asked for them in full (title, statement, rationale, assumption), shown
+the same day.
+
+- **001 (report drift):** too vague as a need (F15).
+- **Old non-goal 001 (old files) is reversed:** the new tool versions its format and migrates
+  forward (F17).
 
 ## Q3. Non-goals
 
 - **Performance is a need, not a non-goal.** The old tool was slow in practice at loading its
   files (see F12).
-- The rest is to be brainstormed.
+- **What a non-goal is:** only something the agent is very likely to raise or build unless told
+  not to; not any option rejected in design (F16). Example: compatibility with old versions, which
+  an agent writes unasked.
+- **Old non-goals judged:** 002 mixes a requirement and a weak non-goal; 003 is too unlikely to
+  need saying; 006 (two requirements may anchor the same code) is wanted behaviour, not a
+  non-goal. 001 is reversed (F17).
+- The brainstorm list is still to be answered.
 
 ## Q4. Systems
 
