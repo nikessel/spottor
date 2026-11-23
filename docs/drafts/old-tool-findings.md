@@ -221,6 +221,13 @@ contested. So the research gives no firm number.
   misunderstanding.
 - Superseding (replacing an item with another) stays.
 - Each of withdraw, supersede and delete records a reason.
+- **Retired items leave the main files (2026-11-23).** Tombstones and superseded items move to a
+  hidden dot file (or files) that the tool still reads. The main spec keeps only the items that
+  are live, such as the replacement, so it does not clutter over time. This holds for every kind,
+  needs included.
+- **Questions** can simply be deleted once settled.
+- Open: where withdrawn items go, since a withdrawn item is kept precisely so that it stays
+  readable.
 
 **Status:** open.
 
@@ -367,8 +374,43 @@ config's author sets by hand. That is a separate record from a version the tool 
   substantial change deletes the item (or supersedes it) and adds a new one with a new id.
 - Git history shows when a citation was made, so a reader can tell which version it meant; the
   advice still stands.
-- Open: whether an in-place edit is named for what it is (a `rephrase`), and whether citers are
-  told.
+- **Decided (2026-11-23):** the `edit` command is replaced by one whose name says that the purpose
+  of the item does not change: it rephrases, or adds information. `rephrase` is the working name;
+  the final word is open.
+- Open: whether the items that cite a rephrased item are told.
+
+**Status:** open.
+
+## F19. Any directory, with configuration that cascades
+
+**Raised by:** nikessel, 2026-11-23, on old need 015 ("any repository, given only a config").
+
+**What the old tool does:** one `toulmin.toml` at the repository root, found by walking up from the
+working directory to the nearest config or `.git`.
+
+**Wanted:**
+
+- The tool works in any directory of a repository, and a repository can hold several specs in
+  several directories. A large code base may need several.
+- Configuration cascades, as Cargo's does: the tool reads the config in the current directory, then
+  each one above it up to the top of the git repository. Higher files hold wider defaults; lower
+  files hold more specific settings.
+- The file is TOML, named along the lines of `.config/spottor.toml`. The exact name is open.
+
+**Facts:** Cargo reads `.cargo/config.toml` in the current directory and every parent, up to the
+filesystem root and the home directory, with nearer files winning. cargo-nextest uses
+`.config/nextest.toml`, one tool's file in a shared `.config/` directory.
+
+**Status:** open.
+
+## F20. A spec rename is refused when the spec already has errors
+
+**What happened (2026-11-23):** `toulmin spec rename spottor` was refused with "the edit would add
+these errors; nothing was written". The 8 errors were the C01 errors the spec already had. Under
+the new path they counted as new. The spec was not on the base revision yet, so it was moved by
+hand with `git mv`, and no `formerly` was recorded.
+
+**Wanted:** an error that only moves with a rename is not a new error.
 
 **Status:** open.
 

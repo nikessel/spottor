@@ -53,4 +53,4 @@ the same day.
   - a system that differs by area;
   - a choice per project.
 - `the` should not be forced: `toulmin SHALL …`, with the name as the subject, should be possible.
-- To be researched before deciding: see `../spec/toulmin/evidence/briefing-01b-subjects.md`.
+- To be researched before deciding: see `../spec/spottor/evidence/briefing-01b-subjects.md`.

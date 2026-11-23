@@ -1,5 +1,5 @@
-# The spec of the new toulmin, written with toulmin 0.6.0 before any of its code. Run
-# `toulmin check` here to check it.
+# The spec of spottor, written with toulmin 0.6.0 (its predecessor) before any of its code. Run
+# `toulmin check` here to check it. The file keeps the old name because 0.6.0 reads it.
 root = "docs/spec"
 requires = "0.6.0"
 
