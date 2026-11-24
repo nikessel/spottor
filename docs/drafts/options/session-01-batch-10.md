@@ -22,3 +22,14 @@ must survive, say, a crash mid-write. Session 7 settles what is left of dimensio
 **Recommendation:** A. It records the true state (undecided) and unblocks the view nikessel reads
 to activate items. B decides a robustness question by accident; C reads a view toulmin does not
 check.
+
+## Answers (2026-11-24)
+
+- **Q1:** none of the options as put. spottor must survive a crash or power loss mid-write. The bar
+  for every core dimension is what git does, unless that is very complex and out of scope, weighed
+  by risk: spottor is not a database or a service, and a failed write is seen by the agent, which
+  corrects it. Where spottor cuts a corner, the spec says so and why (F35). The recommendation (A,
+  all open) changes: nikessel's answer decides now what A would have put off, and the agent agrees.
+  **Done:** DIM-001 "Runs cut short" (process crash, power loss, disk full), DIM-002 "Concurrent
+  runs" (contention), DIM-003 "Malformed files" (malformed input); clock jump, CPU load and memory
+  pressure excluded with reasons. New need NEED-030: a run cut short never breaks a spec file.

@@ -1,0 +1,18 @@
+{
+  "title": "A run cut short never breaks a spec",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL NOT leave a spec file broken or in part when a run stops before it finishes.",
+  "rationale": [
+    "nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middle of a write. The bar is what git does; the dimension on runs cut short (DIM-001) says how, and where it does less."
+  ],
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

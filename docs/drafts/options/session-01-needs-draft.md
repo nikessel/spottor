@@ -150,6 +150,14 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
 - **N28. A person reads the whole spec.** spottor SHALL let a person read a spec end to end as
   documents. [022, v37]
 
+- **N29. A run cut short never breaks a spec.** spottor SHALL NOT leave a spec file broken or in
+  part when a run stops before it finishes. [batch 10, F35; NEED-030]
+  - *Req:* each file is written beside the old one, synced, and renamed over it.
+  - *Req:* a run that writes takes a lock file, and refuses at once when another run holds it,
+    naming the lock; a stale lock is reported with how to remove it.
+  - *Req:* a broken entry in spottor's own index is dropped and hashed again.
+  - *Req:* a run can be told to hash every file, ignoring file times (the clock-jump blind spot).
+
 ## Non-goals so far
 
 - **NG1. No compatibility on disk before the first release.** Until spottor is published on

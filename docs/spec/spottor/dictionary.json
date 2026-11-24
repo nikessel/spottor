@@ -1,4 +1,13 @@
 {
+  "concurrent run": {
+    "kind": {
+      "noun": {
+        "plural": "concurrent runs"
+      }
+    },
+    "definition": "A run while another run of the tool or of git uses the same files.",
+    "status": "approved"
+  },
   "content": {
     "kind": {
       "noun": {}
@@ -15,6 +24,20 @@
     "definition": "A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.",
     "status": "approved"
   },
+  "cut run": {
+    "kind": {
+      "noun": {
+        "plural": "cut runs"
+      }
+    },
+    "definition": "A run that stops before its writes finish.",
+    "status": "approved"
+  },
+  "git": {
+    "kind": "proper_noun",
+    "definition": "The version control program that holds the history of a repository, whose objects and index the tool reads.",
+    "status": "approved"
+  },
   "govern": {
     "kind": {
       "verb": {
@@ -25,6 +48,24 @@
       }
     },
     "definition": "An item governs content when it says what the content does or holds, so that a change to either one is reported against the other.",
+    "status": "approved"
+  },
+  "lone run": {
+    "kind": {
+      "noun": {
+        "plural": "lone runs"
+      }
+    },
+    "definition": "A run while no other run of the tool or of git uses its files.",
+    "status": "approved"
+  },
+  "malformed file": {
+    "kind": {
+      "noun": {
+        "plural": "malformed files"
+      }
+    },
+    "definition": "A file that the tool reads and that is not in the form it expects.",
     "status": "approved"
   },
   "spec file": {
@@ -53,6 +94,24 @@
   "toulmin": {
     "kind": "proper_noun",
     "definition": "The program that came before spottor, and that checks this spec until spottor can.",
+    "status": "approved"
+  },
+  "well-formed file": {
+    "kind": {
+      "noun": {
+        "plural": "well-formed files"
+      }
+    },
+    "definition": "A file in the form that the tool expects.",
+    "status": "approved"
+  },
+  "whole run": {
+    "kind": {
+      "noun": {
+        "plural": "whole runs"
+      }
+    },
+    "definition": "A run whose writes all finish.",
     "status": "approved"
   }
 }

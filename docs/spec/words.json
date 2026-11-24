@@ -21,6 +21,14 @@
   "care": {
     "noun": {}
   },
+  "crash": {
+    "verb": {
+      "third": "crashes",
+      "past": "crashed",
+      "past_participle": "crashed",
+      "gerund": "crashing"
+    }
+  },
   "developer": {
     "noun": {
       "plural": "developers"
@@ -28,6 +36,14 @@
   },
   "either": "determiner",
   "else": "adverb",
+  "expect": {
+    "verb": {
+      "third": "expects",
+      "past": "expected",
+      "past_participle": "expected",
+      "gerund": "expecting"
+    }
+  },
   "fetch": {
     "verb": {
       "third": "fetches",

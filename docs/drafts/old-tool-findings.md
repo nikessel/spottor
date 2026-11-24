@@ -778,3 +778,25 @@ nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
 shared reason `@one-user`.
 
 **Status:** open.
+
+## F35. Robustness: git's bar, weighed by risk
+
+**Raised by:** nikessel, 2026-11-24 (batch 10).
+
+**Wanted:** spottor survives a crash or power loss in the middle of a write. For each of 0.6.0's
+core dimensions, spottor does what git does, unless that is very complex and out of scope, and
+the risk decides: spottor is not a database or a service, and a failed write is seen by the agent
+or human, who runs it again. Where spottor does less than git, the spec says so and why.
+
+**Applied (agent, 2026-11-24):**
+
+- **Runs cut short** (crash, power loss, full disk): each file written beside the old, synced and
+  renamed over it, as git does. Corner cut: a command that writes several files is not atomic as
+  a whole; check and git show and undo a half-done command. spottor's own index is rebuilt.
+- **Concurrent runs:** a lock file for writes, refused at once and naming the lock, as git's
+  index lock; a stale lock is reported with how to remove it. Corner cut: reads take no lock.
+- **Malformed files:** reported and never loaded in part, as git stops on a corrupt object.
+- **Excluded:** clock jump (claims due early or late; file times trusted as git trusts them, with
+  the same rare blind spot), CPU load (only slower), memory pressure (stops a run as a crash).
+
+**Status:** applied as proposed; nikessel reviews in the rendered view.
