@@ -800,3 +800,10 @@ or human, who runs it again. Where spottor does less than git, the spec says so 
   the same rare blind spot), CPU load (only slower), memory pressure (stops a run as a crash).
 
 **Status:** applied as proposed; nikessel reviews in the rendered view.
+
+**Check-in (2026-11-24, session 2):** asked about concurrent runs, nikessel answered that they are
+out of scope: no lock, only a line in the docs that spottor assumes one run at a time, since a lock
+brings stale locks after a crash. That contradicts the active dimension "Concurrent runs" (a write
+lock, as git's index lock) and the git's-bar rule above. The agent believes dropping the lock is
+wrong and gave nikessel the facts: agents issue tool calls in parallel, and `new` takes the next
+free id. Open until nikessel rules.
