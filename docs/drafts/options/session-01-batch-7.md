@@ -54,3 +54,13 @@ acknowledged unread, and then a real change slips through. N21 is about spec fil
 neither can be undone apart. Fixes write only spec files, and content is the part an agent
 usually has dirty, so A would refuse most runs and teach `--allow-dirty` as a habit. C guards the
 real case, a migration over half-edited spec files, and rarely gets in the way.
+
+## Answers (2026-11-24)
+
+- **Q1:** only network access, as NG2, widened to "nothing that is not deterministic". Enforcing
+  the autonomy setup is wanted where possible (F6); a daemon is a deferred need; running tests or
+  the build is out of scope but not written down; the rest are too unlikely (F33). Differs from the
+  recommendation (1–4).
+- **Q2:** A, a need of its own, unless the agent has a good reason against. Differs from the
+  recommendation (B).
+- **Q3:** A, as clippy, because agents know it. Differs from the recommendation (C).

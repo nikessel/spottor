@@ -21,7 +21,8 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
     agent's recommendation (F25).
 - **N3. Later, one can tell what the agent wrote.** spottor SHALL let an author see, for each item,
   how much of it the agent wrote, so the parts can be judged and compared later. [026, F6, v3]
-  - *Req:* each item records its mode. Tracked, not enforced.
+  - *Req:* each item records its mode.
+  - *Req:* a write that records a mode the autonomy setup does not allow is refused (F6).
 - **N4. Care matches what is at stake.** spottor SHALL let an author put more care where an error
   costs more. [F6, v4]
   - *Req:* risk recorded per spec, per area relative to its spec, per requirement relative to its
@@ -65,7 +66,7 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   - *Req:* the author chooses what content is compared: the working tree (default), the index, or
     the last commit (F28).
 - **N13. A report of change can be trusted.** spottor SHALL report a change only where the governed
-  content changed. [F21; new] *Need, or folded into N12?*
+  content changed. [F21; new]
 - **N14. Nothing goes unspecified unnoticed.** spottor SHALL show an author the content that no
   item governs. [016, v16]
 - **N15. Whoever changes content finds the spec about it.** spottor SHALL lead a person or an agent
@@ -132,6 +133,9 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   runs it on every edit, push and hook. [021, F12, v35]
   - *Req:* a time on a spec of a set size (session 12).
   - *Req:* each file is read from disk at most once per run, apart from what it writes (v35a).
+- **N25a *(deferred)*. It stays fast on a large spec as it is edited.** spottor SHALL keep its
+  answers fast while an author edits, for example by a resident process that watches the files.
+  Deferred: likely wanted later (F33).
 - **N26. It does not flood its caller.** spottor SHALL give its caller no more output than it can
   use. [F22]
   - *Req:* output past a set length goes to a file, and the path is printed (v35b).
@@ -145,6 +149,8 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
 
 - **NG1. No compatibility on disk before the first release.** Until spottor is published on
   crates.io, it reads only files that its own build writes. [F23]
+- **NG2. No network access.** spottor does nothing that is not deterministic; it does not reach
+  the network, for links, updates or anything else. [F21, F33]
 
 ## Dropped
 

@@ -136,6 +136,9 @@ what the software should and should not do, and how.
 - **Risk and levels change over time.** The changes are recorded in source control.
 - **Following a mode cannot be enforced on the agent,** beyond prompts and perhaps hooks. The tool
   can enforce a requirement's declared mode against a ceiling, but not that the agent kept to it.
+- **Enforced where possible (2026-11-24):** spottor refuses a write that records a mode the
+  autonomy setup does not allow, for example a requirement recorded as implemented at a level the
+  agent may not use. What it cannot check (whether the declared mode is true) stays tracked.
 - **Modes and risk stay in the types for traceability.** The value is the record of each judgement
   call. With git history, it later allows statistics: did autonomously written parts have more
   defects, and how much faster were they?
@@ -687,9 +690,12 @@ leaves the working tree alone (spottor's own index), and `--fix` adds the write 
 
 **Fact:** `cargo clippy --fix` refuses to run when the working tree has uncommitted changes,
 unless `--allow-dirty` (or `--allow-staged`) is given, so its fixes can be reviewed and undone
-apart from the user's edits. Whether spottor mirrors that is open (session 1 batch 7).
+apart from the user's edits.
 
-**Status:** open.
+**Decided (2026-11-24):** spottor does the same as clippy, `--allow-dirty` and `--allow-staged`
+included, because a coding agent already knows clippy's behaviour.
+
+**Status:** settled.
 
 ## F32. An id alone says nothing to a reader
 
@@ -701,6 +707,22 @@ looking each one up costs more than the agent spelling it out. This holds for th
 messages to the human, and is a principle for any text an agent writes about the spec.
 
 **Status:** settled; goes into the guide.
+
+## F33. Non-goals, judged (session 1 batch 7)
+
+**nikessel, 2026-11-24,** applying F16's test (would a builder start building it unasked?):
+
+- A modern agent given the spec would ask before building any of the brainstorm's candidates,
+  except compatibility code, which it does add unasked (NG1 covers that).
+- **Network access** is a non-goal anyway, so the spec also documents what spottor does not do,
+  and spottor does nothing that is not deterministic.
+- **Enforcing the autonomy setup** is wanted where possible, not a non-goal (F6).
+- **A daemon or file watcher** is likely wanted later: a deferred need, not a non-goal.
+- **Running tests or the build** is out of scope, but not written as a non-goal.
+- The rest (LLM judging, generating code, the old tool's dropped parts, merging, a version pin,
+  issue trackers, a GUI, other languages, shared items) are not written down.
+
+**Status:** settled.
 
 # Session 0 answers (the configuration of this project)
 
