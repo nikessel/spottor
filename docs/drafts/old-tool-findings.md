@@ -593,12 +593,45 @@ once the new tool writes its on-disk format.
 - A tree hash covers its subdirectories too. (Settled by dropping "top level only".)
 - Reading git's objects means depending on git or a git library.
 
+**The index model (nikessel, 2026-11-24):**
+
+- **One kind of entry for any content.** An entry holds the hash of some bytes; it does not care
+  whether they are a whole file or a part of one. The source of the bytes is abstracted out.
+- **Entries are durable and maintained.** They stay on disk until no longer needed. An entry for a
+  part of a file is never replaced by git, since git never hashes part of a file; it goes only
+  when its anchor goes. Removing an anchor removes its entries.
+- **Invalidation is its own concept.** What ends an entry: git's index having the file, the anchor
+  being removed, or the content moving (a renamed file, a relocated range).
+- **Renames:** do no better than git. nikessel's first view (detect `git mv`, but not a plain
+  rename) rests on a premise that does not hold; see the facts below.
+- **Where:** inside the repository, with no ignore rule to maintain, and never in the user's cache
+  directory.
+- **Writes are typed.** The type system tells a write that changes the working tree from one that
+  does not. A check command cannot write a file that git tracks.
+- **Filters:** spottor applies every filter git would (line endings, `ident`, working-tree
+  encoding, filter drivers such as Git LFS), so the same file gives a hash byte-identical to
+  git's.
+
+**Facts on renames (2026-11-24):** git records no renames. `git mv a b` is a plain rename followed
+by staging both paths, so once staged, the two are the same to git. Git finds renames when it
+compares two trees: an exact rename is a removed path and an added path with the same blob hash,
+and a rename with edits is found by content similarity. So spottor can find exact renames the way
+git does, once the change is staged or committed, whichever command made it.
+
+**Facts on clones (2026-11-24):** git's index (`.git/index`) is never committed, pushed or cloned.
+A clone writes a fresh one when it checks out the files. Tools that keep their own state in the
+git directory include Git LFS (`.git/lfs`), git-annex (`.git/annex`) and git's own rerere
+(`.git/rr-cache`). A linked worktree has a git directory of its own.
+
 **Facts (2026-11-24):** gix-index 0.59 can build an index in memory, add entries, and write it to
 any path, and it reads and writes git's tree cache. gix-hash 0.29 has SHA-1 and SHA-256, each
 behind a feature flag. Comparing the working tree with an index is gix-status.
 
-**Open:** see the batch 4 follow-ups (git's filters, racy entries, where the own index is kept,
-and whether `check` may write it).
+**Requirement (2026-11-24):** an entry written in the same timestamp tick as the file it hashes
+can look current by size and time when it is not. Git hashes such entries again; spottor's index
+does the same.
+
+**Open:** batch 6 (the reviewed hash against the cache, renames once found, worktrees).
 
 **Status:** open.
 
@@ -608,11 +641,10 @@ and whether `check` may write it).
 `check` warns when the spec was written by an older version, and `fix` migrates where it can (F21's
 general fix command).
 
-**Decided (2026-11-24):** a binary older than the record refuses when it can reliably tell that a
-breaking format change lies between the two versions, and otherwise warns and reads on.
-
-**Open:** an older binary cannot know about breaks released after it. To tell reliably, the
-record has to say which format wrote the spec, not only which tool version.
+**Decided (2026-11-24), for now:** a binary older than the record refuses. Telling compatible
+from breaking format changes is deferred: nikessel has a type schema crate, to be open-sourced
+later, that can handle it properly. It is recorded as a deferred need (N24a in the needs draft).
+Whether the item model has a "deferred" status is for session 2.
 
 **Status:** open.
 
@@ -628,9 +660,12 @@ record has to say which format wrote the spec, not only which tool version.
 - Not for: getting something working to show as fast as possible, such as a demo, or experimenting
   without knowing yet what you want. Build that quickly. Once there is a market fit, come back,
   use the old code as a reference, and write a proper spec.
-- Where this advice lives is open.
+- **Where (2026-11-24):** both. A README section, "When spottor pays off", for a person deciding
+  whether to adopt it; and guide text read at `init`, telling the agent to say once, on a project
+  that looks like a demo or an experiment, that spottor may not pay off yet, then do what the user
+  asks. The agent never refuses and does not repeat it.
 
-**Status:** open.
+**Status:** settled.
 
 # Session 0 answers (the configuration of this project)
 

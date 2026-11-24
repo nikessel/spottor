@@ -34,3 +34,12 @@ spottor was chosen on 2026-11-23 after two rounds of name research.
 
 The spelling is spottor, with an o, as in navigator. Several tools for coding agents already use
 "spotter", so give the spelling when you say the name aloud.
+
+## When spottor pays off
+
+spottor is a bet: that you will need to explain what your code does, why, and why you decided as
+you did, and that the software will be used and maintained. On software like that, the bet pays
+off. It does not pay off for a demo you need working fast, or for exploring while you don't yet
+know what you want. Build those quickly; once you know what you want, write the spec, with the
+first code as a reference. On a small project, spottor is mainly a way to understand your own
+code.

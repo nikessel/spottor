@@ -61,6 +61,7 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   - *Req:* a change to an item reports each item that rests on it.
   - *Req:* text added before an anchored range is not reported as a change (relocation, F21).
   - *Req:* a report names each anchor that changed (F28).
+  - *Req:* spottor's hashes of content equal git's, filters included (F28).
   - *Req:* the author chooses what content is compared: the working tree (default), the index, or
     the last commit (F28).
 - **N13. A report of change can be trusted.** spottor SHALL report a change only where the governed
@@ -118,8 +119,10 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   v30–v34]
   - *Req:* semantic versioning from 0.1; each format change marked compatible or breaking.
   - *Req:* the spec records the version that last wrote it.
-  - *Req:* a binary older than the spec refuses across a breaking format change, else warns
-    (F29).
+  - *Req:* a binary older than the version that last wrote the spec refuses (F29).
+- **N24a *(deferred)*. A newer spec is read when nothing breaks.** spottor SHALL let a binary read
+  a spec written by a newer version when no breaking format change lies between them. Deferred
+  until nikessel's type schema crate is available (F29).
   - *Req:* a version gap the tool cannot read across is reported before the spec is read.
   - *Req:* automatic migration where possible; guided steps with the human where not.
 

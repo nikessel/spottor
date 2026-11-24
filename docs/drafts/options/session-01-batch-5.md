@@ -43,3 +43,17 @@ which `check` should not do unasked. LFS support can come later, as an option.
 **Recommendation:** B. An older binary cannot know about breaks released after it, so only the
 record can tell it. With a separate format version, two 0.x releases that did not change the
 format still read each other's specs, even though NG1 means no compatibility is promised.
+
+## Answers (2026-11-24)
+
+- **Q1:** inside the repository, no ignore rule to maintain, never the user's cache directory.
+  nikessel leans to the git directory but asked for facts (how git's index behaves on clone, and
+  whether other tools do this) before settling.
+- **Q2:** A, and writes are typed: a write that changes the working tree is a different type from
+  one that does not, and a check command cannot write a file git tracks. Same as the
+  recommendation.
+- **Q3:** A: every filter git applies, so the hash is byte-identical to git's. Differs from the
+  recommendation (C); the agent withdraws its objection, since `git status` runs the same filter
+  drivers.
+- **Q4:** neither for now: refuse. Proper compatibility comes later with nikessel's type schema
+  crate, recorded as a deferred need.
