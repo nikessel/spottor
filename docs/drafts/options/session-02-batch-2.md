@@ -81,3 +81,24 @@ the graph module. It gives cycles (Tarjan), the reverse walk for impact, filtere
 kind and topological order, which 0.6.0 wrote and tested itself. Its cost is three small
 dependencies and the index map. `GraphMap` is rejected: it allows one link per pair of items, and
 needs ids that are `Copy`. The final call goes with the dependency budget in session 12.
+
+## Answers (2026-11-24)
+
+- **Q1 (reasons):** the first parent link explains itself; each later one requires a reason. Held
+  as types, not as an optional field: optional for the first parent, required for the rest. It
+  should not be possible to write an extra parent without a reason at all. **Recommendation C,
+  unchanged:** the answer is C. The command that adds an extra parent takes the reason with it, so
+  one without is refused when the arguments are read, and a file without one does not load.
+- **Q2 (review):** a write without a reason is refused (and cannot be expressed, Q1); the rendered
+  spec lists every requirement with several parents and their reasons; a requirement comes back
+  for review when any of its parents changes. No standing notice in `check`: once the reason is
+  written, the link has been reviewed. No command of its own: listing them belongs to a general
+  command that shows the spec or parts of it, with filters (session 11). **Recommendation A, B
+  and D, unchanged:** the answer is the same, and E is folded into the general command.
+- **Q3 (which file holds a link):** the citing item's file, since each link belongs to that one
+  item; links would get files of their own only if several items shared one. **Recommendation A,
+  unchanged.** nikessel asked whether any link is shared: none is. Two items citing the same target
+  hold two links, each with its own revision and reason. What 0.6.0 does share is a dimension's
+  "shared reason", a text written once and cited by several areas; that is session 7.
+- **Q4 (link types):** the sketch matches.
+- **Q5 (petgraph):** use petgraph. Recorded as the choice; session 12's dependency budget counts it.

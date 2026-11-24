@@ -858,4 +858,9 @@ target's revision as last reviewed), stored in the citing item's file, but the g
 generic edge record with a kind enum of 13 kinds, in its own `BTreeMap` adjacency with its own
 Tarjan (briefing 2, "The links as a graph").
 
-**Status:** several parents ruled (batch 1); the rest is asked in session 2 batch 2.
+**Status:** ruled in session 2 (batch 1 round 4, batch 2). The first parent explains itself; each
+extra parent carries a reason, required by its type, so one without cannot be written. The
+rendered spec lists requirements with several parents; a parent's change brings the requirement
+back; no standing notice. Links live in the citing item's file, a type per link kind; the graph
+is built with petgraph. A general command to show parts of the spec with filters goes to
+session 11.
