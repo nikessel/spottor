@@ -410,7 +410,9 @@ working directory to the nearest config or `.git`.
 - Configuration cascades, as Cargo's does: the tool reads the config in the current directory, then
   each one above it up to the top of the git repository. Higher files hold wider defaults; lower
   files hold more specific settings.
-- The file is TOML: `.config/spottor.toml` (settled 2026-11-23).
+- The file is TOML, in either of two places in a directory: `spottor.toml` or
+  `.config/spottor.toml`. Both in the same directory is an error; different directories may use
+  different places. This repository uses the visible `spottor.toml` (settled 2026-11-24).
 
 **Facts:** Cargo reads `.cargo/config.toml` in the current directory and every parent, up to the
 filesystem root and the home directory, with nearer files winning. cargo-nextest uses
@@ -537,7 +539,10 @@ it the work of correcting, the longer the voyage goes on.
 **Wanted:** the vocabulary has one term for the files that make up a spec and another for the
 files that items are anchored to. "A file of a spec" was ambiguous between them.
 
-**Status:** open; the terms are a question in session 1 batch 3.
+**Decided (2026-11-24):** "spec file" for a file of a spec, "content file" for a file that items
+govern (option A). Content that an anchor selects, which may be part of a file, is "content".
+
+**Status:** settled.
 
 ## F27. The first migration: `toulmin.toml`
 
@@ -549,27 +554,34 @@ once the new tool writes its on-disk format.
 
 ## F28. Anchors use git's hashes
 
-**Raised by:** nikessel, 2026-11-23.
+**Raised by:** nikessel, 2026-11-23; refined 2026-11-24.
 
 **Wanted:**
 
-- **Directory anchors:** an item can anchor a directory, and any change in it fires. Recursive by
-  default, or top level only.
+- **Directory anchors:** an item can anchor a directory, and any change in it fires. Always
+  recursive, as a git tree is. There is no "top level only": to govern only the top level, anchor
+  the files and directories in it one by one.
 - **Git's hashes where git has them:** a directory is compared by its git tree hash and a whole
-  file by its git blob hash, so the tool does not walk or hash them itself.
-- **Inside a file** (a range or a structure), git has no hash, so the tool hashes the part itself,
-  with git's algorithm, for consistency.
+  file by its git blob hash.
+- **Inside a file** (a range or a structure), the tool hashes the part itself, with git's blob
+  algorithm, through gix.
 - **Both SHA-1 and SHA-256,** since git is moving to SHA-256 as the default (Git 3, per
   nikessel).
+- **gix, low-level crates only:** the basic types and hashing, not the whole gix crate set.
+- **Anchors compose:** one item can anchor any mix of directories, files and parts of files. What
+  it governs is the union of them. The union is hashed deterministically, in a fixed order. A part
+  of a file and the whole of the same file can both be named; the union is then the whole file.
 
 **Facts to weigh (raised 2026-11-23):**
 
 - Git has tree and blob hashes for what is committed or staged. For edits not yet staged, a hash
   has to be computed by reading the file, which is what `git status` does. Git's index keeps file
   sizes and times, so it reads only files that look changed.
-- A tree hash covers its subdirectories too, so "top level only" has no single git hash. It can be
-  built from the hashes of the top-level entries.
+- A tree hash covers its subdirectories too. (Settled by dropping "top level only".)
 - Reading git's objects means depending on git or a git library.
+
+**Open:** how anchors treat edits not yet committed, and whether the union is kept as one hash or
+one hash per anchor (session 1 batch 4).
 
 **Status:** open.
 

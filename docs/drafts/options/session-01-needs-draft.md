@@ -68,8 +68,9 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   from a file to the items about it. [018, v17]
 - **N16. Any content can be specified, not only code.** spottor SHALL let an author govern any
   content: code, documents, or any other file. [010, F14, v18]
-  - *Req:* an anchor names a file, a range of lines, or a named part of a file in each supported
-    language. No links for now (F21).
+  - *Req:* an anchor names a directory, a file, a range of lines, or a named part of a file in
+    each supported language. No links for now (F21).
+  - *Req:* an item's anchors compose: it governs the union of what they name (F28).
 
 ## D. Precise text
 
@@ -97,7 +98,7 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
 ## F. Files and versions
 
 - **N21. A check never passes on a misread file.** spottor SHALL never pass a check because it
-  read one of the spec's own files wrong or in part. [012, v26]
+  read a spec file wrong or in part. [012, v26]
   - *Req:* a malformed spec file, for example a half-finished merge, is reported, not partly
     loaded.
 - **N22. A spec is usable without spottor.** spottor SHALL let other programs and people read a
@@ -107,6 +108,8 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   ones included. [015, F19, v28, v29]
   - *Req:* works in any directory; several specs in one repository.
   - *Req:* configuration cascades from the current directory to the top of the repository.
+  - *Req:* a directory holds its config as `spottor.toml` or `.config/spottor.toml`, not both
+    (F19).
 - **N24. An upgrade never silently breaks a spec.** spottor SHALL let an author upgrade spottor
   without breaking or losing a spec unnoticed. Applies from the first release (NG1). [020, F17,
   v30–v34]
