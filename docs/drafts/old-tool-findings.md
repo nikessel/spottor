@@ -806,4 +806,5 @@ out of scope: no lock, only a line in the docs that spottor assumes one run at a
 brings stale locks after a crash. That contradicts the active dimension "Concurrent runs" (a write
 lock, as git's index lock) and the git's-bar rule above. The agent believes dropping the lock is
 wrong and gave nikessel the facts: agents issue tool calls in parallel, and `new` takes the next
-free id. Open until nikessel rules.
+free id. **Ruled the same day:** nikessel took the answer back. The lock stays as the dimension
+says, a stale one reported as git reports its index lock.
