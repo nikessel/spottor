@@ -1,0 +1,102 @@
+# Session 2, batch 1: the agent's options and recommendations, committed before nikessel answers
+
+Topic: the item model. The facts are in `../../spec/spottor/evidence/briefing-02-item-model.md`.
+These are judgements about purpose and trade-offs, so nikessel answers first (F25), and the
+options below are revealed afterwards.
+
+## Q1. Which kinds of item exist
+
+0.6.0 has need, non-goal, requirement, decision, assumption, question, spike, measurement, waiver
+and dimension, plus areas. Waivers were dropped in session 1.
+
+- **A. The old set, minus waivers:** nine kinds plus areas, each as in 0.6.0.
+- **B. Fold the overlaps:** need, non-goal, requirement, decision, assumption, and one kind for
+  evidence. A question is a decision not yet made. Spikes and measurements become evidence (a
+  report, with a number where it measures one). Areas group items and are not items. Dimensions
+  wait for session 7.
+- **C. Fewer still:** need, requirement, decision and grounds. A non-goal is a need stated in the
+  negative; assumptions and evidence are one kind, told apart by a confidence grade.
+- **D. Kinds the spec declares:** spottor ships a default set, and a spec may add its own kinds
+  (as sphinx-needs and StrictDoc do).
+
+**Recommendation:** B. Each fold removes a kind that 0.6.0's own use shows overlapping or unused:
+an open question and a proposed decision are both "a choice not yet ruled", and this project
+already works question → options → recommendation → ruling as one thread; spikes and measurements
+both end in a report others cite. C goes too far: a non-goal guards against a builder's inference
+(F16), which is not a need's job, and an assumption (believed, with a likelihood and a signpost)
+is a different claim from evidence (found). D is a large feature no need asks for. Dimensions are
+left out of this answer on purpose, since session 7 decides them.
+
+## Q2. Statuses: one lifecycle for every kind, or one per kind
+
+- **A. Per kind, as 0.6.0:** each kind its own statuses (held, valid, accepted, concluded, …), with
+  a standing (pending, live, retired) derived over them.
+- **B. One lifecycle:** every kind is proposed, then active, then retired. What differs by kind is
+  data beside the status: a requirement planned or built, an assumption's verdict, evidence
+  planned or found.
+- **C. One lifecycle with a later state:** as B, plus "deferred": known to be wanted, not now, and
+  not in force. It replaces 0.6.0's separate horizon (now, anticipated, promoted).
+- **D. One lifecycle plus a separate horizon:** as B, and a need (only a need) also says now or
+  later. A later need is in force as a constraint ("leave room for it") while nothing under it is
+  built.
+
+**Recommendation:** D. B gives one word per state across kinds, which is what a reader learns
+once. Deferral is a different axis from the lifecycle: a deferred need can still be proposed or
+active (agreed as wanted later), so making it a status (C) loses whether it was agreed. 0.6.0's
+"anticipated" carries a useful rule, that a later need still shapes the foundation, but its third
+value "promoted" is history git already keeps.
+
+## Q3. Retirement: what it covers, and what it records
+
+Settled already (F10): delete leaves a tombstone, supersede names the replacement, withdraw is
+gone, every retirement records a reason, retired items move to hidden files that spottor still
+reads, and "retired" is one concept.
+
+- **A. Every ending is a retirement:** a refuted or confirmed assumption, a dropped question, an
+  abandoned spike and a lifted non-goal all retire the same way, as deleted or superseded, with a
+  typed cause saying which ending it was.
+- **B. Only delete and supersede retire:** endings that others still learn from (an assumption
+  refuted, a spike's findings) stay live as statuses, in the main files.
+- **C. Every ending retires, with free text only:** as A, with no typed cause; the reason says
+  what happened.
+
+**Recommendation:** A. The hidden files are still read, so moving a refuted assumption there loses
+nothing that rests on it, and the main files stay to what is live, which is the need. A typed
+cause keeps the statistics F6 asks for (did agent-written parts need more corrections?), which
+free text (C) cannot total. B brings back kind-by-kind endings in the main files.
+
+## Q4. What a parent is, and what levels are for
+
+0.6.0: a requirement refines exactly one parent; levels are named system and component.
+
+- **A. As 0.6.0:** one parent, two named levels.
+- **B. One parent, any depth:** a requirement refines a need, a non-goal or another requirement;
+  the level is how deep it sits, with no names. What a requirement is about (spottor as a whole, a
+  subsystem, an area) is its subject, settled in session 1, not its level.
+- **C. Several parents:** a requirement may refine more than one need, since one behaviour can
+  serve two.
+- **D. One parent, plus links that are not refinement:** as B, and a requirement may also say which
+  other needs it serves, without being counted under them.
+
+**Recommendation:** B. One parent makes "what covers this need" a clean split, so a need's
+coverage can be read off the tree; several parents (C) blur who answers for what. The subject
+already says which part a requirement is about, so named levels repeat it. D adds a second
+kind of link that a reader must tell from the first, for a case `depends-on` or two requirements
+already handle.
+
+## Q5. One generic record, or a type per kind
+
+- **A. A type per kind, as 0.6.0:** each kind its own struct and its own status type; views over
+  "any item" match on every kind.
+- **B. One generic record:** id, title, text, status, grounds and links shared, a kind tag, and the
+  kind's own fields checked by rules at run time.
+- **C. A shared core in each kind's type:** the lifecycle, retirement, grounds and links are one
+  type that every kind's type contains; the kind's own fields stay typed; views over any item use
+  the shared core, and only kind-specific views match on the kind.
+- **D. Generic and declared:** as B, with the kinds and their fields declared in data (goes with
+  Q1 D).
+
+**Recommendation:** C. It keeps the rules a compiler can check in the types (F7) while ending the
+ten-armed matches, since most "any item" views only need the shared part. B moves those rules to
+run time, where 0.6.0's `edit` already shows the cost (flags refused while running, not when
+building). D only pays off if specs declare their own kinds.
