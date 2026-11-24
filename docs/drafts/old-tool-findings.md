@@ -808,3 +808,29 @@ lock, as git's index lock) and the git's-bar rule above. The agent believes drop
 wrong and gave nikessel the facts: agents issue tool calls in parallel, and `new` takes the next
 free id. **Ruled the same day:** nikessel took the answer back. The lock stays as the dimension
 says, a stale one reported as git reports its index lock.
+
+## F36. Drift by content, drift by time
+
+**Raised by:** nikessel, 2026-11-24, in the session 2 check-in.
+
+**Wanted:**
+
+- Content-bound and time-bound review are two ways of finding drift. Check content wherever it can
+  be checked: the feedback is immediate and deterministic. A review date is for what no content can
+  show false, and only because nothing else can flag it.
+- "The world" was a confusing word for this, since the repository is part of the world too. What
+  matters is only whether content can show a claim false.
+- A review date has a cost: a claim that turns false a week after its review stays unseen until
+  the next one. Time could also catch content drift, only slowly, so it never replaces hashing.
+- The author of a claim sets its review time from how likely the claim is to change and what it
+  costs if it does. A claim whose falsity would not hurt (agents running commands in parallel: if
+  they stop, the lock is still sound) can wait long.
+- Content outside the repository (APIs, web pages) could later be hashed too. That needs the
+  network, a non-goal for now; if it is lifted, such content is checked as content.
+
+**Applied (2026-11-24):** the review-date need was reworded to "each claim that no content can
+show false", reviewed after a time an author sets, with the above as its rationale; the need that
+keeps the spec and its content in step names the other as its time-bound pair. The meaning is
+unchanged, so the id stays (F18). nikessel reviews in the rendered view.
+
+**Status:** applied; the interval rule goes to session 4 (grounds and staleness).

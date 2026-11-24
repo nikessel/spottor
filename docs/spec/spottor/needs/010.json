@@ -1,8 +1,14 @@
 {
-  "title": "A claim that the world falsifies is checked again",
+  "title": "A claim that no content can show false comes back for review",
   "status": "active",
   "horizon": "now",
-  "statement": "The tool SHALL bring a claim back for review once enough time has passed for it to turn false, though no file is different.",
+  "statement": "The tool SHALL bring back for review, after a time that an author sets, each claim that no content can show false.",
+  "rationale": [
+    "This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through time. Content is checked wherever it can be, since it gives feedback at once.",
+    "Time is for what no content can show: an assumption about agents, a library or how users work, or a decision not taken yet. The repository is part of the world too; what matters is only whether content can show the claim false.",
+    "A review date has a cost: a claim that turns false a week after its review stays unseen until the next one. So an author sets each time by how likely the claim is to change and what it costs if it does.",
+    "Content outside the repository, such as a web page, could be hashed too, but that needs the network, which is a non-goal. If that ever changes, such content is checked as content."
+  ],
   "allow": {
     "H25": "@one-user"
   }

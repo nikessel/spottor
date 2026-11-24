@@ -76,13 +76,21 @@ For developers of complex systems who use AI well but have started to lose overs
 - horizon: now
 - grounds: none
 
-## <a id="need-010"></a> NEED-010: A claim that the world falsifies is checked again
+## <a id="need-010"></a> NEED-010: A claim that no content can show false comes back for review
 
-**The tool SHALL bring a claim back for review once enough time has passed for it to turn false, though no file is different.**
+**The tool SHALL bring back for review, after a time that an author sets, each claim that no content can show false.**
 
 - standing: live
 - horizon: now
 - grounds: none
+
+This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through time. Content is checked wherever it can be, since it gives feedback at once.
+
+Time is for what no content can show: an assumption about agents, a library or how users work, or a decision not taken yet. The repository is part of the world too; what matters is only whether content can show the claim false.
+
+A review date has a cost: a claim that turns false a week after its review stays unseen until the next one. So an author sets each time by how likely the claim is to change and what it costs if it does.
+
+Content outside the repository, such as a web page, could be hashed too, but that needs the network, which is a non-goal. If that ever changes, such content is checked as content.
 
 ## <a id="need-011"></a> NEED-011: A builder adds nothing unwanted
 
@@ -103,6 +111,8 @@ For developers of complex systems who use AI well but have started to lose overs
 Both halves are one aim: reports match what actually changed. A report that fires when nothing changed gets acknowledged unread, and then a real change slips through.
 
 Two needs, merged on 2026-11-24.
+
+This need finds drift through content. The need that brings claims back for review finds it through time, for what no content can show.
 
 ## <a id="need-013"></a> NEED-013: Nothing goes unspecified unnoticed
 

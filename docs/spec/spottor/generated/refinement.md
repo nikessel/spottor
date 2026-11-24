@@ -11,7 +11,7 @@
 - [NEED-007](needs.md#need-007) A reader can tell built from planned
 - [NEED-008](needs.md#need-008) A reader knows how far to trust each item
 - [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds
-- [NEED-010](needs.md#need-010) A claim that the world falsifies is checked again
+- [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review
 - [NEED-011](needs.md#need-011) A builder adds nothing unwanted
 - [NEED-012](needs.md#need-012) The spec and the content it governs stay in step
 - [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed
