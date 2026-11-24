@@ -144,3 +144,18 @@ building). D only pays off if specs declare their own kinds.
   **Recommendation B (one parent, any depth, the subject says which part) agrees;** whether one
   parent or several is asked again.
 - **Q5 (record shape):** nikessel asked for both approaches in code, with how views and checks run.
+
+## Answers (2026-11-24, third round)
+
+- **Q1 (kinds), measurement:** dropped. Load goals stay, but how spottor behaves under load is a
+  spike, and its report holds the numbers with their context; a bare number is rarely useful.
+  Agrees with recommendation B's fold of spikes and measurements.
+- **Q1 (kinds), questions and decisions:** kept apart (answered in round 2). nikessel asked what
+  the trade-off is; the agent spelled it out.
+- **Q4 (parents):** nikessel asked for the pros and cons of one parent against several, and for
+  online research as a report in the evidence directory, to be the grounds of the decision.
+- **Q5 (record shape):** a type per kind (A). Fixing a compiler cascade is cheap now that agents
+  do it, and the code is more specific and less error prone; it would strain at around 30 kinds,
+  not at eight. **Recommendation C agrees on what matters:** C (a shared core inside each kind's
+  type) is A with the shared fields grouped. Whether they are grouped is a code question for
+  later.
