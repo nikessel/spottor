@@ -692,8 +692,9 @@ leaves the working tree alone (spottor's own index), and `--fix` adds the write 
 unless `--allow-dirty` (or `--allow-staged`) is given, so its fixes can be reviewed and undone
 apart from the user's edits.
 
-**Decided (2026-11-24):** spottor does the same as clippy, `--allow-dirty` and `--allow-staged`
-included, because a coding agent already knows clippy's behaviour.
+**Decided, then changed (2026-11-24):** first "as clippy", then, the same day: no `--allow-dirty`
+flag at all. `check --fix` always runs, on committed and uncommitted files alike, since spottor
+compares the working tree by default (F28). It lists each change it made.
 
 **Status:** settled.
 
@@ -714,8 +715,15 @@ messages to the human, and is a principle for any text an agent writes about the
 
 - A modern agent given the spec would ask before building any of the brainstorm's candidates,
   except compatibility code, which it does add unasked (NG1 covers that).
-- **Network access** is a non-goal anyway, so the spec also documents what spottor does not do,
-  and spottor does nothing that is not deterministic.
+- **Network access** is a non-goal anyway, so the spec also documents what spottor does not do.
+  First worded as "nothing that is not deterministic"; narrowed the same day to "nothing that is
+  potentially unreliable". The clock (review dates, triggers) and the local file system are
+  fine. Tests set the clock and use temporary file systems. The non-goal says no network access,
+  and a requirement says which inputs are allowed.
+- **Why no daemon is needed yet:** git is fast without one by skipping work (the index's size and
+  time cache, binary formats read in place). It adds an optional file-system monitor daemon only
+  for very large repositories. spottor's extra cost is parsing (spec files, source structure,
+  item text), which a cache keyed by content hash avoids for unchanged files.
 - **Enforcing the autonomy setup** is wanted where possible, not a non-goal (F6).
 - **A daemon or file watcher** is likely wanted later: a deferred need, not a non-goal.
 - **Running tests or the build** is out of scope, but not written as a non-goal.

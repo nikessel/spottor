@@ -56,7 +56,10 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
 ## C. Spec and content in step
 
 - **N12. The spec and the content it governs stay in step.** spottor SHALL make sure that the spec
-  and the content it governs do not go apart unnoticed. [001, v13, v14, v15]
+  and the content it governs do not go apart unnoticed, and SHALL report a change only where the
+  governed content changed. Both halves are one aim: reports match what actually changed. A report
+  that fires when nothing changed gets acknowledged unread, and then a real change slips through.
+  [001, F21, v13, v14, v15; N13 merged in, 2026-11-24]
   - *Req:* content changed since its item was reviewed is reported.
   - *Req:* an item changed since its content was reviewed is reported.
   - *Req:* a change to an item reports each item that rests on it.
@@ -65,8 +68,9 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   - *Req:* spottor's hashes of content equal git's, filters included (F28).
   - *Req:* the author chooses what content is compared: the working tree (default), the index, or
     the last commit (F28).
-- **N13. A report of change can be trusted.** spottor SHALL report a change only where the governed
-  content changed. [F21; new]
+  - *Req:* spottor's inputs are the local file system, the git repository, its configuration and
+    the clock, and nothing else that could fail or vary for reasons outside the repository. Tests
+    set the clock and use temporary file systems (F33, NG2).
 - **N14. Nothing goes unspecified unnoticed.** spottor SHALL show an author the content that no
   item governs. [016, v16]
 - **N15. Whoever changes content finds the spec about it.** spottor SHALL lead a person or an agent
@@ -133,9 +137,10 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
   runs it on every edit, push and hook. [021, F12, v35]
   - *Req:* a time on a spec of a set size (session 12).
   - *Req:* each file is read from disk at most once per run, apart from what it writes (v35a).
-- **N25a *(deferred)*. It stays fast on a large spec as it is edited.** spottor SHALL keep its
-  answers fast while an author edits, for example by a resident process that watches the files.
-  Deferred: likely wanted later (F33).
+- **N25a *(deferred)*. It stays fast on a very large repository.** spottor SHALL keep its answers
+  fast on a repository with very many files, for example by a resident process that watches them,
+  as git's optional file-system monitor does. Deferred: likely wanted later, and a lean binary with
+  git-style caching comes first (F33).
 - **N26. It does not flood its caller.** spottor SHALL give its caller no more output than it can
   use. [F22]
   - *Req:* output past a set length goes to a file, and the path is printed (v35b).
@@ -149,8 +154,9 @@ Sources in brackets: an old need by number, a finding (F), or the first draft's 
 
 - **NG1. No compatibility on disk before the first release.** Until spottor is published on
   crates.io, it reads only files that its own build writes. [F23]
-- **NG2. No network access.** spottor does nothing that is not deterministic; it does not reach
-  the network, for links, updates or anything else. [F21, F33]
+- **NG2. No network access.** spottor does not reach the network, for links, updates or anything
+  else: nothing whose result could fail or vary for reasons outside the repository. The inputs it
+  does use are a requirement under N12. [F21, F33]
 
 ## Dropped
 

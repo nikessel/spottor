@@ -28,3 +28,13 @@ decides what is hashed again, never what is reported.
 **Recommendation:** B. By F16 a non-goal names something not built. Determinism is something
 spottor must do and a test can check, so it is a requirement; the non-goal keeps the network, the
 part a builder could reach for.
+
+## Answers (2026-11-24)
+
+- **Q1:** times and triggers are fine; the rule is "nothing potentially unreliable", not
+  "nothing non-deterministic". The clock is an input; tests set it. Same as the recommendation (A)
+  in substance; no `--today` flag was asked for.
+- **Q2:** B. Same as the recommendation.
+
+Also changed in the same answer: N13 merges into N12 (on the agent's batch 7 reason), and
+`check --fix` has no `--allow-dirty` flag at all (F31).
