@@ -58,3 +58,18 @@ evidence. It also gives a reader one place to check each need against what was s
 0.6.0 records a spec mode (`options:human_first`) only on requirements, so the needs will carry
 none. Plain words go in as no-ask work. Domain words such as `govern` get a term with a one-line
 definition, shown in the same rendered view as the needs.
+
+## Answers (2026-11-24)
+
+- **Q1:** A. Same as the recommendation.
+- **Q2:** B. Same as the recommendation. Also: in spottor, the assumption a need rests on need not
+  belong to an area. If requirements must belong to areas, a requirement's assumption probably
+  belongs to the same area (F34; for session 2).
+- **Q3:** none of the options as put. nikessel's answers are not evidence of a user need: that
+  comes from users, through research that someone needs it or, better, real users asking for it.
+  nikessel is a user, but one, so the needs rest on low confidence until there is more data.
+  spottor should let an author defer the evidence, or accept on the record that there is none
+  (F34). The recommendation (A) changes: the agent agrees, since A called a stakeholder's wish
+  evidence that a need is real.
+  **Done in 0.6.0:** each need justifies the warning H25 with one shared reason, `@one-user`,
+  that says so.

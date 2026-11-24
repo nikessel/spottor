@@ -1,0 +1,164 @@
+{
+  "able": "adjective",
+  "accept": {
+    "verb": {
+      "third": "accepts",
+      "past": "accepted",
+      "past_participle": "accepted",
+      "gerund": "accepting"
+    }
+  },
+  "basis": {
+    "noun": {
+      "plural": "bases"
+    }
+  },
+  "caller": {
+    "noun": {
+      "plural": "callers"
+    }
+  },
+  "care": {
+    "noun": {}
+  },
+  "developer": {
+    "noun": {
+      "plural": "developers"
+    }
+  },
+  "either": "determiner",
+  "else": "adverb",
+  "fetch": {
+    "verb": {
+      "third": "fetches",
+      "past": "fetched",
+      "past_participle": "fetched",
+      "gerund": "fetching"
+    }
+  },
+  "fit": {
+    "verb": {
+      "third": "fits",
+      "past": "fit",
+      "past_participle": "fit",
+      "gerund": "fitting"
+    }
+  },
+  "format": {
+    "noun": {
+      "plural": "formats"
+    }
+  },
+  "help": {
+    "verb": {
+      "third": "helps",
+      "past": "helped",
+      "past_participle": "helped",
+      "gerund": "helping"
+    }
+  },
+  "hook": {
+    "noun": {
+      "plural": "hooks"
+    }
+  },
+  "judge": {
+    "verb": {
+      "third": "judges",
+      "past": "judged",
+      "past_participle": "judged",
+      "gerund": "judging"
+    }
+  },
+  "look": {
+    "verb": {
+      "third": "looks",
+      "past": "looked",
+      "past_participle": "looked",
+      "gerund": "looking"
+    }
+  },
+  "much": "determiner",
+  "network": {
+    "noun": {
+      "plural": "networks"
+    }
+  },
+  "push": {
+    "noun": {
+      "plural": "pushes"
+    }
+  },
+  "put": {
+    "verb": {
+      "third": "puts",
+      "past": "put",
+      "past_participle": "put",
+      "gerund": "putting"
+    }
+  },
+  "range": {
+    "noun": {
+      "plural": "ranges"
+    }
+  },
+  "record": {
+    "noun": {
+      "plural": "records"
+    }
+  },
+  "report": {
+    "verb": {
+      "third": "reports",
+      "past": "reported",
+      "past_participle": "reported",
+      "gerund": "reporting"
+    }
+  },
+  "select": {
+    "verb": {
+      "third": "selects",
+      "past": "selected",
+      "past_participle": "selected",
+      "gerund": "selecting"
+    }
+  },
+  "solid": "adjective",
+  "something": "pronoun",
+  "soon": "adverb",
+  "specify": {
+    "verb": {
+      "third": "specifies",
+      "past": "specified",
+      "past_participle": "specified",
+      "gerund": "specifying"
+    }
+  },
+  "though": "conjunction",
+  "turn": {
+    "verb": {
+      "third": "turns",
+      "past": "turned",
+      "past_participle": "turned",
+      "gerund": "turning"
+    }
+  },
+  "unasked": "adverb",
+  "unnoticed": "adjective",
+  "upgrade": {
+    "verb": {
+      "third": "upgrades",
+      "past": "upgraded",
+      "past_participle": "upgraded",
+      "gerund": "upgrading"
+    }
+  },
+  "write": {
+    "verb": {
+      "third": "writes",
+      "past": "wrote",
+      "past_participle": "written",
+      "gerund": "writing"
+    }
+  }
+}

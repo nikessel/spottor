@@ -1,0 +1,18 @@
+{
+  "title": "A developer can explain the product and defend it",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.",
+  "rationale": [
+    "For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through."
+  ],
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

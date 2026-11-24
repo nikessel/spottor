@@ -1,0 +1,19 @@
+{
+  "title": "It stays fast on a very large repository",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL finish soon enough for every edit, push and hook on a repository with very many files.",
+  "rationale": [
+    "Deferred: likely wanted later. A lean binary with git-style caching comes first: git is fast without a daemon because it skips work, and adds an optional file-system monitor only for very large repositories. A resident process that watches the files, as that monitor does, is one way to meet this need.",
+    "Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an anticipated need rests on in an area, and this spec has no areas yet."
+  ],
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

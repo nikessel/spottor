@@ -1,0 +1,14 @@
+{
+  "title": "A claim that the world falsifies is checked again",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL bring a claim back for review once enough time has passed for it to turn false, though no file is different.",
+  "allow": {
+    "H25": "@one-user"
+  }
+}

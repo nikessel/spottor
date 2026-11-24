@@ -1,0 +1,14 @@
+{
+  "title": "A person reads the whole spec",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL let a person read a spec end to end as documents.",
+  "allow": {
+    "H25": "@one-user"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "A citation stays correct",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL keep each citation of an item leading to what it meant when it was made.",
+  "allow": {
+    "L20": "@actor-unknown",
+    "H25": "@one-user"
+  }
+}

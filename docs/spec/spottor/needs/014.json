@@ -1,0 +1,15 @@
+{
+  "title": "Whoever changes content finds the spec about it",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL lead a person or an agent from a content file to the items that govern it.",
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

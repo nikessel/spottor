@@ -757,3 +757,24 @@ nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
   - logging findings here.
 - **Question batches:** the first batch (14 questions) was too long for one sitting. Keep batches
   shorter.
+
+## F34. Evidence of a need comes from users
+
+**Raised by:** nikessel, 2026-11-24 (batch 9).
+
+**Wanted:**
+
+- A need is evidenced by users: research showing that someone needs it, or, better, real users
+  asking for it. An author's wish is not evidence of a user need, though the author may be one
+  user among others.
+- spottor lets an author defer a need's evidence, or accept on the record that there is none
+  (compare F24 for decisions). A need with only the author's word rests on low confidence until
+  more data is gathered.
+- The assumption a need rests on does not have to belong to an area (0.6.0 requires it). If
+  requirements must belong to areas, a requirement's assumption probably belongs to the same
+  area. For session 2 (item model).
+
+**In this spec:** each need justifies 0.6.0's warning H25 (no evidence, no assumption) with the
+shared reason `@one-user`.
+
+**Status:** open.

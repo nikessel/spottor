@@ -1,0 +1,15 @@
+{
+  "title": "A check never passes on a misread file",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL NOT pass a check on a spec file that it read wrong or only in part.",
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

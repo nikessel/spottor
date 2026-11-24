@@ -1,0 +1,18 @@
+{
+  "title": "Any content can be specified, not only code",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL let an author govern any content, whether code, a document or any other file.",
+  "rationale": [
+    "Code comes first, but an item may govern a document too, such as a privacy policy kept in the repository."
+  ],
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

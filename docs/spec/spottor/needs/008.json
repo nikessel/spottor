@@ -1,0 +1,14 @@
+{
+  "title": "A reader knows how far to trust each item",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL let a reader see what each item rests on.",
+  "allow": {
+    "H25": "@one-user"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "A reader can tell built from planned",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL let a reader tell which requirements something meets and which nothing meets yet.",
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

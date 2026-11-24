@@ -1,0 +1,13 @@
+{
+  "title": "No compatibility on disk before the first release",
+  "status": "active",
+  "statement": "The spec has no need for the tool to read spec files that an earlier build wrote, before the tool is first published.",
+  "inference": "A builder keeps the tool able to read the spec files of each earlier build, and writes code that moves them to the new format.",
+  "because": "Before the first release, only this repository holds spec files, and they can be written again by each new build.",
+  "recheck": {
+    "every": {
+      "every": "6mo",
+      "next": "2027-05-24"
+    }
+  }
+}

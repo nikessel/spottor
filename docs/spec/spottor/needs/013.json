@@ -1,0 +1,14 @@
+{
+  "title": "Nothing goes unspecified unnoticed",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL show an author the content that no item governs.",
+  "allow": {
+    "H25": "@one-user"
+  }
+}

@@ -1,1 +1,58 @@
-{}
+{
+  "content": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "What an anchor selects: a directory, a file, a range of lines, or a named part of a file. The files that hold it are content files.",
+    "status": "approved"
+  },
+  "content file": {
+    "kind": {
+      "noun": {
+        "plural": "content files"
+      }
+    },
+    "definition": "A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.",
+    "status": "approved"
+  },
+  "govern": {
+    "kind": {
+      "verb": {
+        "third": "governs",
+        "past": "governed",
+        "past_participle": "governed",
+        "gerund": "governing"
+      }
+    },
+    "definition": "An item governs content when it says what the content does or holds, so that a change to either one is reported against the other.",
+    "status": "approved"
+  },
+  "spec file": {
+    "kind": {
+      "noun": {
+        "plural": "spec files"
+      }
+    },
+    "definition": "A file that holds part of a spec, such as its items, its dictionary or its configuration.",
+    "status": "approved"
+  },
+  "spottor": {
+    "kind": "proper_noun",
+    "definition": "The program that this spec is about, written to take the place of toulmin.",
+    "status": "approved"
+  },
+  "tool": {
+    "kind": {
+      "system": {
+        "plural": "tools"
+      }
+    },
+    "definition": "spottor, the program that this spec is about. Statements name it as the tool only while toulmin checks this spec; once spottor checks it, each statement names spottor.",
+    "status": "approved"
+  },
+  "toulmin": {
+    "kind": "proper_noun",
+    "definition": "The program that came before spottor, and that checks this spec until spottor can.",
+    "status": "approved"
+  }
+}

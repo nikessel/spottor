@@ -1,0 +1,13 @@
+{
+  "title": "No network access",
+  "status": "active",
+  "statement": "The spec has no need for the tool to reach the network, for links, updates or anything else.",
+  "inference": "A builder lets the tool check links, look for updates or fetch data over the network.",
+  "because": "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted.",
+  "recheck": {
+    "every": {
+      "every": "6mo",
+      "next": "2027-05-24"
+    }
+  }
+}

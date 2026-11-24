@@ -1,0 +1,19 @@
+{
+  "title": "The spec and the content it governs stay in step",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.",
+  "rationale": [
+    "Both halves are one aim: reports match what actually changed. A report that fires when nothing changed gets acknowledged unread, and then a real change slips through.",
+    "Two needs, merged on 2026-11-24."
+  ],
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}

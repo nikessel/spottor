@@ -1,0 +1,15 @@
+{
+  "title": "It is fast enough to run on every edit",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The tool SHALL finish soon enough that an author runs it on every edit, push and hook.",
+  "allow": {
+    "L21": "@one-aim",
+    "H25": "@one-user"
+  }
+}
