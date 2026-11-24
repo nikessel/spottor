@@ -63,3 +63,37 @@ written, and weighs nothing until a review seals it by its content hash.
 abandoned. A report is content, so it is checked as content (F36), and needs no status of its own.
 B adds a kind and a lifecycle to a file that a hash already watches. C goes back on keeping spikes
 (batch 1).
+
+## Answers (2026-11-24)
+
+- **Q1 (a need's grounds):** a need's grounds have a confidence level and a reason in plain text,
+  with no typed reasons. For this spec: low, because the author is the only user and there is no
+  hard evidence yet. Where online research backs a need, the need cites that report. Little
+  research is done now: the needs are set to low and revised later, and the grades show where.
+  Confidence only means something against a stated user base: if the users were the author
+  alone, the author's word would make it very high; if they are anyone in the open-source
+  community, one person's word makes it low. So the spec defines its user base (F39).
+  **Recommendation C changes:** the answer is B with a stated reason, and the agent agrees it is
+  better. Under C every need would get its own assumption saying "users need this", near copies
+  of each other. Kept from C: the confidence uses the same scale as an assumption's likelihood, not
+  a second one, and a need's confidence comes back for review at a point (F36), since no content
+  can show it false. Both are asked in batch 4.
+- **Q2 (areas):** areas stay. Besides splitting a complex spec, each area has its own words. In
+  db2, "commit" means a transaction commit in the Postgres part and creating and hashing objects
+  in the git part, and two areas held the two definitions (F38). Needs belong to the whole spec,
+  since a user does not care which area meets a need. Requirements always belong to an area.
+  Decisions and questions may be spec-wide (for example, deciding which areas to create).
+  nikessel's framing: anything specific belongs to an area; anything vague or open-ended may sit
+  in an area or at the spec level. **Recommendation C, unchanged:** the answer is C. The agent
+  agrees with the framing as the authors' rule. spottor checks only what is fixed (needs and
+  non-goals spec-wide, requirements in an area); the rest is the author's call. A spike goes where
+  the question it answers goes. C's rule on citing across areas was not answered and is asked in
+  batch 4.
+- **Q3 (evidence):** reports become items with an id and a status. Spikes stay their own kind,
+  and an abandoned spike is hidden. **Recommendation A changes:** the agent agrees with B as
+  answered. Batch 2 made every link a typed link holding its target's revision, and a report as
+  an item fits that: its revision is its content hash, it can sit in an area or be spec-wide, and
+  it retires by the same rules as the other kinds. A report named but not yet written then shows
+  in its status, not as a missing file. Hiding an abandoned spike agrees with the retirement test
+  (batch 1 Q3). The cause of abandonment is kept with it. The report's statuses are asked in
+  batch 4.

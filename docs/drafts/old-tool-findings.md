@@ -777,7 +777,11 @@ nikessel's answers, 2026-11-23. They cannot be recorded in the spec yet: see F1.
 **In this spec:** each need justifies 0.6.0's warning H25 (no evidence, no assumption) with the
 shared reason `@one-user`.
 
-**Status:** open.
+**Status:** ruled in session 2 (batch 3). A need's grounds hold a confidence level and a reason in
+plain text, and cite a report where research exists. The needs of this spec are set to low for
+now. Confidence is judged against the spec's stated user base (F39). Needs and non-goals are
+spec-wide; an assumption under a need is spec-wide too. The scale and the review point are asked
+in batch 4.
 
 ## F35. Robustness: git's bar, weighed by risk
 
@@ -864,3 +868,26 @@ rendered spec lists requirements with several parents; a parent's change brings 
 back; no standing notice. Links live in the citing item's file, a type per link kind; the graph
 is built with petgraph. A general command to show parts of the spec with filters goes to
 session 11.
+
+## F38. Each area has its own words
+
+**Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
+
+**Wanted:** areas stay, partly because each area has its own vocabulary. In db2, "commit" meant
+committing a transaction in the part modelled on Postgres, and creating and hashing objects in the
+part modelled on git. Two areas held the two definitions of the one word. So an area is a way to
+split a complex spec, and its words are part of it.
+
+**Status:** areas kept (session 2 batch 3). Where terms live (spec, area, built-in) and how an
+area's definition overrides the spec's go to session 3.
+
+## F39. A need's confidence is judged against a stated user base
+
+**Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
+
+**Wanted:** how confident a spec is that users need something depends on who the users are. If
+the user base is the author alone, the author's word makes a need near certain. If it is anyone in
+the open-source community, one person's word makes it low, unless research backs it. So the spec
+defines its user base, and each need's confidence is judged against it.
+
+**Status:** open; where the user base is written is asked in session 2 batch 4.

@@ -135,6 +135,20 @@ Added after batch 1, once several parents per requirement were chosen.
 - **Architecture decision records (Nygard's form):** a decision has the statuses proposed,
   accepted, deprecated and superseded.
 
+## Likelihood, and what areas check
+
+- **Likelihood:** an assumption has one of four words from the IPCC likelihood scale, weakest
+  first: about as likely as not (33 to 66 percent), likely (66 to 90), very likely (90 to 99) and
+  virtually certain (99 and above). There is no word below even odds: an assumption that is
+  unlikely is not held. Needs have no grade of their own.
+- **What an area may cite:** an area lists the areas it may depend on, and that list may not form
+  a loop. Only a requirement's "depends on" link is checked against it. A link from a requirement
+  to a decision, assumption or report in another area is not checked. A question left to another
+  area is checked the same way (conditions).
+- **What an area may say:** an area reads its own terms, the spec's terms, and the terms of the
+  areas it may depend on. The same word defined in two of these is reported as a clash, so two
+  areas may define one word differently only if neither may depend on the other.
+
 ## Strain worth deciding on purpose
 
 - Ten kinds fanned out as ten-armed matches, and one `edit` command that rejects flags at run time.
