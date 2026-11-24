@@ -54,3 +54,7 @@ the same day.
   - a choice per project.
 - `the` should not be forced: `toulmin SHALL …`, with the name as the subject, should be possible.
 - To be researched before deciding: see `../spec/spottor/evidence/briefing-01b-subjects.md`.
+
+**Answered (2026-11-24):** one entity everywhere, named by the tool's proper name: "spottor
+SHALL …" (batch 2 Q4, options A and F). With a single fixed name, the remaining sub-questions
+(fixed or a setting, and what is checked) fall away for this spec.

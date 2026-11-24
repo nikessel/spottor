@@ -469,6 +469,9 @@ automatically is fixed by a separate, general write command (working name `fix`)
 case: relocated ranges, the version record and automatic migrations alike. Duplicate blocks are
 reported, not guessed, and a range in a structured file is anchored by its structure.
 
+**Changed (2026-11-24):** not a separate command. `check --fix` applies the fixes, as
+`cargo clippy --fix` does (F31). "`fix`" elsewhere in these findings means `check --fix`.
+
 **Links:** no anchors to links (URLs) for now; they can be added later. If ever added, no fetching
 in the foreground.
 
@@ -607,7 +610,7 @@ once the new tool writes its on-disk format.
 - **Where:** inside the repository, with no ignore rule to maintain, and never in the user's cache
   directory.
 - **Writes are typed.** The type system tells a write that changes the working tree from one that
-  does not. A check command cannot write a file that git tracks.
+  does not. A check command cannot write a file that git tracks, except under `--fix` (F31).
 - **Filters:** spottor applies every filter git would (line endings, `ident`, working-tree
   encoding, filter drivers such as Git LFS), so the same file gives a hash byte-identical to
   git's.
@@ -673,6 +676,31 @@ Whether the item model has a "deferred" status is for session 2.
   asks. The agent never refuses and does not repeat it.
 
 **Status:** settled.
+
+## F31. Fixes are a flag on `check`
+
+**Decided (nikessel, 2026-11-24):** no separate `fix` command. `check` reports, and `check --fix`
+applies whatever can be fixed automatically, mirroring `cargo clippy --fix`.
+
+**What this changes:** the typed writes of F28 still hold: plain `check` gets only the write that
+leaves the working tree alone (spottor's own index), and `--fix` adds the write that changes it.
+
+**Fact:** `cargo clippy --fix` refuses to run when the working tree has uncommitted changes,
+unless `--allow-dirty` (or `--allow-staged`) is given, so its fixes can be reviewed and undone
+apart from the user's edits. Whether spottor mirrors that is open (session 1 batch 7).
+
+**Status:** open.
+
+## F32. An id alone says nothing to a reader
+
+**Raised by:** nikessel, 2026-11-24, on being asked about "N12".
+
+**Wanted in the guidance:** an agent that mentions an item by its id also says what the item is,
+unless the same message already did. A reader does not remember what an id stands for, and
+looking each one up costs more than the agent spelling it out. This holds for the agent's
+messages to the human, and is a principle for any text an agent writes about the spec.
+
+**Status:** settled; goes into the guide.
 
 # Session 0 answers (the configuration of this project)
 
