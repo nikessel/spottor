@@ -100,3 +100,29 @@ already handle.
 ten-armed matches, since most "any item" views only need the shared part. B moves those rules to
 run time, where 0.6.0's `edit` already shows the cost (flags refused while running, not when
 building). D only pays off if specs declare their own kinds.
+
+## Answers (2026-11-24, first round)
+
+- **Q1 (kinds):** first answer: need, non-goal, requirement, decision, assumption, question, spike,
+  measurement, and dimension (waiting for session 7). nikessel asked how the kinds relate and how a
+  spike differs from a measurement before settling. The recommendation stays hidden until then.
+- **Q2 (statuses):** unify the lifecycle as far as it makes sense, with no statuses that are other
+  words for the same state; a kind keeps a status of its own only where it really differs.
+  "Wanted later, not now" is anticipated. **Recommendation D, unchanged:** the answer agrees with
+  it. Left to settle in the item design: kind-specific states as data beside the one lifecycle, and
+  0.6.0's third horizon value "promoted" dropped.
+- **Q3 (retirement):** the test is whether a reader needs to see the item again and again as the
+  project moves on. Superseded and deleted items leave the main files; so may an answered
+  question, and a decision once it has led to a need or requirement being written. Where it is
+  unclear what a user wants, a setting decides what is hidden by default. Causes: likely variants
+  as an enum, with free text as a fallback. **Recommendation A changes in part:** the typed cause
+  with a free-text fallback is better than A's fixed list. nikessel's test also reaches items that
+  are live but consumed (an answered question), which A did not cover, and the agent agrees for
+  questions. **The agent believes hiding accepted decisions is wrong**, and gave nikessel the facts
+  (guided, F4): the need that a developer can explain why each decision went the way it did; a
+  requirement cites the decisions it rests on and is reviewed when one changes; only the decision
+  holds the rejected options and why they lost.
+- **Q4 (parents):** open. nikessel asks how a broad parent requirement fits with requirements being
+  specific and actionable: is only a leaf specific, or does the definition change? The agent gave
+  the facts on how levels are used elsewhere.
+- **Q5 (record shape):** nikessel asked for more detail before answering.
