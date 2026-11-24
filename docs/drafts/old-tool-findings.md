@@ -526,11 +526,15 @@ it the work of correcting, the longer the voyage goes on.
   the question is asked (F11), so what it says afterwards can be checked.
 - **Where it lives (2026-11-23):** in the guide, as how an agent acts at the `options` rung. Not in
   the agent's own memory.
-- **Open:** where `options` is not worth it. For some questions (naming a term, say), the human
-  gains little from answering first; it is closer to retrieval (F4's exception). The boundary is
-  to be talked through, then written into the guide as an exception.
+- **Where `options` stops paying off (left to the agent, 2026-11-24):** the human answering first
+  pays off for a judgement about purpose or trade-offs that the human will have to explain or
+  defend, where producing the answer is where the understanding forms. It does not pay off where
+  the answers are found by search or recall, picking from a list teaches as much as producing one,
+  and a wrong pick is cheap to change. There the agent gives options first (F4's exception). A
+  name that carries design, as retire against delete did, is a design question and stays at
+  `options`; a name with no design in it goes options first. This goes into the guide.
 
-**Status:** open.
+**Status:** settled.
 
 ## F26. The spec's own files and anchored files need different words
 
@@ -569,8 +573,17 @@ once the new tool writes its on-disk format.
   nikessel).
 - **gix, low-level crates only:** the basic types and hashing, not the whole gix crate set.
 - **Anchors compose:** one item can anchor any mix of directories, files and parts of files. What
-  it governs is the union of them. The union is hashed deterministically, in a fixed order. A part
-  of a file and the whole of the same file can both be named; the union is then the whole file.
+  it governs is the union of them.
+- **An item's anchors form a git tree (2026-11-24):** one entry per anchor, each with its own hash,
+  so a report says exactly which anchor changed, and the tree's hash compares the whole item at
+  once. A part of a file is an entry whose blob is that part's content.
+- **What is compared is configurable (2026-11-24):** the working tree, the index, or the last
+  commit. The default is the working tree, because a tool that does not fire on a file just
+  edited would surprise its caller.
+- **spottor's own index (2026-11-24):** where git's index has a hash spottor can trust, spottor
+  uses it. Where it does not (a file edited but not staged, say), spottor hashes the file and keeps
+  the hash in an index of its own, in git's index format, without touching the repository's
+  index. Once git's index has the file again, spottor uses git's entry and drops its own.
 
 **Facts to weigh (raised 2026-11-23):**
 
@@ -580,8 +593,12 @@ once the new tool writes its on-disk format.
 - A tree hash covers its subdirectories too. (Settled by dropping "top level only".)
 - Reading git's objects means depending on git or a git library.
 
-**Open:** how anchors treat edits not yet committed, and whether the union is kept as one hash or
-one hash per anchor (session 1 batch 4).
+**Facts (2026-11-24):** gix-index 0.59 can build an index in memory, add entries, and write it to
+any path, and it reads and writes git's tree cache. gix-hash 0.29 has SHA-1 and SHA-256, each
+behind a feature flag. Comparing the working tree with an index is gix-status.
+
+**Open:** see the batch 4 follow-ups (git's filters, racy entries, where the own index is kept,
+and whether `check` may write it).
 
 **Status:** open.
 
@@ -589,7 +606,13 @@ one hash per anchor (session 1 batch 4).
 
 **Decided (2026-11-23):** no human-set pin. The spec records the version that last wrote it.
 `check` warns when the spec was written by an older version, and `fix` migrates where it can (F21's
-general fix command). Open: what a binary older than the record does.
+general fix command).
+
+**Decided (2026-11-24):** a binary older than the record refuses when it can reliably tell that a
+breaking format change lies between the two versions, and otherwise warns and reads on.
+
+**Open:** an older binary cannot know about breaks released after it. To tell reliably, the
+record has to say which format wrote the spec, not only which tool version.
 
 **Status:** open.
 

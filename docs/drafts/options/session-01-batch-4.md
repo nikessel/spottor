@@ -56,3 +56,12 @@ the meaning was settled) goes options-first.
 ## Q5. Where the audience advice lives (batch 3 Q4, F30)
 
 Already revealed: the agent recommends both a README section and guide text read at `init`.
+
+## Answers (2026-11-24)
+
+- **Q1:** A by default, and configurable among A, B and C. Same as the recommendation.
+- **Q2:** nikessel meant a git tree, not one hash over the union. With per-anchor entries this is
+  C: one hash per anchor, plus the tree's hash over them.
+- **Q3:** C. Same as the recommendation.
+- **Q4:** left to the agent; recorded in F25.
+- **Q5:** nikessel asked for more detail before answering.
