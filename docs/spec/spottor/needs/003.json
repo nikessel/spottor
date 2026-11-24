@@ -1,11 +1,6 @@
 {
   "title": "Later, one can tell what the agent wrote",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.",
   "allow": {

@@ -1,11 +1,6 @@
 {
   "title": "A run cut short never breaks a spec",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL NOT leave a spec file broken or in part when a run stops before it finishes.",
   "rationale": [

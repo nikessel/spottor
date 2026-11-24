@@ -1,11 +1,6 @@
 {
   "title": "Each statement reads one way",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let a reader read each statement in one way only.",
   "allow": {

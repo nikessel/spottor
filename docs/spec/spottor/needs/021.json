@@ -1,11 +1,6 @@
 {
   "title": "A spec is usable without the tool",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let other programs and people read a spec without the tool.",
   "allow": {

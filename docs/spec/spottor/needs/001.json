@@ -1,11 +1,6 @@
 {
   "title": "A developer can explain the product and defend it",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.",
   "rationale": [

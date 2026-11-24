@@ -1,11 +1,6 @@
 {
   "title": "A commitment is never on unstated weak grounds",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.",
   "allow": {

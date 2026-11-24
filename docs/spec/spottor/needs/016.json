@@ -1,11 +1,6 @@
 {
   "title": "Items are written right the first time",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL make sure the agent writes each item by the rules of the spec.",
   "allow": {

@@ -1,11 +1,6 @@
 {
   "title": "The spec and the content it governs stay in step",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.",
   "rationale": [

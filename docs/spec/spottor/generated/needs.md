@@ -6,7 +6,7 @@
 
 **The tool SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -16,7 +16,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let the human set how much of the spec and the code the agent decides.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -24,7 +24,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -32,7 +32,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let an author put more care where an error costs more.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -40,7 +40,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL help the human keep knowing what was built and why, as the work goes on.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -48,7 +48,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let an author decide and specify before anything is built.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -56,7 +56,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let a reader tell which requirements something meets and which nothing meets yet.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -64,7 +64,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let a reader see what each item rests on.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -72,7 +72,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -80,7 +80,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL bring a claim back for review once enough time has passed for it to turn false, though no file is different.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -88,7 +88,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL let an author stop a builder from adding what it is likely to add unasked.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -96,7 +96,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 **The tool SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -108,7 +108,7 @@ Two needs, merged on 2026-11-24.
 
 **The tool SHALL show an author the content that no item governs.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -116,7 +116,7 @@ Two needs, merged on 2026-11-24.
 
 **The tool SHALL lead a person or an agent from a content file to the items that govern it.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -124,7 +124,7 @@ Two needs, merged on 2026-11-24.
 
 **The tool SHALL let an author govern any content, whether code, a document or any other file.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -134,7 +134,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL make sure the agent writes each item by the rules of the spec.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -142,7 +142,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL let a reader read each statement in one way only.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -150,7 +150,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL keep each citation of an item leading to what it meant when it was made.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -158,7 +158,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL keep the main spec to what is live, and keep what was retired.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -166,7 +166,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL NOT pass a check on a spec file that it read wrong or only in part.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -174,7 +174,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL let other programs and people read a spec without the tool.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -182,7 +182,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL fit the layout of any repository, large ones included.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -190,7 +190,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 
 **The tool SHALL let an author upgrade the tool without breaking or losing a spec unnoticed.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -212,7 +212,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 **The tool SHALL finish soon enough that an author runs it on every edit, push and hook.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -232,7 +232,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 **The tool SHALL give its caller no more output than it can use.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -240,7 +240,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 **The tool SHALL let an author write a spec for content that already exists.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -248,7 +248,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 **The tool SHALL let a person read a spec end to end as documents.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 
@@ -256,7 +256,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 **The tool SHALL NOT leave a spec file broken or in part when a run stops before it finishes.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: none
 

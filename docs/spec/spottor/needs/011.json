@@ -1,11 +1,6 @@
 {
   "title": "A builder adds nothing unwanted",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let an author stop a builder from adding what it is likely to add unasked.",
   "allow": {
