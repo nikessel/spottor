@@ -41,3 +41,9 @@ staged or committed.
 **Recommendation:** A. It matches relocated ranges: `check` reports, `fix` writes. B makes every
 `git mv` a broken anchor to repair by hand; C leaves a spec file naming a path that no longer
 exists.
+
+## Answers (2026-11-24)
+
+- **Q1:** A. Same as the recommendation.
+- **Q2:** A. Same as the recommendation.
+- **Q3:** A. Same as the recommendation.

@@ -631,7 +631,14 @@ behind a feature flag. Comparing the working tree with an index is gix-status.
 can look current by size and time when it is not. Git hashes such entries again; spottor's index
 does the same.
 
-**Open:** batch 6 (the reviewed hash against the cache, renames once found, worktrees).
+**Decided (2026-11-24, batch 6):**
+
+- **The reviewed hash is in the spec files,** committed. spottor's own index holds only current
+  hashes and can be rebuilt from the content at any time; keeping it between runs is for speed.
+- **The index lives in the git directory:** `.git/spottor/` in a normal clone, and the worktree's
+  own git directory in a linked worktree.
+- **A rename,** found as git finds an exact rename once it is staged or committed: `check` reports
+  the anchor as moved, and `fix` rewrites the anchor's path, as with a relocated range.
 
 **Status:** open.
 
