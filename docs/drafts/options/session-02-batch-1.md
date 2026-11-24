@@ -126,3 +126,21 @@ building). D only pays off if specs declare their own kinds.
   specific and actionable: is only a leaf specific, or does the definition change? The agent gave
   the facts on how levels are used elsewhere.
 - **Q5 (record shape):** nikessel asked for more detail before answering.
+
+## Answers (2026-11-24, second round)
+
+- **Q1 (kinds):** keep need, non-goal, requirement, decision, assumption, question, spike and
+  dimension (session 7). Measurement probably goes: a requirement resting on a bare number is a
+  thin reference, and a spike's report holds the numbers with their context. Event-triggered
+  rechecks go into the needs (done: the review-date need, F36). **Recommendation B, in part
+  unchanged:** spikes and measurements as one evidence kind agrees with dropping measurement;
+  the agent adds that a measurement's main use in 0.6.0 is a load goal, which session 7 decides.
+  B also folded questions into decisions; nikessel keeps them apart. The agent does not think
+  that is wrong, only a trade-off, and gave the reason.
+- **Q3 (retirement), decisions:** nikessel agrees: an accepted decision is not hidden once it has
+  led to a requirement.
+- **Q4 (parents):** requirements are specific and verifiable at every level; a higher one is about
+  a larger part, not vaguer. A parent is a precise statement of a broader part of the spec.
+  **Recommendation B (one parent, any depth, the subject says which part) agrees;** whether one
+  parent or several is asked again.
+- **Q5 (record shape):** nikessel asked for both approaches in code, with how views and checks run.

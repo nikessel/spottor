@@ -78,15 +78,17 @@ For developers of complex systems who use AI well but have started to lose overs
 
 ## <a id="need-010"></a> NEED-010: A claim that no content can show false comes back for review
 
-**The tool SHALL bring back for review, after a time that an author sets, each claim that no content can show false.**
+**The tool SHALL bring back for review each claim that no content can show false, at a point that an author sets.**
 
 - standing: live
 - horizon: now
 - grounds: none
 
-This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through time. Content is checked wherever it can be, since it gives feedback at once.
+This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through events and time. Content is checked wherever it can be, since it gives feedback at once.
 
-Time is for what no content can show: an assumption about agents, a library or how users work, or a decision not taken yet. The repository is part of the world too; what matters is only whether content can show the claim false.
+The point is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force. Only where no event can, it is a time.
+
+Time is for what neither content nor an event can show: an assumption about agents, a library or how users work, or a decision not taken yet. The repository is part of the world too; what matters is only whether content can show the claim false.
 
 A review date has a cost: a claim that turns false a week after its review stays unseen until the next one. So an author sets each time by how likely the claim is to change and what it costs if it does.
 
@@ -112,7 +114,7 @@ Both halves are one aim: reports match what actually changed. A report that fire
 
 Two needs, merged on 2026-11-24.
 
-This need finds drift through content. The need that brings claims back for review finds it through time, for what no content can show.
+This need finds drift through content. The need that brings claims back for review finds it through events in the spec and through time, for what no content can show.
 
 ## <a id="need-013"></a> NEED-013: Nothing goes unspecified unnoticed
 

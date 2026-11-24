@@ -833,4 +833,9 @@ show false", reviewed after a time an author sets, with the above as its rationa
 keeps the spec and its content in step names the other as its time-bound pair. The meaning is
 unchanged, so the id stays (F18). nikessel reviews in the rendered view.
 
-**Status:** applied; the interval rule goes to session 4 (grounds and staleness).
+**Events too (nikessel, 2026-11-24, batch 1 round 2):** 0.6.0 also brings an assumption back when
+a named spike concludes or a named need comes into force. nikessel wants that in the needs: the
+review-date need now says "at a point that an author sets", an event in the spec where one can
+settle the claim, and a time only where none can.
+
+**Status:** applied; the interval rule and the events go to session 4 (grounds and staleness).
