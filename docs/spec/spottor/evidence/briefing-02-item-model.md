@@ -77,6 +77,35 @@ leave it out.
   `decisions`, `assumes`, `evidence`, `answers`).
 - Areas declare which areas their requirements may depend on.
 
+## The links as a graph
+
+Added after batch 1, once several parents per requirement were chosen.
+
+- **Where a link lives:** every link is stored once, in the file of the item that cites it, and
+  points up or toward grounds. The reverse links, what a change reaches and the cycles are derived
+  when the spec is read (`src/graph.rs`, 445 lines with tests).
+- **Links already carry data:** most links record the target's revision as last reviewed. That
+  includes a requirement's link to its parent, its `depends-on` links, its decisions and its
+  grounds. When the target changes, the link is stale and the citing item is due for review.
+  Links to an answered question, a spike awaited, and a successor record no revision.
+- **One generic edge in the code:** the stored fields are typed per kind, but the graph holds one
+  `Edge` record (citing item, kind, cited item, optional revision) with an `EdgeKind` enum of 13
+  kinds: refines, depends-on, decision, evidence, assumes, recheck, meter, enforcer, answers,
+  awaits, produced, successor, waives. Four of them (meter, enforcer, produced, waives) concern
+  measurements and waivers, which are dropped.
+- **No graph library:** adjacency is two `BTreeMap`s (outgoing and incoming), chosen, in its own
+  comment, because a spec has hundreds to a few thousand items and sorted iteration keeps every
+  output deterministic. Cycles are found by its own Tarjan implementation, about 75 lines plus
+  tests.
+- **petgraph** (0.8.3, September 2025): the common Rust graph crate. It needs `fixedbitset`,
+  `hashbrown` and `indexmap`; `serde` and `rayon` are optional. Nodes and edges carry any data.
+  `Graph` and `StableGraph` address nodes by an index, so a map from item id to index sits beside
+  them; `GraphMap` uses the node value as its key, but allows only one edge per ordered pair of
+  nodes. It provides Tarjan's and Kosaraju's components, cycle detection, topological sort,
+  depth- and breadth-first walks, a reversed view, filtered views by edge, and Graphviz output.
+  Iteration follows insertion order, so output is deterministic if items are inserted in a fixed
+  order.
+
 ## How the code holds the kinds
 
 - One Rust type per kind, each with its own status enum, and an `ItemRef` / `ItemId` enum with ten

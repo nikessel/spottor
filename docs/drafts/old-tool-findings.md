@@ -839,3 +839,23 @@ review-date need now says "at a point that an author sets", an event in the spec
 settle the claim, and a time only where none can.
 
 **Status:** applied; the interval rule and the events go to session 4 (grounds and staleness).
+
+## F37. Several parents, with the reason on the link
+
+**Raised by:** nikessel, 2026-11-24 (session 2, batch 1 round 4).
+
+**Wanted:**
+
+- A requirement may refine several parents, so the parent links form a graph.
+- Requirements with several parents can be reviewed as a set, and each extra parent link records
+  why it exists. The reason is held on the link, not on the requirement.
+- Links are types in their own right, like items, so the item types are reconsidered with links
+  in them.
+- petgraph is considered for holding the graph.
+
+**What the old tool has today:** exactly one parent per requirement. Links already carry data (the
+target's revision as last reviewed), stored in the citing item's file, but the graph holds one
+generic edge record with a kind enum of 13 kinds, in its own `BTreeMap` adjacency with its own
+Tarjan (briefing 2, "The links as a graph").
+
+**Status:** several parents ruled (batch 1); the rest is asked in session 2 batch 2.

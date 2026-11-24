@@ -159,3 +159,19 @@ building). D only pays off if specs declare their own kinds.
   not at eight. **Recommendation C agrees on what matters:** C (a shared core inside each kind's
   type) is A with the shared fields grouped. Whether they are grouped is a code question for
   later.
+
+## Answers (2026-11-24, fourth round)
+
+- **Q4 (parents):** several parents. A requirement may refine more than one need, non-goal or
+  requirement, so the parent links form a graph, not a tree. Grounds: the research report
+  (`../../spec/spottor/evidence/research-02-parents.md`). nikessel also wants:
+  - a way to review the requirements that have several parents;
+  - a reason recorded for each extra parent link, held on the link itself, since in a graph the
+    link is a thing of its own;
+  - the links treated as types too, so the item types are reconsidered with the links in them;
+  - petgraph considered for holding the graph.
+  **Recommendation B (one parent) changes.** The agent agrees with several: the standards' wording
+  moved to "one or more", every tool checked allows it, and the cost the practitioners name
+  (a child that is not atomic, or parents that overlap) is what the recorded reason and the
+  review are for. Coverage counts distinct items, and the parent links must not form a cycle.
+  How the reason, the review and the link types work is batch 2 (`session-02-batch-2.md`).
