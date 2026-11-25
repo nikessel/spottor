@@ -46,6 +46,21 @@ fn a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded() {
 }
 
 #[test]
+fn a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it() {
+    let (f, _) = base();
+    f.save();
+    f.write_raw("needs/902.json", BAD_GRADE_NEED);
+    let d = f.check();
+    let malformed: Vec<_> = d.iter().filter(|d| d.code == Code::MalformedFile).collect();
+    assert_eq!(malformed.len(), 1, "{d:?}");
+    assert!(
+        malformed[0].message.contains("needs/902.json"),
+        "{}",
+        malformed[0].message
+    );
+}
+
+#[test]
 fn a_likelihood_at_high_confidence_is_no_error() {
     let (f, _) = base();
     f.save();
@@ -241,7 +256,7 @@ fn an_id_held_twice_is_an_error() {
 fn the_next_number_counts_retired_moved_and_unreadable_ids() {
     let (mut f, _) = base();
     let kind = spottor::model::ItemKind::Need;
-    assert_eq!(f.spec.next_number(kind, None).get(), 902);
+    assert_eq!(f.spec.next_number(kind, None).unwrap().get(), 902);
     f.spec.tombstones.insert(
         "NEED-904".parse().unwrap(),
         Tombstone {
@@ -249,11 +264,17 @@ fn the_next_number_counts_retired_moved_and_unreadable_ids() {
             fate: Fate::Erased,
         },
     );
-    assert_eq!(f.spec.next_number(kind, None).get(), 905);
+    assert_eq!(f.spec.next_number(kind, None).unwrap().get(), 905);
     f.spec.unreadable.insert("NEED-907".parse().unwrap());
-    assert_eq!(f.spec.next_number(kind, None).get(), 908);
+    assert_eq!(f.spec.next_number(kind, None).unwrap().get(), 908);
     let area_kind = spottor::model::ItemKind::Requirement;
-    assert_eq!(f.spec.next_number(area_kind, Some(&code("CORE"))).get(), 1);
+    assert_eq!(
+        f.spec
+            .next_number(area_kind, Some(&code("CORE")))
+            .unwrap()
+            .get(),
+        1
+    );
 }
 
 #[test]

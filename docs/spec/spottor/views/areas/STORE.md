@@ -75,7 +75,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Cites:** [STORE-D008](../areas/STORE.md#store-d008) Hand edits are allowed and checked
 - **Terms:** `spec file`, `spottor`
 - **Implemented in:** `src/store/load.rs::&lt;Reader&lt;'_&gt;&gt;::parse`, `src/store/load.rs::unknown_fields`
-- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads`, test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed`, test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed`
+- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads`, test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed`, test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed`, test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused`, test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`, test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it`
 - **Code mode:** autonomous
 
 ### <a id="store-r005"></a>STORE-R005 Canonical form is checked

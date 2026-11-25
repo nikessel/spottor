@@ -441,7 +441,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let changed = match cmd {
         NewCommand::Need(a) => tx.apply(&writer, |spec| {
             let id: crate::model::id::NeedId =
-                SpecId::new(spec.next_number(crate::model::ItemKind::Need, None));
+                SpecId::new(spec.next_number(crate::model::ItemKind::Need, None)?);
             let mut serves = BTreeMap::new();
             for s in &a.serves {
                 let (g, grade) = s.split_once('=').ok_or_else(|| {
@@ -469,7 +469,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
         })?,
         NewCommand::Group(a) => tx.apply(&writer, |spec| {
-            let id: GroupId = SpecId::new(spec.next_number(crate::model::ItemKind::Group, None));
+            let id: GroupId = SpecId::new(spec.next_number(crate::model::ItemKind::Group, None)?);
             spec.groups.insert(
                 id,
                 Group {
@@ -533,7 +533,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 .collect::<Result<Vec<_>, _>>()?;
             let id: crate::model::id::RequirementId = AreaId::new(
                 a.area.clone(),
-                spec.next_number(crate::model::ItemKind::Requirement, Some(&a.area)),
+                spec.next_number(crate::model::ItemKind::Requirement, Some(&a.area))?,
             );
             let req = Requirement {
                 core: Core::proposed(a.title.clone(), today),
@@ -586,7 +586,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             };
             let id: DecisionId = AreaId::new(
                 a.area.clone(),
-                spec.next_number(crate::model::ItemKind::Decision, Some(&a.area)),
+                spec.next_number(crate::model::ItemKind::Decision, Some(&a.area))?,
             );
             let d = Decision {
                 core: Core::proposed(a.title.clone(), today),
@@ -608,7 +608,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
         })?,
         NewCommand::NonGoal(a) => tx.apply(&writer, |spec| {
-            let id: NonGoalId = SpecId::new(spec.next_number(ItemKind::NonGoal, None));
+            let id: NonGoalId = SpecId::new(spec.next_number(ItemKind::NonGoal, None)?);
             let mut core = Core::proposed(a.title.clone(), today);
             core.rationale = a.rationale.clone();
             spec.non_goals.insert(
@@ -624,7 +624,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
         })?,
         NewCommand::Dimension(a) => tx.apply(&writer, |spec| {
-            let id: DimensionId = SpecId::new(spec.next_number(ItemKind::Dimension, None));
+            let id: DimensionId = SpecId::new(spec.next_number(ItemKind::Dimension, None)?);
             spec.dimensions.insert(
                 id,
                 Dimension {
@@ -656,7 +656,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             }
             let id: QuestionId = AreaId::new(
                 a.area.clone(),
-                spec.next_number(ItemKind::Question, Some(&a.area)),
+                spec.next_number(ItemKind::Question, Some(&a.area))?,
             );
             spec.questions.insert(
                 id.clone(),
@@ -674,7 +674,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             area_exists(spec, &a.area)?;
             let id: AssumptionId = AreaId::new(
                 a.area.clone(),
-                spec.next_number(ItemKind::Assumption, Some(&a.area)),
+                spec.next_number(ItemKind::Assumption, Some(&a.area))?,
             );
             spec.assumptions.insert(
                 id.clone(),
@@ -694,7 +694,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             let ends = point(spec, &a.ends)?;
             let id: SpikeId = AreaId::new(
                 a.area.clone(),
-                spec.next_number(ItemKind::Spike, Some(&a.area)),
+                spec.next_number(ItemKind::Spike, Some(&a.area))?,
             );
             spec.spikes.insert(
                 id.clone(),
@@ -720,10 +720,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                         area_exists(spec, code)?;
                         ReportId::Area(AreaId::new(
                             code.clone(),
-                            spec.next_number(ItemKind::Report, Some(code)),
+                            spec.next_number(ItemKind::Report, Some(code))?,
                         ))
                     }
-                    None => ReportId::Spec(SpecId::new(spec.next_number(ItemKind::Report, None))),
+                    None => ReportId::Spec(SpecId::new(spec.next_number(ItemKind::Report, None)?)),
                 };
                 spec.reports.insert(
                     id.clone(),

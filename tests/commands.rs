@@ -767,3 +767,164 @@ fn an_erased_id_or_a_loop_of_moves_leads_to_no_item() {
         Resolution::Held(id("CORE-R001"))
     );
 }
+
+/// Retire CORE-R002 so the retired file of requirements exists; CORE-R003 stays live.
+fn with_retired_file(dir: &Path) {
+    spec_in(dir);
+    requirement(dir, "CORE", &[]);
+    requirement(dir, "CORE", &[]);
+    ok(
+        dir,
+        &[
+            "status",
+            "CORE-R002",
+            "retired",
+            "--cause",
+            "superseded-by:CORE-R001",
+        ],
+    );
+}
+
+#[test]
+fn a_write_that_would_change_a_file_that_does_not_read_is_refused() {
+    let d = git_repo();
+    let dir = d.path();
+    with_retired_file(dir);
+    let retired = "spec/.retired/requirement.json";
+    fs::write(dir.join(retired), "{ broken").unwrap();
+    let out = refused(
+        dir,
+        &[
+            "status",
+            "CORE-R003",
+            "retired",
+            "--cause",
+            "superseded-by:CORE-R001",
+        ],
+    );
+    assert!(out.contains("does not read"), "{out}");
+    assert!(dir.join("spec/areas/CORE/requirements/003.json").exists());
+    assert_eq!(read(dir, retired), "{ broken");
+
+    fs::write(dir.join("spec/dictionary.json"), "{ broken").unwrap();
+    let out = refused(
+        dir,
+        &[
+            "term",
+            "add",
+            "spool",
+            "--kind",
+            "noun",
+            "--plural",
+            "spools",
+            "--definition",
+            "Where it is.",
+        ],
+    );
+    assert!(out.contains("does not read"), "{out}");
+    assert_eq!(read(dir, "spec/dictionary.json"), "{ broken");
+}
+
+#[test]
+fn no_id_is_given_while_the_retired_file_of_its_kind_does_not_read() {
+    let d = git_repo();
+    let dir = d.path();
+    with_retired_file(dir);
+    // CORE-R003 is the highest live id; were the retired file ignored, the next would still be
+    // right here, so retire the highest instead and look for it being given again.
+    ok(
+        dir,
+        &[
+            "status",
+            "CORE-R003",
+            "retired",
+            "--cause",
+            "superseded-by:CORE-R001",
+        ],
+    );
+    fs::write(dir.join("spec/.retired/requirement.json"), "{ broken").unwrap();
+    let o = spottor(
+        dir,
+        &[
+            "new",
+            "requirement",
+            "--area",
+            "CORE",
+            "--title",
+            "R",
+            "--statement",
+            "The tool SHALL do it.",
+            "--parent",
+            &sid("NEED", 1),
+            "--risk",
+            "low",
+            "--lock-in",
+            "cheap",
+            "--enforcer",
+            "test:A type cannot see a file.",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("numbers already given are unknown"),
+        "{}",
+        text(&o)
+    );
+    assert!(!dir.join("spec/areas/CORE/requirements/002.json").exists());
+    assert!(!dir.join("spec/areas/CORE/requirements/003.json").exists());
+}
+
+#[test]
+fn fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    ok(
+        dir,
+        &[
+            "term",
+            "add",
+            "spool",
+            "--kind",
+            "noun",
+            "--plural",
+            "spools",
+            "--definition",
+            "Where it is.",
+            "--area",
+            "CORE",
+        ],
+    );
+    let dictionary = read(dir, "spec/areas/CORE/dictionary.json");
+    fs::write(dir.join("spec/areas/CORE/area.json"), "{ broken").unwrap();
+    spottor(dir, &["fmt"]);
+    assert_eq!(read(dir, "spec/areas/CORE/dictionary.json"), dictionary);
+    assert_eq!(read(dir, "spec/areas/CORE/area.json"), "{ broken");
+}
+
+#[test]
+fn fmt_keeps_a_retired_item_whose_id_is_also_live() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    requirement(dir, "CORE", &[]);
+    let live = "spec/areas/CORE/requirements/002.json";
+    let bytes = read(dir, live);
+    ok(
+        dir,
+        &[
+            "status",
+            "CORE-R002",
+            "retired",
+            "--cause",
+            "superseded-by:CORE-R001",
+        ],
+    );
+    fs::write(dir.join(live), &bytes).unwrap();
+    let retired = read(dir, "spec/.retired/requirement.json");
+    spottor(dir, &["fmt"]);
+    assert_eq!(read(dir, "spec/.retired/requirement.json"), retired);
+    let (code, out) = check(dir, &[]);
+    assert_ne!(code, Some(0), "{out}");
+    assert!(out.contains("held twice"), "{out}");
+}

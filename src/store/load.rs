@@ -160,9 +160,14 @@ impl Reader<'_> {
                 return Ok(None);
             }
         };
-        let found = self.raw_checks(rel, &raw, &subject, shape);
-        if found {
-            self.unloaded.insert(rel.to_owned());
+        if self.raw_checks(rel, &raw, &subject, shape) {
+            // A fixed error as well: lowering the rule's own code must not let the file drop
+            // out of the spec unseen.
+            self.malformed(
+                rel,
+                subject,
+                "it breaks the rule reported with it".to_owned(),
+            );
             return Ok(None);
         }
         let typed: T = match serde_json::from_slice(bytes) {
@@ -546,6 +551,12 @@ fn load_area(r: &mut Reader<'_>, spec: &mut Spec, code: &AreaCode) -> Result<(),
         .json(&dir.join(DICTIONARY_JSON), subject.clone(), Shape::Other)?
         .unwrap_or_else(BTreeMap::new);
     let findings = r.text(&dir.join(FINDINGS_MD), subject)?;
+    if area.is_none() {
+        // Without its area the dictionary and findings have no place in the spec: keep them as
+        // they are on disk until area.json reads.
+        r.unloaded.insert(dir.join(DICTIONARY_JSON));
+        r.unloaded.insert(dir.join(FINDINGS_MD));
+    }
     if let Some(area) = area {
         spec.areas.insert(
             code.clone(),
@@ -623,6 +634,9 @@ where
     let Some(file) =
         r.json::<RetiredFile<I, T>>(&rel, Subject::File(shown.clone()), Shape::Retired(kind))?
     else {
+        if r.unloaded.contains(&rel) {
+            spec.unreadable_retired.insert(kind);
+        }
         return Ok(());
     };
     let twice = |id: &ItemId| {
@@ -637,7 +651,12 @@ where
     for (id, item) in file.items {
         let item_id: ItemId = id.clone().into();
         match map(spec).entry(id) {
-            std::collections::btree_map::Entry::Occupied(_) => r.diags.push(twice(&item_id)),
+            std::collections::btree_map::Entry::Occupied(_) => {
+                // The retired copy is not in memory, so a rewrite would drop it: the file is
+                // left as it is until the id is held once.
+                r.diags.push(twice(&item_id));
+                r.unloaded.insert(rel.clone());
+            }
             std::collections::btree_map::Entry::Vacant(v) => {
                 v.insert(item);
             }
@@ -646,6 +665,7 @@ where
     for (id, t) in file.tombstones {
         if spec.item(&id).is_some() || spec.tombstones.contains_key(&id) {
             r.diags.push(twice(&id));
+            r.unloaded.insert(rel.clone());
         } else {
             spec.tombstones.insert(id, t);
         }

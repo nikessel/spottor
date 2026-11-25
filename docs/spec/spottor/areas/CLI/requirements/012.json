@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a merged branch gives a held id to another item, THEN spottor SHALL give the item of the branch the next free id.",
@@ -91,7 +104,7 @@
       },
       {
         "selector": "src/cli/commands/move_item.rs::free_id",
-        "hash": "dcbb399d7ace854051bca207fa36b56cec464404"
+        "hash": "0139daa59956c94f31c287bb25665707d2c2137e"
       },
       {
         "selector": "src/cli/commands/move_item.rs::same_item",

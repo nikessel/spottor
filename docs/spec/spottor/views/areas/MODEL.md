@@ -115,14 +115,14 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > spottor SHALL give each new item the id after the highest id ever given in its area.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) Why an item retired
 - **Terms:** `id`, `spottor`
 - **Implemented in:** `src/model/spec.rs::&lt;Spec&gt;::next_number`
-- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move`, test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids`
+- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move`, test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids`, test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read`
 - **Code mode:** autonomous
 
 ### <a id="model-r008"></a>MODEL-R008 No id held twice

@@ -98,8 +98,21 @@ pub struct Spec {
     pub tombstones: BTreeMap<ItemId, Tombstone>,
     /// Ids whose file exists but could not be read; never given out again while it exists.
     pub unreadable: BTreeSet<ItemId>,
+    /// Kinds whose retired file exists but could not be read: the numbers already given to them
+    /// are unknown, so none is given out until the file reads.
+    pub unreadable_retired: BTreeSet<ItemKind>,
     /// The activity log (`activity.log`), written only by the activity commands.
     pub activity: Activity,
+}
+
+/// The numbers given to a kind are not all known: its retired file does not read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "the file of retired {kind}s does not read, so the numbers already given are unknown; fix it by hand first (`spottor check` names it)"
+)]
+pub struct NumbersUnknown {
+    /// The kind.
+    pub kind: ItemKind,
 }
 
 /// A borrowed item of any kind.
@@ -189,6 +202,7 @@ impl Spec {
             spikes: BTreeMap::new(),
             tombstones: BTreeMap::new(),
             unreadable: BTreeSet::new(),
+            unreadable_retired: BTreeSet::new(),
             activity: Activity::default(),
         }
     }
@@ -294,7 +308,15 @@ impl Spec {
     /// The next number for a kind (in an area for area kinds): the highest ever given, plus one.
     ///
     /// Counts live and retired items, tombstones (moved and erased ids) and unreadable files.
-    pub fn next_number(&self, kind: ItemKind, area: Option<&AreaCode>) -> Number {
+    /// Refuses while the kind's retired file does not read, since it holds given numbers.
+    pub fn next_number(
+        &self,
+        kind: ItemKind,
+        area: Option<&AreaCode>,
+    ) -> Result<Number, NumbersUnknown> {
+        if self.unreadable_retired.contains(&kind) {
+            return Err(NumbersUnknown { kind });
+        }
         let given = self
             .items()
             .map(|(id, _)| id)
@@ -307,6 +329,6 @@ impl Spec {
             .filter(|id| id.kind() == kind && id.area() == area)
             .map(|id| id.number())
             .max();
-        given.map_or(Number::FIRST, Number::next)
+        Ok(given.map_or(Number::FIRST, Number::next))
     }
 }

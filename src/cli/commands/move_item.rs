@@ -90,7 +90,7 @@ fn new_id(spec: &Spec, id: &ItemId, to: Option<&AreaCode>) -> Result<ItemId, Cha
         }
         (own, None) => own.cloned(),
     };
-    let n = spec.next_number(id.kind(), area.as_ref());
+    let n = spec.next_number(id.kind(), area.as_ref())?;
     id_of(id.kind(), area, n).ok_or_else(|| no_area(id))
 }
 
@@ -227,7 +227,7 @@ type Files = std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>;
 fn free_id(spec: &Spec, main: &Spec, old: &ItemId) -> Result<ItemId, ChangeError> {
     let area = old.area().cloned();
     let n = spec
-        .next_number(old.kind(), area.as_ref())
-        .max(main.next_number(old.kind(), area.as_ref()));
+        .next_number(old.kind(), area.as_ref())?
+        .max(main.next_number(old.kind(), area.as_ref())?);
     id_of(old.kind(), area, n).ok_or_else(|| no_area(old))
 }

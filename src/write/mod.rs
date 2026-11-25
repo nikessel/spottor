@@ -43,6 +43,9 @@ pub enum ChangeError {
         /// How to add one.
         help: String,
     },
+    /// The next id of a kind is unknown.
+    #[error(transparent)]
+    NumbersUnknown(#[from] crate::model::spec::NumbersUnknown),
     /// Anything else the change refuses, in words.
     #[error("{0}")]
     Refused(String),
@@ -95,6 +98,12 @@ pub enum TxError {
     /// The change adds errors that were not there before.
     #[error("the change adds {} error(s); nothing was written", .0.len())]
     Refused(Vec<Leveled>),
+    /// The change would write to a file that did not load.
+    #[error(
+        "the change writes to {}, which does not read; fix it by hand first (`spottor check` says why); nothing was written",
+        .0.display()
+    )]
+    Unloaded(PathBuf),
     /// Rendering failed.
     #[error(transparent)]
     Render(#[from] CanonicalError),
@@ -328,6 +337,15 @@ impl<'a> Transaction<'a, Changed> {
             return Err(TxError::Refused(new));
         }
         let after = render(&self.state.spec)?;
+        // A file that did not load is never written: refuse a change that would alter it.
+        if let Some(p) = base
+            .loaded
+            .unloaded
+            .iter()
+            .find(|p| base.before.get(*p) != after.get(*p))
+        {
+            return Err(TxError::Unloaded(base.shown.join(p)));
+        }
         self.base.auto.checked(&self.state.spec);
         let views = crate::view::sync(&self.base.dir, &self.state.spec)?;
         Ok(Transaction {
