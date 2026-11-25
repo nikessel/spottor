@@ -78,9 +78,9 @@ pub enum Command {
     /// Move an item to another area or number.
     Move(stubs::MoveArgs),
     /// Edit the dictionary.
-    Term(stubs::TermArgs),
+    Term(term::TermArgs),
     /// Edit the plain vocabulary.
-    Word(stubs::WordArgs),
+    Word(word::WordArgs),
     /// Check every spec at or below the current directory.
     Check(check::CheckArgs),
     /// Show items, with their links both ways.
@@ -90,7 +90,7 @@ pub enum Command {
     /// Rewrite spec files in canonical form.
     Fmt(fmt::FmtArgs),
     /// Lint one text against the language.
-    LintText(stubs::LintTextArgs),
+    LintText(lint_text::LintTextArgs),
     /// Print a guide.
     Guide(stubs::GuideArgs),
     /// Toggle activity tracking.
@@ -125,6 +125,9 @@ pub enum CliError {
     /// Rendering failed.
     #[error(transparent)]
     Render(#[from] crate::store::canonical::CanonicalError),
+    /// The vocabulary cannot be read.
+    #[error(transparent)]
+    Vocabulary(#[from] crate::lang::vocab::VocabularyError),
     /// Bad usage that clap cannot catch.
     #[error("{0}")]
     Usage(String),
@@ -152,11 +155,11 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Defer(_) => stubs::not_built("defer"),
         Command::Fire(_) => stubs::not_built("fire"),
         Command::Move(_) => stubs::not_built("move"),
-        Command::Term(_) => stubs::not_built("term"),
-        Command::Word(_) => stubs::not_built("word"),
+        Command::Term(a) => term::run(&env, a),
+        Command::Word(a) => word::run(&env, a),
         Command::Show(_) => stubs::not_built("show"),
         Command::Render(_) => stubs::not_built("render"),
-        Command::LintText(_) => stubs::not_built("lint-text"),
+        Command::LintText(a) => lint_text::run(&env, a),
         Command::Guide(_) => stubs::not_built("guide"),
         Command::Active(_) => stubs::not_built("active"),
         Command::Stats(_) => stubs::not_built("stats"),

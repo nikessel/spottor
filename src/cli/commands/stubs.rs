@@ -39,14 +39,6 @@ pub struct FireArgs {}
 #[derive(Debug, clap::Args)]
 pub struct MoveArgs {}
 
-/// Arguments of `term` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct TermArgs {}
-
-/// Arguments of `word` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct WordArgs {}
-
 /// Arguments of `show` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct ShowArgs {}
@@ -54,10 +46,6 @@ pub struct ShowArgs {}
 /// Arguments of `render` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct RenderArgs {}
-
-/// Arguments of `linttext` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct LintTextArgs {}
 
 /// Arguments of `guide` (not built yet).
 #[derive(Debug, clap::Args)]

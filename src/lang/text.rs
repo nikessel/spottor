@@ -16,8 +16,10 @@ pub enum TextKind {
     Requirement,
     /// A need's statement: as a requirement's, with the product as its subject.
     Need,
-    /// A ruling, a definition, a non-goal: every word and the length of each sentence.
+    /// A ruling, a non-goal: every word and the length of each sentence.
     Ruling,
+    /// A term's definition: every word.
+    Definition,
     /// Prose (titles, rationale, context): only deprecated terms and normative keywords.
     Prose,
 }
@@ -121,7 +123,10 @@ impl<'a> Scan<'_, 'a, '_> {
             } else {
                 self.add(
                     Code::NormativeInProse,
-                    format!("`{}` is a normative keyword, and only a statement says what SHALL be", k.text()),
+                    format!(
+                        "`{}` is a normative keyword, and only a statement says what SHALL be",
+                        k.text()
+                    ),
                     "write it in lower case, or move the obligation into a requirement",
                 );
             }
@@ -232,7 +237,10 @@ impl<'a> Scan<'_, 'a, '_> {
         if n > limits.word_limit {
             self.add(
                 Code::TooManyWords,
-                format!("the statement has {n} words; the spec allows {}", limits.word_limit),
+                format!(
+                    "the statement has {n} words; the spec allows {}",
+                    limits.word_limit
+                ),
                 "split it into two, or say it in fewer words",
             );
         }

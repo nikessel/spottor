@@ -48,7 +48,9 @@ pub enum ShapeError {
     #[error("a statement starts with WHERE, WHILE, WHEN, IF or its subject")]
     Preamble,
     /// A clause out of order or repeated.
-    #[error("{0} is out of order: clauses go WHERE, WHILE, then WHEN or IF ... THEN, each at most once")]
+    #[error(
+        "{0} is out of order: clauses go WHERE, WHILE, then WHEN or IF ... THEN, each at most once"
+    )]
     Order(&'static str),
     /// A clause with no words.
     #[error("the {0} clause is empty")]
@@ -193,9 +195,17 @@ mod tests {
         let ok = [
             ("the tool SHALL act.", vec![], "the tool"),
             ("WHEN a b, the tool SHALL act.", vec!["WHEN"], "the tool"),
-            ("WHILE a, b, spottor SHALL NOT act.", vec!["WHILE"], "spottor"),
+            (
+                "WHILE a, b, spottor SHALL NOT act.",
+                vec!["WHILE"],
+                "spottor",
+            ),
             ("IF a, THEN the tool SHALL act.", vec!["IF"], "the tool"),
-            ("WHERE a, WHILE b, IF c, THEN x SHALL act.", vec!["WHERE", "WHILE", "IF"], "x"),
+            (
+                "WHERE a, WHILE b, IF c, THEN x SHALL act.",
+                vec!["WHERE", "WHILE", "IF"],
+                "x",
+            ),
             ("WHERE a, WHEN c, x SHALL act.", vec!["WHERE", "WHEN"], "x"),
         ];
         for (text, clauses, subject) in ok {
@@ -208,7 +218,10 @@ mod tests {
         let bad = [
             ("the tool SHALL act", ShapeError::NoFullStop),
             ("the tool acts.", ShapeError::NoShall),
-            ("the tool SHALL act. It SHALL go.", ShapeError::NotOneSentence('.')),
+            (
+                "the tool SHALL act. It SHALL go.",
+                ShapeError::NotOneSentence('.'),
+            ),
             ("x SHALL a and SHALL b.", ShapeError::ManyShall(2)),
             ("the tool SHALL.", ShapeError::NoResponse),
             ("WHEN a, SHALL act.", ShapeError::NoSubject),
@@ -217,7 +230,10 @@ mod tests {
             ("WHEN a x SHALL act.", ShapeError::Unclosed("WHEN")),
             ("IF a, x SHALL act.", ShapeError::IfThen),
             ("WHEN a, THEN x SHALL act.", ShapeError::IfThen),
-            ("WHERE , WHEN a, x SHALL act.", ShapeError::EmptyClause("WHERE")),
+            (
+                "WHERE , WHEN a, x SHALL act.",
+                ShapeError::EmptyClause("WHERE"),
+            ),
         ];
         for (text, err) in bad {
             assert_eq!(parsed(text), Err(err), "{text}");

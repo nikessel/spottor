@@ -216,8 +216,8 @@ fn number_len(rest: &str) -> usize {
     let bytes = rest.as_bytes();
     let mut i = 0;
     while let Some(&b) = bytes.get(i) {
-        let inner = matches!(b, b'.' | b',' | b':' | b'/' | b'-')
-            && next_is(bytes, i, u8::is_ascii_digit);
+        let inner =
+            matches!(b, b'.' | b',' | b':' | b'/' | b'-') && next_is(bytes, i, u8::is_ascii_digit);
         if b.is_ascii_alphanumeric() || inner {
             i += 1;
         } else {
@@ -252,8 +252,21 @@ mod tests {
         assert_eq!(
             shape("IF a `x y` and \"a b\" in NEED-001, THEN 10,000 or 1.5 SHALL NOT."),
             [
-                "k:IF", "w:a", "c:`x y`", "w:and", "q:\"a b\"", "w:in", "id:NEED-001", "p:,",
-                "k:THEN", "n:10,000", "w:or", "n:1.5", "k:SHALL", "k:NOT", "p:."
+                "k:IF",
+                "w:a",
+                "c:`x y`",
+                "w:and",
+                "q:\"a b\"",
+                "w:in",
+                "id:NEED-001",
+                "p:,",
+                "k:THEN",
+                "n:10,000",
+                "w:or",
+                "n:1.5",
+                "k:SHALL",
+                "k:NOT",
+                "p:."
             ]
         );
     }
@@ -262,7 +275,15 @@ mod tests {
     fn inner_hyphens_and_apostrophes_stay_in_the_word() {
         assert_eq!(
             shape("the store's non-goal - 'x'"),
-            ["w:the", "w:store's", "w:non-goal", "p:-", "p:'", "w:x", "p:'"]
+            [
+                "w:the",
+                "w:store's",
+                "w:non-goal",
+                "p:-",
+                "p:'",
+                "w:x",
+                "p:'"
+            ]
         );
     }
 }

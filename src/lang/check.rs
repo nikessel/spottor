@@ -20,9 +20,21 @@ pub type Text<'s> = (&'static str, TextKind, &'s str);
 
 fn core_texts(core: &Core) -> Vec<Text<'_>> {
     let mut out = vec![("title", TextKind::Prose, core.title.as_str())];
-    out.extend(core.rationale.iter().map(|r| ("rationale", TextKind::Prose, r.as_str())));
-    out.extend(core.deferrals.iter().map(|d| ("deferrals", TextKind::Prose, d.reason.as_str())));
-    out.extend(core.allow.iter().map(|(_, r)| ("allow", TextKind::Prose, r)));
+    out.extend(
+        core.rationale
+            .iter()
+            .map(|r| ("rationale", TextKind::Prose, r.as_str())),
+    );
+    out.extend(
+        core.deferrals
+            .iter()
+            .map(|d| ("deferrals", TextKind::Prose, d.reason.as_str())),
+    );
+    out.extend(
+        core.allow
+            .iter()
+            .map(|(_, r)| ("allow", TextKind::Prose, r)),
+    );
     out
 }
 
@@ -35,7 +47,11 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
         ItemRef::Group(g) => out.push(("description", TextKind::Prose, &g.description)),
         ItemRef::Dimension(d) => {
             out.push(("meaning", TextKind::Ruling, &d.meaning));
-            out.extend(d.degrees.iter().map(|x| ("degrees", TextKind::Prose, x.as_str())));
+            out.extend(
+                d.degrees
+                    .iter()
+                    .map(|x| ("degrees", TextKind::Prose, x.as_str())),
+            );
         }
         ItemRef::Report(_) => {}
         ItemRef::Requirement(r) => {
@@ -57,14 +73,22 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
                 out.push(("rejected", TextKind::Ruling, &r.summary));
                 out.push(("rejected", TextKind::Ruling, &r.because));
             }
-            out.extend(d.context.iter().map(|c| ("context", TextKind::Prose, c.as_str())));
+            out.extend(
+                d.context
+                    .iter()
+                    .map(|c| ("context", TextKind::Prose, c.as_str())),
+            );
             if let Some(b) = &d.on_behalf {
                 out.push(("on_behalf", TextKind::Prose, &b.why));
             }
         }
         ItemRef::Question(q) => {
             out.push(("question", TextKind::Ruling, &q.question));
-            out.extend(q.options.values().map(|o| ("options", TextKind::Prose, o.summary.as_str())));
+            out.extend(
+                q.options
+                    .values()
+                    .map(|o| ("options", TextKind::Prose, o.summary.as_str())),
+            );
             if let Some(crate::model::kinds::Answer::Text(t)) = &q.answer {
                 out.push(("answer", TextKind::Prose, t));
             }
@@ -105,7 +129,11 @@ pub fn check(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
 }
 
 /// Check a spec against its language, with the vocabulary given.
-pub fn check_with(spec: &Spec, spec_dir: &Path, vocabulary: Option<&Vocabulary>) -> Vec<Diagnostic> {
+pub fn check_with(
+    spec: &Spec,
+    spec_dir: &Path,
+    vocabulary: Option<&Vocabulary>,
+) -> Vec<Diagnostic> {
     let lexicons = Lexicons::new(spec, vocabulary);
     let limits = limits(spec);
     let mut out = Vec::new();
@@ -120,7 +148,14 @@ pub fn check_with(spec: &Spec, spec_dir: &Path, vocabulary: Option<&Vocabulary>)
         out.extend(term_records(spec, lexicon, &id, item, &path));
     }
     out.extend(setup_texts(spec, &lexicons, limits, spec_dir));
-    out.extend(dictionary(spec, &spec.dictionary, Scope::Spec, lexicons.of(None), limits, spec_dir));
+    out.extend(dictionary(
+        spec,
+        &spec.dictionary,
+        Scope::Spec,
+        lexicons.of(None),
+        limits,
+        spec_dir,
+    ));
     for (code, entry) in &spec.areas {
         out.extend(dictionary(
             spec,
@@ -156,7 +191,9 @@ fn term_records(
                 format!("uses the term `{name}` and does not record its revision"),
             )
             .at(path)
-            .help(format!("review {id} to record the revision of each term it uses"))
+            .help(format!(
+                "review {id} to record the revision of each term it uses"
+            ))
         })
         .collect();
     for stale in stale_terms(spec, id) {
@@ -173,7 +210,9 @@ fn term_records(
         out.push(
             Diagnostic::new(Code::TermRedefined, subject(), message)
                 .at(path)
-                .help(format!("read {id} against the new definition, then review it")),
+                .help(format!(
+                    "read {id} against the new definition, then review it"
+                )),
         );
     }
     out
@@ -187,10 +226,20 @@ fn reason_text(r: &Reason) -> Option<&str> {
 }
 
 /// The prose of `spec.json` and of each `area.json`.
-fn setup_texts(spec: &Spec, lexicons: &Lexicons<'_>, limits: Limits, spec_dir: &Path) -> Vec<Diagnostic> {
+fn setup_texts(
+    spec: &Spec,
+    lexicons: &Lexicons<'_>,
+    limits: Limits,
+    spec_dir: &Path,
+) -> Vec<Diagnostic> {
     let mut out = Vec::new();
     let spec_file = spec_dir.join("spec.json");
-    let mut texts: Vec<(&str, &str)> = spec.file.reasons.values().map(|r| ("reasons", r.as_str())).collect();
+    let mut texts: Vec<(&str, &str)> = spec
+        .file
+        .reasons
+        .values()
+        .map(|r| ("reasons", r.as_str()))
+        .collect();
     texts.extend(spec.file.dimensions.values().filter_map(|a| match a {
         CoreAnswer::Excluded(r) => reason_text(r).map(|t| ("dimensions", t)),
         CoreAnswer::Included(_) => None,
@@ -218,7 +267,7 @@ fn setup_texts(spec: &Spec, lexicons: &Lexicons<'_>, limits: Limits, spec_dir: &
     out
 }
 
-/// Each definition, read as a ruling in the dictionary's own scope; each replacement known there.
+/// Each definition, its words read in the dictionary's own scope; each replacement known there.
 fn dictionary(
     spec: &Spec,
     dictionary: &Dictionary,
@@ -237,7 +286,7 @@ fn dictionary(
     let mut out = Vec::new();
     for (name, term) in dictionary {
         let field = format!("term `{name}`");
-        for f in analyse(lexicon, limits, &term.definition, TextKind::Ruling).findings {
+        for f in analyse(lexicon, limits, &term.definition, TextKind::Definition).findings {
             out.push(diagnostic(f, &field, subject.clone(), &file));
         }
         if let TermStatus::Deprecated { replacement } = &term.status
