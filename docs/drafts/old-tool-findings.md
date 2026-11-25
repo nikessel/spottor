@@ -1204,3 +1204,19 @@ so 0.6.0 can already hold the agent's claim as an assumption a decision cites.
 
 **Status:** open; for the automation topic (session 8). Until then, in 0.6.0, each decision the
 agent takes alone cites such an assumption.
+
+## F48. A spec cannot give a core term its own meaning
+
+**Raised by:** the agent, 2026-11-25, writing the MODEL decisions.
+
+**What happened:** 0.6.0 has `likelihood` as a core term, "how probable an assumption is, in one of
+four words". spottor's spec means the IPCC likelihood, given only at high confidence or above
+(MODEL-D011, MODEL-D012), and `term add likelihood` was refused. MODEL-R001 now cites the core
+term, whose definition says something else, and the generated dictionary shows the core one.
+
+**Wanted:** a spec can give a core term its own definition, recorded as such, so that each
+statement is read by the spec's meaning (NEED-017). Or core terms are few and generic enough that
+none needs it.
+
+**Status:** open; for the controlled language topic (session 3). Until then the IPCC meaning is in
+the definitions of `grade` and `confidence` and in MODEL-D011.
