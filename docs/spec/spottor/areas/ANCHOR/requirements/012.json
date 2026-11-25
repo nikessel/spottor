@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an anchor has drift, spottor SHALL show the diff from the reviewed content where git holds it.",
@@ -91,15 +104,15 @@
       },
       {
         "selector": "src/anchor/content.rs::<Worktree<'a>>::held_blob",
-        "hash": "bf3c4ba4f00e9f28de444b52d048d241e15f82f6"
+        "hash": "5bf3611cde366de7317f32830fb1df7030316d79"
       },
       {
         "selector": "src/anchor/content.rs::<Worktree<'a>>::held_tree",
-        "hash": "f8d93f1ee931a7bb7bb8516c94deae6154820b3d"
+        "hash": "a39e9ee168b32051ae878c05aec3ab72d5616f9a"
       },
       {
         "selector": "src/anchor/content.rs::<Worktree<'a>>::store",
-        "hash": "ec8413ada9892dccefc4b8419e702a4bb6e94bdc"
+        "hash": "a82e599a1477f3c4787f86cbf1ad682b2da1dc64"
       }
     ],
     "enforcer": [

@@ -50,7 +50,9 @@ pub enum AllowError {
     #[error("`{0}` is no diagnostic code; an allow names a code by its id or name")]
     UnknownCode(String),
     /// An allow of a code that always stays an error.
-    #[error("{0} always stays an error and cannot be allowed: it means the spec does not read right")]
+    #[error(
+        "{0} always stays an error and cannot be allowed: it means the spec does not read right"
+    )]
     Fixed(&'static str),
     /// An allow with no reason.
     #[error("the allow of {0} gives no reason; an allow says why the warning does not apply")]

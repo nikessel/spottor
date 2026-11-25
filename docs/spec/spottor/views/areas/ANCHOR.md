@@ -53,14 +53,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
 - **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/checks.rs::check_anchor`
-- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`, test: `tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence`
+- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`, test: `tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence`, test: `tests/anchor.rs::content_of_a_repository_git_fails_on_is_an_error_not_a_walk`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r004"></a>ANCHOR-R004 No change, no drift

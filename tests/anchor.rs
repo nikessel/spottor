@@ -481,6 +481,17 @@ fn content_git_cannot_list_is_an_error_not_an_absence() {
 }
 
 #[test]
+fn content_of_a_repository_git_fails_on_is_an_error_not_a_walk() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    // git refuses every command in a repository whose configuration does not parse; the walk
+    // would still read src/lib.rs unchanged and report nothing.
+    fs::write(lab.root().join(".git/config"), "[core\n").unwrap();
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::ContentUnreadable), "{d:#?}");
+}
+
+#[test]
 fn an_unreadable_parse_cache_entry_is_built_again() {
     let lab = lab_with_content();
     lab.anchor(&["--impl", "src/lib.rs::pick"]);

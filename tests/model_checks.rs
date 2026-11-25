@@ -75,7 +75,11 @@ fn an_item_that_allows_a_code_that_always_stays_an_error_does_not_read() {
     let d = f.check();
     let malformed: Vec<_> = d.iter().filter(|d| d.code == Code::MalformedFile).collect();
     assert_eq!(malformed.len(), 1, "{d:?}");
-    assert!(malformed[0].message.contains("M001"), "{}", malformed[0].message);
+    assert!(
+        malformed[0].message.contains("M001"),
+        "{}",
+        malformed[0].message
+    );
 }
 
 #[test]

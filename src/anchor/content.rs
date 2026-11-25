@@ -24,6 +24,9 @@ pub enum ContentError {
         #[source]
         source: io::Error,
     },
+    /// There is no git binary to run.
+    #[error("there is no git binary to run")]
+    NoGit,
     /// git failed.
     #[error("git {args} failed: {message}")]
     Git {
@@ -48,6 +51,9 @@ pub enum Lister {
 pub struct Worktree<'a> {
     repo: &'a Repo,
     lister: Lister,
+    /// Why git, run in a repository that has a `.git`, could not be used: then no content reads,
+    /// rather than the walk standing in for git silently.
+    broken: Option<(String, String)>,
     files: OnceCell<Vec<String>>,
 }
 
@@ -67,7 +73,13 @@ fn git_output(root: &Path, args: &[&str], input: Option<&[u8]>) -> Result<Vec<u8
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|e| err(e.to_string()))?;
+        .map_err(|e| {
+            if e.kind() == io::ErrorKind::NotFound {
+                ContentError::NoGit
+            } else {
+                err(e.to_string())
+            }
+        })?;
     if let (Some(bytes), Some(mut stdin)) = (input, child.stdin.take()) {
         stdin.write_all(bytes).map_err(|e| err(e.to_string()))?;
     }
@@ -79,15 +91,39 @@ fn git_output(root: &Path, args: &[&str], input: Option<&[u8]>) -> Result<Vec<u8
 }
 
 impl<'a> Worktree<'a> {
-    /// The working tree of a repository; git lists its files when it is a git working tree.
+    /// The working tree of a repository; git lists its files when it is a git working tree. A
+    /// repository with a `.git` that git fails on reads no content (each read is the error): the
+    /// walk stands in only where there is no `.git` or no git binary.
     pub fn new(repo: &'a Repo) -> Worktree<'a> {
-        let is_git = repo.git_dir.is_some()
-            && git_output(&repo.root, &["rev-parse", "--is-inside-work-tree"], None)
-                .is_ok_and(|o| o.starts_with(b"true"));
+        let (lister, broken) = match repo.git_dir {
+            None => (Lister::Walk, None),
+            Some(_) => {
+                match git_output(&repo.root, &["rev-parse", "--is-inside-work-tree"], None) {
+                    Ok(o) if o.starts_with(b"true") => (Lister::Git, None),
+                    // Inside a `.git` directory: no working tree for git to list.
+                    Ok(_) | Err(ContentError::NoGit) => (Lister::Walk, None),
+                    Err(ContentError::Git { args, message }) => {
+                        (Lister::Git, Some((args, message)))
+                    }
+                    Err(e) => (Lister::Git, Some(("rev-parse".into(), e.to_string()))),
+                }
+            }
+        };
         Worktree {
             repo,
-            lister: if is_git { Lister::Git } else { Lister::Walk },
+            lister,
+            broken,
             files: OnceCell::new(),
+        }
+    }
+
+    fn usable(&self) -> Result<(), ContentError> {
+        match &self.broken {
+            None => Ok(()),
+            Some((args, message)) => Err(ContentError::Git {
+                args: args.clone(),
+                message: message.clone(),
+            }),
         }
     }
 
@@ -106,6 +142,7 @@ impl<'a> Worktree<'a> {
         if let Some(f) = self.files.get() {
             return Ok(f);
         }
+        self.usable()?;
         let listed = self.list()?;
         Ok(self.files.get_or_init(|| listed))
     }
@@ -285,6 +322,7 @@ impl<'a> Worktree<'a> {
         if !self.has_git() {
             return Ok(());
         }
+        self.usable()?;
         git_output(
             &self.repo.root,
             &["hash-object", "-w", "-t", kind, "--stdin"],
@@ -293,23 +331,34 @@ impl<'a> Worktree<'a> {
         Ok(())
     }
 
-    /// A blob git holds, by a full or abbreviated id; `None` when git does not hold it.
-    pub fn held_blob(&self, hex: &str) -> Result<Option<Vec<u8>>, ContentError> {
-        if !self.has_git() {
-            return Ok(None);
-        }
-        let spec = format!("{hex}^{{blob}}");
-        let exists = Command::new("git")
-            .args(["cat-file", "-e", &spec])
+    /// Whether git holds an object: `rev-parse --verify --quiet` exits 1, silently, exactly when
+    /// the name resolves to no object; any other failure is git's.
+    fn holds(&self, spec: &str) -> Result<bool, ContentError> {
+        self.usable()?;
+        let out = Command::new("git")
+            .args(["rev-parse", "--verify", "--quiet", spec])
             .current_dir(&self.repo.root)
+            .stdin(Stdio::null())
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
+            .stderr(Stdio::piped())
+            .output()
             .map_err(|e| ContentError::Git {
-                args: "cat-file -e".into(),
+                args: "rev-parse --verify".into(),
                 message: e.to_string(),
             })?;
-        if !exists.success() {
+        match out.status.code() {
+            Some(0) => Ok(true),
+            Some(1) => Ok(false),
+            _ => Err(ContentError::Git {
+                args: format!("rev-parse --verify {spec}"),
+                message: String::from_utf8_lossy(&out.stderr).trim().to_owned(),
+            }),
+        }
+    }
+
+    /// A blob git holds, by a full or abbreviated id; `None` when git does not hold it.
+    pub fn held_blob(&self, hex: &str) -> Result<Option<Vec<u8>>, ContentError> {
+        if !self.has_git() || !self.holds(&format!("{hex}^{{blob}}"))? {
             return Ok(None);
         }
         git_output(&self.repo.root, &["cat-file", "blob", hex], None).map(Some)
@@ -317,14 +366,11 @@ impl<'a> Worktree<'a> {
 
     /// The files of a tree git holds, with their blob ids; `None` when git does not hold it.
     pub fn held_tree(&self, hex: &str) -> Result<Option<BTreeMap<String, String>>, ContentError> {
-        if !self.has_git() {
+        let spec = format!("{hex}^{{tree}}");
+        if !self.has_git() || !self.holds(&spec)? {
             return Ok(None);
         }
-        let spec = format!("{hex}^{{tree}}");
-        let Ok(raw) = git_output(&self.repo.root, &["ls-tree", "-r", "-z", &spec], None) else {
-            // ls-tree fails exactly when git does not hold the tree.
-            return Ok(None);
-        };
+        let raw = git_output(&self.repo.root, &["ls-tree", "-r", "-z", &spec], None)?;
         let mut out = BTreeMap::new();
         for rec in raw.split(|b| *b == 0).filter(|r| !r.is_empty()) {
             let rec = String::from_utf8_lossy(rec);
@@ -355,7 +401,10 @@ impl<'a> Worktree<'a> {
             }
         };
         // A repository with no commit yet has no HEAD to compare with, and no renames.
-        if let Ok(staged) = git_output(
+        if !self.holds("HEAD^{commit}")? {
+            return Ok(out);
+        }
+        let staged = git_output(
             &self.repo.root,
             &[
                 "diff",
@@ -366,10 +415,9 @@ impl<'a> Worktree<'a> {
                 "HEAD",
             ],
             None,
-        ) {
-            collect(staged);
-        }
-        if let Ok(log) = git_output(
+        )?;
+        collect(staged);
+        let log = git_output(
             &self.repo.root,
             &[
                 "log",
@@ -381,9 +429,8 @@ impl<'a> Worktree<'a> {
                 "500",
             ],
             None,
-        ) {
-            collect(log);
-        }
+        )?;
+        collect(log);
         Ok(out)
     }
 }
