@@ -24,7 +24,7 @@ the agent is that you would have chosen this; low means "ask") and **lock-in** (
 once released or once cited; `costly`: a format or code rewrite; `cheap`: a setting or policy).
 Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
 
-## Decided by you (7)
+## Decided by you (8)
 
 - **SG-IDEN-02 Ids that collide across branches.** The main branch (by default the repository's
   default branch: `main`, else `master`) is the source of truth; ids made elsewhere are provisional
@@ -40,23 +40,22 @@ Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
   ignoring what rustfmt changes) or a custom program over stdin and stdout. `.rs` defaults to Rust,
   the rest to bytes. Proposals to review in the item: extensions as keys, no daemon, a trust step,
   a cut-off.
+- **SG-RUST-07 No formatter run by spottor.** The guide recommends running a formatter first, or a
+  custom parser, or asking for a new built-in language.
 - **SG-GRND-07 Deferral and "later" are two things.** "Later" is a state; a deferral waits on one
   act for an item in any state.
 - **SG-GRND-09 Events.** What spottor sees in the spec, and named events fired by hand, each with a
   backstop. Your concern (who remembers to fire one) has the agent's answer to review in the item.
 
-## Decide now (5)
+## Decide now (4)
 
-1. **SG-RUST-07** Does spottor run a formatter before it hashes: as a filter per file type (never
-   writing files), in place on the anchored files, over the whole repository, or not at all? (new,
-   from your idea; costly, low confidence)
-2. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
+1. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
    the spec level only, or none? (costly, low confidence)
-3. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
+2. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
    `import` command? (one-way)
-4. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
+3. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
    crate's module tree (as 0.6.0), or by asking the compiler? (costly)
-5. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
+4. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
    measured? (low confidence)
 
 ## The automation session (8, led by you)

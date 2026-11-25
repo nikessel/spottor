@@ -204,15 +204,20 @@ a profile that hangs, lint groups (`select = ["E"]`), and files not in UTF-8.
 - kind: decision
 - area: RUST
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
+
+**Ruled:** D, spottor runs no formatter (nikessel, 2026-11-25). Where a file type is hashed as
+bytes, the guide recommends running a deterministic formatter before spottor, or else using a
+custom parser, or requesting a new built-in language.
 
 You ruled that a file type without a parser is hashed as bytes, which does no harm where a
 deterministic formatter runs first (SG-RUST-06). You raised (2026-11-25) that spottor could run
 that formatter itself, on the files it checks or on the whole repository.
 
-**Question:** does spottor run a formatter before it hashes, and how?
+**The question was:** does spottor run a formatter before it hashes, and how?
 
 - **A. As a filter, per file type.** The configuration names a formatter that reads a file on
   stdin and writes it formatted to stdout (`rustfmt --emit stdout`, `black -`, `prettier
