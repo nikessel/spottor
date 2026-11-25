@@ -47,21 +47,9 @@ pub struct TermArgs {}
 #[derive(Debug, clap::Args)]
 pub struct WordArgs {}
 
-/// Arguments of `show` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct ShowArgs {}
-
-/// Arguments of `render` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct RenderArgs {}
-
 /// Arguments of `linttext` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct LintTextArgs {}
-
-/// Arguments of `guide` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct GuideArgs {}
 
 /// Arguments of `active` (not built yet).
 #[derive(Debug, clap::Args)]

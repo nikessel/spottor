@@ -84,15 +84,15 @@ pub enum Command {
     /// Check every spec at or below the current directory.
     Check(check::CheckArgs),
     /// Show items, with their links both ways.
-    Show(stubs::ShowArgs),
+    Show(show::ShowArgs),
     /// Render the markdown views.
-    Render(stubs::RenderArgs),
+    Render(render::RenderArgs),
     /// Rewrite spec files in canonical form.
     Fmt(fmt::FmtArgs),
     /// Lint one text against the language.
     LintText(stubs::LintTextArgs),
     /// Print a guide.
-    Guide(stubs::GuideArgs),
+    Guide(guide::GuideArgs),
     /// Toggle activity tracking.
     Active(stubs::ActiveArgs),
     /// Totals of modes, causes and time.
@@ -125,6 +125,12 @@ pub enum CliError {
     /// Rendering failed.
     #[error(transparent)]
     Render(#[from] crate::store::canonical::CanonicalError),
+    /// The committed views could not be read.
+    #[error(transparent)]
+    View(#[from] crate::view::ViewError),
+    /// An item cannot be shown.
+    #[error(transparent)]
+    Show(#[from] crate::view::show::ShowError),
     /// Bad usage that clap cannot catch.
     #[error("{0}")]
     Usage(String),
@@ -154,10 +160,10 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Move(_) => stubs::not_built("move"),
         Command::Term(_) => stubs::not_built("term"),
         Command::Word(_) => stubs::not_built("word"),
-        Command::Show(_) => stubs::not_built("show"),
-        Command::Render(_) => stubs::not_built("render"),
+        Command::Show(a) => show::run(&env, a),
+        Command::Render(a) => render::run(&env, a),
         Command::LintText(_) => stubs::not_built("lint-text"),
-        Command::Guide(_) => stubs::not_built("guide"),
+        Command::Guide(a) => guide::run(&env, a),
         Command::Active(_) => stubs::not_built("active"),
         Command::Stats(_) => stubs::not_built("stats"),
         Command::Checkin(_) => stubs::not_built("checkin"),

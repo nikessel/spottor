@@ -1,0 +1,89 @@
+# The commands that write
+
+Every command that writes goes through one transaction: it loads the spec, makes the change in
+memory, checks it, and refuses the write if it adds an error. Each write records its date, its act,
+its mode and its author. `--dry-run` shows the diff and writes nothing. This page gives the rules
+of each such command; `spottor guide <kind>` gives the rules of each kind.
+
+## init
+
+- Set the autonomy setup first: a default mode and a ceiling. No item can be written before it.
+- Commit what `init` writes. Run `spottor render` once to keep markdown views beside the spec;
+  from then on every write keeps them in step.
+
+## new
+
+- Read `spottor guide <kind>` before writing an item of a kind; `new <kind> --help` ends with its
+  rules.
+
+## amend
+
+- Amend to reword or add to an item; the change of meaning shows in its revision, and the items
+  that cite it come back for review.
+- A rewording that changes the meaning is a new decision or a new requirement, not an amendment.
+
+## link
+
+- A link pins the revision of its target as it is now: link only what you have read.
+- A later parent holds its own reason; a citation stays within the areas the item's area may depend
+  on.
+
+## unlink
+
+- Unlink what the item no longer rests on, and say why in the rationale when the reason is not
+  obvious.
+
+## status
+
+- Move an item through its lifecycle: proposed, active, later, retired. Retire with a cause:
+  superseded by another item, deleted, answered, finished, abandoned or refuted.
+- Accept an item only when its links are reviewed and its checks pass.
+
+## review
+
+- Review an item when it comes back: read what it rests on, then record the revisions it now rests
+  on and its next review point.
+- A review that only re-pins without reading is not a review.
+
+## defer
+
+- Defer one act (decide, build, review, refine) to a point, with one sentence on why. To say an item
+  is not wanted now, move it to `later` instead.
+
+## fire
+
+- Fire a named event when what it waits for has happened; whatever waits on it comes back.
+
+## move
+
+- Move an item to another area or number; its old id keeps leading to it.
+
+## term
+
+- Define a term once, in the spec's dictionary or an area's, with its kind and inflections.
+- A changed definition brings the items that use the term back for review; deprecate a term with
+  its replacement rather than deleting it.
+
+## word
+
+- Add a plain word to the vocabulary only when it carries no meaning special to this spec; a word
+  with a special meaning is a term.
+
+## fmt
+
+- `fmt` rewrites spec files in canonical form and changes no meaning; run it after editing a file
+  by hand.
+
+## render
+
+- `render` writes the markdown views from the spec; commit them with the spec. Never edit a view by
+  hand: the next write or render overwrites it, and `check` reports it as out of step.
+
+## active
+
+- Turn activity on when a human starts working with the agent and off when they stop, so the time
+  spent at each mode can be counted.
+
+## checkin
+
+- Record a check-in after the human has gone over what was built and why, not before.

@@ -1,0 +1,49 @@
+//! `show`: items with their links both ways, revisions, writes and what comes back when.
+
+use super::super::{CliError, Env, OutputFormat};
+use crate::model::id::ItemId;
+use crate::store::load::{Outcome, load};
+use crate::view::show::show;
+
+/// Arguments of `show`.
+#[derive(Debug, clap::Args)]
+pub struct ShowArgs {
+    /// The ids to show; an old id of a moved item leads to the item.
+    #[arg(required = true, value_name = "ID")]
+    pub ids: Vec<ItemId>,
+}
+
+/// Run `show`.
+pub fn run(env: &Env, args: ShowArgs) -> Result<u8, CliError> {
+    let repo = env.repo()?;
+    let dir = env.one_spec(&repo)?;
+    let shown = repo.relative(&dir).to_owned();
+    let loaded = match load(&dir, &shown)? {
+        Outcome::Loaded(l) => l,
+        Outcome::Unreadable(_) => {
+            return Err(CliError::Usage(format!(
+                "{} cannot be read; run `spottor check` for the reasons",
+                shown.display()
+            )));
+        }
+    };
+    let mut first = true;
+    for id in &args.ids {
+        let item = show(&loaded.spec, id, env.today)?;
+        match env.format {
+            OutputFormat::Json => println!(
+                "{}",
+                serde_json::to_string(&item)
+                    .map_err(crate::view::show::ShowError::from_json(id))?
+            ),
+            OutputFormat::Human => {
+                if !first {
+                    println!();
+                }
+                print!("{}", item.to_text());
+            }
+        }
+        first = false;
+    }
+    Ok(0)
+}

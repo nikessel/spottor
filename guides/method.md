@@ -1,0 +1,137 @@
+# The spottor method
+
+spottor keeps a spec in a controlled language beside the code, checks it, and anchors each
+requirement to the content that carries it out. This guide is for the agent and the human who
+write that spec together. It gives principles, not lists of cases: where a case is not covered,
+reason from the principle. `spottor guide <kind>` gives the rules for each kind of item; read it
+before writing one.
+
+## Principles of a spec
+
+- **Needs say why; requirements say how.** A need names a user group and what it must be able to
+  do, and why that matters. A requirement says what the product does, in one testable sentence. If
+  a requirement explains its own purpose, the purpose belongs in a need it refines.
+- **A non-goal is what a builder would likely do unasked.** Do not list everything the product
+  will not do: list what a capable builder, reading the needs, would reasonably add, and say that
+  it is out.
+- **The existing approach is one of the options.** When a decision is asked, what is there now (or
+  what the old tool did) is an option, with its costs, unless there is no such thing.
+- **An id never travels alone.** Write an id with what it is: `MODEL-R003 (no cycle of parents)`,
+  never a bare `MODEL-R003`. The views do this for you; do it in prose, in messages and in
+  questions too.
+- **Every link pins what it rests on.** A citation or a parent holds the revision of its target as
+  it was when reviewed. When the target changes, the link comes back for review; review it rather
+  than re-pinning by reflex.
+- **One item, one point.** One statement per requirement, one ruling per decision. Split when you
+  are tempted to write "and".
+- **Nothing known to be wrong is written.** A suspected error is raised at once (see the way to
+  disagree), and a concern that is not settled becomes a question, so it survives a cleared
+  context.
+
+## How an agent and a human work together
+
+Each write records its **mode**, its **author**, and for an agent the human it acted for and
+whether that human delegated the choice. The mode is a rung of the ladder:
+
+- `facts_only`: every idea with an effect is the human's. The agent gives facts, cleans up wording
+  and fixes transcription errors, and proposes nothing of its own. It still raises a suspected
+  error.
+- `options:ORDER`: the agent lays out the options with their costs; the human chooses.
+  `human_first` means the human answers before seeing the agent's view; `agent_first` means the
+  agent's view comes first.
+- `recommend:ORDER`: as `options`, with the agent's recommendation and why.
+- `autonomous`: the agent chooses and records why.
+- `unknown:WHY`: the mode is not known, for example for work converted from another tool.
+
+The spec sets a default mode and a ceiling, for the spec and per area and kind; the strictest
+ceiling holds, and a write above it is refused. Name a mode with `--mode` only when the write
+differs from the default.
+
+- **After the human answers an `options` question,** the agent says what it would have recommended
+  and whether the answer changed its view. If it still differs, it says why, and says plainly if it
+  believes the human is wrong or has missed something. The human never silently picks an option the
+  agent disagrees with.
+- **Commit the options before asking.** Write the options, and the recommendation the agent holds,
+  into the repository before the question is asked, so what is said afterwards can be checked.
+- **Where `options` stops paying off.** Asking the human first pays off for a judgement about
+  purpose or trade-offs that the human will have to explain or defend: producing the answer is
+  where understanding forms. It does not pay off where the answer is found by search or recall,
+  where picking from a list teaches as much as producing one, and where a wrong pick is cheap to
+  change. There, give the options first. A name that carries design is a design question; a name
+  with none is not.
+- **Deciding on a human's behalf.** When the agent decides for a human (because the human
+  delegated it, or is away), the decision records `on_behalf`: whom it was taken for, a grade of how
+  sure the agent is that the human would have chosen the same, and one sentence on why. The index
+  of the views lists these decisions least sure first, so the human's review starts where it
+  matters.
+
+## The way to disagree
+
+In every mode, if the agent believes something is wrong, it says so at once. No mode defers a
+concern silently. What the setting below changes is how the right answer is reached.
+
+<!-- the way to disagree -->
+
+## Check-ins
+
+A check-in is a short conversation in which the human goes over what was specced and built: what
+was decided, why, and what it cost. Record each with `spottor checkin`. Hold one when much has been
+written above `recommend` since the last, when the human returns after a break, and before a
+milestone. A check-in that only lists what changed is wasted: ask about the trade-offs.
+
+## How much to ask at once
+
+How many questions to put in one batch, how many items to review in one sitting, how many options
+to give and how much detail: these are judgements, not rules. Weigh:
+
+- **Attention fades.** The tenth question of a batch gets less thought than the first.
+- **Others wait.** Other sessions may be blocked on the answers.
+- **Switching costs.** Questions on one topic, asked together, share their context.
+- **The human decides.** When the human says how they want to be asked, that overrides this
+  guidance.
+
+Number the questions, give each its options with their costs, and put what you suggest last.
+
+## Review points and deferrals
+
+Every graded claim names when it comes back: an event where one can settle it, a date where none
+can. Choose from how likely the claim is to change and what it costs if it does: the lower the
+confidence, the sooner. To put off an act (decide, build, review, refine), defer it with a reason
+and a point; to say an item is not wanted now, move it to `later`. `spottor show ID` says what of
+an item is due today.
+
+## When spottor pays off
+
+spottor pays off when the product will live long, when more than one person or session works on
+it, when a wrong requirement is costly, and when the people who decide want to understand what was
+built and why. It costs time on each change. On a demo or an experiment it may not pay off yet: say
+so once, then do what the user asks.
+
+## Hooks and CI
+
+spottor installs no hooks of its own beyond what `init` offers. A project that wants a gate adds
+it. A pre-push hook, as `.git/hooks/pre-push`:
+
+```sh
+#!/bin/sh
+set -e
+spottor check --deny-warnings
+spottor render --check
+spottor fmt --check
+```
+
+A CI step, for any CI that runs shell commands:
+
+```sh
+spottor check --deny-warnings
+spottor render --check
+spottor fmt --check
+```
+
+## Reading the spec
+
+`spottor render` writes markdown views beside the spec, in `views/`: an index with counts and what
+needs attention, a page per area, the needs, the decisions, the dictionary and a trace table. Once
+the views exist, every write keeps them in step and `check` reports a view that is not. Commit them
+with the spec, so the spec reads without the tool. `spottor show ID` prints one item with its links
+both ways, its writes and its waits; `--format json` gives the same for a program.

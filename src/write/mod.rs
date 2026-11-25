@@ -98,6 +98,9 @@ pub enum TxError {
     /// Writing failed.
     #[error(transparent)]
     Write(#[from] WriteError),
+    /// The committed views could not be read.
+    #[error(transparent)]
+    View(#[from] crate::view::ViewError),
 }
 
 /// Whether the transaction may write.
@@ -133,6 +136,8 @@ pub struct Changed {
 #[derive(Debug)]
 pub struct Checked {
     after: BTreeMap<PathBuf, Vec<u8>>,
+    /// The committed views the change brings out of step, rewritten with it.
+    views: Vec<crate::view::ViewChange>,
 }
 
 /// A write transaction in state `S`.
@@ -301,9 +306,10 @@ impl<'a> Transaction<'a, Changed> {
             return Err(TxError::Refused(new));
         }
         let after = render(&self.state.spec)?;
+        let views = crate::view::sync(&self.base.dir, &self.state.spec)?;
         Ok(Transaction {
             base: self.base,
-            state: Checked { after },
+            state: Checked { after, views },
         })
     }
 }
@@ -347,6 +353,16 @@ impl Transaction<'_, Checked> {
                     new.as_deref(),
                 )
             })
+            .chain(self.state.views.iter().map(|v| {
+                let text = |b: &Option<Vec<u8>>| {
+                    b.as_ref().map(|b| String::from_utf8_lossy(b).into_owned())
+                };
+                diff::unified(
+                    &b.shown.join(&v.path).display().to_string(),
+                    text(&v.old).as_deref(),
+                    text(&v.new).as_deref(),
+                )
+            }))
             .collect()
     }
 
@@ -356,12 +372,21 @@ impl Transaction<'_, Checked> {
         let changes = self.changes();
         let files = changes
             .iter()
-            .map(|(p, _)| self.base.shown.join(p))
+            .map(|(p, _)| p)
+            .chain(self.state.views.iter().map(|v| &v.path))
+            .map(|p| self.base.shown.join(p))
             .collect();
         if let Access::Write(_) = &self.base.access {
             for (p, bytes) in changes {
                 let path = self.base.dir.join(&p);
                 match bytes {
+                    Some(b) => atomic::write_atomic(&path, b)?,
+                    None => atomic::remove(&path)?,
+                }
+            }
+            for v in &self.state.views {
+                let path = self.base.dir.join(&v.path);
+                match &v.new {
                     Some(b) => atomic::write_atomic(&path, b)?,
                     None => atomic::remove(&path)?,
                 }

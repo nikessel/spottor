@@ -38,6 +38,7 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                     config: &config,
                 };
                 diags.extend(registry.run(&loaded.spec, &ctx));
+                diags.extend(crate::view::in_step(&loaded.spec, &dir, &shown)?);
             }
         }
         let mut leveled = config.lints.apply(diags);

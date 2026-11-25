@@ -19,6 +19,8 @@ pub enum Group {
     Anchor,
     /// Automation.
     Auto,
+    /// Views.
+    View,
     /// Checks a strict project turns on.
     Strict,
     /// Checks only the pedantic want.
@@ -35,19 +37,21 @@ impl Group {
             Group::Lang => "lang",
             Group::Anchor => "anchor",
             Group::Auto => "auto",
+            Group::View => "view",
             Group::Strict => "strict",
             Group::Pedantic => "pedantic",
         }
     }
 
     /// Every group.
-    pub const ALL: [Group; 8] = [
+    pub const ALL: [Group; 9] = [
         Group::Model,
         Group::Store,
         Group::Review,
         Group::Lang,
         Group::Anchor,
         Group::Auto,
+        Group::View,
         Group::Strict,
         Group::Pedantic,
     ];
@@ -139,6 +143,10 @@ codes! {
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
     /// A write above the ceiling of its kind and area.
     AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
+    /// A committed view that differs from what `render` would write.
+    ViewOutOfStep = ("V001", "view-out-of-step", Deny, Free, [View]);
+    /// A spec with no views directory (allowed unless a project asks for views).
+    ViewsNotRendered = ("V002", "views-not-rendered", Allow, Free, [View, Strict]);
 }
 
 impl fmt::Display for Code {
