@@ -1141,6 +1141,10 @@ merged, and overlapping periods are a conflict, or else a warning or refusal fro
 Enforcement covers writes only for now. A period records whether it ended by the toggle or by the
 timeout.
 
+**Batch 11 follow-up 2 (2026-11-25):** a run covers the specs at or below where it is run, as
+cargo does: one spec inside its directory, every spec at the root. Opening a rendered view could
+count as activity; deferred with the views (session 12, at the latest 2027-01-25).
+
 **A fact on growth (agent, 2026-11-25):** a test repository with one JSON-lines file appended
 once per commit, 1000 commits, reached 68 KB of file and 12.2 MiB of loose objects, since each
 commit stores the whole file again. After `git gc` it packed to 282 KiB, as git stores the

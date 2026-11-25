@@ -114,3 +114,16 @@ When enforced, a change at a mode other than autonomous needs the human to be ac
   good way to tell a human's read.
 - **Q3 revised:** a period records whether it was switched off explicitly or ended by the timeout.
   This is crucial.
+
+## Follow-up 2 (2026-11-25)
+
+- **Which specs a run covers works like cargo:** inside a spec's directory, only that spec; at the
+  root of the repository, every spec found below. A run covers the specs at or below where it is
+  run. The agent's reading, to confirm: inside a subdirectory of a spec (such as its `needs/`),
+  the run covers the spec that holds it, as cargo finds the manifest above it.
+- The file naming the spec being worked on stays in the git directory.
+- A check is a read, so the spec worked on and the activity rules do not hold it back (the agent's
+  reading of "writes only").
+- **Deferred:** the rendered views (`serve`, the generated pages). Noted for then: opening a view
+  could count as the human's activity, or be refused while the human is not active. Comes back
+  with the views topic (plan session 12), and at the latest on 2027-01-25, as F44.
