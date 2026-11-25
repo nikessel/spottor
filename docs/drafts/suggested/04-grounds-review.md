@@ -87,14 +87,19 @@ and produces a report.
 - kind: decision
 - area: REVIEW
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
 
+**Ruled:** B, two things (nikessel, 2026-11-25). "Later" is a state: the item is not wanted now.
+A deferral is a wait on one act (decide, build, review, refine) for an item in any state, so an
+accepted requirement whose build is put off stays accepted.
+
 You ruled that "wanted later, not now" is one of the states of the lifecycle (MODEL-D003), and
 that most items can be deferred to a date or an event (REVIEW-D001).
 
-**Question:** are a deferral and the "later" state one thing or two?
+**The question was:** are a deferral and the "later" state one thing or two?
 
 - **A. One thing.** Deferring an item moves it to "later", and the date or event that brings it
   back is held beside the state. An accepted requirement whose build is put off leaves "accepted"
@@ -124,15 +129,19 @@ review put off again and again shows).
 - kind: decision
 - area: REVIEW
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
+
+**Ruled:** B (nikessel, 2026-11-25): what spottor sees in the spec, and named events an author
+declares and fires by hand, each with a backstop.
 
 You ruled that a deferral or a review comes back at a date or on an event (REVIEW-D001), that an
 event is one concept (REVIEW-D002), and that every chain of events ends in a backstop
 (REVIEW-D003).
 
-**Question:** which events can a wait name?
+**The question was:** which events can a wait name?
 
 - **A. Only what spottor sees in the spec:** a date; an item reaches a state (accepted, answered,
   built, retired); a report is written; a grade reaches a level; an area is built (each
@@ -146,6 +155,20 @@ second user), and the backstop keeps a forgotten one from waiting for ever. C me
 refs on every run, and can be added later.
 
 **Why you:** the list fixes what a wait can name, in the files and in the guide.
+
+**Your concern** (nikessel, 2026-11-25): a hand-fired event kicks the can down the road, since
+nothing reminds the user to fire it. The agent's answer, proposals for you to review:
+
+- **The backstop bounds the cost.** Every named event already needs one (REVIEW-D003): a date by
+  which whatever waits on it comes back for review anyway. Forgetting to fire an event costs at
+  most the time until its backstop, never for ever.
+- **Each named event says how you will know.** Declaring one takes a line saying where to look
+  ("the second user opens an issue"), shown wherever the event is listed.
+- **Unfired events are shown, oldest first,** with what waits on each, in `status` and the
+  attention view. An agent working on the spec asks about them at the start of a session; how
+  often is for the automation session.
+- **An event spottor can see is better than one fired by hand.** Where a trigger becomes visible to
+  spottor (a git tag, if C is added later), the named event is replaced by it.
 
 ## SG-GRND-10. When a deferral comes back (batch 12 Q4)
 - kind: decision

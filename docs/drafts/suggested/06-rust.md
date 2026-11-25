@@ -4,15 +4,21 @@ How spottor reads Rust code: symbols, tests and lints. The plan asked whether Ru
 language or sits behind a real profile boundary, and how much of rustc's module and cfg logic to
 rebuild (0.6.0 rebuilt much of it, and it strained).
 
-## SG-RUST-01. A narrow profile boundary, one Rust profile, one text profile
+## SG-RUST-01. A profile per language: Rust ships, a user adds others
 - kind: decision
 - area: RUST
 - triage: review
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: medium
 - lock-in: costly
 
-A profile answers three questions for a file: where a named structure is (a byte range), which
+**Ruled:** spottor supports any language (nikessel, 2026-11-25, with SG-RUST-03). It ships the
+Rust profile, and the configuration chooses the profile for each set of files, with defaults by
+extension (`.rs` reads with the Rust profile). A user whose language spottor does not support can
+add a profile for it (how: SG-RUST-06). spottor may ship profiles for some common languages too.
+
+**The proposal was:** a profile answers three questions for a file: where a named structure is (a byte range), which
 structures are tests, and which lints are enforced. Two profiles ship: Rust, and text (line ranges
 and markdown headings, for any file). Other languages are later work behind the same boundary, not
 a non-goal.
@@ -53,17 +59,23 @@ spottor to read them.
 - kind: decision
 - area: RUST
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
 - findings: F28
+
+**Ruled:** B, tokens, as 0.6.0 (nikessel, 2026-11-25). Formatting, comments, doc comments and
+lint levels do not drift; the tokens in a fixed form are hashed with git's blob algorithm, so F28
+holds. For other languages, each profile says what its tokens are and what it skips (SG-RUST-01);
+a file read only as text drifts on its bytes.
 
 F28 ruled that a part of a file is hashed with git's blob algorithm over its content. Read as the
 part's bytes, a `rustfmt` run, a reworded comment or a moved blank line makes every anchor in the
 file drift. 0.6.0 hashes a symbol's tokens instead, skipping formatting, `//` comments, doc
 comments and lint levels (`allow`, `deny`, …), so none of those drift.
 
-**Question:** what change to an anchored Rust symbol counts as drift?
+**The question was:** what change to an anchored Rust symbol counts as drift?
 
 - **A. Any change to its bytes** (F28 read literally). The simplest, and the hash is the git
   object of the bytes; formatting and comments all drift.
@@ -104,3 +116,39 @@ A test enforcer is a function with an attribute whose last segment is `test` (`#
 `#[tokio::test]`); doctests do not count. A lint enforcer `lint:NAME` must be set to deny or forbid
 in the manifest's `[lints]`; a test that runs only under a feature is reported with the feature.
 Kept from 0.6.0.
+
+## SG-RUST-06. How a user adds a language
+- kind: decision
+- area: RUST
+- triage: decide
+- risk: medium
+- confidence: low
+- lock-in: costly
+
+You ruled that spottor supports any language: Rust ships, `.rs` files read with it by default, and
+a user can add a profile for a language spottor does not support (SG-RUST-01). A profile says where
+each named structure is, which structures are tests, which lints are enforced, and which tokens
+count for drift (SG-RUST-03). The Rust profile parses with syn (SG-RUST-04).
+
+**Question:** how does a user add a profile for a language?
+
+- **A. A tree-sitter grammar and a query file,** named in the configuration. The queries say which
+  nodes are named structures, which are tests and which are comments. Editors (Neovim, Helix) and
+  GitHub's code navigation work this way, and grammars exist for most languages. Common languages
+  could ship this way at little cost. The cost: a C dependency, and a grammar a user adds is a
+  compiled library spottor loads at run time (or WebAssembly, a heavier runtime).
+- **B. A program spottor runs,** in any language, answering a small JSON protocol: a file in;
+  structures, tests and token text out. It needs no compiled plugin and can reuse the language's
+  own parser. The cost: a protocol to version and keep stable, and a process to start (one per run,
+  results cached by blob hash).
+- **C. Only inside spottor:** languages are added to spottor itself, by contribution. Nothing to
+  promise, but a user waits for a release, and until then reads their files as text (line ranges
+  and headings).
+- **D. A for common languages that ship, B for the rest.** Two mechanisms.
+
+**Suggested:** B. It adds no compiled plugins, and a language's own parser knows its tests and
+lints better than a generic grammar. Which common languages ship, and whether they are built on
+tree-sitter inside spottor, can be settled once one is wanted.
+
+**Why you:** the protocol or the query format becomes a public promise to every user who writes a
+profile.

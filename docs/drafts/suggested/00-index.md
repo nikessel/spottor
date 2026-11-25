@@ -2,7 +2,7 @@
 
 A quick pass over everything the spec still needs, written by the agent on 2026-11-25 with little
 research, as a draft and not as spec items (change of plan, "again", in `old-tool-findings.md`).
-98 suggestions in 16 files. Read this page first: it says which ones need you.
+99 suggestions in 16 files. Read this page first: it says which ones need you.
 
 ## What is decided and what is not
 
@@ -24,7 +24,7 @@ the agent is that you would have chosen this; low means "ask") and **lock-in** (
 once released or once cited; `costly`: a format or code rewrite; `cheap`: a setting or policy).
 Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
 
-## Decided by you (2)
+## Decided by you (6)
 
 - **SG-IDEN-02 Ids that collide across branches.** The main branch (by default the repository's
   default branch: `main`, else `master`) is the source of truth; ids made elsewhere are provisional
@@ -32,22 +32,27 @@ Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
   does not catch it. The agent added details to review: git already reports the common case as a
   conflict, and `origin/HEAD` is read first.
 - **SG-STOR-01 The file format.** JSON, one file per item.
+- **SG-RUST-03 Drift on a Rust symbol.** A change to its tokens, as 0.6.0: formatting, comments,
+  doc comments and lint levels do not drift.
+- **SG-RUST-01 Any language.** Rust ships; the configuration picks the profile per set of files
+  (`.rs` reads as Rust by default); a user can add a profile for another language (how: SG-RUST-06).
+- **SG-GRND-07 Deferral and "later" are two things.** "Later" is a state; a deferral waits on one
+  act for an item in any state.
+- **SG-GRND-09 Events.** What spottor sees in the spec, and named events fired by hand, each with a
+  backstop. Your concern (who remembers to fire one) has the agent's answer to review in the item.
 
-## Decide now (7)
+## Decide now (5)
 
-1. **SG-RUST-03** What change to an anchored Rust symbol counts as drift: any byte, its tokens (as
-   0.6.0), or its tokens and doc comments? (amends F28; costly, low confidence)
+1. **SG-RUST-06** How a user adds a language: a tree-sitter grammar and queries, a program speaking
+   a JSON protocol, only inside spottor, or tree-sitter for shipped languages and a program for the
+   rest? (new, from your ruling on SG-RUST-01; costly, low confidence)
 2. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
    the spec level only, or none? (costly, low confidence)
-3. **SG-GRND-07** Are a deferral and the "later" state one thing or two? (batch 12 Q1; costly, low
-   confidence)
-4. **SG-GRND-09** Which events can a wait name: only what spottor sees in the spec, also named
-   events fired by hand, or also git events? (batch 12 Q3; costly, low confidence)
-5. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
+3. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
    `import` command? (one-way)
-6. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
+4. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
    crate's module tree (as 0.6.0), or by asking the compiler? (costly)
-7. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
+5. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
    measured? (low confidence)
 
 ## The automation session (8, led by you)
@@ -58,7 +63,7 @@ who wrote it), SG-AUTO-03 (the setup, first and over time), SG-AUTO-04 (the agen
 graded), SG-AUTO-05 (risk, nested), SG-AUTO-06 (autonomy against cost), SG-AUTO-07 (disagreement
 and check-ins).
 
-## Quick review (36)
+## Quick review (35)
 
 Worth a closer look, in this order:
 
@@ -69,7 +74,6 @@ Worth a closer look, in this order:
 4. **SG-CLI-01 The commands:** about twenty, down from forty; what merges and what goes.
 5. **SG-CLI-04 Lint levels in the configuration** (F42), as Cargo's `[lints]`.
 6. **SG-STOR-02 The layout of a spec.**
-7. **SG-RUST-01 A narrow profile boundary:** Rust and plain text.
 
 The rest, by file: areas (01), language (03), grounds and deferral (04), content (05), identity
 (08), storage (09), CLI (10), views (11), verification (12), bootstrapping (13), guidance (15),
