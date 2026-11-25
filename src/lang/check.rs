@@ -116,15 +116,24 @@ fn diagnostic(f: Finding, field: &str, subject: Subject, path: &Path) -> Diagnos
     d
 }
 
-/// The registered pass: read the vocabulary the configuration names, then check.
+/// The registered pass: read the vocabulary the configuration names, then check. A vocabulary
+/// that does not read holds back only the words it would have known: every other check runs.
 pub fn check(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     match vocab::load(ctx.config) {
         Ok(v) => check_with(spec, ctx.spec_dir, v.as_ref()),
-        Err(e) => vec![
-            Diagnostic::new(Code::VocabularyUnreadable, Subject::Spec, e.to_string()).help(
-                "fix the file, or the `[spec] vocabulary` path in spottor.toml; no word is checked until then",
-            ),
-        ],
+        Err(e) => {
+            let mut out = vec![
+                Diagnostic::new(Code::VocabularyUnreadable, Subject::Spec, e.to_string()).help(
+                    "fix the file, or the `[spec] vocabulary` path in spottor.toml; unknown words are not reported until then",
+                ),
+            ];
+            out.extend(
+                check_with(spec, ctx.spec_dir, None)
+                    .into_iter()
+                    .filter(|d| d.code != Code::UnknownWord),
+            );
+            out
+        }
     }
 }
 

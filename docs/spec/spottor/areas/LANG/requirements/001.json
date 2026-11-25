@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.",
@@ -96,6 +122,10 @@
       {
         "selector": "src/lang/lexicon.rs::<Lexicon<'a>>::new",
         "hash": "df195b38729e0343b2313d81bf0b9a86e09ed4a8"
+      },
+      {
+        "selector": "src/lang/check.rs::check",
+        "hash": "4295754d253e33432a4d748cdba8f07da2ae4a31"
       }
     ],
     "enforcer": [
@@ -123,6 +153,11 @@
         "class": "test",
         "selector": "src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word",
         "hash": "8c1659f7babed9600400a5c3fd4a7558cc36dc6d"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words",
+        "hash": "223e4d0911c42fa337f620dfcad331c81dc5275c"
       }
     ]
   },

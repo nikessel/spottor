@@ -23,14 +23,14 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D002](../areas/LANG.md#lang-d002) A dictionary and a vocabulary; [LANG-D009](../areas/LANG.md#lang-d009) English only
 - **Terms:** `dictionary`, `spottor`, `statement`, `vocabulary`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::unknown`, `src/lang/lexicon.rs::&lt;Lexicon&lt;'a&gt;&gt;::new`
-- **Enforced in:** test: `tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error`, test: `tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words`, test: `tests/lang.rs::an_unreadable_vocabulary_is_an_error`, test: `src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words`, test: `src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word`
+- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::unknown`, `src/lang/lexicon.rs::&lt;Lexicon&lt;'a&gt;&gt;::new`, `src/lang/check.rs::check`
+- **Enforced in:** test: `tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error`, test: `tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words`, test: `tests/lang.rs::an_unreadable_vocabulary_is_an_error`, test: `src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words`, test: `src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word`, test: `tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words`
 - **Code mode:** autonomous
 
 ### <a id="lang-r002"></a>LANG-R002 A limit on length

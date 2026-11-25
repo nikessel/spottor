@@ -392,6 +392,18 @@ fn an_unreadable_vocabulary_is_an_error() {
     assert_eq!(lang_codes(&f), vec![Code::VocabularyUnreadable]);
 }
 
+#[test]
+fn an_unreadable_vocabulary_holds_back_only_unknown_words() {
+    let (mut f, need) = base();
+    requirement(&mut f, need, "fixture SHALL do what it can with zorblat.");
+    vocabulary(&f, &[]);
+    fs::write(f.root().join("words.json"), "{\"words\": 3}").unwrap();
+    assert_eq!(
+        lang_codes(&f),
+        vec![Code::VocabularyUnreadable, Code::ModalWord]
+    );
+}
+
 // The binary.
 
 fn spottor(dir: &Path, args: &[&str]) -> Output {
