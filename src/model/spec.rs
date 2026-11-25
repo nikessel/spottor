@@ -1,0 +1,245 @@
+//! A whole spec in memory: its setup, its items by kind, its areas and what has retired.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use jiff::civil::Date;
+use serde::{Deserialize, Serialize};
+
+use super::ItemKind;
+use super::dictionary::Dictionary;
+use super::grade::Assessment;
+use super::id::{
+    AreaCode, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId, Number, QuestionId, ReportId,
+    RequirementId, SpikeId,
+};
+use super::kinds::{Assumption, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question, Report, Requirement, Spike};
+use super::revision::Revision;
+use super::setup::{Area, SpecFile};
+
+/// An area with the files beside its `area.json`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AreaEntry {
+    /// `area.json`.
+    pub area: Area,
+    /// The area's own terms.
+    pub dictionary: Dictionary,
+    /// Its loose findings (markdown, no ids).
+    pub findings: Option<String>,
+}
+
+/// What became of an id that no longer names an item.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Fate {
+    /// The item moved to this id.
+    MovedTo(ItemId),
+    /// The item was erased; the id is never given again.
+    Erased,
+}
+
+/// A tombstone: an id kept so it leads somewhere and is never given out again.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Tombstone {
+    /// Since when.
+    pub since: Date,
+    /// What became of it.
+    pub fate: Fate,
+}
+
+/// A whole spec.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Spec {
+    /// `spec.json`.
+    pub file: SpecFile,
+    /// Spec-wide terms.
+    pub dictionary: Dictionary,
+    /// Spec-wide findings.
+    pub findings: Option<String>,
+    /// Needs.
+    pub needs: BTreeMap<NeedId, Need>,
+    /// Non-goals.
+    pub non_goals: BTreeMap<NonGoalId, NonGoal>,
+    /// User groups.
+    pub groups: BTreeMap<GroupId, Group>,
+    /// Dimensions.
+    pub dimensions: BTreeMap<DimensionId, Dimension>,
+    /// Reports, spec-wide and per area.
+    pub reports: BTreeMap<ReportId, Report>,
+    /// Areas by code.
+    pub areas: BTreeMap<AreaCode, AreaEntry>,
+    /// Requirements.
+    pub requirements: BTreeMap<RequirementId, Requirement>,
+    /// Decisions.
+    pub decisions: BTreeMap<DecisionId, Decision>,
+    /// Questions.
+    pub questions: BTreeMap<QuestionId, Question>,
+    /// Assumptions.
+    pub assumptions: BTreeMap<AssumptionId, Assumption>,
+    /// Spikes.
+    pub spikes: BTreeMap<SpikeId, Spike>,
+    /// Ids that no longer name an item.
+    pub tombstones: BTreeMap<ItemId, Tombstone>,
+    /// Ids whose file exists but could not be read; never given out again while it exists.
+    pub unreadable: BTreeSet<ItemId>,
+}
+
+/// A borrowed item of any kind.
+#[derive(Debug, Clone, Copy)]
+pub enum ItemRef<'a> {
+    /// A need.
+    Need(&'a Need),
+    /// A non-goal.
+    NonGoal(&'a NonGoal),
+    /// A group.
+    Group(&'a Group),
+    /// A dimension.
+    Dimension(&'a Dimension),
+    /// A report.
+    Report(&'a Report),
+    /// A requirement.
+    Requirement(&'a Requirement),
+    /// A decision.
+    Decision(&'a Decision),
+    /// A question.
+    Question(&'a Question),
+    /// An assumption.
+    Assumption(&'a Assumption),
+    /// A spike.
+    Spike(&'a Spike),
+}
+
+impl<'a> ItemRef<'a> {
+    fn item(self) -> &'a dyn Item {
+        match self {
+            ItemRef::Need(i) => i,
+            ItemRef::NonGoal(i) => i,
+            ItemRef::Group(i) => i,
+            ItemRef::Dimension(i) => i,
+            ItemRef::Report(i) => i,
+            ItemRef::Requirement(i) => i,
+            ItemRef::Decision(i) => i,
+            ItemRef::Question(i) => i,
+            ItemRef::Assumption(i) => i,
+            ItemRef::Spike(i) => i,
+        }
+    }
+
+    /// Shared parts.
+    pub fn core(self) -> &'a Core {
+        self.item().core()
+    }
+
+    /// The revision.
+    pub fn revision(self) -> Revision {
+        self.item().revision()
+    }
+
+    /// The grade, for graded kinds.
+    pub fn assessment(self) -> Option<Assessment> {
+        self.item().assessment()
+    }
+
+    /// Outgoing links with their pinned revisions.
+    pub fn links(self) -> Vec<(ItemId, Revision)> {
+        self.item().links()
+    }
+}
+
+impl Spec {
+    /// An empty spec with this setup.
+    pub fn new(file: SpecFile) -> Spec {
+        Spec {
+            file,
+            dictionary: Dictionary::new(),
+            findings: None,
+            needs: BTreeMap::new(),
+            non_goals: BTreeMap::new(),
+            groups: BTreeMap::new(),
+            dimensions: BTreeMap::new(),
+            reports: BTreeMap::new(),
+            areas: BTreeMap::new(),
+            requirements: BTreeMap::new(),
+            decisions: BTreeMap::new(),
+            questions: BTreeMap::new(),
+            assumptions: BTreeMap::new(),
+            spikes: BTreeMap::new(),
+            tombstones: BTreeMap::new(),
+            unreadable: BTreeSet::new(),
+        }
+    }
+
+    /// The item with this id, live or retired.
+    pub fn item(&self, id: &ItemId) -> Option<ItemRef<'_>> {
+        match id {
+            ItemId::Need(i) => self.needs.get(i).map(ItemRef::Need),
+            ItemId::NonGoal(i) => self.non_goals.get(i).map(ItemRef::NonGoal),
+            ItemId::Group(i) => self.groups.get(i).map(ItemRef::Group),
+            ItemId::Dimension(i) => self.dimensions.get(i).map(ItemRef::Dimension),
+            ItemId::Report(i) => self.reports.get(i).map(ItemRef::Report),
+            ItemId::Requirement(i) => self.requirements.get(i).map(ItemRef::Requirement),
+            ItemId::Decision(i) => self.decisions.get(i).map(ItemRef::Decision),
+            ItemId::Question(i) => self.questions.get(i).map(ItemRef::Question),
+            ItemId::Assumption(i) => self.assumptions.get(i).map(ItemRef::Assumption),
+            ItemId::Spike(i) => self.spikes.get(i).map(ItemRef::Spike),
+        }
+    }
+
+    /// The shared parts of an item, to change.
+    pub fn core_mut(&mut self, id: &ItemId) -> Option<&mut Core> {
+        fn c<T: Item>(t: &mut T) -> &mut Core {
+            t.core_mut()
+        }
+        match id {
+            ItemId::Need(i) => self.needs.get_mut(i).map(c),
+            ItemId::NonGoal(i) => self.non_goals.get_mut(i).map(c),
+            ItemId::Group(i) => self.groups.get_mut(i).map(c),
+            ItemId::Dimension(i) => self.dimensions.get_mut(i).map(c),
+            ItemId::Report(i) => self.reports.get_mut(i).map(c),
+            ItemId::Requirement(i) => self.requirements.get_mut(i).map(c),
+            ItemId::Decision(i) => self.decisions.get_mut(i).map(c),
+            ItemId::Question(i) => self.questions.get_mut(i).map(c),
+            ItemId::Assumption(i) => self.assumptions.get_mut(i).map(c),
+            ItemId::Spike(i) => self.spikes.get_mut(i).map(c),
+        }
+    }
+
+    /// Every item with its id.
+    pub fn items(&self) -> impl Iterator<Item = (ItemId, ItemRef<'_>)> {
+        fn each<'a, K: Clone + Into<ItemId>, V>(
+            m: &'a BTreeMap<K, V>,
+            f: fn(&'a V) -> ItemRef<'a>,
+        ) -> impl Iterator<Item = (ItemId, ItemRef<'a>)> {
+            m.iter().map(move |(k, v)| (k.clone().into(), f(v)))
+        }
+        each(&self.needs, ItemRef::Need)
+            .chain(each(&self.non_goals, ItemRef::NonGoal))
+            .chain(each(&self.groups, ItemRef::Group))
+            .chain(each(&self.dimensions, ItemRef::Dimension))
+            .chain(each(&self.reports, ItemRef::Report))
+            .chain(each(&self.requirements, ItemRef::Requirement))
+            .chain(each(&self.decisions, ItemRef::Decision))
+            .chain(each(&self.questions, ItemRef::Question))
+            .chain(each(&self.assumptions, ItemRef::Assumption))
+            .chain(each(&self.spikes, ItemRef::Spike))
+    }
+
+    /// The next number for a kind (in an area for area kinds): the highest ever given, plus one.
+    ///
+    /// Counts live and retired items, tombstones (moved and erased ids) and unreadable files.
+    pub fn next_number(&self, kind: ItemKind, area: Option<&AreaCode>) -> Number {
+        let given = self
+            .items()
+            .map(|(id, _)| id)
+            .chain(self.tombstones.keys().cloned())
+            .chain(self.tombstones.values().filter_map(|t| match &t.fate {
+                Fate::MovedTo(to) => Some(to.clone()),
+                Fate::Erased => None,
+            }))
+            .chain(self.unreadable.iter().cloned())
+            .filter(|id| id.kind() == kind && id.area() == area)
+            .map(|id| id.number())
+            .max();
+        given.map_or(Number::FIRST, Number::next)
+    }
+}

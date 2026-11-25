@@ -1,0 +1,539 @@
+//! One type per kind of item. Shared parts live in [`Core`], flattened into each kind's file.
+
+use std::collections::BTreeMap;
+use std::fmt;
+
+use jiff::civil::Date;
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde_json::{Value, json};
+
+use super::grade::{Assessment, Grade};
+use super::history::{Mode, WriteRecord};
+use super::id::{GroupId, ItemId, QuestionId, ReportId};
+use super::lifecycle::Lifecycle;
+use super::link::{Citations, GroupLink, Parents};
+use super::point::{Deferral, Point};
+use super::revision::Revision;
+
+/// The parts every kind holds: title, lifecycle, rationale, deferrals and the write history.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Core {
+    /// A short title (not part of the revision).
+    pub title: String,
+    /// The lifecycle state.
+    pub status: Lifecycle,
+    /// Why, in prose (not part of the revision).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rationale: Vec<String>,
+    /// Acts of this item put off to a point.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub deferrals: Vec<Deferral>,
+    /// Every write to the item, oldest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub writes: Vec<WriteRecord>,
+}
+
+impl Core {
+    /// A new proposed item with no history yet.
+    pub fn proposed(title: String, today: Date) -> Core {
+        Core { title, status: Lifecycle::Proposed { since: today }, rationale: Vec::new(), deferrals: Vec::new(), writes: Vec::new() }
+    }
+}
+
+/// How much a mistake costs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, clap::ValueEnum)]
+#[serde(rename_all = "snake_case")]
+pub enum Risk {
+    /// Low.
+    Low,
+    /// Medium.
+    Medium,
+    /// High.
+    High,
+    /// Critical.
+    Critical,
+}
+
+/// How hard a choice is to undo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, clap::ValueEnum)]
+#[serde(rename_all = "snake_case")]
+pub enum LockIn {
+    /// A setting or policy.
+    Cheap,
+    /// A format or code rewrite.
+    Costly,
+    /// Public once released or cited.
+    OneWay,
+}
+
+/// Behaviour shared by every kind with an id.
+pub trait Item {
+    /// The shared parts.
+    fn core(&self) -> &Core;
+    /// The shared parts, to change.
+    fn core_mut(&mut self) -> &mut Core;
+    /// The meaning-bearing fields, hashed into the revision.
+    fn meaning(&self) -> Value;
+    /// The item's grade, for graded kinds.
+    fn assessment(&self) -> Option<Assessment> {
+        None
+    }
+    /// Every item this one links to, with the revision pinned (term links excluded).
+    fn links(&self) -> Vec<(ItemId, Revision)> {
+        Vec::new()
+    }
+    /// The revision: a short hash of [`Item::meaning`].
+    fn revision(&self) -> Revision {
+        Revision::of(&self.meaning())
+    }
+}
+
+macro_rules! core_access {
+    () => {
+        fn core(&self) -> &Core {
+            &self.core
+        }
+        fn core_mut(&mut self) -> &mut Core {
+            &mut self.core
+        }
+    };
+}
+
+fn cited(c: &Citations) -> Vec<(ItemId, Revision)> {
+    c.items().map(|(id, p)| (id, p.revision.clone())).collect()
+}
+
+/// A need: what a user group needs, spec-wide.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Need {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The statement.
+    pub statement: String,
+    /// The groups served, each link graded.
+    pub serves: BTreeMap<GroupId, GroupLink>,
+}
+
+impl Item for Need {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "statement": self.statement })
+    }
+    fn links(&self) -> Vec<(ItemId, Revision)> {
+        self.serves.iter().map(|(g, l)| (ItemId::Group(*g), l.revision.clone())).collect()
+    }
+}
+
+/// A non-goal: what the product will not do.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NonGoal {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The statement.
+    pub statement: String,
+}
+
+impl Item for NonGoal {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "statement": self.statement })
+    }
+}
+
+/// A user group.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Group {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// Who the group is.
+    pub description: String,
+}
+
+impl Item for Group {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "description": self.description })
+    }
+}
+
+/// What kind of condition a dimension is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DimensionKind {
+    /// It changes how well the system works.
+    Load,
+    /// A part of the system fails.
+    Fault,
+}
+
+/// A dimension: a condition the product runs under, with its degrees.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Dimension {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// Load or fault.
+    pub kind: DimensionKind,
+    /// What it means.
+    pub meaning: String,
+    /// Its degrees, mildest first.
+    pub degrees: Vec<String>,
+}
+
+impl Item for Dimension {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "kind": self.kind, "meaning": self.meaning, "degrees": self.degrees })
+    }
+}
+
+/// A report: a markdown file with this sidecar.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Report {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The markdown file, beside the sidecar.
+    pub file: String,
+    /// How sure its findings are.
+    pub grade: Grade,
+    /// The hash of the markdown when last reviewed.
+    pub content: Revision,
+}
+
+impl Item for Report {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "content": self.content, "grade": self.grade.assessment })
+    }
+    fn assessment(&self) -> Option<Assessment> {
+        Some(self.grade.assessment)
+    }
+}
+
+/// How a requirement is enforced, strongest first. Each weaker class says why a stronger cannot.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Enforcer {
+    /// By the type system or the build.
+    Construction,
+    /// By static analysis.
+    Analysis {
+        /// Why construction cannot.
+        why_not_stronger: String,
+    },
+    /// By a test.
+    Test {
+        /// Why construction or analysis cannot.
+        why_not_stronger: String,
+    },
+    /// By a person reading.
+    Inspection {
+        /// Why no stronger class can.
+        why_not_stronger: String,
+    },
+}
+
+/// A selector naming content (the content area defines its grammar).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Selector(pub String);
+
+impl fmt::Display for Selector {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// A hash of anchored content, as reviewed: lower-case hex.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ContentHash(String);
+
+/// Why a text is not a content hash.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("`{0}` is not a content hash: lower-case hex digits, 12 to 64 of them")]
+pub struct ContentHashError(String);
+
+impl ContentHash {
+    /// Parse a hash.
+    pub fn parse(s: &str) -> Result<ContentHash, ContentHashError> {
+        let ok = (12..=64).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
+        if ok { Ok(ContentHash(s.to_owned())) } else { Err(ContentHashError(s.to_owned())) }
+    }
+}
+
+impl Serialize for ContentHash {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(&self.0)
+    }
+}
+
+impl<'de> Deserialize<'de> for ContentHash {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let s = String::deserialize(d)?;
+        ContentHash::parse(&s).map_err(serde::de::Error::custom)
+    }
+}
+
+/// An anchor: a selector and the hash of what it selected when reviewed.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Anchor {
+    /// What it selects.
+    pub selector: Selector,
+    /// The reviewed hash.
+    pub hash: ContentHash,
+}
+
+/// The anchors of a requirement: where it is implemented, and where it is enforced.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Anchors {
+    /// Implementation anchors.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub implementation: Vec<Anchor>,
+    /// Enforcer anchors (tests, lints).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub enforcer: Vec<Anchor>,
+}
+
+impl Anchors {
+    /// Whether there is no anchor.
+    pub fn is_empty(&self) -> bool {
+        self.implementation.is_empty() && self.enforcer.is_empty()
+    }
+}
+
+/// A requirement, always in an area.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Requirement {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The statement.
+    pub statement: String,
+    /// What it refines.
+    pub parents: Parents,
+    /// What a mistake costs, relative to the area.
+    pub risk: Risk,
+    /// How hard it is to undo.
+    pub lock_in: LockIn,
+    /// How it is enforced.
+    pub enforcers: Vec<Enforcer>,
+    /// Where it lives in the content.
+    #[serde(default, skip_serializing_if = "Anchors::is_empty")]
+    pub anchors: Anchors,
+    /// What it rests on.
+    #[serde(default, skip_serializing_if = "Citations::is_empty")]
+    pub cites: Citations,
+    /// The mode its code was written at.
+    pub code_mode: Mode,
+}
+
+impl Item for Requirement {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "statement": self.statement, "enforcers": self.enforcers })
+    }
+    fn links(&self) -> Vec<(ItemId, Revision)> {
+        let mut out: Vec<_> = self.parents.pins().map(|(p, pin)| (ItemId::from(p.clone()), pin.revision.clone())).collect();
+        out.extend(cited(&self.cites));
+        out
+    }
+}
+
+/// A key naming an option of a decision or question: lower-case words joined by `-`.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct OptionKey(pub String);
+
+/// The chosen option of a decision.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Chosen {
+    /// Its key.
+    pub key: OptionKey,
+    /// What it is.
+    pub summary: String,
+    /// Why it was chosen.
+    pub because: String,
+}
+
+/// A rejected option of a decision.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Rejected {
+    /// What it is.
+    pub summary: String,
+    /// Why it was rejected.
+    pub because: String,
+}
+
+/// The claim that the human would have chosen this, when the agent decided for them.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OnBehalf {
+    /// The human it was taken for.
+    pub of: String,
+    /// How sure the agent is that the human would have chosen this.
+    pub grade: Grade,
+    /// One sentence on why.
+    pub why: String,
+}
+
+/// A decision.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Decision {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The ruling, one sentence.
+    pub ruling: String,
+    /// The chosen option.
+    pub chosen: Chosen,
+    /// The rejected options, each with why.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub rejected: BTreeMap<OptionKey, Rejected>,
+    /// How hard it is to undo.
+    pub lock_in: LockIn,
+    /// What it rests on.
+    #[serde(default, skip_serializing_if = "Citations::is_empty")]
+    pub grounds: Citations,
+    /// Context, in prose.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub context: Vec<String>,
+    /// The question it answers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answers: Option<QuestionId>,
+    /// Set when the agent decided for a human.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub on_behalf: Option<OnBehalf>,
+}
+
+impl Item for Decision {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "ruling": self.ruling, "chosen": self.chosen.key })
+    }
+    fn links(&self) -> Vec<(ItemId, Revision)> {
+        cited(&self.grounds)
+    }
+}
+
+/// An option of a question.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QuestionOption {
+    /// What it is, with what it costs.
+    pub summary: String,
+}
+
+/// A question's answer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Answer {
+    /// Answered by a decision.
+    Decision(super::id::DecisionId),
+    /// Answered in words.
+    Text(String),
+}
+
+/// A question: open until answered.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Question {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The question.
+    pub question: String,
+    /// Its options.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub options: BTreeMap<OptionKey, QuestionOption>,
+    /// The answer, once given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answer: Option<Answer>,
+}
+
+impl Item for Question {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "question": self.question, "answer": self.answer })
+    }
+}
+
+/// Whether an assumption held up.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Verdict {
+    /// Not settled.
+    #[default]
+    Open,
+    /// Shown true.
+    Confirmed {
+        /// When.
+        on: Date,
+    },
+    /// Shown false.
+    Refuted {
+        /// When.
+        on: Date,
+    },
+}
+
+impl Verdict {
+    fn is_open(&self) -> bool {
+        matches!(self, Verdict::Open)
+    }
+}
+
+/// An assumption: a graded claim about the world.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Assumption {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// The claim.
+    pub statement: String,
+    /// How sure.
+    pub grade: Grade,
+    /// What would show it wrong.
+    pub signpost: String,
+    /// Whether it held up.
+    #[serde(default, skip_serializing_if = "Verdict::is_open")]
+    pub verdict: Verdict,
+}
+
+impl Item for Assumption {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "statement": self.statement, "grade": self.grade.assessment, "verdict": self.verdict })
+    }
+    fn assessment(&self) -> Option<Assessment> {
+        Some(self.grade.assessment)
+    }
+}
+
+/// A spike: time-boxed work that ends at a point and yields a report.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Spike {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// What it aims to learn.
+    pub aim: String,
+    /// The point that ends it.
+    pub ends: Point,
+    /// The report it produced.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub report: Option<ReportId>,
+}
+
+impl Item for Spike {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "aim": self.aim })
+    }
+}
