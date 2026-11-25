@@ -6,7 +6,8 @@ research, as a draft and not as spec items (change of plan, "again", in `old-too
 
 ## How each suggestion is marked
 
-- **triage:** `decide` (your call, the ones below), `review` (read the one-liner, strike or amend
+- **triage:** `decide` (your call, the ones below), `session` (settled in the automation session
+  you lead), `review` (read the one-liner, strike or amend
   what reads wrong), `later` (deferred, with what brings it back), `auto` (follows from a ruling
   already made; the agent writes it).
 - **risk:** what a mistake costs, relative to spottor (F6).

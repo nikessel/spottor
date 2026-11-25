@@ -35,7 +35,7 @@ Dimensions (conditions) get no area of their own: see SG-COND-01.
 ## SG-AREA-02. Automation is an area of its own
 - kind: area
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: medium
 - confidence: low
 - lock-in: cheap

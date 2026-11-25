@@ -8,7 +8,7 @@ already ruled is in F1, F3 to F8, F45 to F47 and batch 11.
 ## SG-AUTO-01. The rungs of the ladder
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: high
 - confidence: very low
 - lock-in: costly
@@ -21,7 +21,7 @@ point where `options` stops paying off (F25) is a rung, a setting or guidance.
 ## SG-AUTO-02. What carries a mode, and who wrote it
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: high
 - confidence: very low
 - lock-in: costly
@@ -35,7 +35,7 @@ mode; and how code carries its mode (per anchor, per requirement).
 ## SG-AUTO-03. The autonomy setup, first and over time
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: high
 - confidence: very low
 - lock-in: cheap
@@ -48,7 +48,7 @@ not allow) and how `init` leads with it.
 ## SG-AUTO-04. The agent's own choices, graded
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: medium
 - confidence: very low
 - lock-in: cheap
@@ -61,7 +61,7 @@ least sure choices are listed for review.
 ## SG-AUTO-05. Risk, nested
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: medium
 - confidence: very low
 - lock-in: cheap
@@ -73,7 +73,7 @@ often review points come, how strict the checks are.
 ## SG-AUTO-06. Autonomy against what it later costs
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: medium
 - confidence: very low
 - lock-in: costly
@@ -86,7 +86,7 @@ retirements and their causes tied to the mode an item was written at, time from 
 ## SG-AUTO-07. Disagreement and check-ins
 - kind: question
 - area: AUTO
-- triage: decide
+- triage: session
 - risk: low
 - confidence: very low
 - lock-in: cheap
