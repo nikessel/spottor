@@ -1127,6 +1127,13 @@ large part of the human-led day.
   is fine: they get a worse estimate. spottor gives what help it can, such as refusing writes at a
   mode other than autonomous while no one is active.
 
+**Batch 11 (2026-11-25):** the log is part of the spec, one file appended to unless that proves a
+problem. Active is one global state; a period is a time window and nothing else, and what it was
+spent on is inferred from git history. A configurable timeout, 30 minutes by default, may be
+turned off; toggling on while active resets it. Thinking counts as active, and an explicit toggle
+off is better than the timeout. Reads and writes done with a human are warned about or refused
+while the human is not active, by configuration.
+
 **A fact on growth (agent, 2026-11-25):** a test repository with one JSON-lines file appended
 once per commit, 1000 commits, reached 68 KB of file and 12.2 MiB of loose objects, since each
 commit stores the whole file again. After `git gc` it packed to 282 KiB, as git stores the

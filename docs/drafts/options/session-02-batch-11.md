@@ -74,3 +74,24 @@ When enforced, a change at a mode other than autonomous needs the human to be ac
 - **C. Everything but the toggle,** when no one is active.
 
 **Recommendation:** B. `ack` and `review` are exactly the records that claim a human was there.
+
+## Answers (2026-11-25)
+
+- **Q1:** the log is part of the spec, in its git history. One file appended to is the clean way,
+  and is kept unless it proves to be a problem; if it does, the agent finds another layout.
+- **Q2:** active is one global state for the human. A period does not say what it was spent on;
+  that is inferred from git history, from what was written during it.
+- **Q3:** a period is only a time window: active or not. Who it was may be added later. What it was
+  spent on and how it was measured are wanted, but cannot be had automatically, and asking for them
+  would add churn.
+- **Q4:** a configurable timeout, 30 minutes by default (a dictation over half an hour is rare),
+  and it may be turned off. Toggling on while already active resets the timer; that is how a
+  period is extended. The guidance says that thinking counts as active (looking at the spec,
+  thinking without saying anything), and that toggling off explicitly is always better than
+  waiting for the timeout.
+- **Q5:** reads and writes alike: reading is as much an activity as writing. Anything the tool
+  does, or says is done, with a human's cooperation is warned about or refused while that human
+  is not active; warn or refuse is configuration.
+- **Against the recommendations:** Q1 differs (one file, not one per period); Q2 is close to C in
+  effect (no overlap), but global, not per spec; Q3 drops C; Q4 replaces cut-and-flag with a timer
+  that a toggle resets; Q5 goes past B to reads.
