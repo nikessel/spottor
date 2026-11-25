@@ -807,6 +807,9 @@ assumption, an active report, a need's link to a group); choices, definitions an
 The likelihood is optional at high confidence and above. There is no "not graded yet": knowing
 nothing is very low. A lowered grade brings what cites it back for review; a raised one does not,
 and "a grade rises to a level" is an event an item may wait on (F40).
+A grade counts as lowered when either measure falls, a likelihood set to none included: better a
+few false positives than a missed review. How a wait on a rising grade is kept from being
+forgotten is asked in batch 7 (Q6, Q7).
 
 ## F35. Robustness: git's bar, weighed by risk
 

@@ -115,3 +115,48 @@ high and about as likely as not; or high and likely to high with no likelihood.
 more confidence hides a drop in likelihood, though "very high confidence that it is about as likely
 as not" says more firmly that the statement may not hold. Removing a likelihood takes back a claim,
 so it counts as a fall.
+
+**Q5 answer (2026-11-25):** A. An item comes back for review when either measure falls: the
+confidence falls, the likelihood falls, or a likelihood is set to none. Better a few false
+positives than one review missed. **Recommendation A, unchanged.**
+
+nikessel then asked how an item that waits on "a grade rises" is kept from being forgotten: the
+event must be defined, guidance must say which kinds should wait on it, and something down the
+chain must end in a time. The agent's answer, and two questions on it, follow.
+
+## How a wait on a rising grade is kept
+
+- **The event:** "the grade of X reaches level L" is one of the generic events of F40; the list of
+  events is session 4's.
+- **The backstop sits on X, not on the waiting item.** A grade is a claim no content can show
+  false, so by F36 it comes back for review at a point its author sets, an event or a time, and
+  that chain ends in a time. X is looked at again; if its grade rises, the event fires. If it does
+  not, the waiting item rightly goes on waiting, and nothing is forgotten, since X itself keeps
+  coming back.
+- **Remembering to wait at all:** `guide` says which items should wait on a rise: a choice shaped
+  by weak grounds, such as a decision that rejected an option for lack of confidence. Whether
+  spottor also checks it is Q6.
+
+## Q6. A check that a choice on weak grounds waits on them (options, committed before asking)
+
+- **A. Guidance only.**
+- **B. Every item that cites a ground below a set confidence** waits on its rise or records why
+  not; refused or warned by configuration.
+- **C. As B, for decisions only.**
+
+**Recommendation:** C. A decision is the kind whose choice can flip when its grounds grow surer: an
+option rejected for lack of confidence may then win. A requirement under a low need does not
+change when the need grows surer (a fall is caught already), so B would ask every requirement in
+this spec, all under low needs, for a wait or a reason. A forgets the one case that matters.
+
+## Q7. Does every grade have a review point (options, committed before asking)
+
+- **A. Every grade:** an assumption, an active report and each need-to-group link has a review
+  point whose chain ends in a time.
+- **B. Only grades below high.**
+- **C. Only where the author sets one.**
+
+**Recommendation:** A. It is F36's rule for any claim that content cannot show false, and it is the
+backstop the wait above relies on. A virtually certain claim gets a long interval from its author,
+which costs little. B leaves a high grade that turned wrong unseen; C is the forgetting F40 rules
+out.
