@@ -1180,3 +1180,23 @@ needed for other projects.
   for now.
 - Order: finish session 2 (batch 10, then its items), then the rest of the human-led part, then
   automation (F45).
+
+## F47. Every kind of item carries a mode
+
+**Raised by:** nikessel, 2026-11-25, with batch 10.
+
+**Wanted:** decisions carry a mode, and so does everything else: an agent may write a whole spec
+end to end and build it, run spikes, write reports and take decisions on its own, and all of that
+comes down to the mode, so it is tracked (F45). Attribution (who wrote it) is wanted too, or the
+mode alone.
+
+**On the agent's decisions:** a decision carries no grade (batch 7); its grounds do. When the agent
+decides for the human, it rests the decision on its own claim about the world, "the human would
+have chosen X", graded like any assumption. The choices the agent is least sure of then fall out
+of the method, as the decisions resting on low grades, and can be found and reviewed first.
+
+**What the old tool has today:** a mode on requirements only (F1). Assumptions carry a likelihood,
+so 0.6.0 can already hold the agent's claim as an assumption a decision cites.
+
+**Status:** open; for the automation topic (session 8). Until then, in 0.6.0, each decision the
+agent takes alone cites such an assumption.

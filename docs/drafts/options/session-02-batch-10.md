@@ -70,3 +70,21 @@ is the agent's, and is marked as such.
 
 **Recommendation:** C. Batches 1 to 9 hold over forty answers; one file of all of them is long to
 read in one go, and the first group shows the form before the rest is written.
+
+## Answers (2026-11-25)
+
+- **Q1:** `autonomous` for spec and code in both areas, for now, as discussed (the change of plan);
+  it goes into the spec and can be lowered later. (Differs from the recommendation, A.)
+- **Q2:** `low` for both, for now, reviewed on 2026-12-25. nikessel's reasons: a development
+  tool's risk is relative to its use. A bug matters as much as the spec it serves and how far the
+  user depends on the tool: high for an aircraft's firmware, low for a personal app or this spec.
+  Whether to set risk by current or by expected use is a judgement: a database is set by how it
+  will be used, as its data must be kept safe, but where spottor is going is not yet known. With no
+  users yet, low; it rises as users come and say what they use it for. (Differs from A, medium.)
+- **Q3:** the dimensions belong to storage, which is another area. Since 0.6.0 cannot hand them to
+  an area that does not exist yet, they are kept out of these two areas (the agent: excluded, with
+  storage named as where they are answered; as A). nikessel adds: there should be a place for
+  things whose area is not known yet (see F41).
+- **Q4:** nikessel reads the spec as it is so far. Items may be activated before nikessel reads
+  them; if proposed items are readable, they need not be activated first. nikessel asks for a
+  viewer to click through the spec, with diagrams; the coordinator is asked to expose it.
