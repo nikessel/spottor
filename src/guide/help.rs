@@ -31,6 +31,8 @@ fn kind_rules(topic: Topic) -> Help {
 /// What the help of the command at `path` (as `["new", "requirement"]`) ends with.
 pub fn help_of(path: &[&str]) -> Help {
     match path {
+        // clap's own `help` subcommand, and the names it takes.
+        _ if path.contains(&"help") => Help::Reads,
         ["new", kind] => match *kind {
             "need" => kind_rules(Topic::Need),
             "non-goal" => kind_rules(Topic::NonGoal),
@@ -49,7 +51,7 @@ pub fn help_of(path: &[&str]) -> Help {
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
             | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "checkin"),
         ] => command_rules(name),
-        ["check" | "show" | "lint-text" | "guide" | "stats" | "help"] => Help::Reads,
+        ["check" | "show" | "lint-text" | "guide" | "stats"] => Help::Reads,
         _ => Help::Unknown,
     }
 }
