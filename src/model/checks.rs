@@ -124,9 +124,9 @@ fn requirements_in_areas(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         .map(|id| {
             let item = ItemId::Requirement(id.clone());
             let help = if spec.areas.is_empty() {
-                format!("the spec has no area yet; add one first with `spottor new area {} --name NAME --purpose TEXT`", id.area())
+                format!("the spec has no area yet; add one first with `spottor new area {} --name NAME --purpose TEXT --risk low`", id.area())
             } else {
-                format!("add the area with `spottor new area {} --name NAME --purpose TEXT`, or move the requirement", id.area())
+                format!("add the area with `spottor new area {} --name NAME --purpose TEXT --risk low`, or move the requirement", id.area())
             };
             Diagnostic::new(Code::RequirementWithoutArea, Subject::Item(item.clone()), format!("{item} is in area {}, which does not exist", id.area()))
                 .at(at(ctx, &item))

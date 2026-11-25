@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a requirement does not follow the pattern of a requirement, THEN spottor SHALL report an error.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/lang/ears.rs::parse",
-        "hash": "71b90342bd7b9f2ff5ac0706f97bd9b08f9c3d78"
+        "hash": "6583d50b21f4d7a09dfc814ec4d186f4cd8c4d15"
       },
       {
         "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::statement",
@@ -87,7 +100,7 @@
       {
         "class": "test",
         "selector": "src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why",
-        "hash": "9f5ee84fd7bc7c4c7386258efb52791a11c1cf0f"
+        "hash": "9dd67008d01eb9278f846c999f4b7cfa3f094877"
       }
     ]
   },

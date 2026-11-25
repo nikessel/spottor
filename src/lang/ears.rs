@@ -58,6 +58,11 @@ pub enum ShapeError {
     /// A clause not closed by a comma.
     #[error("the {0} clause does not end with a comma")]
     Unclosed(&'static str),
+    /// A clause keyword after SHALL: the condition belongs before the subject.
+    #[error(
+        "{0} follows SHALL: a clause goes before the subject, as `{0} ..., <subject> SHALL ...`"
+    )]
+    ClauseInResponse(&'static str),
     /// IF without THEN, or THEN without IF.
     #[error("IF goes with THEN: IF <condition>, THEN <subject> SHALL <response>.")]
     IfThen,
@@ -99,6 +104,12 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
     let response = (shall + 1 + usize::from(negated))..last;
     if response.is_empty() {
         return Err(ShapeError::NoResponse);
+    }
+    if let Some(k) = tokens[response.clone()].iter().find_map(|t| match t.kind {
+        TokenKind::Keyword(k) if rank(k).is_some() => Some(k),
+        _ => None,
+    }) {
+        return Err(ShapeError::ClauseInResponse(k.text()));
     }
     let keys: Vec<(usize, Keyword)> = (0..shall)
         .filter_map(|i| match tokens[i].kind {
@@ -229,6 +240,14 @@ mod tests {
             ("WHEN a, WHILE b, x SHALL act.", ShapeError::Order("WHILE")),
             ("WHEN a x SHALL act.", ShapeError::Unclosed("WHEN")),
             ("IF a, x SHALL act.", ShapeError::IfThen),
+            (
+                "x SHALL report an error WHEN a link is broken.",
+                ShapeError::ClauseInResponse("WHEN"),
+            ),
+            (
+                "WHILE a, x SHALL NOT act IF b.",
+                ShapeError::ClauseInResponse("IF"),
+            ),
             ("WHEN a, THEN x SHALL act.", ShapeError::IfThen),
             (
                 "WHERE , WHEN a, x SHALL act.",

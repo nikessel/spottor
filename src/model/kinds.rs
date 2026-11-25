@@ -203,7 +203,7 @@ pub struct NonGoal {
     /// Guards: each a sentence naming what a builder would likely add unasked, which this
     /// non-goal blocks (not part of the revision).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub guards: Vec<String>,
+    pub guards: Vec<crate::model::text::NonEmptyText>,
     /// The dictionary terms the statement uses, with their revisions.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub terms: TermPins,

@@ -23,7 +23,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -53,7 +53,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a requirement does not follow the pattern of a requirement, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -105,7 +105,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words
 - **Terms:** `spottor`, `statement`
 - **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::keywords`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/builtin.rs::MODAL_WORDS`
-- **Enforced in:** test: `tests/lang.rs::a_modal_word_in_a_statement_is_an_error`
+- **Enforced in:** test: `tests/lang.rs::a_modal_word_in_a_statement_is_an_error`, test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported`
 - **Code mode:** autonomous
 
 ### <a id="lang-r007"></a>LANG-R007 Vague words are warnings
@@ -120,7 +120,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words; [MODEL-D008](../areas/MODEL.md#model-d008) Specific at every level
 - **Terms:** `spottor`, `statement`
 - **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/builtin.rs::VAGUE_WORDS`
-- **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning`
+- **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning`, test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported`
 - **Code mode:** autonomous
 
 ### <a id="lang-r008"></a>LANG-R008 A deprecated term names its replacement

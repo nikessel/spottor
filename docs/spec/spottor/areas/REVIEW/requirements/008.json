@@ -44,6 +44,58 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE an act of an item is deferred, spottor SHALL hold back the warnings about that act.",
@@ -79,6 +131,14 @@
       {
         "selector": "src/diag/mod.rs::<Diagnostic>::about",
         "hash": "99e693bdb76923c1dff71d796186ceaedc51af3c"
+      },
+      {
+        "selector": "src/auto/checks.rs::above_ceiling",
+        "hash": "ca99ddb54e9f1ff630484ff67ff9cc05fb0aba43"
+      },
+      {
+        "selector": "src/lang/check.rs::term_records",
+        "hash": "4c78eeee841e8888b6dd023c19d9e4b8a0a972ed"
       }
     ],
     "enforcer": [
@@ -86,6 +146,16 @@
         "class": "test",
         "selector": "tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other",
         "hash": "4ac806b4f71e0843282744d7da781cade52b6273"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due",
+        "hash": "3d0bb8c61b26b22aff5fd93f8797fa7eee95b3aa"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed",
+        "hash": "4c5bb5ecc09a7158cc21b173a62954f4e078379f"
       }
     ]
   },

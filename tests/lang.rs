@@ -343,7 +343,23 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
         found.iter().map(|d| d.code).collect::<Vec<_>>(),
         vec![Code::TermRedefined]
     );
-    assert_eq!(found[0].subject, Subject::Item(id));
+    assert_eq!(found[0].subject, Subject::Item(id.clone()));
+    // A deferred review holds the warning back.
+    let ItemId::Requirement(r) = &id else {
+        unreachable!()
+    };
+    f.spec
+        .requirements
+        .get_mut(r)
+        .unwrap()
+        .core
+        .deferrals
+        .push(spottor::model::point::Deferral {
+            act: spottor::model::point::Act::Review,
+            until: spottor::model::point::Point::Date("2099-01-01".parse().unwrap()),
+            reason: "It waits for the first users.".parse().unwrap(),
+        });
+    assert_eq!(lang_codes(&f), vec![]);
 }
 
 #[test]

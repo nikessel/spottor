@@ -146,8 +146,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D016](../areas/REVIEW.md#review-d016) A deferred act holds back its warnings
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::held_back`, `src/review/deferral.rs::deferred`, `src/diag/registry.rs::&lt;Registry&gt;::run`, `src/diag/mod.rs::&lt;Diagnostic&gt;::about`
-- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other`
+- **Implemented in:** `src/review/deferral.rs::held_back`, `src/review/deferral.rs::deferred`, `src/diag/registry.rs::&lt;Registry&gt;::run`, `src/diag/mod.rs::&lt;Diagnostic&gt;::about`, `src/auto/checks.rs::above_ceiling`, `src/lang/check.rs::term_records`
+- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other`, test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed`
 - **Code mode:** autonomous
 
 ### <a id="review-r009"></a>REVIEW-R009 A fired event brings its waits back

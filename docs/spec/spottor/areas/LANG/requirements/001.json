@@ -91,6 +91,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.",
@@ -113,7 +126,7 @@
     "implementation": [
       {
         "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
-        "hash": "05cd2a82c97b42424b3b31564461dca1b8f511f5"
+        "hash": "be98118ab06e6170533d441283d32efb935e0d1c"
       },
       {
         "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",

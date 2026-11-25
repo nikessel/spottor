@@ -16,8 +16,10 @@ pub enum TextKind {
     Requirement,
     /// A need's statement: as a requirement's, with the product as its subject.
     Need,
-    /// A ruling, a non-goal: every word and the length of each sentence.
+    /// A ruling: every word and the length of each sentence.
     Ruling,
+    /// Another statement (a non-goal's, an assumption's): as a ruling, and no modal or vague word.
+    Statement,
     /// A term's definition: every word.
     Definition,
     /// Prose (titles, rationale, context): only deprecated terms and normative keywords.
@@ -27,6 +29,14 @@ pub enum TextKind {
 impl TextKind {
     fn is_statement(self) -> bool {
         matches!(self, TextKind::Requirement | TextKind::Need)
+    }
+
+    /// Whether the text makes a claim, so a modal or vague word in it is reported.
+    fn claims(self) -> bool {
+        matches!(
+            self,
+            TextKind::Requirement | TextKind::Need | TextKind::Statement
+        )
     }
 
     fn controls_words(self) -> bool {
@@ -89,7 +99,7 @@ pub fn analyse<'a>(
     scan.words();
     if kind.is_statement() {
         scan.statement(limits);
-    } else if kind == TextKind::Ruling {
+    } else if matches!(kind, TextKind::Ruling | TextKind::Statement) {
         scan.sentences(limits);
     }
     scan.out
@@ -160,7 +170,7 @@ impl<'a> Scan<'_, 'a, '_> {
         }
         let lower = uncapitalised(text);
         let plain = lower.as_deref().unwrap_or(text);
-        if self.kind.is_statement() {
+        if self.kind.claims() {
             if MODAL_WORDS.contains(&plain) {
                 self.add(
                     Code::ModalWord,

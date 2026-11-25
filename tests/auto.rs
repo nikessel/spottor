@@ -210,6 +210,21 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
         .collect();
     assert_eq!(above.len(), 1, "{found:?}");
     assert!(above[0].message.contains("CORE-R001"));
+    // A deferred review holds the warning back.
+    f.spec.file.autonomy.ceiling = Rung::Recommend;
+    f.spec
+        .requirements
+        .get_mut(&req())
+        .unwrap()
+        .core
+        .deferrals
+        .push(spottor::model::point::Deferral {
+            act: spottor::model::point::Act::Review,
+            until: spottor::model::point::Point::Date("2099-01-01".parse().unwrap()),
+            reason: "It waits for the first users.".parse().unwrap(),
+        });
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::AboveCeiling));
 
     // A review since clears it.
     let mut f2 = fixture();

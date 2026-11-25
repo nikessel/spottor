@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a non-goal names no guard, THEN spottor SHALL report a warning.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/model/kinds.rs::NonGoal::guards",
-        "hash": "2044b038dbec37a07b1c607fce96c3dd985229ba"
+        "hash": "f16c94173f9037638be479a51767a69a54bb36ac"
       },
       {
         "selector": "src/model/checks.rs::non_goals_name_guards",
@@ -77,7 +90,7 @@
       {
         "class": "test",
         "selector": "tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning",
-        "hash": "0e9edfdf3cc4e26cdb827c760a8cb3bf9f73ff5f"
+        "hash": "20259ea9bada682a0efeb0d26fc4e625b788072a"
       }
     ]
   },

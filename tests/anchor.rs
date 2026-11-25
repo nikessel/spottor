@@ -226,6 +226,24 @@ fn a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place() {
 }
 
 #[test]
+fn fix_moves_the_anchors_of_one_spec_when_another_does_not_read() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs:26-31"]);
+    lab.write("src/lib.rs", &format!("// one\n// two\n{LIB}"));
+    // Found before the good spec, and does not read.
+    lab.write("aaa/spec.json", "{ not json");
+    let o = lab.run(&["check", "--fix"]);
+    let out = text(&o);
+    assert_ne!(o.status.code(), Some(0), "{out}");
+    assert!(out.contains("moved to src/lib.rs:28-33"), "{out}");
+    assert!(out.contains("no anchor fixed in aaa"), "{out}");
+    assert_eq!(
+        lab.requirement().anchors.implementation[0].selector.0,
+        "src/lib.rs:28-33"
+    );
+}
+
+#[test]
 fn a_block_found_at_two_places_is_drift_not_a_guess() {
     let lab = lab_with_content();
     lab.write("src/twice.rs", "a\nb\nc\n");
@@ -283,6 +301,24 @@ fn an_ungoverned_file_in_a_governed_directory_is_a_warning() {
     assert_eq!(files, ["src/util/mod.rs"]);
     lab.anchor(&["--impl", "src/util/"]);
     assert_eq!(lab.with(&[Code::UngovernedFile]), vec![]);
+}
+
+#[test]
+fn a_governed_directory_named_from_the_root_with_a_dot_governs_its_files() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    lab.write("spottor.toml", "[govern]\ndirs = [\"./src/\"]\n");
+    let files = |lab: &Lab| -> Vec<String> {
+        lab.with(&[Code::UngovernedFile])
+            .iter()
+            .map(|d| d.subject.to_string())
+            .collect()
+    };
+    assert_eq!(files(&lab), ["src/util/mod.rs", "src/util/more.rs"]);
+    lab.write("spottor.toml", "[govern]\ndirs = [\".\"]\n");
+    let all = files(&lab);
+    assert!(all.contains(&"docs/guide.md".to_owned()), "{all:?}");
+    assert!(all.contains(&"src/util/mod.rs".to_owned()), "{all:?}");
 }
 
 #[test]

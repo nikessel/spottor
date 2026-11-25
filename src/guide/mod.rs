@@ -41,6 +41,8 @@ pub enum Topic {
     Spike,
     /// An area.
     Area,
+    /// A finding: a note with no id, kept in `findings.md`.
+    Finding,
     /// The rules of each command that writes.
     Commands,
 }
@@ -77,6 +79,7 @@ impl Topic {
             Topic::Assumption => include_str!("../../guides/assumption.md"),
             Topic::Spike => include_str!("../../guides/spike.md"),
             Topic::Area => include_str!("../../guides/area.md"),
+            Topic::Finding => include_str!("../../guides/finding.md"),
             Topic::Commands => include_str!("../../guides/commands.md"),
         }
     }
@@ -189,7 +192,7 @@ mod tests {
         let missing: Vec<Topic> = ItemKind::ALL
             .into_iter()
             .map(Topic::of_kind)
-            .chain([Topic::Area])
+            .chain([Topic::Area, Topic::Finding])
             .filter(|t| rules_of(*t).is_none_or(str::is_empty))
             .collect();
         assert!(missing.is_empty(), "no rules section in {missing:?}");

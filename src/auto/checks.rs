@@ -5,6 +5,7 @@ use crate::model::Spec;
 use crate::model::activity::{ACTIVITY_LOG, Activity, Period, PeriodState};
 use crate::model::history::{WriteAct, WriteRecord};
 use crate::model::lifecycle::Lifecycle;
+use crate::model::point::Act;
 use crate::store::layout::item_path;
 use crate::write::Touch;
 
@@ -55,7 +56,8 @@ pub fn above_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 ),
             )
             .at(ctx.spec_dir.join(item_path(&id)))
-            .help("review it at a mode within the ceiling (`spottor review`), or amend it"),
+            .help("review it at a mode within the ceiling (`spottor review`), or amend it")
+            .about(Act::Review),
         );
     }
     out

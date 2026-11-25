@@ -259,6 +259,15 @@ fn a_custom_parser_runs_only_once_the_user_allowed_it() {
     assert_eq!(o.status.code(), Some(2));
     assert!(text(&o).contains("allow-parser py"), "{}", text(&o));
     assert_eq!(starts(&log), 0, "a parser not allowed never starts");
+    // A dry run says what it would allow and allows nothing.
+    let o = lab.run(&["allow-parser", "py", "--dry-run"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(text(&o).contains("(dry run) allowed"), "{}", text(&o));
+    let o = lab.run_env(
+        &["anchor", "ZZ-R001", "--impl", "py/a.py::main"],
+        &[("PARSER_LOG", &log)],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     lab.ok(&["allow-parser", "py"]);
     let o = lab.run_env(
         &["anchor", "ZZ-R001", "--impl", "py/a.py::main"],

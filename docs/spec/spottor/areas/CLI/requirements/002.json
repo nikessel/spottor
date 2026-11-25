@@ -78,6 +78,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE an author asks for a dry run, spottor SHALL show the diff of each file without a write.",
@@ -145,6 +158,11 @@
         "class": "test",
         "selector": "tests/review.rs::a_dry_run_review_writes_nothing",
         "hash": "db3d3ac724b827c7a20fbedfc2a7184bb353a323"
+      },
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it",
+        "hash": "909a3bdcd07893df0f573a024a8ec95992830d0f"
       }
     ]
   },

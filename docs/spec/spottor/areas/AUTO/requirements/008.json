@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF an item was written above a ceiling that was lowered later, THEN spottor SHALL report it for review.",
@@ -87,14 +100,14 @@
     "implementation": [
       {
         "selector": "src/auto/checks.rs::above_ceiling",
-        "hash": "0a36781a434caf5a964bb8c4eecd6b0be45da45f"
+        "hash": "ca99ddb54e9f1ff630484ff67ff9cc05fb0aba43"
       }
     ],
     "enforcer": [
       {
         "class": "test",
         "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed",
-        "hash": "0d10420eab2dab049532c0e2cdcf85c91aa00c40"
+        "hash": "4c5bb5ecc09a7158cc21b173a62954f4e078379f"
       }
     ]
   },

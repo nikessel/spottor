@@ -757,7 +757,12 @@ impl Converter {
             let id = NonGoalId::new(n);
             let ids = id.to_string();
             let old::PlainStatus::Active = old.status;
-            let guards = vec![self.ctx.rewrite(&old.inference)];
+            let guards = vec![
+                self.ctx
+                    .rewrite(&old.inference)
+                    .parse()
+                    .map_err(|_| Error::Input("a non-goal's inference is empty".into()))?,
+            ];
             let old::Recheck::Every { every, next } = old.recheck;
             let mut c = core(
                 old.title,

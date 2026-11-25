@@ -54,6 +54,15 @@ fn there_is_a_guide_for_each_kind() {
 }
 
 #[test]
+fn there_is_a_guide_for_a_finding() {
+    let d = tempfile::tempdir().unwrap();
+    let out = stdout(&spottor(d.path(), &["guide", "finding"]));
+    assert_eq!(out, Topic::Finding.text());
+    assert!(out.contains("## What it is"), "{out}");
+    assert!(out.contains("## Rules for writing one"), "{out}");
+}
+
+#[test]
 fn the_method_guide_prints_its_principles_and_how_agent_and_human_work() {
     let d = tempfile::tempdir().unwrap();
     let out = stdout(&spottor(d.path(), &["guide"]));
@@ -63,6 +72,7 @@ fn the_method_guide_prints_its_principles_and_how_agent_and_human_work() {
         "## The way to disagree",
         "## Check-ins",
         "## How much to ask at once",
+        "## Before building",
         "## When spottor pays off",
         "## Hooks and CI",
     ] {
@@ -142,6 +152,15 @@ fn the_help_of_each_command_that_writes_ends_with_its_rules() {
     let mut writes = 0;
     walk(&mut cmd, &mut Vec::new(), &mut writes);
     assert!(writes > 20, "{writes} commands write");
+}
+
+#[test]
+fn check_help_ends_with_the_rules_of_fix() {
+    let d = tempfile::tempdir().unwrap();
+    let help = stdout(&spottor(d.path(), &["check", "--help"]));
+    assert!(matches!(help_of(&["check"]), Help::Writes(_)));
+    assert!(help.contains("Rules for what it writes"), "{help}");
+    assert!(help.trim_end().ends_with("could not place."), "{help}");
 }
 
 #[test]

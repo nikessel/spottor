@@ -57,6 +57,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.",
@@ -87,7 +113,7 @@
       },
       {
         "selector": "src/anchor/govern.rs::<GovernSection>::from_config",
-        "hash": "a0acd7cf9d4041a4fd66129d1993bd7d9bc84aa7"
+        "hash": "b10cd7ea6a6960776d8994605f0edc60b32fe03a"
       },
       {
         "selector": "src/anchor/govern.rs::pattern_matches",
@@ -114,6 +140,11 @@
         "class": "test",
         "selector": "src/anchor/govern.rs::tests::patterns_match_paths_and_globs",
         "hash": "7cd9c1b76f76c18e021c5c22e271c41962c08a37"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files",
+        "hash": "a114fc490ec9b958273b42517b32b990024f7961"
       }
     ]
   },

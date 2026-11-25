@@ -11,6 +11,7 @@ use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::dictionary::{Dictionary, TermStatus, Vocabulary};
 use crate::model::id::ItemId;
 use crate::model::kinds::{Core, Enforcer};
+use crate::model::point::Act;
 use crate::model::setup::{Condition, CoreAnswer, Reason};
 use crate::model::{ItemRef, Spec};
 use crate::store::layout::{area_path, item_path};
@@ -43,7 +44,7 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
     let mut out = core_texts(item.core());
     match item {
         ItemRef::Need(n) => out.push(("statement", TextKind::Need, &n.statement)),
-        ItemRef::NonGoal(n) => out.push(("statement", TextKind::Ruling, &n.statement)),
+        ItemRef::NonGoal(n) => out.push(("statement", TextKind::Statement, &n.statement)),
         ItemRef::Group(g) => out.push(("description", TextKind::Prose, &g.description)),
         ItemRef::Dimension(d) => {
             out.push(("meaning", TextKind::Ruling, &d.meaning));
@@ -94,7 +95,7 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
             }
         }
         ItemRef::Assumption(a) => {
-            out.push(("statement", TextKind::Ruling, &a.statement));
+            out.push(("statement", TextKind::Statement, &a.statement));
             out.push(("signpost", TextKind::Ruling, &a.signpost));
         }
         ItemRef::Spike(s) => out.push(("aim", TextKind::Ruling, &s.aim)),
@@ -221,7 +222,8 @@ fn term_records(
                 .at(path)
                 .help(format!(
                     "read {id} against the new definition, then review it"
-                )),
+                ))
+                .about(Act::Review),
         );
     }
     out

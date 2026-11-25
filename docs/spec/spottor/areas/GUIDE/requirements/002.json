@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide for each kind of item.",
@@ -87,11 +113,11 @@
     "implementation": [
       {
         "selector": "src/guide/mod.rs::<Topic>::text",
-        "hash": "55c04509d0ed8c6be9f1017ed88d02a1dfcaebe1"
+        "hash": "70d62f590367c6e6c98507e06c05436807d00ee6"
       },
       {
         "selector": "guides/",
-        "hash": "440afaf78d636d0ea617e6048507cc78783b2273"
+        "hash": "c848ab9e0e77fb1480eca6dfad51194f0cb675db"
       }
     ],
     "enforcer": [
@@ -99,6 +125,11 @@
         "class": "test",
         "selector": "tests/guide.rs::there_is_a_guide_for_each_kind",
         "hash": "1bd48d8005f48df18b2281fc282c9f2fd7733221"
+      },
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::there_is_a_guide_for_a_finding",
+        "hash": "427d70a281fed1fdf7b4bcb4ec5feff34ce19b1e"
       }
     ]
   },

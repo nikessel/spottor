@@ -69,6 +69,12 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Add a plain word to the vocabulary only when it carries no meaning special to this spec; a word
   with a special meaning is a term.
 
+## check
+
+- `check` only reads, except with `--fix`: then it moves the anchors whose content moved to where
+  it went, and writes nothing else. Read what `--fix` reports it moved, and review the anchors it
+  could not place.
+
 ## fmt
 
 - `fmt` rewrites spec files in canonical form and changes no meaning; run it after editing a file

@@ -120,7 +120,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) A range that moves is found again
 - **Terms:** `anchor`, `author`, `spottor`
 - **Implemented in:** `src/cli/commands/anchor.rs::fix_moved`, `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`, test: `tests/anchor.rs::fix_moves_the_anchors_of_one_spec_when_another_does_not_read`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r008"></a>ANCHOR-R008 Ungoverned files are warnings
@@ -135,7 +135,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Cites:** [ANCHOR-D006](../areas/ANCHOR.md#anchor-d006) Governed directories in the configuration
 - **Terms:** `content file`, `govern`, `spottor`
 - **Implemented in:** `src/anchor/govern.rs::check`, `src/anchor/govern.rs::scan`, `src/anchor/govern.rs::&lt;GovernSection&gt;::from_config`, `src/anchor/govern.rs::pattern_matches`
-- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning`, test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error`, test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error`, test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs`
+- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning`, test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error`, test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error`, test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs`, test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r009"></a>ANCHOR-R009 No spec id in content

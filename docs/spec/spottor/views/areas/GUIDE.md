@@ -45,7 +45,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) A guide for each kind; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item
 - **Terms:** `kind`, `spottor`
 - **Implemented in:** `src/guide/mod.rs::&lt;Topic&gt;::text`, `guides/`
-- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind`
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind`, test: `tests/guide.rs::there_is_a_guide_for_a_finding`
 - **Code mode:** autonomous
 
 ### <a id="guide-r003"></a>GUIDE-R003 The method guide
@@ -53,7 +53,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print the method guide.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -68,14 +68,14 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL end the help of each command that writes with the rules for what it writes.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) A guide for each kind
 - **Terms:** `spottor`
 - **Implemented in:** `src/guide/help.rs::with_rules`, `src/guide/help.rs::help_of`
-- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules`, test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement`
+- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules`, test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement`, test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix`
 - **Code mode:** autonomous
 
 ### <a id="guide-r005"></a>GUIDE-R005 The way to disagree

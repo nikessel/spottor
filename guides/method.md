@@ -100,6 +100,13 @@ confidence, the sooner. To put off an act (decide, build, review, refine), defer
 and a point; to say an item is not wanted now, move it to `later`. `spottor show ID` says what of
 an item is due today.
 
+## Before building
+
+Code may start on an area before its spec is reviewed: building shows what nobody foresaw. Still,
+settle a requirement and its grounds first where you can: review the requirement, the decisions and
+reports it cites, and the assumptions under them, before writing the code that carries it out.
+Code built on an unsettled requirement is built twice when the requirement moves.
+
 ## When spottor pays off
 
 spottor pays off when the product will live long, when more than one person or session works on

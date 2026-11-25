@@ -50,14 +50,12 @@ pub fn help_of(path: &[&str]) -> Help {
         [
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
             | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "checkin"
-            | "anchor"),
+            | "anchor" | "check"),
         ] => command_rules(name),
         // Each subcommand of `term` and `word` keeps the rules of its command.
         [name @ ("term" | "word"), _] => command_rules(name),
         // `allow-parser` writes the user's trust list, not the spec.
-        ["check" | "show" | "lint-text" | "guide" | "stats" | "which" | "allow-parser"] => {
-            Help::Reads
-        }
+        ["show" | "lint-text" | "guide" | "stats" | "which" | "allow-parser"] => Help::Reads,
         _ => Help::Unknown,
     }
 }

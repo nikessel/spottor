@@ -131,26 +131,33 @@ pub fn is_allowed(repo: &Repo, spec: &CustomSpec) -> Result<bool, TrustError> {
     Ok(list.allowed.contains(&want))
 }
 
-/// Allow a parser (replacing an earlier entry for the same repository and extension).
-pub fn allow(repo: &Repo, spec: &CustomSpec) -> Result<(), TrustError> {
+/// Allow a parser (replacing an earlier entry for the same repository and extension); the list is
+/// written only when `write` is set (a dry run checks the parser and writes nothing).
+pub fn allow(repo: &Repo, spec: &CustomSpec, write: bool) -> Result<(), TrustError> {
     let path = list_path()?;
     let mut list = read_list(&path)?;
     let want = entry(repo, spec)?;
     list.allowed
         .retain(|a| !(a.repo == want.repo && a.ext == want.ext));
     list.allowed.push(want);
-    write_list(&path, &list)
+    if write {
+        write_list(&path, &list)?;
+    }
+    Ok(())
 }
 
-/// Withdraw the allowance of the parser for an extension in a repository.
-pub fn revoke(repo: &Repo, ext: &str) -> Result<bool, TrustError> {
+/// Withdraw the allowance of the parser for an extension in a repository; the list is written only
+/// when `write` is set.
+pub fn revoke(repo: &Repo, ext: &str, write: bool) -> Result<bool, TrustError> {
     let path = list_path()?;
     let mut list = read_list(&path)?;
     let before = list.allowed.len();
     list.allowed
         .retain(|a| !(a.repo == repo.root && a.ext == ext));
     let removed = list.allowed.len() != before;
-    write_list(&path, &list)?;
+    if write && removed {
+        write_list(&path, &list)?;
+    }
     Ok(removed)
 }
 

@@ -64,8 +64,17 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
         let shown = repo.relative(&dir).to_owned();
         let mut diags = config.lints.floor_warnings();
         if args.fix {
-            for line in super::anchor::fix_moved(env, &repo, &dir, &config)? {
-                println!("fixed: {line}");
+            // A spec that does not read, or a fix the transaction refuses, stops only this spec.
+            match super::anchor::fix_moved(env, &repo, &dir, &config) {
+                Ok(lines) => {
+                    for line in lines {
+                        println!("fixed: {line}");
+                    }
+                }
+                Err(e) => {
+                    eprintln!("no anchor fixed in {}: {e}", shown.display());
+                    failed = true;
+                }
             }
         }
         let outcome = load(&dir, &shown)?;

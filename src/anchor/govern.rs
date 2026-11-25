@@ -40,7 +40,7 @@ pub struct GovernSection {
 impl GovernSection {
     /// Read `[govern]`; a pattern without a reason is an error.
     pub fn from_config(config: &Config) -> Result<GovernSection, ConfigError> {
-        let Some(g) = config.section::<GovernSection>("govern")? else {
+        let Some(mut g) = config.section::<GovernSection>("govern")? else {
             // No section: no governed directories and no exclusions.
             return Ok(GovernSection::default());
         };
@@ -59,6 +59,18 @@ impl GovernSection {
                     message: format!("`{d}` is not a directory relative to the root"),
                 });
             }
+        }
+        // `.` is the root, and `./src/` is `src`.
+        for d in &mut g.dirs {
+            let mut rest = d.trim_end_matches('/');
+            while let Some(r) = rest.strip_prefix("./") {
+                rest = r.trim_start_matches('/');
+            }
+            *d = if rest == "." {
+                String::new()
+            } else {
+                rest.to_owned()
+            };
         }
         Ok(g)
     }

@@ -26,7 +26,7 @@ pub struct AmendArgs {
     pub rationale: Vec<String>,
     /// A guard to add to a non-goal.
     #[arg(long, group = "change")]
-    pub guard: Vec<String>,
+    pub guard: Vec<crate::model::text::NonEmptyText>,
 }
 
 /// Run `amend`.

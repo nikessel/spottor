@@ -1,6 +1,7 @@
 //! `allow-parser EXT`: allow the custom parser the configuration names for a file extension, for
 //! this repository, as its program files are now; `--revoke` withdraws it.
 
+use super::super::env::Run;
 use super::super::{CliError, Env};
 use crate::anchor::AnchorError;
 use crate::parse::{Parser, ParserMap, trust};
@@ -18,15 +19,17 @@ pub struct AllowParserArgs {
 /// Run `allow-parser`.
 pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
+    let write = env.run == Run::Write;
+    let dry = if write { "" } else { "(dry run) " };
     if args.revoke {
-        let removed = trust::revoke(&repo, &args.ext).map_err(AnchorError::from)?;
+        let removed = trust::revoke(&repo, &args.ext, write).map_err(AnchorError::from)?;
         if removed {
             println!(
-                "the parser for .{} files is no longer allowed here",
+                "{dry}the parser for .{} files is no longer allowed here",
                 args.ext
             );
         } else {
-            println!("no parser for .{} files was allowed here", args.ext);
+            println!("{dry}no parser for .{} files was allowed here", args.ext);
         }
         return Ok(0);
     }
@@ -38,9 +41,9 @@ pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
             args.ext
         )));
     };
-    trust::allow(&repo, spec).map_err(AnchorError::from)?;
+    trust::allow(&repo, spec, write).map_err(AnchorError::from)?;
     println!(
-        "allowed `{}` to parse .{} files in {} (until its program files change)",
+        "{dry}allowed `{}` to parse .{} files in {} (until its program files change)",
         spec.command.join(" "),
         args.ext,
         repo.root.display()

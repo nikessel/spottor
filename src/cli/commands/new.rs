@@ -69,7 +69,7 @@ pub struct NonGoalArgs {
     pub statement: String,
     /// A guard: a sentence naming what a builder would likely add unasked, which this blocks.
     #[arg(long)]
-    pub guard: Vec<String>,
+    pub guard: Vec<crate::model::text::NonEmptyText>,
     /// A paragraph of rationale.
     #[arg(long)]
     pub rationale: Vec<String>,

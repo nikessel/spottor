@@ -44,6 +44,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the help of each command that writes with the rules for what it writes.",
@@ -70,7 +96,7 @@
       },
       {
         "selector": "src/guide/help.rs::help_of",
-        "hash": "12a8061e9b028a4696eaec07fc84055dbb2fc0dd"
+        "hash": "a7bd1d492457901f1816ad03a7e231824dd4870f"
       }
     ],
     "enforcer": [
@@ -83,6 +109,11 @@
         "class": "test",
         "selector": "tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement",
         "hash": "b4c572671db5ff02b31dd6d6de12bf6ac700561a"
+      },
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::check_help_ends_with_the_rules_of_fix",
+        "hash": "8f6b371bc939ed28c06d1ed1075adb46a7497b87"
       }
     ]
   },

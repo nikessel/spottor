@@ -45,7 +45,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) A write that adds an error is refused
 - **Terms:** `author`, `spottor`
 - **Implemented in:** `src/cli/commands/active.rs::save`, `src/cli/commands/apply.rs::transact`, `src/write/mod.rs::Access::DryRun`, `src/write/diff.rs::unified`
-- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing`, test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing`, test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing`, test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added`, test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null`, test: `tests/review.rs::a_dry_run_review_writes_nothing`
+- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing`, test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing`, test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing`, test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added`, test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null`, test: `tests/review.rs::a_dry_run_review_writes_nothing`, test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it`
 - **Code mode:** autonomous
 
 ### <a id="cli-r003"></a>CLI-R003 Levels from the configuration

@@ -818,6 +818,17 @@ fn a_non_goal_that_names_no_guard_is_a_warning() {
     let (code, out) = check(dir, &["--deny-warnings"]);
     assert_eq!(code, Some(0), "{out}");
     assert!(!out.contains("M013"), "{out}");
+    // A blank guard is no guard: refused on the command line, and does not load from a file.
+    let o = spottor(dir, &["amend", &sid("WONT", 1), "--guard", " "]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    let file = dir.join("spec/non-goals/001.json");
+    let json = fs::read_to_string(&file).unwrap();
+    let blank = json.replace("A builder would add a web server to show the views.", "");
+    assert_ne!(json, blank);
+    fs::write(&file, blank).unwrap();
+    let (code, out) = check(dir, &[]);
+    assert_ne!(code, Some(0), "{out}");
+    assert!(out.contains("S001"), "{out}");
 }
 
 #[test]
@@ -1011,4 +1022,50 @@ fn fmt_keeps_a_retired_item_whose_id_is_also_live() {
     let (code, out) = check(dir, &[]);
     assert_ne!(code, Some(0), "{out}");
     assert!(out.contains("held twice"), "{out}");
+}
+
+#[test]
+fn a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    // Only the two words checks are on: the language group stays off for the rest.
+    let path = dir.join("spottor.toml");
+    let config = fs::read_to_string(&path).unwrap();
+    fs::write(path, format!("{config}L006 = \"deny\"\nL007 = \"warn\"\n")).unwrap();
+    fn wont(statement: &str) -> Vec<&str> {
+        vec![
+            "new",
+            "wont",
+            "--title",
+            "No server",
+            "--statement",
+            statement,
+            "--guard",
+            "A builder would add a web server to show the views.",
+        ]
+    }
+    let out = refused(dir, &wont("The tool can run no server."));
+    assert!(out.contains("L006"), "{out}");
+    let out = refused(
+        dir,
+        &[
+            "new",
+            "assumption",
+            "--area",
+            "CORE",
+            "--title",
+            "A",
+            "--statement",
+            "Specs should stay small.",
+            "--grade",
+            "medium@2027-01-25",
+            "--signpost",
+            "A spec passes a thousand items.",
+        ],
+    );
+    assert!(out.contains("L006"), "{out}");
+    ok(dir, &wont("The tool runs no server, as is appropriate."));
+    let (_, out) = check(dir, &[]);
+    assert!(out.contains("L007"), "{out}");
 }
