@@ -72,8 +72,8 @@ a file read only as text drifts on its bytes.
 
 **Found since** (spike of SG-RUST-06): 0.6.0's token walk drifts on a plain `cargo fmt` run,
 since rustfmt adds tokens when it breaks a line (trailing commas, `;`, braces round a match arm).
-Proposal: the Rust profile drops the tokens rustfmt adds or removes, so a formatter run never
-drifts.
+Ruled with SG-RUST-06 (nikessel, 2026-11-25): the built-in Rust parser ignores whatever rustfmt
+would change, so a formatter run never drifts.
 
 F28 ruled that a part of a file is hashed with git's blob algorithm over its content. Read as the
 part's bytes, a `rustfmt` run, a reworded comment or a moved blank line makes every anchor in the
@@ -126,16 +126,49 @@ Kept from 0.6.0.
 - kind: decision
 - area: RUST
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
+
+**Ruled:** B, configurable per file type (nikessel, 2026-11-25). The configuration maps file
+types to parsers, and a parser is one of three:
+
+- **Bytes:** the file or a range of it is hashed as it is, so formatting and comments drift. That
+  does no harm where a deterministic formatter runs before spottor; the guide says so.
+- **Built in:** one variant for now, Rust, parsed inside spottor. It ignores whatever rustfmt would
+  change, so a `cargo fmt` run never drifts.
+- **Custom:** a path to any executable, spoken to over stdin and stdout with the protocol.
+
+Defaults: `.rs` files use the built-in Rust parser; every other file uses bytes unless a custom
+parser is given for its type. Built-in parsers for other languages (Python, …) are out of scope
+for now.
+
+```toml
+[parsers]
+rs = { builtin = "rust" }                 # the default
+py = { custom = "tools/spottor-python" }  # any executable
+# every other file type: "bytes"
+```
+
+**Proposals for you to review** (from the ruling and the spike):
+
+- **File types are file extensions,** as the example; globs only if a case needs them.
+- **No daemon.** spottor starts a custom parser once per run and keeps it open for the whole run,
+  over stdin and stdout, and caches answers by the file's blob hash, so an unchanged file is never
+  sent again. A parser that is slow to start keeps its own cache on disk. A daemon or a Unix socket
+  waits until a real parser shows the need.
+- **A trust step:** spottor runs a custom parser named in a repository's configuration only once
+  the user has allowed that command, so checking a cloned repository never runs its code unasked.
+- **A cut-off:** a parser that fails or times out on several files in a row is stopped for the
+  run, and the rest of its files are reported unreadable.
 
 You ruled that spottor supports any language: Rust ships, `.rs` files read with it by default, and
 a user can add a profile for a language spottor does not support (SG-RUST-01). A profile says where
 each named structure is, which structures are tests, which lints are enforced, and which tokens
 count for drift (SG-RUST-03). The Rust profile parses with syn (SG-RUST-04).
 
-**Question:** how does a user add a profile for a language?
+**The question was:** how does a user add a profile for a language?
 
 - **A. A tree-sitter grammar and a query file,** named in the configuration. The queries say which
   nodes are named structures, which are tests and which are comments. Editors (Neovim, Helix) and
