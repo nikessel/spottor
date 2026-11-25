@@ -73,6 +73,26 @@ fn an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol() {
 }
 
 #[test]
+fn an_anchor_is_removed_by_the_selector_it_was_added_with() {
+    let lab = lab_with_content();
+    let written = [
+        "./src/util",
+        "docs/guide.md#From source",
+        "src/lib.rs::Foo::new",
+    ];
+    for w in written {
+        let o = lab.anchor(&["--impl", w]);
+        assert!(o.status.success(), "{}", text(&o));
+    }
+    assert_eq!(lab.requirement().anchors.implementation.len(), 3);
+    for w in written {
+        let o = lab.anchor(&["--remove", w]);
+        assert!(o.status.success(), "{w}: {}", text(&o));
+    }
+    assert_eq!(lab.requirement().anchors.implementation.len(), 0);
+}
+
+#[test]
 fn a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree() {
     let lab = lab_with_content();
     fs_exec(&lab, "src/util/run.sh");

@@ -390,7 +390,10 @@ fn a_decision_answering_a_missing_question_is_a_broken_link() {
     let d = f.decision("CORE", 1);
     f.spec.decisions.get_mut(&d).unwrap().answers = Some("CORE-Q909".parse().unwrap());
     f.save();
-    assert_eq!(broken(&f), ["CORE-D001 names CORE-Q909, which does not exist"]);
+    assert_eq!(
+        broken(&f),
+        ["CORE-D001 names CORE-Q909, which does not exist"]
+    );
 }
 
 #[test]
@@ -400,7 +403,10 @@ fn a_question_answered_by_a_missing_decision_is_a_broken_link() {
     f.spec.questions.get_mut(&q).unwrap().answer =
         Some(Answer::Decision("CORE-D909".parse().unwrap()));
     f.save();
-    assert_eq!(broken(&f), ["CORE-Q001 names CORE-D909, which does not exist"]);
+    assert_eq!(
+        broken(&f),
+        ["CORE-Q001 names CORE-D909, which does not exist"]
+    );
 }
 
 #[test]

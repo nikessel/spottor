@@ -180,13 +180,20 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         check_enforcer(class, &t, &now).map_err(|e| AnchorError::Refused(e.to_string()))?;
         new_enf.push((class, t, now));
     }
+    // A selector to remove matches as written, as parsed, or as `--impl` would have stored it;
+    // the last needs the content, so content that is gone still matches the first two.
     let mut removed = Vec::new();
     for s in &args.remove {
         let written = s.strip_prefix("./").unwrap_or(s);
-        removed.push(match Target::parse(written) {
-            Ok(t) => t.to_string(),
-            Err(_) => written.to_owned(),
-        });
+        let mut forms = vec![written.to_owned()];
+        if let Ok(t) = Target::parse(written) {
+            forms.push(t.to_string());
+        }
+        if let Ok(t) = user_target(&res, written) {
+            forms.push(t.to_string());
+        }
+        forms.dedup();
+        removed.push((written.to_owned(), forms));
     }
 
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
@@ -199,10 +206,14 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
         let mut act = None;
         let built = !new_impl.is_empty();
-        for sel in &removed {
+        for (sel, forms) in &removed {
             let before = req.anchors.implementation.len() + req.anchors.enforcer.len();
-            req.anchors.implementation.retain(|a| a.selector.0 != *sel);
-            req.anchors.enforcer.retain(|a| a.anchor.selector.0 != *sel);
+            req.anchors
+                .implementation
+                .retain(|a| !forms.contains(&a.selector.0));
+            req.anchors
+                .enforcer
+                .retain(|a| !forms.contains(&a.anchor.selector.0));
             if before == req.anchors.implementation.len() + req.anchors.enforcer.len() {
                 return Err(refused(format!("{id} has no anchor {sel}")));
             }

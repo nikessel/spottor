@@ -23,14 +23,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL let an author anchor an item to any part of a content file.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects
 - **Terms:** `anchor`, `author`, `content file`, `spottor`
 - **Implemented in:** `src/anchor/selector.rs::Target`, `src/anchor/resolve.rs::&lt;Resolver&lt;'a&gt;&gt;::select`, `src/cli/commands/anchor.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol`, test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error`, test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back`, test: `src/anchor/selector.rs::tests::bad_selectors_are_refused`
+- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol`, test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error`, test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back`, test: `src/anchor/selector.rs::tests::bad_selectors_are_refused`, test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r002"></a>ANCHOR-R002 The blob hash of git
