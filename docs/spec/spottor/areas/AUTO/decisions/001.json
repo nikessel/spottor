@@ -1,0 +1,27 @@
+{
+  "title": "One toggle for activity",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The human toggles whether the human is active, and the tool logs each period.",
+  "chosen": {
+    "key": "toggle",
+    "summary": "A toggle that the human binds to a key.",
+    "because": "Reading leaves no trace that a tool can see."
+  },
+  "rejected": {
+    "infer": {
+      "summary": "Take activity from messages.",
+      "because": "A message is not a sign of activity."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-01."
+  ]
+}

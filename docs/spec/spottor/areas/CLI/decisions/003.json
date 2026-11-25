@@ -1,0 +1,34 @@
+{
+  "title": "About twenty commands",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author.",
+  "chosen": {
+    "key": "twenty",
+    "summary": "About twenty commands.",
+    "because": "Forty commands were hard to learn, and many did one thing twice."
+  },
+  "rejected": {
+    "forty": {
+      "summary": "The forty of the old tool.",
+      "because": "Many did one thing twice."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A001": "bca512c9cd6c"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-01."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions.",
+    "O03": "It shapes the whole command line, so no single requirement carries it."
+  }
+}

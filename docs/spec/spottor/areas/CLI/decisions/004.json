@@ -1,0 +1,30 @@
+{
+  "title": "A write that adds an error is refused",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each write is checked before it is written, and one that adds an error writes nothing.",
+  "chosen": {
+    "key": "refuse",
+    "summary": "Refuse the write.",
+    "because": "An agent then never leaves the spec worse than it found it."
+  },
+  "rejected": {
+    "warn": {
+      "summary": "Write it and report.",
+      "because": "Errors would pile up."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A002": "b6d9039d4108"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-02."
+  ]
+}

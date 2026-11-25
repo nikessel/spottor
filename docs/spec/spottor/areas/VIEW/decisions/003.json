@@ -1,0 +1,30 @@
+{
+  "title": "The views are committed",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The views are committed beside the spec, and a check reports a view that is out of step.",
+  "chosen": {
+    "key": "committed",
+    "summary": "Committed views.",
+    "because": "The spec then reads on GitHub without the tool."
+  },
+  "rejected": {
+    "on-demand": {
+      "summary": "Views written on demand and never committed.",
+      "because": "A reader would need the tool."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "VIEW-A002": "0734a476c355"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-02."
+  ]
+}

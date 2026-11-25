@@ -1,0 +1,43 @@
+{
+  "title": "A one-way requirement rests on a decision",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-006",
+        "revision": "f86a881dcd34"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a one-way requirement cites no accepted decision, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "terms": {
+    "cite": "7c251bce7fe2",
+    "decision": "3bd39ae0078b",
+    "one-way": "ae67507c2b10",
+    "requirement": "8764ccbb6c2b",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

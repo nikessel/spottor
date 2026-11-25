@@ -1,0 +1,30 @@
+{
+  "title": "Comparing against a base commit",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A check against a base commit reports only the errors that are new, matched by their code and their item.",
+  "chosen": {
+    "key": "new",
+    "summary": "Report only new errors.",
+    "because": "An author then sees what the change broke."
+  },
+  "rejected": {
+    "all": {
+      "summary": "Report every error.",
+      "because": "Old errors would hide the new ones."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A009": "0ea315fea341"
+  },
+  "context": [
+    "F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-05."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Time is measured, not estimated",
+  "status": "active",
+  "horizon": "now",
+  "statement": "The tool SHALL let an author measure how long the work on a spec takes.",
+  "evidence": {
+    "research-02-time.md": "84ff6d046360"
+  },
+  "rationale": [
+    "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent."
+  ]
+}

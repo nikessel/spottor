@@ -1,0 +1,27 @@
+{
+  "title": "A timeout ends a forgotten period",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended.",
+  "chosen": {
+    "key": "timeout",
+    "summary": "A timeout that may be turned off.",
+    "because": "People forget to toggle off."
+  },
+  "rejected": {
+    "none": {
+      "summary": "No timeout.",
+      "because": "A forgotten period would then run for days."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel in batch 11. Draft SG-ACTV-02."
+  ]
+}

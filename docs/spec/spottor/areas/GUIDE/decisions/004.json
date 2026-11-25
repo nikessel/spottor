@@ -1,0 +1,33 @@
+{
+  "title": "When spottor pays off",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.",
+  "chosen": {
+    "key": "readme",
+    "summary": "A section of the readme.",
+    "because": "A user deciding to adopt it needs to know."
+  },
+  "rejected": {
+    "none": {
+      "summary": "Say nothing.",
+      "because": "A user would learn it late."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "GUIDE-A004": "d1e78f9f5792"
+  },
+  "context": [
+    "F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04."
+  ],
+  "allow": {
+    "O03": "The readme carries it, and the readme is not a part of the product that a requirement governs."
+  }
+}

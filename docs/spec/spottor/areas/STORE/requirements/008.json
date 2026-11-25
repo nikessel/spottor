@@ -1,0 +1,52 @@
+{
+  "title": "The configuration cascades",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-022",
+        "revision": "1829e5f9aeee"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL read each key of its configuration from the nearest configuration file that sets it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D009": "8adf0d9bb6d9"
+  },
+  "terms": {
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": {
+      "not_applicable": "@no-write"
+    },
+    "DIM-002": "holds",
+    "DIM-003": "holds"
+  },
+  "reasons": {
+    "no-write": "51bf31bc23ed"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

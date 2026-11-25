@@ -1,0 +1,45 @@
+{
+  "title": "Amend keeps the id",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-018",
+        "revision": "0ec3d38afaef"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL let an author amend an item with no change to its id.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D009": "79973d5d2c7c"
+  },
+  "terms": {
+    "amend": "9daa52088af8",
+    "author": "2b932c3d64c9",
+    "id": "49f74e5ff8e7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

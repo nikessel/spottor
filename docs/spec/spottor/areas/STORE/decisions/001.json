@@ -1,0 +1,31 @@
+{
+  "title": "JSON, one file for each item",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "one_way",
+  "ruling": "Each item is a JSON file of its own, in canonical form.",
+  "chosen": {
+    "key": "json",
+    "summary": "JSON, one file for each item.",
+    "because": "Any program reads it, and one item to a file keeps merges small."
+  },
+  "rejected": {
+    "markdown": {
+      "summary": "Markdown with a block of fields.",
+      "because": "Two formats in one file, and a hand edit can break either."
+    },
+    "toml": {
+      "summary": "TOML for each item.",
+      "because": "Nested types are awkward in it."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25. Draft SG-STOR-01."
+  ]
+}

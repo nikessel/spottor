@@ -1,0 +1,53 @@
+{
+  "title": "Each spec below the run",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-022",
+        "revision": "1829e5f9aeee"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL check each spec inside the directory where it runs.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D004": "fcd53ca5105e"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": "holds",
+    "DIM-002": {
+      "not_applicable": "@no-lock"
+    },
+    "DIM-003": "holds"
+  },
+  "reasons": {
+    "no-lock": "03a21f618942"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

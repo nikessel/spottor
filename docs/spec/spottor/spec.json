@@ -36,5 +36,8 @@
     "no-files": "The area reads and writes no files. Writes, locks and parsing belong to the area that stores the spec, which answers this dimension once it exists; until then the area is outside it.",
     "one-aim": "The words joined by and or or name parts of one aim of a user; apart, no part is the need.",
     "one-user": "The only user so far is the author of this spec, so the need rests on low confidence until research or other users show it."
+  },
+  "allow": {
+    "C21": "The needs cite these shared reasons in the warnings they justify, which this check does not count as a use."
   }
 }

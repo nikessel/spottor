@@ -1,0 +1,30 @@
+{
+  "title": "A heading anchors its section",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A heading anchor selects the heading and the text up to the next heading of the same or a higher level.",
+  "chosen": {
+    "key": "section",
+    "summary": "The section under the heading.",
+    "because": "A document is read by sections, as code is read by functions."
+  },
+  "rejected": {
+    "line": {
+      "summary": "The heading line only.",
+      "because": "A change to the section would then not drift."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A001": "efee22cb4332"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-03."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "A spec can define a built-in term again",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning.",
+  "chosen": {
+    "key": "override",
+    "summary": "A recorded definition of its own.",
+    "because": "A spec that means another thing by a built-in word is otherwise misread."
+  },
+  "rejected": {
+    "never": {
+      "summary": "Built-in terms are fixed.",
+      "because": "The spec of spottor already needs another meaning of likelihood."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "LANG-A002": "03e77fe706d0"
+  },
+  "context": [
+    "Raised as F48. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-03."
+  ]
+}

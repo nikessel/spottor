@@ -1,11 +1,6 @@
 {
   "title": "It stays fast on a very large repository",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL finish soon enough for every edit, push and hook on a repository with very many files.",
   "rationale": [

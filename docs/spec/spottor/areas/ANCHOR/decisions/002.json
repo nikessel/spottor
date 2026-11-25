@@ -1,0 +1,27 @@
+{
+  "title": "The hashes of git",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "one_way",
+  "ruling": "Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file.",
+  "chosen": {
+    "key": "git",
+    "summary": "The hashes of git.",
+    "because": "Any program that reads git can then check a hash, with no tool of its own."
+  },
+  "rejected": {
+    "own": {
+      "summary": "A hash of our own.",
+      "because": "Nothing else could check it."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel (F28, F31). The filters of git are not applied yet. Draft SG-CONT-02."
+  ]
+}

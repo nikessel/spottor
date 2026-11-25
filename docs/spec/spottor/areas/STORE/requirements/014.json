@@ -1,0 +1,56 @@
+{
+  "title": "A newer format with the same first number is read",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-024",
+        "revision": "522e1186fd20"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "WHEN a spec records a newer format version with the same first number, the tool SHALL read the spec.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D003": "d5115499f2f9"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": {
+      "not_applicable": "@no-write"
+    },
+    "DIM-002": {
+      "not_applicable": "@no-lock"
+    },
+    "DIM-003": "holds"
+  },
+  "reasons": {
+    "no-lock": "03a21f618942",
+    "no-write": "51bf31bc23ed"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

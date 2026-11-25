@@ -1,0 +1,30 @@
+{
+  "title": "A cache keyed by content hash",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each parsed file is cached by its content hash, so a run parses again only what changed.",
+  "chosen": {
+    "key": "hash",
+    "summary": "A cache keyed by content hash.",
+    "because": "It is the main way to keep each run short without a daemon."
+  },
+  "rejected": {
+    "daemon": {
+      "summary": "A daemon that holds the spec.",
+      "because": "A process that outlives the run adds state that can go wrong."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "STORE-A003": "fb06f9182d79"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04."
+  ]
+}

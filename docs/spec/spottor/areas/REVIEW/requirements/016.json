@@ -1,0 +1,44 @@
+{
+  "title": "A deferred area defers its items",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-019",
+        "revision": "e1e6832a65d7"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHILE an area is deferred, the tool SHALL hold each of its items deferred with it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D014": "5b0325b7bd98"
+  },
+  "terms": {
+    "area": "6c5a3c297682",
+    "defer": "07d63b11d61c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

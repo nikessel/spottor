@@ -1,0 +1,45 @@
+{
+  "title": "A new definition brings users back",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-018",
+        "revision": "0ec3d38afaef"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN a term gets a new definition, the tool SHALL make each item that uses it due for review.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "LANG-D008": "f5f0a0b865fd"
+  },
+  "terms": {
+    "due": "baf744e4af19",
+    "review": "e8730de9493a",
+    "term": "0b8ff1bbf2f5",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

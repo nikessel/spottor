@@ -1,0 +1,48 @@
+{
+  "title": "A malformed file is never loaded",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-020",
+        "revision": "69ba0132414a"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a spec file is malformed, THEN the tool SHALL report it without loading any part of it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D008": "e5514e329505"
+  },
+  "terms": {
+    "spec file": "d39a923365c8",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": "holds",
+    "DIM-002": "holds",
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

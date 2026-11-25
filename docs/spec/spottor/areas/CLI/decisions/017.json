@@ -1,0 +1,33 @@
+{
+  "title": "One crate",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The product is one package with a library and a thin binary, with one module for each area.",
+  "chosen": {
+    "key": "one",
+    "summary": "One package.",
+    "because": "No second crate is needed yet."
+  },
+  "rejected": {
+    "workspace": {
+      "summary": "A workspace of crates.",
+      "because": "Nothing needs a second crate yet."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A015": "32f02a0629fb"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-03."
+  ],
+  "allow": {
+    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  }
+}

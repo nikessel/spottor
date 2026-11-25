@@ -1,0 +1,30 @@
+{
+  "title": "A dictionary and a vocabulary",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository.",
+  "chosen": {
+    "key": "both",
+    "summary": "A dictionary of terms and a vocabulary of plain words.",
+    "because": "It did well in the old tool, and it keeps the meaning of each domain word in one place."
+  },
+  "rejected": {
+    "free": {
+      "summary": "Any English word.",
+      "because": "A word that means two things would then go unseen."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "LANG-A001": "74bcad589e0c"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-01."
+  ]
+}

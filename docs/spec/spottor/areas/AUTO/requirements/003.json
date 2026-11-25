@@ -1,0 +1,42 @@
+{
+  "title": "The human an agent wrote for",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-003",
+        "revision": "6634d936c521"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN an agent writes for a human, the tool SHALL record that human in the write.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "AUTO-D008": "0dec0ca8e39c"
+  },
+  "terms": {
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "English only",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The tool checks statements in English only, and the spec holds no non-goal for it.",
+  "chosen": {
+    "key": "english",
+    "summary": "English only, with no non-goal.",
+    "because": "A builder is unlikely to add other languages, so a non-goal says nothing."
+  },
+  "rejected": {
+    "non-goal": {
+      "summary": "A non-goal against other languages.",
+      "because": "A non-goal is for what a builder would add unasked."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "LANG-A008": "6f6fa4809e54"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-09."
+  ]
+}

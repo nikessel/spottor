@@ -1,0 +1,27 @@
+{
+  "title": "What an anchor selects",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "one_way",
+  "ruling": "An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree.",
+  "chosen": {
+    "key": "four",
+    "summary": "Directories, files, ranges and named parts.",
+    "because": "A report then names the anchor that changed."
+  },
+  "rejected": {
+    "symbols": {
+      "summary": "Named parts only.",
+      "because": "A document or a whole directory could then not be governed."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel (F28). Draft SG-CONT-01."
+  ]
+}

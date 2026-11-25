@@ -1,0 +1,59 @@
+{
+  "title": "A cache by content hash",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-025",
+        "revision": "021197449f1f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL parse each file again only when its content hash changed.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D007": "eca6561a2cb9"
+  },
+  "terms": {
+    "content": "d031807e98c7",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": {
+      "not_applicable": "@no-write"
+    },
+    "DIM-002": {
+      "not_applicable": "@no-lock"
+    },
+    "DIM-003": {
+      "not_applicable": "@no-read"
+    }
+  },
+  "reasons": {
+    "no-lock": "03a21f618942",
+    "no-read": "848035533e90",
+    "no-write": "51bf31bc23ed"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

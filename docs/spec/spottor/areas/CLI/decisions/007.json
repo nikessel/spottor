@@ -1,0 +1,30 @@
+{
+  "title": "Output for people and for agents",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file.",
+  "chosen": {
+    "key": "both",
+    "summary": "Text, JSON lines, and a file for long output.",
+    "because": "An agent then gets no more than it can use."
+  },
+  "rejected": {
+    "text": {
+      "summary": "Text only.",
+      "because": "A program would parse prose."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A005": "0f46539f61ea"
+  },
+  "context": [
+    "F22. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-05."
+  ]
+}

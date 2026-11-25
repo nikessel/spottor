@@ -1,0 +1,30 @@
+{
+  "title": "The kinds of grounds",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers.",
+  "chosen": {
+    "key": "no-waivers",
+    "summary": "Reports, assumptions and decisions; no measurements, no waivers.",
+    "because": "No item of the old spec used measurements or waivers, and a deferral of a build says what a waiver said."
+  },
+  "rejected": {
+    "keep": {
+      "summary": "Keep measurements and waivers.",
+      "because": "Each adds a kind to learn and to check, with no item that needs it."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A001": "4c360d43e14f"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-01."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The same input gives the same output",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The same spec and content give the same views and diagnostics, and the only outside input is the date.",
+  "chosen": {
+    "key": "deterministic",
+    "summary": "Output that depends on nothing else.",
+    "because": "A committed view is then only changed by a change to the spec."
+  },
+  "rejected": {
+    "free": {
+      "summary": "Output in any order.",
+      "because": "Views would change with no change to the spec."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "VIEW-A004": "b383e2f518f8"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-05."
+  ]
+}

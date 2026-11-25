@@ -1,0 +1,48 @@
+{
+  "title": "A newer format is refused",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-023",
+        "revision": "080ef2ebcd2a"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a spec records a format version newer than the binary reads, THEN the tool SHALL refuse to read it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D003": "d5115499f2f9"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": "holds",
+    "DIM-002": "holds",
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

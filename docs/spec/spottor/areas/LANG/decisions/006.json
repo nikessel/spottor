@@ -1,0 +1,30 @@
+{
+  "title": "One act for each response",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A response that joins acts is a warning, unless an allow on the item gives the reason.",
+  "chosen": {
+    "key": "warn",
+    "summary": "A warning, with an allow for a real reason.",
+    "because": "Two acts in one requirement hide which one fails."
+  },
+  "rejected": {
+    "error": {
+      "summary": "An error.",
+      "because": "Some single aims need two words joined."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "LANG-A005": "fc5e215c04fb"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-06."
+  ]
+}

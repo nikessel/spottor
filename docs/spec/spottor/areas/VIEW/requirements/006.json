@@ -1,0 +1,45 @@
+{
+  "title": "A view of the dictionary",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-017",
+        "revision": "1823df9dddab"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL write a view of the dictionary of each spec.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D004": "8a62c220412a"
+  },
+  "terms": {
+    "dictionary": "2fb7bb893acd",
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953",
+    "view": "150de11db1aa"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

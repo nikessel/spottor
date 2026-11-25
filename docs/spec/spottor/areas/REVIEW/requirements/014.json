@@ -1,0 +1,45 @@
+{
+  "title": "A rephrase is marked",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-018",
+        "revision": "0ec3d38afaef"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a cited item changed only in its wording, THEN the tool SHALL mark its due citations as rephrased.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D011": "a0af06441623"
+  },
+  "terms": {
+    "citation": "dd2b792ae7da",
+    "cite": "7c251bce7fe2",
+    "due": "baf744e4af19",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

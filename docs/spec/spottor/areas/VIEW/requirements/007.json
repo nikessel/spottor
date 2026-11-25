@@ -1,0 +1,44 @@
+{
+  "title": "A trace table",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-007",
+        "revision": "6f2da1e1c06f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL write a table of each requirement with its anchors.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D004": "8a62c220412a"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "requirement": "8764ccbb6c2b",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

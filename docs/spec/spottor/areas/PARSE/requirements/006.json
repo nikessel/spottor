@@ -1,0 +1,46 @@
+{
+  "title": "A file that does not parse",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-020",
+        "revision": "69ba0132414a"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a Rust file does not parse, THEN the tool SHALL report its anchors as unreadable.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "PARSE-D005": "0b29b80e1381"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

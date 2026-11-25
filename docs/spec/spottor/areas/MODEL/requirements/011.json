@@ -1,0 +1,43 @@
+{
+  "title": "Retired items leave the main files",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-019",
+        "revision": "e1e6832a65d7"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN an item retires, the tool SHALL move it to the file of retired items of its kind.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D004": "6689dd673508"
+  },
+  "terms": {
+    "kind": "ab3fcd8d2f2e",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

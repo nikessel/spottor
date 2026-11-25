@@ -1,0 +1,47 @@
+{
+  "title": "One lifecycle",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-019",
+        "revision": "e1e6832a65d7"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL hold each item in one state of the one lifecycle.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D001": "11c043d3d1c5",
+    "MODEL-D002": "489fbb7d54e0",
+    "MODEL-D003": "59d03f9eeefc",
+    "MODEL-D019": "7720fa28677c",
+    "MODEL-D020": "77e9df6b299f"
+  },
+  "terms": {
+    "lifecycle": "6d6e128099e6",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

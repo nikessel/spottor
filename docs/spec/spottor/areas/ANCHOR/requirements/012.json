@@ -1,0 +1,46 @@
+{
+  "title": "The diff of a drift",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-012",
+        "revision": "d066fe167d41"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN an anchor has drift, the tool SHALL show the diff from the reviewed content where git holds it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D009": "399a171ff818"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "content": "d031807e98c7",
+    "drift": "3da5036c4fd7",
+    "git": "5233d1ec045a",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

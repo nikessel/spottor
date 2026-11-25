@@ -1,0 +1,43 @@
+{
+  "title": "One act for each response",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-017",
+        "revision": "1823df9dddab"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF the response of a requirement joins two acts, THEN the tool SHALL report a warning.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "LANG-D006": "a45364f8b31f"
+  },
+  "terms": {
+    "requirement": "8764ccbb6c2b",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

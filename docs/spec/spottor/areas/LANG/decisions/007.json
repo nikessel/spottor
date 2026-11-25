@@ -1,0 +1,30 @@
+{
+  "title": "Length, modal words and vague words",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning.",
+  "chosen": {
+    "key": "checked",
+    "summary": "Limits on length, modal words and vague words.",
+    "because": "Each makes a statement harder to read one way."
+  },
+  "rejected": {
+    "loose": {
+      "summary": "No limits.",
+      "because": "Long statements in the old spec held two claims."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "LANG-A006": "335aad65d35f"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-07."
+  ]
+}

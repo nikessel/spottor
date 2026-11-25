@@ -1,0 +1,30 @@
+{
+  "title": "The views",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title.",
+  "chosen": {
+    "key": "pages",
+    "summary": "These pages.",
+    "because": "A reader can then read the spec end to end."
+  },
+  "rejected": {
+    "one": {
+      "summary": "One long page.",
+      "because": "A large spec would be hard to read."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "VIEW-A003": "ffa5326ba4a2"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-03."
+  ]
+}

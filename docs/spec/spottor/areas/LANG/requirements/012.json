@@ -1,0 +1,44 @@
+{
+  "title": "A built-in term defined again",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-017",
+        "revision": "1823df9dddab"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL let a spec give a built-in term a definition of its own.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "LANG-D003": "e6d0ba06332f"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "term": "0b8ff1bbf2f5",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

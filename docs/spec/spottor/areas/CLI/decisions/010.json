@@ -1,0 +1,30 @@
+{
+  "title": "Move and renumber",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.",
+  "chosen": {
+    "key": "record",
+    "summary": "A new id, with the old one recorded.",
+    "because": "A citation made before the move still leads to the item."
+  },
+  "rejected": {
+    "rewrite": {
+      "summary": "Rewrite mentions, with no record.",
+      "because": "A link from outside the spec would break."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A008": "faf5cfaecf3e"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-04."
+  ]
+}

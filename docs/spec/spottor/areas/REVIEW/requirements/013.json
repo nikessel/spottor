@@ -1,0 +1,47 @@
+{
+  "title": "A review records the revisions",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-018",
+        "revision": "0ec3d38afaef"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN an author reviews an item, the tool SHALL record the current revision of each item that it cites.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D009": "47437476c89f",
+    "REVIEW-D012": "66a24e929cfa"
+  },
+  "terms": {
+    "author": "2b932c3d64c9",
+    "cite": "7c251bce7fe2",
+    "review": "e8730de9493a",
+    "revision": "9571160c4b8c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

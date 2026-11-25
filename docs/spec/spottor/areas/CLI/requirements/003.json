@@ -1,0 +1,44 @@
+{
+  "title": "Levels from the configuration",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-027",
+        "revision": "63b053cb5ec8"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL set the level of each diagnostic from the lint levels of the configuration.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D006": "9ddcc2b12ef8"
+  },
+  "terms": {
+    "diagnostic": "32773543c53c",
+    "lint level": "8ea4df551ddf",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

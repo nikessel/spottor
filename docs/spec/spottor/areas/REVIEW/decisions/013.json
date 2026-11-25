@@ -1,0 +1,30 @@
+{
+  "title": "Review points come from the author or the configuration",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence.",
+  "chosen": {
+    "key": "config",
+    "summary": "A default point for each kind and confidence.",
+    "because": "A lower confidence asks for a sooner review, and an author forgets to set one."
+  },
+  "rejected": {
+    "fixed": {
+      "summary": "One wait for every item.",
+      "because": "A sure report and a guess would then come back at the same time."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A004": "0d77325593d2"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-05."
+  ]
+}

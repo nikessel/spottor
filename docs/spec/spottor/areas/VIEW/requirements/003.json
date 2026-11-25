@@ -1,0 +1,43 @@
+{
+  "title": "Views in step",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-021",
+        "revision": "a17f13e82138"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a committed view differs from the view that the tool would write, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D003": "e1965091b751"
+  },
+  "terms": {
+    "tool": "45a1e872c953",
+    "view": "150de11db1aa"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

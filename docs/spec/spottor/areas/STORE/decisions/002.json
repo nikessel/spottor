@@ -1,0 +1,27 @@
+{
+  "title": "Writes as git does them",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer.",
+  "chosen": {
+    "key": "git",
+    "summary": "As git does.",
+    "because": "A reader then sees the old file or the new one, never part of one."
+  },
+  "rejected": {
+    "journal": {
+      "summary": "A journal for whole commands.",
+      "because": "Runs are cheap to repeat, and git shows the rest."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35."
+  ]
+}

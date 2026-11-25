@@ -1,0 +1,24 @@
+{
+  "name": "Views",
+  "purpose": "The markdown views of a spec that a person reads, and how soon and how stable the output is.",
+  "may_depend_on": [
+    "ANCHOR",
+    "AUTO",
+    "LANG",
+    "MODEL",
+    "PARSE",
+    "REVIEW",
+    "STORE"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "handled_by": "STORE"
+    },
+    "DIM-002": {
+      "handled_by": "STORE"
+    },
+    "DIM-003": {
+      "handled_by": "STORE"
+    }
+  }
+}

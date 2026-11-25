@@ -1,0 +1,44 @@
+{
+  "title": "Ungoverned files are warnings",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-013",
+        "revision": "6b4d38fda66f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a governed directory holds a content file that no item governs and no rule excludes, THEN the tool SHALL report a warning.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D006": "7dd8d7ec66f8"
+  },
+  "terms": {
+    "content file": "b193d1af7475",
+    "govern": "e155031abd6a",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

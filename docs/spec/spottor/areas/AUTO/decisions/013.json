@@ -1,0 +1,33 @@
+{
+  "title": "Autonomy against its later cost",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human.",
+  "chosen": {
+    "key": "report",
+    "summary": "A report by rung.",
+    "because": "Only a record of each write lets the modes be compared by what they cost."
+  },
+  "rejected": {
+    "none": {
+      "summary": "No report.",
+      "because": "The comparison would need a script for each question."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "AUTO-A008": "364772fffc89"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-06."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

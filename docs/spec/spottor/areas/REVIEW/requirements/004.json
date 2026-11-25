@@ -1,9 +1,13 @@
 {
   "title": "Every deferral comes back",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
     }
   },
   "level": {
@@ -24,7 +28,8 @@
     }
   ],
   "decisions": {
-    "REVIEW-D001": "b14b197fdc87"
+    "REVIEW-D001": "b14b197fdc87",
+    "REVIEW-D008": "7255882d0bed"
   },
   "terms": {
     "deferral": "a29c13d44008",

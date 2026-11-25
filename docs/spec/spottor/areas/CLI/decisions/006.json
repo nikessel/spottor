@@ -1,0 +1,30 @@
+{
+  "title": "Lint levels in the configuration",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group.",
+  "chosen": {
+    "key": "levels",
+    "summary": "Levels in the configuration.",
+    "because": "A project then sets how strict it is, as with cargo."
+  },
+  "rejected": {
+    "fixed": {
+      "summary": "Fixed levels.",
+      "because": "One level is unable to fit every project."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A004": "1eb9b9c15ec2"
+  },
+  "context": [
+    "F42. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-04."
+  ]
+}

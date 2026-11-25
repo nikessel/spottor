@@ -1,0 +1,30 @@
+{
+  "title": "A subcommand for each kind",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each kind has its own subcommand of new, with only the flags that kind has.",
+  "chosen": {
+    "key": "per-kind",
+    "summary": "A subcommand for each kind.",
+    "because": "A flag the kind lacks is then refused before the command runs."
+  },
+  "rejected": {
+    "one": {
+      "summary": "One command with every flag.",
+      "because": "The old edit command refused flags at run time."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A003": "0649e474153a"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-03."
+  ]
+}

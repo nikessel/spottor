@@ -1,0 +1,33 @@
+{
+  "title": "The layout of a spec",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "one_way",
+  "ruling": "A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.",
+  "chosen": {
+    "key": "by-kind",
+    "summary": "A directory for each kind and each area.",
+    "because": "A reader gets to an item from its id alone."
+  },
+  "rejected": {
+    "flat": {
+      "summary": "One directory for every item.",
+      "because": "A large spec would then be hard to browse."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "STORE-A001": "c736bee43890"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

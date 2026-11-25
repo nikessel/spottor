@@ -1,0 +1,43 @@
+{
+  "title": "Writes need the human",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-031",
+        "revision": "4cac78a89a73"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHILE no human is active, the tool SHALL refuse a write at a mode other than autonomous where the configuration enforces activity.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "AUTO-D004": "41b9bd445b8b"
+  },
+  "terms": {
+    "mode": "d4f5cebe9827",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

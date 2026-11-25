@@ -1,0 +1,44 @@
+{
+  "title": "JSON for programs",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-021",
+        "revision": "a17f13e82138"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHERE an author asks for JSON, the tool SHALL print one JSON object for each diagnostic.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D007": "ff607d9d9b33"
+  },
+  "terms": {
+    "author": "2b932c3d64c9",
+    "diagnostic": "32773543c53c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "git for history, not for checking",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The tool checks a spec with no git, and asks for git only for history.",
+  "chosen": {
+    "key": "history",
+    "summary": "git only for history.",
+    "because": "A spec can then be checked anywhere."
+  },
+  "rejected": {
+    "always": {
+      "summary": "git always.",
+      "because": "A spec could not be checked in an archive."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A010": "1f5113c721be"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-06."
+  ]
+}

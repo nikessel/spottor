@@ -1,0 +1,44 @@
+{
+  "title": "A backstop fires at its date",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-010",
+        "revision": "c346b1942e56"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN the date of a backstop passes, the tool SHALL fire its event.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D003": "d079013574d4"
+  },
+  "terms": {
+    "backstop": "1400b2350990",
+    "event": "fdecad064235",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

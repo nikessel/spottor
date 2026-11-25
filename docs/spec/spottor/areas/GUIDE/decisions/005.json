@@ -1,0 +1,30 @@
+{
+  "title": "How much to ask at once is guidance",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "How many questions to ask at once is guidance with things to weigh, which the human overrides.",
+  "chosen": {
+    "key": "guidance",
+    "summary": "Guidance only.",
+    "because": "It depends on the person and the day."
+  },
+  "rejected": {
+    "setting": {
+      "summary": "A setting.",
+      "because": "No one number fits a person on each day."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "GUIDE-A005": "55174c22348b"
+  },
+  "context": [
+    "F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05."
+  ]
+}

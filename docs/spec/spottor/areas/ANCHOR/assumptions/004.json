@@ -1,0 +1,18 @@
+{
+  "title": "nikessel agrees: no spec ids in content",
+  "status": "held",
+  "statement": "Given the choice, nikessel picks the option that the agent chose for no spec ids in content.",
+  "likelihood": "about_even",
+  "signpost": "nikessel rejects or changes the decision at the review.",
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "recheck": {
+    "by": {
+      "date": "2027-01-25"
+    }
+  },
+  "basis": [
+    "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  ]
+}

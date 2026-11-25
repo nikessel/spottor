@@ -1,0 +1,30 @@
+{
+  "title": "The guides are governed content",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.",
+  "chosen": {
+    "key": "files",
+    "summary": "Markdown files built in and anchored.",
+    "because": "spottor then governs its own documents as it governs those of a user."
+  },
+  "rejected": {
+    "strings": {
+      "summary": "Strings in the code.",
+      "because": "They could not be anchored by section."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "GUIDE-A001": "cceaf583248d"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GUID-01."
+  ]
+}

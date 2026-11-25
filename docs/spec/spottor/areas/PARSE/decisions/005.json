@@ -1,0 +1,30 @@
+{
+  "title": "syn reads Rust",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The built-in Rust parser reads each file with syn, once for each run, cached by content hash.",
+  "chosen": {
+    "key": "syn",
+    "summary": "syn, once for each file.",
+    "because": "syn is pure Rust and reads the full language."
+  },
+  "rejected": {
+    "tree-sitter": {
+      "summary": "tree-sitter.",
+      "because": "It needs a dependency written in another language."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "PARSE-A001": "587be83c149e"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-04."
+  ]
+}

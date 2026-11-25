@@ -1,0 +1,30 @@
+{
+  "title": "Governed directories in the configuration",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason.",
+  "chosen": {
+    "key": "config",
+    "summary": "A list in the configuration.",
+    "because": "A new file that nobody governs then shows at once."
+  },
+  "rejected": {
+    "baseline": {
+      "summary": "A count of lines as the old tool had.",
+      "because": "A count hides which file is new."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A003": "45d9331860da"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-06."
+  ]
+}

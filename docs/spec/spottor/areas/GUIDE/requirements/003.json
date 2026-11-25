@@ -1,0 +1,45 @@
+{
+  "title": "The method guide",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-005",
+        "revision": "697030dc83d2"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL print the method guide.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D013": "abf2223bdaa5",
+    "GUIDE-D002": "5037e3d9db12",
+    "GUIDE-D005": "75a1d3a93dec",
+    "REVIEW-D007": "bae54310c582"
+  },
+  "terms": {
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "spottor reads its own spec first",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.",
+  "chosen": {
+    "key": "self-first",
+    "summary": "Its own spec first.",
+    "because": "The work then moves to spottor soon, and its faults show early."
+  },
+  "rejected": {
+    "last": {
+      "summary": "Move the spec at the end.",
+      "because": "Faults would show late."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A013": "7a6d10244457"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01."
+  ],
+  "allow": {
+    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  }
+}

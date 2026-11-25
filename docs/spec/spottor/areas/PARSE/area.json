@@ -1,0 +1,21 @@
+{
+  "name": "Parsers",
+  "purpose": "How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser.",
+  "may_depend_on": [
+    "ANCHOR",
+    "MODEL",
+    "STORE"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "handled_by": "STORE"
+    },
+    "DIM-002": {
+      "handled_by": "STORE"
+    },
+    "DIM-003": "applies"
+  },
+  "reasons": {
+    "no-content": "It reads no content, so no malformed input reaches it."
+  }
+}

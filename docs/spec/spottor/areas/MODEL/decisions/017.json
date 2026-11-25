@@ -1,9 +1,8 @@
 {
   "title": "No requirement before an area",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "accepted": {
+      "on": "2026-11-25"
     }
   },
   "lock_in": "cheap",

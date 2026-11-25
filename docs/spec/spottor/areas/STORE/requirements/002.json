@@ -1,0 +1,56 @@
+{
+  "title": "One writer at a time",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-030",
+        "revision": "49d5d35d5d80"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHILE another run holds the write lock, the tool SHALL refuse a write with a message that names the lock.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D002": "5011105c95bd"
+  },
+  "terms": {
+    "tool": "45a1e872c953",
+    "write lock": "499760fb7cd0"
+  },
+  "conditions": {
+    "DIM-001": {
+      "not_applicable": "@no-write"
+    },
+    "DIM-002": "holds",
+    "DIM-003": {
+      "not_applicable": "@no-read"
+    }
+  },
+  "reasons": {
+    "no-read": "848035533e90",
+    "no-write": "51bf31bc23ed"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

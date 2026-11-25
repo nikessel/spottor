@@ -1,0 +1,43 @@
+{
+  "title": "Only new errors against a base commit",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-027",
+        "revision": "63b053cb5ec8"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHERE a check names a base commit, the tool SHALL report only the errors that are new against the base commit.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D011": "87c738e55649"
+  },
+  "terms": {
+    "base commit": "e29dc348a4fb",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "A deferral that comes back makes the item due",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "When a deferral reaches its point, its item is due until someone acts on it or defers it again.",
+  "chosen": {
+    "key": "due",
+    "summary": "The item is due until someone acts.",
+    "because": "Due is how the spec already brings work back, and a report shown once is soon missed."
+  },
+  "rejected": {
+    "once": {
+      "summary": "Report it once.",
+      "because": "A missed report then loses the wait."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A006": "4ea8b9ccd1d1"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-10."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Hand edits are allowed and checked",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A spec file may be edited by hand, and the check reports what a hand edit got wrong.",
+  "chosen": {
+    "key": "allowed",
+    "summary": "Allow hand edits, and check them.",
+    "because": "A merge is a hand edit, and refusing them helps nobody."
+  },
+  "rejected": {
+    "refuse": {
+      "summary": "Refuse every file not written by the tool.",
+      "because": "Each merge would then be refused."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "STORE-A004": "11dc47e5d2e8"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-05."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The choices of the agent, graded",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason.",
+  "chosen": {
+    "key": "field",
+    "summary": "A graded field on the decision.",
+    "because": "An assumption for each decision would have one citer each, and the field is listed the same way."
+  },
+  "rejected": {
+    "assumption": {
+      "summary": "An assumption for each decision.",
+      "because": "It doubles the items, each with one citer."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "AUTO-A006": "5e99ede7825f"
+  },
+  "context": [
+    "F47. While the spec is held by toulmin 0.6.0, each such decision cites an assumption instead. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-04."
+  ]
+}

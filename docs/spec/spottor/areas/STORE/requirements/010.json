@@ -1,0 +1,57 @@
+{
+  "title": "The lock is in the git directory",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-022",
+        "revision": "1829e5f9aeee"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL keep its write lock in the git directory.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D006": "5a49b9a2708e"
+  },
+  "terms": {
+    "git": "5233d1ec045a",
+    "tool": "45a1e872c953",
+    "write lock": "499760fb7cd0"
+  },
+  "conditions": {
+    "DIM-001": {
+      "not_applicable": "@no-write"
+    },
+    "DIM-002": "holds",
+    "DIM-003": {
+      "not_applicable": "@no-read"
+    }
+  },
+  "reasons": {
+    "no-read": "848035533e90",
+    "no-write": "51bf31bc23ed"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

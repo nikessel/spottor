@@ -1,0 +1,18 @@
+{
+  "name": "Controlled language",
+  "purpose": "The words a statement may use, the shapes of statements by kind, and the checks of each text against them.",
+  "may_depend_on": [
+    "MODEL"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  }
+}

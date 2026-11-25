@@ -1,0 +1,43 @@
+{
+  "title": "A warm check within a second",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-025",
+        "revision": "021197449f1f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN a warm check runs on a spec of five hundred items, the tool SHALL finish within one second.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D001": "e93f1c1aa5b0"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Hooks are documented, not installed",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI.",
+  "chosen": {
+    "key": "documented",
+    "summary": "Documented hooks.",
+    "because": "A tool that writes hooks unasked surprises a user."
+  },
+  "rejected": {
+    "install": {
+      "summary": "Install hooks at init.",
+      "because": "It changes the setup of a repository unasked."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A011": "ba57f4324b19"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-08."
+  ]
+}

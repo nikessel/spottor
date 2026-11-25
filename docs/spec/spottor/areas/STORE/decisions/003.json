@@ -1,0 +1,27 @@
+{
+  "title": "A version record and migrations",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.",
+  "chosen": {
+    "key": "record",
+    "summary": "A version record with migrations by fix.",
+    "because": "An upgrade then never breaks a spec unseen."
+  },
+  "rejected": {
+    "none": {
+      "summary": "No version record.",
+      "because": "A newer format would then be misread."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel (F17, F29). Draft F29."
+  ]
+}

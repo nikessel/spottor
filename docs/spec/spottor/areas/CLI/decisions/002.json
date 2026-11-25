@@ -1,0 +1,34 @@
+{
+  "title": "A converter moves the spec",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "one_way",
+  "ruling": "A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.",
+  "chosen": {
+    "key": "converter",
+    "summary": "A converter used once.",
+    "because": "Moving by hand loses dates and links, and an import command is a promise of compatibility."
+  },
+  "rejected": {
+    "hand": {
+      "summary": "By hand.",
+      "because": "Slow, and dates and links get lost."
+    },
+    "import": {
+      "summary": "An import command.",
+      "because": "A promise against the first non-goal."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02."
+  ],
+  "allow": {
+    "O03": "The converter is outside the product and runs once, so no requirement of the product carries it."
+  }
+}

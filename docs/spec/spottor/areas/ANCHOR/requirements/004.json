@@ -1,0 +1,45 @@
+{
+  "title": "No change, no drift",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-012",
+        "revision": "d066fe167d41"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF the content of each anchor matches its reviewed hash, THEN the tool SHALL report no drift.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D002": "48364e2ea28b"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "content": "d031807e98c7",
+    "drift": "3da5036c4fd7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

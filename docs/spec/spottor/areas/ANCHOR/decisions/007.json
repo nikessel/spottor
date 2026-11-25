@@ -1,0 +1,33 @@
+{
+  "title": "No spec ids in content",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A spec id written in a content file is an error, and the way from a file to its items is a command.",
+  "chosen": {
+    "key": "ban",
+    "summary": "Refuse spec ids in content.",
+    "because": "Links run from the spec to the content, and an id in code goes stale unseen."
+  },
+  "rejected": {
+    "allow": {
+      "summary": "Allow ids in comments.",
+      "because": "A comment that names a requirement goes stale without a check."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A004": "d1b2151cfafc"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-07."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

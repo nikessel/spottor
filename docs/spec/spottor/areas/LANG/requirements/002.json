@@ -1,0 +1,44 @@
+{
+  "title": "A limit on length",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-016",
+        "revision": "fcd46c7bb94b"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a statement holds more words than its spec allows, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "LANG-D007": "1df06b72e1c0"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "statement": "adbe4b3ffef8",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

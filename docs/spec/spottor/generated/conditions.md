@@ -44,12 +44,37 @@ The conditions the spec thinks through, how each area answers them, and each ans
 
 | Area | [DIM-001](conditions.md#dim-001) | [DIM-002](conditions.md#dim-002) | [DIM-003](conditions.md#dim-003) |
 |---|---|---|---|
+| [ANCHOR](areas/ANCHOR.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) |
+| [AUTO](areas/AUTO.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) |
+| [CLI](areas/CLI.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) |
+| [GUIDE](areas/GUIDE.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
+| [LANG](areas/LANG.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
 | [MODEL](areas/MODEL.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
+| [PARSE](areas/PARSE.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) | applies |
 | [REVIEW](areas/REVIEW.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
+| [STORE](areas/STORE.md) | applies | applies | applies |
+| [VIEW](areas/VIEW.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) | handled by [STORE](areas/STORE.md) |
 
 ## Not applicable or covered
 
-No requirement says a dimension does not apply to it.
+- [PARSE-R009](areas/PARSE.md#parse-r009) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-content`](#reason-parse-no-content)
+- [PARSE-R010](areas/PARSE.md#parse-r010) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-content`](#reason-parse-no-content)
+- [STORE-R001](areas/STORE.md#store-r001) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-read`](#reason-store-no-read)
+- [STORE-R002](areas/STORE.md#store-r002) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R002](areas/STORE.md#store-r002) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-read`](#reason-store-no-read)
+- [STORE-R003](areas/STORE.md#store-r003) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R003](areas/STORE.md#store-r003) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-read`](#reason-store-no-read)
+- [STORE-R008](areas/STORE.md#store-r008) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R009](areas/STORE.md#store-r009) for [DIM-002](conditions.md#dim-002): not applicable: [`@no-lock`](#reason-store-no-lock)
+- [STORE-R010](areas/STORE.md#store-r010) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R010](areas/STORE.md#store-r010) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-read`](#reason-store-no-read)
+- [STORE-R011](areas/STORE.md#store-r011) for [DIM-002](conditions.md#dim-002): not applicable: [`@no-lock`](#reason-store-no-lock)
+- [STORE-R012](areas/STORE.md#store-r012) for [DIM-002](conditions.md#dim-002): not applicable: [`@no-lock`](#reason-store-no-lock)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-002](conditions.md#dim-002): not applicable: [`@no-lock`](#reason-store-no-lock)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-003](conditions.md#dim-003): not applicable: [`@no-read`](#reason-store-no-read)
+- [STORE-R014](areas/STORE.md#store-r014) for [DIM-001](conditions.md#dim-001): not applicable: [`@no-write`](#reason-store-no-write)
+- [STORE-R014](areas/STORE.md#store-r014) for [DIM-002](conditions.md#dim-002): not applicable: [`@no-lock`](#reason-store-no-lock)
 
 ## Shared reasons
 
@@ -63,6 +88,12 @@ Nothing cites it.
 
 The area reads and writes no files. Writes, locks and parsing belong to the area that stores the spec, which answers this dimension once it exists; until then the area is outside it.
 
+- area [GUIDE](areas/GUIDE.md): [DIM-001](conditions.md#dim-001)
+- area [GUIDE](areas/GUIDE.md): [DIM-002](conditions.md#dim-002)
+- area [GUIDE](areas/GUIDE.md): [DIM-003](conditions.md#dim-003)
+- area [LANG](areas/LANG.md): [DIM-001](conditions.md#dim-001)
+- area [LANG](areas/LANG.md): [DIM-002](conditions.md#dim-002)
+- area [LANG](areas/LANG.md): [DIM-003](conditions.md#dim-003)
 - area [MODEL](areas/MODEL.md): [DIM-001](conditions.md#dim-001)
 - area [MODEL](areas/MODEL.md): [DIM-002](conditions.md#dim-002)
 - area [MODEL](areas/MODEL.md): [DIM-003](conditions.md#dim-003)
@@ -81,4 +112,42 @@ Nothing cites it.
 The only user so far is the author of this spec, so the need rests on low confidence until research or other users show it.
 
 Nothing cites it.
+
+### <a id="reason-parse-no-content"></a> `@no-content` ([PARSE](areas/PARSE.md))
+
+It reads no content, so no malformed input reaches it.
+
+- [PARSE-R009](areas/PARSE.md#parse-r009) for [DIM-003](conditions.md#dim-003)
+- [PARSE-R010](areas/PARSE.md#parse-r010) for [DIM-003](conditions.md#dim-003)
+
+### <a id="reason-store-no-lock"></a> `@no-lock` ([STORE](areas/STORE.md))
+
+It takes no lock, so no other run contends with it.
+
+- [STORE-R009](areas/STORE.md#store-r009) for [DIM-002](conditions.md#dim-002)
+- [STORE-R011](areas/STORE.md#store-r011) for [DIM-002](conditions.md#dim-002)
+- [STORE-R012](areas/STORE.md#store-r012) for [DIM-002](conditions.md#dim-002)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-002](conditions.md#dim-002)
+- [STORE-R014](areas/STORE.md#store-r014) for [DIM-002](conditions.md#dim-002)
+
+### <a id="reason-store-no-read"></a> `@no-read` ([STORE](areas/STORE.md))
+
+It reads no spec file, so no malformed input reaches it.
+
+- [STORE-R001](areas/STORE.md#store-r001) for [DIM-003](conditions.md#dim-003)
+- [STORE-R002](areas/STORE.md#store-r002) for [DIM-003](conditions.md#dim-003)
+- [STORE-R003](areas/STORE.md#store-r003) for [DIM-003](conditions.md#dim-003)
+- [STORE-R010](areas/STORE.md#store-r010) for [DIM-003](conditions.md#dim-003)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-003](conditions.md#dim-003)
+
+### <a id="reason-store-no-write"></a> `@no-write` ([STORE](areas/STORE.md))
+
+It writes no file, so a run cut short loses nothing.
+
+- [STORE-R002](areas/STORE.md#store-r002) for [DIM-001](conditions.md#dim-001)
+- [STORE-R003](areas/STORE.md#store-r003) for [DIM-001](conditions.md#dim-001)
+- [STORE-R008](areas/STORE.md#store-r008) for [DIM-001](conditions.md#dim-001)
+- [STORE-R010](areas/STORE.md#store-r010) for [DIM-001](conditions.md#dim-001)
+- [STORE-R013](areas/STORE.md#store-r013) for [DIM-001](conditions.md#dim-001)
+- [STORE-R014](areas/STORE.md#store-r014) for [DIM-001](conditions.md#dim-001)
 

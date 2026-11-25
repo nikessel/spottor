@@ -1,9 +1,13 @@
 {
   "title": "No cycle of parents",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
     }
   },
   "level": {
@@ -24,7 +28,8 @@
     }
   ],
   "decisions": {
-    "MODEL-D006": "3855c3798dc9"
+    "MODEL-D006": "3855c3798dc9",
+    "MODEL-D010": "8cd4eeb0b097"
   },
   "terms": {
     "parent": "34ad860c3dda",

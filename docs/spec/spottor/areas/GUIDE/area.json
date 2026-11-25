@@ -1,0 +1,26 @@
+{
+  "name": "Guidance",
+  "purpose": "The guides that the binary prints, and what they tell an agent or a person to do.",
+  "may_depend_on": [
+    "ANCHOR",
+    "AUTO",
+    "CLI",
+    "LANG",
+    "MODEL",
+    "PARSE",
+    "REVIEW",
+    "STORE",
+    "VIEW"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  }
+}

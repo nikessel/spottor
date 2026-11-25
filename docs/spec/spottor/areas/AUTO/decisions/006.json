@@ -1,0 +1,30 @@
+{
+  "title": "Automation is an area",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.",
+  "chosen": {
+    "key": "area",
+    "summary": "An area of its own.",
+    "because": "It is one subject with its own words, and a user with no agent can turn it off as a whole."
+  },
+  "rejected": {
+    "model": {
+      "summary": "All of it in the item model.",
+      "because": "Every area would cite the item model for it."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "AUTO-A001": "073c390fb7f2"
+  },
+  "context": [
+    "Session 8, batch 1, question 6. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AREA-02."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "What counts as a test",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-007",
+        "revision": "6f2da1e1c06f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL count a function as a test only when an attribute whose last segment is test marks it.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "PARSE-D004": "1333b7373d8e",
+    "PARSE-D006": "387c566e3ca7"
+  },
+  "terms": {
+    "test": "bd037193b045",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

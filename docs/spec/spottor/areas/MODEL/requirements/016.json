@@ -1,0 +1,41 @@
+{
+  "title": "A non-goal names its guards",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-011",
+        "revision": "d8b820d5f6ae"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a non-goal names no guard, THEN the tool SHALL report a warning.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "terms": {
+    "guard": "437441bb88e8",
+    "non-goal": "2c622f1c50c0",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

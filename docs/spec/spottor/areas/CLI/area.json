@@ -1,0 +1,25 @@
+{
+  "name": "Command line",
+  "purpose": "The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas.",
+  "may_depend_on": [
+    "ANCHOR",
+    "AUTO",
+    "LANG",
+    "MODEL",
+    "PARSE",
+    "REVIEW",
+    "STORE",
+    "VIEW"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "handled_by": "STORE"
+    },
+    "DIM-002": {
+      "handled_by": "STORE"
+    },
+    "DIM-003": {
+      "handled_by": "STORE"
+    }
+  }
+}

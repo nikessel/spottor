@@ -1,0 +1,30 @@
+{
+  "title": "What a deferral records",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A deferral records its point, a reason of one sentence, and the mode and author of its write.",
+  "chosen": {
+    "key": "full",
+    "summary": "The point, a reason, the mode and the author.",
+    "because": "A deferral is a choice, and the agent takes many of them."
+  },
+  "rejected": {
+    "point": {
+      "summary": "The point only.",
+      "because": "Nobody could later tell why it waits."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A008": "2b032a910633"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-12."
+  ]
+}

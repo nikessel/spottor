@@ -1,0 +1,53 @@
+{
+  "title": "A broken index is built again",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-030",
+        "revision": "49d5d35d5d80"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF its index is unreadable, THEN the tool SHALL build the index again from the content.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D006": "5a49b9a2708e"
+  },
+  "terms": {
+    "content": "d031807e98c7",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": "holds",
+    "DIM-002": {
+      "not_applicable": "@no-lock"
+    },
+    "DIM-003": "holds"
+  },
+  "reasons": {
+    "no-lock": "03a21f618942"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

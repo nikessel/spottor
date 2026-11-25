@@ -1,0 +1,33 @@
+{
+  "title": "The dependency budget",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.",
+  "chosen": {
+    "key": "budget",
+    "summary": "A short list of crates.",
+    "because": "Each crate is code that the author does not know."
+  },
+  "rejected": {
+    "free": {
+      "summary": "Any crate.",
+      "because": "The build would grow and slow down."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "VIEW-A005": "9d7b4acc3fa7"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

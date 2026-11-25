@@ -1,9 +1,13 @@
 {
   "title": "No likelihood below high confidence",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
     }
   },
   "level": {
@@ -24,7 +28,10 @@
     }
   ],
   "decisions": {
-    "MODEL-D012": "88a5c2d7250c"
+    "MODEL-D011": "749a2bff044e",
+    "MODEL-D012": "88a5c2d7250c",
+    "MODEL-D013": "8626948b146c",
+    "MODEL-D014": "389a7ac61e3b"
   },
   "terms": {
     "confidence": "890c90553b82",

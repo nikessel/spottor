@@ -1,0 +1,17 @@
+{
+  "name": "Storage",
+  "purpose": "How a spec is held in files, read, written, locked and configured.",
+  "may_depend_on": [
+    "MODEL"
+  ],
+  "conditions": {
+    "DIM-001": "applies",
+    "DIM-002": "applies",
+    "DIM-003": "applies"
+  },
+  "reasons": {
+    "no-lock": "It takes no lock, so no other run contends with it.",
+    "no-read": "It reads no spec file, so no malformed input reaches it.",
+    "no-write": "It writes no file, so a run cut short loses nothing."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "A collision takes the next id",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-018",
+        "revision": "0ec3d38afaef"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a merged branch gives a held id to another item, THEN the tool SHALL give the item of the branch the next free id.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D001": "004e553e34f6"
+  },
+  "terms": {
+    "id": "49f74e5ff8e7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

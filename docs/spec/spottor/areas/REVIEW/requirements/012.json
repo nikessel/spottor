@@ -1,0 +1,43 @@
+{
+  "title": "Due items in the tally",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-010",
+        "revision": "c346b1942e56"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL count the due items in the tally of each check.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D018": "7f49c05cc94e"
+  },
+  "terms": {
+    "due": "baf744e4af19",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

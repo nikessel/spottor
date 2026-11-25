@@ -1,0 +1,45 @@
+{
+  "title": "Existing content can be anchored",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-028",
+        "revision": "f227b0f96f66"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL let an author anchor a new item to content that existed before the item.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D014": "81601f46f395"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "author": "2b932c3d64c9",
+    "content": "d031807e98c7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

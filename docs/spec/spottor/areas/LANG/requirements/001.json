@@ -1,0 +1,46 @@
+{
+  "title": "Only known words",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-017",
+        "revision": "1823df9dddab"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a statement holds a word that is in no dictionary and no vocabulary, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "LANG-D002": "6e16d29651b8",
+    "LANG-D009": "6e8c2626b73e"
+  },
+  "terms": {
+    "dictionary": "2fb7bb893acd",
+    "statement": "adbe4b3ffef8",
+    "tool": "45a1e872c953",
+    "vocabulary": "120b9ea4f248"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

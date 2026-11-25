@@ -1,0 +1,34 @@
+{
+  "title": "A deferred act holds back its warnings",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "While an act of an item is deferred, the warnings about that act are held back, and every other check holds.",
+  "chosen": {
+    "key": "hold-back",
+    "summary": "Hold back the warnings about the act that waits.",
+    "because": "Each such warning says what the deferral already records."
+  },
+  "rejected": {
+    "hide": {
+      "summary": "Hide the item until it comes back.",
+      "because": "Work that is still wanted would then be out of sight."
+    },
+    "nothing": {
+      "summary": "Keep every warning.",
+      "because": "Warnings about planned work hide the ones that matter."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A007": "cd9952e95cfb"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-11."
+  ]
+}

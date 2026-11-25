@@ -1,0 +1,27 @@
+{
+  "title": "No logic for test files or features",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The tool has no logic of its own for which files hold tests or which features a test needs.",
+  "chosen": {
+    "key": "none",
+    "summary": "A parser says which parts are tests, and nothing more.",
+    "because": "Nothing else in the spec needs more."
+  },
+  "rejected": {
+    "tree": {
+      "summary": "The module tree, as the old tool built it.",
+      "because": "It rebuilt the logic of the compiler."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25. Draft SG-RUST-02."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "A drift report shows what changed",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Where git holds the reviewed content, the drift report shows the diff from it to the current content.",
+  "chosen": {
+    "key": "diff",
+    "summary": "Show the diff.",
+    "because": "A reviewer needs to see what changed, and the hash is already the key in git."
+  },
+  "rejected": {
+    "hash": {
+      "summary": "Show only that the hash moved.",
+      "because": "The reviewer then has to search for the change alone."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A006": "1cdaebfee2a8"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-09."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Fix records the new place",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-012",
+        "revision": "d066fe167d41"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN an author runs a check with the fix flag, the tool SHALL record the new place of each moved anchor.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D003": "25c620725cb2"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "author": "2b932c3d64c9",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

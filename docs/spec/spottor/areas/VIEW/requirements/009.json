@@ -1,0 +1,43 @@
+{
+  "title": "One second on a repository of ten thousand files",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-026",
+        "revision": "0ab285d8432a"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "WHEN a warm check runs in a repository of ten thousand files, the tool SHALL finish within one second.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "A speed is a property of a run, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D001": "e93f1c1aa5b0",
+    "VIEW-D006": "b454f4f279da"
+  },
+  "terms": {
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

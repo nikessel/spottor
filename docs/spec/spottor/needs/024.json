@@ -1,11 +1,6 @@
 {
   "title": "A newer spec is read when nothing breaks",
-  "status": {
-    "proposed": {
-      "since": "2026-11-24",
-      "next": "2026-12-22"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The tool SHALL let a binary read a spec written by a newer version when no breaking format change is between them.",
   "rationale": [

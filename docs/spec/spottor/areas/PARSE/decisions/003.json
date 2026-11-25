@@ -1,0 +1,27 @@
+{
+  "title": "No formatter run by the tool",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes.",
+  "chosen": {
+    "key": "none",
+    "summary": "No formatter.",
+    "because": "A check then runs no tool of the user and writes no file."
+  },
+  "rejected": {
+    "filter": {
+      "summary": "A formatter as a filter.",
+      "because": "It runs a process for each file that changed."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25. Draft SG-RUST-07."
+  ]
+}

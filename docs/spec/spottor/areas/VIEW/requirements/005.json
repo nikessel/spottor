@@ -1,0 +1,44 @@
+{
+  "title": "The same views each time",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-029",
+        "revision": "ae3b631910d3"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL write the same views from the same spec.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "VIEW-D005": "3fd2e659aa70"
+  },
+  "terms": {
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953",
+    "view": "150de11db1aa"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

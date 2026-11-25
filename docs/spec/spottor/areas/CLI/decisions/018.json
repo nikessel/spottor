@@ -1,0 +1,33 @@
+{
+  "title": "How each kind of requirement is shown to hold",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git.",
+  "chosen": {
+    "key": "fixtures",
+    "summary": "Fixtures, faults and the hashes of git.",
+    "because": "Each proves a claim that a reader of the code alone is unable to check."
+  },
+  "rejected": {
+    "manual": {
+      "summary": "Manual checks.",
+      "because": "They are not repeated."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A016": "2634d0f72469"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VERI."
+  ],
+  "allow": {
+    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  }
+}

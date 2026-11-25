@@ -1,0 +1,42 @@
+{
+  "title": "A cause for each retired item",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-019",
+        "revision": "e1e6832a65d7"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL hold a cause in each retired item.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D005": "8e2ae51d2f5a"
+  },
+  "terms": {
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

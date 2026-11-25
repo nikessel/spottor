@@ -1,0 +1,50 @@
+{
+  "title": "Canonical form on request",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-021",
+        "revision": "a17f13e82138"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL let an author rewrite each spec file into canonical form.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "STORE-D001": "1bae7a60d1c0"
+  },
+  "terms": {
+    "author": "2b932c3d64c9",
+    "canonical form": "a85d970d58bb",
+    "spec file": "d39a923365c8",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-001": "holds",
+    "DIM-002": "holds",
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "The setup comes first",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-002",
+        "revision": "c0f1183db667"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL refuse the first item of a spec until its setup holds a default mode.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "AUTO-D010": "660fdb109b8c"
+  },
+  "terms": {
+    "mode": "d4f5cebe9827",
+    "setup": "2dc0ea3f98b0",
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

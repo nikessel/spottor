@@ -1,0 +1,30 @@
+{
+  "title": "From a file to its items",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it.",
+  "chosen": {
+    "key": "which",
+    "summary": "A command from a file to its items.",
+    "because": "A person who changes content then sees the spec about it."
+  },
+  "rejected": {
+    "none": {
+      "summary": "No command.",
+      "because": "The way from code to the spec would need a search."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A005": "6ec12de02266"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-08."
+  ]
+}

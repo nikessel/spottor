@@ -1,0 +1,44 @@
+{
+  "title": "A lowered ceiling",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-002",
+        "revision": "c0f1183db667"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF an item was written above a ceiling that was lowered later, THEN the tool SHALL report it for review.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "AUTO-D010": "660fdb109b8c"
+  },
+  "terms": {
+    "ceiling": "cef21f45e883",
+    "review": "e8730de9493a",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

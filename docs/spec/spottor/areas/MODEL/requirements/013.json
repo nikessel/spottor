@@ -1,0 +1,44 @@
+{
+  "title": "Each need serves a group",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-008",
+        "revision": "50041340fae2"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a need serves no user group, THEN the tool SHALL report a warning.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D015": "4841a61477f4",
+    "MODEL-D022": "3e4dc5b72339"
+  },
+  "terms": {
+    "need": "e2a93fdc38a7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

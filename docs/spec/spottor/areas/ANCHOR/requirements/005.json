@@ -1,0 +1,43 @@
+{
+  "title": "A heading selects its section",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-015",
+        "revision": "935b72308900"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL end the section of a heading anchor before the next heading of its level.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D004": "b664a1a64743"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

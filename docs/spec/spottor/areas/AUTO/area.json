@@ -1,0 +1,20 @@
+{
+  "name": "Automation",
+  "purpose": "How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs.",
+  "may_depend_on": [
+    "MODEL",
+    "REVIEW",
+    "STORE"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "handled_by": "STORE"
+    },
+    "DIM-002": {
+      "handled_by": "STORE"
+    },
+    "DIM-003": {
+      "handled_by": "STORE"
+    }
+  }
+}

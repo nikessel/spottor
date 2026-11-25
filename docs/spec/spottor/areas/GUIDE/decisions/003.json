@@ -1,0 +1,30 @@
+{
+  "title": "A guide for each kind",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Each kind has a guide that says what it is and the rules for writing one, read before writing one.",
+  "chosen": {
+    "key": "per-kind",
+    "summary": "A guide for each kind.",
+    "because": "An agent then writes each item right the first time."
+  },
+  "rejected": {
+    "one": {
+      "summary": "One guide for every kind.",
+      "because": "It is long, and most of it is about other kinds."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "GUIDE-A003": "abc97e13eccd"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-03."
+  ]
+}

@@ -17,7 +17,7 @@ May depend on: [MODEL](MODEL.md)
 
 **WHEN an item gets a new revision, the tool SHALL make each item that cites it due for review.**
 
-- standing: pending, system level, lock-in cheap, event-driven
+- standing: live, system level, lock-in cheap, event-driven
 - refines: [NEED-018](../needs.md#need-018)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (Revisions change in spec files between runs, which the compiler cannot see.), planned
@@ -29,7 +29,7 @@ May depend on: [MODEL](MODEL.md)
 
 **WHEN the grade of an item falls, the tool SHALL make each item that cites it due for review.**
 
-- standing: pending, system level, lock-in cheap, event-driven
+- standing: live, system level, lock-in cheap, event-driven
 - refines: [NEED-008](../needs.md#need-008)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (Grades change in spec files between runs, which the compiler cannot see.), planned
@@ -43,7 +43,7 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 
 **The tool SHALL hold a review point in each grade.**
 
-- standing: pending, system level, lock-in costly, ubiquitous
+- standing: live, system level, lock-in costly, ubiquitous
 - refines: [NEED-010](../needs.md#need-010)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: construction by compiler, planned
@@ -55,13 +55,13 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 
 **The tool SHALL hold in each deferral the point that brings its item back.**
 
-- standing: pending, system level, lock-in costly, ubiquitous
+- standing: live, system level, lock-in costly, ubiquitous
 - refines: [NEED-019](../needs.md#need-019)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: construction by compiler, planned
 - terms: [deferral](../dictionary.md#term-deferral) (spec), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
-- decisions: [REVIEW-D001](../decisions.md#review-d001)
+- decisions: [REVIEW-D001](../decisions.md#review-d001), [REVIEW-D008](../decisions.md#review-d008)
 
 The point is a date or an event, and a chain of events ends in a backstop.
 
@@ -69,7 +69,7 @@ The point is a date or an event, and a chain of events ends in a backstop.
 
 **IF a chain of events does not end in a backstop, THEN the tool SHALL report it at the level that the configuration sets.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-010](../needs.md#need-010)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (A chain is a property of the events of the whole spec, which no type can rule out.), planned
@@ -83,13 +83,145 @@ A backstop is a date set for a choice, or a review on a schedule. The configurat
 
 **IF an item rests on weak grounds with no wait and no reason, THEN the tool SHALL report it at the level the configuration sets.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-009](../needs.md#need-009)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (Grounds grow weak in spec files between runs, which the compiler cannot see.), planned
 - terms: [grounds](../dictionary.md#term-grounds) (core), [rest](../dictionary.md#term-rest) (core), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
-- decisions: [REVIEW-D006](../decisions.md#review-d006)
+- decisions: [REVIEW-D006](../decisions.md#review-d006), [REVIEW-D010](../decisions.md#review-d010)
 
 Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item.
+
+### <a id="review-r007"></a> REVIEW-R007: A deferral comes back
+
+**WHEN a deferral reaches its point, the tool SHALL make its item due for review.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [deferral](../dictionary.md#term-deferral) (spec), [due](../dictionary.md#term-due) (core), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D015](../decisions.md#review-d015)
+
+### <a id="review-r008"></a> REVIEW-R008: A deferred act holds back its warnings
+
+**WHILE an act of an item is deferred, the tool SHALL hold back the warnings about that act.**
+
+- standing: live, system level, lock-in cheap, state-driven
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [defer](../dictionary.md#term-defer) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D016](../decisions.md#review-d016)
+
+### <a id="review-r009"></a> REVIEW-R009: A fired event brings its waits back
+
+**WHEN a named event fires, the tool SHALL make each item that waits on it due for review.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [due](../dictionary.md#term-due) (core), [named event](../dictionary.md#term-named-event) (spec), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D002](../decisions.md#review-d002), [REVIEW-D009](../decisions.md#review-d009)
+
+### <a id="review-r010"></a> REVIEW-R010: A backstop fires at its date
+
+**WHEN the date of a backstop passes, the tool SHALL fire its event.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [backstop](../dictionary.md#term-backstop) (spec), [event](../dictionary.md#term-event) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D003](../decisions.md#review-d003)
+
+### <a id="review-r011"></a> REVIEW-R011: A reason in each deferral
+
+**The tool SHALL hold a reason in each deferral.**
+
+- standing: live, system level, lock-in cheap, ubiquitous
+- refines: [NEED-001](../needs.md#need-001)
+- declared: text mode autonomous, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [deferral](../dictionary.md#term-deferral) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D017](../decisions.md#review-d017)
+
+### <a id="review-r012"></a> REVIEW-R012: Due items in the tally
+
+**The tool SHALL count the due items in the tally of each check.**
+
+- standing: live, system level, lock-in cheap, ubiquitous
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [due](../dictionary.md#term-due) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D018](../decisions.md#review-d018)
+
+### <a id="review-r013"></a> REVIEW-R013: A review records the revisions
+
+**WHEN an author reviews an item, the tool SHALL record the current revision of each item that it cites.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [author](../dictionary.md#term-author) (core), [cite](../dictionary.md#term-cite) (core), [review](../dictionary.md#term-review) (core), [revision](../dictionary.md#term-revision) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D009](../decisions.md#model-d009), [REVIEW-D012](../decisions.md#review-d012)
+
+### <a id="review-r014"></a> REVIEW-R014: A rephrase is marked
+
+**IF a cited item changed only in its wording, THEN the tool SHALL mark its due citations as rephrased.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [citation](../dictionary.md#term-citation) (core), [cite](../dictionary.md#term-cite) (core), [due](../dictionary.md#term-due) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D011](../decisions.md#review-d011)
+
+### <a id="review-r015"></a> REVIEW-R015: A default review point
+
+**WHEN an author gives a grade with no review point, the tool SHALL set the point that the configuration gives for its confidence.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [author](../dictionary.md#term-author) (core), [confidence](../dictionary.md#term-confidence) (spec), [grade](../dictionary.md#term-grade) (spec), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D013](../decisions.md#review-d013)
+
+### <a id="review-r016"></a> REVIEW-R016: A deferred area defers its items
+
+**WHILE an area is deferred, the tool SHALL hold each of its items deferred with it.**
+
+- standing: live, system level, lock-in cheap, state-driven
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [area](../dictionary.md#term-area) (core), [defer](../dictionary.md#term-defer) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D014](../decisions.md#review-d014)
+
+### <a id="review-r017"></a> REVIEW-R017: A snooze is recorded
+
+**WHEN an author defers a due review, the tool SHALL record the deferral in the item.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [author](../dictionary.md#term-author) (core), [defer](../dictionary.md#term-defer) (spec), [deferral](../dictionary.md#term-deferral) (spec), [due](../dictionary.md#term-due) (core), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D014](../decisions.md#review-d014)
 

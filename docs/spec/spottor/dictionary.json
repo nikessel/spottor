@@ -1,4 +1,25 @@
 {
+  "activity log": {
+    "kind": {
+      "noun": {
+        "plural": "activity logs"
+      }
+    },
+    "definition": "The file in a spec that holds each period in which a human was active, and each check-in.",
+    "status": "approved"
+  },
+  "amend": {
+    "kind": {
+      "verb": {
+        "third": "amends",
+        "past": "amended",
+        "past_participle": "amended",
+        "gerund": "amending"
+      }
+    },
+    "definition": "To reword an item or add to it, with no change to what it is for and no new id.",
+    "status": "approved"
+  },
   "backstop": {
     "kind": {
       "noun": {
@@ -6,6 +27,51 @@
       }
     },
     "definition": "An event that fires by itself at a date, such as a date set for a choice or a review on a schedule, and so ends a chain of events.",
+    "status": "approved"
+  },
+  "base commit": {
+    "kind": {
+      "noun": {
+        "plural": "base commits"
+      }
+    },
+    "definition": "The commit that a check compares the spec against, so that it reports only what is new.",
+    "status": "approved"
+  },
+  "blob": {
+    "kind": {
+      "noun": {
+        "plural": "blobs"
+      }
+    },
+    "definition": "The object in which git holds the content of one file, named by its hash.",
+    "status": "approved"
+  },
+  "canonical form": {
+    "kind": {
+      "noun": {
+        "plural": "canonical forms"
+      }
+    },
+    "definition": "The one layout of a spec file that the tool writes: fields in the order of their type, two spaces for each level and a line break at the end.",
+    "status": "approved"
+  },
+  "ceiling": {
+    "kind": {
+      "noun": {
+        "plural": "ceilings"
+      }
+    },
+    "definition": "The highest rung that the setup allows for a write.",
+    "status": "approved"
+  },
+  "check-in": {
+    "kind": {
+      "noun": {
+        "plural": "check-ins"
+      }
+    },
+    "definition": "A session in which the human says from memory what was built and why, and the agent gives the facts but not the answers.",
     "status": "approved"
   },
   "concurrent run": {
@@ -40,6 +106,40 @@
     "definition": "A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.",
     "status": "approved"
   },
+  "converter": {
+    "kind": {
+      "noun": {
+        "plural": "converters"
+      }
+    },
+    "definition": "The program outside the product that moves this spec once from the format of toulmin to the format of spottor.",
+    "status": "approved"
+  },
+  "criticality": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "What a failure of the product costs, as a spec says once.",
+    "status": "approved"
+  },
+  "current spec": {
+    "kind": {
+      "noun": {
+        "plural": "current specs"
+      }
+    },
+    "definition": "The spec that a file in the git directory names, to which the active time of a human counts.",
+    "status": "approved"
+  },
+  "custom parser": {
+    "kind": {
+      "noun": {
+        "plural": "custom parsers"
+      }
+    },
+    "definition": "A parser that a user gives as a program, which the tool runs and speaks to in lines of JSON.",
+    "status": "approved"
+  },
   "cut run": {
     "kind": {
       "noun": {
@@ -68,6 +168,15 @@
       }
     },
     "definition": "A choice to leave an item for later, held with the date or the event that brings it back.",
+    "status": "approved"
+  },
+  "diagnostic": {
+    "kind": {
+      "noun": {
+        "plural": "diagnostics"
+      }
+    },
+    "definition": "One finding of a check, with a code, a level, a message and the item or file it is about.",
     "status": "approved"
   },
   "event": {
@@ -114,6 +223,15 @@
     "definition": "The states that an item goes through, from proposed to retired, shared by every kind of item.",
     "status": "approved"
   },
+  "lint level": {
+    "kind": {
+      "noun": {
+        "plural": "lint levels"
+      }
+    },
+    "definition": "How a diagnostic counts in a run: allow, warning or deny.",
+    "status": "approved"
+  },
   "lone run": {
     "kind": {
       "noun": {
@@ -121,6 +239,15 @@
       }
     },
     "definition": "A run while no other run of the tool or of git uses its files.",
+    "status": "approved"
+  },
+  "main branch": {
+    "kind": {
+      "noun": {
+        "plural": "main branches"
+      }
+    },
+    "definition": "The branch whose ids are final, by default the default branch of the repository.",
     "status": "approved"
   },
   "malformed file": {
@@ -132,11 +259,86 @@
     "definition": "A file that the tool reads and that is not in the form it expects.",
     "status": "approved"
   },
+  "manifest": {
+    "kind": {
+      "noun": {
+        "plural": "manifests"
+      }
+    },
+    "definition": "The file at the root of a Rust package that names the package and what it depends on.",
+    "status": "approved"
+  },
+  "mode": {
+    "kind": {
+      "noun": {
+        "plural": "modes"
+      }
+    },
+    "definition": "How an item, a write or the code of a requirement was written: the rung of the agent and the order in which the human and the agent answered.",
+    "status": "approved"
+  },
+  "named event": {
+    "kind": {
+      "noun": {
+        "plural": "named events"
+      }
+    },
+    "definition": "An event that an author declares and fires by hand, with how the author knows of it and a backstop.",
+    "status": "approved"
+  },
+  "parser": {
+    "kind": {
+      "noun": {
+        "plural": "parsers"
+      }
+    },
+    "definition": "What reads one type of content file for the tool: bytes, the built-in Rust parser or a custom parser.",
+    "status": "approved"
+  },
+  "period": {
+    "kind": {
+      "noun": {
+        "plural": "periods"
+      }
+    },
+    "definition": "A time in which a human was active, from a toggle on to a toggle off or a timeout.",
+    "status": "approved"
+  },
   "petgraph": {
     "kind": {
       "noun": {}
     },
     "definition": "The Rust crate for graphs that the code uses to hold items and their links.",
+    "status": "approved"
+  },
+  "rung": {
+    "kind": {
+      "noun": {
+        "plural": "rungs"
+      }
+    },
+    "definition": "One step of the ladder of modes, from facts only to autonomous, that says how much the agent decided.",
+    "status": "approved"
+  },
+  "setup": {
+    "kind": {
+      "noun": {
+        "plural": "setups"
+      }
+    },
+    "definition": "The default mode and the ceilings that a spec sets for itself, its areas and its kinds of item.",
+    "status": "approved"
+  },
+  "snooze": {
+    "kind": {
+      "verb": {
+        "third": "snoozes",
+        "past": "snoozed",
+        "past_participle": "snoozed",
+        "gerund": "snoozing"
+      }
+    },
+    "definition": "To defer a review that is due, which the tool records as a deferral.",
     "status": "approved"
   },
   "spec file": {
@@ -162,6 +364,15 @@
     "definition": "The state of an item in its lifecycle.",
     "status": "approved"
   },
+  "timeout": {
+    "kind": {
+      "noun": {
+        "plural": "timeouts"
+      }
+    },
+    "definition": "The time after which a period that nobody toggled off ends by itself.",
+    "status": "approved"
+  },
   "tool": {
     "kind": {
       "system": {
@@ -174,6 +385,15 @@
   "toulmin": {
     "kind": "proper_noun",
     "definition": "The program that came before spottor, and that checks this spec until spottor can.",
+    "status": "approved"
+  },
+  "view": {
+    "kind": {
+      "noun": {
+        "plural": "views"
+      }
+    },
+    "definition": "A markdown file that the tool writes from a spec for a person to read.",
     "status": "approved"
   },
   "well-formed file": {
@@ -192,6 +412,15 @@
       }
     },
     "definition": "A run whose writes all finish.",
+    "status": "approved"
+  },
+  "write lock": {
+    "kind": {
+      "noun": {
+        "plural": "write locks"
+      }
+    },
+    "definition": "The file in the git directory that a run holds while it writes, so that a second writer is refused.",
     "status": "approved"
   }
 }

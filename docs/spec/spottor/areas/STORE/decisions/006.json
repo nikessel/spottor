@@ -1,0 +1,30 @@
+{
+  "title": "The lock and the index live in the git directory",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The write lock, the index and the caches live in a directory of their own inside the git directory.",
+  "chosen": {
+    "key": "git-dir",
+    "summary": "Inside the git directory.",
+    "because": "They then never show as changes in the working tree."
+  },
+  "rejected": {
+    "tree": {
+      "summary": "In the working tree, ignored.",
+      "because": "Each repository would need an ignore rule."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "STORE-A002": "8b7929870f1a"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-03."
+  ]
+}

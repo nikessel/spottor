@@ -1,0 +1,45 @@
+{
+  "title": "The ceiling refuses",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-002",
+        "revision": "c0f1183db667"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a write records a mode above its ceiling, THEN the tool SHALL refuse the write.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "AUTO-D007": "b93817521c79",
+    "AUTO-D010": "660fdb109b8c"
+  },
+  "terms": {
+    "ceiling": "cef21f45e883",
+    "mode": "d4f5cebe9827",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

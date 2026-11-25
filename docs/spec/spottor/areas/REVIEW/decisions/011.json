@@ -1,0 +1,30 @@
+{
+  "title": "A rephrase brings citations back",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A new revision brings back each citing item, and the due item says when only the wording changed.",
+  "chosen": {
+    "key": "marked",
+    "summary": "Bring citations back, marked as rephrased.",
+    "because": "The tool is unable to tell a rephrase from a new meaning, and the mark makes the review short."
+  },
+  "rejected": {
+    "silent": {
+      "summary": "Bring nothing back on a rephrase.",
+      "because": "A rephrase that changes the meaning would then pass unseen."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A002": "ceb181230077"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-03."
+  ]
+}

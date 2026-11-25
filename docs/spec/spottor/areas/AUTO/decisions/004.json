@@ -1,0 +1,27 @@
+{
+  "title": "Writes need the human while enforced",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning.",
+  "chosen": {
+    "key": "enforce",
+    "summary": "Refuse, or give a warning, by configuration.",
+    "because": "A write that claims a human took part then shows that one did."
+  },
+  "rejected": {
+    "never": {
+      "summary": "Never enforce.",
+      "because": "The record would then rest on memory alone."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-04."
+  ]
+}

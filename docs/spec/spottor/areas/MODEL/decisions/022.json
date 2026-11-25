@@ -1,0 +1,31 @@
+{
+  "title": "The two user groups",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool.",
+  "chosen": {
+    "key": "two",
+    "summary": "Two groups, the author and open source users.",
+    "because": "The needs were written for the author, and open source users ask for other things."
+  },
+  "rejected": {
+    "one": {
+      "summary": "One group for every user.",
+      "because": "One grade on each need would then hide that the author is sure and others are not."
+    }
+  },
+  "evidence": {
+    "briefing-01-needs.md": "50aa9829eab5",
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "MODEL-A002": "f3ad92225586"
+  },
+  "context": [
+    "Follows MODEL-D015 and batch 5. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-MODL-01."
+  ]
+}

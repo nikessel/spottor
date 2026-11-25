@@ -1,0 +1,30 @@
+{
+  "title": "Implementation and enforcers",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection.",
+  "chosen": {
+    "key": "classes",
+    "summary": "Classes of enforcer, the strongest first.",
+    "because": "A reader then knows how sure each requirement is to hold."
+  },
+  "rejected": {
+    "tests": {
+      "summary": "Tests only.",
+      "because": "A type that makes a fault impossible is stronger than a test."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "ANCHOR-A002": "2297b4d7bef3"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-05."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "One review command",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "One review command records the revisions an item now rests on, its next review point and a note.",
+  "chosen": {
+    "key": "one",
+    "summary": "One command for both acts of review.",
+    "because": "An author who checked an item again has done one act, and two commands split it."
+  },
+  "rejected": {
+    "two": {
+      "summary": "A command for each act, as the old tool had.",
+      "because": "The old tool showed that authors mixed the two up."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A003": "3df2577c8248"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-04."
+  ]
+}

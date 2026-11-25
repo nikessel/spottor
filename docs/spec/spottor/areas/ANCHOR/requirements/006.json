@@ -1,0 +1,43 @@
+{
+  "title": "A moved range is found",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-012",
+        "revision": "d066fe167d41"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF the block of a range anchor is found once at another place, THEN the tool SHALL report the anchor as moved.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D003": "25c620725cb2"
+  },
+  "terms": {
+    "anchor": "9e84fb6e3905",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

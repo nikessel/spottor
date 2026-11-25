@@ -1,0 +1,30 @@
+{
+  "title": "Adopting existing code comes later",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A spec for content that exists is written like any other spec, with no flow of its own in the first release.",
+  "chosen": {
+    "key": "later",
+    "summary": "Later, when a user brings existing code.",
+    "because": "No user of spottor brings existing code yet."
+  },
+  "rejected": {
+    "now": {
+      "summary": "The flow of the old tool now.",
+      "because": "It costs four commands with no user."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A012": "f881730e4cc0"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-09."
+  ]
+}

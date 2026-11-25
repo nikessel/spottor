@@ -1,0 +1,30 @@
+{
+  "title": "The command that rewords is amend",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The command that rewords an item or adds to it, with no change to what it is for, is called amend.",
+  "chosen": {
+    "key": "amend",
+    "summary": "amend.",
+    "because": "It also covers adding a rationale or a link, which is not rewording."
+  },
+  "rejected": {
+    "rephrase": {
+      "summary": "rephrase.",
+      "because": "It names only a part of what the command does."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "CLI-A007": "0fe440e179da"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-03."
+  ]
+}

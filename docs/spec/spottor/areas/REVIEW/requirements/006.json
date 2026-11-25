@@ -1,9 +1,13 @@
 {
   "title": "Weak grounds wait or say why",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
     }
   },
   "level": {
@@ -24,7 +28,8 @@
     }
   ],
   "decisions": {
-    "REVIEW-D006": "54674d76f6e1"
+    "REVIEW-D006": "54674d76f6e1",
+    "REVIEW-D010": "75f677db7125"
   },
   "terms": {
     "grounds": "000d6249c84b",

@@ -1,0 +1,33 @@
+{
+  "title": "Each write records its mode and author",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice.",
+  "chosen": {
+    "key": "each-write",
+    "summary": "Mode and author on each write.",
+    "because": "The cost of each mode can only be compared when each version holds the mode it was written at."
+  },
+  "rejected": {
+    "item": {
+      "summary": "One mode for each item.",
+      "because": "Acts such as a review hold choices of their own."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "AUTO-A003": "76e45cd140fe"
+  },
+  "context": [
+    "Session 8, batch 1, questions 2 and 3. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-02."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

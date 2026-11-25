@@ -1,9 +1,8 @@
 {
   "title": "Several parents",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "accepted": {
+      "on": "2026-11-25"
     }
   },
   "lock_in": "costly",

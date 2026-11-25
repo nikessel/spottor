@@ -1,0 +1,43 @@
+{
+  "title": "A subcommand for each kind",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-016",
+        "revision": "fcd46c7bb94b"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL refuse a flag that the kind of the new item does not have, before the command runs.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "CLI-D005": "3efeb223130f"
+  },
+  "terms": {
+    "kind": "ab3fcd8d2f2e",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

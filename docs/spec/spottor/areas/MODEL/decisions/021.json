@@ -1,9 +1,8 @@
 {
   "title": "Low risk for now",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "accepted": {
+      "on": "2026-11-25"
     }
   },
   "lock_in": "cheap",
@@ -28,5 +27,8 @@
   },
   "context": [
     "Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be reviewed on 2026-12-25. The risk of a tool for specs grows with how far its users depend on it and with the risk of the specs they write: high for the firmware of an aircraft, low for a personal app or this spec."
-  ]
+  ],
+  "allow": {
+    "O03": "It sets the risk of two areas for now, which their area files carry, so no requirement carries it."
+  }
 }

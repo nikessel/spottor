@@ -1,0 +1,33 @@
+{
+  "title": "How a custom parser runs",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row.",
+  "chosen": {
+    "key": "once",
+    "summary": "Once for each run, allowed first, stopped on failures.",
+    "because": "The spike showed that a process for each file costs five times as much."
+  },
+  "rejected": {
+    "daemon": {
+      "summary": "A daemon.",
+      "because": "No parser yet shows the need."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "PARSE-A003": "e25b3baea57b"
+  },
+  "context": [
+    "From the spike of the parser protocol. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-RUST-06."
+  ],
+  "allow": {
+    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "A reason in each deferral",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-001",
+        "revision": "1513068177d4"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "The tool SHALL hold a reason in each deferral.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D017": "6b1d92ff40f1"
+  },
+  "terms": {
+    "deferral": "a29c13d44008",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

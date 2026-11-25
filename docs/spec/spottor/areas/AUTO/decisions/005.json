@@ -1,0 +1,27 @@
+{
+  "title": "The current spec",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A file in the git directory names the current spec, and a write to another spec is refused or switches it.",
+  "chosen": {
+    "key": "file",
+    "summary": "A file in the git directory.",
+    "because": "Active time then belongs to one spec."
+  },
+  "rejected": {
+    "none": {
+      "summary": "No such file.",
+      "because": "Time could not be split between specs."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel in batch 11. Draft SG-ACTV-05."
+  ]
+}

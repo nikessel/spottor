@@ -1,9 +1,13 @@
 {
   "title": "No requirement before an area",
   "status": {
-    "proposed": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
     }
   },
   "level": {
@@ -24,6 +28,7 @@
     }
   ],
   "decisions": {
+    "MODEL-D016": "a2e0a636e799",
     "MODEL-D017": "b1f09032a011"
   },
   "terms": {

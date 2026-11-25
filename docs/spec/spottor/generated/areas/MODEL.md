@@ -15,13 +15,13 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 
 **IF a grade gives a likelihood at a confidence below high, THEN the tool SHALL report an error.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-008](../needs.md#need-008)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (The grade is read from a spec file at run time, where the compiler does not reach.), planned
 - terms: [confidence](../dictionary.md#term-confidence) (spec), [grade](../dictionary.md#term-grade) (spec), [likelihood](../dictionary.md#term-likelihood) (core), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
-- decisions: [MODEL-D012](../decisions.md#model-d012)
+- decisions: [MODEL-D011](../decisions.md#model-d011), [MODEL-D012](../decisions.md#model-d012), [MODEL-D013](../decisions.md#model-d013), [MODEL-D014](../decisions.md#model-d014)
 
 At high confidence or above, a likelihood is optional. Below it, the evidence allows none.
 
@@ -29,7 +29,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 **The tool SHALL hold a reason in each parent link of a requirement after the first.**
 
-- standing: pending, system level, lock-in costly, ubiquitous
+- standing: live, system level, lock-in costly, ubiquitous
 - refines: [NEED-001](../needs.md#need-001)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: construction by compiler, planned
@@ -41,31 +41,31 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 **IF the parent links of requirements form a cycle, THEN the tool SHALL report an error that names each item of the cycle.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-016](../needs.md#need-016)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (A cycle is a property of the whole graph, which no type can rule out.), planned
 - terms: [parent](../dictionary.md#term-parent) (core), [requirement](../dictionary.md#term-requirement) (core), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
-- decisions: [MODEL-D006](../decisions.md#model-d006)
+- decisions: [MODEL-D006](../decisions.md#model-d006), [MODEL-D010](../decisions.md#model-d010)
 
 ### <a id="model-r004"></a> MODEL-R004: No requirement before an area
 
 **IF a spec has no area, THEN the tool SHALL refuse a new requirement with a message that says how to add an area.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-016](../needs.md#need-016)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (The spec files on disk decide whether an area exists, which the compiler cannot see.), planned
 - terms: [area](../dictionary.md#term-area) (core), [requirement](../dictionary.md#term-requirement) (core), [spec](../dictionary.md#term-spec) (core), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
-- decisions: [MODEL-D017](../decisions.md#model-d017)
+- decisions: [MODEL-D016](../decisions.md#model-d016), [MODEL-D017](../decisions.md#model-d017)
 
 ### <a id="model-r005"></a> MODEL-R005: Citations follow the area dependencies
 
 **IF an item cites an item of an area that its own area does not depend on, THEN the tool SHALL report an error.**
 
-- standing: pending, system level, lock-in cheap, unwanted
+- standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-016](../needs.md#need-016)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: test (The areas and their dependencies are data of a spec, which the compiler cannot see.), planned
@@ -77,11 +77,127 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 **The tool SHALL hold a grade in each link from a need to a user group.**
 
-- standing: pending, system level, lock-in costly, ubiquitous
+- standing: live, system level, lock-in costly, ubiquitous
 - refines: [NEED-008](../needs.md#need-008)
 - declared: text mode options:human_first, risk low (area)
 - enforced by: construction by compiler, planned
 - terms: [grade](../dictionary.md#term-grade) (spec), [need](../dictionary.md#term-need) (core), [tool](../dictionary.md#term-tool) (spec)
 - grounds: none
 - decisions: [MODEL-D015](../decisions.md#model-d015)
+
+### <a id="model-r007"></a> MODEL-R007: The next id is computed
+
+**The tool SHALL give each new item the id after the highest id ever given in its area.**
+
+- standing: live, system level, lock-in cheap, ubiquitous
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [area](../dictionary.md#term-area) (core), [id](../dictionary.md#term-id) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D005](../decisions.md#model-d005)
+
+### <a id="model-r008"></a> MODEL-R008: No id held twice
+
+**IF two items hold the same id, THEN the tool SHALL report an error.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [id](../dictionary.md#term-id) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+
+### <a id="model-r009"></a> MODEL-R009: No broken link
+
+**IF a link names an item that does not exist, THEN the tool SHALL report an error.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D009](../decisions.md#model-d009)
+
+### <a id="model-r010"></a> MODEL-R010: One lifecycle
+
+**The tool SHALL hold each item in one state of the one lifecycle.**
+
+- standing: live, system level, lock-in cheap, ubiquitous
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode autonomous, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [lifecycle](../dictionary.md#term-lifecycle) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D001](../decisions.md#model-d001), [MODEL-D002](../decisions.md#model-d002), [MODEL-D003](../decisions.md#model-d003), [MODEL-D019](../decisions.md#model-d019), [MODEL-D020](../decisions.md#model-d020)
+
+### <a id="model-r011"></a> MODEL-R011: Retired items leave the main files
+
+**WHEN an item retires, the tool SHALL move it to the file of retired items of its kind.**
+
+- standing: live, system level, lock-in cheap, event-driven
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [kind](../dictionary.md#term-kind) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D004](../decisions.md#model-d004)
+
+### <a id="model-r012"></a> MODEL-R012: A cause for each retired item
+
+**The tool SHALL hold a cause in each retired item.**
+
+- standing: live, system level, lock-in cheap, ubiquitous
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode autonomous, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D005](../decisions.md#model-d005)
+
+### <a id="model-r013"></a> MODEL-R013: Each need serves a group
+
+**IF a need serves no user group, THEN the tool SHALL report a warning.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-008](../needs.md#need-008)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [need](../dictionary.md#term-need) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D015](../decisions.md#model-d015), [MODEL-D022](../decisions.md#model-d022)
+
+### <a id="model-r014"></a> MODEL-R014: A decision names what it rejected
+
+**IF a decision has no rejected option, THEN the tool SHALL report a warning.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-001](../needs.md#need-001)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [decision](../dictionary.md#term-decision) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+
+### <a id="model-r015"></a> MODEL-R015: A one-way requirement rests on a decision
+
+**IF a one-way requirement cites no accepted decision, THEN the tool SHALL report an error.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-006](../needs.md#need-006)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [cite](../dictionary.md#term-cite) (core), [decision](../dictionary.md#term-decision) (core), [one-way](../dictionary.md#term-one-way) (core), [requirement](../dictionary.md#term-requirement) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+
+### <a id="model-r016"></a> MODEL-R016: A non-goal names its guards
+
+**IF a non-goal names no guard, THEN the tool SHALL report a warning.**
+
+- standing: live, system level, lock-in cheap, unwanted
+- refines: [NEED-011](../needs.md#need-011)
+- declared: text mode autonomous, risk low (area)
+- enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
+- terms: [guard](../dictionary.md#term-guard) (core), [non-goal](../dictionary.md#term-non-goal) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
 

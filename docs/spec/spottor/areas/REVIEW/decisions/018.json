@@ -1,0 +1,30 @@
+{
+  "title": "Due items and the gate",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A check reports each due item as a warning, and the configuration sets whether it fails a gate.",
+  "chosen": {
+    "key": "warn",
+    "summary": "Due items are warnings by default.",
+    "because": "An agent on its own then goes on until a human reviews."
+  },
+  "rejected": {
+    "error": {
+      "summary": "Due items fail every check.",
+      "because": "An agent on its own would then be blocked."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "REVIEW-A009": "0ce0229a0d9f"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-13."
+  ]
+}

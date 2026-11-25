@@ -1,0 +1,31 @@
+{
+  "title": "Which events exist",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop.",
+  "chosen": {
+    "key": "named",
+    "summary": "Events in the spec, and named events fired by hand.",
+    "because": "Many real triggers are things only a person knows of, and the backstop keeps a forgotten one from waiting for good."
+  },
+  "rejected": {
+    "outside": {
+      "summary": "Events from git too.",
+      "because": "It reads git refs on every run, and can be added later."
+    },
+    "spec-only": {
+      "summary": "Only what the tool sees in the spec.",
+      "because": "A wait on something only a person knows of would then have no name."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel on 2026-11-25 (batch 12, question 3). Each named event says how the author will know of it. Draft SG-GRND-09."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "A run covers the specs below it",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A repository may hold several specs, and a run covers each spec at or below the directory where it runs.",
+  "chosen": {
+    "key": "below",
+    "summary": "The specs at or below the directory.",
+    "because": "It is how cargo treats a workspace, and an author expects the same."
+  },
+  "rejected": {
+    "one": {
+      "summary": "One spec for each repository.",
+      "because": "A repository can hold several products."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel in batch 11. Draft batch-11."
+  ]
+}

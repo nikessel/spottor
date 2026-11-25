@@ -1,0 +1,30 @@
+{
+  "title": "Markdown only",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The tool writes markdown views and nothing else, and a viewer in a browser is outside it.",
+  "chosen": {
+    "key": "markdown",
+    "summary": "Markdown only.",
+    "because": "The old pages, server and lenses took a fifth of its requirements and needed a second runtime."
+  },
+  "rejected": {
+    "html": {
+      "summary": "Pages and a server as before.",
+      "because": "They cost much and few used them."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "assumes": {
+    "VIEW-A001": "9657360b0190"
+  },
+  "context": [
+    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-01."
+  ]
+}

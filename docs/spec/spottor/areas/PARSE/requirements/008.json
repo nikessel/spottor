@@ -1,0 +1,47 @@
+{
+  "title": "A lint enforcer is denied",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-007",
+        "revision": "6f2da1e1c06f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a lint enforcer names a lint that the manifest does not deny, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "PARSE-D006": "387c566e3ca7"
+  },
+  "terms": {
+    "enforcer": "d8b98285a622",
+    "manifest": "2885f44976a6",
+    "tool": "45a1e872c953"
+  },
+  "conditions": {
+    "DIM-003": "holds"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "A weaker enforcer says why",
+  "status": {
+    "active": {
+      "implementation": {
+        "planned": {
+          "since": "2026-11-25",
+          "next": "2026-12-23"
+        }
+      }
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-007",
+        "revision": "6f2da1e1c06f"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF an enforcer weaker than construction gives no reason, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "ANCHOR-D005": "46930ff19293"
+  },
+  "terms": {
+    "construction": "40f9132589c9",
+    "enforcer": "d8b98285a622",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": "autonomous",
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Governed content",
+  "purpose": "Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items.",
+  "may_depend_on": [
+    "MODEL",
+    "STORE"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "handled_by": "STORE"
+    },
+    "DIM-002": {
+      "handled_by": "STORE"
+    },
+    "DIM-003": {
+      "handled_by": "STORE"
+    }
+  }
+}

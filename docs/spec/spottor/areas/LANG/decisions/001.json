@@ -1,0 +1,27 @@
+{
+  "title": "An area reads its own words and the words of the spec",
+  "status": {
+    "accepted": {
+      "on": "2026-11-25"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "An area reads its own terms and the terms of the spec, and a dependency on another area brings in none of its terms.",
+  "chosen": {
+    "key": "own",
+    "summary": "Own terms and spec terms only.",
+    "because": "A term means one thing where it is read, and a word that means two things is then qualified."
+  },
+  "rejected": {
+    "inherit": {
+      "summary": "Terms flow with dependencies.",
+      "because": "A word could then mean two things in one area."
+    }
+  },
+  "evidence": {
+    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  },
+  "context": [
+    "Ruled by nikessel in session 2 (F38). Draft SG-LANG-02."
+  ]
+}
