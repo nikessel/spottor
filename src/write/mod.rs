@@ -379,7 +379,7 @@ impl Transaction<'_, Checked> {
                     None => atomic::remove(&path)?,
                 }
             }
-            self.base.auto.committed()?
+            self.base.auto.committed()
         } else {
             self.base.auto.notes()
         };

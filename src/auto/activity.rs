@@ -172,6 +172,7 @@ pub fn overlaps(log: &ActivityLog, timeout: Timeout) -> Vec<(Period, Period)> {
         for (i, a) in periods.iter().enumerate() {
             let a_end = match (a.state, timeout.span()) {
                 (PeriodState::Ended { at, .. }, _) => Some(at),
+                // A deadline past the last time jiff can hold never comes: no end.
                 (PeriodState::Open { renewed }, Some(span)) => renewed.checked_add(span).ok(),
                 (PeriodState::Open { .. }, None) => None,
             };

@@ -412,22 +412,25 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
 }
 
 /// The activity log: absent is empty; a line that does not read makes the whole log malformed.
+/// It is no rendered file of the spec, so it is read past the reader's record of rendered files.
 fn activity_log(r: &mut Reader<'_>) -> Result<Activity, LoadError> {
     let rel = Path::new(ACTIVITY_LOG);
-    let subject = Subject::File(r.shown(rel));
-    let Some(text) = r.text(rel, subject.clone())? else {
-        return Ok(if r.unloaded.contains(rel) {
-            Activity::Malformed(LogError {
-                line: 0,
-                message: "not UTF-8".to_owned(),
-            })
-        } else {
-            Activity::default()
-        });
+    let path = r.dir.join(rel);
+    let bytes = match fs::read(&path) {
+        Ok(b) => b,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Activity::default()),
+        Err(e) => return Err(io_err(&path)(e)),
     };
-    Ok(match ActivityLog::parse(&text) {
+    let parsed = String::from_utf8(bytes)
+        .map_err(|e| LogError {
+            line: 0,
+            message: format!("not UTF-8: {e}"),
+        })
+        .and_then(|text| ActivityLog::parse(&text));
+    Ok(match parsed {
         Ok(log) => Activity::Read(log),
         Err(e) => {
+            let subject = Subject::File(r.shown(rel));
             r.malformed(rel, subject, e.to_string());
             Activity::Malformed(e)
         }

@@ -186,30 +186,39 @@ impl TxState {
         let since = activity::since_checkin(after, log);
         if since >= u64::from(limit.get()) {
             self.notes.push(format!(
-                "note: {since} writes above recommend since the last check-in (the configuration reminds at {limit}); check in with the human, then run `spottor checkin`"
+                "note: {since} write(s) above recommend since the last check-in (the configuration reminds at {limit}); check in with the human, then run `spottor checkin`"
             ));
         }
     }
 
-    /// After the files are written: the spec written to becomes the current spec.
-    pub fn committed(mut self) -> Result<Vec<String>, AutoError> {
-        if let Some(human) = &self.human {
-            let moved = activity::switch_to(
-                &self.repo,
-                &self.dir,
-                human,
-                self.settings.timeout,
-                self.now,
-            )?;
-            if let (Some(old), Some(_)) = (&self.other, moved) {
-                self.notes.push(format!(
-                    "note: the current spec is now {} (it was {}); {human}'s active period moved with it",
-                    self.repo.relative(&self.dir).display(),
-                    old.display()
-                ));
+    /// After the files are written: the spec written to becomes the current spec. The write is
+    /// done by now, so a failure to switch is reported as a warning, not as a failed write.
+    pub fn committed(mut self) -> Vec<String> {
+        let Some(human) = self.human.clone() else {
+            return self.notes;
+        };
+        let shown = self.repo.relative(&self.dir).display().to_string();
+        match activity::switch_to(
+            &self.repo,
+            &self.dir,
+            &human,
+            self.settings.timeout,
+            self.now,
+        ) {
+            Ok(Some(_)) => {
+                if let Some(old) = &self.other {
+                    self.notes.push(format!(
+                        "note: the current spec is now {shown} (it was {}); {human}'s active period moved with it",
+                        old.display()
+                    ));
+                }
             }
+            Ok(None) => {}
+            Err(e) => self.notes.push(format!(
+                "warning: the write is done, but the current spec was not switched to {shown}: {e}"
+            )),
         }
-        Ok(self.notes)
+        self.notes
     }
 
     /// The notes of a dry run (nothing switches).

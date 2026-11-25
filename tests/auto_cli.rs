@@ -202,6 +202,8 @@ fn toggling_on_starts_a_period_and_off_ends_it() {
         lines[0]["period"]["state"],
         serde_json::json!({"ended": {"at": "2026-11-25T10:20:00Z", "by": "toggle"}})
     );
+    // The log is no part of the rendered spec: it checks clean.
+    ok(spottor(d.path(), &["check", "--deny-warnings"]));
     // An agent does not toggle a human's activity.
     let o = run(
         d.path(),

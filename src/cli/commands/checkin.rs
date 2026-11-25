@@ -45,7 +45,9 @@ pub fn run(env: &Env, args: CheckinArgs) -> Result<u8, CliError> {
     activity::checkin(&spec, &mut log, author, now);
     save(env, &repo, &dir, &before, &log)?;
     if env.run == Run::Write {
-        println!("checked in at {now}; {since} writes above recommend since the last check-in");
+        println!(
+            "checked in at {now}; {since} write(s) above recommend since the last check-in before it"
+        );
     }
     Ok(0)
 }
