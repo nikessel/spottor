@@ -1220,3 +1220,19 @@ none needs it.
 
 **Status:** open; for the controlled language topic (session 3). Until then the IPCC meaning is in
 the definitions of `grade` and `confidence` and in MODEL-D011.
+
+## Change of plan, again (2026-11-25, evening)
+
+nikessel, replacing the autonomous part of the change of plan above:
+
+- **Automation stays led by nikessel, in full:** modes, autonomy tracked against cost, every kind
+  carrying a mode (F45, F47). Whether automation is an area of its own is open.
+- **Everything else is not written autonomously.** The agent makes one quick pass over all the
+  spec still needs, with little research, and writes it as a suggested spec in
+  `docs/drafts/suggested/`, a draft, not spec items.
+- **Each suggestion is triaged** by its risk and by how sure the agent is that nikessel would have
+  chosen it. nikessel weighs in on the most consequential, reviews others quickly, and leaves some
+  for later. The rest is then written by the agent as spec items, marked as such.
+- **Batch 12 (deferral)** folds into the pass: its questions are among the suggestions.
+- **The spec viewer** is a separate local repository that reads any spec given its path. It is
+  not specced; a viewer may be added to spottor later.
