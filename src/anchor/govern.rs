@@ -243,7 +243,22 @@ fn scan(
         if g.ids_allowed.keys().any(|p| pattern_matches(p, f)) {
             continue;
         }
-        let ids = ids_in(&wt.read(f)?, &given);
+        // One file that does not read is reported, and the rest are still scanned.
+        let bytes = match wt.read(f) {
+            Ok(b) => b,
+            Err(e) => {
+                out.push(
+                    Diagnostic::new(
+                        Code::ContentUnreadable,
+                        Subject::File(f.into()),
+                        e.to_string(),
+                    )
+                    .at(f),
+                );
+                continue;
+            }
+        };
+        let ids = ids_in(&bytes, &given);
         if let Some((_, line)) = ids.first() {
             let list: Vec<&str> = ids.iter().map(|(i, _)| i.as_str()).collect();
             out.push(

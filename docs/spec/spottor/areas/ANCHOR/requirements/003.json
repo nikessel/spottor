@@ -78,6 +78,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.",
@@ -117,11 +130,6 @@
         "class": "test",
         "selector": "tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence",
         "hash": "46de855bc17cd0b2bb1544b339d56ffa554e458f"
-      },
-      {
-        "class": "test",
-        "selector": "tests/anchor.rs::content_of_a_repository_git_fails_on_is_an_error_not_a_walk",
-        "hash": "440709a665d93dd04a77e6e846b430082f3c631c"
       }
     ]
   },

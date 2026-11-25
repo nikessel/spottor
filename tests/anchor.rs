@@ -296,6 +296,32 @@ fn a_spec_id_in_a_content_file_is_an_error() {
 }
 
 #[test]
+fn a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned() {
+    let lab = lab_with_content();
+    lab.write(
+        "spottor.toml",
+        "[govern]\ndirs = [\"src\"]\nexclude = { \"src/util\" = \"Helpers.\" }\n",
+    );
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    lab.write("src/util/z.rs", "// Implements ZZ-R001.\n");
+    // Without git the walk lists a socket as a file; reading a socket fails, even as root.
+    fs::remove_dir_all(lab.root().join(".git")).unwrap();
+    let _sock = std::os::unix::net::UnixListener::bind(lab.root().join("src/util/sock")).unwrap();
+    let d = lab.content_diags();
+    let unreadable: Vec<String> = d
+        .iter()
+        .filter(|d| d.code == Code::ContentUnreadable)
+        .map(|d| d.subject.to_string())
+        .collect();
+    assert_eq!(unreadable, ["src/util/sock"], "{d:#?}");
+    assert!(
+        d.iter()
+            .any(|d| d.code == Code::SpecIdInContent && d.subject.to_string() == "src/util/z.rs"),
+        "{d:#?}"
+    );
+}
+
+#[test]
 fn which_lists_the_items_that_govern_a_file_or_a_line() {
     let lab = lab_with_content();
     lab.anchor(&["--impl", "src/lib.rs::pick", "--impl", "src/util/"]);

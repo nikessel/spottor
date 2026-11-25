@@ -53,14 +53,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
 - **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/checks.rs::check_anchor`
-- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`, test: `tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence`, test: `tests/anchor.rs::content_of_a_repository_git_fails_on_is_an_error_not_a_walk`
+- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`, test: `tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r004"></a>ANCHOR-R004 No change, no drift
@@ -128,7 +128,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-013](../needs.md#need-013) Nothing goes unspecified unnoticed
@@ -143,14 +143,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF a content file holds a spec id, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) No spec ids in content
 - **Terms:** `content file`, `id`, `spec`, `spottor`
 - **Implemented in:** `src/anchor/govern.rs::ids_in`, `src/anchor/govern.rs::given_ids`, `src/anchor/govern.rs::scan`
-- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error`, test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids`
+- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error`, test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids`, test: `tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r010"></a>ANCHOR-R010 From a file to its items

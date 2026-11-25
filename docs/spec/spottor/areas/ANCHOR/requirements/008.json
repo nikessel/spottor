@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.",
@@ -70,7 +83,7 @@
       },
       {
         "selector": "src/anchor/govern.rs::scan",
-        "hash": "7146dc321631715e3aaa4b0fb810abc51d56e286"
+        "hash": "7e7ea5a02065e2c794f5565c3894d8ae9f1990df"
       },
       {
         "selector": "src/anchor/govern.rs::<GovernSection>::from_config",

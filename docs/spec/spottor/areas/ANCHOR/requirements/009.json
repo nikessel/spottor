@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a content file holds a spec id, THEN spottor SHALL report an error.",
@@ -95,7 +121,7 @@
       },
       {
         "selector": "src/anchor/govern.rs::scan",
-        "hash": "7146dc321631715e3aaa4b0fb810abc51d56e286"
+        "hash": "7e7ea5a02065e2c794f5565c3894d8ae9f1990df"
       }
     ],
     "enforcer": [
@@ -108,6 +134,11 @@
         "class": "test",
         "selector": "src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids",
         "hash": "e06074126f09da6650ee46772d24853eb9230711"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned",
+        "hash": "5753dc56054c0fca740ecd4f84d99051c035b4c7"
       }
     ]
   },
