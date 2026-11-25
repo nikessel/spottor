@@ -110,7 +110,7 @@ impl FromStr for Wait {
     type Err = WaitError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let err = || WaitError(s.to_owned());
-        let (n, unit) = s.split_at(s.len().saturating_sub(1));
+        let (n, unit) = s.split_at(s.char_indices().last().map_or(0, |(i, _)| i));
         let n: u32 = n.parse().map_err(|_| err())?;
         match unit {
             "d" => Ok(Wait::Days(n)),
@@ -424,5 +424,14 @@ mod tests {
         assert_eq!(r.default, Mode::Options(Order::HumanFirst));
         let r = spec.resolve(Some(ItemKind::Need), None);
         assert_eq!((r.default, r.ceiling), (Mode::Autonomous, Rung::Autonomous));
+    }
+
+    #[test]
+    fn waits_read_in_days_or_weeks_and_anything_else_is_an_error() {
+        assert_eq!("5d".parse::<Wait>().unwrap(), Wait::Days(5));
+        assert_eq!("2w".parse::<Wait>().unwrap(), Wait::Weeks(2));
+        for bad in ["5", "d", "5m", "5é", "é", ""] {
+            assert!(bad.parse::<Wait>().is_err(), "{bad}");
+        }
     }
 }

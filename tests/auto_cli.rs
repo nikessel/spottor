@@ -130,6 +130,30 @@ fn an_agent_write_records_the_human_it_wrote_for() {
 }
 
 #[test]
+fn an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person() {
+    use std::os::unix::ffi::OsStrExt;
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    let o = Command::new(env!("CARGO_BIN_EXE_spottor"))
+        .args([
+            "new",
+            "group",
+            "--title",
+            "Developers",
+            "--description",
+            "People who build it.",
+        ])
+        .args(["--date", "2026-11-25", "--author", "tester"])
+        .current_dir(d.path())
+        .env("SPOTTOR_AGENT", std::ffi::OsStr::from_bytes(b"claude/\xff"))
+        .output()
+        .unwrap();
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("SPOTTOR_AGENT"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/001.json").exists());
+}
+
+#[test]
 fn a_write_naming_no_mode_records_the_default_of_the_setup() {
     let d = repo();
     init(d.path(), "spec", "recommend");

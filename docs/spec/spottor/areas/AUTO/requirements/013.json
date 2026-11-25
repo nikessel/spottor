@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a period passes the timeout of the configuration, spottor SHALL end it as timed out.",
@@ -91,7 +104,7 @@
       {
         "class": "test",
         "selector": "src/auto/config.rs::tests::timeouts_read_in_minutes_or_hours_or_off",
-        "hash": "9273dc6d3ec361bf4c846b1c5530bfed9e562a70"
+        "hash": "e2e8472877b7ddd8a69a37b5cc2811acf663c9e7"
       }
     ]
   },

@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL report the share of built requirements among the active requirements.",
@@ -74,7 +87,7 @@
       },
       {
         "selector": "src/cli/commands/check.rs::run",
-        "hash": "c39a0bcf62acf2d882b6ce9f86e95b93791548b9"
+        "hash": "0a306c73c1fe46ad88869dbe2781292f18c0c357"
       }
     ],
     "enforcer": [

@@ -79,6 +79,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.",
@@ -101,7 +127,7 @@
     "implementation": [
       {
         "selector": "src/review/due.rs::link_cause",
-        "hash": "67cc2d55e015acd429b6b4982ce00848ecd51364"
+        "hash": "2b6a332a8ee5c494a52ef7fd4e526192d3d07f4b"
       },
       {
         "selector": "src/model/grade.rs::<Assessment>::fell_from",
@@ -123,6 +149,11 @@
         "class": "test",
         "selector": "src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall",
         "hash": "ab3fc1b28bb3e797acebcf49cdeb5a41b5e70f75"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due",
+        "hash": "d6a1be488b16f07c6f6be83160c0f6f5b6560f6a"
       }
     ]
   },

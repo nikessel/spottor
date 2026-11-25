@@ -323,6 +323,33 @@ fn a_lint_level_from_the_configuration_applies() {
 }
 
 #[test]
+fn the_nearer_configuration_applies_whatever_path_names_the_spec() {
+    let d = repo();
+    init(d.path());
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    fs::write(d.path().join("spec/needs/notes.txt"), "x").unwrap();
+    fs::write(
+        d.path().join("spec/spottor.toml"),
+        "[lints]\nstray-file = \"deny\"\n",
+    )
+    .unwrap();
+    let outside = tempfile::tempdir().unwrap();
+    let alias = outside.path().join("alias");
+    std::os::unix::fs::symlink(d.path(), &alias).unwrap();
+    for spec in [
+        "spec".to_owned(),
+        "spec/needs/../../spec".to_owned(),
+        alias.join("spec").display().to_string(),
+    ] {
+        let o = spottor(d.path(), &["--spec", &spec, "check"]);
+        assert_eq!(o.status.code(), Some(1), "--spec {spec}: {}", text(&o));
+    }
+    let o = spottor(d.path(), &["--spec", "nowhere", "check"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("nowhere"), "{}", text(&o));
+}
+
+#[test]
 fn a_flag_the_kind_does_not_have_is_refused_before_anything_runs() {
     let d = repo();
     init(d.path());

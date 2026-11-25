@@ -45,7 +45,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
 - **Implemented in:** `src/review/due.rs::link_cause`, `src/model/grade.rs::&lt;Assessment&gt;::fell_from`
-- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`, test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall`
+- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`, test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall`, test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due`
 - **Code mode:** autonomous
 
 A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at.

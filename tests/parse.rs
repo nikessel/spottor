@@ -190,7 +190,8 @@ fn a_lint_enforcer_the_manifest_does_not_deny_is_an_error() {
 }
 
 /// A custom parser in shell: logs each start and each line it reads, answers every read with
-/// one part `main`, or with an error when its mode file says `fail`.
+/// one part `main`, or with an error when its mode file says `fail`, or exits saying why on
+/// standard error when it says `die`.
 const PARSER: &str = r#"#!/bin/sh
 echo start >> "$PARSER_LOG"
 while IFS= read -r line; do
@@ -199,7 +200,11 @@ while IFS= read -r line; do
     *'"hello"'*) echo '{"hello":{"protocol":1}}' ;;
     *)
       id=$(printf '%s' "$line" | sed 's/.*"id":\([0-9]*\).*/\1/')
-      if [ "$(cat "$PARSER_LOG.mode" 2>/dev/null)" = fail ]; then
+      mode=$(cat "$PARSER_LOG.mode" 2>/dev/null)
+      if [ "$mode" = die ]; then
+        echo "parser broke on purpose" >&2
+        exit 3
+      elif [ "$mode" = fail ]; then
         echo "{\"id\":$id,\"error\":\"cannot read\"}"
       else
         echo "{\"id\":$id,\"parts\":[{\"path\":[\"main\"],\"first_line\":1,\"last_line\":2,\"test\":false,\"tokens\":[\"def\",\"main\"]}]}"
@@ -264,6 +269,19 @@ fn a_custom_parser_runs_only_once_the_user_allowed_it() {
     lab.write("tools/parser.sh", &format!("{PARSER}\n# changed\n"));
     let o = lab.run_env(&["check"], &[("PARSER_LOG", &log)]);
     assert!(text(&o).contains("P004"), "{}", text(&o));
+}
+
+#[test]
+fn a_custom_parser_that_exits_is_reported_with_what_it_said_on_standard_error() {
+    let (lab, log) = custom_lab();
+    lab.ok(&["allow-parser", "py"]);
+    fs::write(format!("{log}.mode"), "die").unwrap();
+    let o = lab.run_env(
+        &["anchor", "ZZ-R001", "--impl", "py/a.py::main"],
+        &[("PARSER_LOG", &log)],
+    );
+    assert!(!o.status.success(), "{}", text(&o));
+    assert!(text(&o).contains("parser broke on purpose"), "{}", text(&o));
 }
 
 #[test]

@@ -67,7 +67,11 @@ impl LockGuard {
                 Ok(guard)
             }
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
-                let pid = fs::read_to_string(path).map_err(io_err)?.trim().to_owned();
+                let pid = match fs::read_to_string(path).map_err(io_err)?.trim() {
+                    // The holder took the lock and has not yet written its pid.
+                    "" => "unknown".to_owned(),
+                    pid => pid.to_owned(),
+                };
                 if process_alive(&pid) {
                     Err(LockError::Held {
                         path: path.to_owned(),
@@ -107,7 +111,7 @@ fn process_alive(pid: &str) -> bool {
     if cfg!(target_os = "linux") {
         match pid.parse::<u32>() {
             Ok(n) => Path::new("/proc").join(n.to_string()).exists(),
-            Err(_) => false,
+            Err(_) => true,
         }
     } else {
         true
@@ -143,5 +147,15 @@ mod tests {
             path.exists(),
             "a stale lock is never removed by spottor itself"
         );
+    }
+
+    #[test]
+    fn a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("lock");
+        fs::write(&path, "").unwrap();
+        let err = LockGuard::acquire(&path).unwrap_err();
+        assert!(matches!(err, LockError::Held { .. }), "{err}");
+        assert!(err.to_string().contains("process unknown"), "{err}");
     }
 }

@@ -191,6 +191,26 @@ fn a_fallen_grade_makes_the_citing_item_due() {
 }
 
 #[test]
+fn a_citation_of_a_graded_item_that_pins_no_grade_is_due() {
+    let (mut fx, ids) = base();
+    let pin = fx
+        .spec
+        .decisions
+        .get_mut(&ids.dec)
+        .unwrap()
+        .grounds
+        .assumptions
+        .get_mut(&ids.asm)
+        .unwrap();
+    pin.grade = None;
+    let msg = due_for(&check_on(&fx, today()), &ItemId::Decision(ids.dec.clone())).expect("due");
+    assert!(
+        msg.contains("the grade of CORE-A001 is not pinned"),
+        "{msg}"
+    );
+}
+
+#[test]
 fn a_risen_grade_is_a_new_revision_but_no_fall() {
     let (mut fx, ids) = base();
     fx.spec.assumptions.get_mut(&ids.asm).unwrap().grade =
@@ -682,6 +702,20 @@ fn check_counts_due_items_in_its_tally_and_lists_them_alone_with_due() {
         text(&o)
     );
     assert!(!text(&o).contains("S005"), "{}", text(&o));
+}
+
+#[test]
+fn check_with_due_still_reports_a_file_that_does_not_read() {
+    let (fx, _) = saved_with_change();
+    let need = fs::read_dir(fx.root().join("spec/needs"))
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .find(|p| p.extension().is_some_and(|e| e == "json"))
+        .unwrap();
+    fs::write(&need, "{").unwrap();
+    let o = spottor(&fx.root(), &["check", "--due", "--date", "2026-11-25"]);
+    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
+    assert!(text(&o).contains("error[S001]"), "{}", text(&o));
 }
 
 #[test]

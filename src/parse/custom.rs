@@ -10,14 +10,16 @@
 //!
 //! A part's hash is the blob id of its tokens, one per line. An answer with another id is skipped.
 //! A parser that fails on several files in a row (an error, a malformed answer, no answer within
-//! its timeout, or an exit) is stopped for the rest of the run.
+//! its timeout, or an exit) is stopped for the rest of the run. What a parser writes on standard
+//! error is shown when it exits.
 
 use std::collections::BTreeMap;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::sync::{Mutex, PoisonError};
+use std::time::Duration;
 
 use serde::Deserialize;
 use serde_json::json;
@@ -31,11 +33,19 @@ pub const PROTOCOL: u32 = 1;
 /// How many failures in a row stop a parser for the run.
 pub const FAILURES_TO_STOP: u32 = 3;
 
+/// How much of what a parser writes on standard error is kept: the last bytes, to say why it exited.
+const STDERR_KEPT: usize = 4096;
+
+/// How long to wait, once a parser exits, for the rest of its standard error.
+const STDERR_WAIT: Duration = Duration::from_millis(500);
+
 #[derive(Debug)]
 struct Running {
     child: Child,
     stdin: ChildStdin,
     lines: Receiver<String>,
+    /// The end of its standard error, sent once that closes.
+    said: Receiver<String>,
     next_id: u64,
     failures_in_a_row: u32,
 }
@@ -147,7 +157,7 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
         .current_dir(&repo.root)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| {
             fail(
@@ -155,7 +165,9 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
                 format!("cannot start `{}`: {e}", spec.command.join(" ")),
             )
         })?;
-    let (Some(stdin), Some(stdout)) = (child.stdin.take(), child.stdout.take()) else {
+    let (Some(stdin), Some(stdout), Some(mut stderr)) =
+        (child.stdin.take(), child.stdout.take(), child.stderr.take())
+    else {
         return Err(fail(
             spec,
             "the parser's standard streams could not be opened",
@@ -174,10 +186,26 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
             }
         }
     });
+    let (said_tx, said) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut kept = Vec::new();
+        let mut buf = [0u8; 1024];
+        while let Ok(n) = stderr.read(&mut buf) {
+            if n == 0 {
+                break;
+            }
+            kept.extend_from_slice(&buf[..n]);
+            let over = kept.len().saturating_sub(STDERR_KEPT);
+            kept.drain(..over);
+        }
+        // Nobody listens once the run is over.
+        let _ = said_tx.send(String::from_utf8_lossy(&kept).trim().to_owned());
+    });
     let mut r = Running {
         child,
         stdin,
         lines: rx,
+        said,
         next_id: 1,
         failures_in_a_row: 0,
     };
@@ -210,7 +238,17 @@ fn receive(r: &Running, spec: &CustomSpec) -> Result<String, ParseFailure> {
             spec,
             format!("no answer within {} ms", spec.timeout.as_millis()),
         )),
-        Err(RecvTimeoutError::Disconnected) => Err(fail(spec, "the parser exited")),
+        Err(RecvTimeoutError::Disconnected) => {
+            let said = r.said.recv_timeout(STDERR_WAIT).unwrap_or_default();
+            Err(fail(
+                spec,
+                if said.is_empty() {
+                    "the parser exited".to_owned()
+                } else {
+                    format!("the parser exited, saying: {said}")
+                },
+            ))
+        }
     }
 }
 

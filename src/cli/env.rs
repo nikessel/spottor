@@ -107,6 +107,9 @@ impl Env {
             } else {
                 self.cwd.join(s)
             };
+            // One spec, one path: the configuration and activity are found by its canonical form.
+            let abs = std::fs::canonicalize(&abs)
+                .map_err(|e| CliError::Usage(format!("--spec {}: {e}", s.display())))?;
             return Ok(vec![abs]);
         }
         let under = if self.repo.is_some() {
@@ -154,7 +157,13 @@ impl Env {
                     delegation: self.delegation,
                 }
             }
-            Err(_) => {
+            Err(std::env::VarError::NotUnicode(agent)) => {
+                return Err(CliError::Usage(format!(
+                    "SPOTTOR_AGENT is `{}`, which is not UTF-8; write it as NAME/MODEL",
+                    agent.to_string_lossy()
+                )));
+            }
+            Err(std::env::VarError::NotPresent) => {
                 if self.for_human.is_some() || self.delegation == Delegation::Delegated {
                     return Err(CliError::Usage(
                         "--for and --delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),

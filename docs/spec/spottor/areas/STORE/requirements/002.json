@@ -44,6 +44,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE another run holds the write lock, spottor SHALL refuse a write with a message that names the lock.",
@@ -66,7 +92,7 @@
     "implementation": [
       {
         "selector": "src/store/lock.rs::<LockGuard>::acquire",
-        "hash": "e3ff37895d72f57be0755b915f6dae989b3d23a5"
+        "hash": "225f095d21afc186102e9dbb5281b1dc7dc0c214"
       }
     ],
     "enforcer": [
@@ -79,6 +105,11 @@
         "class": "test",
         "selector": "tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once",
         "hash": "f4593c9fea794abe655137bcf13d286f91bedc04"
+      },
+      {
+        "class": "test",
+        "selector": "src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale",
+        "hash": "b10af984cdfb34b95506d6d63f5a109b63b68985"
       }
     ]
   },

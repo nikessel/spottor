@@ -113,7 +113,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -203,7 +203,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL report the share of built requirements among the active requirements.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned

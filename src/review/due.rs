@@ -144,6 +144,11 @@ pub enum Cause {
         /// The grade now.
         to: Assessment,
     },
+    /// A graded item is cited without its grade pinned (a hand edit), so a fall cannot be seen.
+    GradeUnpinned {
+        /// The cited item.
+        target: ItemId,
+    },
     /// The review point of one of the item's own grades came.
     ReviewPoint(Came),
     /// The point that ends a spike came.
@@ -168,6 +173,10 @@ impl fmt::Display for Cause {
             Cause::GradeFell { target, from, to } => {
                 write!(f, "the grade of {target} fell from {from} to {to}")
             }
+            Cause::GradeUnpinned { target } => write!(
+                f,
+                "the grade of {target} is not pinned, so a fall in it cannot be seen"
+            ),
             Cause::ReviewPoint(c) => write!(f, "its grade's review point came: {c}"),
             Cause::SpikeEnds(c) => write!(f, "the point that ends it came: {c}"),
             Cause::DeferralBack { act, came } => {
@@ -205,6 +214,11 @@ pub fn link_cause(spec: &Spec, from: &ItemId, link: &Pinned) -> Option<Cause> {
             target: target.clone(),
             from: was,
             to: is,
+        });
+    }
+    if let (Cited::Item(target), None, Some(_)) = (&link.target, link.grade, now.grade) {
+        return Some(Cause::GradeUnpinned {
+            target: target.clone(),
         });
     }
     (now.revision != link.revision).then(|| Cause::Changed {

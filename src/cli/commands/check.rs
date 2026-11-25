@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use super::super::git::{Commit, Git};
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
-use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Level, Registry, Subject};
+use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Floor, Level, Registry, Subject};
 use crate::model::Spec;
 use crate::model::spec::Resolution;
 use crate::store::Repo;
@@ -18,7 +18,7 @@ pub struct CheckArgs {
     /// Fail on warnings too.
     #[arg(long)]
     pub deny_warnings: bool,
-    /// List only the items due for review.
+    /// List only the items due for review (and any error no configuration lowers).
     #[arg(long)]
     pub due: bool,
     /// Report only what is new against this commit (matched by code and item, following moves).
@@ -95,7 +95,8 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             }
         }
         if args.due {
-            diags.retain(|d| d.code == Code::DueForReview);
+            // An error no configuration lowers is never hidden by `--due`.
+            diags.retain(|d| d.code == Code::DueForReview || d.code.floor() == Floor::Fixed);
         }
         let mut leveled = config.lints.apply(diags);
         if args.deny_warnings {

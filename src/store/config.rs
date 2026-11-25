@@ -40,6 +40,14 @@ pub enum ConfigError {
         #[source]
         source: Box<toml::de::Error>,
     },
+    /// The spec lies outside the repository the configuration is read for.
+    #[error("{} is not inside the repository {}", dir.display(), root.display())]
+    OutsideRepo {
+        /// The spec directory.
+        dir: PathBuf,
+        /// The repository root.
+        root: PathBuf,
+    },
     /// Both root files exist.
     #[error("both spottor.toml and .config/spottor.toml exist at {}; keep one", .0.display())]
     TwoRootFiles(PathBuf),
@@ -125,14 +133,18 @@ impl Config {
             (false, true) => files.push(in_config),
             (false, false) => {}
         }
-        if let Ok(below) = dir.strip_prefix(&repo.root) {
-            let mut here = repo.root.clone();
-            for part in below.components() {
-                here.push(part);
-                let f = here.join(CONFIG_FILE);
-                if f.is_file() {
-                    files.push(f);
-                }
+        let below = dir
+            .strip_prefix(&repo.root)
+            .map_err(|_| ConfigError::OutsideRepo {
+                dir: dir.to_owned(),
+                root: repo.root.clone(),
+            })?;
+        let mut here = repo.root.clone();
+        for part in below.components() {
+            here.push(part);
+            let f = here.join(CONFIG_FILE);
+            if f.is_file() {
+                files.push(f);
             }
         }
         let mut table = toml::Table::new();

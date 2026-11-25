@@ -38,14 +38,14 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL record the author in each write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D006](../areas/AUTO.md#auto-d006) Automation is an area; [AUTO-D008](../areas/AUTO.md#auto-d008) Each write records its mode and author
 - **Terms:** `author`, `spottor`
 - **Implemented in:** `src/write/mod.rs::record`, `src/cli/env.rs::&lt;Env&gt;::writer`
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author`
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author`, test: `tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person`
 - **Code mode:** autonomous
 
 ### <a id="auto-r003"></a>AUTO-R003 The human an agent wrote for
@@ -53,7 +53,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > WHEN an agent writes for a human, spottor SHALL record that human in the write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -203,7 +203,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > WHEN a period passes the timeout of the configuration, spottor SHALL end it as timed out.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated

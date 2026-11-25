@@ -57,6 +57,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each key of its configuration from the nearest configuration file that sets it.",
@@ -79,7 +105,7 @@
     "implementation": [
       {
         "selector": "src/store/config.rs::<Config>::load",
-        "hash": "cce00ca09a7d11af9764d3ef5045fdd056474145"
+        "hash": "35aeaa3c9e55d4fb2fa0e235e9a1bbe6f61a6f4f"
       },
       {
         "selector": "src/store/config.rs::merge",
@@ -96,6 +122,11 @@
         "class": "test",
         "selector": "src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both",
         "hash": "c1ffe38d54bf928ca2c10030cd0caaf8fe9513a6"
+      },
+      {
+        "class": "test",
+        "selector": "tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec",
+        "hash": "71e4ab17a6f63a03ccfc191c274fb14409520150"
       }
     ]
   },

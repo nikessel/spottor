@@ -45,7 +45,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spottor`, `write lock`
 - **Implemented in:** `src/store/lock.rs::&lt;LockGuard&gt;::acquire`
-- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock`, test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once`
+- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock`, test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once`, test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale`
 - **Code mode:** autonomous
 
 ### <a id="store-r003"></a>STORE-R003 A stale lock is reported
@@ -53,7 +53,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF the write lock outlives its run, THEN spottor SHALL report how to remove it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
@@ -128,14 +128,14 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL read each key of its configuration from the nearest configuration file that sets it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D009](../areas/STORE.md#store-d009) The configuration and its keys
 - **Terms:** `spottor`
 - **Implemented in:** `src/store/config.rs::&lt;Config&gt;::load`, `src/store/config.rs::merge`
-- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`
+- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`, test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec`
 - **Code mode:** autonomous
 
 ### <a id="store-r009"></a>STORE-R009 Each spec below the run

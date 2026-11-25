@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the author in each write.",
@@ -91,7 +117,7 @@
       },
       {
         "selector": "src/cli/env.rs::<Env>::writer",
-        "hash": "515261cc7120a2fb849709edcd9038b3fea80e1a"
+        "hash": "e776cd6a49f5a374fd1e46a25f66eff15d74415e"
       }
     ],
     "enforcer": [
@@ -99,6 +125,11 @@
         "class": "test",
         "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author",
         "hash": "79baa6e8e81ba9634e1529e6a77f00464f8f9e12"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person",
+        "hash": "25f4780720cd23a0891a9b12d48e4b1b8a9a5a5f"
       }
     ]
   },

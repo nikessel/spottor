@@ -46,7 +46,7 @@ impl FromStr for Timeout {
         if s == "off" {
             return Ok(Timeout::Off);
         }
-        let (n, unit) = s.split_at(s.len().saturating_sub(1));
+        let (n, unit) = s.split_at(s.char_indices().last().map_or(0, |(i, _)| i));
         let n: u32 = n.parse().map_err(|_| err())?;
         let minutes = match unit {
             "m" => Some(n),
@@ -156,7 +156,7 @@ mod tests {
             Some(SignedDuration::from_mins(120))
         );
         assert_eq!("off".parse::<Timeout>().unwrap(), Timeout::Off);
-        for bad in ["0m", "30", "m", "3d", "-5m"] {
+        for bad in ["0m", "30", "m", "3d", "-5m", "5é", "é"] {
             assert!(bad.parse::<Timeout>().is_err(), "{bad}");
         }
     }
