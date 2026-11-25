@@ -11,7 +11,7 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand};
 use jiff::civil::Date;
 
-use crate::diag::{EXIT_CANNOT_RUN, Leveled};
+use crate::diag::EXIT_CANNOT_RUN;
 use crate::model::history::Mode;
 use crate::store::{ConfigError, RepoError};
 use crate::write::TxError;
@@ -171,12 +171,4 @@ pub fn report_error(e: &CliError, format: OutputFormat) -> u8 {
     }
     eprintln!("error: {e}");
     EXIT_CANNOT_RUN
-}
-
-/// The diagnostics a refused write would add (for callers printing them).
-pub fn refused(e: &CliError) -> Option<&[Leveled]> {
-    match e {
-        CliError::Tx(TxError::Refused(new)) => Some(new),
-        _ => None,
-    }
 }

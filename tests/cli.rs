@@ -269,3 +269,39 @@ fn output_over_the_limit_goes_to_a_file() {
         "{out}"
     );
 }
+
+#[test]
+fn deny_warnings_fails_on_a_warning() {
+    let d = repo();
+    init(d.path());
+    fs::write(d.path().join("spec/stray.txt"), "x").unwrap();
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    fs::write(d.path().join("spec/needs/notes.txt"), "x").unwrap();
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(text(&o).contains("warning[S005]"), "{}", text(&o));
+    assert_eq!(
+        spottor(d.path(), &["check", "--deny-warnings"])
+            .status
+            .code(),
+        Some(1)
+    );
+}
+
+#[test]
+fn a_lint_level_from_the_configuration_applies() {
+    let d = repo();
+    init(d.path());
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    fs::write(d.path().join("spec/needs/notes.txt"), "x").unwrap();
+    fs::write(
+        d.path().join("spottor.toml"),
+        "[lints]\nstray-file = \"deny\"\n",
+    )
+    .unwrap();
+    assert_eq!(spottor(d.path(), &["check"]).status.code(), Some(1));
+    fs::write(d.path().join("spottor.toml"), "[lints]\nS005 = \"allow\"\n").unwrap();
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0));
+    assert!(!text(&o).contains("S005"), "{}", text(&o));
+}
