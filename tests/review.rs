@@ -82,10 +82,12 @@ fn config(fx: &Fixture) -> Config {
 /// Run every check on a date, with the configuration on disk; codes it allows are dropped.
 fn check_on(fx: &Fixture, on: Date) -> Vec<Diagnostic> {
     let config = config(fx);
+    let repo = fx.repo();
     let ctx = Ctx {
         today: on,
         spec_dir: Path::new("spec"),
         config: &config,
+        repo: &repo,
     };
     Registry::standard()
         .run(&fx.spec, &ctx)
@@ -539,10 +541,12 @@ fn a_deferred_act_holds_back_its_warnings_and_no_other() {
     r.register("refine", refine_warnings);
     let run = |fx: &Fixture, on: &str| {
         let config = config(fx);
+        let repo = fx.repo();
         let ctx = Ctx {
             today: date(on),
             spec_dir: Path::new("spec"),
             config: &config,
+            repo: &repo,
         };
         r.run(&fx.spec, &ctx).len()
     };

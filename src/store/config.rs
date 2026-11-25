@@ -15,8 +15,8 @@ use crate::diag::{LevelError, Levels};
 pub const CONFIG_FILE: &str = "spottor.toml";
 
 /// The sections spottor knows; any other is an error, so a typo is not silently ignored.
-pub const SECTIONS: [&str; 7] = [
-    "spec", "lints", "output", "govern", "activity", "compare", "review",
+pub const SECTIONS: [&str; 8] = [
+    "spec", "lints", "output", "govern", "activity", "compare", "review", "parsers",
 ];
 
 /// Why the configuration cannot be used.
@@ -44,7 +44,7 @@ pub enum ConfigError {
     #[error("both spottor.toml and .config/spottor.toml exist at {}; keep one", .0.display())]
     TwoRootFiles(PathBuf),
     /// An unknown section.
-    #[error("{} has a section `[{section}]` spottor does not know (known: spec, lints, output, govern, activity, compare, review)", path.display())]
+    #[error("{} has a section `[{section}]` spottor does not know (known: spec, lints, output, govern, activity, compare, review, parsers)", path.display())]
     UnknownSection {
         /// The file.
         path: PathBuf,

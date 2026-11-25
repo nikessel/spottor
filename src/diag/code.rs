@@ -19,6 +19,8 @@ pub enum Group {
     Anchor,
     /// Automation.
     Auto,
+    /// Parsers.
+    Parse,
     /// Checks a strict project turns on.
     Strict,
     /// Checks only the pedantic want.
@@ -35,19 +37,21 @@ impl Group {
             Group::Lang => "lang",
             Group::Anchor => "anchor",
             Group::Auto => "auto",
+            Group::Parse => "parse",
             Group::Strict => "strict",
             Group::Pedantic => "pedantic",
         }
     }
 
     /// Every group.
-    pub const ALL: [Group; 8] = [
+    pub const ALL: [Group; 9] = [
         Group::Model,
         Group::Store,
         Group::Review,
         Group::Lang,
         Group::Anchor,
         Group::Auto,
+        Group::Parse,
         Group::Strict,
         Group::Pedantic,
     ];
@@ -179,6 +183,36 @@ codes! {
     WeakGrounds = ("R003", "weak-grounds", Warn, Free, [Review]);
     /// A deferral whose reason is empty or longer than one sentence.
     DeferralReason = ("R004", "deferral-reason", Warn, Free, [Review]);
+    /// Anchored content that changed since it was reviewed.
+    AnchorDrift = ("C001", "anchor-drift", Warn, Free, [Anchor]);
+    /// Anchored content found once at another place.
+    AnchorMoved = ("C002", "anchor-moved", Warn, Free, [Anchor]);
+    /// An anchor that selects nothing, its content found nowhere.
+    AnchorLost = ("C003", "anchor-lost", Deny, Free, [Anchor]);
+    /// A selector that does not parse.
+    BadSelector = ("C004", "bad-selector", Deny, Free, [Anchor]);
+    /// An enforcer weaker than construction with no reason.
+    EnforcerWithoutReason = ("C005", "enforcer-without-reason", Deny, Free, [Anchor]);
+    /// A file in a governed directory that no item governs and no rule excludes.
+    UngovernedFile = ("C006", "ungoverned-file", Warn, Free, [Anchor]);
+    /// A spec id written in a content file.
+    SpecIdInContent = ("C007", "spec-id-in-content", Deny, Free, [Anchor]);
+    /// An active requirement with no anchor and no deferral of its build.
+    RequirementNotBuilt = ("C008", "requirement-not-built", Warn, Free, [Anchor]);
+    /// A `[govern]` or `[parsers]` configuration that is wrong.
+    BadContentConfig = ("C009", "bad-content-configuration", Deny, Free, [Anchor]);
+    /// Content that could not be read from the working tree or from git.
+    ContentUnreadable = ("C010", "content-unreadable", Deny, Free, [Anchor]);
+    /// An anchor in a file that cannot be parsed.
+    UnreadableAnchor = ("P001", "unreadable-anchor", Deny, Free, [Parse]);
+    /// A test enforcer that is not a test function.
+    NotATest = ("P002", "not-a-test", Deny, Free, [Parse]);
+    /// A lint enforcer the manifest does not deny.
+    LintNotDenied = ("P003", "lint-not-denied", Deny, Free, [Parse]);
+    /// A custom parser the user has not allowed.
+    ParserNotAllowed = ("P004", "parser-not-allowed", Deny, Free, [Parse]);
+    /// A parse cache entry that was unreadable or unwritable.
+    ParseCacheProblem = ("P005", "parse-cache-problem", Warn, Free, [Parse]);
 }
 
 impl fmt::Display for Code {

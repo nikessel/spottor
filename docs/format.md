@@ -145,7 +145,9 @@ reviewed).
 
 At least one parent; the first holds no `reason`, each later one must (`M005`). A parent is a
 need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|"test"|"inspection":
-{"why_not_stronger": TEXT}}`. An anchor `hash` is 12 to 64 lower-case hex digits.
+{"why_not_stronger": TEXT}}`. An anchor `hash` is 12 to 64 lower-case hex digits. An enforcer
+anchor also holds its class: `{"class": "test", "selector": "tests/a.rs::it_works", "hash": "…"}`.
+See [Anchors](#anchors-selectors-and-hashes).
 
 **Decision**: core, `ruling`, `chosen` `{"key", "summary", "because"}`, `rejected`
 `{KEY: {"summary", "because"}}`, `lock_in`, `grounds` (citations), `context` (list),
@@ -256,8 +258,9 @@ plain vocabulary is a file `{"words": [...]}` at the path `[spec] vocabulary` na
 At the repository root (or `.config/spottor.toml`, not both); a `spottor.toml` in a subdirectory
 overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `main_branch`),
 `[lints]` (`CODE|name|group = "allow"|"warn"|"deny"`; groups: `model`, `store`, `review`, `lang`,
-`anchor`, `auto`, `strict`, `pedantic`), `[output]` (`limit`, default 200 lines), and `[govern]`,
-`[activity]`, `[compare]` for the areas that read them, and `[review]`:
+`anchor`, `parse`, `auto`, `strict`, `pedantic`), `[output]` (`limit`, default 200 lines),
+`[govern]` and `[parsers]` (below), `[activity]`, `[compare]` for the areas that read them, and
+`[review]`:
 
 ```toml
 [review]
@@ -271,9 +274,29 @@ low = "1w"
 A due item (`R001 due-for-review`) is a warning; `due-for-review = "deny"` in `[lints]` makes due
 items fail `check`, but never refuses a write (a change makes its citers due by design). An unknown section is an error.
 
+```toml
+[govern]
+dirs = ["src", "tests"]          # directories whose every file an item governs or a rule excludes
+exclude = { "tests/fixtures/**" = "Inputs of tests, not product." }
+ids_allowed = { "docs/**" = "The guide names spec ids on purpose." }
+
+[parsers]
+rs = { builtin = "rust" }        # the default
+py = { custom = ["tools/spottor-python", "--fast"], timeout_ms = 5000 }
+txt = "bytes"                    # every extension not named is read as bytes
+```
+
+A pattern holds `*` (within a path segment), `?` and `**` (any number of segments); a pattern
+with none of them matches the path and everything below it. Each pattern gives a reason. A spec id
+in a content file is an error unless `ids_allowed` covers the file; only ids the spec has given
+count (live, retired or once given), and the spec's own directory is never scanned. A custom
+parser's `timeout_ms` (default 10000) bounds each answer.
+
 spottor's own state lives in the git directory of the working tree: `.git/spottor/lock` (the
-write lock), `.git/spottor/check-output.*` (long output) and `.git/spottor/history/` (a spec read
-out of git for `check --base` or `move --collisions`, removed when the command ends). In a linked
+write lock), `.git/spottor/check-output.*` (long output), `.git/spottor/history/` (a spec read
+out of git for `check --base` or `move --collisions`, removed when the command ends) and
+`.git/spottor/cache/parse/<parser>/<blob id>.json` (what a parser found in a file, by the file's
+blob id; an entry that does not read is reported as a warning and built again). In a linked
 worktree, its own git directory. With no git repository, the same files live in `.spottor/` at the
 root: the directory holding the nearest `spottor.toml` (or `.config/spottor.toml`), else the
 directory the command runs in. Only the commands that read history (`check --base`,
@@ -281,3 +304,60 @@ directory the command runs in. Only the commands that read history (`check --bas
 
 The main branch (whose ids are final) is `[spec] main_branch`, else found locally: `origin/HEAD`
 (as `git clone` records it), then a branch `main`, then `master`.
+
+## Anchors: selectors and hashes
+
+A selector names content relative to the repository root (`/` separators, no `.` or `..`):
+
+| selector | selects | hash |
+|---|---|---|
+| `src/store/` | a directory and everything in it | git's tree id |
+| `src/store/lock.rs` | a file | git's blob id |
+| `src/store/lock.rs:10-20`, `README.md:7` | lines, 1-based, inclusive | blob id of the lines' bytes |
+| `docs/guide.md#install` | a markdown heading and its section, up to the next heading of the same or a higher level | blob id of the section's bytes |
+| `src/store/lock.rs::Lock::acquire` | a named part, found by the file's parser | blob id of the part's text |
+| `Cargo.toml::lints::clippy::unwrap_used` | a lint in the manifest's `[lints]` (`lint:clippy::unwrap_used` on the command line) | blob id of `clippy::unwrap_used = deny` |
+
+A heading slug is GitHub's: lower case, spaces to `-`, punctuation dropped; a repeated heading
+takes `-1`, `-2`. The files are those git lists (tracked and untracked, not ignored), or every
+file but `.git` where there is no git repository; a file's mode (executable, symlink) counts in a
+tree as in git.
+
+**Rust parts.** The path within the file, outermost first: `module::Item`, `Enum::Variant`,
+`Struct::field`, `Trait::method`, and an impl block as `<Type>` or `<Type as Trait>`, its items as
+`<Type>::method`. On the command line `Type::method` also finds the method in an impl of `Type`
+(the inherent impl first; several trait impls are ambiguous), and generic arguments and path prefixes may be left out; the
+stored selector is written in full. Definitions of one path under different `cfg`s are one part.
+A part's text is its tokens in a fixed layout, without comments, doc comments, lint attributes
+(`allow`, `warn`, `deny`, `forbid`, `expect`), rustfmt attributes, and what rustfmt adds or removes
+(trailing commas, the braces round a single match-arm or closure expression, a final `;` after
+`return`, `break`, `continue`, the order of `use` and `mod x;` declarations). So a formatter run, a
+comment and a lint level are never drift. A test is a function with an attribute whose last path
+segment is `test`. A lint enforcer must be `deny` or `forbid` in `[lints]` or `[workspace.lints]`.
+
+**Drift.** An anchor whose content no longer matches its hash has drifted, until `spottor anchor
+ID --review` records the current hashes. The report shows the diff from the reviewed content when
+git holds it (spottor stores the content of each anchor in git's object store when it anchors or
+reviews). A range, section or part found once elsewhere, or a file git saw renamed (staged or
+committed, unchanged), is reported as moved, and `check --fix` writes the new selector; found at
+several places, it is drift and not guessed.
+
+## Custom parsers
+
+A custom parser is a program spottor starts at most once per run, in the repository root, and
+speaks to in lines of JSON over its standard input and output. It runs only once the user allowed
+it (`spottor allow-parser EXT`), which records the repository, the extension, the command and the
+blob ids of the program files the command names in `$XDG_CONFIG_HOME/spottor/allowed-parsers.json`
+(`~/.config/…`); a changed program must be allowed again. A parser that fails or times out on three
+files in a row is stopped for the run, and the rest of its files are unreadable.
+
+```
+→ {"hello":{"protocol":1}}
+← {"hello":{"protocol":1}}
+→ {"read":{"id":1,"path":"tools/a.py","text":"def main():\n    pass\n"}}
+← {"id":1,"parts":[{"path":["main"],"first_line":1,"last_line":2,"test":false,"tokens":["def","main","(",")",":","pass"]}]}
+← {"id":2,"error":"line 3: unexpected indent"}
+```
+
+A part's text, and so its hash, is its tokens, one per line; the parser decides which tokens count
+(so a comment or layout change need not drift). Answers are cached by the file's blob id.

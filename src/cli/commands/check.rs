@@ -24,6 +24,9 @@ pub struct CheckArgs {
     /// Report only what is new against this commit (matched by code and item, following moves).
     #[arg(long, value_name = "REV")]
     pub base: Option<String>,
+    /// Record the new place of each anchor whose content moved (a write).
+    #[arg(long)]
+    pub fix: bool,
 }
 
 /// The commit `--base` names, with git to read it.
@@ -60,8 +63,17 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
         let config = env.config(&repo, &dir)?;
         let shown = repo.relative(&dir).to_owned();
         let mut diags = config.lints.floor_warnings();
+        if args.fix {
+            for line in super::anchor::fix_moved(env, &repo, &dir, &config)? {
+                println!("fixed: {line}");
+            }
+        }
         let outcome = load(&dir, &shown)?;
-        diags.extend(findings(&outcome, &registry, env, &shown, &config));
+        let share = match &outcome {
+            Outcome::Loaded(l) => Some(crate::anchor::BuiltShare::of(&l.spec)),
+            Outcome::Unreadable(_) => None,
+        };
+        diags.extend(findings(&outcome, &registry, env, &shown, &config, &repo));
         if let Some(b) = &base {
             let current = match &outcome {
                 Outcome::Loaded(l) => Some(&l.spec),
@@ -92,6 +104,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             (&a.diagnostic.path, a.diagnostic.code).cmp(&(&b.diagnostic.path, b.diagnostic.code))
         });
         let tally = print_diagnostics(&leveled, env.diag_format(), config.output.limit, &repo)?;
+        if let (Some(s), super::super::OutputFormat::Human) = (share, env.format)
+            && s.active > 0
+        {
+            println!("{}", s.summary());
+        }
         failed |= tally.errors > 0;
     }
     Ok(if failed { EXIT_DENIED } else { 0 })
@@ -104,6 +121,7 @@ fn findings(
     env: &Env,
     shown: &std::path::Path,
     config: &crate::store::Config,
+    repo: &Repo,
 ) -> Vec<Diagnostic> {
     match outcome {
         Outcome::Unreadable(d) => d.clone(),
@@ -113,6 +131,7 @@ fn findings(
                 today: env.today,
                 spec_dir: shown,
                 config,
+                repo,
             };
             diags.extend(registry.run(&loaded.spec, &ctx));
             diags
@@ -136,7 +155,7 @@ fn known_at(
         return Ok(BTreeSet::new());
     };
     let mut old = config.lints.floor_warnings();
-    old.extend(findings(&outcome, registry, env, shown, config));
+    old.extend(findings(&outcome, registry, env, shown, config, repo));
     Ok(old
         .into_iter()
         .map(|d| {

@@ -1,6 +1,8 @@
 //! One module per command.
 
+pub mod allow_parser;
 pub mod amend;
+pub mod anchor;
 pub mod apply;
 pub mod check;
 pub mod defer;
@@ -15,4 +17,5 @@ pub mod review;
 pub mod status;
 pub mod stubs;
 pub mod term;
+pub mod which;
 pub mod word;

@@ -6,7 +6,7 @@ use jiff::civil::Date;
 
 use super::{Diagnostic, Subject};
 use crate::model::Spec;
-use crate::store::Config;
+use crate::store::{Config, Repo};
 
 /// What a check pass may read besides the spec.
 #[derive(Debug, Clone, Copy)]
@@ -17,6 +17,8 @@ pub struct Ctx<'a> {
     pub spec_dir: &'a Path,
     /// The configuration in force for the spec.
     pub config: &'a Config,
+    /// The repository the spec lives in (content is read from its working tree).
+    pub repo: &'a Repo,
 }
 
 /// Whether the item a diagnostic is about allows its code, with a reason.
@@ -56,6 +58,7 @@ impl Registry {
         crate::model::checks::register(&mut r);
         crate::lang::register(&mut r);
         crate::review::register(&mut r);
+        crate::anchor::register(&mut r);
         r
     }
 

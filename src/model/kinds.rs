@@ -313,6 +313,94 @@ pub enum Enforcer {
     },
 }
 
+/// The class of an enforcer, strongest first, without its reason.
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    clap::ValueEnum,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum EnforcerClass {
+    /// By the type system or the build.
+    Construction,
+    /// By static analysis.
+    Analysis,
+    /// By a test.
+    Test,
+    /// By a person reading.
+    Inspection,
+}
+
+impl EnforcerClass {
+    /// The word as written.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            EnforcerClass::Construction => "construction",
+            EnforcerClass::Analysis => "analysis",
+            EnforcerClass::Test => "test",
+            EnforcerClass::Inspection => "inspection",
+        }
+    }
+
+    /// Parse the word.
+    pub fn parse(s: &str) -> Option<EnforcerClass> {
+        [
+            EnforcerClass::Construction,
+            EnforcerClass::Analysis,
+            EnforcerClass::Test,
+            EnforcerClass::Inspection,
+        ]
+        .into_iter()
+        .find(|c| c.as_str() == s)
+    }
+}
+
+impl fmt::Display for EnforcerClass {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Enforcer {
+    /// Its class.
+    pub fn class(&self) -> EnforcerClass {
+        match self {
+            Enforcer::Construction => EnforcerClass::Construction,
+            Enforcer::Analysis { .. } => EnforcerClass::Analysis,
+            Enforcer::Test { .. } => EnforcerClass::Test,
+            Enforcer::Inspection { .. } => EnforcerClass::Inspection,
+        }
+    }
+
+    /// Why no stronger class can enforce it (`None` for construction).
+    pub fn why_not_stronger(&self) -> Option<&str> {
+        match self {
+            Enforcer::Construction => None,
+            Enforcer::Analysis { why_not_stronger }
+            | Enforcer::Test { why_not_stronger }
+            | Enforcer::Inspection { why_not_stronger } => Some(why_not_stronger),
+        }
+    }
+
+    /// An enforcer of a class, with the reason a weaker class gives.
+    pub fn of(class: EnforcerClass, why_not_stronger: String) -> Enforcer {
+        match class {
+            EnforcerClass::Construction => Enforcer::Construction,
+            EnforcerClass::Analysis => Enforcer::Analysis { why_not_stronger },
+            EnforcerClass::Test => Enforcer::Test { why_not_stronger },
+            EnforcerClass::Inspection => Enforcer::Inspection { why_not_stronger },
+        }
+    }
+}
+
 /// A selector naming content (the content area defines its grammar).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
@@ -334,6 +422,11 @@ pub struct ContentHash(String);
 pub struct ContentHashError(String);
 
 impl ContentHash {
+    /// The hash as hex text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
     /// Parse a hash.
     pub fn parse(s: &str) -> Result<ContentHash, ContentHashError> {
         let ok = (12..=64).contains(&s.len())
@@ -369,21 +462,73 @@ pub struct Anchor {
     pub hash: ContentHash,
 }
 
+/// An anchor of what enforces a requirement, with the class of enforcer it is.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EnforcerAnchor {
+    /// The class: a test, a lint (analysis), a type (construction) or a checklist (inspection).
+    pub class: EnforcerClass,
+    /// What it selects and its reviewed hash.
+    #[serde(flatten)]
+    pub anchor: Anchor,
+}
+
 /// The anchors of a requirement: where it is implemented, and where it is enforced.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Anchors {
     /// Implementation anchors.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub implementation: Vec<Anchor>,
-    /// Enforcer anchors (tests, lints).
+    /// Enforcer anchors (tests, lints), each with its class.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub enforcer: Vec<Anchor>,
+    pub enforcer: Vec<EnforcerAnchor>,
 }
 
 impl Anchors {
     /// Whether there is no anchor.
     pub fn is_empty(&self) -> bool {
         self.implementation.is_empty() && self.enforcer.is_empty()
+    }
+
+    /// Every anchor, with its role.
+    pub fn all(&self) -> impl Iterator<Item = (Role, &Anchor)> {
+        self.implementation
+            .iter()
+            .map(|a| (Role::Implementation, a))
+            .chain(
+                self.enforcer
+                    .iter()
+                    .map(|e| (Role::Enforcer(e.class), &e.anchor)),
+            )
+    }
+
+    /// Every anchor, with its role, to change.
+    pub fn all_mut(&mut self) -> impl Iterator<Item = (Role, &mut Anchor)> {
+        self.implementation
+            .iter_mut()
+            .map(|a| (Role::Implementation, a))
+            .chain(
+                self.enforcer
+                    .iter_mut()
+                    .map(|e| (Role::Enforcer(e.class), &mut e.anchor)),
+            )
+    }
+}
+
+/// What an anchor does for its requirement.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Role {
+    /// It implements the requirement.
+    Implementation,
+    /// It enforces the requirement, in this class.
+    Enforcer(EnforcerClass),
+}
+
+impl fmt::Display for Role {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Role::Implementation => f.write_str("implements"),
+            Role::Enforcer(c) => write!(f, "enforces ({c})"),
+        }
     }
 }
 

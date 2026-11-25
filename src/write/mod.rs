@@ -112,6 +112,7 @@ pub enum Access {
 /// What every state carries.
 #[derive(Debug)]
 struct Base<'a> {
+    repo: Repo,
     dir: PathBuf,
     shown: PathBuf,
     config: &'a Config,
@@ -168,6 +169,7 @@ fn run_checks(spec: &Spec, base: &Base<'_>, today: Date) -> Vec<Diagnostic> {
         today,
         spec_dir: &base.shown,
         config: base.config,
+        repo: &base.repo,
     };
     base.registry.run(spec, &ctx)
 }
@@ -197,6 +199,7 @@ impl<'a> Transaction<'a, Opened> {
         let before = render(&loaded.spec)?;
         Ok(Transaction {
             base: Base {
+                repo: repo.clone(),
                 dir: dir.to_owned(),
                 shown,
                 config,

@@ -1,0 +1,336 @@
+//! `anchor <REQ>`: anchor a requirement to what implements it and what enforces it, remove an
+//! anchor, or record the current content of its anchors as reviewed; and the fix `check --fix`
+//! makes for anchors that moved.
+
+use std::path::Path;
+
+use super::super::env::Run;
+use super::super::{CliError, Env};
+use crate::anchor::drift::{Status, status};
+use crate::anchor::resolve::{Resolver, Selected, Selection};
+use crate::anchor::selector::Target;
+use crate::anchor::{AnchorError, resolver};
+use crate::diag::Registry;
+use crate::model::history::WriteAct;
+use crate::model::id::{ItemId, RequirementId};
+use crate::model::kinds::{Anchor, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Selector};
+use crate::parse::PartKind;
+use crate::store::{Config, Repo};
+use crate::write::{ChangeError, Touch, Transaction};
+
+/// Arguments of `anchor`.
+#[derive(Debug, clap::Args)]
+pub struct AnchorArgs {
+    /// The requirement.
+    pub id: String,
+    /// Anchor what implements it. A selector: `DIR/`, `FILE`, `FILE:FIRST-LAST`, `FILE#heading`,
+    /// `FILE::path::to::part` (a Rust symbol: `src/a.rs::Type::method`, `src/a.rs::<Type as Trait>::f`).
+    #[arg(long = "impl", value_name = "SELECTOR")]
+    pub implementation: Vec<String>,
+    /// Anchor what enforces it: `CLASS:SELECTOR`, CLASS one of construction, analysis, test,
+    /// inspection. `lint:NAME` selects a lint in the root `Cargo.toml` (`analysis:lint:clippy::unwrap_used`).
+    #[arg(long, value_name = "CLASS:SELECTOR")]
+    pub enforcer: Vec<String>,
+    /// Why no stronger class can enforce it, when an enforcer's class is new to the requirement.
+    #[arg(long, value_name = "REASON")]
+    pub why: Option<String>,
+    /// Remove an anchor, by its selector.
+    #[arg(long, value_name = "SELECTOR")]
+    pub remove: Vec<String>,
+    /// Record the current content of every anchor of the requirement as reviewed.
+    #[arg(long)]
+    pub review: bool,
+}
+
+/// A selector as a user writes it, in canonical form.
+pub fn user_target(res: &Resolver<'_>, written: &str) -> Result<Target, AnchorError> {
+    let written = written.strip_prefix("./").unwrap_or(written);
+    let text = match written.strip_prefix("lint:") {
+        Some(lint) => format!("Cargo.toml::lints::{lint}"),
+        None => written.to_owned(),
+    };
+    let t = match Target::parse(&text)? {
+        Target::File(p) if !res.wt.is_file(p.as_str())? && res.wt.is_dir(p.as_str())? => {
+            Target::Dir(p)
+        }
+        t => t,
+    };
+    Ok(res.canonical(&t)?)
+}
+
+fn refused(msg: String) -> ChangeError {
+    ChangeError::Refused(msg)
+}
+
+/// A test enforcer that names a part must be a test; a lint enforcer must be denied.
+fn check_enforcer(class: EnforcerClass, t: &Target, now: &Selected) -> Result<(), ChangeError> {
+    match class {
+        EnforcerClass::Test
+            if matches!(t, Target::Part { .. })
+                && !matches!(now.part, Some((PartKind::Function, true))) =>
+        {
+            Err(refused(format!(
+                "{t} is not a test: a test is a function with an attribute whose last segment is `test`"
+            )))
+        }
+        EnforcerClass::Analysis => match &now.lint {
+            Some((lint, level)) if !level.denies() => Err(refused(format!(
+                "the lint {lint} is set to {level} in the manifest; a lint enforcer must be denied or forbidden"
+            ))),
+            _ => Ok(()),
+        },
+        _ => Ok(()),
+    }
+}
+
+/// Give the requirement an enforcer of `class` if it has none; a class weaker than construction
+/// needs a reason.
+fn ensure_enforcer(
+    req: &mut Requirement,
+    class: EnforcerClass,
+    why: Option<&str>,
+) -> Result<(), ChangeError> {
+    if req.enforcers.iter().any(|e| e.class() == class) {
+        return Ok(());
+    }
+    let reason = match (class, why) {
+        (EnforcerClass::Construction, _) => String::new(),
+        (_, Some(w)) if !w.trim().is_empty() => w.trim().to_owned(),
+        _ => {
+            return Err(refused(format!(
+                "the requirement has no {class} enforcer yet, and a {class} enforcer is weaker than construction: say why no stronger class can enforce it with --why"
+            )));
+        }
+    };
+    req.enforcers.push(Enforcer::of(class, reason));
+    req.enforcers.sort_by_key(Enforcer::class);
+    Ok(())
+}
+
+fn requirement_id(s: &str) -> Result<RequirementId, CliError> {
+    match ItemId::parse(s) {
+        Ok(ItemId::Requirement(r)) => Ok(r),
+        Ok(other) => Err(CliError::Usage(format!(
+            "{other} is a {}; only a requirement has anchors",
+            other.kind()
+        ))),
+        Err(e) => Err(CliError::Usage(e.to_string())),
+    }
+}
+
+/// Keep the content of each selection in git, so a later drift can show its diff.
+fn keep(res: &Resolver<'_>, selections: &[Selected]) -> Result<(), AnchorError> {
+    for s in selections {
+        match &s.content {
+            Selection::Blob(b) => res.wt.store("blob", b)?,
+            Selection::Tree(trees) => {
+                for t in trees {
+                    res.wt.store("tree", t)?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Run `anchor`.
+pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
+    if args.implementation.is_empty()
+        && args.enforcer.is_empty()
+        && args.remove.is_empty()
+        && !args.review
+    {
+        return Err(CliError::Usage(
+            "name what to do: --impl, --enforcer, --remove or --review".into(),
+        ));
+    }
+    let id = requirement_id(&args.id)?;
+    let repo = env.repo()?;
+    let dir = env.one_spec(&repo)?;
+    let config = env.config(&repo, &dir)?;
+    let registry = Registry::standard();
+    let writer = env.writer(&repo)?;
+    let res = resolver(&repo, &config)?;
+
+    // Resolve every new selector before the write, so a bad one stops it.
+    let mut new_impl = Vec::new();
+    for s in &args.implementation {
+        let t = user_target(&res, s)?;
+        let now = res.select(&t).map_err(AnchorError::from)?;
+        new_impl.push((t, now));
+    }
+    let mut new_enf = Vec::new();
+    for s in &args.enforcer {
+        let (class, sel) = s
+            .split_once(':')
+            .and_then(|(c, rest)| EnforcerClass::parse(c).map(|c| (c, rest)))
+            .ok_or_else(|| {
+                CliError::Usage(format!(
+                    "`{s}` is not CLASS:SELECTOR (classes: construction, analysis, test, inspection)"
+                ))
+            })?;
+        let t = user_target(&res, sel)?;
+        let now = res.select(&t).map_err(AnchorError::from)?;
+        check_enforcer(class, &t, &now).map_err(|e| AnchorError::Refused(e.to_string()))?;
+        new_enf.push((class, t, now));
+    }
+    let mut removed = Vec::new();
+    for s in &args.remove {
+        let written = s.strip_prefix("./").unwrap_or(s);
+        removed.push(match Target::parse(written) {
+            Ok(t) => t.to_string(),
+            Err(_) => written.to_owned(),
+        });
+    }
+
+    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let mut kept: Vec<Selected> = Vec::new();
+    let mut report: Vec<String> = Vec::new();
+    let changed = tx.apply(&writer, |spec| {
+        let req = spec
+            .requirements
+            .get_mut(&id)
+            .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
+        let mut act = None;
+        for sel in &removed {
+            let before = req.anchors.implementation.len() + req.anchors.enforcer.len();
+            req.anchors.implementation.retain(|a| a.selector.0 != *sel);
+            req.anchors.enforcer.retain(|a| a.anchor.selector.0 != *sel);
+            if before == req.anchors.implementation.len() + req.anchors.enforcer.len() {
+                return Err(refused(format!("{id} has no anchor {sel}")));
+            }
+            report.push(format!("removed {sel}"));
+            act = Some(WriteAct::Unlinked);
+        }
+        let taken =
+            |req: &Requirement, sel: &str| req.anchors.all().any(|(_, a)| a.selector.0 == sel);
+        for (t, now) in new_impl {
+            let sel = t.to_string();
+            if taken(req, &sel) {
+                return Err(refused(format!(
+                    "{id} is already anchored to {sel}; record its content with --review"
+                )));
+            }
+            req.anchors.implementation.push(Anchor {
+                selector: Selector(sel.clone()),
+                hash: now.id.content_hash(),
+            });
+            report.push(format!("implemented by {sel} ({})", &now.id.hex()[..12]));
+            kept.push(now);
+            act = Some(WriteAct::Linked);
+        }
+        for (class, t, now) in new_enf {
+            let sel = t.to_string();
+            if taken(req, &sel) {
+                return Err(refused(format!(
+                    "{id} is already anchored to {sel}; record its content with --review"
+                )));
+            }
+            ensure_enforcer(req, class, args.why.as_deref())?;
+            req.anchors.enforcer.push(EnforcerAnchor {
+                class,
+                anchor: Anchor {
+                    selector: Selector(sel.clone()),
+                    hash: now.id.content_hash(),
+                },
+            });
+            report.push(format!(
+                "enforced ({class}) by {sel} ({})",
+                &now.id.hex()[..12]
+            ));
+            kept.push(now);
+            act = Some(WriteAct::Linked);
+        }
+        if args.review {
+            for (_, a) in req.anchors.all_mut() {
+                let t = Target::parse(&a.selector.0)
+                    .map_err(|e| refused(format!("{}: {e}", a.selector)))?;
+                let now = res
+                    .select(&t)
+                    .map_err(|e| refused(format!("cannot review {}: {e}", a.selector)))?;
+                if !now.id.matches(&a.hash) {
+                    report.push(format!("reviewed {} ({})", a.selector, &now.id.hex()[..12]));
+                }
+                a.hash = now.id.content_hash();
+                kept.push(now);
+            }
+            act = act.or(Some(WriteAct::Reviewed));
+        }
+        Ok(match act {
+            Some(a) => vec![Touch::Item(ItemId::Requirement(id.clone()), a)],
+            None => Vec::new(),
+        })
+    })?;
+    let written = changed.check(env.today)?.commit()?;
+    match env.run {
+        Run::DryRun => print!("{}", written.diff),
+        Run::Write => {
+            keep(&res, &kept)?;
+            for r in &report {
+                println!("{id}: {r}");
+            }
+            for f in written.files {
+                println!("  wrote {}", f.display());
+            }
+        }
+    }
+    Ok(0)
+}
+
+/// `check --fix`: record the new place of each anchor whose content is found once elsewhere.
+/// Returns what moved, one line each.
+pub fn fix_moved(
+    env: &Env,
+    repo: &Repo,
+    dir: &Path,
+    config: &Config,
+) -> Result<Vec<String>, CliError> {
+    let registry = Registry::standard();
+    let res = resolver(repo, config)?;
+    let tx = Transaction::open(repo, dir, config, &registry, env.run == Run::DryRun)?;
+    let mut moves: Vec<(RequirementId, String, String)> = Vec::new();
+    for (id, req) in &tx.spec().requirements {
+        if req.core.status.is_retired() {
+            continue;
+        }
+        for (_, a) in req.anchors.all() {
+            let Ok(t) = Target::parse(&a.selector.0) else {
+                continue;
+            };
+            if let Status::Moved(to) = status(&res, &t, &a.hash).map_err(AnchorError::from)? {
+                moves.push((id.clone(), a.selector.0.clone(), to.to_string()));
+            }
+        }
+    }
+    if moves.is_empty() {
+        return Ok(Vec::new());
+    }
+    let writer = env.writer(repo)?;
+    let changed = tx.apply(&writer, |spec| {
+        let mut touched = Vec::new();
+        for (id, from, to) in &moves {
+            let req = spec
+                .requirements
+                .get_mut(id)
+                .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
+            for (_, a) in req.anchors.all_mut() {
+                if a.selector.0 == *from {
+                    a.selector = Selector(to.clone());
+                }
+            }
+            let t = Touch::Item(ItemId::Requirement(id.clone()), WriteAct::Linked);
+            if !touched.contains(&t) {
+                touched.push(t);
+            }
+        }
+        Ok(touched)
+    })?;
+    let written = changed.check(env.today)?.commit()?;
+    if env.run == Run::DryRun {
+        print!("{}", written.diff);
+    }
+    Ok(moves
+        .into_iter()
+        .map(|(id, from, to)| format!("{id}: the anchor {from} moved to {to}"))
+        .collect())
+}
