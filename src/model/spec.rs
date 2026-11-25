@@ -49,6 +49,19 @@ pub struct Tombstone {
     pub fate: Fate,
 }
 
+/// Where an id leads now, following the moves recorded in tombstones.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Resolution {
+    /// An item holds the id itself (live or retired).
+    Held(ItemId),
+    /// The item moved, perhaps more than once; it holds this id now.
+    Moved(ItemId),
+    /// The item (at this id, reached through any moves) was erased.
+    Erased(ItemId),
+    /// The id was never given, or a move leads to an id that names nothing.
+    Nowhere,
+}
+
 /// A whole spec.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Spec {
@@ -224,6 +237,29 @@ impl Spec {
             .chain(each(&self.questions, ItemRef::Question))
             .chain(each(&self.assumptions, ItemRef::Assumption))
             .chain(each(&self.spikes, ItemRef::Spike))
+    }
+
+    /// Lead from an id, old or current, to the item that holds it now.
+    pub fn resolve(&self, id: &ItemId) -> Resolution {
+        let mut at = id.clone();
+        let mut seen = BTreeSet::new();
+        loop {
+            if self.item(&at).is_some() {
+                return if &at == id {
+                    Resolution::Held(at)
+                } else {
+                    Resolution::Moved(at)
+                };
+            }
+            if !seen.insert(at.clone()) {
+                return Resolution::Nowhere;
+            }
+            match self.tombstones.get(&at).map(|t| &t.fate) {
+                Some(Fate::MovedTo(to)) => at = to.clone(),
+                Some(Fate::Erased) => return Resolution::Erased(at),
+                None => return Resolution::Nowhere,
+            }
+        }
     }
 
     /// The next number for a kind (in an area for area kinds): the highest ever given, plus one.

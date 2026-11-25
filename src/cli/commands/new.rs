@@ -1,21 +1,33 @@
 //! `new <kind>`: one subcommand per kind, each with only its own flags, all through the transaction.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+use jiff::civil::Date;
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
 use crate::diag::Registry;
+use crate::model::ItemKind;
 use crate::model::Spec;
 use crate::model::grade::Grade;
 use crate::model::history::{Mode, WriteAct};
-use crate::model::id::{AreaCode, AreaId, DecisionId, GroupId, ItemId, QuestionId, SpecId};
+use crate::model::id::{
+    AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
+    QuestionId, ReportId, SpecId, SpikeId,
+};
 use crate::model::kinds::{
-    Chosen, Core, Decision, Enforcer, Group, LockIn, Need, OnBehalf, OptionKey, Rejected,
-    Requirement, Risk,
+    Assumption, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer, Group, LockIn, Need,
+    NonGoal, OnBehalf, OptionKey, Question, QuestionOption, Rejected, Report, Requirement, Risk,
+    Spike, Verdict,
 };
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin};
+use crate::model::point::{Event, EventName, Point};
+use crate::model::revision::Revision;
 use crate::model::setup::Area;
 use crate::model::spec::AreaEntry;
+use crate::store::layout;
 use crate::write::{ChangeError, Touch, Transaction};
 
 /// The kinds `new` creates.
@@ -31,23 +43,134 @@ pub enum NewCommand {
     Requirement(RequirementArgs),
     /// A decision, in an area.
     Decision(DecisionArgs),
-    /// A non-goal (not built yet).
-    NonGoal(EmptyArgs),
-    /// A dimension (not built yet).
-    Dimension(EmptyArgs),
-    /// A question (not built yet).
-    Question(EmptyArgs),
-    /// An assumption (not built yet).
-    Assumption(EmptyArgs),
-    /// A spike (not built yet).
-    Spike(EmptyArgs),
-    /// A report (not built yet).
-    Report(EmptyArgs),
+    /// A non-goal, spec-wide: what the product will not do.
+    #[command(alias = "wont")]
+    NonGoal(NonGoalArgs),
+    /// A dimension, spec-wide: a condition the product runs under.
+    Dimension(DimensionArgs),
+    /// A question, in an area.
+    Question(QuestionArgs),
+    /// An assumption, in an area.
+    Assumption(AssumptionArgs),
+    /// A spike, in an area.
+    Spike(SpikeArgs),
+    /// A report: the sidecar of a markdown file already in the reports directory.
+    Report(ReportArgs),
 }
 
-/// Arguments of a kind not built yet.
+/// `new non-goal`.
 #[derive(Debug, clap::Args)]
-pub struct EmptyArgs {}
+pub struct NonGoalArgs {
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// The statement.
+    #[arg(long)]
+    pub statement: String,
+    /// A guard: a sentence naming what a builder would likely add unasked, which this blocks.
+    #[arg(long)]
+    pub guard: Vec<String>,
+    /// A paragraph of rationale.
+    #[arg(long)]
+    pub rationale: Vec<String>,
+}
+
+/// Whether a dimension changes how well the product works, or is a part failing.
+#[derive(Debug, Clone, Copy, clap::ValueEnum)]
+pub enum DimensionKindArg {
+    /// It changes how well the system works.
+    Load,
+    /// A part of the system fails.
+    Fault,
+}
+
+/// `new dimension`.
+#[derive(Debug, clap::Args)]
+pub struct DimensionArgs {
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// Load or fault.
+    #[arg(long, value_enum)]
+    pub kind: DimensionKindArg,
+    /// What it means.
+    #[arg(long)]
+    pub meaning: String,
+    /// A degree, mildest first (repeat for each).
+    #[arg(long = "degree", required = true)]
+    pub degrees: Vec<String>,
+}
+
+/// `new question`.
+#[derive(Debug, clap::Args)]
+pub struct QuestionArgs {
+    /// The area.
+    #[arg(long)]
+    pub area: AreaCode,
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// The question.
+    #[arg(long)]
+    pub question: String,
+    /// An option: `KEY::SUMMARY`.
+    #[arg(long = "option", value_name = "KEY::SUMMARY")]
+    pub options: Vec<String>,
+}
+
+/// `new assumption`.
+#[derive(Debug, clap::Args)]
+pub struct AssumptionArgs {
+    /// The area.
+    #[arg(long)]
+    pub area: AreaCode,
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// The claim.
+    #[arg(long)]
+    pub statement: String,
+    /// How sure, with its review point: `high/likely@2027-01-25`.
+    #[arg(long, value_name = "GRADE")]
+    pub grade: Grade,
+    /// What would show it wrong.
+    #[arg(long)]
+    pub signpost: String,
+}
+
+/// `new spike`.
+#[derive(Debug, clap::Args)]
+pub struct SpikeArgs {
+    /// The area.
+    #[arg(long)]
+    pub area: AreaCode,
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// What it aims to learn.
+    #[arg(long)]
+    pub aim: String,
+    /// When it ends: a date `YYYY-MM-DD`, or `event:NAME` for a named event of the spec.
+    #[arg(long, value_name = "POINT")]
+    pub ends: String,
+}
+
+/// `new report`.
+#[derive(Debug, clap::Args)]
+pub struct ReportArgs {
+    /// The area; a spec-wide report without it.
+    #[arg(long)]
+    pub area: Option<AreaCode>,
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// The markdown file's name, already in the reports directory the sidecar goes to.
+    #[arg(long, value_name = "NAME.md")]
+    pub file: String,
+    /// How sure its findings are, with the review point: `medium@2027-01-25`.
+    #[arg(long, value_name = "GRADE")]
+    pub grade: Grade,
+}
 
 /// `new need`.
 #[derive(Debug, clap::Args)]
@@ -212,6 +335,46 @@ fn citations(spec: &Spec, ids: &[ItemId]) -> Result<Citations, ChangeError> {
         }
     }
     Ok(c)
+}
+
+/// A point a spike ends at: a date, or a named event the spec declares.
+fn point(spec: &Spec, text: &str) -> Result<Point, ChangeError> {
+    if let Some(name) = text.strip_prefix("event:") {
+        let name = EventName::parse(name).map_err(|e| usage(e.to_string()))?;
+        if !spec.file.events.contains_key(&name) {
+            return Err(usage(format!(
+                "the spec declares no event `{name}`; declare it in spec.json under `events` first"
+            )));
+        }
+        return Ok(Point::Event(Event::Named { name }));
+    }
+    let date: Date = text.parse().map_err(|_| {
+        usage(format!(
+            "`{text}` is not a point: write a date YYYY-MM-DD or event:NAME"
+        ))
+    })?;
+    Ok(Point::Date(date))
+}
+
+/// The hash of a report's markdown, which must already be in the reports directory.
+fn report_content(reports_dir: &Path, file: &str) -> Result<Revision, CliError> {
+    let plain = !file.is_empty()
+        && file.ends_with(".md")
+        && !file.contains(['/', '\\'])
+        && !file.starts_with('.');
+    if !plain {
+        return Err(CliError::Usage(format!(
+            "`{file}` is not a report file name: a plain name ending in .md, as `briefing-02.md`"
+        )));
+    }
+    let path = reports_dir.join(file);
+    let bytes = fs::read(&path).map_err(|e| {
+        CliError::Usage(format!(
+            "cannot read the report {}: {e}; write the markdown there first",
+            path.display()
+        ))
+    })?;
+    Ok(Revision::of_bytes(&bytes))
 }
 
 fn area_exists(spec: &Spec, code: &AreaCode) -> Result<(), ChangeError> {
@@ -443,12 +606,136 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             created = Some(id.to_string());
             Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
         })?,
-        NewCommand::NonGoal(_) => return super::stubs::not_built("new non-goal"),
-        NewCommand::Dimension(_) => return super::stubs::not_built("new dimension"),
-        NewCommand::Question(_) => return super::stubs::not_built("new question"),
-        NewCommand::Assumption(_) => return super::stubs::not_built("new assumption"),
-        NewCommand::Spike(_) => return super::stubs::not_built("new spike"),
-        NewCommand::Report(_) => return super::stubs::not_built("new report"),
+        NewCommand::NonGoal(a) => tx.apply(&writer, |spec| {
+            let id: NonGoalId = SpecId::new(spec.next_number(ItemKind::NonGoal, None));
+            let mut core = Core::proposed(a.title.clone(), today);
+            core.rationale = a.rationale.clone();
+            spec.non_goals.insert(
+                id,
+                NonGoal {
+                    core,
+                    statement: a.statement.clone(),
+                    guards: a.guard.clone(),
+                },
+            );
+            created = Some(id.to_string());
+            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+        })?,
+        NewCommand::Dimension(a) => tx.apply(&writer, |spec| {
+            let id: DimensionId = SpecId::new(spec.next_number(ItemKind::Dimension, None));
+            spec.dimensions.insert(
+                id,
+                Dimension {
+                    core: Core::proposed(a.title.clone(), today),
+                    kind: match a.kind {
+                        DimensionKindArg::Load => DimensionKind::Load,
+                        DimensionKindArg::Fault => DimensionKind::Fault,
+                    },
+                    meaning: a.meaning.clone(),
+                    degrees: a.degrees.clone(),
+                },
+            );
+            created = Some(id.to_string());
+            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+        })?,
+        NewCommand::Question(a) => tx.apply(&writer, |spec| {
+            area_exists(spec, &a.area)?;
+            let mut options = BTreeMap::new();
+            for o in &a.options {
+                let (key, summary) = o
+                    .split_once("::")
+                    .ok_or_else(|| usage(format!("`{o}`: write an option as KEY::SUMMARY")))?;
+                options.insert(
+                    OptionKey(key.to_owned()),
+                    QuestionOption {
+                        summary: summary.to_owned(),
+                    },
+                );
+            }
+            let id: QuestionId = AreaId::new(
+                a.area.clone(),
+                spec.next_number(ItemKind::Question, Some(&a.area)),
+            );
+            spec.questions.insert(
+                id.clone(),
+                Question {
+                    core: Core::proposed(a.title.clone(), today),
+                    question: a.question.clone(),
+                    options,
+                    answer: None,
+                },
+            );
+            created = Some(id.to_string());
+            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+        })?,
+        NewCommand::Assumption(a) => tx.apply(&writer, |spec| {
+            area_exists(spec, &a.area)?;
+            let id: AssumptionId = AreaId::new(
+                a.area.clone(),
+                spec.next_number(ItemKind::Assumption, Some(&a.area)),
+            );
+            spec.assumptions.insert(
+                id.clone(),
+                Assumption {
+                    core: Core::proposed(a.title.clone(), today),
+                    statement: a.statement.clone(),
+                    grade: a.grade.clone(),
+                    signpost: a.signpost.clone(),
+                    verdict: Verdict::Open,
+                },
+            );
+            created = Some(id.to_string());
+            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+        })?,
+        NewCommand::Spike(a) => tx.apply(&writer, |spec| {
+            area_exists(spec, &a.area)?;
+            let ends = point(spec, &a.ends)?;
+            let id: SpikeId = AreaId::new(
+                a.area.clone(),
+                spec.next_number(ItemKind::Spike, Some(&a.area)),
+            );
+            spec.spikes.insert(
+                id.clone(),
+                Spike {
+                    core: Core::proposed(a.title.clone(), today),
+                    aim: a.aim.clone(),
+                    ends,
+                    report: None,
+                },
+            );
+            created = Some(id.to_string());
+            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+        })?,
+        NewCommand::Report(a) => {
+            let reports_dir = match &a.area {
+                Some(code) => dir.join(layout::area_path(code)).join("reports"),
+                None => dir.join("reports"),
+            };
+            let content = report_content(&reports_dir, &a.file)?;
+            tx.apply(&writer, |spec| {
+                let id = match &a.area {
+                    Some(code) => {
+                        area_exists(spec, code)?;
+                        ReportId::Area(AreaId::new(
+                            code.clone(),
+                            spec.next_number(ItemKind::Report, Some(code)),
+                        ))
+                    }
+                    None => ReportId::Spec(SpecId::new(spec.next_number(ItemKind::Report, None))),
+                };
+                spec.reports.insert(
+                    id.clone(),
+                    Report {
+                        core: Core::proposed(a.title.clone(), today),
+                        file: a.file.clone(),
+                        grade: a.grade.clone(),
+                        content,
+                    },
+                );
+                created = Some(id.to_string());
+                Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            })?
+        }
     };
     let written = changed.check(today)?.commit()?;
     match env.run {

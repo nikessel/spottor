@@ -289,7 +289,7 @@ impl<'a> Transaction<'a, Changed> {
         before_diags.extend(run_checks(&base.loaded.spec, base, today));
         let before: BTreeSet<(Code, Subject)> = errors(before_diags, base.config)
             .iter()
-            .map(|l| l.diagnostic.key())
+            .map(|l| moved_with(l.diagnostic.key(), &self.state.spec))
             .collect();
         let mut after_diags = base.loaded.diagnostics.clone();
         after_diags.extend(run_checks(&self.state.spec, base, today));
@@ -305,6 +305,17 @@ impl<'a> Transaction<'a, Changed> {
             base: self.base,
             state: Checked { after },
         })
+    }
+}
+
+/// An error about an item that moved is the same error under the item's new id.
+fn moved_with((code, subject): (Code, Subject), after: &Spec) -> (Code, Subject) {
+    match subject {
+        Subject::Item(id) => match after.resolve(&id) {
+            crate::model::spec::Resolution::Moved(now) => (code, Subject::Item(now)),
+            _ => (code, Subject::Item(id)),
+        },
+        other => (code, other),
     }
 }
 

@@ -2,7 +2,9 @@
 
 pub mod commands;
 mod env;
+pub mod git;
 mod output;
+pub mod rename;
 
 pub use env::{Env, OutputFormat};
 
@@ -62,21 +64,21 @@ pub enum Command {
     #[command(subcommand)]
     New(Box<new::NewCommand>),
     /// Reword an item or add to it.
-    Amend(stubs::AmendArgs),
+    Amend(amend::AmendArgs),
     /// Add a citation, a parent or an anchor.
-    Link(stubs::LinkArgs),
+    Link(link::LinkArgs),
     /// Remove a citation, a parent or an anchor.
-    Unlink(stubs::UnlinkArgs),
+    Unlink(link::UnlinkArgs),
     /// Move an item in its lifecycle.
-    Status(stubs::StatusArgs),
+    Status(status::StatusArgs),
     /// Record that an item was checked again.
     Review(stubs::ReviewArgs),
     /// Defer an act of an item or area to a point.
     Defer(stubs::DeferArgs),
     /// Fire a named event.
     Fire(stubs::FireArgs),
-    /// Move an item to another area or number.
-    Move(stubs::MoveArgs),
+    /// Move an item to another area or number; or renumber this branch's colliding ids.
+    Move(move_item::MoveArgs),
     /// Edit the dictionary.
     Term(stubs::TermArgs),
     /// Edit the plain vocabulary.
@@ -125,6 +127,9 @@ pub enum CliError {
     /// Rendering failed.
     #[error(transparent)]
     Render(#[from] crate::store::canonical::CanonicalError),
+    /// git could not answer, or is absent where history is needed.
+    #[error(transparent)]
+    Git(#[from] git::GitError),
     /// Bad usage that clap cannot catch.
     #[error("{0}")]
     Usage(String),
@@ -144,14 +149,14 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::New(c) => new::run(&env, *c),
         Command::Check(a) => check::run(&env, a),
         Command::Fmt(a) => fmt::run(&env, a),
-        Command::Amend(_) => stubs::not_built("amend"),
-        Command::Link(_) => stubs::not_built("link"),
-        Command::Unlink(_) => stubs::not_built("unlink"),
-        Command::Status(_) => stubs::not_built("status"),
+        Command::Amend(a) => amend::run(&env, a),
+        Command::Link(a) => link::run_link(&env, a),
+        Command::Unlink(a) => link::run_unlink(&env, a),
+        Command::Status(a) => status::run(&env, a),
         Command::Review(_) => stubs::not_built("review"),
         Command::Defer(_) => stubs::not_built("defer"),
         Command::Fire(_) => stubs::not_built("fire"),
-        Command::Move(_) => stubs::not_built("move"),
+        Command::Move(a) => move_item::run(&env, a),
         Command::Term(_) => stubs::not_built("term"),
         Command::Word(_) => stubs::not_built("word"),
         Command::Show(_) => stubs::not_built("show"),

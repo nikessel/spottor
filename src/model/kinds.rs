@@ -166,6 +166,10 @@ pub struct NonGoal {
     pub core: Core,
     /// The statement.
     pub statement: String,
+    /// Guards: each a sentence naming what a builder would likely add unasked, which this
+    /// non-goal blocks (not part of the revision).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub guards: Vec<String>,
 }
 
 impl Item for NonGoal {

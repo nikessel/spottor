@@ -1,8 +1,15 @@
 //! `check`: load every spec at or below where it runs, run the registry, print, set the exit code.
+//! With `--base REV`, only what is new against that commit is reported.
 
+use std::collections::BTreeSet;
+
+use super::super::git::{Commit, Git};
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
-use crate::diag::{Ctx, EXIT_DENIED, Level, Registry};
+use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Level, Registry, Subject};
+use crate::model::Spec;
+use crate::model::spec::Resolution;
+use crate::store::Repo;
 use crate::store::load::{Outcome, load};
 
 /// Arguments of `check`.
@@ -11,6 +18,16 @@ pub struct CheckArgs {
     /// Fail on warnings too.
     #[arg(long)]
     pub deny_warnings: bool,
+    /// Report only what is new against this commit (matched by code and item, following moves).
+    #[arg(long, value_name = "REV")]
+    pub base: Option<String>,
+}
+
+/// The commit `--base` names, with git to read it.
+struct Base {
+    git: Git,
+    commit: Commit,
+    rev: String,
 }
 
 /// Run `check`.
@@ -23,21 +40,40 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             "no spec at or below this directory; create one with `spottor init`".into(),
         ));
     }
+    let base = match &args.base {
+        Some(rev) => {
+            let git = Git::of(&repo, "check --base")?;
+            let commit = git.commit(rev)?;
+            Some(Base {
+                git,
+                commit,
+                rev: rev.clone(),
+            })
+        }
+        None => None,
+    };
     let mut failed = false;
     for dir in specs {
         let config = env.config(&repo, &dir)?;
         let shown = repo.relative(&dir).to_owned();
         let mut diags = config.lints.floor_warnings();
-        match load(&dir, &shown)? {
-            Outcome::Unreadable(d) => diags.extend(d),
-            Outcome::Loaded(loaded) => {
-                diags.extend(loaded.diagnostics);
-                let ctx = Ctx {
-                    today: env.today,
-                    spec_dir: &shown,
-                    config: &config,
-                };
-                diags.extend(registry.run(&loaded.spec, &ctx));
+        let outcome = load(&dir, &shown)?;
+        diags.extend(findings(&outcome, &registry, env, &shown, &config));
+        if let Some(b) = &base {
+            let current = match &outcome {
+                Outcome::Loaded(l) => Some(&l.spec),
+                Outcome::Unreadable(_) => None,
+            };
+            let old = known_at(b, &repo, &shown, &registry, env, &config, current)?;
+            let before = diags.len();
+            diags.retain(|d| !old.contains(&d.key()));
+            let hidden = before - diags.len();
+            if hidden > 0 {
+                eprintln!(
+                    "{hidden} finding(s) in {} already at {} are not shown",
+                    shown.display(),
+                    b.rev
+                );
             }
         }
         let mut leveled = config.lints.apply(diags);
@@ -53,4 +89,60 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
         failed |= tally.errors > 0;
     }
     Ok(if failed { EXIT_DENIED } else { 0 })
+}
+
+/// What loading and the registry find in a spec.
+fn findings(
+    outcome: &Outcome,
+    registry: &Registry,
+    env: &Env,
+    shown: &std::path::Path,
+    config: &crate::store::Config,
+) -> Vec<Diagnostic> {
+    match outcome {
+        Outcome::Unreadable(d) => d.clone(),
+        Outcome::Loaded(loaded) => {
+            let mut diags = loaded.diagnostics.clone();
+            let ctx = Ctx {
+                today: env.today,
+                spec_dir: shown,
+                config,
+            };
+            diags.extend(registry.run(&loaded.spec, &ctx));
+            diags
+        }
+    }
+}
+
+/// The keys (code and subject) of what the spec held at the base commit, each item followed to
+/// the id it holds now, so a finding that only moved with its item is not new.
+fn known_at(
+    base: &Base,
+    repo: &Repo,
+    shown: &std::path::Path,
+    registry: &Registry,
+    env: &Env,
+    config: &crate::store::Config,
+    current: Option<&Spec>,
+) -> Result<BTreeSet<(Code, Subject)>, CliError> {
+    let Some(outcome) = base.git.spec_at(repo, &base.commit, shown, "base")? else {
+        // No spec there at the base commit: everything is new.
+        return Ok(BTreeSet::new());
+    };
+    let mut old = config.lints.floor_warnings();
+    old.extend(findings(&outcome, registry, env, shown, config));
+    Ok(old
+        .into_iter()
+        .map(|d| {
+            let (code, subject) = d.key();
+            let subject = match (subject, current) {
+                (Subject::Item(id), Some(spec)) => match spec.resolve(&id) {
+                    Resolution::Moved(now) => Subject::Item(now),
+                    _ => Subject::Item(id),
+                },
+                (s, _) => s,
+            };
+            (code, subject)
+        })
+        .collect())
 }

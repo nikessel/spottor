@@ -26,6 +26,7 @@ pub fn register(r: &mut Registry) {
         "one-way-requirements-rest-on-decisions",
         one_way_rest_on_decisions,
     );
+    r.register("non-goals-name-guards", non_goals_name_guards);
 }
 
 fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
@@ -241,6 +242,26 @@ fn one_way_rest_on_decisions(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             Diagnostic::new(Code::OneWayWithoutDecision, Subject::Item(item.clone()), format!("{item} is one-way but cites no accepted decision"))
                 .at(at(ctx, &item))
                 .help("cite the accepted decision that chose this; a one-way choice is decided before it is required")
+        })
+        .collect()
+}
+
+/// A non-goal names at least one guard: what a builder would likely add unasked, which it blocks.
+fn non_goals_name_guards(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    spec.non_goals
+        .iter()
+        .filter(|(_, n)| n.guards.is_empty() && !n.core.status.is_retired())
+        .map(|(id, _)| {
+            let item = ItemId::NonGoal(*id);
+            Diagnostic::new(
+                Code::NonGoalWithoutGuard,
+                Subject::Item(item.clone()),
+                format!("{item} names no guard"),
+            )
+            .at(at(ctx, &item))
+            .help(format!(
+                "add one with `spottor amend {item} --guard TEXT`: a sentence naming what a builder would likely add unasked, which this non-goal blocks"
+            ))
         })
         .collect()
 }

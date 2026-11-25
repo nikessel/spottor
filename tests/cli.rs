@@ -31,7 +31,12 @@ fn text(o: &Output) -> String {
 
 fn repo() -> tempfile::TempDir {
     let d = tempfile::tempdir().unwrap();
-    fs::create_dir(d.path().join(".git")).unwrap();
+    let o = Command::new("git")
+        .args(["init", "-q", "-b", "main"])
+        .current_dir(d.path())
+        .output()
+        .expect("run git init");
+    assert!(o.status.success(), "{}", text(&o));
     d
 }
 

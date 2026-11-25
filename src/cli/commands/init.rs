@@ -2,9 +2,10 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use super::super::env::Run;
+use super::super::git::{Git, GitError};
 use super::super::{CliError, Env};
 use crate::model::Spec;
 use crate::model::history::{Mode, Rung, WriteAct, WriteRecord};
@@ -103,7 +104,7 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         .into_iter()
         .map(|(p, b)| (dir.join(p), b))
         .collect();
-    let main = main_branch(&repo);
+    let main = main_branch(&repo)?;
     let has_config = repo.root.join(CONFIG_FILE).is_file()
         || repo.root.join(".config").join(CONFIG_FILE).is_file();
     if !has_config {
@@ -136,36 +137,15 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     Ok(0)
 }
 
-/// The main branch, found locally: `origin/HEAD`, then `main`, then `master`.
-fn main_branch(repo: &Repo) -> String {
-    let Some(git) = &repo.git_dir else {
-        return "main".to_owned();
-    };
-    let common = common_dir(git);
-    if let Ok(text) = fs::read_to_string(common.join("refs/remotes/origin/HEAD"))
-        && let Some(b) = text.trim().strip_prefix("ref: refs/remotes/origin/")
-    {
-        return b.to_owned();
+/// The main branch to propose: found locally (`origin/HEAD`, then `main`, then `master`), and
+/// `main` where there is no git, or a repository with no branch yet.
+fn main_branch(repo: &Repo) -> Result<String, CliError> {
+    if repo.git_dir.is_none() {
+        return Ok("main".to_owned());
     }
-    // No packed-refs file is normal; the branch shown is only a default the user confirms.
-    let packed = fs::read_to_string(common.join("packed-refs")).unwrap_or_else(|_| String::new());
-    let has = |b: &str| {
-        common.join("refs/heads").join(b).exists()
-            || packed
-                .lines()
-                .any(|l| l.ends_with(&format!(" refs/heads/{b}")))
-    };
-    if !has("main") && has("master") {
-        "master".to_owned()
-    } else {
-        "main".to_owned()
-    }
-}
-
-/// A linked worktree's git dir names the shared one in `commondir`.
-fn common_dir(git: &Path) -> PathBuf {
-    match fs::read_to_string(git.join("commondir")) {
-        Ok(rel) => git.join(rel.trim()),
-        Err(_) => git.to_owned(),
+    match Git::of(repo, "init")?.main_branch(None) {
+        Ok(m) => Ok(m.name().to_owned()),
+        Err(GitError::NoMainBranch) => Ok("main".to_owned()),
+        Err(e) => Err(e.into()),
     }
 }

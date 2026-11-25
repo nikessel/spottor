@@ -7,22 +7,6 @@ pub fn not_built(name: &'static str) -> Result<u8, CliError> {
     Err(CliError::NotBuilt(name))
 }
 
-/// Arguments of `amend` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct AmendArgs {}
-
-/// Arguments of `link` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct LinkArgs {}
-
-/// Arguments of `unlink` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct UnlinkArgs {}
-
-/// Arguments of `status` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct StatusArgs {}
-
 /// Arguments of `review` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct ReviewArgs {}
@@ -34,10 +18,6 @@ pub struct DeferArgs {}
 /// Arguments of `fire` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct FireArgs {}
-
-/// Arguments of `move` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct MoveArgs {}
 
 /// Arguments of `term` (not built yet).
 #[derive(Debug, clap::Args)]

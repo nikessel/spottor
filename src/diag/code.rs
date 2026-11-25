@@ -137,6 +137,8 @@ codes! {
     DecisionWithoutRejected = ("M011", "decision-without-rejected-option", Warn, Free, [Model]);
     /// A one-way requirement that cites no accepted decision.
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
+    /// A non-goal that names no guard.
+    NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
     /// A write above the ceiling of its kind and area.
     AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
 }
