@@ -250,7 +250,7 @@ mod tests {
     #[test]
     fn ids_numbers_spans_and_keywords_are_not_words() {
         assert_eq!(
-            shape("IF a `x y` and \"a b\" in NEED-001, THEN 10,000 or 1.5 SHALL NOT."),
+            shape("IF a `x y` and \"a b\" in NEED-901, THEN 10,000 or 1.5 SHALL NOT."),
             [
                 "k:IF",
                 "w:a",
@@ -258,7 +258,7 @@ mod tests {
                 "w:and",
                 "q:\"a b\"",
                 "w:in",
-                "id:NEED-001",
+                "id:NEED-901",
                 "p:,",
                 "k:THEN",
                 "n:10,000",
