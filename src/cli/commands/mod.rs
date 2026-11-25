@@ -3,12 +3,15 @@
 pub mod amend;
 pub mod apply;
 pub mod check;
+pub mod defer;
+pub mod fire;
 pub mod fmt;
 pub mod init;
 pub mod link;
 pub mod lint_text;
 pub mod move_item;
 pub mod new;
+pub mod review;
 pub mod status;
 pub mod stubs;
 pub mod term;

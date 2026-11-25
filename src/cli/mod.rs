@@ -72,11 +72,11 @@ pub enum Command {
     /// Move an item in its lifecycle.
     Status(status::StatusArgs),
     /// Record that an item was checked again.
-    Review(stubs::ReviewArgs),
+    Review(review::ReviewArgs),
     /// Defer an act of an item or area to a point.
-    Defer(stubs::DeferArgs),
+    Defer(defer::DeferArgs),
     /// Fire a named event.
-    Fire(stubs::FireArgs),
+    Fire(fire::FireArgs),
     /// Move an item to another area or number; or renumber this branch's colliding ids.
     Move(move_item::MoveArgs),
     /// Edit the dictionary.
@@ -156,9 +156,9 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Link(a) => link::run_link(&env, a),
         Command::Unlink(a) => link::run_unlink(&env, a),
         Command::Status(a) => status::run(&env, a),
-        Command::Review(_) => stubs::not_built("review"),
-        Command::Defer(_) => stubs::not_built("defer"),
-        Command::Fire(_) => stubs::not_built("fire"),
+        Command::Review(a) => review::run(&env, a),
+        Command::Defer(a) => defer::run(&env, a),
+        Command::Fire(a) => fire::run(&env, a),
         Command::Move(a) => move_item::run(&env, a),
         Command::Term(a) => term::run(&env, a),
         Command::Word(a) => word::run(&env, a),

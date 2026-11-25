@@ -18,6 +18,9 @@ pub struct CheckArgs {
     /// Fail on warnings too.
     #[arg(long)]
     pub deny_warnings: bool,
+    /// List only the items due for review.
+    #[arg(long)]
+    pub due: bool,
     /// Report only what is new against this commit (matched by code and item, following moves).
     #[arg(long, value_name = "REV")]
     pub base: Option<String>,
@@ -75,6 +78,9 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                     b.rev
                 );
             }
+        }
+        if args.due {
+            diags.retain(|d| d.code == Code::DueForReview);
         }
         let mut leveled = config.lints.apply(diags);
         if args.deny_warnings {

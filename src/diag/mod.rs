@@ -16,6 +16,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 use crate::model::id::{AreaCode, ItemId};
+use crate::model::point::Act;
 
 /// How strongly a diagnostic is reported.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -88,6 +89,8 @@ pub struct Diagnostic {
     pub path: Option<PathBuf>,
     /// What to do about it.
     pub help: Option<String>,
+    /// The act it is about, if any: while that act of its subject is deferred, a warning is held back.
+    pub act: Option<Act>,
 }
 
 impl Diagnostic {
@@ -99,6 +102,7 @@ impl Diagnostic {
             message: message.into(),
             path: None,
             help: None,
+            act: None,
         }
     }
 
@@ -111,6 +115,12 @@ impl Diagnostic {
     /// Add a help line.
     pub fn help(mut self, help: impl Into<String>) -> Diagnostic {
         self.help = Some(help.into());
+        self
+    }
+
+    /// Say which act of its subject the diagnostic is about (decide, build, review, refine).
+    pub fn about(mut self, act: Act) -> Diagnostic {
+        self.act = Some(act);
         self
     }
 

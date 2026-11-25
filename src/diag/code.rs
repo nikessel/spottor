@@ -171,6 +171,14 @@ codes! {
     VocabularyUnreadable = ("L014", "vocabulary-unreadable", Deny, Free, [Lang]);
     /// A deprecated term whose replacement is no term the dictionary's readers know.
     UnknownReplacement = ("L015", "unknown-replacement", Deny, Free, [Lang]);
+    /// An item due for review: a citation changed, a grade fell, or a point came back.
+    DueForReview = ("R001", "due-for-review", Warn, Free, [Review]);
+    /// A wait whose chain of events ends in no backstop date.
+    ChainWithoutBackstop = ("R002", "chain-without-backstop", Warn, Free, [Review]);
+    /// An item resting on weak grounds that neither waits for them nor says why.
+    WeakGrounds = ("R003", "weak-grounds", Warn, Free, [Review]);
+    /// A deferral whose reason is empty or longer than one sentence.
+    DeferralReason = ("R004", "deferral-reason", Warn, Free, [Review]);
 }
 
 impl fmt::Display for Code {

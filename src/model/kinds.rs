@@ -14,6 +14,7 @@ use super::id::{GroupId, ItemId, QuestionId, ReportId};
 use super::lifecycle::Lifecycle;
 use super::link::{Citations, GroupLink, Parents, TermName};
 use super::point::{Deferral, Point};
+use super::reviewlog::ReviewLog;
 use super::revision::Revision;
 
 /// The parts every kind holds: title, lifecycle, rationale, deferrals and the write history.
@@ -32,6 +33,9 @@ pub struct Core {
     /// Diagnostic codes the item allows on itself, each with its reason.
     #[serde(default, skip_serializing_if = "Allows::is_empty")]
     pub allow: Allows,
+    /// Rephrases, review notes and reasons to go ahead on weak grounds.
+    #[serde(default, skip_serializing_if = "ReviewLog::is_empty")]
+    pub review: ReviewLog,
     /// Every write to the item, oldest first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub writes: Vec<WriteRecord>,
@@ -46,6 +50,7 @@ impl Core {
             rationale: Vec::new(),
             deferrals: Vec::new(),
             allow: Allows::default(),
+            review: ReviewLog::default(),
             writes: Vec::new(),
         }
     }

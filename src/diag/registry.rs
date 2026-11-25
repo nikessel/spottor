@@ -55,6 +55,7 @@ impl Registry {
         let mut r = Registry::new();
         crate::model::checks::register(&mut r);
         crate::lang::register(&mut r);
+        crate::review::register(&mut r);
         r
     }
 
@@ -63,12 +64,14 @@ impl Registry {
         self.passes.push(CheckPass { name, run });
     }
 
-    /// Run every pass. A diagnostic about an item that allows its code on itself is dropped.
+    /// Run every pass. A diagnostic about an item that allows its code on itself is dropped, and
+    /// so are the warnings about an act that is deferred.
     pub fn run(&self, spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         self.passes
             .iter()
             .flat_map(|p| (p.run)(spec, ctx))
             .filter(|d| !allowed(spec, d))
+            .filter(|d| !crate::review::held_back(spec, ctx, d))
             .collect()
     }
 

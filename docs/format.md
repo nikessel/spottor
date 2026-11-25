@@ -61,6 +61,9 @@ in `.retired/<kind>.json`. Any other file in these directories is reported (`S00
 "status": {"proposed": {"since": "2026-11-25"}},
 "rationale": ["Why, in prose."],
 "deferrals": [{"act": "build", "until": {"date": "2027-01-25"}, "reason": "One sentence."}],
+"review": {"rephrases": [{"from": "0123456789ab", "to": "ba9876543210"}],
+           "notes": [{"date": "2026-11-25", "note": "The new ruling still holds."}],
+           "weak_grounds": {"CORE-A001": "One sentence on why the item goes ahead."}},
 "writes": [{"date": "2026-11-25", "act": "created", "mode": {"options": "human_first"},
             "author": {"person": {"name": "nikessel"}}}]
 ```
@@ -68,6 +71,13 @@ in `.retired/<kind>.json`. Any other file in these directories is reported (`S00
 - `status`: `{"proposed": {"since"}}`, `{"active": {"since"}}`, `{"later": {"since"}}`,
   `{"retired": {"since", "cause"}}`. `cause`: `{"superseded_by": "ID"}`, `"deleted"`,
   `"answered"`, `"finished"`, `"abandoned"`, `"refuted"`, `{"other": "free text"}`.
+- `deferrals`: at most one per act (`decide`, `build`, `review`, `refine`); `defer` replaces the
+  deferral of the same act. A deferral of `review` is a snooze of a due review.
+- `review` (left out when empty): `rephrases` are revision changes the author marked as wording
+  only (a citation whose pin leads to the current revision through them is due, marked
+  "rephrased"); `notes` are the notes of `spottor review`; `weak_grounds` holds, per cited
+  assumption or report graded below `[review] weak_below`, why the item goes ahead without
+  waiting for it (`R003 weak-grounds` otherwise).
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
   `moved`, `setup`.
 - **Mode:** `"facts_only"`, `{"options": "agent_first"|"human_first"}`,
@@ -247,7 +257,19 @@ At the repository root (or `.config/spottor.toml`, not both); a `spottor.toml` i
 overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `main_branch`),
 `[lints]` (`CODE|name|group = "allow"|"warn"|"deny"`; groups: `model`, `store`, `review`, `lang`,
 `anchor`, `auto`, `strict`, `pedantic`), `[output]` (`limit`, default 200 lines), and `[govern]`,
-`[activity]`, `[compare]` for the areas that read them. An unknown section is an error.
+`[activity]`, `[compare]` for the areas that read them, and `[review]`:
+
+```toml
+[review]
+weak_below = "medium"        # a cited assumption or report graded below this is a weak ground
+[review.points]              # the wait before a grade comes back when its author names no point
+very_low = "2w"              # built in: very_low 2w, low 4w, medium 12w, high 26w, very_high 52w
+[review.kinds.assumption]    # the same for one kind (need, report, decision, ...), over [review.points]
+low = "1w"
+```
+
+A due item (`R001 due-for-review`) is a warning; `due-for-review = "deny"` in `[lints]` makes due
+items fail `check`, but never refuses a write (a change makes its citers due by design). An unknown section is an error.
 
 spottor's own state lives in the git directory of the working tree: `.git/spottor/lock` (the
 write lock), `.git/spottor/check-output.*` (long output) and `.git/spottor/history/` (a spec read

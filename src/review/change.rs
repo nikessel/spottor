@@ -1,0 +1,426 @@
+//! The changes the review commands make, as closures for the write transaction: review an item or
+//! area, defer an act, declare and fire a named event.
+
+use jiff::civil::Date;
+
+use super::checks::one_sentence;
+use super::config::ReviewSection;
+use super::due::{Cited, Current, current, pinned};
+use super::points::{Clock, PointText, act_word};
+use crate::model::Spec;
+use crate::model::history::WriteAct;
+use crate::model::id::{AreaCode, ItemId};
+use crate::model::kinds::Core;
+use crate::model::link::{Citations, Pin};
+use crate::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
+use crate::model::reviewlog::ReviewNote;
+use crate::model::spec::ItemRef;
+use crate::model::{ItemKind, grade::Grade};
+use crate::write::{ChangeError, Touch};
+
+use super::text::GradeText;
+
+/// What a review records besides the revisions.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ReviewRequest {
+    /// A note on what the reviewer found.
+    pub note: Option<String>,
+    /// The next review point of the item's grades.
+    pub next: Option<Point>,
+    /// A new grade for the item.
+    pub grade: Option<GradeText>,
+    /// Re-pin only this link.
+    pub only: Option<Cited>,
+}
+
+fn refused(msg: impl Into<String>) -> ChangeError {
+    ChangeError::Refused(msg.into())
+}
+
+fn no_area(code: &AreaCode) -> ChangeError {
+    ChangeError::NoSuchArea {
+        code: code.clone(),
+        help: "name an area of the spec".to_owned(),
+    }
+}
+
+fn live<'a>(spec: &'a Spec, id: &ItemId) -> Result<ItemRef<'a>, ChangeError> {
+    let item = spec
+        .item(id)
+        .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+    if item.core().status.is_retired() {
+        return Err(refused(format!("{id} is retired")));
+    }
+    Ok(item)
+}
+
+/// Review an item or an area: re-pin the links, set the grade and the next point, clear the
+/// deferrals that came back and any put-off review, and keep the note.
+pub fn review(
+    spec: &mut Spec,
+    target: &DeferTarget,
+    req: &ReviewRequest,
+    config: &ReviewSection,
+    today: Date,
+) -> Result<Vec<Touch>, ChangeError> {
+    match target {
+        DeferTarget::Item(id) => review_item(spec, id, req, config, today),
+        DeferTarget::Area(code) => review_area(spec, code, req, today),
+    }
+}
+
+fn review_area(
+    spec: &mut Spec,
+    code: &AreaCode,
+    req: &ReviewRequest,
+    today: Date,
+) -> Result<Vec<Touch>, ChangeError> {
+    if req.note.is_some() || req.next.is_some() || req.grade.is_some() || req.only.is_some() {
+        return Err(refused(format!(
+            "area {code} holds no grade, link or note; review its items, or defer the area again"
+        )));
+    }
+    let keep = {
+        let clock = Clock::new(spec, today);
+        let entry = spec.areas.get(code).ok_or_else(|| no_area(code))?;
+        kept_deferrals(&clock, &entry.area.deferrals)
+    };
+    let entry = spec.areas.get_mut(code).ok_or_else(|| no_area(code))?;
+    entry.area.deferrals = keep;
+    Ok(vec![Touch::Area(code.clone(), WriteAct::Reviewed)])
+}
+
+/// The deferrals a review leaves: those still waiting, except a put-off review (the review is done).
+fn kept_deferrals(clock: &Clock<'_>, deferrals: &[Deferral]) -> Vec<Deferral> {
+    deferrals
+        .iter()
+        .filter(|d| d.act != Act::Review && clock.came(&d.until).is_none())
+        .cloned()
+        .collect()
+}
+
+fn review_item(
+    spec: &mut Spec,
+    id: &ItemId,
+    req: &ReviewRequest,
+    config: &ReviewSection,
+    today: Date,
+) -> Result<Vec<Touch>, ChangeError> {
+    let item = live(spec, id)?;
+    for p in req
+        .next
+        .iter()
+        .chain(req.grade.iter().filter_map(|g| g.review.as_ref()))
+    {
+        check_point(spec, p, today)?;
+    }
+    // What each link names now, computed before anything changes.
+    let links = pinned(item);
+    if let Some(only) = &req.only
+        && !links.iter().any(|l| &l.target == only)
+    {
+        return Err(refused(format!("{id} holds no link to {only}")));
+    }
+    let fresh: Vec<(Cited, Current)> = links
+        .iter()
+        .filter(|l| req.only.as_ref().is_none_or(|o| o == &l.target))
+        .filter_map(|l| current(spec, id, l).map(|c| (l.target.clone(), c)))
+        .collect();
+    let keep = kept_deferrals(&Clock::new(spec, today), &item.core().deferrals);
+    let came: Vec<bool> = super::points::grade_points(item)
+        .into_iter()
+        .map(|p| Clock::new(spec, today).came(p).is_some())
+        .collect();
+
+    for (target, now) in &fresh {
+        repin(spec, id, target, now)?;
+    }
+    set_grades(spec, id, req, config, today, &came)?;
+    let core = spec
+        .core_mut(id)
+        .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+    core.deferrals = keep;
+    if let Some(note) = &req.note {
+        if note.trim().is_empty() {
+            return Err(refused("the note is empty; say what the review found"));
+        }
+        core.review.notes.push(ReviewNote {
+            date: today,
+            note: note.clone(),
+        });
+    }
+    Ok(vec![Touch::Item(id.clone(), WriteAct::Reviewed)])
+}
+
+fn set_pin(pin: &mut Pin, now: &Current) {
+    pin.revision = now.revision.clone();
+    pin.grade = now.grade;
+}
+
+fn repin_citations(c: &mut Citations, target: &Cited, now: &Current) {
+    let pin = match target {
+        Cited::Item(ItemId::Decision(d)) => c.decisions.get_mut(d),
+        Cited::Item(ItemId::Assumption(a)) => c.assumptions.get_mut(a),
+        Cited::Item(ItemId::Report(r)) => c.reports.get_mut(r),
+        Cited::Item(_) => None,
+        Cited::Term(t) => {
+            if let Some(r) = c.terms.get_mut(t) {
+                *r = now.revision.clone();
+            }
+            None
+        }
+    };
+    if let Some(p) = pin {
+        set_pin(p, now);
+    }
+}
+
+/// Pin one link of an item at its target's current revision and grade.
+fn repin(spec: &mut Spec, id: &ItemId, target: &Cited, now: &Current) -> Result<(), ChangeError> {
+    let missing = || ChangeError::NoSuchItem(id.clone());
+    match id {
+        ItemId::Need(n) => {
+            let need = spec.needs.get_mut(n).ok_or_else(missing)?;
+            if let Cited::Item(ItemId::Group(g)) = target
+                && let Some(link) = need.serves.get_mut(g)
+            {
+                link.revision = now.revision.clone();
+            }
+        }
+        ItemId::Requirement(r) => {
+            let req = spec.requirements.get_mut(r).ok_or_else(missing)?;
+            if let Cited::Item(t) = target {
+                if &ItemId::from(req.parents.first.parent.clone()) == t {
+                    set_pin(&mut req.parents.first.pin, now);
+                }
+                for l in &mut req.parents.later {
+                    if &ItemId::from(l.parent.clone()) == t {
+                        set_pin(&mut l.pin, now);
+                    }
+                }
+            }
+            repin_citations(&mut req.cites, target, now);
+        }
+        ItemId::Decision(d) => {
+            let dec = spec.decisions.get_mut(d).ok_or_else(missing)?;
+            repin_citations(&mut dec.grounds, target, now);
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
+fn grades_mut<'a>(spec: &'a mut Spec, id: &ItemId) -> Vec<&'a mut Grade> {
+    match id {
+        ItemId::Assumption(a) => spec
+            .assumptions
+            .get_mut(a)
+            .map(|a| &mut a.grade)
+            .into_iter()
+            .collect(),
+        ItemId::Report(r) => spec
+            .reports
+            .get_mut(r)
+            .map(|r| &mut r.grade)
+            .into_iter()
+            .collect(),
+        ItemId::Need(n) => match spec.needs.get_mut(n) {
+            Some(n) => n.serves.values_mut().map(|l| &mut l.grade).collect(),
+            None => Vec::new(),
+        },
+        ItemId::Decision(d) => spec
+            .decisions
+            .get_mut(d)
+            .and_then(|d| d.on_behalf.as_mut())
+            .map(|o| &mut o.grade)
+            .into_iter()
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// Give the item's grades a new grade or point; a grade whose point came gets the next one from
+/// the configuration when the author names none.
+fn set_grades(
+    spec: &mut Spec,
+    id: &ItemId,
+    req: &ReviewRequest,
+    config: &ReviewSection,
+    today: Date,
+    came: &[bool],
+) -> Result<(), ChangeError> {
+    let kind = id.kind();
+    let grades = grades_mut(spec, id);
+    if grades.is_empty() && (req.grade.is_some() || req.next.is_some()) {
+        return Err(refused(format!(
+            "{id} holds no grade, so no review point; to come back to it later, defer its review"
+        )));
+    }
+    if req.grade.is_some() && grades.len() > 1 {
+        return Err(refused(format!(
+            "{id} holds {} grades, one on each group link; grade each link with `link`",
+            grades.len()
+        )));
+    }
+    let default_point = |c| {
+        config
+            .default_point(kind, c, today)
+            .map_err(|e| refused(e.to_string()))
+    };
+    for (grade, came) in grades.into_iter().zip(came.iter().copied()) {
+        if let Some(g) = &req.grade {
+            grade.assessment = g.assessment;
+        }
+        let point = match (&req.grade, &req.next) {
+            (
+                Some(GradeText {
+                    review: Some(p), ..
+                }),
+                _,
+            ) => Some(p.clone()),
+            (_, Some(p)) => Some(p.clone()),
+            (Some(GradeText { review: None, .. }), None) => {
+                Some(default_point(grade.assessment.confidence())?)
+            }
+            (None, None) if came && req.only.is_none() => {
+                Some(default_point(grade.assessment.confidence())?)
+            }
+            (None, None) => None,
+        };
+        if let Some(p) = point {
+            grade.review = p;
+        }
+    }
+    Ok(())
+}
+
+/// Whether an act can be deferred for an item of this kind.
+pub fn act_fits(kind: ItemKind, act: Act) -> bool {
+    match act {
+        Act::Decide | Act::Review => true,
+        Act::Build => kind == ItemKind::Requirement,
+        Act::Refine => matches!(
+            kind,
+            ItemKind::Need | ItemKind::NonGoal | ItemKind::Requirement
+        ),
+    }
+}
+
+/// Check that a point can be waited on now: a date still ahead, a named event declared.
+fn check_point(spec: &Spec, point: &Point, today: Date) -> Result<(), ChangeError> {
+    match point {
+        Point::Date(d) if *d <= today => Err(refused(format!(
+            "{d} is not after today ({today}); a wait comes back at a later date"
+        ))),
+        Point::Event(Event::Named { name }) if !spec.file.events.contains_key(name) => {
+            Err(refused(format!(
+                "event `{name}` is not declared; declare it with --know TEXT --backstop DATE"
+            )))
+        }
+        _ => Ok(()),
+    }
+}
+
+/// Defer an act of an item or an area to a point, with a reason of one sentence; a deferral of the
+/// same act is replaced.
+pub fn defer(
+    spec: &mut Spec,
+    target: &DeferTarget,
+    deferral: Deferral,
+    today: Date,
+) -> Result<Vec<Touch>, ChangeError> {
+    if !one_sentence(&deferral.reason) {
+        return Err(refused(
+            "the reason must be one sentence on why the act waits",
+        ));
+    }
+    check_point(spec, &deferral.until, today)?;
+    if let Point::Event(Event::DeferralBack { target: t, act }) = &deferral.until
+        && t == target
+        && *act == deferral.act
+    {
+        return Err(refused("a deferral cannot wait on its own return"));
+    }
+    let (list, touch) = match target {
+        DeferTarget::Item(id) => {
+            live(spec, id)?;
+            if !act_fits(id.kind(), deferral.act) {
+                return Err(refused(format!(
+                    "a {} has no {} to defer",
+                    id.kind(),
+                    act_word(deferral.act)
+                )));
+            }
+            let core: &mut Core = spec
+                .core_mut(id)
+                .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+            (
+                &mut core.deferrals,
+                Touch::Item(id.clone(), WriteAct::Deferred),
+            )
+        }
+        DeferTarget::Area(code) => {
+            let entry = spec.areas.get_mut(code).ok_or_else(|| no_area(code))?;
+            (
+                &mut entry.area.deferrals,
+                Touch::Area(code.clone(), WriteAct::Deferred),
+            )
+        }
+    };
+    match list.iter_mut().find(|d| d.act == deferral.act) {
+        Some(old) => *old = deferral,
+        None => list.push(deferral),
+    }
+    Ok(vec![touch])
+}
+
+/// Declare a named event: how one will know it happened, and its backstop date.
+pub fn declare(
+    spec: &mut Spec,
+    name: &EventName,
+    how_you_will_know: String,
+    backstop: Date,
+    today: Date,
+) -> Result<Vec<Touch>, ChangeError> {
+    if spec.file.events.contains_key(name) {
+        return Err(refused(format!("event `{name}` is already declared")));
+    }
+    if how_you_will_know.trim().is_empty() {
+        return Err(refused(format!(
+            "say how you will know that `{name}` happened"
+        )));
+    }
+    if backstop <= today {
+        return Err(refused(format!(
+            "the backstop {backstop} is not after today ({today})"
+        )));
+    }
+    spec.file.events.insert(
+        name.clone(),
+        NamedEvent {
+            how_you_will_know,
+            backstop,
+            fired: None,
+        },
+    );
+    Ok(vec![Touch::Setup(WriteAct::Setup)])
+}
+
+/// Fire a named event today: whatever waits on it comes back.
+pub fn fire(spec: &mut Spec, name: &EventName, today: Date) -> Result<Vec<Touch>, ChangeError> {
+    let event = spec.file.events.get_mut(name).ok_or_else(|| {
+        refused(format!(
+            "event `{name}` is not declared; declare it where something waits on it (`defer ... --until {name} --know TEXT --backstop DATE`)"
+        ))
+    })?;
+    if let Some(on) = event.fired {
+        return Err(refused(format!("event `{name}` already fired on {on}")));
+    }
+    event.fired = Some(today);
+    Ok(vec![Touch::Setup(WriteAct::Setup)])
+}
+
+/// Describe a point for a confirmation line.
+pub fn describe(point: &Point) -> String {
+    PointText(point).to_string()
+}
