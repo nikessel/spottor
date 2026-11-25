@@ -215,3 +215,20 @@ fn a_write_while_the_lock_is_held_is_refused_at_once() {
     let err = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap_err();
     assert!(matches!(err, TxError::Lock(_)), "{err}");
 }
+
+#[test]
+fn a_spec_in_a_newer_minor_format_is_not_written() {
+    let f = fixture();
+    let text = f
+        .read("spec.json")
+        .replace("\"version\": \"1.0\"", "\"version\": \"1.9\"");
+    f.write_raw("spec.json", &text);
+    let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
+    let registry = Registry::standard();
+    match Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false) {
+        Err(TxError::NewerFormat(v)) => assert_eq!(v.to_string(), "1.9"),
+        Err(other) => panic!("refused for another reason: {other}"),
+        Ok(_) => panic!("opened a newer minor format for writing"),
+    }
+    assert_eq!(f.read("spec.json"), text);
+}

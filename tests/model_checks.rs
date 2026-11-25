@@ -6,6 +6,8 @@ mod fixtures;
 use fixtures::{Fixture, code, codes};
 use spottor::diag::{Code, Subject};
 use spottor::model::id::{ItemId, NeedId, RequirementId};
+use spottor::model::kinds::LockIn;
+use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::ParentId;
 use spottor::model::spec::{Fate, Tombstone};
 
@@ -261,4 +263,36 @@ fn a_need_without_a_group_is_a_warning() {
     f.save();
     let d = f.check();
     assert_eq!(codes(&d), vec![Code::NeedWithoutGroup]);
+}
+
+#[test]
+fn a_decision_without_a_rejected_option_is_a_warning() {
+    let (mut f, _) = base();
+    let d = f.decision("CORE", 1);
+    f.save();
+    assert_eq!(codes(&f.check()), vec![]);
+    f.spec.decisions.get_mut(&d).unwrap().rejected.clear();
+    f.save();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::DecisionWithoutRejected]);
+    assert_eq!(found[0].subject, Subject::Item(ItemId::Decision(d)));
+}
+
+#[test]
+fn a_one_way_requirement_rests_on_an_accepted_decision() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let d = f.decision("CORE", 1);
+    f.spec.requirements.get_mut(&r).unwrap().lock_in = LockIn::OneWay;
+    f.save();
+    assert_eq!(codes(&f.check()), vec![Code::OneWayWithoutDecision]);
+    // A proposed decision is not yet accepted.
+    f.cite(&r, &d);
+    f.save();
+    assert_eq!(codes(&f.check()), vec![Code::OneWayWithoutDecision]);
+    f.spec.decisions.get_mut(&d).unwrap().core.status = Lifecycle::Active {
+        since: fixtures::today(),
+    };
+    f.save();
+    assert_eq!(codes(&f.check()), vec![]);
 }

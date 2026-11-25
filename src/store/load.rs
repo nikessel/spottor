@@ -16,7 +16,7 @@ use crate::diag::{Code, Diagnostic, Subject};
 use crate::model::grade::likelihoods_below_high;
 use crate::model::id::{AreaCode, AreaId, ItemId, Number, ReportId, SpecId};
 use crate::model::link::{group_links_without_grade, parents_without_reason};
-use crate::model::setup::{FORMAT_VERSION, SpecFile};
+use crate::model::setup::{Compatibility, FORMAT_VERSION, FormatVersion, SpecFile};
 use crate::model::spec::AreaEntry;
 use crate::model::{ItemKind, Spec};
 
@@ -48,6 +48,9 @@ pub struct Loaded {
     pub disk: BTreeMap<PathBuf, Vec<u8>>,
     /// Files that did not load; never rewritten or removed by spottor.
     pub unloaded: BTreeSet<PathBuf>,
+    /// The spec's format version when it is a newer minor than this build writes: it was read,
+    /// skipping fields this build does not know, and must not be written.
+    pub newer_minor: Option<FormatVersion>,
 }
 
 /// The result of a load.
@@ -65,6 +68,8 @@ struct Reader<'a> {
     diags: Vec<Diagnostic>,
     disk: BTreeMap<PathBuf, Vec<u8>>,
     unloaded: BTreeSet<PathBuf>,
+    /// Fields this build does not know are skipped (a newer minor format), not refused.
+    skip_unknown: bool,
 }
 
 /// Which raw checks a file needs before it is typed.
@@ -169,7 +174,7 @@ impl Reader<'_> {
         let back = serde_json::to_value(&typed).map_err(super::canonical::CanonicalError::from)?;
         let mut unknown = Vec::new();
         unknown_fields(&raw, &back, String::new(), &mut unknown);
-        if !unknown.is_empty() {
+        if !unknown.is_empty() && !self.skip_unknown {
             self.malformed(
                 rel,
                 subject,
@@ -276,6 +281,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         diags: Vec::new(),
         disk: BTreeMap::new(),
         unloaded: BTreeSet::new(),
+        skip_unknown: false,
     };
     let spec_rel = Path::new(SPEC_JSON);
     let Some(bytes) = r.bytes(spec_rel)? else {
@@ -284,16 +290,24 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
             "no spec.json",
         )));
     };
-    if let Some(v) = newer_version(&bytes) {
-        let d = Diagnostic::new(
-            Code::NewerFormat,
-            Subject::Spec,
-            format!("the spec is written in format version {v}; this spottor reads format version {FORMAT_VERSION} and older"),
-        )
-        .at(r.shown(spec_rel))
-        .help("install a newer spottor to read this spec");
-        return Ok(Outcome::Unreadable(vec![d]));
-    }
+    let newer_minor = match written_version(&bytes) {
+        Some(v) => match v.compatibility() {
+            Compatibility::Same => None,
+            Compatibility::NewerMinor => Some(v),
+            Compatibility::NewerMajor => {
+                let d = Diagnostic::new(
+                    Code::NewerFormat,
+                    Subject::Spec,
+                    format!("the spec is written in format version {v}; this spottor reads format {}.x and older", FORMAT_VERSION.major),
+                )
+                .at(r.shown(spec_rel))
+                .help("install a newer spottor to read this spec");
+                return Ok(Outcome::Unreadable(vec![d]));
+            }
+        },
+        None => None,
+    };
+    r.skip_unknown = newer_minor.is_some();
     let Some(file) = r.parse::<SpecFile>(
         spec_rel,
         &bytes,
@@ -382,24 +396,26 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
     })?;
     retired(&mut r, &mut spec, ItemKind::Spike, |s| &mut s.spikes)?;
 
-    let canonical = canonical_diagnostics(&r, &spec)?;
-    r.diags.extend(canonical);
+    if newer_minor.is_none() {
+        let canonical = canonical_diagnostics(&r, &spec)?;
+        r.diags.extend(canonical);
+    }
     Ok(Outcome::Loaded(Box::new(Loaded {
         spec,
         diagnostics: r.diags,
         disk: r.disk,
         unloaded: r.unloaded,
+        newer_minor,
     })))
 }
 
-/// The version in `spec.json` when it is newer than this build reads.
+/// The format version `spec.json` names, read before anything else in it.
 ///
-/// Text that is not JSON, or has no version, gives `None` here and is reported as malformed by
-/// the typed read that follows.
-fn newer_version(bytes: &[u8]) -> Option<u64> {
+/// Text that is not JSON, or has no readable version, gives `None` here and is reported as
+/// malformed by the typed read that follows.
+fn written_version(bytes: &[u8]) -> Option<FormatVersion> {
     let v: Value = serde_json::from_slice(bytes).ok()?;
-    let n = v.get("format")?.get("version")?.as_u64()?;
-    (n > u64::from(FORMAT_VERSION)).then_some(n)
+    v.get("format")?.get("version")?.as_str()?.parse().ok()
 }
 
 fn entries(dir: &Path) -> Result<Vec<(String, PathBuf)>, LoadError> {

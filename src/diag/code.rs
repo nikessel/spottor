@@ -106,7 +106,7 @@ codes! {
     /// A spec file that is not valid for its kind; none of it is loaded.
     MalformedFile = ("S001", "malformed-file", Deny, Fixed, [Store]);
     /// A spec file not in canonical form.
-    NonCanonical = ("S002", "non-canonical", Deny, Free, [Store]);
+    NonCanonical = ("S002", "non-canonical", Warn, Free, [Store]);
     /// A spec written in a newer format than this build reads.
     NewerFormat = ("S003", "newer-format", Deny, Fixed, [Store]);
     /// A `[lints]` entry tried to lower a code that cannot be lowered.
@@ -133,6 +133,10 @@ codes! {
     NeedWithoutGroup = ("M009", "need-without-group", Warn, Free, [Model]);
     /// An area that may depend on an area that does not exist, or on itself.
     UnknownAreaDependency = ("M010", "unknown-area-dependency", Deny, Free, [Model]);
+    /// A decision with no rejected option.
+    DecisionWithoutRejected = ("M011", "decision-without-rejected-option", Warn, Free, [Model]);
+    /// A one-way requirement that cites no accepted decision.
+    OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
     /// A write above the ceiling of its kind and area.
     AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
 }

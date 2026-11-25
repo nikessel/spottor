@@ -13,7 +13,6 @@ use super::revision::Revision;
 
 /// What a link pins of its target: the revision it was reviewed at, and the target's grade then.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Pin {
     /// The target's revision when the link was last reviewed.
     pub revision: Revision,
@@ -45,7 +44,6 @@ impl fmt::Display for TermName {
 
 /// The grounds an item cites, each kind in its own map, each with its pin.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Citations {
     /// Decisions.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -198,7 +196,6 @@ impl Parents {
 
 /// One parent as written on disk.
 #[derive(Debug, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct RawParent {
     parent: ParentId,
     revision: Revision,
@@ -304,7 +301,6 @@ pub fn parents_without_reason(value: &serde_json::Value) -> Vec<String> {
 
 /// A need's link to a user group it serves, with its own grade.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct GroupLink {
     /// The group's revision when reviewed.
     pub revision: Revision,

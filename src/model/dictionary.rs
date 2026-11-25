@@ -10,7 +10,7 @@ use super::revision::Revision;
 
 /// What part of speech a term is, with its inflections.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum TermKind {
     /// A noun.
     Noun {
@@ -46,7 +46,7 @@ pub enum TermKind {
 
 /// Whether a term may be used.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum TermStatus {
     /// In use.
     Approved,
@@ -59,7 +59,6 @@ pub enum TermStatus {
 
 /// A term.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Term {
     /// Part of speech.
     pub kind: TermKind,
@@ -81,7 +80,6 @@ pub type Dictionary = BTreeMap<TermName, Term>;
 
 /// The repository's plain vocabulary: words any statement may use.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Vocabulary {
     /// The words.
     pub words: BTreeSet<String>,

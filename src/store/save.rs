@@ -14,13 +14,10 @@ use crate::model::{ItemKind, Spec};
 
 /// `.retired/<kind>.json`: the retired items of a kind and the tombstones of its ids.
 #[derive(Debug, Serialize, Deserialize)]
-#[serde(
-    deny_unknown_fields,
-    bound(
-        serialize = "I: Serialize + Ord, T: Serialize",
-        deserialize = "I: Deserialize<'de> + Ord, T: Deserialize<'de>"
-    )
-)]
+#[serde(bound(
+    serialize = "I: Serialize + Ord, T: Serialize",
+    deserialize = "I: Deserialize<'de> + Ord, T: Deserialize<'de>"
+))]
 pub struct RetiredFile<I, T> {
     /// Retired items by id.
     #[serde(default)]

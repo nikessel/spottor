@@ -7,7 +7,7 @@ use super::id::ItemId;
 
 /// The state of an item, with the date it was reached.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Lifecycle {
     /// Put forward, not yet accepted.
     Proposed {
@@ -52,7 +52,7 @@ impl Lifecycle {
 
 /// Why an item retired: a typed cause, or free text where none fits.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum RetireCause {
     /// Replaced by another item.
     SupersededBy(ItemId),

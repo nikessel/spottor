@@ -59,7 +59,7 @@ impl FromStr for Rung {
 
 /// The mode of a write: a rung (with its order where it has one), or unknown with why.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Mode {
     /// Facts only.
     FactsOnly,
@@ -140,7 +140,7 @@ pub enum Delegation {
 
 /// Who wrote: a person, or an agent acting for a person.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Author {
     /// A person, by name.
     Person {
@@ -186,7 +186,6 @@ pub enum WriteAct {
 
 /// One write to an item.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct WriteRecord {
     /// When.
     pub date: Date,

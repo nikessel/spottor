@@ -249,7 +249,7 @@ impl Item for Report {
 
 /// How a requirement is enforced, strongest first. Each weaker class says why a stronger cannot.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Enforcer {
     /// By the type system or the build.
     Construction,
@@ -319,7 +319,6 @@ impl<'de> Deserialize<'de> for ContentHash {
 
 /// An anchor: a selector and the hash of what it selected when reviewed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Anchor {
     /// What it selects.
     pub selector: Selector,
@@ -329,7 +328,6 @@ pub struct Anchor {
 
 /// The anchors of a requirement: where it is implemented, and where it is enforced.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Anchors {
     /// Implementation anchors.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -395,7 +393,6 @@ pub struct OptionKey(pub String);
 
 /// The chosen option of a decision.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Chosen {
     /// Its key.
     pub key: OptionKey,
@@ -407,7 +404,6 @@ pub struct Chosen {
 
 /// A rejected option of a decision.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Rejected {
     /// What it is.
     pub summary: String,
@@ -417,7 +413,6 @@ pub struct Rejected {
 
 /// The claim that the human would have chosen this, when the agent decided for them.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct OnBehalf {
     /// The human it was taken for.
     pub of: String,
@@ -468,7 +463,6 @@ impl Item for Decision {
 
 /// An option of a question.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct QuestionOption {
     /// What it is, with what it costs.
     pub summary: String,
@@ -476,7 +470,7 @@ pub struct QuestionOption {
 
 /// A question's answer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Answer {
     /// Answered by a decision.
     Decision(super::id::DecisionId),
@@ -509,7 +503,7 @@ impl Item for Question {
 
 /// Whether an assumption held up.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Verdict {
     /// Not settled.
     #[default]

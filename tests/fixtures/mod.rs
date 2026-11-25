@@ -14,7 +14,8 @@ use spottor::model::id::{
     AreaCode, AreaId, DecisionId, GroupId, ItemId, NeedId, Number, RequirementId, SpecId,
 };
 use spottor::model::kinds::{
-    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Requirement, Risk,
+    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Rejected, Requirement,
+    Risk,
 };
 use spottor::model::link::{
     Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin,
@@ -208,7 +209,13 @@ impl Fixture {
                 summary: "So.".into(),
                 because: "It works.".into(),
             },
-            rejected: BTreeMap::new(),
+            rejected: BTreeMap::from([(
+                OptionKey("otherwise".into()),
+                Rejected {
+                    summary: "Otherwise.".into(),
+                    because: "It fails.".into(),
+                },
+            )]),
             lock_in: LockIn::Cheap,
             grounds: Citations::default(),
             context: Vec::new(),

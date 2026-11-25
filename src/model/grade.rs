@@ -177,7 +177,6 @@ pub struct LikelihoodBelowHigh {
 }
 
 #[derive(Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 struct RawAssessment {
     confidence: Confidence,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -262,7 +261,6 @@ pub struct Grade {
 }
 
 #[derive(Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 struct RawGrade {
     confidence: Confidence,
     #[serde(default, skip_serializing_if = "Option::is_none")]

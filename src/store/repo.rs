@@ -11,9 +11,6 @@ pub const SPEC_FILE: &str = "spec.json";
 /// Why the repository cannot be used.
 #[derive(Debug, thiserror::Error)]
 pub enum RepoError {
-    /// No `.git` and no `spottor.toml` at or above the start.
-    #[error("no repository found at or above {}: no .git and no spottor.toml; run `spottor init` first", .0.display())]
-    NotFound(PathBuf),
     /// A `.git` file that does not name a git directory.
     #[error("{} does not name a git directory (expected `gitdir: PATH`)", .0.display())]
     BadGitFile(PathBuf),
@@ -45,16 +42,28 @@ fn io_err(path: &Path) -> impl FnOnce(io::Error) -> RepoError + '_ {
 }
 
 impl Repo {
-    /// Find the repository at or above `start`: the nearest `.git`, else the nearest `spottor.toml`.
+    /// Find the repository at or above `start`: the nearest `.git`, else the nearest `spottor.toml`,
+    /// else `start` itself without git.
     pub fn discover(start: &Path) -> Result<Repo, RepoError> {
         let start = fs::canonicalize(start).map_err(io_err(start))?;
+        Ok(Self::find(&start)?.unwrap_or_else(|| Repo {
+            // No repository at all: the start directory stands in as the root, so a spec in a
+            // plain directory is still checked.
+            root: start.clone(),
+            git_dir: None,
+        }))
+    }
+
+    /// The repository at or above `start` (canonical), or `None` when there is neither a `.git`
+    /// nor a `spottor.toml` at or above it.
+    pub fn find(start: &Path) -> Result<Option<Repo>, RepoError> {
         for dir in start.ancestors() {
             let dot_git = dir.join(".git");
             if dot_git.is_dir() {
-                return Ok(Repo {
+                return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: Some(dot_git),
-                });
+                }));
             }
             if dot_git.is_file() {
                 let text = fs::read_to_string(&dot_git).map_err(io_err(&dot_git))?;
@@ -64,21 +73,21 @@ impl Repo {
                     .map(str::trim)
                     .ok_or(RepoError::BadGitFile(dot_git.clone()))?;
                 let git_dir = dir.join(target);
-                return Ok(Repo {
+                return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: Some(git_dir),
-                });
+                }));
             }
         }
         for dir in start.ancestors() {
             if dir.join("spottor.toml").is_file() || dir.join(".config/spottor.toml").is_file() {
-                return Ok(Repo {
+                return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: None,
-                });
+                }));
             }
         }
-        Err(RepoError::NotFound(start))
+        Ok(None)
     }
 
     /// spottor's own directory: `<git dir>/spottor`, or `.spottor` at the root without git.

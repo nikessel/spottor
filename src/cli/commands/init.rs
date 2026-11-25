@@ -57,13 +57,13 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         env.cwd.join(&args.dir)
     };
     fs::create_dir_all(&dir)?;
-    let repo = match Repo::discover(&dir) {
-        Ok(r) => r,
-        Err(crate::store::RepoError::NotFound(_)) => Repo {
+    let canonical = fs::canonicalize(&dir)?;
+    let repo = match Repo::find(&canonical)? {
+        Some(r) => r,
+        None => Repo {
             root: env.cwd.clone(),
             git_dir: None,
         },
-        Err(e) => return Err(e.into()),
     };
     if dir.join(crate::store::repo::SPEC_FILE).exists() {
         return Err(CliError::Usage(format!(

@@ -11,7 +11,7 @@ use super::id::{AreaCode, ItemId, ReportId};
 
 /// A point in time at which something comes back: a date or an event.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Point {
     /// A calendar date.
     Date(Date),
@@ -39,7 +39,7 @@ pub enum StateReached {
 
 /// One kind of event, reused wherever something waits.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Event {
     /// An item reaches a state.
     Reaches {
@@ -133,7 +133,6 @@ impl<'de> Deserialize<'de> for EventName {
 
 /// A named event as declared in `spec.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct NamedEvent {
     /// Where to look to know it happened.
     pub how_you_will_know: String,
@@ -163,7 +162,7 @@ pub enum Act {
 
 /// What a deferral defers: an item or an area as a whole.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum DeferTarget {
     /// One item.
     Item(ItemId),
@@ -173,7 +172,6 @@ pub enum DeferTarget {
 
 /// A wait on one act of an item or area, held by the item (or `area.json`) it defers.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Deferral {
     /// The act that waits.
     pub act: Act,

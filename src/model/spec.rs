@@ -32,7 +32,7 @@ pub struct AreaEntry {
 
 /// What became of an id that no longer names an item.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Fate {
     /// The item moved to this id.
     MovedTo(ItemId),
@@ -42,7 +42,6 @@ pub enum Fate {
 
 /// A tombstone: an id kept so it leads somewhere and is never given out again.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Tombstone {
     /// Since when.
     pub since: Date,

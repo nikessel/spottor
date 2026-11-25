@@ -40,6 +40,14 @@ pub fn run(env: &Env, args: FmtArgs) -> Result<u8, CliError> {
                 continue;
             }
         };
+        if let Some(v) = loaded.newer_minor {
+            eprintln!(
+                "error: {} is in format version {v}, newer than this spottor writes; it is left as it is",
+                shown.display()
+            );
+            unreadable = true;
+            continue;
+        }
         if loaded
             .diagnostics
             .iter()

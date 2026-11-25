@@ -115,13 +115,13 @@ fn a_spec_in_a_newer_format_is_refused_with_a_clear_message() {
     let f = populated();
     let text = f
         .read("spec.json")
-        .replace("\"version\": 1", "\"version\": 99");
+        .replace("\"version\": \"1.0\"", "\"version\": \"99.0\"");
     f.write_raw("spec.json", &text);
     match f.outcome() {
         Outcome::Unreadable(d) => {
             assert_eq!(codes(&d), vec![Code::NewerFormat]);
             assert!(
-                d[0].message.contains("format version 99"),
+                d[0].message.contains("format version 99.0"),
                 "{}",
                 d[0].message
             );
@@ -135,4 +135,24 @@ fn a_stray_file_is_a_warning() {
     let f = populated();
     f.write_raw("needs/notes.txt", "hello");
     assert_eq!(codes(&f.check()), vec![Code::StrayFile]);
+}
+
+#[test]
+fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
+    let f = populated();
+    let text = f
+        .read("spec.json")
+        .replace("\"version\": \"1.0\"", "\"version\": \"1.9\"");
+    f.write_raw("spec.json", &text);
+    let group = f
+        .read("groups/901.json")
+        .replace("\"description\"", "\"colour\": \"red\",\n  \"description\"");
+    f.write_raw("groups/901.json", &group);
+    let loaded = f.loaded();
+    assert_eq!(codes(&loaded.diagnostics), vec![]);
+    assert_eq!(loaded.spec.groups.len(), 1);
+    assert_eq!(
+        loaded.newer_minor.map(|v| v.to_string()),
+        Some("1.9".into())
+    );
 }

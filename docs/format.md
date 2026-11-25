@@ -1,4 +1,4 @@
-# spottor's on-disk format (format version 1)
+# spottor's on-disk format (format version 1.0)
 
 This is the format the converter writes and spottor reads. The types in `src/model/` are the
 reference; this page says how they look on disk.
@@ -7,8 +7,8 @@ reference; this page says how they look on disk.
 
 - **Canonical form:** fields in the order of the type (the order below), two-space indent, a
   final newline. Maps keyed by ids or names are sorted by key. Empty optional fields are left out
-  (an empty list, an empty map, an absent option). `spottor fmt` rewrites; `spottor check` reports
-  a file not in this form (`S002 non-canonical`).
+  (an empty list, an empty map, an absent option). `spottor fmt` rewrites; `spottor check` warns
+  of a file not in this form (`S002 non-canonical`).
 - **Malformed files never load in part.** Invalid JSON, a value of the wrong shape, or an unknown
   field makes the whole file unread (`S001 malformed-file`, always an error); the rest of the spec
   still loads, and the file's id is never given out again while the file exists.
@@ -164,7 +164,7 @@ An id held twice (live and retired, or live and tombstoned) is an error (`M002`)
 
 ```json
 {
-  "format": {"version": 1},
+  "format": {"version": "1.0"},
   "title": "spottor",
   "settings": {"word_limit": 25, "wait": "4w"},
   "subjects": {"product": "spottor", "systems": ["git"]},
@@ -182,8 +182,9 @@ An id held twice (live and retired, or live and tombstoned) is an error (`M002`)
 }
 ```
 
-`format.version` is read first: a spec in a newer version than the build reads is refused with
-`S003 newer-format`. Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
+`format.version` (`MAJOR.MINOR`) is read first. A newer major than the build knows is refused
+with `S003 newer-format`. A newer minor only adds fields: the build reads the spec, skipping the
+fields it does not know, and refuses to write it (and `fmt` leaves it as it is). Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
 `@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`.
 

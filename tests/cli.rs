@@ -210,7 +210,7 @@ fn dry_run_prints_the_diff_and_writes_nothing() {
 }
 
 #[test]
-fn check_exits_one_on_an_error_and_fmt_rewrites_a_non_canonical_file() {
+fn a_non_canonical_file_is_a_warning_and_fmt_rewrites_it() {
     let d = repo();
     init(d.path());
     let spec_json = d.path().join("spec/spec.json");
@@ -218,15 +218,27 @@ fn check_exits_one_on_an_error_and_fmt_rewrites_a_non_canonical_file() {
         serde_json::from_str(&fs::read_to_string(&spec_json).unwrap()).unwrap();
     fs::write(&spec_json, compact.to_string()).unwrap();
     let o = spottor(d.path(), &["check"]);
-    assert_eq!(o.status.code(), Some(1));
-    assert!(text(&o).contains("error[S002]"), "{}", text(&o));
+    assert_eq!(o.status.code(), Some(0));
+    assert!(text(&o).contains("warning[S002]"), "{}", text(&o));
     assert!(text(&o).contains("--> spec/spec.json"), "{}", text(&o));
     assert_eq!(
         spottor(d.path(), &["fmt", "--check"]).status.code(),
         Some(1)
     );
     assert!(spottor(d.path(), &["fmt"]).status.success());
-    assert_eq!(spottor(d.path(), &["check"]).status.code(), Some(0));
+    let o = spottor(d.path(), &["check"]);
+    assert!(!text(&o).contains("S002"), "{}", text(&o));
+}
+
+#[test]
+fn a_spec_outside_any_git_repository_is_checked() {
+    let d = tempfile::tempdir().unwrap();
+    init(d.path());
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    fs::write(d.path().join("spec/needs/notes.txt"), "x").unwrap();
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(text(&o).contains("warning[S005]"), "{}", text(&o));
 }
 
 #[test]

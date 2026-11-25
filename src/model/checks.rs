@@ -8,6 +8,8 @@ use petgraph::graph::{DiGraph, NodeIndex};
 use crate::diag::{Code, Ctx, Diagnostic, Registry, Subject};
 use crate::model::Spec;
 use crate::model::id::{ItemId, RequirementId};
+use crate::model::kinds::LockIn;
+use crate::model::lifecycle::Lifecycle;
 use crate::model::link::ParentId;
 use crate::store::layout;
 
@@ -19,6 +21,11 @@ pub fn register(r: &mut Registry) {
     r.register("area-dependencies", area_dependencies);
     r.register("citations-across-areas", citations_across_areas);
     r.register("needs-serve-groups", needs_serve_groups);
+    r.register("decisions-reject-something", decisions_reject_something);
+    r.register(
+        "one-way-requirements-rest-on-decisions",
+        one_way_rest_on_decisions,
+    );
 }
 
 fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
@@ -200,6 +207,40 @@ fn needs_serve_groups(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             )
             .at(at(ctx, &item))
             .help("link it to the groups it serves, each link with a grade")
+        })
+        .collect()
+}
+
+/// A decision names at least one option it rejected.
+fn decisions_reject_something(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    spec.decisions
+        .iter()
+        .filter(|(_, d)| d.rejected.is_empty() && !d.core.status.is_retired())
+        .map(|(id, _)| {
+            let item = ItemId::Decision(id.clone());
+            Diagnostic::new(Code::DecisionWithoutRejected, Subject::Item(item.clone()), format!("{item} names no rejected option"))
+                .at(at(ctx, &item))
+                .help("add the options it rejected, each with why: a reader needs them to defend the choice")
+        })
+        .collect()
+}
+
+/// A one-way requirement rests on at least one accepted decision.
+fn one_way_rest_on_decisions(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    spec.requirements
+        .iter()
+        .filter(|(_, r)| r.lock_in == LockIn::OneWay && !r.core.status.is_retired())
+        .filter(|(_, r)| {
+            !r.cites
+                .decisions
+                .keys()
+                .any(|d| spec.decisions.get(d).is_some_and(|d| matches!(d.core.status, Lifecycle::Active { .. })))
+        })
+        .map(|(id, _)| {
+            let item = ItemId::Requirement(id.clone());
+            Diagnostic::new(Code::OneWayWithoutDecision, Subject::Item(item.clone()), format!("{item} is one-way but cites no accepted decision"))
+                .at(at(ctx, &item))
+                .help("cite the accepted decision that chose this; a one-way choice is decided before it is required")
         })
         .collect()
 }

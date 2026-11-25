@@ -13,14 +13,83 @@ use super::kinds::Risk;
 use super::point::{Deferral, NamedEvents};
 
 /// The format version this build writes and reads.
-pub const FORMAT_VERSION: u32 = 1;
+pub const FORMAT_VERSION: FormatVersion = FormatVersion { major: 1, minor: 0 };
+
+/// A format version, `MAJOR.MINOR`: a newer minor only adds what an older build can skip.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct FormatVersion {
+    /// Bumped when an older build can no longer read the files.
+    pub major: u32,
+    /// Bumped when the files only gain what an older build can skip.
+    pub minor: u32,
+}
+
+/// Why a text is not a format version.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("`{0}` is not a format version: MAJOR.MINOR, as `1.0`")]
+pub struct FormatVersionError(String);
+
+impl FromStr for FormatVersion {
+    type Err = FormatVersionError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        let err = || FormatVersionError(s.to_owned());
+        let (a, b) = s.split_once('.').ok_or_else(err)?;
+        Ok(FormatVersion {
+            major: a.parse().map_err(|_| err())?,
+            minor: b.parse().map_err(|_| err())?,
+        })
+    }
+}
+
+impl fmt::Display for FormatVersion {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}.{}", self.major, self.minor)
+    }
+}
+
+impl Serialize for FormatVersion {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.collect_str(self)
+    }
+}
+
+impl<'de> Deserialize<'de> for FormatVersion {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        String::deserialize(d)?
+            .parse()
+            .map_err(serde::de::Error::custom)
+    }
+}
+
+/// How this build stands to a spec's format version.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Compatibility {
+    /// This build's version or older: read and write.
+    Same,
+    /// A newer minor of this build's major: read, but never write (fields may be unknown).
+    NewerMinor,
+    /// A newer major: refuse to read.
+    NewerMajor,
+}
+
+impl FormatVersion {
+    /// How this build stands to `self`.
+    pub fn compatibility(self) -> Compatibility {
+        if self.major > FORMAT_VERSION.major {
+            Compatibility::NewerMajor
+        } else if self.major == FORMAT_VERSION.major && self.minor > FORMAT_VERSION.minor {
+            Compatibility::NewerMinor
+        } else {
+            Compatibility::Same
+        }
+    }
+}
 
 /// The version record of a spec.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct FormatRecord {
     /// The format version the files are written in.
-    pub version: u32,
+    pub version: FormatVersion,
 }
 
 /// A wait, in days or weeks, written `10d` or `4w`.
@@ -76,7 +145,6 @@ impl<'de> Deserialize<'de> for Wait {
 
 /// Spec-wide settings.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Settings {
     /// The most words a statement may have.
     pub word_limit: u32,
@@ -95,7 +163,6 @@ impl Default for Settings {
 
 /// What the spec's statements may name as their subject.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Subjects {
     /// The product's proper name.
     pub product: String,
@@ -161,7 +228,7 @@ pub enum CoreDimension {
 
 /// The spec's answer to a core dimension.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum CoreAnswer {
     /// In scope, as this dimension item.
     Included(DimensionId),
@@ -171,7 +238,7 @@ pub enum CoreAnswer {
 
 /// An area's answer to a dimension of the checklist.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case")]
 pub enum Condition {
     /// The area meets the dimension (its requirements say how).
     Applies,
@@ -181,7 +248,6 @@ pub enum Condition {
 
 /// An override of the default rung and the ceiling.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Overrides {
     /// The default mode where a write names none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -193,7 +259,6 @@ pub struct Overrides {
 
 /// The spec's autonomy setup: a default mode and a ceiling, each overridable per kind.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct AutonomySetup {
     /// The default mode.
     pub default: Mode,
@@ -206,7 +271,6 @@ pub struct AutonomySetup {
 
 /// An area's own autonomy setup, layered over the spec's.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct AreaAutonomy {
     /// The default mode and ceiling for the area.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -265,7 +329,6 @@ impl AutonomySetup {
 
 /// What a failure of the product costs, as the spec states it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Criticality {
     /// The level.
     pub level: Risk,
@@ -275,7 +338,6 @@ pub struct Criticality {
 
 /// `spec.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct SpecFile {
     /// The version record, first so it is read before anything else.
     pub format: FormatRecord,
@@ -309,7 +371,6 @@ pub struct SpecFile {
 
 /// `areas/CODE/area.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Area {
     /// Its name.
     pub name: String,
