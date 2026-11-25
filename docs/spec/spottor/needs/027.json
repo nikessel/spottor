@@ -2,7 +2,7 @@
   "title": "It does not flood its caller",
   "status": "active",
   "horizon": "now",
-  "statement": "The tool SHALL give its caller no more output than it can use.",
+  "statement": "The tool SHALL give its caller no more output than the caller is able to use.",
   "allow": {
     "H25": "@one-user"
   }

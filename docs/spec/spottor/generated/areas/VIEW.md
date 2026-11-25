@@ -39,13 +39,13 @@ May depend on: [ANCHOR](ANCHOR.md), [AUTO](AUTO.md), [LANG](LANG.md), [MODEL](MO
 
 ### <a id="view-r003"></a> VIEW-R003: Views in step
 
-**IF a committed view differs from the view that the tool would write, THEN the tool SHALL report an error.**
+**IF a committed view differs from the view that the tool writes for the same spec, THEN the tool SHALL report an error.**
 
 - standing: live, system level, lock-in cheap, unwanted
 - refines: [NEED-021](../needs.md#need-021)
 - declared: text mode autonomous
 - enforced by: test (The behaviour depends on files read at run time, where the compiler does not reach.), planned
-- terms: [tool](../dictionary.md#term-tool) (spec), [view](../dictionary.md#term-view) (spec)
+- terms: [spec](../dictionary.md#term-spec) (core), [tool](../dictionary.md#term-tool) (spec), [view](../dictionary.md#term-view) (spec)
 - grounds: none
 - decisions: [VIEW-D003](../decisions.md#view-d003)
 

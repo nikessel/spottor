@@ -19,7 +19,7 @@
     }
   },
   "lock_in": "cheap",
-  "statement": "IF a committed view differs from the view that the tool would write, THEN the tool SHALL report an error.",
+  "statement": "IF a committed view differs from the view that the tool writes for the same spec, THEN the tool SHALL report an error.",
   "enforced_by": [
     {
       "test": {
@@ -31,6 +31,7 @@
     "VIEW-D003": "e1965091b751"
   },
   "terms": {
+    "spec": "5054a40a064c",
     "tool": "45a1e872c953",
     "view": "150de11db1aa"
   },

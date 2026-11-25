@@ -87,7 +87,7 @@ For developers of complex systems who use AI well but have started to lose overs
 
 ## <a id="need-010"></a> NEED-010: A claim that no content can show false comes back for review
 
-**The tool SHALL bring back for review each claim that no content can show false, at a point that an author sets.**
+**The tool SHALL bring back for review each claim that no content is able to show false, at a point that an author sets.**
 
 - standing: live
 - horizon: now
@@ -268,7 +268,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 
 ## <a id="need-027"></a> NEED-027: It does not flood its caller
 
-**The tool SHALL give its caller no more output than it can use.**
+**The tool SHALL give its caller no more output than the caller is able to use.**
 
 - standing: live
 - horizon: now
