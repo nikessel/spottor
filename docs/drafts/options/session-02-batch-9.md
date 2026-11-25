@@ -33,3 +33,33 @@ links between them and the grades.
 - **B. As A, with mechanical areas** (storage, the command line's plumbing) relaxed when they come.
 
 **Recommendation:** A for `MODEL`: it is all judgement. Each later area is asked when it is added.
+
+## Answers (2026-11-25)
+
+- **Q1:** create spottor's areas now, but only those for what has been discussed so far.
+  **Recommendation B changes in part:** more than the one area if the discussion covers more.
+- **Q2:** nikessel asked the agent to propose the areas.
+- **Q3:** asked once the areas are agreed.
+
+## The agent's proposal
+
+Three areas, from what sessions 1 and 2 settled. Words (session 3), storage (10), ids (9),
+configuration (11) and the rest come with their sessions.
+
+| Code | Name | Holds | May depend on |
+| --- | --- | --- | --- |
+| `GRADE` | Grades | the IPCC confidence and likelihood types, their definitions, likelihood only at high confidence and above, what counts as a fall, and their `guide` text | none |
+| `MODEL` | Item model | the kinds, one type each; the one lifecycle and kind data beside it; retirement and hiding; parents and the other links; which statements carry a grade; user groups; reports and spikes; findings; a requirement always in an area | `GRADE` |
+| `EVENT` | Events and waits | the generic event; deferral and waits; chains with no cycles and their backstops; review points; due; a lowered grade bringing what cites it back | `MODEL`, `GRADE` |
+
+Why three and not one:
+
+- **Each has its own words (F38).** In `GRADE`, "confidence" and "likelihood" carry the IPCC's
+  meanings, which differ from everyday use. In `EVENT`, "due", "wait" and "backstop" are its own.
+- **Each is a part of the code.** `GRADE` is two small types reused everywhere; `MODEL` the
+  item and link types; `EVENT` what decides that something is due.
+- **The dependencies run one way.** A wait is held by `EVENT`, not `MODEL`, so the item model does
+  not know about events and no loop forms: events read items and grades, items read grades.
+
+The main alternative: `GRADE` folded into `MODEL`, two areas. Smaller, but the IPCC words would
+then be the item model's words, and the scale is reused beyond items (the `guide` text, reports).
