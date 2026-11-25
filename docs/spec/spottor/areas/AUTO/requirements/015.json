@@ -44,6 +44,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE no human is active, spottor SHALL refuse a write at a mode other than autonomous where the configuration enforces activity.",
@@ -71,6 +97,10 @@
       {
         "selector": "src/auto/config.rs::Enforce",
         "hash": "41df46e6916344bade35218df3430f6017ae25bf"
+      },
+      {
+        "selector": "src/auto/activity.rs::active_humans",
+        "hash": "cb22ddcfbfe8535de8f74a697cd145d9ebd3a316"
       }
     ],
     "enforcer": [
@@ -83,6 +113,11 @@
         "class": "test",
         "selector": "tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured",
         "hash": "4bed9449ba58363ab51be8390d92bfaf8b8ff873"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active",
+        "hash": "f4f155564b6ebbb88a80386fba8b4027e30c6f2e"
       }
     ]
   },

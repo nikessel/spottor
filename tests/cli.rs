@@ -281,10 +281,9 @@ fn output_over_the_limit_goes_to_a_file() {
     assert_eq!(o.status.code(), Some(1));
     let out = text(&o);
     assert!(out.contains("3 errors, 0 warnings"), "{out}");
-    assert!(
-        d.path().join(".git/spottor/check-output.txt").is_file(),
-        "{out}"
-    );
+    let file = fs::read_to_string(d.path().join(".git/spottor/check-output.txt")).unwrap();
+    assert_eq!(file.matches("error[S001]").count(), 3, "{file}");
+    assert!(!out.contains("error[S001]"), "{out}");
 }
 
 #[test]

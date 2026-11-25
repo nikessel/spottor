@@ -424,6 +424,31 @@ fn a_weaker_enforcer_without_a_reason_is_an_error() {
 }
 
 #[test]
+fn an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&[
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+        "--why",
+        "It reads the counter at run time.",
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(lab.with(&[Code::EnforcerWithoutReason]).is_empty());
+    // The requirement lists only construction, so the test anchor gives no reason.
+    let mut fx_req = lab.requirement();
+    fx_req.enforcers = vec![Enforcer::Construction];
+    let mut fx = lab.fx.loaded().spec;
+    fx.requirements.insert(lab.req.clone(), fx_req);
+    let mut lab = lab;
+    lab.fx.spec = fx;
+    lab.fx.save();
+    assert_eq!(
+        codes(&lab.with(&[Code::EnforcerWithoutReason])),
+        vec![Code::EnforcerWithoutReason]
+    );
+}
+
+#[test]
 fn an_active_requirement_neither_built_nor_deferred_is_a_warning() {
     let mut lab = lab_with_content();
     assert_eq!(

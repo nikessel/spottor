@@ -180,6 +180,13 @@ fn no_item_is_created_before_the_setup_holds_a_default_mode() {
     fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
     let o = new_group(d.path(), &[]);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    // Refused because the setup is missing, not for some other fault of the file.
+    let o = spottor(d.path(), &["check"]);
+    assert!(
+        text(&o).contains("missing field `autonomy`"),
+        "{}",
+        text(&o)
+    );
     assert!(!d.path().join("spec/groups").exists());
 }
 
@@ -304,6 +311,20 @@ fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
     ok(spottor(d.path(), &["active", "on"]));
     ok(new_group(d.path(), &[]));
     assert!(d.path().join("spec/groups/003.json").exists());
+}
+
+#[test]
+fn a_human_whose_period_timed_out_is_not_active() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    // Still open in the log, but its timeout ran out long ago.
+    let log = "{\"period\":{\"human\":\"tester\",\"start\":\"2020-01-01T10:00:00Z\",\"state\":{\"open\":{\"renewed\":\"2020-01-01T10:00:00Z\"}}}}\n";
+    fs::write(d.path().join("spec/activity.log"), log).unwrap();
+    config(d.path(), "[activity]\nenforce = \"refuse\"\n");
+    let o = new_group(d.path(), &[]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("no human is active"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/001.json").exists());
 }
 
 #[test]

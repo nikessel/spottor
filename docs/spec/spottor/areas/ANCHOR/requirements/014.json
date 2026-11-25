@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF an enforcer weaker than construction gives no reason, THEN spottor SHALL report an error.",
@@ -99,6 +112,11 @@
         "class": "test",
         "selector": "tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error",
         "hash": "2d5799795212b60326fd316812162598f0ae2452"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error",
+        "hash": "20c99219a2ff87b0a4250c3ec867c8b5282947d1"
       }
     ]
   },

@@ -148,6 +148,21 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
     );
     amend_requirement(&f, Mode::Options(Order::HumanFirst)).unwrap();
 
+    // A looser risk on the item does not lift the stricter ceiling of its area.
+    let mut f = fixture();
+    f.spec.file.risk_binding = BTreeMap::from([
+        (Risk::High, Rung::Recommend),
+        (Risk::Critical, Rung::Options),
+    ]);
+    f.spec.areas.get_mut(&code("CORE")).unwrap().area.risk = Risk::Critical;
+    f.spec.requirements.get_mut(&req()).unwrap().risk = Risk::High;
+    let l = limits(
+        &f.spec,
+        &Touch::Item(ItemId::Requirement(req()), WriteAct::Amended),
+    );
+    assert_eq!(l.resolved.ceiling, Rung::Options);
+    assert_eq!(l.source, CeilingSource::AreaRisk(Risk::Critical));
+
     // The area's risk holds for every item in it, the decision included.
     let mut f = fixture();
     f.spec.file.risk_binding = BTreeMap::from([(Risk::High, Rung::Recommend)]);

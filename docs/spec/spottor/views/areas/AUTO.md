@@ -98,14 +98,14 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL hold each write to the strictest ceiling that reaches it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-004](../needs.md#need-004) Care matches what is at stake
 - **Cites:** [AUTO-D012](../areas/AUTO.md#auto-d012) Risk is nested
 - **Terms:** `ceiling`, `spottor`
 - **Implemented in:** `src/auto/ceiling.rs::limits`
-- **Enforced in:** test: `tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling`
+- **Enforced in:** test: `tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling`, test: `src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold`
 - **Code mode:** autonomous
 
 ### <a id="auto-r007"></a>AUTO-R007 The setup comes first
@@ -239,8 +239,8 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D004](../areas/AUTO.md#auto-d004) Writes need the human while enforced
 - **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::&lt;TxState&gt;::applied`, `src/auto/config.rs::Enforce`
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced`, test: `tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured`
+- **Implemented in:** `src/auto/mod.rs::&lt;TxState&gt;::applied`, `src/auto/config.rs::Enforce`, `src/auto/activity.rs::active_humans`
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced`, test: `tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured`, test: `tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active`
 - **Code mode:** autonomous
 
 ### <a id="auto-r016"></a>AUTO-R016 The current spec

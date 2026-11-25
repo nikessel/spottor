@@ -218,14 +218,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF an enforcer weaker than construction gives no reason, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) Implementation and enforcers
 - **Terms:** `construction`, `enforcer`, `spottor`
 - **Implemented in:** `src/anchor/checks.rs::reasons`, `src/cli/commands/anchor.rs::ensure_enforcer`
-- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error`
+- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error`, test: `tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r015"></a>ANCHOR-R015 An active requirement is built or deferred

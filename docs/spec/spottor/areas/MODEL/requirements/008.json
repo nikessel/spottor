@@ -78,6 +78,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF two items hold the same id, THEN spottor SHALL report an error.",
@@ -108,6 +121,11 @@
         "class": "test",
         "selector": "tests/model_checks.rs::an_id_held_twice_is_an_error",
         "hash": "9bab239d0aa3544cdd47a8395599b49ab252b7a5"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live",
+        "hash": "527a61e1986541d0a8ea3c0953b3ac58a52ee606"
       }
     ]
   },
