@@ -63,3 +63,28 @@ Why three and not one:
 
 The main alternative: `GRADE` folded into `MODEL`, two areas. Smaller, but the IPCC words would
 then be the item model's words, and the scale is reused beyond items (the `guide` text, reports).
+
+## nikessel on the proposal (2026-11-25)
+
+`GRADE` is probably too small to be an area. Another split: one area for all the types and their
+relationships (grades and events included), and one for the logic of how they interact: what
+triggers what. The logic depends on the types, and the types do not depend on how they are used.
+On reading the reasons: a split by vocabulary may be better, and a wide model area would grow a
+lot over time. The agent is to weigh both.
+
+## The agent's revised proposal
+
+- **The vocabulary argument for `GRADE` is weak.** Under F38 an area reads only its own words and
+  the spec's. "Confidence" and "likelihood" are used in all three proposed areas with one meaning,
+  so they are spec words, not `GRADE`'s. What `GRADE` would own is two small types and one rule.
+- **nikessel's split holds for what exists now.** The words of the logic ("due", "fires",
+  "backstop", "falls") are used there and hardly anywhere else, so it is a real vocabulary split
+  as well as a layer.
+- **Growth is met by topic areas later.** Sessions 3 to 11 each add an area holding both the types
+  and the logic of its topic (words, code, storage, the command line), so the model area does not
+  take every later type.
+
+| Code | Name | Holds | May depend on |
+| --- | --- | --- | --- |
+| `MODEL` | Item model | the kinds and links as types, waits and events included; the one lifecycle; the grade types, with a likelihood only at high confidence and above; which statements carry a grade; user groups, reports, spikes, findings | none |
+| `REVIEW` | Review | what brings an item back: a changed revision, a fallen grade, an event firing; chains and backstops; due; the check that an item on weak grounds waits or says why not | `MODEL` |
