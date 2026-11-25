@@ -42,6 +42,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a grade in each link from a need to a user group.",
@@ -54,7 +80,12 @@
   "risk": "low",
   "lock_in": "costly",
   "enforcers": [
-    "construction"
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
+      }
+    }
   ],
   "anchors": {
     "implementation": [
@@ -72,6 +103,16 @@
         "class": "construction",
         "selector": "src/model/link.rs::GroupLink",
         "hash": "3104666e1e6dc4f4a660526a9383bb6c9d87fce2"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::a_need_links_a_group_only_with_a_grade",
+        "hash": "165144e67460d0e9f9e843cfbfb7ac25a3b6b7a0"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error",
+        "hash": "88f51ea7de0f2f1d4a6c416d80db56787fb48126"
       }
     ]
   },

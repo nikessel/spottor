@@ -38,14 +38,14 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 > WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grades change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
 - **Implemented in:** `src/review/due.rs::link_cause`, `src/model/grade.rs::&lt;Assessment&gt;::fell_from`
-- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`
+- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`, test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall`
 - **Code mode:** autonomous
 
 A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at.
@@ -56,14 +56,14 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 > spottor SHALL hold a review point in each grade.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D005](../areas/REVIEW.md#review-d005) Every grade has a review point
 - **Terms:** `grade`, `review`, `spottor`
 - **Implemented in:** `src/model/grade.rs::Grade`, `src/review/due.rs::causes`
-- **Enforced in:** construction: `src/model/grade.rs::Grade`
+- **Enforced in:** construction: `src/model/grade.rs::Grade`, test: `tests/review.rs::a_grade_does_not_load_without_its_review_point`
 - **Code mode:** autonomous
 
 ### <a id="review-r004"></a>REVIEW-R004 Every deferral comes back
@@ -73,12 +73,12 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 - **Status:** active since 2026-11-25
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D001](../areas/REVIEW.md#review-d001) What can be deferred; [REVIEW-D008](../areas/REVIEW.md#review-d008) Deferral and later are two things
 - **Terms:** `deferral`, `spottor`
 - **Implemented in:** `src/model/point.rs::Deferral`
-- **Enforced in:** construction: `src/model/point.rs::Deferral`
+- **Enforced in:** construction: `src/model/point.rs::Deferral`, test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason`
 - **Code mode:** autonomous
 
 The point is a date or an event, and a chain of events ends in a backstop.
@@ -275,7 +275,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author defers a due review, spottor SHALL record the deferral in the item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review

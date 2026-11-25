@@ -473,8 +473,12 @@ fn an_active_requirement_neither_built_nor_deferred_is_a_warning() {
 
 #[test]
 fn content_that_existed_before_the_item_can_be_anchored() {
-    let lab = lab_with_content();
-    // The content was committed with the first commit; the requirement predates nothing.
+    let lab = Lab::new();
+    lab.write("src/lib.rs", LIB);
+    // The content is committed first, alone; the requirement comes in a later commit.
+    git(&lab.root(), &["add", "src"]);
+    git(&lab.root(), &["commit", "-q", "-m", "content"]);
+    lab.commit();
     let o = lab.anchor(&["--impl", "src/lib.rs::<Foo as fmt::Display>::fmt"]);
     assert!(o.status.success(), "{}", text(&o));
     assert_eq!(lab.content_diags(), vec![]);

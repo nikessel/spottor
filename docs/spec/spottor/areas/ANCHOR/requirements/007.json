@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.",
@@ -99,11 +112,6 @@
         "class": "test",
         "selector": "tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place",
         "hash": "be4bdc7e698c92679e5b6d4032a3cca2f669bc18"
-      },
-      {
-        "class": "test",
-        "selector": "tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved",
-        "hash": "381fa9109e860a3ac2454dc4cb4a0e0f7b881ad7"
       }
     ]
   },

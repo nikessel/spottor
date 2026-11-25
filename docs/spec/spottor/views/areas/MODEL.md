@@ -102,12 +102,12 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Status:** active since 2026-11-25
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D015](../areas/MODEL.md#model-d015) User groups
 - **Terms:** `grade`, `spottor`
 - **Implemented in:** `src/model/kinds.rs::Need::serves`, `src/model/link.rs::group_links_without_grade`
-- **Enforced in:** construction: `src/model/link.rs::GroupLink`
+- **Enforced in:** construction: `src/model/link.rs::GroupLink`, test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade`, test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error`
 - **Code mode:** autonomous
 
 ### <a id="model-r007"></a>MODEL-R007 The next id is computed

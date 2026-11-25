@@ -23,14 +23,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) A write that adds an error is refused
 - **Terms:** `spottor`
 - **Implemented in:** `src/write/mod.rs::&lt;Transaction&lt;'a,Changed&gt;&gt;::check`, `src/cli/output.rs::print_refusal`
-- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written`, test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write`
+- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written`, test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write`, test: `tests/lang.rs::a_write_that_adds_a_language_error_is_refused`
 - **Code mode:** autonomous
 
 ### <a id="cli-r002"></a>CLI-R002 A dry run
@@ -38,14 +38,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for a dry run, spottor SHALL show the diff of each file without a write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) A write that adds an error is refused
 - **Terms:** `author`, `spottor`
 - **Implemented in:** `src/cli/commands/active.rs::save`, `src/cli/commands/apply.rs::transact`, `src/write/mod.rs::Access::DryRun`, `src/write/diff.rs::unified`
-- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing`, test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing`, test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing`, test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added`, test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null`
+- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing`, test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing`, test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing`, test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added`, test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null`, test: `tests/review.rs::a_dry_run_review_writes_nothing`
 - **Code mode:** autonomous
 
 ### <a id="cli-r003"></a>CLI-R003 Levels from the configuration
@@ -98,14 +98,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a check reports a diagnostic at the deny level, THEN spottor SHALL exit with the status one.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [CLI-D008](../areas/CLI.md#cli-d008) Exit codes
 - **Terms:** `diagnostic`, `spottor`, `status`
 - **Implemented in:** `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/cli.rs::deny_warnings_fails_on_a_warning`, test: `tests/cli.rs::output_over_the_limit_goes_to_a_file`
+- **Enforced in:** test: `tests/cli.rs::deny_warnings_fails_on_a_warning`, test: `tests/cli.rs::output_over_the_limit_goes_to_a_file`, test: `tests/review.rs::the_configuration_decides_whether_due_items_fail_the_gate`
 - **Code mode:** autonomous
 
 ### <a id="cli-r007"></a>CLI-R007 Exit code for a failed run
@@ -173,14 +173,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL lead from an old id to the item that holds it now.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) Move and renumber
 - **Terms:** `id`, `spottor`
 - **Implemented in:** `src/model/spec.rs::&lt;Spec&gt;::resolve`, `src/cli/commands/apply.rs::current`
-- **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now`, test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item`
+- **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now`, test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item`, test: `tests/view.rs::an_old_id_leads_to_the_item_it_moved_to`
 - **Code mode:** autonomous
 
 ### <a id="cli-r012"></a>CLI-R012 A collision takes the next id

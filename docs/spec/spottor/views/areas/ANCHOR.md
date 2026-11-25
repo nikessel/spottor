@@ -60,7 +60,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
 - **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/checks.rs::check_anchor`
-- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`, test: `tests/anchor.rs::content_git_cannot_list_is_an_error_not_an_absence`
+- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r004"></a>ANCHOR-R004 No change, no drift
@@ -113,14 +113,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) A range that moves is found again
 - **Terms:** `anchor`, `author`, `spottor`
 - **Implemented in:** `src/cli/commands/anchor.rs::fix_moved`, `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`, test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved`
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`
 - **Code mode:** autonomous
 
 ### <a id="anchor-r008"></a>ANCHOR-R008 Ungoverned files are warnings

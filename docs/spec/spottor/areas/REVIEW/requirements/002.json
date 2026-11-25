@@ -66,6 +66,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.",
@@ -105,6 +118,11 @@
         "class": "test",
         "selector": "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall",
         "hash": "c29dcbb6594f4cf8b49b872071adb37cb51a93de"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall",
+        "hash": "ab3fc1b28bb3e797acebcf49cdeb5a41b5e70f75"
       }
     ]
   },

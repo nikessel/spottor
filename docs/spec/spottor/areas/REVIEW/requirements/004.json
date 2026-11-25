@@ -45,6 +45,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold in each deferral the point that brings its item back.",
@@ -57,7 +70,12 @@
   "risk": "low",
   "lock_in": "costly",
   "enforcers": [
-    "construction"
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
+      }
+    }
   ],
   "anchors": {
     "implementation": [
@@ -71,6 +89,11 @@
         "class": "construction",
         "selector": "src/model/point.rs::Deferral",
         "hash": "6897498bd65d79a742e2471dd88c14a7756df6b2"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason",
+        "hash": "59b986e8c592ce5ba26ef3eb5bf504776c0c0407"
       }
     ]
   },

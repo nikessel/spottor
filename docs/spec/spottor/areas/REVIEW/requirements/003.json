@@ -63,6 +63,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a review point in each grade.",
@@ -75,7 +88,12 @@
   "risk": "low",
   "lock_in": "costly",
   "enforcers": [
-    "construction"
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
+      }
+    }
   ],
   "anchors": {
     "implementation": [
@@ -93,6 +111,11 @@
         "class": "construction",
         "selector": "src/model/grade.rs::Grade",
         "hash": "897740cb1a8f443f2c75d110a201f4ef867bc6c2"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_grade_does_not_load_without_its_review_point",
+        "hash": "0ef1ca68b1cfdf5d796251f35da7d81b1e36b69b"
       }
     ]
   },

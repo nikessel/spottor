@@ -91,6 +91,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author anchor a new item to content that existed before the item.",
@@ -120,7 +133,7 @@
       {
         "class": "test",
         "selector": "tests/anchor.rs::content_that_existed_before_the_item_can_be_anchored",
-        "hash": "250e2262cc82794582a1ad1c52d75fde7175abaa"
+        "hash": "491c6be9993003128b08f7e767f1e27c5d30ac11"
       }
     ]
   },

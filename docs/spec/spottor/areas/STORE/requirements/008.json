@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each key of its configuration from the nearest configuration file that sets it.",
@@ -83,11 +96,6 @@
         "class": "test",
         "selector": "src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both",
         "hash": "c1ffe38d54bf928ca2c10030cd0caaf8fe9513a6"
-      },
-      {
-        "class": "test",
-        "selector": "src/store/config.rs::tests::an_unknown_section_is_an_error",
-        "hash": "d595d1b8ea8c33ac1de00e2ce8ffc5d75cc32371"
       }
     ]
   },

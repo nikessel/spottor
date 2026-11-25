@@ -57,6 +57,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.",
@@ -96,6 +109,11 @@
         "class": "test",
         "selector": "tests/transaction.rs::an_error_already_there_does_not_block_another_write",
         "hash": "aa6783f359219d0b6950910f7cf1141f95a05a13"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_write_that_adds_a_language_error_is_refused",
+        "hash": "4bba73787613332dc465ecbfc7605e3fe25f68f9"
       }
     ]
   },

@@ -53,14 +53,14 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > IF a committed view differs from the view that spottor writes for the same spec, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [VIEW-D003](../areas/VIEW.md#view-d003) The views are committed
 - **Terms:** `spec`, `spottor`, `view`
 - **Implemented in:** `src/view/step.rs::in_step`, `src/cli/commands/check.rs::run`, `src/write/mod.rs::&lt;Transaction&lt;'a,Changed&gt;&gt;::check`
-- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error`, test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors`, test: `tests/view.rs::a_write_keeps_the_views_in_step`
+- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error`, test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors`, test: `tests/view.rs::a_write_keeps_the_views_in_step`, test: `tests/view.rs::views_in_step_are_no_error`
 - **Code mode:** autonomous
 
 ### <a id="view-r004"></a>VIEW-R004 An id with its title

@@ -128,14 +128,14 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL read each key of its configuration from the nearest configuration file that sets it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D009](../areas/STORE.md#store-d009) The configuration and its keys
 - **Terms:** `spottor`
 - **Implemented in:** `src/store/config.rs::&lt;Config&gt;::load`, `src/store/config.rs::merge`
-- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`, test: `src/store/config.rs::tests::an_unknown_section_is_an_error`
+- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`
 - **Code mode:** autonomous
 
 ### <a id="store-r009"></a>STORE-R009 Each spec below the run
@@ -158,14 +158,14 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL keep its write lock in the git directory.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
 - **Terms:** `git`, `spottor`, `write lock`
 - **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::state_dir`, `docs/format.md`, `src/store/repo.rs::&lt;Repo&gt;::lock_path`, `src/store/repo.rs::&lt;Repo&gt;::discover`
-- **Enforced in:** test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git`, test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir`
+- **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir`
 - **Code mode:** autonomous
 
 ### <a id="store-r011"></a>STORE-R011 A file for each item

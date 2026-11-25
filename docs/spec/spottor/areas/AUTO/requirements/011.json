@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the code mode of each built requirement.",
@@ -99,6 +112,11 @@
         "class": "test",
         "selector": "tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling",
         "hash": "ec2b1fa32190ace5ed39b2be3c8ca9318b0502a3"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::anchoring_an_implementation_records_the_code_mode",
+        "hash": "2a92557507480463e51f977bc9184888f4097f5f"
       }
     ]
   },

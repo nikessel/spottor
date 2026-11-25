@@ -83,6 +83,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.",
@@ -126,6 +139,11 @@
         "class": "test",
         "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous",
         "hash": "92b56b7b166e5222d33f284935ff01265778fa8f"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_write_above_its_ceiling_is_refused",
+        "hash": "cfaeb34c4b45a6671aac3d5f6020cc535cdf2fd9"
       }
     ]
   },
