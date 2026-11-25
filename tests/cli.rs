@@ -1,0 +1,271 @@
+//! The binary: init's autonomy setup, new items end to end, check's exit codes, fmt, --dry-run.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+
+use std::fs;
+use std::path::Path;
+use std::process::{Command, Output};
+
+fn spottor(dir: &Path, args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_spottor"))
+        .args(args)
+        .args(["--date", "2026-11-25", "--author", "tester"])
+        .current_dir(dir)
+        .env_remove("SPOTTOR_AGENT")
+        .env("NO_COLOR", "1")
+        .output()
+        .expect("run spottor")
+}
+
+/// The id the tool gives the first item of a spec-wide kind in a fresh spec.
+fn first(prefix: &str) -> String {
+    format!("{prefix}-{:03}", 1)
+}
+
+fn text(o: &Output) -> String {
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&o.stdout),
+        String::from_utf8_lossy(&o.stderr)
+    )
+}
+
+fn repo() -> tempfile::TempDir {
+    let d = tempfile::tempdir().unwrap();
+    fs::create_dir(d.path().join(".git")).unwrap();
+    d
+}
+
+fn init(dir: &Path) {
+    let o = spottor(
+        dir,
+        &[
+            "init",
+            "spec",
+            "--title",
+            "Demo",
+            "--default-mode",
+            "options:human_first",
+            "--ceiling",
+            "recommend",
+        ],
+    );
+    assert!(o.status.success(), "{}", text(&o));
+}
+
+#[test]
+fn init_refuses_without_the_autonomy_setup() {
+    let d = repo();
+    let o = spottor(d.path(), &["init", "spec", "--title", "Demo"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(text(&o).contains("--default-mode"), "{}", text(&o));
+    assert!(!d.path().join("spec/spec.json").exists());
+}
+
+#[test]
+fn init_creates_the_config_and_a_spec_that_checks_clean() {
+    let d = repo();
+    init(d.path());
+    assert!(d.path().join("spottor.toml").is_file());
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+}
+
+#[test]
+fn a_requirement_before_any_area_is_refused_with_how_to_add_one() {
+    let d = repo();
+    init(d.path());
+    let o = spottor(
+        d.path(),
+        &[
+            "new",
+            "requirement",
+            "--area",
+            "CORE",
+            "--title",
+            "T",
+            "--statement",
+            "S",
+            "--parent",
+            &first("NEED"),
+            "--risk",
+            "low",
+            "--lock-in",
+            "cheap",
+            "--enforcer",
+            "construction",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2));
+    assert!(text(&o).contains("spottor new area CORE"), "{}", text(&o));
+}
+
+#[test]
+fn need_requirement_and_decision_are_created_through_the_transaction() {
+    let d = repo();
+    init(d.path());
+    for args in [
+        vec![
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "low",
+        ],
+        vec![
+            "new",
+            "group",
+            "--title",
+            "Author",
+            "--description",
+            "The author.",
+        ],
+        vec![
+            "new",
+            "need",
+            "--title",
+            "N",
+            "--statement",
+            "A developer can explain it.",
+            "--serves",
+            &format!("{}=high/likely@2027-01-25", first("GROUP")),
+        ],
+        vec![
+            "new",
+            "decision",
+            "--area",
+            "CORE",
+            "--title",
+            "D",
+            "--ruling",
+            "Use JSON.",
+            "--chosen",
+            "json",
+            "--summary",
+            "JSON.",
+            "--because",
+            "Any program reads it.",
+            "--rejected",
+            "toml::TOML.::Awkward enums.",
+            "--lock-in",
+            "costly",
+        ],
+        vec![
+            "new",
+            "requirement",
+            "--area",
+            "CORE",
+            "--title",
+            "R",
+            "--statement",
+            "The tool SHALL do it.",
+            "--parent",
+            &first("NEED"),
+            "--risk",
+            "low",
+            "--lock-in",
+            "cheap",
+            "--enforcer",
+            "test:A type cannot see a file.",
+            "--cites",
+            "CORE-D001",
+        ],
+    ] {
+        let o = spottor(d.path(), &args);
+        assert!(o.status.success(), "{args:?}: {}", text(&o));
+    }
+    let req = fs::read_to_string(d.path().join("spec/areas/CORE/requirements/001.json")).unwrap();
+    assert!(req.contains("\"CORE-D001\""), "{req}");
+    assert!(req.contains("\"name\": \"tester\""), "{req}");
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+}
+
+#[test]
+fn dry_run_prints_the_diff_and_writes_nothing() {
+    let d = repo();
+    init(d.path());
+    let o = spottor(
+        d.path(),
+        &[
+            "--dry-run",
+            "new",
+            "group",
+            "--title",
+            "Author",
+            "--description",
+            "The author.",
+        ],
+    );
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(
+        text(&o).contains("+++ b/spec/groups/001.json"),
+        "{}",
+        text(&o)
+    );
+    assert!(!d.path().join("spec/groups").exists());
+}
+
+#[test]
+fn check_exits_one_on_an_error_and_fmt_rewrites_a_non_canonical_file() {
+    let d = repo();
+    init(d.path());
+    let spec_json = d.path().join("spec/spec.json");
+    let compact: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&spec_json).unwrap()).unwrap();
+    fs::write(&spec_json, compact.to_string()).unwrap();
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(1));
+    assert!(text(&o).contains("error[S002]"), "{}", text(&o));
+    assert!(text(&o).contains("--> spec/spec.json"), "{}", text(&o));
+    assert_eq!(
+        spottor(d.path(), &["fmt", "--check"]).status.code(),
+        Some(1)
+    );
+    assert!(spottor(d.path(), &["fmt"]).status.success());
+    assert_eq!(spottor(d.path(), &["check"]).status.code(), Some(0));
+}
+
+#[test]
+fn json_output_is_one_object_per_line() {
+    let d = repo();
+    init(d.path());
+    fs::write(d.path().join("spec/groups.txt"), "x").unwrap();
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    fs::write(d.path().join("spec/needs/001.json"), "{").unwrap();
+    fs::write(d.path().join("spec/needs/x.txt"), "").unwrap();
+    let o = spottor(d.path(), &["--format", "json", "check"]);
+    let out = String::from_utf8_lossy(&o.stdout);
+    let lines: Vec<serde_json::Value> = out
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 2, "{out}");
+    assert!(
+        lines
+            .iter()
+            .any(|l| l["code"] == "S001" && l["level"] == "deny")
+    );
+}
+
+#[test]
+fn output_over_the_limit_goes_to_a_file() {
+    let d = repo();
+    init(d.path());
+    fs::write(d.path().join("spottor.toml"), "[output]\nlimit = 2\n").unwrap();
+    fs::create_dir_all(d.path().join("spec/needs")).unwrap();
+    for i in 1..=3 {
+        fs::write(d.path().join(format!("spec/needs/00{i}.json")), "{").unwrap();
+    }
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(1));
+    let out = text(&o);
+    assert!(out.contains("3 errors, 0 warnings"), "{out}");
+    assert!(
+        d.path().join(".git/spottor/check-output.txt").is_file(),
+        "{out}"
+    );
+}

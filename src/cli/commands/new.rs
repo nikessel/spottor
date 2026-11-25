@@ -58,7 +58,7 @@ pub struct NeedArgs {
     /// The statement.
     #[arg(long)]
     pub statement: String,
-    /// A group served, with the link's grade: `GROUP-001=high/likely@2027-01-25`.
+    /// A group served, with the link's grade: `GROUP-NNN=high/likely@2027-01-25`.
     #[arg(long, value_name = "GROUP=GRADE")]
     pub serves: Vec<String>,
     /// A paragraph of rationale.
@@ -283,7 +283,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             for s in &a.serves {
                 let (g, grade) = s.split_once('=').ok_or_else(|| {
                     usage(format!(
-                        "`{s}`: write a served group as GROUP-001=GRADE@DATE"
+                        "`{s}`: write a served group as GROUP-NNN=GRADE@DATE"
                     ))
                 })?;
                 let group: GroupId = g.parse().map_err(|e| usage(format!("{e}")))?;

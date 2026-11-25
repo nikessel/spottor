@@ -334,7 +334,7 @@ mod tests {
     #[test]
     fn a_later_parent_without_reason_does_not_read() {
         let text = format!(
-            r#"[{{"parent":"NEED-001","revision":"{0}"}},{{"parent":"NEED-002","revision":"{0}"}}]"#,
+            r#"[{{"parent":"NEED-901","revision":"{0}"}},{{"parent":"NEED-902","revision":"{0}"}}]"#,
             rev()
         );
         let err = serde_json::from_str::<Parents>(&text).unwrap_err();
@@ -344,7 +344,7 @@ mod tests {
     #[test]
     fn a_later_parent_with_reason_reads_and_writes_back() {
         let text = format!(
-            r#"[{{"parent":"NEED-001","revision":"{0}"}},{{"parent":"MODEL-R002","revision":"{0}","reason":"Also a part of it."}}]"#,
+            r#"[{{"parent":"NEED-901","revision":"{0}"}},{{"parent":"XMPL-R002","revision":"{0}","reason":"Also a part of it."}}]"#,
             rev()
         );
         let p: Parents = serde_json::from_str(&text).unwrap();

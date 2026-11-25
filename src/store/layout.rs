@@ -98,17 +98,14 @@ mod tests {
     #[test]
     fn items_live_where_the_layout_says() {
         let p = |s: &str| item_path(&ItemId::parse(s).unwrap());
-        assert_eq!(p("NEED-007"), PathBuf::from("needs/007.json"));
-        assert_eq!(p("WONT-001"), PathBuf::from("non-goals/001.json"));
-        assert_eq!(p("EV-002"), PathBuf::from("reports/002.json"));
+        assert_eq!(p("NEED-907"), PathBuf::from("needs/907.json"));
+        assert_eq!(p("WONT-901"), PathBuf::from("non-goals/901.json"));
+        assert_eq!(p("EV-902"), PathBuf::from("reports/902.json"));
         assert_eq!(
-            p("MODEL-R012"),
-            PathBuf::from("areas/MODEL/requirements/012.json")
+            p("XMPL-R012"),
+            PathBuf::from("areas/XMPL/requirements/012.json")
         );
-        assert_eq!(
-            p("MODEL-E001"),
-            PathBuf::from("areas/MODEL/reports/001.json")
-        );
+        assert_eq!(p("XMPL-E001"), PathBuf::from("areas/XMPL/reports/001.json"));
         assert_eq!(
             retired_path(ItemKind::NonGoal),
             PathBuf::from(".retired/non-goal.json")

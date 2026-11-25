@@ -381,12 +381,12 @@ mod tests {
     #[test]
     fn raw_scan_finds_a_nested_bad_grade() {
         let v: serde_json::Value = serde_json::from_str(
-            r#"{"serves":{"GROUP-001":{"grade":{"confidence":"low","likelihood":"likely"}}}}"#,
+            r#"{"serves":{"GROUP-901":{"grade":{"confidence":"low","likelihood":"likely"}}}}"#,
         )
         .unwrap();
         assert_eq!(
             likelihoods_below_high(&v),
-            vec!["/serves/GROUP-001/grade".to_owned()]
+            vec!["/serves/GROUP-901/grade".to_owned()]
         );
     }
 }

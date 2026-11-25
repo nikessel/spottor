@@ -1,0 +1,264 @@
+//! Each check of the item model: one case that triggers it, one that does not.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+
+mod fixtures;
+
+use fixtures::{Fixture, code, codes};
+use spottor::diag::{Code, Subject};
+use spottor::model::id::{ItemId, NeedId, RequirementId};
+use spottor::model::link::ParentId;
+use spottor::model::spec::{Fate, Tombstone};
+
+fn base() -> (Fixture, NeedId) {
+    let mut f = Fixture::new();
+    f.area("CORE", &[]);
+    let g = f.group(901);
+    let need = f.need(901, &[g]);
+    (f, need)
+}
+
+#[test]
+fn a_clean_spec_has_no_diagnostics() {
+    let (mut f, need) = base();
+    f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.save();
+    assert_eq!(f.check(), vec![]);
+}
+
+const BAD_GRADE_NEED: &str = r#"{
+  "title": "need",
+  "status": {"proposed": {"since": "2026-11-25"}},
+  "statement": "A developer can do it.",
+  "serves": {"GROUP-901": {"revision": "000000000000", "grade": {"confidence": "medium", "likelihood": "likely", "review": {"date": "2027-01-01"}}}}
+}"#;
+
+#[test]
+fn a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded() {
+    let (f, _) = base();
+    f.save();
+    f.write_raw("needs/902.json", BAD_GRADE_NEED);
+    let d = f.check();
+    assert!(codes(&d).contains(&Code::LikelihoodBelowHigh), "{d:?}");
+    let need2: NeedId = "NEED-902".parse().unwrap();
+    assert!(!f.loaded().spec.needs.contains_key(&need2));
+}
+
+#[test]
+fn a_likelihood_at_high_confidence_is_no_error() {
+    let (f, _) = base();
+    f.save();
+    f.write_raw("needs/902.json", &BAD_GRADE_NEED.replace("medium", "high"));
+    assert!(!codes(&f.check()).contains(&Code::LikelihoodBelowHigh));
+}
+
+#[test]
+fn a_cycle_of_parents_is_an_error_naming_each_item() {
+    let (mut f, need) = base();
+    let r1: RequirementId = "CORE-R001".parse().unwrap();
+    let r3: RequirementId = "CORE-R003".parse().unwrap();
+    f.requirement("CORE", 1, ParentId::Requirement(r3.clone()), &[]);
+    let r2 = f.requirement("CORE", 2, ParentId::Requirement(r1.clone()), &[]);
+    f.requirement(
+        "CORE",
+        3,
+        ParentId::Requirement(r2),
+        &[ParentId::Need(need)],
+    );
+    f.save();
+    let d: Vec<_> = f
+        .check()
+        .into_iter()
+        .filter(|d| d.code == Code::ParentCycle)
+        .collect();
+    assert_eq!(d.len(), 1, "{d:?}");
+    for id in ["CORE-R001", "CORE-R002", "CORE-R003"] {
+        assert!(d[0].message.contains(id), "{}", d[0].message);
+    }
+}
+
+#[test]
+fn a_chain_of_parents_is_no_cycle() {
+    let (mut f, need) = base();
+    let r1 = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let r2 = f.requirement("CORE", 2, ParentId::Requirement(r1.clone()), &[]);
+    f.requirement(
+        "CORE",
+        3,
+        ParentId::Requirement(r2),
+        &[ParentId::Requirement(r1)],
+    );
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::ParentCycle));
+}
+
+#[test]
+fn a_later_parent_without_a_reason_is_an_error() {
+    let (mut f, need) = base();
+    let g2 = f.group(902);
+    let need2 = f.need(902, &[g2]);
+    f.requirement("CORE", 1, ParentId::Need(need), &[ParentId::Need(need2)]);
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::ParentWithoutReason));
+    let text = f
+        .read("areas/CORE/requirements/001.json")
+        .replace(",\n      \"reason\": \"It also serves this.\"", "");
+    f.write_raw("areas/CORE/requirements/001.json", &text);
+    let d = f.check();
+    assert!(codes(&d).contains(&Code::ParentWithoutReason), "{d:?}");
+    assert!(f.loaded().spec.requirements.is_empty());
+}
+
+#[test]
+fn a_requirement_with_no_area_is_an_error_saying_how_to_add_one() {
+    let mut f = Fixture::new();
+    let g = f.group(901);
+    let need = f.need(901, &[g]);
+    f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.save();
+    let d: Vec<_> = f
+        .check()
+        .into_iter()
+        .filter(|d| d.code == Code::RequirementWithoutArea)
+        .collect();
+    assert_eq!(d.len(), 1);
+    assert!(
+        d[0].help
+            .as_deref()
+            .unwrap_or("")
+            .contains("spottor new area CORE"),
+        "{:?}",
+        d[0].help
+    );
+}
+
+#[test]
+fn a_requirement_in_an_existing_area_is_no_error() {
+    let (mut f, need) = base();
+    f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::RequirementWithoutArea));
+}
+
+#[test]
+fn a_citation_outside_the_area_dependencies_is_an_error() {
+    let (mut f, need) = base();
+    f.area("OTHER", &[]);
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let d = f.decision("OTHER", 1);
+    f.cite(&r, &d);
+    f.save();
+    let diags = f.check();
+    let hit: Vec<_> = diags
+        .iter()
+        .filter(|d| d.code == Code::CitationAcrossAreas)
+        .collect();
+    assert_eq!(hit.len(), 1, "{diags:?}");
+    assert_eq!(hit[0].subject, Subject::Item(ItemId::Requirement(r)));
+}
+
+#[test]
+fn a_citation_along_the_area_dependencies_is_no_error() {
+    let (mut f, need) = base();
+    f.area("OTHER", &[]);
+    f.spec
+        .areas
+        .get_mut(&code("CORE"))
+        .unwrap()
+        .area
+        .may_depend_on
+        .insert(code("OTHER"));
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let d = f.decision("OTHER", 1);
+    f.cite(&r, &d);
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::CitationAcrossAreas));
+}
+
+#[test]
+fn a_link_from_a_need_to_a_group_without_a_grade_is_an_error() {
+    let (f, _) = base();
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::UngradedGroupLink));
+    let mut need: serde_json::Value = serde_json::from_str(&f.read("needs/901.json")).unwrap();
+    need["serves"]["GROUP-901"]
+        .as_object_mut()
+        .unwrap()
+        .remove("grade");
+    f.write_raw(
+        "needs/901.json",
+        &serde_json::to_string_pretty(&need).unwrap(),
+    );
+    let d = f.check();
+    assert!(codes(&d).contains(&Code::UngradedGroupLink), "{d:?}");
+}
+
+#[test]
+fn a_link_to_a_missing_item_is_an_error() {
+    let (mut f, _) = base();
+    let missing: NeedId = "NEED-909".parse().unwrap();
+    f.requirement("CORE", 1, ParentId::Need(missing), &[]);
+    f.save();
+    let d: Vec<_> = f
+        .check()
+        .into_iter()
+        .filter(|d| d.code == Code::BrokenLink)
+        .collect();
+    assert_eq!(d.len(), 1);
+    assert!(d[0].message.contains("NEED-909"));
+}
+
+#[test]
+fn a_link_to_a_retired_item_is_not_broken() {
+    let (mut f, need) = base();
+    f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.spec.needs.get_mut(&need).unwrap().core.status =
+        spottor::model::lifecycle::Lifecycle::Retired {
+            since: fixtures::today(),
+            cause: spottor::model::lifecycle::RetireCause::Deleted,
+        };
+    f.save();
+    assert!(f.spec_dir().join(".retired/need.json").is_file());
+    assert!(!f.spec_dir().join("needs/901.json").exists());
+    assert!(!codes(&f.check()).contains(&Code::BrokenLink));
+}
+
+#[test]
+fn an_id_held_twice_is_an_error() {
+    let (f, _) = base();
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::IdHeldTwice));
+    f.write_raw(
+        ".retired/need.json",
+        "{\n  \"items\": {},\n  \"tombstones\": {\n    \"NEED-901\": {\n      \"since\": \"2026-11-25\",\n      \"fate\": \"erased\"\n    }\n  }\n}\n",
+    );
+    let d = f.check();
+    assert!(codes(&d).contains(&Code::IdHeldTwice), "{d:?}");
+}
+
+#[test]
+fn the_next_number_counts_retired_moved_and_unreadable_ids() {
+    let (mut f, _) = base();
+    let kind = spottor::model::ItemKind::Need;
+    assert_eq!(f.spec.next_number(kind, None).get(), 902);
+    f.spec.tombstones.insert(
+        "NEED-904".parse().unwrap(),
+        Tombstone {
+            since: fixtures::today(),
+            fate: Fate::Erased,
+        },
+    );
+    assert_eq!(f.spec.next_number(kind, None).get(), 905);
+    f.spec.unreadable.insert("NEED-907".parse().unwrap());
+    assert_eq!(f.spec.next_number(kind, None).get(), 908);
+    let area_kind = spottor::model::ItemKind::Requirement;
+    assert_eq!(f.spec.next_number(area_kind, Some(&code("CORE"))).get(), 1);
+}
+
+#[test]
+fn a_need_without_a_group_is_a_warning() {
+    let mut f = Fixture::new();
+    f.need(901, &[]);
+    f.save();
+    let d = f.check();
+    assert_eq!(codes(&d), vec![Code::NeedWithoutGroup]);
+}

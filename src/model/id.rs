@@ -1,4 +1,4 @@
-//! Item ids: spec-wide (`NEED-001`) and area-scoped (`MODEL-R001`), one type per kind.
+//! Item ids: spec-wide (`NEED-NNN`) and area-scoped (`AREA-RNNN`), one type per kind.
 
 use std::fmt;
 use std::marker::PhantomData;
@@ -80,7 +80,7 @@ impl fmt::Display for Number {
 /// The prefixes of spec-wide ids, which no area code may take.
 const SPEC_PREFIXES: [&str; 5] = ["NEED", "WONT", "DIM", "GROUP", "EV"];
 
-/// The code of an area, such as `MODEL`.
+/// The code of an area, such as `CORE`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AreaCode(String);
 
@@ -115,7 +115,7 @@ impl FromStr for AreaCode {
     }
 }
 
-/// A kind whose ids are spec-wide, as `NEED-001`.
+/// A kind whose ids are spec-wide, as `NEED-NNN`.
 pub trait SpecScoped: Copy + Ord + fmt::Debug + std::hash::Hash {
     /// The prefix before the dash.
     const PREFIX: &'static str;
@@ -123,7 +123,7 @@ pub trait SpecScoped: Copy + Ord + fmt::Debug + std::hash::Hash {
     const KIND: ItemKind;
 }
 
-/// A kind whose ids belong to an area, as `MODEL-R001`.
+/// A kind whose ids belong to an area, as `AREA-RNNN`.
 pub trait AreaScoped: Copy + Ord + fmt::Debug + std::hash::Hash {
     /// The letter after the dash.
     const LETTER: char;
@@ -345,7 +345,7 @@ pub type AssumptionId = AreaId<AssumptionK>;
 /// The id of a spike.
 pub type SpikeId = AreaId<SpikeK>;
 
-/// The id of a report: spec-wide (`EV-001`) or in an area (`MODEL-E001`).
+/// The id of a report: spec-wide (`EV-NNN`) or in an area (`AREA-ENNN`).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ReportId {
     /// A spec-wide report.
@@ -604,18 +604,18 @@ mod tests {
     #[test]
     fn ids_round_trip_through_text() {
         for text in [
-            "NEED-001",
-            "WONT-002",
-            "DIM-010",
-            "GROUP-001",
-            "EV-003",
-            "MODEL-R001",
-            "MODEL-D021",
-            "CLI-Q004",
-            "REVIEW-A001",
-            "ANCHOR-R001",
-            "AUTO-S002",
-            "MODEL-E001",
+            "NEED-901",
+            "WONT-902",
+            "DIM-910",
+            "GROUP-901",
+            "EV-903",
+            "XMPL-R001",
+            "XMPL-D021",
+            "AB-Q004",
+            "DEMO1-A001",
+            "SIXLTR-R001",
+            "X-S002",
+            "XMPL-E001",
             "NEED-1000",
         ] {
             let id = ItemId::parse(text).unwrap();
@@ -626,16 +626,16 @@ mod tests {
     #[test]
     fn malformed_ids_are_refused() {
         for text in [
-            "NEED001",
+            "NEED901",
             "NEED-01",
             "NEED-000",
-            "model-R001",
-            "MODEL-X001",
+            "xmpl-R001",
+            "XMPL-X001",
             "NEED-R001",
-            "MODEL-R",
+            "XMPL-R",
             "-R001",
-            "NEED-0001",
-            "TOOLONG-R001",
+            "NEED-0901",
+            "SEVENLT-R001",
         ] {
             assert!(ItemId::parse(text).is_err(), "{text} parsed");
         }
@@ -643,7 +643,7 @@ mod tests {
 
     #[test]
     fn a_typed_id_refuses_another_kind() {
-        let err = RequirementId::parse("MODEL-D001").unwrap_err();
+        let err = RequirementId::parse("XMPL-D001").unwrap_err();
         assert!(matches!(
             err,
             IdError::WrongKind {
@@ -651,6 +651,6 @@ mod tests {
                 ..
             }
         ));
-        assert!(NeedId::parse("WONT-001").is_err());
+        assert!(NeedId::parse("WONT-901").is_err());
     }
 }

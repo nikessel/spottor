@@ -353,7 +353,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
                 stray(
                     &mut r,
                     &rel,
-                    "is not an area: an area directory is named by its code, as MODEL",
+                    "is not an area: an area directory is named by its code, as CORE",
                 );
                 continue;
             };
