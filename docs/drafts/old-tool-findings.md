@@ -1046,3 +1046,19 @@ churn lands on the human. The agent absorbs the mechanical part: finding what is
 the facts, rewording.
 
 **Status:** open; a principle for the defaults (session 11) and the guides.
+
+## F44. Due items pull an author out of the area they work on
+
+**Raised by:** nikessel, 2026-11-25, after the session 2 check-in.
+
+**Wanted:** an author focused on one area should not be pulled away by events firing for unrelated
+ones; switching context all the time is costly. The author also chooses when to run spottor, and
+can set a review further out or defer longer when the churn is too much. Telling the agent to save
+them for later leaves "how much later" open.
+
+**What the old tool has today:** a due finding holds back no write, but the gate is strict and
+fails on any due item in the spec, whatever area the change touches.
+
+**Status:** open; asked in `options/session-02-batch-8.md`; belongs to session 4 (due) and
+session 11 (output).
+
