@@ -112,6 +112,11 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         );
         files.push((repo.root.join(CONFIG_FILE), text.into_bytes()));
     }
+    // The activity log is merged by union: each side's lines are kept.
+    files.push((
+        dir.join(".gitattributes"),
+        crate::auto::GITATTRIBUTES.as_bytes().to_vec(),
+    ));
     if env.run == Run::DryRun {
         for (p, b) in &files {
             print!(

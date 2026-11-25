@@ -89,6 +89,9 @@ pub enum TxError {
         /// The ceiling.
         ceiling: Rung,
     },
+    /// Automation refused the write (the activity it needs, the current spec).
+    #[error(transparent)]
+    Auto(#[from] crate::auto::AutoError),
     /// The change adds errors that were not there before.
     #[error("the change adds {} error(s); nothing was written", .0.len())]
     Refused(Vec<Leveled>),
@@ -119,6 +122,7 @@ struct Base<'a> {
     access: Access,
     loaded: Loaded,
     before: BTreeMap<PathBuf, Vec<u8>>,
+    auto: crate::auto::TxState,
 }
 
 /// State: loaded, nothing changed yet.
@@ -149,6 +153,8 @@ pub struct Written {
     pub files: Vec<PathBuf>,
     /// The unified diff (always computed; printed under `--dry-run`).
     pub diff: String,
+    /// Warnings and notes for the author, one line each (no human active, a check-in due).
+    pub notes: Vec<String>,
 }
 
 /// Levelled errors of a spec: load diagnostics plus the registry, at deny level.
@@ -193,6 +199,7 @@ impl<'a> Transaction<'a, Opened> {
             return Err(TxError::NewerFormat(v));
         }
         let before = render(&loaded.spec)?;
+        let auto = crate::auto::TxState::open(repo, dir, config)?;
         Ok(Transaction {
             base: Base {
                 dir: dir.to_owned(),
@@ -202,6 +209,7 @@ impl<'a> Transaction<'a, Opened> {
                 access,
                 loaded,
                 before,
+                auto,
             },
             state: Opened,
         })
@@ -212,17 +220,27 @@ impl<'a> Transaction<'a, Opened> {
         &self.base.loaded.spec
     }
 
+    /// Set the time of the write, for the activity log (the clock by default).
+    pub fn at(mut self, now: jiff::Timestamp) -> Self {
+        self.base.auto.at(now);
+        self
+    }
+
     /// Apply a change in memory, then record a write (date, act, mode, author) on everything it touched.
     pub fn apply(
-        self,
+        mut self,
         writer: &Writer,
         change: impl FnOnce(&mut Spec) -> Result<Vec<Touch>, ChangeError>,
     ) -> Result<Transaction<'a, Changed>, TxError> {
         let mut spec = self.base.loaded.spec.clone();
         let touched = change(&mut spec)?;
+        let mut modes = Vec::new();
         for t in touched {
-            record(&mut spec, writer, &t)?;
+            modes.push(record(&mut spec, writer, &t)?);
         }
+        self.base
+            .auto
+            .applied(&self.base.loaded.spec, &modes, &writer.author)?;
         Ok(Transaction {
             base: self.base,
             state: Changed { spec },
@@ -230,31 +248,25 @@ impl<'a> Transaction<'a, Opened> {
     }
 }
 
-fn record(spec: &mut Spec, writer: &Writer, touch: &Touch) -> Result<(), TxError> {
-    let (kind, area, target, act) = match touch {
-        Touch::Item(id, act) => (Some(id.kind()), id.area().cloned(), id.to_string(), *act),
-        Touch::Area(code, act) => (None, Some(code.clone()), format!("area {code}"), *act),
-        Touch::Setup(act) => (None, None, "the spec setup".to_owned(), *act),
+fn record(spec: &mut Spec, writer: &Writer, touch: &Touch) -> Result<Mode, TxError> {
+    let (target, act) = match touch {
+        Touch::Item(id, act) => (id.to_string(), *act),
+        Touch::Area(code, act) => (format!("area {code}"), *act),
+        Touch::Setup(act) => ("the spec setup".to_owned(), *act),
     };
-    let area_setup = area
-        .as_ref()
-        .and_then(|a| spec.areas.get(a))
-        .map(|e| &e.area.autonomy);
-    let resolved = spec.file.autonomy.resolve(kind, area_setup);
-    let mode = writer.mode.clone().unwrap_or(resolved.default);
-    if let Some(rung) = mode.rung()
-        && rung > resolved.ceiling
-    {
+    let limits = crate::auto::ceiling::limits(spec, touch);
+    let mode = limits.mode_of(writer.mode.as_ref());
+    if limits.is_above(&mode) {
         return Err(TxError::AboveCeiling {
             target,
             mode,
-            ceiling: resolved.ceiling,
+            ceiling: limits.resolved.ceiling,
         });
     }
     let rec = WriteRecord {
         date: writer.date,
         act,
-        mode,
+        mode: mode.clone(),
         author: writer.author.clone(),
     };
     let writes = match touch {
@@ -273,7 +285,7 @@ fn record(spec: &mut Spec, writer: &Writer, touch: &Touch) -> Result<(), TxError
         Touch::Setup(_) => &mut spec.file.writes,
     };
     writes.push(rec);
-    Ok(())
+    Ok(mode)
 }
 
 impl<'a> Transaction<'a, Changed> {
@@ -283,7 +295,7 @@ impl<'a> Transaction<'a, Changed> {
     }
 
     /// Run the checks before and after; refuse if the change adds an error (by code and subject).
-    pub fn check(self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
+    pub fn check(mut self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
         let base = &self.base;
         let mut before_diags = base.loaded.diagnostics.clone();
         before_diags.extend(run_checks(&base.loaded.spec, base, today));
@@ -301,6 +313,7 @@ impl<'a> Transaction<'a, Changed> {
             return Err(TxError::Refused(new));
         }
         let after = render(&self.state.spec)?;
+        self.base.auto.checked(&self.state.spec);
         Ok(Transaction {
             base: self.base,
             state: Checked { after },
@@ -358,7 +371,7 @@ impl Transaction<'_, Checked> {
             .iter()
             .map(|(p, _)| self.base.shown.join(p))
             .collect();
-        if let Access::Write(_) = &self.base.access {
+        let notes = if let Access::Write(_) = &self.base.access {
             for (p, bytes) in changes {
                 let path = self.base.dir.join(&p);
                 match bytes {
@@ -366,7 +379,10 @@ impl Transaction<'_, Checked> {
                     None => atomic::remove(&path)?,
                 }
             }
-        }
-        Ok(Written { files, diff })
+            self.base.auto.committed()?
+        } else {
+            self.base.auto.notes()
+        };
+        Ok(Written { files, diff, notes })
     }
 }

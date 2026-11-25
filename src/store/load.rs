@@ -13,6 +13,7 @@ use serde_json::Value;
 use super::layout::{self, AREA_JSON, AREAS_DIR, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON};
 use super::save::{RetiredFile, render};
 use crate::diag::{Code, Diagnostic, Subject};
+use crate::model::activity::{ACTIVITY_LOG, Activity, ActivityLog, LogError};
 use crate::model::grade::likelihoods_below_high;
 use crate::model::id::{AreaCode, AreaId, ItemId, Number, ReportId, SpecId};
 use crate::model::link::{group_links_without_grade, parents_without_reason};
@@ -322,6 +323,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         spec.dictionary = d;
     }
     spec.findings = r.text(Path::new(FINDINGS_MD), Subject::Spec)?;
+    spec.activity = activity_log(&mut r)?;
 
     spec_kind(
         &mut r,
@@ -407,6 +409,29 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         unloaded: r.unloaded,
         newer_minor,
     })))
+}
+
+/// The activity log: absent is empty; a line that does not read makes the whole log malformed.
+fn activity_log(r: &mut Reader<'_>) -> Result<Activity, LoadError> {
+    let rel = Path::new(ACTIVITY_LOG);
+    let subject = Subject::File(r.shown(rel));
+    let Some(text) = r.text(rel, subject.clone())? else {
+        return Ok(if r.unloaded.contains(rel) {
+            Activity::Malformed(LogError {
+                line: 0,
+                message: "not UTF-8".to_owned(),
+            })
+        } else {
+            Activity::default()
+        });
+    };
+    Ok(match ActivityLog::parse(&text) {
+        Ok(log) => Activity::Read(log),
+        Err(e) => {
+            r.malformed(rel, subject, e.to_string());
+            Activity::Malformed(e)
+        }
+    })
 }
 
 /// The format version `spec.json` names, read before anything else in it.

@@ -1,5 +1,6 @@
 //! The item model: one type per kind, ids, the lifecycle, grades, links and points.
 
+pub mod activity;
 pub mod checks;
 pub mod dictionary;
 pub mod grade;

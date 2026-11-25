@@ -62,15 +62,3 @@ pub struct LintTextArgs {}
 /// Arguments of `guide` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct GuideArgs {}
-
-/// Arguments of `active` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct ActiveArgs {}
-
-/// Arguments of `stats` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct StatsArgs {}
-
-/// Arguments of `checkin` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct CheckinArgs {}

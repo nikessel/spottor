@@ -46,6 +46,13 @@ pub fn print_diagnostics(
     Ok(out.tally)
 }
 
+/// Print a write's warnings and notes for the author, on standard error.
+pub fn print_notes(notes: &[String]) {
+    for n in notes {
+        eprintln!("{n}");
+    }
+}
+
 /// Print the errors a refused write would have added.
 pub fn print_refusal(new: &[Leveled], format: OutputFormat) {
     let f = match format {

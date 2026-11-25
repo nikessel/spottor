@@ -137,8 +137,12 @@ codes! {
     DecisionWithoutRejected = ("M011", "decision-without-rejected-option", Warn, Free, [Model]);
     /// A one-way requirement that cites no accepted decision.
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
-    /// A write above the ceiling of its kind and area.
-    AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
+    /// An item last written above the ceiling in force now (a ceiling lowered later), not reviewed since.
+    AboveCeiling = ("A001", "above-ceiling", Warn, Free, [Auto]);
+    /// Two periods of one human in the activity log overlap.
+    OverlappingPeriods = ("A002", "overlapping-periods", Warn, Free, [Auto]);
+    /// The `[activity]` configuration does not read.
+    ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);
 }
 
 impl fmt::Display for Code {

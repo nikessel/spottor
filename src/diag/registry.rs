@@ -44,6 +44,7 @@ impl Registry {
     pub fn standard() -> Registry {
         let mut r = Registry::new();
         crate::model::checks::register(&mut r);
+        crate::auto::register(&mut r);
         r
     }
 

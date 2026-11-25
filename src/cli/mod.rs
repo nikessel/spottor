@@ -94,11 +94,11 @@ pub enum Command {
     /// Print a guide.
     Guide(stubs::GuideArgs),
     /// Toggle activity tracking.
-    Active(stubs::ActiveArgs),
+    Active(active::ActiveArgs),
     /// Totals of modes, causes and time.
-    Stats(stubs::StatsArgs),
+    Stats(stats::StatsArgs),
     /// Record a check-in.
-    Checkin(stubs::CheckinArgs),
+    Checkin(checkin::CheckinArgs),
 }
 
 /// Why a command could not run (exit code 2).
@@ -131,6 +131,9 @@ pub enum CliError {
     /// The command is not built yet.
     #[error("`spottor {0}` is not built yet")]
     NotBuilt(&'static str),
+    /// An automation step stopped.
+    #[error(transparent)]
+    Auto(#[from] crate::auto::AutoError),
     /// Output could not be written.
     #[error("cannot write output: {0}")]
     Output(#[from] std::io::Error),
@@ -158,9 +161,9 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Render(_) => stubs::not_built("render"),
         Command::LintText(_) => stubs::not_built("lint-text"),
         Command::Guide(_) => stubs::not_built("guide"),
-        Command::Active(_) => stubs::not_built("active"),
-        Command::Stats(_) => stubs::not_built("stats"),
-        Command::Checkin(_) => stubs::not_built("checkin"),
+        Command::Active(a) => active::run(&env, a),
+        Command::Stats(a) => stats::run(&env, a),
+        Command::Checkin(a) => checkin::run(&env, a),
     }
 }
 
