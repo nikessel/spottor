@@ -317,3 +317,25 @@ fn a_lint_level_from_the_configuration_applies() {
     assert_eq!(o.status.code(), Some(0));
     assert!(!text(&o).contains("S005"), "{}", text(&o));
 }
+
+#[test]
+fn a_flag_the_kind_does_not_have_is_refused_before_anything_runs() {
+    let d = repo();
+    init(d.path());
+    let o = spottor(
+        d.path(),
+        &[
+            "new",
+            "group",
+            "--title",
+            "Author",
+            "--description",
+            "The author.",
+            "--lock-in",
+            "cheap",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("--lock-in"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups").exists());
+}
