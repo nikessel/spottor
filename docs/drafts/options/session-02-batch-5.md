@@ -91,3 +91,35 @@ C catches a retired target but not one that stays proposed for good.
 command, which is the fuss nikessel wants to avoid. Linking what it became shows where an idea
 went. B is what this project does now, and the ids, links and statuses are kept by hand. C is a
 second storage rule for one kind.
+
+## Answers (2026-11-25)
+
+- **Q1 (which IPCC measure):** both. Confidence and likelihood are different, and both are kept as
+  central types reused wherever something is graded: needs, research, and possibly spikes (how
+  confident are we that the spike tested the right thing, and how likely is it that its results
+  are right, since the spike may have had a bug). The definitions of both IPCC measures are
+  written down, made types, and explained in the `guide` command so an agent knows how to use
+  them. **Recommendation C changes:** the answer is both measures on a need, and on more than
+  needs. Where the measures sit is a data-modelling question, asked in batch 6, together with one
+  point in the answer that goes against the IPCC guidance (the agent's flag, F4).
+- **Q2 (user groups):** two groups. The confidence, and the likelihood with it, goes on the link
+  from a need to a group: one need can be high confidence and high likelihood for the author, and
+  low on both for open-source users. **Recommendation B, unchanged.**
+- **Q3 (what can be deferred):** not answered; asked again in batch 6.
+- **Q4 (what a deferral holds):** an event is enough, with no time. But the event must eventually
+  fire. Events may form a chain (one waits on the next), with no cycles, and the chain must end in
+  a backstop: something that is sure to bring it back, such as a deadline for writing a report or
+  for deciding not to write it. Deciding not to is an explicit decision that fires the event, and
+  then everything that waited on it needs a decision. What must not happen: a deferral waits on a
+  report, nothing says the report must be written, and it sits there for good. **Recommendation B
+  changes:** the agent agrees with the answer. One deadline at the end of a chain backs every
+  deferral that waits on it, where B puts a time on each deferral.
+- **Q5 (findings and ideas):** an item kind. It is not hidden but deleted outright, with git as the
+  record. Findings share a file: maybe one per area and one for the spec. **Recommendation A
+  changes:** the answer is A's kind, deleted instead of retired, stored as C. Storage goes to
+  session 10. What deletion means for ids is asked in batch 6.
+- **Aside, on one area naming another's word (F38):** as an engineer on one part would, the area
+  names the other's word in a way that tells them apart, such as "Postgres commit", and may rename
+  its own to "git commit", so the vocabulary is clear about both. Ideally one word has one meaning
+  in the spec. Where it cannot, a word might have a base meaning and refinements for its contexts,
+  and that may belong in the type system. For session 3.

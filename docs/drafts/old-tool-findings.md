@@ -789,6 +789,11 @@ confidence word; which one a need carries is asked in batch 5. A need's confiden
 review at an event where one can settle it, and at a time only as a last resort; the author may
 plan the event, such as a report to be written (F36, F40).
 
+**Batch 5 (2026-11-25):** both IPCC measures, confidence and likelihood, become types reused
+wherever something is graded (needs, research, possibly spikes), with their definitions written
+down and explained in `guide`. A need's grades sit on its link to each user group (F39). Where
+else the measures sit, and whether a likelihood may be left out, are asked in batch 6.
+
 ## F35. Robustness: git's bar, weighed by risk
 
 **Raised by:** nikessel, 2026-11-24 (batch 10).
@@ -896,6 +901,12 @@ Postgres part, and both defined "commit". For session 3: if an area reads only i
 the spec's, a word defined only in an area it depends on cannot be used in its statements unless
 it defines the word too, or the word moves to the spec.
 
+**Naming the other area's word (nikessel, 2026-11-25, batch 5):** as an engineer working on one
+part would, the area names the other area's word so the two are told apart, such as "Postgres
+commit", and may rename its own to "git commit", so the vocabulary is clear about both. Ideally a
+word has one meaning in the spec. Where it cannot, a word might have a base meaning and
+refinements for its contexts, possibly held in the type system. For session 3.
+
 ## F39. A need's confidence is judged against a stated user base
 
 **Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
@@ -909,6 +920,10 @@ defines its user base, and each need's confidence is judged against it.
 more groups. For now the spec names the author's use as an internal design tool, and anyone using
 spottor as an open-source tool, without being specific about who. Whether that is one group or
 two, and whether the confidence is held per need or per link to a group, are asked in batch 5.
+
+**Batch 5 (2026-11-25):** two groups: the author, using spottor as an internal design tool, and
+anyone using it as an open-source tool. A need's confidence and likelihood sit on its link to each
+group.
 
 ## F40. Deferral, brought back by an event
 
@@ -935,6 +950,12 @@ are asked in session 2 batch 5. The events that can bring a deferral back go to 
 due and waiting items. Whether code may start before this project's whole spec is reviewed (plan,
 phase 2) is asked in batch 5.
 
+**Batch 5 (2026-11-25):** a deferral may hold an event alone, with no time. Events may form a
+chain with no cycles, and every chain must end in a backstop that is sure to fire, such as a
+deadline for writing a report or for deciding not to. Deciding not to fires the event too, and
+everything that waited on it then needs a decision. What can end a chain, and what can be deferred
+(not answered in batch 5), are asked in batch 6.
+
 ## F41. A place for loose findings and ideas
 
 **Raised by:** nikessel, 2026-11-25 (session 2, batch 4).
@@ -944,5 +965,6 @@ spec, gets researched, or is dropped, needs a place. It is written down so a rec
 can be removed without much fuss. This list of findings is an example of it, kept outside the spec
 since 0.6.0 has no such kind.
 
-**Status:** open; whether it is a kind, its statuses and where it is stored are asked in session 2
-batch 5.
+**Status:** ruled in session 2 (batch 5). A finding is an item kind. It is deleted outright when
+done with, not hidden, and git is the record. Findings share a file, maybe one per area and one for
+the spec (storage: session 10). What deletion means for its id is asked in batch 6.
