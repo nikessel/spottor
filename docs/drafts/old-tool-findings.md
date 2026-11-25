@@ -810,6 +810,9 @@ and "a grade rises to a level" is an event an item may wait on (F40).
 A grade counts as lowered when either measure falls, a likelihood set to none included: better a
 few false positives than a missed review. How a wait on a rising grade is kept from being
 forgotten is asked in batch 7 (Q6, Q7).
+Ruled the same day: an item resting on weak grounds waits on their rise or gives a reason why not,
+refused or warned about by configuration (F42); every grade has a review point ending in a time,
+and a review also asks whether the item is still worth keeping.
 
 ## F35. Robustness: git's bar, weighed by risk
 
@@ -1008,3 +1011,38 @@ deleted at will; a temporary id may be shown to find one, and may be given out a
 cited by id over weeks has outgrown a finding and becomes a question or a decision. This list is
 such a case: its F-numbers are cited in commits, and its entries map to questions and decisions
 in the new tool, not to findings.
+
+## F42. One configuration for how strict each check is
+
+**Raised by:** nikessel, 2026-11-25 (session 2, batch 7).
+
+**Wanted:** several rules now end in "refused or warned about, by configuration": a chain of
+events with no backstop (F40), an item on weak grounds that neither waits on their rise nor says
+why (F34). These are one kind of setting, so they share one scheme: something like warn-on and
+deny-on lists, with presets of what is refused and what is warned about, perhaps grouped by event
+or by kind. Which kinds a check applies to is configured too, with a default.
+
+**What the old tool has today:** each diagnostic has a fixed severity (E, W or H codes), and
+`check --deny-warnings` raises every warning to an error at once. There is no per-check level and
+no preset. For comparison: rustc and clippy set allow, warn or deny per lint and per lint group
+(such as `clippy::pedantic`); ESLint sets off, warn or error per rule and shares presets through
+`extends`.
+
+**Status:** open; for session 11 (diagnostic codes and their format), with the defaults.
+
+## F43. Churn is cheaper when an agent runs the tool
+
+**Raised by:** nikessel, 2026-11-25 (session 2, batch 7).
+
+**Wanted:** when weighing correctness against churn (reviews, waits, reasons to give), remember
+that an agent running spottor absorbs much of the churn. spottor can accept more than a tool tuned
+on human habits would, and the agent's own sense of what is too much comes from human data. So
+defaults lean to the strict side: a few false positives over one missed review (batch 7 Q5).
+
+**A fact to weigh (agent, F4):** what an agent can absorb depends on the mode. At
+`options:human_first`, as every item of this spec is, a review that needs a judgment (is this
+need still this likely for these users? does this decision still stand?) is the human's, and its
+churn lands on the human. The agent absorbs the mechanical part: finding what is due, gathering
+the facts, rewording.
+
+**Status:** open; a principle for the defaults (session 11) and the guides.

@@ -160,3 +160,18 @@ this spec, all under low needs, for a wait or a reason. A forgets the one case t
 backstop the wait above relies on. A virtually certain claim gets a long interval from its author,
 which costs little. B leaves a high grade that turned wrong unseen; C is the forgetting F40 rules
 out.
+
+## Answers to Q6 and Q7 (2026-11-25)
+
+- **Q6 (a check on waits):** spottor enforces it: an item resting on weak grounds either waits on
+  them rising or gives an explicit reason why not. Whether it is refused or warned about is
+  configuration, and so is which kinds it applies to, with a default. The configuration is one
+  scheme for all such checks: something like warn-on and deny-on lists, with presets of what is
+  refused or warned about, perhaps grouped by event or kind (F42). On the balance of correctness
+  and churn: an agent running the tool absorbs much of the churn, so spottor can accept more than
+  tools tuned on human habits would (F43). **Recommendation C changes:** the check is the same,
+  but its reach is configured, not fixed to decisions; the default is left to session 11.
+- **Q7 (a review point for every grade):** yes, a backstop for everything. Even a report or spike
+  of high confidence and high likelihood goes stale and too old to keep in time. A review is not
+  only for changing an item: it asks whether it is still relevant, and if not it is removed. So
+  reviews also maintain the spec. **Recommendation A, unchanged,** with nikessel's wider reason.
