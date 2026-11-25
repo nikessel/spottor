@@ -88,3 +88,7 @@ lot over time. The agent is to weigh both.
 | --- | --- | --- | --- |
 | `MODEL` | Item model | the kinds and links as types, waits and events included; the one lifecycle; the grade types, with a likelihood only at high confidence and above; which statements carry a grade; user groups, reports, spikes, findings | none |
 | `REVIEW` | Review | what brings an item back: a changed revision, a fallen grade, an event firing; chains and backstops; due; the check that an item on weak grounds waits or says why not | `MODEL` |
+
+**On the words (nikessel, 2026-11-25):** the words of both areas are spec words until one needs a
+second definition; an area holds a word only where it is ambiguous (F38). So the split into
+`MODEL` and `REVIEW` rests on types against logic and on the code, not on vocabulary.

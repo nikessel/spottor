@@ -931,6 +931,13 @@ refinements for its contexts, possibly held in the type system. For session 3.
 commit" exists, bare "commit" may not stand for git's commit; it is renamed "git commit". If one
 word needs qualifying, both are qualified.
 
+**Spec words by default (nikessel, 2026-11-25, batch 9):** a word goes in the spec's vocabulary
+unless it needs more than one definition. An area defines a word of its own only where the word is
+ambiguous across areas, and the guidance says so. "Confidence", "likelihood", "due", "fires",
+"backstop" and "falls" are spec words until one of them needs a second meaning. 0.6.0's rule leans
+the other way: a term goes in the area whose meaning it is, and in the spec only when it means the
+same in every area.
+
 ## F39. A need's confidence is judged against a stated user base
 
 **Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
