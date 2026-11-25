@@ -1123,6 +1123,9 @@ large part of the human-led day.
   spottor only toggles and logs.
 - The log is in git somehow, but designed so that it does not grow as one file appended to on
   every commit.
+- Tracking is best effort. People forget, this project's author and other users alike, and that
+  is fine: they get a worse estimate. spottor gives what help it can, such as refusing writes at a
+  mode other than autonomous while no one is active.
 
 **A fact on growth (agent, 2026-11-25):** a test repository with one JSON-lines file appended
 once per commit, 1000 commits, reached 68 KB of file and 12.2 MiB of loose objects, since each
