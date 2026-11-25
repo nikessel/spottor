@@ -1,10 +1,41 @@
 {
   "title": "It is fast enough to run on every edit",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL finish soon enough that an author runs it on every edit, push and hook.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL finish soon enough that an author runs it on every edit, push and hook.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "spottor": "582a21b00904"
   }
 }

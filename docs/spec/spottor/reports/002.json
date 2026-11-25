@@ -1,0 +1,30 @@
+{
+  "title": "Briefing 1b: the subject of a requirement",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "briefing-01b-subjects.md",
+  "grade": {
+    "confidence": "high",
+    "review": {
+      "date": "2027-01-25"
+    }
+  },
+  "content": "9dc24d300e56"
+}

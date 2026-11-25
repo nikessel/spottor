@@ -1,15 +1,47 @@
 {
   "title": "The spec and the content it governs stay in step",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "rationale": [
     "Both halves are one aim: reports match what actually changed. A report that fires when nothing changed gets acknowledged unread, and then a real change slips through.",
     "Two needs, merged on 2026-11-24.",
     "This need finds drift through content. The need that brings claims back for review finds it through events in the spec and through time, for what no content can show."
   ],
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "content": "89683d3d6729",
+    "govern": "396801383ff8",
+    "spottor": "582a21b00904"
   }
 }

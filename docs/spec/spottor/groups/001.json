@@ -1,0 +1,24 @@
+{
+  "title": "The author",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "description": "The author of a spec, who designs software with spottor."
+}

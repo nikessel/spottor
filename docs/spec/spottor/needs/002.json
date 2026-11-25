@@ -1,10 +1,42 @@
 {
   "title": "The human decides how far the agent goes",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let the human set how much of the spec and the code the agent decides.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let the human set how much of the spec and the code the agent decides.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "code": "7d80752e37b1",
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

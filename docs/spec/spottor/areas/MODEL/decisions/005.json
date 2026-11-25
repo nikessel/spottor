@@ -1,11 +1,36 @@
 {
   "title": "Why an item retired",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "A retired item records why, as one of a typed list of causes, or as free text where none fits.",
   "chosen": {
     "key": "typed-text",
@@ -18,8 +43,16 @@
       "because": "An uncommon cause is then forced into a wrong one."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 1, round 1."

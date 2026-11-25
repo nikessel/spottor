@@ -1,11 +1,36 @@
 {
   "title": "A reason for each extra parent",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "The first parent link needs no reason, and each later parent link holds its own reason, in its type.",
   "chosen": {
     "key": "typed",
@@ -18,8 +43,19 @@
       "because": "An extra parent can then be written with no reason."
     }
   },
-  "evidence": {
-    "research-02-parents.md": "63ae3b8a61cd"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-004": {
+        "revision": "9016730c3b58",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "parent": "edad0e5c4482"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 2. The command that adds an extra parent takes the reason with it, and a file without one does not load. The rendered spec lists each requirement with several parents and their reasons."

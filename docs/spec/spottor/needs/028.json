@@ -1,9 +1,40 @@
 {
   "title": "Existing content can be specified",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author write a spec for content that already exists.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let an author write a spec for content that already exists.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "content": "89683d3d6729",
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

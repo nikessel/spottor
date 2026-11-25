@@ -1,11 +1,36 @@
 {
   "title": "Low risk for now",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "The item model and review stay at low risk until users show uses of spottor where a bug costs more.",
   "chosen": {
     "key": "low",
@@ -22,13 +47,23 @@
       "because": "With no users yet, a bug costs rework and no data, and the risk rises as users come."
     }
   },
-  "assumes": {
-    "MODEL-A001": "4113b5f8727a"
+  "lock_in": "cheap",
+  "grounds": {
+    "assumptions": {
+      "MODEL-A001": {
+        "revision": "8815d817aba5",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "review": "3e863906c400",
+      "spottor": "582a21b00904"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be reviewed on 2026-12-25. The risk of a tool for specs grows with how far its users depend on it and with the risk of the specs they write: high for the firmware of an aircraft, low for a personal app or this spec."
-  ],
-  "allow": {
-    "O03": "It sets the risk of two areas for now, which their area files carry, so no requirement carries it."
-  }
+  ]
 }

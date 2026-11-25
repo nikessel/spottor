@@ -1,13 +1,43 @@
 {
   "title": "No compatibility on disk before the first release",
-  "status": "active",
-  "statement": "The spec has no need for the tool to read spec files that an earlier build wrote, before the tool is first published.",
-  "inference": "A builder keeps the tool able to read the spec files of each earlier build, and writes code that moves them to the new format.",
-  "because": "Before the first release, only this repository holds spec files, and they can be written again by each new build.",
-  "recheck": {
-    "every": {
-      "every": "6mo",
-      "next": "2027-05-24"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
     }
+  },
+  "rationale": [
+    "Before the first release, only this repository holds spec files, and they can be written again by each new build."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-05-24"
+      },
+      "reason": "The non-goal is checked again every six months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The spec has no need for spottor to read spec files that an earlier build wrote, before spottor is first published.",
+  "guards": [
+    "A builder keeps spottor able to read the spec files of each earlier build, and writes code that moves them to the new format."
+  ],
+  "terms": {
+    "spec": "c0a877ad4843",
+    "spec file": "fc2de8caafd1",
+    "spottor": "582a21b00904"
   }
 }

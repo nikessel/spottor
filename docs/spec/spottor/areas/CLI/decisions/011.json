@@ -1,11 +1,38 @@
 {
   "title": "Comparing against a base commit",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "A check against a base commit reports only the errors that are new, matched by their code and their item.",
   "chosen": {
     "key": "new",
@@ -18,13 +45,32 @@
       "because": "Old errors would hide the new ones."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "CLI-A009": "0ea315fea341"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "base commit": "ae939517ec45",
+      "code": "7d80752e37b1"
+    }
   },
   "context": [
     "F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-05."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
 }

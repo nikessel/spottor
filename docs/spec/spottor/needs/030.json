@@ -1,13 +1,44 @@
 {
   "title": "A run cut short never breaks a spec",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL NOT leave a spec file broken or in part when a run stops before it finishes.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "rationale": [
     "nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middle of a write. The bar is what git does; the dimension on runs cut short (DIM-001) says how, and where it does less."
   ],
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL NOT leave a spec file broken or in part when a run stops before it finishes.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spec file": "fc2de8caafd1",
+    "spottor": "582a21b00904"
   }
 }

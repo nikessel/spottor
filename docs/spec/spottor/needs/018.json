@@ -1,10 +1,38 @@
 {
   "title": "A citation stays correct",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL keep each citation of an item leading to what it meant when it was made.",
-  "allow": {
-    "L20": "@actor-unknown",
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL keep each citation of an item leading to what it meant when it was made.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "citation": "9fedb82a3764",
+    "spottor": "582a21b00904"
   }
 }

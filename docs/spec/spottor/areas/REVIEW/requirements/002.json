@@ -2,50 +2,69 @@
   "title": "A fallen grade is due",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
-        }
-      }
-    }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-008",
-        "revision": "50041340fae2"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "WHEN the grade of an item falls, the tool SHALL make each item that cites it due for review.",
-  "enforced_by": [
-    {
-      "test": {
-        "why_not_construction": "Grades change in spec files between runs, which the compiler cannot see."
-      }
-    }
-  ],
-  "decisions": {
-    "REVIEW-D004": "b41abc78c3d1"
-  },
-  "terms": {
-    "cite": "7c251bce7fe2",
-    "due": "baf744e4af19",
-    "grade": "9cfa0d074d0b",
-    "review": "e8730de9493a",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+      "since": "2026-11-25"
     }
   },
   "rationale": [
     "A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at."
-  ]
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d4e459284a5e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "Grades change in spec files between runs, which the compiler cannot see."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "REVIEW-D004": {
+        "revision": "bc1462888819"
+      }
+    },
+    "terms": {
+      "cite": "cf6ddc4bdf42",
+      "due": "94e0121abe21",
+      "grade": "b68966bb5767",
+      "review": "3e863906c400",
+      "spottor": "582a21b00904"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
 }

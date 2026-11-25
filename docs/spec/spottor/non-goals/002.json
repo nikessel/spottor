@@ -1,13 +1,42 @@
 {
   "title": "No network access",
-  "status": "active",
-  "statement": "The spec has no need for the tool to reach the network, for links, updates or anything else.",
-  "inference": "A builder lets the tool check links, look for updates or fetch data over the network.",
-  "because": "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted.",
-  "recheck": {
-    "every": {
-      "every": "6mo",
-      "next": "2027-05-24"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
     }
+  },
+  "rationale": [
+    "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-05-24"
+      },
+      "reason": "The non-goal is checked again every six months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The spec has no need for spottor to reach the network, for links, updates or anything else.",
+  "guards": [
+    "A builder lets spottor check links, look for updates or fetch data over the network."
+  ],
+  "terms": {
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

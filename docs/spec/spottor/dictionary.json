@@ -20,6 +20,27 @@
     "definition": "To reword an item or add to it, with no change to what it is for and no new id.",
     "status": "approved"
   },
+  "anchor": {
+    "kind": {
+      "verb": {
+        "third": "anchors",
+        "past": "anchored",
+        "past_participle": "anchored",
+        "gerund": "anchoring"
+      }
+    },
+    "definition": "To tie a requirement to an item in the code.",
+    "status": "approved"
+  },
+  "author": {
+    "kind": {
+      "noun": {
+        "plural": "authors"
+      }
+    },
+    "definition": "The person who adds and changes the items of a spec.",
+    "status": "approved"
+  },
   "backstop": {
     "kind": {
       "noun": {
@@ -45,6 +66,15 @@
       }
     },
     "definition": "The object in which git holds the content of one file, named by its hash.",
+    "status": "approved"
+  },
+  "builder": {
+    "kind": {
+      "noun": {
+        "plural": "builders"
+      }
+    },
+    "definition": "The person or the program that makes the code for a spec.",
     "status": "approved"
   },
   "canonical form": {
@@ -74,6 +104,43 @@
     "definition": "A session in which the human says from memory what was built and why, and the agent gives the facts but not the answers.",
     "status": "approved"
   },
+  "citation": {
+    "kind": {
+      "noun": {
+        "plural": "citations"
+      }
+    },
+    "definition": "The id of an item that another item cites, with the revision that a review saw.",
+    "status": "approved"
+  },
+  "cite": {
+    "kind": {
+      "verb": {
+        "third": "cites",
+        "past": "cited",
+        "past_participle": "cited",
+        "gerund": "citing"
+      }
+    },
+    "definition": "To name an item by its id.",
+    "status": "approved"
+  },
+  "claim": {
+    "kind": {
+      "noun": {
+        "plural": "claims"
+      }
+    },
+    "definition": "An assumption or a non-goal: a statement about the world that can stop being true.",
+    "status": "approved"
+  },
+  "code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Every file of the repository that is not in a spec.",
+    "status": "approved"
+  },
   "concurrent run": {
     "kind": {
       "noun": {
@@ -88,6 +155,15 @@
       "noun": {}
     },
     "definition": "The IPCC measure of how strong the evidence for a statement is, and how much its sources agree on it: very low, low, medium, high or very high.",
+    "status": "approved"
+  },
+  "construction": {
+    "kind": {
+      "noun": {
+        "plural": "constructions"
+      }
+    },
+    "definition": "The class of enforcer that makes the wrong code impossible, such as a type.",
     "status": "approved"
   },
   "content": {
@@ -179,6 +255,38 @@
     "definition": "One finding of a check, with a code, a level, a message and the item or file it is about.",
     "status": "approved"
   },
+  "dictionary": {
+    "kind": {
+      "noun": {
+        "plural": "dictionaries"
+      }
+    },
+    "definition": "The words of one spec, each with its one meaning.",
+    "status": "approved"
+  },
+  "drift": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "A change to anchored code or to its requirement after the last review.",
+    "status": "approved"
+  },
+  "due": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: brought back for review, because a citation changed, a grade fell, or a review point or an event came.",
+    "status": "approved"
+  },
+  "enforcer": {
+    "kind": {
+      "noun": {
+        "plural": "enforcers"
+      }
+    },
+    "definition": "What holds a requirement true, in one of four classes.",
+    "status": "approved"
+  },
   "event": {
     "kind": {
       "noun": {
@@ -214,6 +322,40 @@
     "definition": "How sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, an optional IPCC likelihood.",
     "status": "approved"
   },
+  "grounds": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "The reports, assumptions and decisions that an item rests on.",
+    "status": "approved"
+  },
+  "guard": {
+    "kind": {
+      "noun": {
+        "plural": "guards"
+      }
+    },
+    "definition": "A sentence of a non-goal that names something a builder would likely add unasked, which the non-goal blocks.",
+    "status": "approved"
+  },
+  "id": {
+    "kind": {
+      "noun": {
+        "plural": "ids"
+      }
+    },
+    "definition": "The name of an item in a spec.",
+    "status": "approved"
+  },
+  "kind": {
+    "kind": {
+      "noun": {
+        "plural": "kinds"
+      }
+    },
+    "definition": "One sort of item, such as a need, a non-goal or a requirement.",
+    "status": "approved"
+  },
   "lifecycle": {
     "kind": {
       "noun": {
@@ -230,6 +372,13 @@
       }
     },
     "definition": "How a diagnostic counts in a run: allow, warning or deny.",
+    "status": "approved"
+  },
+  "live": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: not retired.",
     "status": "approved"
   },
   "lone run": {
@@ -268,6 +417,18 @@
     "definition": "The file at the root of a Rust package that names the package and what it depends on.",
     "status": "approved"
   },
+  "measure": {
+    "kind": {
+      "verb": {
+        "third": "measures",
+        "past": "measured",
+        "past_participle": "measured",
+        "gerund": "measuring"
+      }
+    },
+    "definition": "To get a number from a record, by a method that anyone can run again.",
+    "status": "approved"
+  },
   "mode": {
     "kind": {
       "noun": {
@@ -284,6 +445,22 @@
       }
     },
     "definition": "An event that an author declares and fires by hand, with how the author knows of it and a backstop.",
+    "status": "approved"
+  },
+  "one-way": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: not possible to undo once data depends on it.",
+    "status": "approved"
+  },
+  "parent": {
+    "kind": {
+      "noun": {
+        "plural": "parents"
+      }
+    },
+    "definition": "The need or the requirement that a requirement makes more exact.",
     "status": "approved"
   },
   "parser": {
@@ -309,6 +486,36 @@
       "noun": {}
     },
     "definition": "The Rust crate for graphs that the code uses to hold items and their links.",
+    "status": "approved"
+  },
+  "rest": {
+    "kind": {
+      "verb": {
+        "third": "rests",
+        "past": "rested",
+        "past_participle": "rested",
+        "gerund": "resting"
+      }
+    },
+    "definition": "To cite an item as grounds.",
+    "status": "approved"
+  },
+  "review": {
+    "kind": {
+      "noun": {
+        "plural": "reviews"
+      }
+    },
+    "definition": "A check by a person that an item, or the code under it, still holds.",
+    "status": "approved"
+  },
+  "revision": {
+    "kind": {
+      "noun": {
+        "plural": "revisions"
+      }
+    },
+    "definition": "A hash of the text of an item that changes when its meaning can change.",
     "status": "approved"
   },
   "rung": {
@@ -341,6 +548,15 @@
     "definition": "To defer a review that is due, which the tool records as a deferral.",
     "status": "approved"
   },
+  "spec": {
+    "kind": {
+      "noun": {
+        "plural": "specs"
+      }
+    },
+    "definition": "The needs and requirements of one product, in one directory.",
+    "status": "approved"
+  },
   "spec file": {
     "kind": {
       "noun": {
@@ -355,6 +571,15 @@
     "definition": "The program that this spec is about, written to take the place of toulmin.",
     "status": "approved"
   },
+  "statement": {
+    "kind": {
+      "noun": {
+        "plural": "statements"
+      }
+    },
+    "definition": "The one sentence of an item that says what it asks for, what it does, or what it holds true.",
+    "status": "approved"
+  },
   "status": {
     "kind": {
       "noun": {
@@ -362,6 +587,24 @@
       }
     },
     "definition": "The state of an item in its lifecycle.",
+    "status": "approved"
+  },
+  "term": {
+    "kind": {
+      "noun": {
+        "plural": "terms"
+      }
+    },
+    "definition": "A word with one meaning that a dictionary gives.",
+    "status": "approved"
+  },
+  "test": {
+    "kind": {
+      "noun": {
+        "plural": "tests"
+      }
+    },
+    "definition": "The class of enforcer that runs the code and compares the result with the requirement.",
     "status": "approved"
   },
   "timeout": {
@@ -375,7 +618,7 @@
   },
   "tool": {
     "kind": {
-      "system": {
+      "noun": {
         "plural": "tools"
       }
     },
@@ -394,6 +637,15 @@
       }
     },
     "definition": "A markdown file that the tool writes from a spec for a person to read.",
+    "status": "approved"
+  },
+  "vocabulary": {
+    "kind": {
+      "noun": {
+        "plural": "vocabularies"
+      }
+    },
+    "definition": "The plain words that every spec shares.",
     "status": "approved"
   },
   "well-formed file": {

@@ -1,11 +1,38 @@
 {
   "title": "Risk is nested",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.",
   "chosen": {
     "key": "binding",
@@ -18,13 +45,33 @@
       "because": "A check is either right or wrong, at any risk."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "AUTO-A007": "d096ff9cbe91"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "ceiling": "7fec1e26ff70",
+      "criticality": "1ed56b1d5317",
+      "spec": "c0a877ad4843"
+    }
   },
   "context": [
     "The agent is least sure whether the criticality of the spec should change anything by itself. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-05."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "low",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
+  }
 }

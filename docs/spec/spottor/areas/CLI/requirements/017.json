@@ -2,42 +2,65 @@
   "title": "A subcommand for each kind",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-016",
-        "revision": "fcd46c7bb94b"
-      }
+  ],
+  "statement": "spottor SHALL refuse a flag that the kind of the new item does not have, before the command runs.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "a43d7986195c"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "cheap",
-  "statement": "The tool SHALL refuse a flag that the kind of the new item does not have, before the command runs.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
       }
     }
   ],
-  "decisions": {
-    "CLI-D005": "3efeb223130f"
-  },
-  "terms": {
-    "kind": "ab3fcd8d2f2e",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "CLI-D005": {
+        "revision": "c59ab640fd06"
+      }
+    },
+    "terms": {
+      "kind": "63a114716af3",
+      "spottor": "582a21b00904"
     }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
   }
 }

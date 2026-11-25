@@ -1,0 +1,3 @@
+# spottor's configuration. Written by the converter from toulmin.toml.
+[spec]
+vocabulary = "docs/spec/words.json"

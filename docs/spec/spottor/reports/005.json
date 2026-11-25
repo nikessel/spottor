@@ -1,0 +1,30 @@
+{
+  "title": "Research: measuring time, focus and churn",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "research-02-time.md",
+  "grade": {
+    "confidence": "medium",
+    "review": {
+      "date": "2027-01-25"
+    }
+  },
+  "content": "993d5d36d847"
+}

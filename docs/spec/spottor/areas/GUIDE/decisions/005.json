@@ -1,11 +1,38 @@
 {
   "title": "How much to ask at once is guidance",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "How many questions to ask at once is guidance with things to weigh, which the human overrides.",
   "chosen": {
     "key": "guidance",
@@ -18,13 +45,29 @@
       "because": "No one number fits a person on each day."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "GUIDE-A005": "55174c22348b"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    }
   },
   "context": [
     "F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

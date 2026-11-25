@@ -1,11 +1,36 @@
 {
   "title": "Citing across areas",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "An item can cite an item of another area only when its own area can depend on that area.",
   "chosen": {
     "key": "declared",
@@ -18,8 +43,19 @@
       "because": "The areas an area can depend on then say nothing."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "cite": "cf6ddc4bdf42"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 4."

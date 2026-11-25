@@ -1,9 +1,37 @@
 {
   "title": "It fits any repository's layout",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL fit the layout of any repository, large ones included.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL fit the layout of any repository, large ones included.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spottor": "582a21b00904"
   }
 }

@@ -1,11 +1,36 @@
 {
   "title": "Every grade has a review point",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "Every grade comes back for review at a point, and the chain of that point ends at a date.",
   "chosen": {
     "key": "every",
@@ -18,8 +43,20 @@
       "because": "A high grade that turned wrong then goes unseen."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "review": "3e863906c400"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 7."

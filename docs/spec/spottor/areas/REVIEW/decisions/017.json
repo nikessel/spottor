@@ -1,11 +1,38 @@
 {
   "title": "What a deferral records",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "A deferral records its point, a reason of one sentence, and the mode and author of its write.",
   "chosen": {
     "key": "full",
@@ -18,13 +45,34 @@
       "because": "Nobody could later tell why it waits."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A008": "2b032a910633"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "a26b23fa3b4a",
+      "deferral": "cc0435d8e814",
+      "mode": "fbf90a8b4ad7"
+    }
   },
   "context": [
     "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-12."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

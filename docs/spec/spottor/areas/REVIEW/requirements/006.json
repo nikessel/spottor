@@ -2,49 +2,70 @@
   "title": "Weak grounds wait or say why",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
-        }
-      }
-    }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-009",
-        "revision": "dcc678bebf69"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "IF an item rests on weak grounds with no wait and no reason, THEN the tool SHALL report it at the level the configuration sets.",
-  "enforced_by": [
-    {
-      "test": {
-        "why_not_construction": "Grounds grow weak in spec files between runs, which the compiler cannot see."
-      }
-    }
-  ],
-  "decisions": {
-    "REVIEW-D006": "54674d76f6e1",
-    "REVIEW-D010": "75f677db7125"
-  },
-  "terms": {
-    "grounds": "000d6249c84b",
-    "rest": "bbb38ce0b4fb",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+      "since": "2026-11-25"
     }
   },
   "rationale": [
     "Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item."
-  ]
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF an item rests on weak grounds with no wait and no reason, THEN spottor SHALL report it at the level the configuration sets.",
+  "parents": [
+    {
+      "parent": "NEED-009",
+      "revision": "51689bdb2463"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "Grounds grow weak in spec files between runs, which the compiler cannot see."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "REVIEW-D006": {
+        "revision": "97b47466510e"
+      },
+      "REVIEW-D010": {
+        "revision": "bc2fce68f450"
+      }
+    },
+    "terms": {
+      "grounds": "1888dfa48fc9",
+      "rest": "6bca35ea3ac1",
+      "spottor": "582a21b00904"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
 }

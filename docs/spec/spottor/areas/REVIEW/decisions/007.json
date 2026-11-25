@@ -1,11 +1,36 @@
 {
   "title": "Code can start before the spec is settled",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first.",
   "chosen": {
     "key": "advise",
@@ -18,8 +43,23 @@
       "because": "Needs, areas and requirements change all the time in a project."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "code": "7d80752e37b1",
+      "grounds": "1888dfa48fc9",
+      "review": "3e863906c400",
+      "spec": "c0a877ad4843",
+      "spottor": "582a21b00904"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 6. This project specs this far ahead only because reference code exists and the aim is clear."

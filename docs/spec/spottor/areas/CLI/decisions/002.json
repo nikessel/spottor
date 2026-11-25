@@ -1,11 +1,42 @@
 {
   "title": "A converter moves the spec",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "one_way",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
   "ruling": "A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.",
   "chosen": {
     "key": "converter",
@@ -22,13 +53,24 @@
       "because": "A promise against the first non-goal."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  "lock_in": "one_way",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "converter": "095e4c956c8a",
+      "spec": "c0a877ad4843",
+      "spottor": "582a21b00904",
+      "toulmin": "e88df6541ffc"
+    }
   },
   "context": [
     "Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02."
-  ],
-  "allow": {
-    "O03": "The converter is outside the product and runs once, so no requirement of the product carries it."
-  }
+  ]
 }

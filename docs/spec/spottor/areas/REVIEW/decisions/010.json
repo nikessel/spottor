@@ -1,11 +1,38 @@
 {
   "title": "The kinds of grounds",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers.",
   "chosen": {
     "key": "no-waivers",
@@ -18,13 +45,33 @@
       "because": "Each adds a kind to learn and to check, with no item that needs it."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A001": "4c360d43e14f"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "rest": "6bca35ea3ac1",
+      "spec": "c0a877ad4843"
+    }
   },
   "context": [
     "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-01."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

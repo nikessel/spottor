@@ -4,6 +4,10 @@
   "may_depend_on": [
     "MODEL"
   ],
+  "risk": "low",
+  "autonomy": {
+    "ceiling": "autonomous"
+  },
   "conditions": {
     "DIM-001": {
       "excluded": "@no-files"
@@ -15,9 +19,18 @@
       "excluded": "@no-files"
     }
   },
-  "bounds": {
-    "risk": "low",
-    "spec_ceiling": "autonomous",
-    "code_ceiling": "autonomous"
-  }
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ]
 }

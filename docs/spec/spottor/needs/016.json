@@ -1,9 +1,38 @@
 {
   "title": "Items are written right the first time",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL make sure the agent writes each item by the rules of the spec.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL make sure the agent writes each item by the rules of the spec.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

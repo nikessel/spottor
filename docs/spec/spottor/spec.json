@@ -1,10 +1,15 @@
 {
+  "format": {
+    "version": "1.0"
+  },
   "title": "spottor",
-  "max_words": 25,
-  "wait": "4w",
-  "profiles": [
-    "rust"
-  ],
+  "settings": {
+    "word_limit": 25,
+    "wait": "4w"
+  },
+  "subjects": {
+    "product": "spottor"
+  },
   "dimensions": {
     "clock-jump": {
       "excluded": "Out of scope by choice, not because it cannot happen. A run reads the date once, to tell which claims are due, so a wrong clock makes claims due early or late until it is right again. File times, which only decide what is hashed again, are trusted as git trusts them: like git, a jump back can hide an edit that keeps a file's size until the file changes again, and a run that hashes every file finds it. Guarding against this is out of proportion to a rare and visible loss."
@@ -33,11 +38,46 @@
   },
   "reasons": {
     "actor-unknown": "Who acts there does not matter to the need.",
+    "handled-by-store": "The area STORE handles this dimension for this area.",
     "no-files": "The area reads and writes no files. Writes, locks and parsing belong to the area that stores the spec, which answers this dimension once it exists; until then the area is outside it.",
     "one-aim": "The words joined by and or or name parts of one aim of a user; apart, no part is the need.",
     "one-user": "The only user so far is the author of this spec, so the need rests on low confidence until research or other users show it."
   },
-  "allow": {
-    "C21": "The needs cite these shared reasons in the warnings they justify, which this check does not count as a use."
-  }
+  "autonomy": {
+    "default": {
+      "options": "human_first"
+    },
+    "ceiling": "autonomous"
+  },
+  "criticality": {
+    "level": "low",
+    "cost": "A bug costs its author rework, since the only users are its author, on projects where a bug in spottor costs little."
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "setup",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
 }

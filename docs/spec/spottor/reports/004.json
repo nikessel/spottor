@@ -1,0 +1,30 @@
+{
+  "title": "Research: one parent or several",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "research-02-parents.md",
+  "grade": {
+    "confidence": "medium",
+    "review": {
+      "date": "2027-01-25"
+    }
+  },
+  "content": "49c17a0c189d"
+}

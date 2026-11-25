@@ -1,13 +1,42 @@
 {
   "title": "A newer spec is read when nothing breaks",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let a binary read a spec written by a newer version when no breaking format change is between them.",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
   "rationale": [
     "Deferred until nikessel's type schema crate, which tells compatible from breaking format changes, is open source. Until then a binary older than the version that last wrote the spec refuses it.",
     "Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an anticipated need rests on in an area, and this spec has no areas yet."
   ],
-  "allow": {
-    "H25": "@one-user"
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let a binary read a spec written by a newer version when no breaking format change is between them.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

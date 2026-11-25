@@ -1,11 +1,36 @@
 {
   "title": "petgraph for the graph",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "The code holds the graph of items and links with the petgraph crate.",
   "chosen": {
     "key": "petgraph",
@@ -18,8 +43,20 @@
       "because": "The walks and the checks for a cycle are already written there, with tests."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "code": "7d80752e37b1",
+      "petgraph": "3a6c59292851"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 2. The topic of views and footprint counts it in the budget of dependencies."

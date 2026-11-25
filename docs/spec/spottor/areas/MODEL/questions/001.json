@@ -1,13 +1,26 @@
 {
   "title": "Requirements of the whole spec",
   "status": {
-    "open": {
-      "since": "2026-11-25",
-      "next": "2026-12-23"
+    "proposed": {
+      "since": "2026-11-25"
     }
   },
-  "question": "Whether a requirement can belong to the whole spec, outside every area.",
-  "context": [
+  "rationale": [
     "Raised by nikessel at the check-in of session 2, batch 8: the rule that a requirement belongs to an area stands for now, and nikessel is not highly sure of it."
-  ]
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Whether a requirement can belong to the whole spec, outside every area."
 }

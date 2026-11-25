@@ -2,45 +2,59 @@
   "title": "A grade on each link from a need to a group",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-008",
-        "revision": "50041340fae2"
-      }
-    }
-  },
-  "lock_in": "costly",
-  "statement": "The tool SHALL hold a grade in each link from a need to a user group.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold a grade in each link from a need to a user group.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
-      }
+      "parent": "NEED-008",
+      "revision": "d4e459284a5e"
     }
   ],
-  "decisions": {
-    "MODEL-D015": "4841a61477f4"
-  },
-  "terms": {
-    "grade": "9cfa0d074d0b",
-    "need": "e2a93fdc38a7",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    "construction"
+  ],
+  "cites": {
+    "decisions": {
+      "MODEL-D015": {
+        "revision": "e9330b8c69fb"
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

@@ -1,11 +1,36 @@
 {
   "title": "What carries a grade",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not.",
   "chosen": {
     "key": "world",
@@ -18,8 +43,21 @@
       "because": "A grade on a choice or a plan repeats the grades of its grounds, or says nothing."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "spec": "c0a877ad4843",
+      "statement": "a1adcf0c9041"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 7. Graded: an assumption, an active report, and the link from a need to a user group. When the agent decides for the human, it rests the decision on its own graded claim that the human would have chosen so (F47)."

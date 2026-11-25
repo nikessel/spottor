@@ -1,13 +1,44 @@
 {
   "title": "A developer can explain the product and defend it",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "rationale": [
     "For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through."
   ],
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

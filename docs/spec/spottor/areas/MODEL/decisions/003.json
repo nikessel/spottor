@@ -1,11 +1,36 @@
 {
   "title": "One lifecycle",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "Every kind shares one lifecycle, and a state that only one kind has is held as data beside it.",
   "chosen": {
     "key": "one",
@@ -18,8 +43,20 @@
       "because": "The kinds then name one state with different words."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "kind": "63a114716af3",
+      "lifecycle": "967c06ea3f2b"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 1, round 1. Wanted later, not now, is one of the states."

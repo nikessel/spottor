@@ -1,11 +1,36 @@
 {
   "title": "What is hidden",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "An item is hidden from the main files once a reader no longer needs to see it as the project moves on.",
   "chosen": {
     "key": "reader-test",
@@ -18,8 +43,16 @@
       "because": "Only the decision holds the options it rejected and why, and a developer needs to explain each decision."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 1, rounds 1 and 2, and batch 3 and 4 (spikes). Hidden: a superseded or deleted item, an answered question, a finished or abandoned spike. Kept: an accepted decision. Where it is not clear what a user wants, a setting decides what is hidden."

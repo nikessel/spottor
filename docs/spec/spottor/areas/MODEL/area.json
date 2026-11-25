@@ -1,6 +1,10 @@
 {
   "name": "Item model",
   "purpose": "The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on.",
+  "risk": "low",
+  "autonomy": {
+    "ceiling": "autonomous"
+  },
   "conditions": {
     "DIM-001": {
       "excluded": "@no-files"
@@ -12,9 +16,18 @@
       "excluded": "@no-files"
     }
   },
-  "bounds": {
-    "risk": "low",
-    "spec_ceiling": "autonomous",
-    "code_ceiling": "autonomous"
-  }
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ]
 }

@@ -2,45 +2,60 @@
   "title": "Every grade comes back",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-010",
-        "revision": "3e54c301b596"
-      }
-    }
-  },
-  "lock_in": "costly",
-  "statement": "The tool SHALL hold a review point in each grade.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold a review point in each grade.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
-      }
+      "parent": "NEED-010",
+      "revision": "bc28f8f24f57"
     }
   ],
-  "decisions": {
-    "REVIEW-D005": "0411fc17feca"
-  },
-  "terms": {
-    "grade": "9cfa0d074d0b",
-    "review": "e8730de9493a",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    "construction"
+  ],
+  "cites": {
+    "decisions": {
+      "REVIEW-D005": {
+        "revision": "41f66219c616"
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "review": "3e863906c400",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

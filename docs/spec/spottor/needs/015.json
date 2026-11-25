@@ -1,13 +1,47 @@
 {
   "title": "Any content can be specified, not only code",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author govern any content, whether code, a document or any other file.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "rationale": [
     "Code comes first, but an item may govern a document too, such as a privacy policy kept in the repository."
   ],
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let an author govern any content, whether code, a document or any other file.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "code": "7d80752e37b1",
+    "content": "89683d3d6729",
+    "govern": "396801383ff8",
+    "spottor": "582a21b00904"
   }
 }

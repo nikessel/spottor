@@ -1,10 +1,42 @@
 {
   "title": "Whoever changes content finds the spec about it",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL lead a person or an agent from a content file to the items that govern it.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL lead a person or an agent from a content file to the items that govern it.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "content file": "2daa65ef3047",
+    "govern": "396801383ff8",
+    "spottor": "582a21b00904"
   }
 }

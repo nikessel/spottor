@@ -1,11 +1,38 @@
 {
   "title": "spottor reads its own spec first",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.",
   "chosen": {
     "key": "self-first",
@@ -18,16 +45,33 @@
       "because": "Faults would show late."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "CLI-A013": "7a6d10244457"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "c0a877ad4843",
+      "spottor": "582a21b00904",
+      "toulmin": "e88df6541ffc"
+    }
   },
   "context": [
     "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01."
   ],
-  "allow": {
-    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
   }
 }

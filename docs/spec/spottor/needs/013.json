@@ -1,9 +1,40 @@
 {
   "title": "Nothing goes unspecified unnoticed",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL show an author the content that no item governs.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL show an author the content that no item governs.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "content": "89683d3d6729",
+    "govern": "396801383ff8",
+    "spottor": "582a21b00904"
   }
 }

@@ -5,15 +5,31 @@
     "MODEL",
     "STORE"
   ],
+  "risk": "low",
   "conditions": {
     "DIM-001": {
-      "handled_by": "STORE"
+      "excluded": "@handled-by-store"
     },
     "DIM-002": {
-      "handled_by": "STORE"
+      "excluded": "@handled-by-store"
     },
     "DIM-003": {
-      "handled_by": "STORE"
+      "excluded": "@handled-by-store"
     }
-  }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
 }

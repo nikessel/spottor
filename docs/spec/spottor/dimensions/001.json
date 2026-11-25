@@ -1,16 +1,34 @@
 {
   "title": "Runs cut short",
-  "status": "active",
-  "kind": "fault",
-  "meaning": "A run stops before its writes finish, because the process crashes, the host loses power or the disk is full.",
-  "degrees": [
-    "whole run",
-    "cut run"
-  ],
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "rationale": [
     "As git does: each file is written beside the old one, synced to disk, and renamed over it, so a reader finds the old file or the new one and never part of one. A full disk fails the write before the rename: the old file stays and the error is reported.",
     "spottor's own index in the git directory can be rebuilt from the content at any time, so an index left broken is dropped and built again.",
     "Corner cut: a command that writes several files is not atomic as a whole. A cut run can leave some files new and others old. Check reports what no longer fits, and since spec files are under git, git shows and undoes the rest. Atomic commands would need a journal, which a tool whose runs are cheap to repeat does not warrant.",
     "The bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "kind": "fault",
+  "meaning": "A run stops before its writes finish, because the process crashes, the host loses power or the disk is full.",
+  "degrees": [
+    "whole run",
+    "cut run"
   ]
 }

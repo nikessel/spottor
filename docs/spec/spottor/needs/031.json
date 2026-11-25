@@ -1,12 +1,47 @@
 {
   "title": "Time is measured, not estimated",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author measure how long the work on a spec takes.",
-  "evidence": {
-    "research-02-time.md": "84ff6d046360"
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
   },
   "rationale": [
-    "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent."
-  ]
+    "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent.",
+    "It rests on the report EV-005 (research-02-time.md)."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let an author measure how long the work on a spec takes.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "measure": "3f16b7d76158",
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
+  }
 }

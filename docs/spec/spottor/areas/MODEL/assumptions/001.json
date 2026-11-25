@@ -1,15 +1,34 @@
 {
   "title": "Only the author uses spottor",
-  "status": "held",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "rationale": [
+    "spottor has no code and no release yet. Its author uses it for its own spec and for personal tools."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "statement": "The only users of spottor are its author, on projects where a bug in spottor costs little.",
-  "likelihood": "very_likely",
-  "signpost": "A user who depends on spottor for a spec where a bug costs users or data.",
-  "recheck": {
-    "by": {
+  "grade": {
+    "confidence": "high",
+    "likelihood": "very_likely",
+    "review": {
       "date": "2026-12-25"
     }
   },
-  "basis": [
-    "spottor has no code and no release yet. Its author uses it for its own spec and for personal tools."
-  ]
+  "signpost": "A user who depends on spottor for a spec where a bug costs users or data."
 }

@@ -1,10 +1,40 @@
 {
   "title": "A reader can tell built from planned",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let a reader tell which requirements something meets and which nothing meets yet.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let a reader tell which requirements something meets and which nothing meets yet.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spottor": "582a21b00904"
   }
 }

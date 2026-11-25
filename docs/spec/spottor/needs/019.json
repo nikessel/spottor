@@ -1,11 +1,42 @@
 {
   "title": "The spec holds what matters now, without losing what came before",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL keep the main spec to what is live, and keep what was retired.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L20": "@actor-unknown",
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL keep the main spec to what is live, and keep what was retired.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "live": "0c3973a5bfcd",
+    "spec": "c0a877ad4843",
+    "spottor": "582a21b00904"
   }
 }

@@ -1,11 +1,36 @@
 {
   "title": "Reports are items",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "A report is an item with an id and a status, active once written, and a review records each change to it.",
   "chosen": {
     "key": "item",
@@ -18,8 +43,21 @@
       "because": "A report not written yet then shows only as a missing file."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "id": "ef6645ca97f1",
+      "review": "3e863906c400",
+      "status": "593009d5bc67"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batches 3 and 4. A finished spike is hidden, since its report is what is cited."

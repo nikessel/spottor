@@ -1,9 +1,38 @@
 {
   "title": "A reader knows how far to trust each item",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let a reader see what each item rests on.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let a reader see what each item rests on.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "rest": "6bca35ea3ac1",
+    "spottor": "582a21b00904"
   }
 }

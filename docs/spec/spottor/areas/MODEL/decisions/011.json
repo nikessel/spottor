@@ -1,11 +1,36 @@
 {
   "title": "The IPCC measures",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide.",
   "chosen": {
     "key": "ipcc-both",
@@ -22,8 +47,21 @@
       "because": "One word is unable to say both how sure the evidence is and how likely the statement is."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "confidence": "33341afa196b",
+      "grade": "b68966bb5767",
+      "measure": "3f16b7d76158"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batches 4 and 5. That the IPCC measures model this well is itself a claim, to rest on a report."

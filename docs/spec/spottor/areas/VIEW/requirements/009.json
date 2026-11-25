@@ -2,42 +2,67 @@
   "title": "One second on a repository of ten thousand files",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-026",
-        "revision": "0ab285d8432a"
-      }
+  ],
+  "statement": "WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.",
+  "parents": [
+    {
+      "parent": "NEED-026",
+      "revision": "400c2afa8e2a"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "costly",
-  "statement": "WHEN a warm check runs in a repository of ten thousand files, the tool SHALL finish within one second.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "A speed is a property of a run, where the compiler does not reach."
+        "why_not_stronger": "A speed is a property of a run, where the compiler does not reach."
       }
     }
   ],
-  "decisions": {
-    "VIEW-D001": "e93f1c1aa5b0",
-    "VIEW-D006": "b454f4f279da"
-  },
-  "terms": {
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "VIEW-D001": {
+        "revision": "d23ef7406cae"
+      },
+      "VIEW-D006": {
+        "revision": "d0a702bed380"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
     }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
   }
 }

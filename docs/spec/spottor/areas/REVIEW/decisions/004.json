@@ -1,11 +1,36 @@
 {
   "title": "What brings an item back",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "An item comes back for review when an item it cites changes, or when the grade of a cited item falls.",
   "chosen": {
     "key": "either-falls",
@@ -22,8 +47,21 @@
       "because": "Growing more sure gives the items that rest on it no reason for a review."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "cite": "cf6ddc4bdf42",
+      "grade": "b68966bb5767",
+      "review": "3e863906c400"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 7. A grade falls when the confidence falls, the likelihood falls, or the likelihood is taken away. Each link records the grade it was reviewed at, outside the revision of its target."

@@ -1,11 +1,42 @@
 {
   "title": "Which events exist",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
   "ruling": "A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop.",
   "chosen": {
     "key": "named",
@@ -22,8 +53,23 @@
       "because": "A wait on something only a person knows of would then have no name."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "a26b23fa3b4a",
+      "backstop": "1de535873527",
+      "named event": "9e25d9b25c90",
+      "spec": "c0a877ad4843",
+      "tool": "4ae1e08bbe56"
+    }
   },
   "context": [
     "Ruled by nikessel on 2026-11-25 (batch 12, question 3). Each named event says how the author will know of it. Draft SG-GRND-09."

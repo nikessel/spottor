@@ -2,52 +2,76 @@
   "title": "No likelihood below high confidence",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
-        }
-      }
-    }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-008",
-        "revision": "50041340fae2"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a grade gives a likelihood at a confidence below high, THEN the tool SHALL report an error.",
-  "enforced_by": [
-    {
-      "test": {
-        "why_not_construction": "The grade is read from a spec file at run time, where the compiler does not reach."
-      }
-    }
-  ],
-  "decisions": {
-    "MODEL-D011": "749a2bff044e",
-    "MODEL-D012": "88a5c2d7250c",
-    "MODEL-D013": "8626948b146c",
-    "MODEL-D014": "389a7ac61e3b"
-  },
-  "terms": {
-    "confidence": "890c90553b82",
-    "grade": "9cfa0d074d0b",
-    "likelihood": "6ecbf235c2a5",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+      "since": "2026-11-25"
     }
   },
   "rationale": [
     "At high confidence or above, a likelihood is optional. Below it, the evidence allows none."
-  ]
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a grade gives a likelihood at a confidence below high, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d4e459284a5e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "The grade is read from a spec file at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "MODEL-D011": {
+        "revision": "e6821f559f18"
+      },
+      "MODEL-D012": {
+        "revision": "04217d1138d1"
+      },
+      "MODEL-D013": {
+        "revision": "36f200218581"
+      },
+      "MODEL-D014": {
+        "revision": "b1eabd530e39"
+      }
+    },
+    "terms": {
+      "confidence": "33341afa196b",
+      "grade": "b68966bb5767",
+      "spottor": "582a21b00904"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
 }

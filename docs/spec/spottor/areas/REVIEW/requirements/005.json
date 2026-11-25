@@ -2,48 +2,67 @@
   "title": "Every chain ends in a backstop",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
-        }
-      }
-    }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-010",
-        "revision": "3e54c301b596"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a chain of events does not end in a backstop, THEN the tool SHALL report it at the level that the configuration sets.",
-  "enforced_by": [
-    {
-      "test": {
-        "why_not_construction": "A chain is a property of the events of the whole spec, which no type can rule out."
-      }
-    }
-  ],
-  "decisions": {
-    "REVIEW-D003": "d079013574d4"
-  },
-  "terms": {
-    "backstop": "1400b2350990",
-    "event": "fdecad064235",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+      "since": "2026-11-25"
     }
   },
   "rationale": [
     "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
-  ]
+  ],
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a chain of events does not end in a backstop, THEN spottor SHALL report it at the level that the configuration sets.",
+  "parents": [
+    {
+      "parent": "NEED-010",
+      "revision": "bc28f8f24f57"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "A chain is a property of the events of the whole spec, which no type can rule out."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "REVIEW-D003": {
+        "revision": "c9b5304ecc48"
+      }
+    },
+    "terms": {
+      "backstop": "1de535873527",
+      "event": "aed024976234",
+      "spottor": "582a21b00904"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
 }

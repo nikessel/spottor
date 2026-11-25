@@ -1,0 +1,30 @@
+{
+  "title": "Briefing 2: the item model",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "briefing-02-item-model.md",
+  "grade": {
+    "confidence": "high",
+    "review": {
+      "date": "2027-01-25"
+    }
+  },
+  "content": "f5a79e005099"
+}

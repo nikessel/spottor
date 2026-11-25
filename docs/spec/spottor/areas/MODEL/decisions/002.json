@@ -1,11 +1,36 @@
 {
   "title": "One type for each kind",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "ruling": "Each kind of item, and each kind of link, has its own type in the code.",
   "chosen": {
     "key": "own-type",
@@ -18,8 +43,20 @@
       "because": "A field left out on purpose and a field missing then look the same, and checks at run time do what the compiler does now."
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8f0db185580b",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "code": "7d80752e37b1",
+      "kind": "63a114716af3"
+    }
   },
   "context": [
     "Ruled by nikessel in session 2, batch 1, round 3. Fixing the cascade of compiler errors is cheap when an agent does it. It would strain at around thirty kinds, not at twelve. Whether the shared fields are grouped inside each type is a question for the code."

@@ -1,11 +1,38 @@
 {
   "title": "When spottor pays off",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.",
   "chosen": {
     "key": "readme",
@@ -18,16 +45,32 @@
       "because": "A user would learn it late."
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "GUIDE-A004": "d1e78f9f5792"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
   },
   "context": [
     "F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04."
   ],
-  "allow": {
-    "O03": "The readme carries it, and the readme is not a part of the product that a requirement governs."
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "very_high",
+      "likelihood": "very_likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47)."
   }
 }

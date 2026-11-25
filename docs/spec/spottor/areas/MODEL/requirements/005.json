@@ -2,45 +2,63 @@
   "title": "Citations follow the area dependencies",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-016",
-        "revision": "fcd46c7bb94b"
-      }
+  ],
+  "statement": "IF an item cites an item of an area that its own area does not depend on, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "a43d7986195c"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "cheap",
-  "statement": "IF an item cites an item of an area that its own area does not depend on, THEN the tool SHALL report an error.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The areas and their dependencies are data of a spec, which the compiler cannot see."
+        "why_not_stronger": "The areas and their dependencies are data of a spec, which the compiler cannot see."
       }
     }
   ],
-  "decisions": {
-    "MODEL-D018": "2ba7ef7cdde0"
-  },
-  "terms": {
-    "area": "6c5a3c297682",
-    "cite": "7c251bce7fe2",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "cites": {
+    "decisions": {
+      "MODEL-D018": {
+        "revision": "c60598f05dde"
+      }
+    },
+    "terms": {
+      "cite": "cf6ddc4bdf42",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

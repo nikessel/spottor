@@ -1,11 +1,38 @@
 {
   "title": "The two user groups",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
   "ruling": "The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool.",
   "chosen": {
     "key": "two",
@@ -18,14 +45,40 @@
       "because": "One grade on each need would then hide that the author is sure and others are not."
     }
   },
-  "evidence": {
-    "briefing-01-needs.md": "50aa9829eab5",
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "MODEL-A002": "f3ad92225586"
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "0856ebc1929a",
+        "grade": {
+          "confidence": "high"
+        }
+      },
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "a26b23fa3b4a",
+      "spec": "c0a877ad4843",
+      "tool": "4ae1e08bbe56"
+    }
   },
   "context": [
     "Follows MODEL-D015 and batch 5. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-MODL-01."
-  ]
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "very_high",
+      "likelihood": "very_likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47)."
+  }
 }

@@ -2,46 +2,66 @@
   "title": "No cycle of parents",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-016",
-        "revision": "fcd46c7bb94b"
-      }
+  ],
+  "statement": "IF the parent links of requirements form a cycle, THEN spottor SHALL report an error that names each item of the cycle.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "a43d7986195c"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "cheap",
-  "statement": "IF the parent links of requirements form a cycle, THEN the tool SHALL report an error that names each item of the cycle.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "A cycle is a property of the whole graph, which no type can rule out."
+        "why_not_stronger": "A cycle is a property of the whole graph, which no type can rule out."
       }
     }
   ],
-  "decisions": {
-    "MODEL-D006": "3855c3798dc9",
-    "MODEL-D010": "8cd4eeb0b097"
-  },
-  "terms": {
-    "parent": "34ad860c3dda",
-    "requirement": "8764ccbb6c2b",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "cites": {
+    "decisions": {
+      "MODEL-D006": {
+        "revision": "0daee6f0599a"
+      },
+      "MODEL-D010": {
+        "revision": "d927c64e8101"
+      }
+    },
+    "terms": {
+      "parent": "edad0e5c4482",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

@@ -2,52 +2,65 @@
   "title": "Each spec below the run",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-022",
-        "revision": "1829e5f9aeee"
-      }
+  ],
+  "statement": "spottor SHALL check each spec inside the directory where it runs.",
+  "parents": [
+    {
+      "parent": "NEED-022",
+      "revision": "9a7a074d5d5a"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "cheap",
-  "statement": "The tool SHALL check each spec inside the directory where it runs.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
       }
     }
   ],
-  "decisions": {
-    "STORE-D004": "fcd53ca5105e"
-  },
-  "terms": {
-    "spec": "5054a40a064c",
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-001": "holds",
-    "DIM-002": {
-      "not_applicable": "@no-lock"
+  "cites": {
+    "decisions": {
+      "STORE-D004": {
+        "revision": "bbb0df1aa36c"
+      }
     },
-    "DIM-003": "holds"
-  },
-  "reasons": {
-    "no-lock": "03a21f618942"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+    "terms": {
+      "spec": "c0a877ad4843",
+      "spottor": "582a21b00904"
     }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
   }
 }

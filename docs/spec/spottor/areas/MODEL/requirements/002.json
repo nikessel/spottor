@@ -2,45 +2,59 @@
   "title": "A reason on each later parent",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-001",
-        "revision": "1513068177d4"
-      }
-    }
-  },
-  "lock_in": "costly",
-  "statement": "The tool SHALL hold a reason in each parent link of a requirement after the first.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold a reason in each parent link of a requirement after the first.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
-      }
+      "parent": "NEED-001",
+      "revision": "72f4e36cfb58"
     }
   ],
-  "decisions": {
-    "MODEL-D007": "24d6c62e9ee5"
-  },
-  "terms": {
-    "parent": "34ad860c3dda",
-    "requirement": "8764ccbb6c2b",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    "construction"
+  ],
+  "cites": {
+    "decisions": {
+      "MODEL-D007": {
+        "revision": "cd8d0b90049f"
+      }
+    },
+    "terms": {
+      "parent": "edad0e5c4482",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

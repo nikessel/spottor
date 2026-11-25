@@ -2,47 +2,66 @@
   "title": "No requirement before an area",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-016",
-        "revision": "fcd46c7bb94b"
-      }
+  ],
+  "statement": "IF a spec has no area, THEN spottor SHALL refuse a new requirement with a message that says how to add an area.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "a43d7986195c"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "cheap",
-  "statement": "IF a spec has no area, THEN the tool SHALL refuse a new requirement with a message that says how to add an area.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The spec files on disk decide whether an area exists, which the compiler cannot see."
+        "why_not_stronger": "The spec files on disk decide whether an area exists, which the compiler cannot see."
       }
     }
   ],
-  "decisions": {
-    "MODEL-D016": "a2e0a636e799",
-    "MODEL-D017": "b1f09032a011"
-  },
-  "terms": {
-    "area": "6c5a3c297682",
-    "requirement": "8764ccbb6c2b",
-    "spec": "5054a40a064c",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
+  "cites": {
+    "decisions": {
+      "MODEL-D016": {
+        "revision": "9c56b0141f93"
+      },
+      "MODEL-D017": {
+        "revision": "12f55c87b715"
+      }
+    },
+    "terms": {
+      "spec": "c0a877ad4843",
+      "spottor": "582a21b00904"
+    }
   },
   "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
-    }
+    "unknown": "not built yet"
   }
 }

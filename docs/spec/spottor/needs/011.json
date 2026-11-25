@@ -1,9 +1,39 @@
 {
   "title": "A builder adds nothing unwanted",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author stop a builder from adding what it is likely to add unasked.",
-  "allow": {
-    "H25": "@one-user"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let an author stop a builder from adding what it is likely to add unasked.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "builder": "426ccf1fea44",
+    "spottor": "582a21b00904"
   }
 }

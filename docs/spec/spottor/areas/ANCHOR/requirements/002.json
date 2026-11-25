@@ -2,44 +2,67 @@
   "title": "The blob hash of git",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-021",
-        "revision": "a17f13e82138"
-      }
+  ],
+  "statement": "spottor SHALL hash each anchored file with the blob hash of git.",
+  "parents": [
+    {
+      "parent": "NEED-021",
+      "revision": "1f035765c9a3"
     }
-  },
+  ],
+  "risk": "low",
   "lock_in": "one_way",
-  "statement": "The tool SHALL hash each anchored file with the blob hash of git.",
-  "enforced_by": [
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
       }
     }
   ],
-  "decisions": {
-    "ANCHOR-D002": "48364e2ea28b"
-  },
-  "terms": {
-    "anchor": "9e84fb6e3905",
-    "blob": "1ebfa333895b",
-    "git": "5233d1ec045a",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "ANCHOR-D002": {
+        "revision": "ace0cda62f70"
+      }
+    },
+    "terms": {
+      "anchor": "522c30ddb78d",
+      "blob": "adab4873aebf",
+      "git": "339d6d987d32",
+      "spottor": "582a21b00904"
     }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
   }
 }

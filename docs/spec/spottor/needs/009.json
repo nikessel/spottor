@@ -1,10 +1,41 @@
 {
   "title": "A commitment is never on unstated weak grounds",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "a26b23fa3b4a",
+    "spottor": "582a21b00904"
   }
 }
