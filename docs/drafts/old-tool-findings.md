@@ -802,6 +802,12 @@ Then (same day): probably both, and the type system says which items and links m
 grade and which carry none; a likelihood sits inside high or very high confidence so it cannot be
 written below. The agent's design is in `options/session-02-batch-7.md`.
 
+**Batch 7 (2026-11-25):** ruled as designed there. Statements about the world are graded (an
+assumption, an active report, a need's link to a group); choices, definitions and plans are not.
+The likelihood is optional at high confidence and above. There is no "not graded yet": knowing
+nothing is very low. A lowered grade brings what cites it back for review; a raised one does not,
+and "a grade rises to a level" is an event an item may wait on (F40).
+
 ## F35. Robustness: git's bar, weighed by risk
 
 **Raised by:** nikessel, 2026-11-24 (batch 10).
