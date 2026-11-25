@@ -9,7 +9,10 @@
   "overnight_date": "2026-11-25",
   "product": "spottor",
   "subject_rewrite": {
-    "from": ["The tool", "the tool"],
+    "from": [
+      "The tool",
+      "the tool"
+    ],
     "to": "spottor",
     "old_term": "tool",
     "new_term": "spottor"
@@ -34,7 +37,9 @@
     }
   ],
   "groups_ruled_by": "MODEL-D022",
-  "ruled_by_human": ["NEED-031"],
+  "ruled_by_human": [
+    "NEED-031"
+  ],
   "area_risk": "low",
   "requirement_risk": "low",
   "assumption_confidence": "high",
@@ -67,7 +72,22 @@
     "cost": "A bug costs its author rework, since the only users are its author, on projects where a bug in spottor costs little."
   },
   "vocabulary_path": "docs/spec/words.json",
-  "builtin_terms": ["need", "non-goal", "user group", "requirement", "decision", "question", "assumption", "spike", "report", "finding", "dimension", "area", "confidence", "likelihood"],
+  "builtin_terms": [
+    "need",
+    "non-goal",
+    "user group",
+    "requirement",
+    "decision",
+    "question",
+    "assumption",
+    "spike",
+    "report",
+    "finding",
+    "dimension",
+    "area",
+    "confidence",
+    "likelihood"
+  ],
   "term_overrides": {
     "guard": "A sentence of a non-goal that names something a builder would likely add unasked, which the non-goal blocks.",
     "claim": "An assumption or a non-goal: a statement about the world that can stop being true.",
@@ -81,5 +101,9 @@
       "options": "human_first"
     },
     "ceiling": "autonomous"
+  },
+  "allow_codes": {
+    "H21": "R003",
+    "L21": "L005"
   }
 }

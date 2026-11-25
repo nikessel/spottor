@@ -177,6 +177,8 @@ struct Extra {
     vocabulary_path: String,
     builtin_terms: BTreeSet<String>,
     term_overrides: BTreeMap<String, String>,
+    /// 0.6.0's allow codes that have a spottor counterpart, mapped to its code id.
+    allow_codes: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -218,7 +220,6 @@ struct Ctx {
 
 #[derive(Debug, Default)]
 struct Notes {
-    guards: BTreeMap<String, Vec<String>>,
     allows: BTreeMap<String, BTreeMap<String, String>>,
     dropped: BTreeMap<String, Vec<String>>,
     mode_mismatches: Vec<String>,
@@ -388,6 +389,8 @@ fn core(
         status,
         rationale,
         deferrals: Vec::new(),
+        allow: Default::default(),
+        review: Default::default(),
         writes,
     }
 }
@@ -740,6 +743,7 @@ impl Converter {
                 ),
                 statement: self.ctx.rewrite(&old.statement),
                 serves: serves.clone(),
+                terms: BTreeMap::new(),
             };
             self.spec.needs.insert(id, need);
         }
@@ -753,10 +757,7 @@ impl Converter {
             let id = NonGoalId::new(n);
             let ids = id.to_string();
             let old::PlainStatus::Active = old.status;
-            self.ctx
-                .notes
-                .guards
-                .insert(ids.clone(), vec![self.ctx.rewrite(&old.inference)]);
+            let guards = vec![self.ctx.rewrite(&old.inference)];
             let old::Recheck::Every { every, next } = old.recheck;
             let mut c = core(
                 old.title,
@@ -780,6 +781,8 @@ impl Converter {
                 NonGoal {
                     core: c,
                     statement: self.ctx.rewrite(&old.statement),
+                    guards,
+                    terms: BTreeMap::new(),
                 },
             );
         }
@@ -1300,6 +1303,33 @@ impl Converter {
         Ok(())
     }
 
+    /// Carry each allow whose code spottor has into the item's own allows; list the rest as dropped.
+    fn allows(&mut self) -> Result<(), Error> {
+        for (ids, codes) in &self.ctx.notes.allows {
+            for (old_code, why) in codes {
+                let Some(code) = self.ctx.extra.allow_codes.get(old_code) else {
+                    self.ctx
+                        .notes
+                        .dropped
+                        .entry("allows with no spottor counterpart".to_owned())
+                        .or_default()
+                        .push(format!("{ids} {old_code}"));
+                    continue;
+                };
+                let code = spottor::diag::Code::find(code)
+                    .ok_or_else(|| Error::Input(format!("no spottor code {code}")))?;
+                let id = ItemId::parse(ids).map_err(|e| Error::Input(format!("{ids}: {e}")))?;
+                self.spec
+                    .core_mut(&id)
+                    .ok_or_else(|| Error::Input(format!("allow on a missing item {ids}")))?
+                    .allow
+                    .insert(code, why.clone())
+                    .map_err(|e| Error::Input(format!("{ids} {old_code}: {e}")))?;
+            }
+        }
+        Ok(())
+    }
+
     /// Point every link at the current revision (and grade) of its target.
     fn pin(&mut self) -> Result<(), Error> {
         let spec = &self.spec;
@@ -1642,6 +1672,11 @@ fn run() -> Result<(), Error> {
     }
     c.core_terms(&a.core_terms)?;
     c.pin()?;
+    c.allows()?;
+    let ids: Vec<ItemId> = c.spec.items().map(|(id, _)| id).collect();
+    for id in &ids {
+        spottor::lang::record_terms(&mut c.spec, id);
+    }
 
     // Write: the output must be new, or a previous output of this converter.
     if a.output.exists() {
@@ -1693,7 +1728,6 @@ fn run() -> Result<(), Error> {
     let notes = json!({
         "counts_in": n.counts_in,
         "counts_out": counts_out,
-        "guards": n.guards,
         "allows": n.allows,
         "on_behalf": n.on_behalf,
         "mode_mismatches": n.mode_mismatches,
