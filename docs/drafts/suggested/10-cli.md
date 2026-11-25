@@ -116,7 +116,7 @@ not run (bad arguments, an unreadable repository, a held lock).
 `guide <topic>` prints text compiled into the binary and runs anywhere (F2). Every command's
 `--help` ends with the rules for what it writes, as 0.6.0 does.
 
-## SG-CLI-08. Hooks are documented, not installed
+## SG-CLI-08. Hooks: the collision hook at init, the rest documented
 - kind: decision
 - area: CLI
 - triage: later
@@ -124,9 +124,10 @@ not run (bad arguments, an unreadable repository, a held lock).
 - confidence: medium
 - lock-in: cheap
 
-spottor does not install git hooks. The guide shows a pre-push hook and a CI step
-(`spottor check --deny-warnings --base origin/main`, `render --check`, `fmt --check`). A command
-that installs them can come later.
+`init` offers one hook now, the one that refuses a merge with colliding ids (SG-IDEN-02, ruled):
+it installs it only if the user says yes. Other hooks are not installed: the guide shows a
+pre-push hook and a CI step (`spottor check --deny-warnings --base <main branch>`,
+`render --check`, `fmt --check`). A command that installs them can come later.
 
 ## SG-CLI-09. Adopting existing code comes later
 - kind: decision

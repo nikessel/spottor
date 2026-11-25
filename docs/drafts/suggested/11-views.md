@@ -52,17 +52,25 @@ title (F32) and linked.
 - lock-in: cheap
 - findings: F12
 
-Measured on a release build on an ordinary laptop, with a warm cache:
+You raised speed as a need (F12). Each target becomes a measured requirement with a benchmark in
+CI, run on a release build on an ordinary laptop. F12's slow case in 0.6.0 is still to be found and
+measured.
 
-- `check` on a spec of 500 items in a repository of 10,000 files: under 100 ms.
-- The same on a repository of 1,000,000 files with 2,000 anchors: under 1 s.
-- A cold run (no cache, no index): at most ten times the warm one.
-- A write command: under 100 ms on top of its check.
+**Question:** which speed does spottor promise?
 
-Each becomes a measured requirement with a benchmark in CI. F12's slow case in 0.6.0 is still to be
-found and measured first.
+- **A. Tight targets now.** `check` on a spec of 500 items in a repository of 10,000 files, with
+  a warm cache: under 100 ms. The same in a repository of 1,000,000 files with 2,000 anchors: under
+  1 s. A cold run (no cache, no index): at most ten times the warm one. A write command: under
+  100 ms on top of its check.
+- **B. Looser targets now,** tightened once measured: 500 ms warm, 5 s on the very large
+  repository.
+- **C. No numbers yet.** Measure F12's slow case and a first build of spottor, then set targets
+  from what was measured.
 
-**Why you:** speed is a need you raised (F12), and the numbers decide how much caching is built.
+**Suggested:** A. 100 ms is about where a command stops feeling instant, and it decides early how
+much caching to build (SG-STOR-04).
+
+**Why you:** the numbers decide how much caching is built, and how much work goes into speed.
 
 ## SG-VIEW-05. Deterministic output
 - kind: decision

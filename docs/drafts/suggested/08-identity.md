@@ -2,7 +2,7 @@
 
 Ids, renames, deletion and comparing against a base. Rulings so far: ids never reused, tombstones
 and retired items in hidden files (F10, MODEL-D004, D005), a change in meaning gets a new id (F18),
-`rephrase` replaces `edit` (F18).
+`rephrase` replaces `edit` (F18), ids final only on the main branch (SG-IDEN-02).
 
 ## SG-IDEN-01. The id grammar
 - kind: decision
@@ -22,24 +22,55 @@ items cite). Findings have no id (MODEL-D020).
 - kind: decision
 - area: STORE
 - triage: decide
+- status: ruled 2026-11-25
 - risk: high
 - confidence: low
 - lock-in: one-way
 
-`new` takes the next free number, so two branches (or two containers, which batch 11 expects)
-that each add a requirement to MODEL both create `MODEL-R007`. Git merges the two files as one path
-and conflicts, or, if the layouts differ, keeps both and the spec holds one id twice. Options:
+**Ruled:** one branch is the source of truth for ids, by default the repository's default branch.
+An id made on any other branch is provisional until the branch is merged into it, and if it
+collides there, the branch's item takes the next free number. A collision stops the merge, as a
+merge conflict does.
 
-- **A.** Keep sequential ids. `check` reports a duplicate after a merge, and `check --fix`
-  renumbers the newer one, rewriting every mention and recording the old id. Ids stay short and
-  ordered; an id cited outside the spec (a commit message) can be wrong for the branch that lost.
-- **B.** Ids with a short random part (`MODEL-R7f3a`). No collision, no renumbering; ids lose order
-  and are harder to say aloud (you dictate).
-- **C.** Sequential ids allocated per branch from a range (a branch claims `MODEL-R100..199`).
-  Orderly, but ranges are bookkeeping.
+**The question was:** two branches each add a requirement to MODEL, and both get `MODEL-R007`.
+What happens when they meet?
 
-**Suggested:** A, since most work is on one branch per area and a renumber is mechanical.
-**Why you:** the id is the one thing that cannot change once cited outside the spec.
+The ruling in full (nikessel, 2026-11-25):
+
+- **The main branch** is set in the configuration. Its default is the repository's default branch,
+  found locally: `main` if it exists, otherwise `master`. Asking GitHub (or any remote) is out of
+  scope.
+- **A spec can be written on any branch.** An item made there (a need, a requirement, any kind) is
+  not final until it is merged into the main branch, since its id may still change.
+- **On a collision,** the item from the branch being merged gets the next free number; the one
+  already on the main branch keeps its id.
+- **`init` says so** when it sets up a spec, and asks which branch is the main one, showing the
+  default it found.
+- **A merge with colliding ids is refused,** ideally by git itself as a merge conflict. If git does
+  not catch a case, `init` asks the user whether to install a git hook that does.
+
+**Added by the agent** (proposals, for you to review):
+
+- **Git catches the common case by itself.** Tested with git 2.56: since each item is its own file
+  named by its id (SG-STOR-02), two branches that add `R007.json` give `CONFLICT (add/add)`, in a
+  merge and in a rebase alike, and GitHub marks the pull request as conflicting. Both versions sit
+  in git's index during the conflict, so spottor can read them.
+- **A command resolves the conflict** (name open, e.g. `spottor renumber --collisions`): run during
+  the conflicted merge or rebase, it keeps the main branch's item at the id, gives the branch's
+  item the next free number, and rewrites every mention of it on the branch's side.
+- **Where git does not catch it:** an id that is a file on one branch but appears only inside a
+  shared file on the other (a retired item or a tombstone in `.retired/`, the old id of a moved
+  item). `check` reports any id held twice as an error, whatever the layout. The hook is for
+  these: `pre-merge-commit` (runs when git finishes a merge with no conflict) and `pre-push`, both
+  running `spottor check`.
+- **A merge made on GitHub runs no local hook,** so `init` also prints the CI step that runs
+  `spottor check` on a pull request (GitHub checks out the merged result for it).
+- **The main branch, found locally, first from `origin/HEAD`:** `git clone` records the remote's
+  default branch there, with no network call. Then `main`, then `master`. (This repository has
+  `origin/HEAD` pointing at `origin/main`.)
+- **The next id is computed, never stored:** the highest id ever given in the area (live, retired
+  or moved) plus one. A stored counter would conflict on every merge, collision or not.
+- **SG-CLI-08** (installing hooks, put off until later) comes forward for this one hook.
 
 ## SG-IDEN-03. The name of the command that rephrases
 - kind: decision

@@ -16,7 +16,7 @@ CLI for `new`, `amend`, `link`, `status`, `review`, `check`, `render`, `fmt`. At
 holds and checks this spec, and toulmin 0.6.0 retires from it. CONTENT and RUST come next, since
 there is no code to anchor before them; then AUTO, VIEW polish, GUIDE.
 
-## SG-BOOT-02. A one-off converter, not a command
+## SG-BOOT-02. How this spec moves from 0.6.0 to spottor
 - kind: decision
 - area: CLI
 - triage: decide
@@ -24,14 +24,23 @@ there is no code to anchor before them; then AUTO, VIEW polish, GUIDE.
 - confidence: medium
 - lock-in: one-way
 
-The spec moves from 0.6.0's format to spottor's once, by a converter in `tools/` (outside the
-product, since spottor keeps no compatibility before its first release, WONT-001). It maps each
-item, rewrites "The tool SHALL" to "spottor SHALL", carries the modes and dates, renames
-`toulmin.toml` to `spottor.toml` (F27), and drops what has no place (conditions on areas if
-SG-COND-01 holds). The diff is reviewed as one commit. Other options: by hand, or an `import`
-command in spottor, which would be a compatibility promise.
+Once spottor can read and check a spec (SG-BOOT-01), this spec moves from toulmin 0.6.0's format
+to spottor's, and 0.6.0 stops being the gate.
 
-**Why you:** it is the one-way step where 0.6.0 stops being the gate.
+**Question:** how is the spec moved?
+
+- **A. A one-off converter** in `tools/`, outside the product. It maps each item, rewrites "The
+  tool SHALL" to "spottor SHALL", carries the modes and dates, renames `toulmin.toml` to
+  `spottor.toml` (F27), and drops what has no place in spottor (such as per-area condition
+  answers, if SG-COND-01 is B). The result is reviewed as one commit.
+- **B. By hand:** the agent writes each item again through spottor's commands. No converter to
+  write, but slow, and it is easy to lose a date or a link.
+- **C. An `import` command in spottor** that reads any 0.6.0 spec. Others could move too, but it
+  is a compatibility promise, against WONT-001 (no compatibility before the first release).
+
+**Suggested:** A.
+
+**Why you:** it is the one-way step at which 0.6.0 stops being the gate.
 
 ## SG-BOOT-03. One gate at a time
 - kind: decision

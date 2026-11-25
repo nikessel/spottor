@@ -6,7 +6,7 @@ area and per requirement (holds, within, covered-by, not-applicable), with load 
 measurements. In 0.6.0's own spec only 37 of 246 requirements answer them. This spec answered the
 eight at spec level (DIM-001 to DIM-003 included) and every area so far excludes all three.
 
-## SG-COND-01. Keep the checklist, drop the per-requirement answers
+## SG-COND-01. What stays of conditions
 - kind: decision
 - area: MODEL
 - triage: decide
@@ -15,16 +15,28 @@ eight at spec level (DIM-001 to DIM-003 included) and every area so far excludes
 - lock-in: costly
 - findings: F35
 
-Keep: the core dimensions as a spec-level checklist (each included as a dimension item that says
-what the system does, or excluded with a reason), and each area answering the included ones
-(applies, or excluded with a reason). Drop: per-requirement answers (holds, within, covered-by),
-degrees, fallbacks, load goals and measurements. Where a dimension applies to an area, the area
-writes requirements for it like any other, refining the dimension item.
+0.6.0 has eight core dimensions (conditions a system meets, such as a crash in the middle of a
+write or a malformed file). A spec answers each once (included as a dimension item, or excluded
+with a reason), each area answers them again, and each requirement can answer them too (holds,
+within, covered-by, not-applicable), with degrees, fallbacks, load goals and measurements. In
+0.6.0's own spec, 37 of 246 requirements answer them, mostly by rote. This spec answered the eight
+at spec level (DIM-001 to DIM-003 included), and both areas so far exclude all three.
 
-The cost: no check that each requirement of an applying area considered the dimension. In 0.6.0
-that check produced most of the ceremony and was answered mostly by rote.
+**Question:** how much of this does spottor keep?
 
-**Why you:** it removes a whole mechanism 0.6.0 had, and changes the shape of DIM items and areas.
+- **A. All of it,** as 0.6.0.
+- **B. A checklist for the spec and each area.** The spec includes or excludes each core
+  dimension; each area says whether each included one applies, or excludes it with a reason. No
+  per-requirement answers, degrees, load goals or measurements. Where a dimension applies, the area
+  writes ordinary requirements that refine the dimension item.
+- **C. The spec level only.** The spec answers once; areas say nothing.
+- **D. None.** The core dimensions become a list in the guide, with no items and no checks.
+
+**Suggested:** B. It keeps the prompt to think about each condition, area by area, and drops the
+per-requirement answers that were mostly ceremony. The cost: no check that each requirement of an
+area considered a dimension that applies to it.
+
+**Why you:** it removes mechanism 0.6.0 had, and changes the shape of DIM items and of areas.
 
 ## SG-COND-02. The core dimensions
 - kind: decision

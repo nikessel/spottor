@@ -4,39 +4,51 @@ A quick pass over everything the spec still needs, written by the agent on 2026-
 research, as a draft and not as spec items (change of plan, "again", in `old-tool-findings.md`).
 98 suggestions in 16 files. Read this page first: it says which ones need you.
 
-## How each suggestion is marked
+## What is decided and what is not
 
-- **triage:** `decide` (your call, the ones below), `session` (settled in the automation session
-  you lead), `review` (read the one-liner, strike or amend
-  what reads wrong), `later` (deferred, with what brings it back), `auto` (follows from a ruling
-  already made; the agent writes it).
-- **risk:** what a mistake costs, relative to spottor (F6).
-- **confidence:** how sure the agent is that you would have chosen this. Low means "ask".
-- **lock-in:** how hard it is to undo: `one-way` (public once released or once cited), `costly`
-  (a format or code rewrite), `cheap` (a setting or policy).
+Nothing in this draft is decided unless it says **Ruled**. Everything else is a proposal by the
+agent:
 
-Ranked by risk, then by how unsure the agent is, then by lock-in.
+- **decide:** a question for you. Each one states the question, gives lettered options with what
+  each costs, and says which the agent suggests and why it is yours to settle. Answer with a letter
+  or in your own words.
+- **session:** settled in the automation session you lead.
+- **review:** a proposal stated as the agent would write it. Read the one-liner; strike or amend
+  what reads wrong. Silence lets it stand.
+- **later:** put off, with what brings it back.
+- **auto:** a proposal that follows from a ruling you already made (cited in it). The agent writes
+  it unless a title reads wrong to you.
 
-## Decide now (9)
+Each suggestion is also marked with **risk** (what a mistake costs, F6), **confidence** (how sure
+the agent is that you would have chosen this; low means "ask") and **lock-in** (`one-way`: public
+once released or once cited; `costly`: a format or code rewrite; `cheap`: a setting or policy).
+Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
 
-These carry the most risk or lock-in, and the agent is least sure of your choice.
+## Decided by you (2)
 
-1. **SG-IDEN-02 Ids collide across branches.** Two branches both create `MODEL-R007`. Renumber on
-   merge, random ids, or ranges? (high risk, one-way)
-2. **SG-STOR-01 The file format.** JSON per item (as now), TOML, or markdown with front matter.
-   (high risk, one-way)
-3. **SG-RUST-03 Symbols compared by tokens, not bytes.** Amends F28: with byte hashes, `rustfmt`
-   makes every anchor in a file drift. (costly, low confidence)
-4. **SG-COND-01 Conditions cut to a checklist.** Keep the core dimensions per spec and per area;
-   drop per-requirement answers, degrees and load goals. (costly, low confidence)
-5. **SG-GRND-07 Deferral beside the "later" state.** Batch 12 Q1. (costly, low confidence)
-6. **SG-GRND-09 Which events exist.** Batch 12 Q3, with named events fired by hand. (costly, low
+- **SG-IDEN-02 Ids that collide across branches.** The main branch (by default the repository's
+  default branch: `main`, else `master`) is the source of truth; ids made elsewhere are provisional
+  and renumbered on merge; a collision stops the merge; `init` says so and offers a hook where git
+  does not catch it. The agent added details to review: git already reports the common case as a
+  conflict, and `origin/HEAD` is read first.
+- **SG-STOR-01 The file format.** JSON, one file per item.
+
+## Decide now (7)
+
+1. **SG-RUST-03** What change to an anchored Rust symbol counts as drift: any byte, its tokens (as
+   0.6.0), or its tokens and doc comments? (amends F28; costly, low confidence)
+2. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
+   the spec level only, or none? (costly, low confidence)
+3. **SG-GRND-07** Are a deferral and the "later" state one thing or two? (batch 12 Q1; costly, low
    confidence)
-7. **SG-BOOT-02 A one-off converter moves this spec to spottor.** The step where 0.6.0 stops being
-   the gate. (one-way)
-8. **SG-RUST-02 A Rust symbol named within its file, with no module or cfg logic.** Drops what
-   0.6.0 rebuilt of rustc. (costly)
-9. **SG-VIEW-04 Speed targets.** Numbers for warm, cold and very large runs. (low confidence)
+4. **SG-GRND-09** Which events can a wait name: only what spottor sees in the spec, also named
+   events fired by hand, or also git events? (batch 12 Q3; costly, low confidence)
+5. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
+   `import` command? (one-way)
+6. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
+   crate's module tree (as 0.6.0), or by asking the compiler? (costly)
+7. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
+   measured? (low confidence)
 
 ## The automation session (8, led by you)
 
@@ -65,8 +77,8 @@ model (16).
 
 ## Later (3)
 
-SG-CLI-08 (installing hooks), SG-CLI-09 (adopting existing code), SG-ACTV-06 (opening a view as
-activity, back by 2027-01-25).
+SG-CLI-08 (a command that installs hooks; the collision hook of SG-IDEN-02 comes forward),
+SG-CLI-09 (adopting existing code), SG-ACTV-06 (opening a view as activity, back by 2027-01-25).
 
 ## Written by the agent without asking (42)
 
@@ -75,6 +87,6 @@ if a title reads wrong.
 
 ## What happens next
 
-You decide the nine, lead the automation session, and skim the reviews. The agent then writes
+You decide the seven, lead the automation session, and skim the reviews. The agent then writes
 everything as spec items, in the build order of SG-BOOT-01, marking each with the mode it was
 written at, and the `auto` ones as the agent's own choices.

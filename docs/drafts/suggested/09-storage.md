@@ -3,18 +3,21 @@
 Layout, file format, writes and configuration. Rulings so far: atomic writes and a write lock as
 git does (F35, DIM-001, DIM-002), malformed files never loaded in part (DIM-003), configuration in
 `spottor.toml` or `.config/spottor.toml`, cascading (F19), a version record and `check --fix`
-migrations (F17, F29), no compatibility before the first release (WONT-001), several specs per
+migrations (F17, F29), no compatibility before the first release (WONT-001), JSON, one file per item (SG-STOR-01), several specs per
 repository and runs that cover the specs at or below where they run (batch 11).
 
 ## SG-STOR-01. JSON, one file per item, canonical form
 - kind: decision
 - area: STORE
 - triage: decide
+- status: ruled 2026-11-25
 - risk: high
 - confidence: medium
 - lock-in: one-way
 
-Options:
+**Ruled:** A, JSON, one file per item (nikessel, 2026-11-25).
+
+**The question was:** in which format is each spec file written?
 
 - **A. JSON, one file per item** (as 0.6.0): serde maps the types one to one, any program reads it
   (NEED-021), one item per file keeps merges small. Long prose is one escaped line, which is poor to
@@ -24,12 +27,8 @@ Options:
 - **C. Markdown with a front-matter block:** the statement and prose read naturally on GitHub; the
   parser is two formats in one, and a hand edit can break either.
 
-Canonical form either way: fields in the order of the type, two-space indent, a final newline,
-`fmt` rewrites, `check` reports a file not in canonical form.
-
-**Suggested:** A. The rendered views (NEED-029) are what a person reads; the files are for the tool
-and for other programs.
-**Why you:** the format is public from the first release (one-way), and you read raw files too.
+Canonical form: fields in the order of the type, two-space indent, a final newline, `fmt`
+rewrites, `check` reports a file not in canonical form.
 
 ## SG-STOR-02. The layout of a spec
 - kind: decision

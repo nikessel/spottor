@@ -91,12 +91,23 @@ and produces a report.
 - confidence: low
 - lock-in: costly
 
-"Later" is a state for an item not wanted now (as a need's horizon), and a deferral is a wait on
-one act (decide, build, review, refine) for an item in any state, so an accepted requirement whose
-build is deferred stays accepted. The other options: one thing (deferring moves the item to
-"later"), or no "later" state at all.
+You ruled that "wanted later, not now" is one of the states of the lifecycle (MODEL-D003), and
+that most items can be deferred to a date or an event (REVIEW-D001).
 
-**Why you:** it shapes the lifecycle you ruled (MODEL-D003), and every later kind of wait.
+**Question:** are a deferral and the "later" state one thing or two?
+
+- **A. One thing.** Deferring an item moves it to "later", and the date or event that brings it
+  back is held beside the state. An accepted requirement whose build is put off leaves "accepted"
+  while it waits.
+- **B. Two things.** "Later" is a state: the item is not wanted now (as a need's horizon). A
+  deferral is a wait on one act (decide, build, review, refine) for an item in any state, so an
+  accepted requirement whose build is put off stays accepted.
+- **C. Only deferral.** No "later" state: an item not wanted now is a proposal deferred to a point.
+
+**Suggested:** B. "Not wanted now" and "wanted, but not done yet" are different claims, and the
+second does not take an accepted item out of force.
+
+**Why you:** it shapes the lifecycle you ruled (MODEL-D003), and every kind of wait after it.
 
 ## SG-GRND-08. What can be deferred (batch 12 Q2)
 - kind: decision
@@ -117,12 +128,24 @@ review put off again and again shows).
 - confidence: low
 - lock-in: costly
 
-Events the tool sees in the spec (a date, an item reaching a state, a report written, a grade
-reaching a level, an area built, a deferral coming back), plus named events an author declares and
-fires by hand (such as "a second user starts using spottor"), each with a backstop since nobody
-may ever fire it. Not yet: events from git (a tag, a release).
+You ruled that a deferral or a review comes back at a date or on an event (REVIEW-D001), that an
+event is one concept (REVIEW-D002), and that every chain of events ends in a backstop
+(REVIEW-D003).
 
-**Why you:** the catalogue fixes what a wait can name, in files and in the guide.
+**Question:** which events can a wait name?
+
+- **A. Only what spottor sees in the spec:** a date; an item reaches a state (accepted, answered,
+  built, retired); a report is written; a grade reaches a level; an area is built (each
+  requirement in force is built); a deferral comes back.
+- **B. A, and named events an author declares and fires by hand,** such as "a second user starts
+  using spottor". Each needs a backstop, since nobody may ever fire it.
+- **C. B, and events from outside the spec:** a git tag, a release, a branch merged.
+
+**Suggested:** B. Many real triggers are things only a person knows of (MODEL-A001 waits on a
+second user), and the backstop keeps a forgotten one from waiting for ever. C means reading git
+refs on every run, and can be added later.
+
+**Why you:** the list fixes what a wait can name, in the files and in the guide.
 
 ## SG-GRND-10. When a deferral comes back (batch 12 Q4)
 - kind: decision
