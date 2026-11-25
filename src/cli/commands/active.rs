@@ -1,0 +1,151 @@
+//! `active on|off|status`: the human toggles whether they are active; each period is logged.
+
+use std::path::Path;
+
+use jiff::Timestamp;
+
+use super::super::env::Run;
+use super::super::{CliError, Env};
+use crate::auto::activity::{self, On};
+use crate::auto::config::ActivitySection;
+use crate::auto::{AutoError, activity::human_of};
+use crate::model::activity::{ACTIVITY_LOG, ActivityLog, PeriodState};
+use crate::model::history::Author;
+use crate::store::{LockGuard, Repo};
+use crate::write::diff::unified;
+
+/// The toggle.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Toggle {
+    /// Start a period (or, while active, reset its timeout).
+    On,
+    /// End the open period.
+    Off,
+    /// Show who is active and the current spec.
+    Status,
+}
+
+/// Arguments of `active`.
+#[derive(Debug, clap::Args)]
+pub struct ActiveArgs {
+    /// on, off or status.
+    #[arg(value_enum)]
+    pub toggle: Toggle,
+    /// The time of the toggle (RFC 3339, as `2026-11-25T19:30:00Z`); defaults to now.
+    #[arg(long, value_name = "TIME")]
+    pub at: Option<Timestamp>,
+}
+
+/// Write the log of `dir` (or, on a dry run, print its diff).
+pub(super) fn save(
+    env: &Env,
+    repo: &Repo,
+    dir: &Path,
+    before: &ActivityLog,
+    after: &ActivityLog,
+) -> Result<(), CliError> {
+    match env.run {
+        Run::DryRun => {
+            let old = before.render().map_err(AutoError::from)?;
+            let new = after.render().map_err(AutoError::from)?;
+            let name = repo.relative(dir).join(ACTIVITY_LOG);
+            let had = dir.join(ACTIVITY_LOG).is_file();
+            print!(
+                "{}",
+                unified(
+                    &name.display().to_string(),
+                    had.then_some(old.as_str()),
+                    Some(&new)
+                )
+            );
+        }
+        Run::Write => activity::write_log(dir, after)?,
+    }
+    Ok(())
+}
+
+/// Run `active`.
+pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
+    let repo = env.repo()?;
+    let dir = env.one_spec(&repo)?;
+    let config = env.config(&repo, &dir)?;
+    let settings = ActivitySection::of(&config)?;
+    let now = match args.at {
+        Some(t) => t,
+        None => activity::now()?,
+    };
+    if args.toggle == Toggle::Status {
+        return status(&repo, &dir, &settings, now);
+    }
+    let author = env.writer(&repo)?.author;
+    let human = match &author {
+        Author::Person { .. } => human_of(&author).to_owned(),
+        Author::Agent { .. } => return Err(AutoError::AgentToggle.into()),
+    };
+    let _lock = match env.run {
+        Run::Write => Some(LockGuard::acquire(&repo.lock_path())?),
+        Run::DryRun => None,
+    };
+    if args.toggle == Toggle::On
+        && env.run == Run::Write
+        && let Some(old) = activity::other_than_current(&repo, &dir)?
+    {
+        activity::switch_to(&repo, &dir, &human, settings.timeout, now)?;
+        println!(
+            "the current spec is now {} (it was {})",
+            repo.relative(&dir).display(),
+            old.display()
+        );
+    }
+    let before = activity::read_log(&dir)?;
+    let mut log = before.clone();
+    match args.toggle {
+        Toggle::On => {
+            let what = activity::toggle_on(&mut log, &human, settings.timeout, now);
+            save(env, &repo, &dir, &before, &log)?;
+            if env.run == Run::Write {
+                activity::set_current_spec(&repo, &dir)?;
+                match what {
+                    On::Started => println!("{human} is active from {now}"),
+                    On::Renewed => println!("{human} is still active; the timeout runs from {now}"),
+                }
+            }
+        }
+        Toggle::Off => {
+            let ended = activity::toggle_off(&mut log, &human, settings.timeout, now)?;
+            save(env, &repo, &dir, &before, &log)?;
+            if env.run == Run::Write {
+                println!("{human} was active from {} to {now}", ended.start);
+            }
+        }
+        Toggle::Status => {}
+    }
+    Ok(0)
+}
+
+fn status(
+    repo: &Repo,
+    dir: &Path,
+    settings: &ActivitySection,
+    now: Timestamp,
+) -> Result<u8, CliError> {
+    let log = activity::read_log(dir)?;
+    match activity::current_spec(repo)? {
+        Some(c) => println!("current spec: {}", c.display()),
+        None => println!("current spec: none yet"),
+    }
+    let mut any = false;
+    for p in log.periods.values() {
+        if let PeriodState::Open { renewed } = activity::as_of(p, settings.timeout, now) {
+            any = true;
+            println!(
+                "{} is active since {} (last toggled on {renewed}; timeout {})",
+                p.human, p.start, settings.timeout
+            );
+        }
+    }
+    if !any {
+        println!("no human is active");
+    }
+    Ok(0)
+}

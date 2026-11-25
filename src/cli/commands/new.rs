@@ -740,6 +740,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         }
     };
     let written = changed.check(today)?.commit()?;
+    super::super::output::print_notes(&written.notes);
     match env.run {
         Run::DryRun => print!("{}", written.diff),
         Run::Write => {

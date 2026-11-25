@@ -6,6 +6,7 @@ use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 
 use super::ItemKind;
+use super::activity::Activity;
 use super::dictionary::Dictionary;
 use super::grade::Assessment;
 use super::id::{
@@ -97,6 +98,8 @@ pub struct Spec {
     pub tombstones: BTreeMap<ItemId, Tombstone>,
     /// Ids whose file exists but could not be read; never given out again while it exists.
     pub unreadable: BTreeSet<ItemId>,
+    /// The activity log (`activity.log`), written only by the activity commands.
+    pub activity: Activity,
 }
 
 /// A borrowed item of any kind.
@@ -186,6 +189,7 @@ impl Spec {
             spikes: BTreeMap::new(),
             tombstones: BTreeMap::new(),
             unreadable: BTreeSet::new(),
+            activity: Activity::default(),
         }
     }
 

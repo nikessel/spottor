@@ -143,8 +143,12 @@ codes! {
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
     /// A non-goal that names no guard.
     NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
-    /// A write above the ceiling of its kind and area.
-    AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
+    /// An item last written above the ceiling in force now (a ceiling lowered later), not reviewed since.
+    AboveCeiling = ("A001", "above-ceiling", Warn, Free, [Auto]);
+    /// Two periods of one human in the activity log overlap.
+    OverlappingPeriods = ("A002", "overlapping-periods", Warn, Free, [Auto]);
+    /// The `[activity]` configuration does not read.
+    ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
     /// A statement or sentence longer than the spec's word limit.

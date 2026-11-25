@@ -44,6 +44,8 @@ reference; this page says how they look on disk.
 <spec>/areas/CODE/dictionary.json   the area's terms (always present)
 <spec>/areas/CODE/findings.md    the area's findings (optional)
 <spec>/areas/CODE/{requirements,decisions,questions,assumptions,spikes,reports}/NNN.json
+<spec>/activity.log              the activity log (optional; below)
+<spec>/.gitattributes            `activity.log merge=union`, written by `init`
 <spec>/.retired/<kind>.json      retired items and tombstones of one kind:
                                  need, non-goal, group, dimension, report, requirement,
                                  decision, question, assumption, spike
@@ -253,6 +255,33 @@ Kinds: `{"noun": {"plural"?}}`, `{"verb": {…}}`, `{"adjective": {"comparative"
 plain vocabulary is a file `{"words": [...]}` at the path `[spec] vocabulary` names in
 `spottor.toml`.
 
+## `activity.log`
+
+The periods in which a human was active and the check-ins, one JSON object per line, ordered by
+time. Git merges it by union (`init` writes the `.gitattributes` line), so both sides' lines are
+kept; a period is named by its human and its start, and when a merge leaves two versions of one
+period, reading keeps one: an ended one over an open one, the earlier end of two ended ones, the
+later renewal of two open ones. A line that does not read makes the whole log malformed
+(`S001`); spottor does not write it until it is fixed. Times are RFC 3339 in UTC, to the second.
+
+```
+{"period":{"human":"nikessel","start":"2026-11-25T10:00:00Z","state":{"open":{"renewed":"2026-11-25T10:20:00Z"}}}}
+{"period":{"human":"nikessel","start":"2026-11-25T08:00:00Z","state":{"ended":{"at":"2026-11-25T08:30:00Z","by":"timeout"}}}}
+{"checkin":{"author":{"person":{"name":"nikessel"}},"at":"2026-11-25T11:00:00Z","above_recommend":12}}
+```
+
+- `state`: `{"open": {"renewed"}}` (the last toggle on; the timeout runs from it) or
+  `{"ended": {"at", "by"}}`, `by` one of `toggle`, `timeout` (ended at `renewed` plus the timeout,
+  written at the next toggle), `switch` (the human began work on another spec).
+- `checkin.above_recommend`: the writes above recommend in the spec at the check-in; the reminder
+  counts from it.
+- Overlapping periods of one human are `A002 overlapping-periods` (a warning; set the level in
+  `[lints]`).
+
+The current spec is named in `.git/spottor/current-spec` (its directory relative to the root).
+`active on` sets it; a write to another spec switches it (ending the human's open period there
+with `switch` and opening one in the new spec), or is refused, as `[activity] other_spec` says.
+
 ## Configuration: `spottor.toml`
 
 At the repository root (or `.config/spottor.toml`, not both); a `spottor.toml` in a subdirectory
@@ -291,6 +320,23 @@ with none of them matches the path and everything below it. Each pattern gives a
 in a content file is an error unless `ids_allowed` covers the file; only ids the spec has given
 count (live, retired or once given), and the spec's own directory is never scanned. A custom
 parser's `timeout_ms` (default 10000) bounds each answer.
+
+`[activity]` (all optional; a wrong key or value is `A003 activity-config`):
+
+```toml
+[activity]
+timeout = "30m"         # an open period ends this long after the last toggle on: Nm, Nh or "off"
+enforce = "off"         # a write at a mode other than autonomous while no human is active:
+                        # "off" (allowed), "warn" (a warning after the write), "refuse"
+other_spec = "switch"   # a write to a spec other than the current one: "switch" or "refuse"
+checkin_after = 20      # remind after this many writes above recommend since the last
+                        # check-in; absent (the default) never reminds
+```
+
+The ceiling of a write is the strictest of the spec's ceiling, its kind's, the area's, the area
+kind's, and `risk_binding` of the area's risk and of the item's own risk (requirements). An item
+whose last content write (created or amended) is above the ceiling in force now, with no review
+after it, is `A001 above-ceiling` (a warning: a ceiling lowered later brings it back for review).
 
 spottor's own state lives in the git directory of the working tree: `.git/spottor/lock` (the
 write lock), `.git/spottor/check-output.*` (long output), `.git/spottor/history/` (a spec read

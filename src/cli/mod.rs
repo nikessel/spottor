@@ -96,7 +96,7 @@ pub enum Command {
     /// Print a guide.
     Guide(stubs::GuideArgs),
     /// Toggle activity tracking.
-    Active(stubs::ActiveArgs),
+    Active(active::ActiveArgs),
     /// Anchor a requirement to what implements and enforces it, or record its anchors as reviewed.
     Anchor(anchor::AnchorArgs),
     /// List the items that govern a file or a line; for a file none governs, those beside it.
@@ -104,9 +104,9 @@ pub enum Command {
     /// Allow the custom parser the configuration names for an extension, as it is now.
     AllowParser(allow_parser::AllowParserArgs),
     /// Totals of modes, causes and time.
-    Stats(stubs::StatsArgs),
+    Stats(stats::StatsArgs),
     /// Record a check-in.
-    Checkin(stubs::CheckinArgs),
+    Checkin(checkin::CheckinArgs),
 }
 
 /// Why a command could not run (exit code 2).
@@ -148,6 +148,9 @@ pub enum CliError {
     /// An anchor command failed.
     #[error(transparent)]
     Anchor(#[from] crate::anchor::AnchorError),
+    /// An automation step stopped.
+    #[error(transparent)]
+    Auto(#[from] crate::auto::AutoError),
     /// Output could not be written.
     #[error("cannot write output: {0}")]
     Output(#[from] std::io::Error),
@@ -175,9 +178,9 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Render(_) => stubs::not_built("render"),
         Command::LintText(a) => lint_text::run(&env, a),
         Command::Guide(_) => stubs::not_built("guide"),
-        Command::Active(_) => stubs::not_built("active"),
-        Command::Stats(_) => stubs::not_built("stats"),
-        Command::Checkin(_) => stubs::not_built("checkin"),
+        Command::Active(a) => active::run(&env, a),
+        Command::Stats(a) => stats::run(&env, a),
+        Command::Checkin(a) => checkin::run(&env, a),
         Command::Anchor(a) => anchor::run(&env, a),
         Command::Which(a) => which::run(&env, a),
         Command::AllowParser(a) => allow_parser::run(&env, a),

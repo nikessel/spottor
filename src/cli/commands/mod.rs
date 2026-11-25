@@ -1,10 +1,12 @@
 //! One module per command.
 
+pub mod active;
 pub mod allow_parser;
 pub mod amend;
 pub mod anchor;
 pub mod apply;
 pub mod check;
+pub mod checkin;
 pub mod defer;
 pub mod fire;
 pub mod fmt;
@@ -14,6 +16,7 @@ pub mod lint_text;
 pub mod move_item;
 pub mod new;
 pub mod review;
+pub mod stats;
 pub mod status;
 pub mod stubs;
 pub mod term;

@@ -94,6 +94,7 @@ pub fn write_change(
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     let changed = tx.apply(&writer, |spec| change(spec, &config))?;
     let written = changed.check(env.today)?.commit()?;
+    super::super::output::print_notes(&written.notes);
     match env.run {
         Run::DryRun => print!("{}", written.diff),
         Run::Write => {

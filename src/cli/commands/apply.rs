@@ -36,6 +36,7 @@ pub fn transact(
         Ok(done.touched)
     })?;
     let written = changed.check(env.today)?.commit()?;
+    super::super::output::print_notes(&written.notes);
     match env.run {
         Run::DryRun => print!("{}", written.diff),
         Run::Write => {

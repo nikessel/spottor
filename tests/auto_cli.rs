@@ -1,0 +1,422 @@
+//! Automation through the binary: modes and authors on writes, ceilings, the setup first, the
+//! activity commands, enforcement, the current spec, check-ins and the reports.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+
+use std::fs;
+use std::path::Path;
+use std::process::{Command, Output};
+
+fn run(dir: &Path, args: &[&str], agent: Option<&str>) -> Output {
+    let mut c = Command::new(env!("CARGO_BIN_EXE_spottor"));
+    c.args(args)
+        .args(["--date", "2026-11-25"])
+        .current_dir(dir)
+        .env("NO_COLOR", "1");
+    match agent {
+        Some(a) => c.env("SPOTTOR_AGENT", a),
+        None => c.env_remove("SPOTTOR_AGENT").args(["--author", "tester"]),
+    };
+    c.output().expect("run spottor")
+}
+
+fn spottor(dir: &Path, args: &[&str]) -> Output {
+    run(dir, args, None)
+}
+
+fn text(o: &Output) -> String {
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&o.stdout),
+        String::from_utf8_lossy(&o.stderr)
+    )
+}
+
+fn ok(o: Output) -> Output {
+    assert!(o.status.success(), "{}", text(&o));
+    o
+}
+
+fn repo() -> tempfile::TempDir {
+    let d = tempfile::tempdir().unwrap();
+    let o = Command::new("git")
+        .args(["init", "-q", "-b", "main"])
+        .current_dir(d.path())
+        .output()
+        .expect("run git init");
+    assert!(o.status.success(), "{}", text(&o));
+    d
+}
+
+/// A spec at `dir` with default mode options:human_first and the given ceiling.
+fn init(root: &Path, dir: &str, ceiling: &str) {
+    ok(spottor(
+        root,
+        &[
+            "init",
+            dir,
+            "--title",
+            "Demo",
+            "--default-mode",
+            "options:human_first",
+            "--ceiling",
+            ceiling,
+        ],
+    ));
+}
+
+fn new_group(root: &Path, extra: &[&str]) -> Output {
+    let mut args = vec![
+        "new",
+        "group",
+        "--title",
+        "Developers",
+        "--description",
+        "People who build it.",
+    ];
+    args.extend_from_slice(extra);
+    spottor(root, &args)
+}
+
+fn json(path: &Path) -> serde_json::Value {
+    serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn config(root: &Path, text: &str) {
+    let mut c = fs::read_to_string(root.join("spottor.toml")).unwrap();
+    c.push_str(text);
+    fs::write(root.join("spottor.toml"), c).unwrap();
+}
+
+#[test]
+fn a_write_records_its_mode_and_its_author() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(new_group(d.path(), &["--mode", "recommend:agent_first"]));
+    let g = json(&d.path().join("spec/groups/001.json"));
+    let w = &g["writes"][0];
+    assert_eq!(w["mode"], serde_json::json!({"recommend": "agent_first"}));
+    assert_eq!(
+        w["author"],
+        serde_json::json!({"person": {"name": "tester"}})
+    );
+}
+
+#[test]
+fn an_agent_write_records_the_human_it_wrote_for() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    let o = run(
+        d.path(),
+        &[
+            "new",
+            "group",
+            "--title",
+            "Developers",
+            "--description",
+            "People who build it.",
+            "--for",
+            "nikessel",
+            "--delegated",
+        ],
+        Some("claude/claude-opus-5-5"),
+    );
+    ok(o);
+    let g = json(&d.path().join("spec/groups/001.json"));
+    assert_eq!(
+        g["writes"][0]["author"],
+        serde_json::json!({"agent": {"name": "claude", "model": "claude-opus-5-5",
+                                     "acting_for": "nikessel", "delegation": "delegated"}})
+    );
+}
+
+#[test]
+fn a_write_naming_no_mode_records_the_default_of_the_setup() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    ok(new_group(d.path(), &[]));
+    let g = json(&d.path().join("spec/groups/001.json"));
+    assert_eq!(
+        g["writes"][0]["mode"],
+        serde_json::json!({"options": "human_first"})
+    );
+}
+
+#[test]
+fn a_write_above_the_ceiling_is_refused_and_nothing_is_written() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let o = new_group(d.path(), &["--mode", "autonomous"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("above its ceiling"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/001.json").exists());
+}
+
+#[test]
+fn no_item_is_created_before_the_setup_holds_a_default_mode() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let path = d.path().join("spec/spec.json");
+    let mut spec = json(&path);
+    spec.as_object_mut().unwrap().remove("autonomy");
+    fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
+    let o = new_group(d.path(), &[]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(!d.path().join("spec/groups").exists());
+}
+
+#[test]
+fn init_marks_the_activity_log_for_a_union_merge() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    assert_eq!(
+        fs::read_to_string(d.path().join("spec/.gitattributes")).unwrap(),
+        "activity.log merge=union\n"
+    );
+}
+
+fn log_lines(root: &Path, spec: &str) -> Vec<serde_json::Value> {
+    fs::read_to_string(root.join(spec).join("activity.log"))
+        .unwrap()
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect()
+}
+
+#[test]
+fn toggling_on_starts_a_period_and_off_ends_it() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    ok(spottor(
+        d.path(),
+        &["active", "on", "--at", "2026-11-25T10:00:00Z"],
+    ));
+    let lines = log_lines(d.path(), "spec");
+    assert_eq!(
+        lines,
+        [
+            serde_json::json!({"period": {"human": "tester", "start": "2026-11-25T10:00:00Z",
+                                       "state": {"open": {"renewed": "2026-11-25T10:00:00Z"}}}})
+        ]
+    );
+    ok(spottor(
+        d.path(),
+        &["active", "off", "--at", "2026-11-25T10:20:00Z"],
+    ));
+    let lines = log_lines(d.path(), "spec");
+    assert_eq!(
+        lines[0]["period"]["state"],
+        serde_json::json!({"ended": {"at": "2026-11-25T10:20:00Z", "by": "toggle"}})
+    );
+    // The log is no part of the rendered spec: it checks clean.
+    ok(spottor(d.path(), &["check", "--deny-warnings"]));
+    // An agent does not toggle a human's activity.
+    let o = run(
+        d.path(),
+        &["active", "on", "--for", "tester"],
+        Some("claude/m"),
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+}
+
+#[test]
+fn a_forgotten_period_ends_as_timed_out_at_the_next_toggle() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    ok(spottor(
+        d.path(),
+        &["active", "on", "--at", "2026-11-25T10:00:00Z"],
+    ));
+    ok(spottor(
+        d.path(),
+        &["active", "on", "--at", "2026-11-25T11:00:00Z"],
+    ));
+    let lines = log_lines(d.path(), "spec");
+    assert_eq!(lines.len(), 2);
+    assert_eq!(
+        lines[0]["period"]["state"],
+        serde_json::json!({"ended": {"at": "2026-11-25T10:30:00Z", "by": "timeout"}})
+    );
+    assert_eq!(lines[1]["period"]["start"], "2026-11-25T11:00:00Z");
+    // The configured timeout holds.
+    config(d.path(), "[activity]\ntimeout = \"2h\"\n");
+    ok(spottor(
+        d.path(),
+        &["active", "on", "--at", "2026-11-25T12:30:00Z"],
+    ));
+    let lines = log_lines(d.path(), "spec");
+    assert_eq!(lines.len(), 2, "renewed within two hours");
+}
+
+#[test]
+fn overlapping_periods_are_reported_at_the_configured_level() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let p = |start: &str, end: &str| {
+        format!(
+            "{{\"period\":{{\"human\":\"tester\",\"start\":\"{start}\",\"state\":{{\"ended\":{{\"at\":\"{end}\",\"by\":\"toggle\"}}}}}}}}\n"
+        )
+    };
+    let log = p("2026-11-25T10:00:00Z", "2026-11-25T11:00:00Z")
+        + &p("2026-11-25T10:30:00Z", "2026-11-25T11:30:00Z");
+    fs::write(d.path().join("spec/activity.log"), log).unwrap();
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(0), "a warning by default");
+    assert!(text(&o).contains("A002"), "{}", text(&o));
+    config(d.path(), "[lints]\noverlapping-periods = \"deny\"\n");
+    let o = spottor(d.path(), &["check"]);
+    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
+}
+
+#[test]
+fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    // Not enforced: the write goes ahead.
+    ok(new_group(d.path(), &[]));
+    config(d.path(), "[activity]\nenforce = \"refuse\"\n");
+    let o = new_group(d.path(), &[]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("no human is active"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/002.json").exists());
+    // Autonomous writes need no human.
+    ok(new_group(d.path(), &["--mode", "autonomous"]));
+    // Reads are never held back.
+    ok(spottor(d.path(), &["check"]));
+    ok(spottor(d.path(), &["active", "on"]));
+    ok(new_group(d.path(), &[]));
+    assert!(d.path().join("spec/groups/003.json").exists());
+}
+
+#[test]
+fn a_write_while_no_human_is_active_is_warned_where_configured() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    config(d.path(), "[activity]\nenforce = \"warn\"\n");
+    let o = ok(new_group(d.path(), &[]));
+    assert!(
+        String::from_utf8_lossy(&o.stderr).contains("warning: no human is active"),
+        "{}",
+        text(&o)
+    );
+    assert!(d.path().join("spec/groups/001.json").exists());
+}
+
+#[test]
+fn a_write_to_another_spec_is_refused_where_configured() {
+    let d = repo();
+    init(d.path(), "a", "autonomous");
+    init(d.path(), "b", "autonomous");
+    ok(spottor(d.path(), &["--spec", "a", "active", "on"]));
+    assert_eq!(
+        fs::read_to_string(d.path().join(".git/spottor/current-spec")).unwrap(),
+        "a\n"
+    );
+    config(d.path(), "[activity]\nother_spec = \"refuse\"\n");
+    let o = new_group(d.path(), &["--spec", "b"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("the current spec is a"), "{}", text(&o));
+    assert!(!d.path().join("b/groups/001.json").exists());
+    ok(new_group(d.path(), &["--spec", "a"]));
+}
+
+#[test]
+fn a_write_to_another_spec_switches_to_it_by_default() {
+    let d = repo();
+    init(d.path(), "a", "autonomous");
+    init(d.path(), "b", "autonomous");
+    ok(spottor(d.path(), &["--spec", "a", "active", "on"]));
+    ok(new_group(d.path(), &["--spec", "b"]));
+    assert_eq!(
+        fs::read_to_string(d.path().join(".git/spottor/current-spec")).unwrap(),
+        "b\n"
+    );
+    let a = log_lines(d.path(), "a");
+    assert_eq!(a[0]["period"]["state"]["ended"]["by"], "switch");
+    let b = log_lines(d.path(), "b");
+    assert!(b[0]["period"]["state"]["open"].is_object(), "{b:?}");
+}
+
+#[test]
+fn a_checkin_is_recorded_in_the_log() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(new_group(d.path(), &["--mode", "autonomous"]));
+    ok(spottor(
+        d.path(),
+        &["checkin", "--at", "2026-11-25T10:00:00Z"],
+    ));
+    let lines = log_lines(d.path(), "spec");
+    assert_eq!(
+        lines,
+        [
+            serde_json::json!({"checkin": {"author": {"person": {"name": "tester"}},
+                                        "at": "2026-11-25T10:00:00Z", "above_recommend": 1}})
+        ]
+    );
+}
+
+#[test]
+fn a_reminder_comes_after_the_configured_writes_above_recommend() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    config(d.path(), "[activity]\ncheckin_after = 2\n");
+    let reminded = |o: &Output| String::from_utf8_lossy(&o.stderr).contains("check in");
+    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
+    assert!(!reminded(&o), "{}", text(&o));
+    let o = ok(new_group(d.path(), &["--mode", "recommend:agent_first"]));
+    assert!(!reminded(&o), "recommend is not above recommend");
+    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
+    assert!(reminded(&o), "{}", text(&o));
+    ok(spottor(d.path(), &["checkin"]));
+    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
+    assert!(!reminded(&o), "counted from the check-in: {}", text(&o));
+}
+
+#[test]
+fn the_reports_list_on_behalf_decisions_modes_and_active_time() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(new_group(d.path(), &["--mode", "autonomous"]));
+    ok(new_group(d.path(), &[]));
+    let o = ok(spottor(d.path(), &["stats", "modes"]));
+    let out = String::from_utf8_lossy(&o.stdout);
+    assert!(
+        out.lines()
+            .any(|l| l.starts_with("autonomous") && l.contains(" 1 ")),
+        "{out}"
+    );
+    assert!(out.lines().any(|l| l.starts_with("options:human_first")));
+    config(d.path(), "[activity]\ntimeout = \"2h\"\n");
+    ok(spottor(
+        d.path(),
+        &["active", "on", "--at", "2026-11-25T10:00:00Z"],
+    ));
+    ok(spottor(
+        d.path(),
+        &["active", "off", "--at", "2026-11-25T11:15:00Z"],
+    ));
+    let o = ok(spottor(d.path(), &["stats", "active"]));
+    assert!(
+        String::from_utf8_lossy(&o.stdout).contains("tester active 1h15m"),
+        "{}",
+        text(&o)
+    );
+    let o = ok(spottor(d.path(), &["stats", "on-behalf"]));
+    assert!(String::from_utf8_lossy(&o.stdout).contains("0 decision(s)"));
+}
+
+#[test]
+fn a_dry_run_toggle_shows_the_log_diff_and_writes_nothing() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let o = ok(spottor(
+        d.path(),
+        &["--dry-run", "active", "on", "--at", "2026-11-25T10:00:00Z"],
+    ));
+    assert!(
+        String::from_utf8_lossy(&o.stdout).contains("+{\"period\""),
+        "{}",
+        text(&o)
+    );
+    assert!(!d.path().join("spec/activity.log").exists());
+}

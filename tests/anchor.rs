@@ -10,6 +10,7 @@ use std::fs;
 use spottor::anchor::resolve::split_lines;
 use spottor::anchor::{resolver, selector::Target};
 use spottor::diag::Code;
+use spottor::model::history::Mode;
 use spottor::model::kinds::{Enforcer, EnforcerClass};
 use spottor::model::point::{Act, Deferral, Point};
 use spottor::store::Config;
@@ -389,6 +390,20 @@ fn content_that_existed_before_the_item_can_be_anchored() {
     assert!(o.status.success(), "{}", text(&o));
     assert_eq!(lab.content_diags(), vec![]);
     assert_eq!(split_lines(b"a\nb").len(), 2);
+}
+
+#[test]
+fn anchoring_an_implementation_records_the_code_mode() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&["--impl", "src/util/more.rs", "--code-mode", "facts_only"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.requirement().code_mode, Mode::FactsOnly);
+    let o = lab.anchor(&["--code-mode", "unknown:written before spottor"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(
+        lab.requirement().code_mode,
+        Mode::Unknown("written before spottor".into())
+    );
 }
 
 /// Replace `from` with `to` in every spec file that holds it.

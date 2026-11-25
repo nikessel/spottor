@@ -59,6 +59,7 @@ impl Registry {
         crate::lang::register(&mut r);
         crate::review::register(&mut r);
         crate::anchor::register(&mut r);
+        crate::auto::register(&mut r);
         r
     }
 

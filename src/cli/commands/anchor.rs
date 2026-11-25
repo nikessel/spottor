@@ -10,6 +10,7 @@ use crate::anchor::drift::{Status, status};
 use crate::anchor::resolve::{Resolver, Selected, Selection};
 use crate::anchor::selector::Target;
 use crate::anchor::{AnchorError, resolver};
+use crate::auto::code_mode::{CodeModeArg, record_code_mode};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
 use crate::model::id::{ItemId, RequirementId};
@@ -40,6 +41,8 @@ pub struct AnchorArgs {
     /// Record the current content of every anchor of the requirement as reviewed.
     #[arg(long)]
     pub review: bool,
+    #[command(flatten)]
+    pub code: CodeModeArg,
 }
 
 /// A selector as a user writes it, in canonical form.
@@ -139,9 +142,10 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         && args.enforcer.is_empty()
         && args.remove.is_empty()
         && !args.review
+        && args.code.code_mode.is_none()
     {
         return Err(CliError::Usage(
-            "name what to do: --impl, --enforcer, --remove or --review".into(),
+            "name what to do: --impl, --enforcer, --remove, --review or --code-mode".into(),
         ));
     }
     let id = requirement_id(&args.id)?;
@@ -192,6 +196,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             .get_mut(&id)
             .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
         let mut act = None;
+        let built = !new_impl.is_empty();
         for sel in &removed {
             let before = req.anchors.implementation.len() + req.anchors.enforcer.len();
             req.anchors.implementation.retain(|a| a.selector.0 != *sel);
@@ -256,12 +261,19 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             }
             act = act.or(Some(WriteAct::Reviewed));
         }
+        // Anchoring an implementation builds the requirement: record the mode its code was written at.
+        if built || args.code.code_mode.is_some() {
+            let mode = record_code_mode(spec, &id, args.code.code_mode.clone(), &writer)?;
+            report.push(format!("code mode {mode}"));
+            act = act.or(Some(WriteAct::Linked));
+        }
         Ok(match act {
             Some(a) => vec![Touch::Item(ItemId::Requirement(id.clone()), a)],
             None => Vec::new(),
         })
     })?;
     let written = changed.check(env.today)?.commit()?;
+    super::super::output::print_notes(&written.notes);
     match env.run {
         Run::DryRun => print!("{}", written.diff),
         Run::Write => {
@@ -326,6 +338,7 @@ pub fn fix_moved(
         Ok(touched)
     })?;
     let written = changed.check(env.today)?.commit()?;
+    super::super::output::print_notes(&written.notes);
     if env.run == Run::DryRun {
         print!("{}", written.diff);
     }

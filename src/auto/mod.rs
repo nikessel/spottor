@@ -1,0 +1,228 @@
+//! Automation: modes, ceilings, risk, the activity log and check-ins (area AUTO).
+//!
+//! Core records the mode and author of each write; this area resolves the ceiling a write is held
+//! to (with risk), keeps the activity log, holds writes to an active human where the configuration
+//! enforces it, names the current spec, reminds of check-ins, and reports what each mode cost.
+
+pub mod activity;
+pub mod ceiling;
+pub mod checks;
+pub mod code_mode;
+pub mod config;
+pub mod stats;
+
+use std::io;
+use std::path::{Path, PathBuf};
+
+use jiff::Timestamp;
+
+use crate::diag::Registry;
+use crate::model::Spec;
+use crate::model::activity::LogError;
+use crate::model::history::{Author, Mode};
+use crate::store::atomic::WriteError;
+use crate::store::{Config, ConfigError, Repo};
+use config::{ActivitySection, Enforce, OtherSpec};
+
+/// The `.gitattributes` `init` writes in a new spec: git merges the activity log by union.
+pub const GITATTRIBUTES: &str = "activity.log merge=union\n";
+
+/// Register the automation checks.
+pub fn register(r: &mut Registry) {
+    checks::register(r);
+}
+
+/// Why an automation step stopped.
+#[derive(Debug, thiserror::Error)]
+pub enum AutoError {
+    /// `[activity]` is wrong.
+    #[error(transparent)]
+    Config(#[from] ConfigError),
+    /// The activity log does not read.
+    #[error("the activity log is malformed ({0}); fix it by hand before spottor writes it")]
+    MalformedLog(LogError),
+    /// A file could not be read.
+    #[error("cannot read {}: {source}", path.display())]
+    Io {
+        /// The file.
+        path: PathBuf,
+        /// The cause.
+        #[source]
+        source: io::Error,
+    },
+    /// A file could not be written.
+    #[error(transparent)]
+    Write(#[from] WriteError),
+    /// The log could not be rendered.
+    #[error("cannot render the activity log: {0}")]
+    Json(#[from] serde_json::Error),
+    /// A time out of range.
+    #[error("a time out of range: {0}")]
+    Time(#[from] jiff::Error),
+    /// Toggle off with no open period.
+    #[error("{human} is not active; toggle on with `spottor active on`")]
+    NotActive {
+        /// The human.
+        human: String,
+    },
+    /// Only a human toggles their own activity.
+    #[error(
+        "an agent does not toggle a human's activity; the human runs `spottor active` without SPOTTOR_AGENT"
+    )]
+    AgentToggle,
+    /// A write needing a human while none is active, where enforced.
+    #[error(
+        "no human is active, and a write at mode {mode} needs one; toggle on with `spottor active on`, or write at mode autonomous"
+    )]
+    NoHumanActive {
+        /// The mode of the write.
+        mode: Mode,
+    },
+    /// A write to a spec other than the current one, where refused.
+    #[error(
+        "the current spec is {}, not {}; switch with `spottor active on` in the spec you work on",
+        current.display(),
+        target.display()
+    )]
+    OtherSpec {
+        /// The current spec.
+        current: PathBuf,
+        /// The spec written to.
+        target: PathBuf,
+    },
+}
+
+/// What the write transaction keeps for automation between its steps.
+#[derive(Debug, Clone)]
+pub struct TxState {
+    settings: ActivitySection,
+    repo: Repo,
+    dir: PathBuf,
+    now: Timestamp,
+    /// The current spec, when it is another one than the spec written to.
+    other: Option<PathBuf>,
+    human: Option<String>,
+    notes: Vec<String>,
+}
+
+impl TxState {
+    /// On opening a write: read `[activity]` and refuse a write to another spec where configured.
+    pub fn open(repo: &Repo, dir: &Path, config: &Config) -> Result<TxState, AutoError> {
+        let settings = ActivitySection::of(config)?;
+        let other = activity::other_than_current(repo, dir)?;
+        if let (Some(current), OtherSpec::Refuse) = (&other, settings.other_spec) {
+            return Err(AutoError::OtherSpec {
+                current: current.clone(),
+                target: repo.relative(dir).to_owned(),
+            });
+        }
+        Ok(TxState {
+            settings,
+            repo: repo.clone(),
+            dir: dir.to_owned(),
+            now: activity::now()?,
+            other,
+            human: None,
+            notes: Vec::new(),
+        })
+    }
+
+    /// Set the time the write happens at (the clock by default).
+    pub fn at(&mut self, now: Timestamp) {
+        self.now = now;
+    }
+
+    /// After the change is made in memory: hold writes needing a human to an active one, where
+    /// the configuration enforces it.
+    pub fn applied(
+        &mut self,
+        before: &Spec,
+        modes: &[Mode],
+        author: &Author,
+    ) -> Result<(), AutoError> {
+        self.human = Some(activity::human_of(author).to_owned());
+        let Some(mode) = modes.iter().find(|m| activity::needs_human(m)) else {
+            return Ok(());
+        };
+        if self.settings.enforce == Enforce::Off {
+            return Ok(());
+        }
+        let timeout = self.settings.timeout;
+        let mut active =
+            activity::active_humans(activity::readable(&before.activity)?, timeout, self.now);
+        if let Some(other) = &self.other {
+            let old = self.repo.root.join(other);
+            if old.join(crate::store::repo::SPEC_FILE).is_file() {
+                active.extend(activity::active_humans(
+                    &activity::read_log(&old)?,
+                    timeout,
+                    self.now,
+                ));
+            }
+        }
+        if !active.is_empty() {
+            return Ok(());
+        }
+        match self.settings.enforce {
+            Enforce::Refuse => Err(AutoError::NoHumanActive { mode: mode.clone() }),
+            Enforce::Warn => {
+                self.notes.push(format!(
+                    "warning: no human is active, and this write at mode {mode} needs one; toggle on with `spottor active on`"
+                ));
+                Ok(())
+            }
+            Enforce::Off => Ok(()),
+        }
+    }
+
+    /// After the checks pass: remind the author to check in once the writes above recommend
+    /// since the last check-in reach the configured number.
+    pub fn checked(&mut self, after: &Spec) {
+        let (Some(limit), crate::model::activity::Activity::Read(log)) =
+            (self.settings.checkin_after, &after.activity)
+        else {
+            return;
+        };
+        let since = activity::since_checkin(after, log);
+        if since >= u64::from(limit.get()) {
+            self.notes.push(format!(
+                "note: {since} write(s) above recommend since the last check-in (the configuration reminds at {limit}); check in with the human, then run `spottor checkin`"
+            ));
+        }
+    }
+
+    /// After the files are written: the spec written to becomes the current spec. The write is
+    /// done by now, so a failure to switch is reported as a warning, not as a failed write.
+    pub fn committed(mut self) -> Vec<String> {
+        let Some(human) = self.human.clone() else {
+            return self.notes;
+        };
+        let shown = self.repo.relative(&self.dir).display().to_string();
+        match activity::switch_to(
+            &self.repo,
+            &self.dir,
+            &human,
+            self.settings.timeout,
+            self.now,
+        ) {
+            Ok(Some(_)) => {
+                if let Some(old) = &self.other {
+                    self.notes.push(format!(
+                        "note: the current spec is now {shown} (it was {}); {human}'s active period moved with it",
+                        old.display()
+                    ));
+                }
+            }
+            Ok(None) => {}
+            Err(e) => self.notes.push(format!(
+                "warning: the write is done, but the current spec was not switched to {shown}: {e}"
+            )),
+        }
+        self.notes
+    }
+
+    /// The notes of a dry run (nothing switches).
+    pub fn notes(self) -> Vec<String> {
+        self.notes
+    }
+}
