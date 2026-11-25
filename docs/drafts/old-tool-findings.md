@@ -1108,6 +1108,28 @@ holds commit times.
 **Status:** open; research started (`evidence/research-02-time.md`). nikessel wants it to be a
 large part of the human-led day.
 
+**Ruled (nikessel, 2026-11-25), after the research:**
+
+- Manual tracking is the only real way. Reading and dictating are active too, and neither leaves a
+  trace: a message sent is not a sign of activity, and the gaps before it are not idleness.
+  Claude Code's active time counts the agent's work, which is not wanted.
+- spottor has one command, a simple toggle: the human is active now, or no longer active. The
+  human binds it to a keyboard shortcut; habit makes it cheap.
+- Tracking is configurable: off, or on. When on, it may also be enforced: a change at any mode
+  other than autonomous needs the human to be active while it is made.
+- No integration with Claude Code's messages. The transcripts can be used afterwards to check
+  whether the human remembered to toggle.
+- Whether sending a message ends the active period is decided later, outside spottor's code;
+  spottor only toggles and logs.
+- The log is in git somehow, but designed so that it does not grow as one file appended to on
+  every commit.
+
+**A fact on growth (agent, 2026-11-25):** a test repository with one JSON-lines file appended
+once per commit, 1000 commits, reached 68 KB of file and 12.2 MiB of loose objects, since each
+commit stores the whole file again. After `git gc` it packed to 282 KiB, as git stores the
+versions as deltas. The cost that stays is per commit: hashing and compressing the whole file,
+and an append at the end of one file conflicts when two branches both append.
+
 ## Change of plan (2026-11-25)
 
 nikessel, after session 2's answers and the area agreement: the spec takes too long at this rate
