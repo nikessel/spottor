@@ -2,8 +2,18 @@
 
 Say it like "spotter".
 
-spottor is the rewrite of toulmin. Nothing is built yet: the spec comes first, in
-[`docs/spec/spottor`](docs/spec/spottor), and it is written and checked with toulmin 0.6.0.
+spottor is the rewrite of toulmin. The spec came first, in
+[`docs/spec/spottor`](docs/spec/spottor), written with toulmin 0.6.0 and converted once to
+spottor's own format by [`tools/convert`](tools/convert). spottor now checks its own spec, with
+every requirement anchored to the code and tests that implement and enforce it:
+
+```sh
+cargo remote build
+./target/host/debug/spottor check --deny-warnings
+```
+
+The markdown views of the spec are rendered under
+[`docs/spec/spottor/views`](docs/spec/spottor/views) (`spottor render`).
 
 ## The name
 
