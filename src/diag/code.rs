@@ -147,6 +147,8 @@ codes! {
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
     /// A non-goal that names no guard.
     NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
+    /// A decision's answer to a question that only one of the two holds.
+    OneSidedAnswer = ("M014", "one-sided-answer", Deny, Free, [Model]);
     /// An item last written above the ceiling in force now (a ceiling lowered later), not reviewed since.
     AboveCeiling = ("A001", "above-ceiling", Warn, Free, [Auto]);
     /// Two periods of one human in the activity log overlap.

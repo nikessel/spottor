@@ -6,7 +6,7 @@ use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::grade::Grade;
 use crate::model::history::WriteAct;
-use crate::model::id::ItemId;
+use crate::model::id::{DecisionId, ItemId, QuestionId};
 use crate::model::kinds::Answer;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Pin};
 use crate::model::spec::Resolution;
@@ -110,6 +110,59 @@ fn uncite(c: &mut Citations, to: &ItemId) -> bool {
     }
 }
 
+/// A decision answers a question. Both hold the link, the decision's `answers` and the question's
+/// `answer`, so it reads the same from either side; this writes both or neither.
+pub(crate) fn answer(spec: &mut Spec, d: &DecisionId, q: &QuestionId) -> Result<(), ChangeError> {
+    let (dec, question) = match (spec.decisions.get(d), spec.questions.get(q)) {
+        (Some(dec), Some(question)) => (dec, question),
+        (None, _) => return Err(ChangeError::NoSuchItem(ItemId::Decision(d.clone()))),
+        (_, None) => return Err(ChangeError::NoSuchItem(ItemId::Question(q.clone()))),
+    };
+    let held_by_d = dec.answers.as_ref() == Some(q);
+    let held_by_q = matches!(&question.answer, Some(Answer::Decision(h)) if h == d);
+    if held_by_d && held_by_q {
+        return Err(already(
+            &ItemId::Decision(d.clone()),
+            &ItemId::Question(q.clone()),
+        ));
+    }
+    if let Some(other) = dec.answers.as_ref().filter(|h| *h != q) {
+        return Err(refuse(format!(
+            "{d} already answers {other}; unlink it first"
+        )));
+    }
+    if question.answer.is_some() && !held_by_q {
+        return Err(refuse(format!(
+            "{q} is answered already; unlink the answer first"
+        )));
+    }
+    if let Some(dec) = spec.decisions.get_mut(d) {
+        dec.answers = Some(q.clone());
+    }
+    if let Some(question) = spec.questions.get_mut(q) {
+        question.answer = Some(Answer::Decision(d.clone()));
+    }
+    Ok(())
+}
+
+/// Remove a decision's answer to a question from both sides; whether either side held it.
+fn unanswer(spec: &mut Spec, d: &DecisionId, q: &QuestionId) -> bool {
+    let mut held = false;
+    if let Some(dec) = spec.decisions.get_mut(d)
+        && dec.answers.as_ref() == Some(q)
+    {
+        dec.answers = None;
+        held = true;
+    }
+    if let Some(question) = spec.questions.get_mut(q)
+        && matches!(&question.answer, Some(Answer::Decision(h)) if h == d)
+    {
+        question.answer = None;
+        held = true;
+    }
+    held
+}
+
 fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
     let (from, to) = (&current(spec, &a.from)?, &current(spec, &a.to)?);
     if from == to {
@@ -131,6 +184,8 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
     if a.grade.is_some() && !matches!((from, to), (ItemId::Need(_), ItemId::Group(_))) {
         return Err(refuse("--grade is for a need's link to a group"));
     }
+    // An answer is held on both sides, so the target is written too.
+    let mut both = false;
     match from {
         ItemId::Requirement(r) => {
             let req = spec.requirements.get_mut(r).ok_or_else(missing)?;
@@ -164,15 +219,11 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
             }
         }
         ItemId::Decision(d) => {
-            let dec = spec.decisions.get_mut(d).ok_or_else(missing)?;
             if let ItemId::Question(q) = to {
-                if dec.answers.is_some() {
-                    return Err(refuse(format!(
-                        "{from} already answers a question; unlink it first"
-                    )));
-                }
-                dec.answers = Some(q.clone());
+                answer(spec, d, q)?;
+                both = true;
             } else {
+                let dec = spec.decisions.get_mut(d).ok_or_else(missing)?;
                 match cite(&mut dec.grounds, to, p) {
                     Some(true) => {}
                     Some(false) => return Err(already(from, to)),
@@ -217,18 +268,17 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
             let ItemId::Decision(d) = to else {
                 return Err(cannot(from, to));
             };
-            let question = spec.questions.get_mut(q).ok_or_else(missing)?;
-            if question.answer.is_some() {
-                return Err(refuse(format!(
-                    "{from} is answered already; unlink the answer first"
-                )));
-            }
-            question.answer = Some(Answer::Decision(d.clone()));
+            answer(spec, d, q)?;
+            both = true;
         }
         _ => return Err(cannot(from, to)),
     }
+    let mut touched = vec![Touch::Item(from.clone(), WriteAct::Linked)];
+    if both {
+        touched.push(Touch::Item(to.clone(), WriteAct::Linked));
+    }
     Ok(Done {
-        touched: vec![Touch::Item(from.clone(), WriteAct::Linked)],
+        touched,
         said: format!("linked {from} to {to}"),
     })
 }
@@ -236,6 +286,8 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
 fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeError> {
     let missing = || ChangeError::NoSuchItem(from.clone());
     let absent = || refuse(format!("{from} does not link to {to}"));
+    // An answer is held on both sides, so the target is written too.
+    let mut both = false;
     match from {
         ItemId::Requirement(r) => {
             let req = spec.requirements.get_mut(r).ok_or_else(missing)?;
@@ -265,10 +317,15 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
             }
         }
         ItemId::Decision(d) => {
-            let dec = spec.decisions.get_mut(d).ok_or_else(missing)?;
+            if !spec.decisions.contains_key(d) {
+                return Err(missing());
+            }
             match to {
-                ItemId::Question(q) if dec.answers.as_ref() == Some(q) => dec.answers = None,
-                _ if uncite(&mut dec.grounds, to) => {}
+                ItemId::Question(q) if unanswer(spec, d, q) => both = true,
+                _ if spec
+                    .decisions
+                    .get_mut(d)
+                    .is_some_and(|dec| uncite(&mut dec.grounds, to)) => {}
                 _ => return Err(absent()),
             }
         }
@@ -289,11 +346,11 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
             }
         }
         ItemId::Question(q) => {
-            let question = spec.questions.get_mut(q).ok_or_else(missing)?;
-            match (to, &question.answer) {
-                (ItemId::Decision(d), Some(Answer::Decision(held))) if d == held => {
-                    question.answer = None;
-                }
+            if !spec.questions.contains_key(q) {
+                return Err(missing());
+            }
+            match to {
+                ItemId::Decision(d) if unanswer(spec, d, q) => both = true,
                 _ => return Err(absent()),
             }
         }
@@ -304,8 +361,12 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
             return Err(absent());
         }
     }
+    let mut touched = vec![Touch::Item(from.clone(), WriteAct::Unlinked)];
+    if both {
+        touched.push(Touch::Item(to.clone(), WriteAct::Unlinked));
+    }
     Ok(Done {
-        touched: vec![Touch::Item(from.clone(), WriteAct::Unlinked)],
+        touched,
         said: format!("unlinked {from} from {to}"),
     })
 }

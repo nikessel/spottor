@@ -11,11 +11,12 @@ use spottor::model::Spec;
 use spottor::model::grade::Grade;
 use spottor::model::history::{Mode, Order, Rung};
 use spottor::model::id::{
-    AreaCode, AreaId, DecisionId, GroupId, ItemId, NeedId, Number, RequirementId, SpecId,
+    AreaCode, AreaId, DecisionId, GroupId, ItemId, NeedId, Number, QuestionId, RequirementId,
+    SpecId,
 };
 use spottor::model::kinds::{
-    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Rejected, Requirement,
-    Risk,
+    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Question, Rejected,
+    Requirement, Risk,
 };
 use spottor::model::link::{
     Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin,
@@ -224,6 +225,18 @@ impl Fixture {
             on_behalf: None,
         };
         self.spec.decisions.insert(id.clone(), d);
+        id
+    }
+
+    pub fn question(&mut self, area: &str, i: u32) -> QuestionId {
+        let id = AreaId::new(code(area), n(i));
+        let q = Question {
+            core: Core::proposed(format!("question {i}"), today()),
+            question: "Which way?".into(),
+            options: BTreeMap::new(),
+            answer: None,
+        };
+        self.spec.questions.insert(id.clone(), q);
         id
     }
 

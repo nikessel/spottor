@@ -8,6 +8,7 @@ use std::process::{Command, Output};
 
 use spottor::cli::git::{Git, MainSource};
 use spottor::model::id::ItemId;
+use spottor::model::kinds::Answer;
 use spottor::model::spec::Resolution;
 use spottor::store::Repo;
 use spottor::store::load::{Outcome, load};
@@ -496,6 +497,89 @@ fn retiring_needs_a_cause_that_fits_the_kind() {
     );
     assert!(out.contains("for a question"), "{out}");
     assert!(dir.join("spec/areas/CORE/requirements/001.json").exists());
+}
+
+#[test]
+fn a_decision_answers_a_question_on_both_sides() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    for t in ["Q1", "Q2"] {
+        ok(
+            dir,
+            &[
+                "new",
+                "question",
+                "--area",
+                "CORE",
+                "--title",
+                t,
+                "--question",
+                "Which?",
+            ],
+        );
+    }
+    ok(
+        dir,
+        &[
+            "new",
+            "decision",
+            "--area",
+            "CORE",
+            "--title",
+            "D2",
+            "--ruling",
+            "Use YAML.",
+            "--chosen",
+            "yaml",
+            "--summary",
+            "YAML.",
+            "--because",
+            "People read it.",
+            "--rejected",
+            "toml::TOML.::Awkward enums.",
+            "--lock-in",
+            "cheap",
+            "--answers",
+            "CORE-Q001",
+        ],
+    );
+    let spec = loaded(dir);
+    let (q1, q2) = ("CORE-Q001".to_owned(), "CORE-Q002".to_owned());
+    let answer = |spec: &spottor::model::Spec, q: &str| {
+        spec.questions
+            .iter()
+            .find(|(id, _)| id.to_string() == q)
+            .and_then(|(_, q)| q.answer.clone())
+    };
+    assert!(
+        matches!(answer(&spec, &q1), Some(Answer::Decision(d)) if d.to_string() == "CORE-D002"),
+        "{:?}",
+        answer(&spec, &q1)
+    );
+    // Linked from the question's side, the decision names it too; unlinked from the decision's
+    // side, neither does.
+    ok(dir, &["link", &q2, "CORE-D001"]);
+    let spec = loaded(dir);
+    let d1 = spec
+        .decisions
+        .iter()
+        .find(|(id, _)| id.to_string() == "CORE-D001")
+        .unwrap()
+        .1;
+    assert_eq!(
+        d1.answers.as_ref().map(ToString::to_string),
+        Some(q2.clone())
+    );
+    let out = refused(dir, &["link", "CORE-D002", &q2]);
+    assert!(out.contains("answers CORE-Q001"), "{out}");
+    ok(dir, &["unlink", "CORE-D001", &q2]);
+    let spec = loaded(dir);
+    assert_eq!(answer(&spec, &q2), None);
+    let (code, out) = check(dir, &[]);
+    assert_eq!(code, Some(0), "{out}");
+    // An answered question retires as answered.
+    ok(dir, &["status", &q1, "retired", "--cause", "answered"]);
 }
 
 #[test]

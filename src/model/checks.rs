@@ -8,7 +8,7 @@ use petgraph::graph::{DiGraph, NodeIndex};
 use crate::diag::{Code, Ctx, Diagnostic, Registry, Subject};
 use crate::model::Spec;
 use crate::model::id::{ItemId, RequirementId};
-use crate::model::kinds::LockIn;
+use crate::model::kinds::{Answer, LockIn};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::ParentId;
 use crate::store::layout;
@@ -27,6 +27,7 @@ pub fn register(r: &mut Registry) {
         one_way_rest_on_decisions,
     );
     r.register("non-goals-name-guards", non_goals_name_guards);
+    r.register("answers-held-on-both-sides", answers_held_on_both_sides);
 }
 
 fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
@@ -264,4 +265,53 @@ fn non_goals_name_guards(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             ))
         })
         .collect()
+}
+
+/// A decision that answers a question is the question's answer, and the other way round: the link
+/// is held on both sides, so it reads the same from either.
+fn answers_held_on_both_sides(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    for (d, dec) in &spec.decisions {
+        let Some(q) = &dec.answers else { continue };
+        let Some(question) = spec.questions.get(q) else {
+            continue; // a broken link, reported as one
+        };
+        if !matches!(&question.answer, Some(Answer::Decision(h)) if h == d) {
+            let item = ItemId::Decision(d.clone());
+            out.push(
+                Diagnostic::new(
+                    Code::OneSidedAnswer,
+                    Subject::Item(item.clone()),
+                    format!("{item} answers {q}, but {q} does not name {item} as its answer"),
+                )
+                .at(at(ctx, &item))
+                .help(format!(
+                    "make both sides agree: `spottor unlink {item} {q}`, then `spottor link {item} {q}`"
+                )),
+            );
+        }
+    }
+    for (q, question) in &spec.questions {
+        let Some(Answer::Decision(d)) = &question.answer else {
+            continue;
+        };
+        let Some(dec) = spec.decisions.get(d) else {
+            continue;
+        };
+        if dec.answers.as_ref() != Some(q) {
+            let item = ItemId::Question(q.clone());
+            out.push(
+                Diagnostic::new(
+                    Code::OneSidedAnswer,
+                    Subject::Item(item.clone()),
+                    format!("{item} is answered by {d}, but {d} does not name {item} as the question it answers"),
+                )
+                .at(at(ctx, &item))
+                .help(format!(
+                    "make both sides agree: `spottor unlink {item} {d}`, then `spottor link {item} {d}`"
+                )),
+            );
+        }
+    }
+    out
 }

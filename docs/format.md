@@ -158,7 +158,9 @@ See [Anchors](#anchors-selectors-and-hashes).
 `{"of": "nikessel", "grade": GRADE, "why": "One sentence."}`.
 
 **Question**: core, `question`, `options` `{KEY: {"summary"}}`, `answer` (optional):
-`{"decision": ID}` or `{"text": "..."}`.
+`{"decision": ID}` or `{"text": "..."}`. A decision's `answers` and its question's `answer` name
+each other; `link` and `new decision --answers` write both, and one without the other is an error
+(`M014 one-sided-answer`).
 
 **Assumption**: core, `statement`, `grade`, `signpost`, `verdict` (absent when open;
 `{"confirmed": {"on": DATE}}` or `{"refuted": {"on": DATE}}`).

@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL keep its write lock in the git directory.",
@@ -70,7 +83,7 @@
       },
       {
         "selector": "docs/format.md",
-        "hash": "6d016de00e919e25cc2657d332a923ffaf2bedae"
+        "hash": "64e9fec13d60cc713441aa242209426772c0b9eb"
       },
       {
         "selector": "src/store/repo.rs::<Repo>::lock_path",

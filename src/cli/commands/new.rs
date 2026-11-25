@@ -600,12 +600,19 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 lock_in: a.lock_in,
                 grounds: citations(spec, &a.cites)?,
                 context: a.context.clone(),
-                answers: a.answers.clone(),
+                // Set below, on both sides.
+                answers: None,
                 on_behalf,
             };
             spec.decisions.insert(id.clone(), d);
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            let mut touched = vec![Touch::Item(id.clone().into(), WriteAct::Created)];
+            if let Some(q) = &a.answers {
+                // The question holds the answer too.
+                super::link::answer(spec, &id, q)?;
+                touched.push(Touch::Item(ItemId::Question(q.clone()), WriteAct::Linked));
+            }
+            Ok(touched)
         })?,
         NewCommand::NonGoal(a) => tx.apply(&writer, |spec| {
             let id: NonGoalId = SpecId::new(spec.next_number(ItemKind::NonGoal, None)?);

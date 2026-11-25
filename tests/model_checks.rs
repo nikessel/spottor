@@ -6,7 +6,7 @@ mod fixtures;
 use fixtures::{Fixture, code, codes};
 use spottor::diag::{Code, Subject};
 use spottor::model::id::{ItemId, NeedId, RequirementId};
-use spottor::model::kinds::LockIn;
+use spottor::model::kinds::{Answer, LockIn};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::ParentId;
 use spottor::model::spec::{Fate, Tombstone};
@@ -338,4 +338,34 @@ fn a_one_way_requirement_rests_on_an_accepted_decision() {
     };
     f.save();
     assert_eq!(codes(&f.check()), vec![]);
+}
+
+#[test]
+fn an_answer_only_one_side_holds_is_an_error() {
+    let (mut f, need) = base();
+    f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let d = f.decision("CORE", 1);
+    let q = f.question("CORE", 1);
+    f.spec.decisions.get_mut(&d).unwrap().answers = Some(q.clone());
+    f.save();
+    let diags = f.check();
+    let one_sided: Vec<String> = diags
+        .iter()
+        .filter(|x| x.code == Code::OneSidedAnswer)
+        .map(|x| x.subject.to_string())
+        .collect();
+    assert_eq!(one_sided, [d.to_string()], "{diags:#?}");
+
+    f.spec.decisions.get_mut(&d).unwrap().answers = None;
+    f.spec.questions.get_mut(&q).unwrap().answer = Some(Answer::Decision(d.clone()));
+    f.save();
+    let one_sided: Vec<Code> = codes(&f.check())
+        .into_iter()
+        .filter(|c| *c == Code::OneSidedAnswer)
+        .collect();
+    assert_eq!(one_sided, [Code::OneSidedAnswer]);
+
+    f.spec.decisions.get_mut(&d).unwrap().answers = Some(q.clone());
+    f.save();
+    assert!(!codes(&f.check()).contains(&Code::OneSidedAnswer));
 }
