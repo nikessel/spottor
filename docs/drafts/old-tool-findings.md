@@ -1111,7 +1111,9 @@ large part of the human-led day.
 ## Change of plan (2026-11-25)
 
 nikessel, after session 2's answers and the area agreement: the spec takes too long at this rate
-(about 18 active hours for sessions 0 to 2, and an estimated two weeks more), and the tool is
+(the agent put sessions 0 to 2 at about 18 active hours from commit times, and the rest at
+about two weeks; `research-02-time.md` later showed that commit spans overstate the human's time,
+which comes out between about 1 and 11 hours a day depending on the idle threshold), and the tool is
 needed for other projects.
 
 - About one more day led by nikessel, on deferral and automation (F40, F45), with time tracking
