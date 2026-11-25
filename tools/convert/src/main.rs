@@ -756,7 +756,7 @@ impl Converter {
             self.ctx
                 .notes
                 .guards
-                .insert(ids.clone(), vec![old.inference]);
+                .insert(ids.clone(), vec![self.ctx.rewrite(&old.inference)]);
             let old::Recheck::Every { every, next } = old.recheck;
             let mut c = core(
                 old.title,
