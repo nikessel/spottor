@@ -1236,3 +1236,22 @@ nikessel, replacing the autonomous part of the change of plan above:
 - **Batch 12 (deferral)** folds into the pass: its questions are among the suggestions.
 - **The spec viewer** is a separate local repository that reads any spec given its path. It is
   not specced; a viewer may be added to spottor later.
+
+## Change of plan, overnight (2026-11-25, 20:00 CET)
+
+nikessel, after session 8's first batch was asked and before answering it ("I've changed my mind,
+and I won't be working anymore today"; dictated as "changed my life"):
+
+- **Automation is delegated too.** The agent answers session 8 as it believes nikessel would have,
+  and rules the rest of the automation items the same way.
+- **Then the agent writes the full spec and all the code, end to end,** as planned before (build
+  order SG-BOOT-01; modes and the agent's own choices recorded honestly, F45, F47), with the state
+  committed before it starts.
+- **The agent notes the decisions it is least sure of.**
+- **By 2026-11-26 07:00 CET:** the code implemented, the spec written in full and anchored, every
+  warning fixed by the agent's judgement; the spec viewer shows the full spec as it is then,
+  leading with what most needs nikessel's attention.
+- **Two pull requests:** one with the spec, and one built on it with the code.
+
+Everything written from here on is `autonomous`. Where the agent decides for nikessel, it records
+how sure it is that nikessel would have chosen the same (F47).
