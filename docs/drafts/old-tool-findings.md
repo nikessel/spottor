@@ -1168,3 +1168,15 @@ needed for other projects.
 - The code is then written autonomously and marked so. Review dates are set so the spec and code
   come back for review.
 - Everything is recorded honestly, so that the cost of autonomy can be compared later (F45).
+
+**Refined (nikessel, 2026-11-25, later):**
+
+- The agent notes down the decisions it is least sure of. nikessel expects spottor itself to
+  support this, through what a decision already records (its options, why each lost, its grounds).
+- The autonomous part puts first what the new tool needs to take over its own spec (plan session
+  14, bootstrapping), so that the work moves to spottor as soon as possible, uses its features, and
+  finds its issues early.
+- nikessel still checks in and guides from time to time, without leading. No review date is set
+  for now.
+- Order: finish session 2 (batch 10, then its items), then the rest of the human-led part, then
+  automation (F45).
