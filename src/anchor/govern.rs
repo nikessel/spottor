@@ -79,6 +79,10 @@ fn glob(p: &[u8], s: &[u8]) -> bool {
         [] => s.is_empty(),
         [b'*', b'*', rest @ ..] => {
             let rest = rest.strip_prefix(b"/").unwrap_or(rest);
+            if rest.is_empty() {
+                // A trailing `**` matches everything below.
+                return true;
+            }
             (0..=s.len()).any(|i| (i == 0 || s[i - 1] == b'/') && glob(rest, &s[i..]))
                 || glob(rest, s)
         }
@@ -270,6 +274,12 @@ mod tests {
         assert!(pattern_matches("src/**/*.rs", "src/x/y/a.rs"));
         assert!(pattern_matches("src/**/*.rs", "src/a.rs"));
         assert!(pattern_matches("**/README.md", "a/b/README.md"));
+        assert!(pattern_matches("tests/**", "tests/a.rs"));
+        assert!(pattern_matches(
+            "tests/fixtures/**",
+            "tests/fixtures/a/b.json"
+        ));
+        assert!(!pattern_matches("tests/**", "src/a.rs"));
         assert!(pattern_matches("a?.md", "ab.md"));
     }
 

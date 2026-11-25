@@ -339,6 +339,24 @@ fn check_reports_the_share_of_built_requirements() {
 }
 
 #[test]
+fn a_type_may_implement_and_enforce_by_construction_but_holds_each_role_once() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&[
+        "--impl",
+        "src/lib.rs::Foo",
+        "--enforcer",
+        "construction:src/lib.rs::Foo",
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    let req = lab.requirement();
+    assert_eq!(req.anchors.implementation.len(), 1);
+    assert_eq!(req.anchors.enforcer[0].class, EnforcerClass::Construction);
+    let o = lab.anchor(&["--impl", "src/lib.rs::Foo"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(text(&o).contains("already anchored"), "{}", text(&o));
+}
+
+#[test]
 fn a_weaker_enforcer_without_a_reason_is_an_error() {
     let lab = lab_with_content();
     let o = lab.anchor(&["--enforcer", "test:src/lib.rs::tests::grows"]);

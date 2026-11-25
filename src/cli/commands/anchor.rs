@@ -14,7 +14,9 @@ use crate::auto::code_mode::{CodeModeArg, record_code_mode};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
 use crate::model::id::{ItemId, RequirementId};
-use crate::model::kinds::{Anchor, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Selector};
+use crate::model::kinds::{
+    Anchor, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Role, Selector,
+};
 use crate::parse::PartKind;
 use crate::store::{Config, Repo};
 use crate::write::{ChangeError, Touch, Transaction};
@@ -207,11 +209,16 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             report.push(format!("removed {sel}"));
             act = Some(WriteAct::Unlinked);
         }
-        let taken =
-            |req: &Requirement, sel: &str| req.anchors.all().any(|(_, a)| a.selector.0 == sel);
+        // A selector may implement and enforce the same requirement (a type that enforces by
+        // construction), but holds each role once.
+        let taken = |req: &Requirement, sel: &str, implements: bool| {
+            req.anchors.all().any(|(role, a)| {
+                a.selector.0 == sel && (role == Role::Implementation) == implements
+            })
+        };
         for (t, now) in new_impl {
             let sel = t.to_string();
-            if taken(req, &sel) {
+            if taken(req, &sel, true) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
@@ -226,7 +233,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         for (class, t, now) in new_enf {
             let sel = t.to_string();
-            if taken(req, &sel) {
+            if taken(req, &sel, false) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
