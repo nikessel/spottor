@@ -2,7 +2,7 @@
 
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
-use crate::diag::{Ctx, EXIT_DENIED, Level, Registry};
+use crate::diag::{Code, Ctx, EXIT_DENIED, Level, Registry};
 use crate::store::load::{Outcome, load};
 
 /// Arguments of `check`.
@@ -11,6 +11,9 @@ pub struct CheckArgs {
     /// Fail on warnings too.
     #[arg(long)]
     pub deny_warnings: bool,
+    /// List only the items due for review.
+    #[arg(long)]
+    pub due: bool,
 }
 
 /// Run `check`.
@@ -39,6 +42,9 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                 };
                 diags.extend(registry.run(&loaded.spec, &ctx));
             }
+        }
+        if args.due {
+            diags.retain(|d| d.code == Code::DueForReview);
         }
         let mut leveled = config.lints.apply(diags);
         if args.deny_warnings {

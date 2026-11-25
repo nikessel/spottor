@@ -13,6 +13,7 @@ use super::id::{GroupId, ItemId, QuestionId, ReportId};
 use super::lifecycle::Lifecycle;
 use super::link::{Citations, GroupLink, Parents};
 use super::point::{Deferral, Point};
+use super::reviewlog::ReviewLog;
 use super::revision::Revision;
 
 /// The parts every kind holds: title, lifecycle, rationale, deferrals and the write history.
@@ -28,6 +29,9 @@ pub struct Core {
     /// Acts of this item put off to a point.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub deferrals: Vec<Deferral>,
+    /// Rephrases, review notes and reasons to go ahead on weak grounds.
+    #[serde(default, skip_serializing_if = "ReviewLog::is_empty")]
+    pub review: ReviewLog,
     /// Every write to the item, oldest first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub writes: Vec<WriteRecord>,
@@ -41,6 +45,7 @@ impl Core {
             status: Lifecycle::Proposed { since: today },
             rationale: Vec::new(),
             deferrals: Vec::new(),
+            review: ReviewLog::default(),
             writes: Vec::new(),
         }
     }

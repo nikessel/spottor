@@ -23,18 +23,6 @@ pub struct UnlinkArgs {}
 #[derive(Debug, clap::Args)]
 pub struct StatusArgs {}
 
-/// Arguments of `review` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct ReviewArgs {}
-
-/// Arguments of `defer` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct DeferArgs {}
-
-/// Arguments of `fire` (not built yet).
-#[derive(Debug, clap::Args)]
-pub struct FireArgs {}
-
 /// Arguments of `move` (not built yet).
 #[derive(Debug, clap::Args)]
 pub struct MoveArgs {}

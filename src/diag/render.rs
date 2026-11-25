@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use serde_json::json;
 
-use super::{Level, Leveled};
+use super::{Code, Level, Leveled};
 
 /// How to print.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,6 +25,8 @@ pub struct Tally {
     pub errors: usize,
     /// At warn level.
     pub warnings: usize,
+    /// Items due for review, at any level shown.
+    pub due: usize,
 }
 
 impl Tally {
@@ -36,6 +38,9 @@ impl Tally {
                 Level::Deny => t.errors += 1,
                 Level::Warn => t.warnings += 1,
                 Level::Allow => {}
+            }
+            if d.level != Level::Allow && d.diagnostic.code == Code::DueForReview {
+                t.due += 1;
             }
         }
         t
@@ -50,11 +55,16 @@ impl Tally {
                 format!("{n} {w}s")
             }
         };
-        format!(
+        let counts = format!(
             "{}, {}",
             plural(self.errors, "error"),
             plural(self.warnings, "warning")
-        )
+        );
+        if self.due == 0 {
+            counts
+        } else {
+            format!("{counts}, {} due for review", self.due)
+        }
     }
 }
 

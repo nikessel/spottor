@@ -10,6 +10,7 @@ pub mod lifecycle;
 pub mod link;
 pub mod point;
 pub mod revision;
+pub mod reviewlog;
 pub mod setup;
 pub mod spec;
 
