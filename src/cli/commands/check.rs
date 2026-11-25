@@ -36,6 +36,7 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                     today: env.today,
                     spec_dir: &shown,
                     config: &config,
+                    repo: &repo,
                 };
                 diags.extend(registry.run(&loaded.spec, &ctx));
             }

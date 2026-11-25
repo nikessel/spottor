@@ -274,10 +274,12 @@ impl Fixture {
     pub fn check(&self) -> Vec<Diagnostic> {
         let loaded = self.loaded();
         let config = Config::load(&self.repo(), &self.spec_dir()).expect("config");
+        let repo = self.repo();
         let ctx = Ctx {
             today: today(),
             spec_dir: Path::new("spec"),
             config: &config,
+            repo: &repo,
         };
         let mut d = loaded.diagnostics;
         d.extend(Registry::standard().run(&loaded.spec, &ctx));
