@@ -10,10 +10,15 @@ eight at spec level (DIM-001 to DIM-003 included) and every area so far excludes
 - kind: decision
 - area: MODEL
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: low
 - lock-in: costly
 - findings: F35
+
+**Ruled:** B, a checklist for the spec and each area (nikessel, 2026-11-25). The spec
+includes or excludes each core dimension; each area says whether each included one applies, or
+excludes it with a reason. No per-requirement answers, degrees, load goals or measurements.
 
 0.6.0 has eight core dimensions (conditions a system meets, such as a crash in the middle of a
 write or a malformed file). A spec answers each once (included as a dimension item, or excluded
@@ -22,7 +27,7 @@ within, covered-by, not-applicable), with degrees, fallbacks, load goals and mea
 0.6.0's own spec, 37 of 246 requirements answer them, mostly by rote. This spec answered the eight
 at spec level (DIM-001 to DIM-003 included), and both areas so far exclude all three.
 
-**Question:** how much of this does spottor keep?
+**The question was:** how much of this does spottor keep?
 
 - **A. All of it,** as 0.6.0.
 - **B. A checklist for the spec and each area.** The spec includes or excludes each core

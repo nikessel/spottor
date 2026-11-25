@@ -20,14 +20,18 @@ there is no code to anchor before them; then AUTO, VIEW polish, GUIDE.
 - kind: decision
 - area: CLI
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: medium
 - lock-in: one-way
 
+**Ruled:** A, a one-off converter in `tools/`, outside the product (nikessel,
+2026-11-25).
+
 Once spottor can read and check a spec (SG-BOOT-01), this spec moves from toulmin 0.6.0's format
 to spottor's, and 0.6.0 stops being the gate.
 
-**Question:** how is the spec moved?
+**The question was:** how is the spec moved?
 
 - **A. A one-off converter** in `tools/`, outside the product. It maps each item, rewrites "The
   tool SHALL" to "spottor SHALL", carries the modes and dates, renames `toulmin.toml` to

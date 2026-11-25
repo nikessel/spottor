@@ -27,9 +27,16 @@ a non-goal.
 - kind: decision
 - area: RUST
 - triage: decide
+- status: ruled 2026-11-25
 - risk: medium
 - confidence: medium
 - lock-in: costly
+
+**Ruled:** dropped (nikessel, 2026-11-25). spottor is not specific to Rust, so it has
+no logic of its own for which files are test code or which features a test needs. A parser says
+which structures are tests (the built-in Rust parser: a function with a test attribute,
+SG-RUST-05), and nothing more. This holds because nothing else in the spec needs more: spottor
+counts no code lines for density budgets and runs no tests.
 
 An anchor names a symbol within its file, `src/store/lock.rs::Lock::acquire`, as 0.6.0 does; that
 part is not in question. What is: 0.6.0 also builds each crate's module tree (following `mod`
@@ -38,7 +45,7 @@ files are test code and which features a test needs. It uses that to count code 
 density budgets) and to run tests. That logic is the part of the Rust profile the plan names as
 strained.
 
-**Question:** how does spottor tell test code from product code, and which features a test needs?
+**The question was:** how does spottor tell test code from product code, and which features a test needs?
 
 - **A. From each file alone.** Test code is a file under `tests/`, `benches/` or `examples/`, a
   file that starts with `#![cfg(test)]`, or an item inside `#[cfg(test)]` in the file. Features come
@@ -119,7 +126,7 @@ option, tree-sitter, tolerates broken files but gives a looser tree and a C depe
 
 A test enforcer is a function with an attribute whose last segment is `test` (`#[test]`,
 `#[tokio::test]`); doctests do not count. A lint enforcer `lint:NAME` must be set to deny or forbid
-in the manifest's `[lints]`; a test that runs only under a feature is reported with the feature.
+in the manifest's `[lints]`; features are not read (SG-RUST-02 dropped).
 Kept from 0.6.0.
 
 ## SG-RUST-06. How a user adds a language
