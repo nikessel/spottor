@@ -798,6 +798,9 @@ else the measures sit, and whether a likelihood may be left out, are asked in ba
 defines it. The choice of the IPCC measures dogfoods itself: that they model confidence well is an
 assumption resting on a research report, each with its own grades. That report is not written yet.
 Where grades sit (items, links or both) is still open: nikessel asked for examples first.
+Then (same day): probably both, and the type system says which items and links must carry a
+grade and which carry none; a likelihood sits inside high or very high confidence so it cannot be
+written below. The agent's design is in `options/session-02-batch-7.md`.
 
 ## F35. Robustness: git's bar, weighed by risk
 

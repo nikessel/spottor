@@ -122,3 +122,8 @@ cite. C leaves every old mention ambiguous.
 - **Aside, on qualified words (F38):** qualifying is enforced on both sides. Within one area, if
   "Postgres commit" exists, bare "commit" may not stand for git's commit; it is renamed "git
   commit". If one word needs qualifying, both are qualified.
+- **Q3, after the examples (2026-11-25):** probably both, items and links. A grade must never be
+  forced where it is not needed, and must be enforced where it is; the type system holds which is
+  which, and holds the likelihood inside the confidence so that a likelihood below high confidence
+  cannot be represented. nikessel caught the agent's rendered example ("medium confidence,
+  likely"), which broke the rule agreed one answer earlier. The agent's design is in batch 7.
