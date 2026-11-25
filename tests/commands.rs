@@ -511,6 +511,14 @@ fn a_move_rewrites_each_mention_of_the_old_id() {
     let req = read(dir, "spec/areas/CORE/requirements/001.json");
     assert!(req.contains("\"SHIP-D001\""), "{req}");
     assert!(!req.contains("\"CORE-D001\""), "{req}");
+    // A mention as a map key follows too: a need's served group.
+    ok(dir, &["move", &sid("GROUP", 1)]);
+    let need = read(dir, "spec/needs/001.json");
+    assert!(need.contains(&format!("\"{}\"", sid("GROUP", 2))), "{need}");
+    assert!(
+        !need.contains(&format!("\"{}\"", sid("GROUP", 1))),
+        "{need}"
+    );
     let (code, out) = check(dir, &[]);
     assert_eq!(code, Some(0), "{out}");
 }

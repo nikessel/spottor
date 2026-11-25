@@ -107,7 +107,9 @@ with no grade does not load: `M008`):
 }
 ```
 
-**Non-goal**: core, `statement`. **Group**: core, `description`. **Dimension**: core, `kind`
+**Non-goal**: core, `statement`, `guards` (a list of sentences, each naming what a builder would
+likely add unasked, which the non-goal blocks; 0.6.0's `inference` becomes the first; not part of
+the revision; an empty list is a warning, `M013 non-goal-without-guard`). **Group**: core, `description`. **Dimension**: core, `kind`
 (`load`|`fault`), `meaning`, `degrees` (list, mildest first).
 
 **Report** sidecar (`reports/NNN.json`): core, `file` (the markdown's name in the same directory,
@@ -159,6 +161,16 @@ need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|
 ```
 
 An id held twice (live and retired, or live and tombstoned) is an error (`M002`).
+
+`spottor move ID [--to AREA]` gives an item the next id of its kind in the target area (its own
+without `--to`), rewrites every mention of the old id (every JSON string or map key that is
+exactly the old id, in every item, `area.json` and `spec.json`; prose that names the id inside a
+sentence is left as written), and leaves the tombstone `{"fate": {"moved_to": NEW}}` under the old
+id, so the old id leads to the item and is never given again. A tombstone that led to the old id
+is shortened to lead to the new one. `spottor move --collisions [--onto REV]` renumbers each item
+this branch added whose id the main branch holds for a different item (compared by canonical
+bytes): it takes the next number neither side has given, its mentions follow, and no tombstone is
+left (the id was provisional and is the main branch's item's).
 
 ## `spec.json`
 
@@ -238,5 +250,12 @@ overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `
 `[activity]`, `[compare]` for the areas that read them. An unknown section is an error.
 
 spottor's own state lives in the git directory of the working tree: `.git/spottor/lock` (the
-write lock) and `.git/spottor/check-output.*` (long output). In a linked worktree, its own git
-directory.
+write lock), `.git/spottor/check-output.*` (long output) and `.git/spottor/history/` (a spec read
+out of git for `check --base` or `move --collisions`, removed when the command ends). In a linked
+worktree, its own git directory. With no git repository, the same files live in `.spottor/` at the
+root: the directory holding the nearest `spottor.toml` (or `.config/spottor.toml`), else the
+directory the command runs in. Only the commands that read history (`check --base`,
+`move --collisions`) need git; they say so when it is absent.
+
+The main branch (whose ids are final) is `[spec] main_branch`, else found locally: `origin/HEAD`
+(as `git clone` records it), then a branch `main`, then `master`.

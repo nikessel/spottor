@@ -41,7 +41,12 @@ pub fn transact(
         Run::Write => {
             println!("{said}");
             for f in written.files {
-                println!("  wrote {}", f.display());
+                let verb = if repo.root.join(&f).exists() {
+                    "wrote"
+                } else {
+                    "removed"
+                };
+                println!("  {verb} {}", f.display());
             }
         }
     }
