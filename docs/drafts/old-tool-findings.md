@@ -1000,6 +1000,10 @@ everything that waited on it then needs a decision. What can end a chain, and wh
   because reference code exists and the aim is clear, and iterating on English is cheaper than on
   code. The plan's whole-spec review before code is no longer a hard gate.
 
+**Batch 12 (2026-11-25):** what a deferral is beside the "later" state, what can be deferred,
+which events exist, what happens when a deferral comes back, what a deferred item does while it
+waits, and what a deferral records. Options in `options/session-02-batch-12.md`.
+
 ## F41. A place for loose findings and ideas
 
 **Raised by:** nikessel, 2026-11-25 (session 2, batch 4).
