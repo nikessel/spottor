@@ -83,6 +83,14 @@ fn read(dir: &Path, rel: &str) -> String {
     fs::read_to_string(dir.join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}"))
 }
 
+/// These tests are about the commands, not the language: its checks are allowed.
+fn allow_lang(dir: &Path) {
+    let path = dir.join("spottor.toml");
+    let mut config = fs::read_to_string(&path).unwrap_or_default();
+    config.push_str("\n[lints]\nlang = \"allow\"\n");
+    fs::write(path, config).unwrap();
+}
+
 /// A spec with areas SHIP and CORE (CORE may depend on SHIP), a group, a need, a decision and a
 /// requirement that refines the need and cites the decision.
 fn spec_in(dir: &Path) {
@@ -99,6 +107,7 @@ fn spec_in(dir: &Path) {
             "recommend",
         ],
     );
+    allow_lang(dir);
     ok(
         dir,
         &[

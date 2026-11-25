@@ -105,6 +105,8 @@ pub struct Config {
     pub lints: Levels,
     /// `[output]`.
     pub output: OutputSection,
+    /// The repository root the configuration was read for (relative paths start here).
+    pub root: PathBuf,
 }
 
 impl Config {
@@ -150,6 +152,7 @@ impl Config {
         let mut config = Config {
             table,
             files,
+            root: repo.root.clone(),
             ..Config::default()
         };
         // An absent section means its defaults; a malformed one is an error above.
@@ -161,6 +164,11 @@ impl Config {
             config.section("lints")?.unwrap_or_else(BTreeMap::new);
         config.lints = Levels::from_table(&lints)?;
         Ok(config)
+    }
+
+    /// The repository's plain vocabulary file, if `[spec] vocabulary` names one.
+    pub fn vocabulary_file(&self) -> Option<PathBuf> {
+        self.spec.vocabulary.as_ref().map(|v| self.root.join(v))
     }
 
     /// A section, typed; `None` when no file sets it. Other areas read their sections here.

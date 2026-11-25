@@ -4,7 +4,7 @@ use std::path::Path;
 
 use jiff::civil::Date;
 
-use super::Diagnostic;
+use super::{Diagnostic, Subject};
 use crate::model::Spec;
 use crate::store::Config;
 
@@ -17,6 +17,16 @@ pub struct Ctx<'a> {
     pub spec_dir: &'a Path,
     /// The configuration in force for the spec.
     pub config: &'a Config,
+}
+
+/// Whether the item a diagnostic is about allows its code, with a reason.
+fn allowed(spec: &Spec, d: &Diagnostic) -> bool {
+    match &d.subject {
+        Subject::Item(id) => spec
+            .item(id)
+            .is_some_and(|i| i.core().allow.reason(d.code).is_some()),
+        _ => false,
+    }
 }
 
 /// One named check pass.
@@ -44,6 +54,7 @@ impl Registry {
     pub fn standard() -> Registry {
         let mut r = Registry::new();
         crate::model::checks::register(&mut r);
+        crate::lang::register(&mut r);
         r
     }
 
@@ -52,11 +63,12 @@ impl Registry {
         self.passes.push(CheckPass { name, run });
     }
 
-    /// Run every pass.
+    /// Run every pass. A diagnostic about an item that allows its code on itself is dropped.
     pub fn run(&self, spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         self.passes
             .iter()
             .flat_map(|p| (p.run)(spec, ctx))
+            .filter(|d| !allowed(spec, d))
             .collect()
     }
 

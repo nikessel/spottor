@@ -148,8 +148,9 @@ impl Fixture {
             id,
             Need {
                 core: Core::proposed(format!("need {i}"), today()),
-                statement: "A developer can do it.".into(),
+                statement: "fixture SHALL do it.".into(),
                 serves,
+                terms: BTreeMap::new(),
             },
         );
         id
@@ -186,7 +187,7 @@ impl Fixture {
             .collect();
         let req = Requirement {
             core: Core::proposed(format!("requirement {i}"), today()),
-            statement: "The tool SHALL do it.".into(),
+            statement: "fixture SHALL do it.".into(),
             parents: Parents { first, later },
             risk: Risk::Low,
             lock_in: LockIn::Cheap,
@@ -207,13 +208,13 @@ impl Fixture {
             chosen: Chosen {
                 key: OptionKey("so".into()),
                 summary: "So.".into(),
-                because: "It works.".into(),
+                because: "It does.".into(),
             },
             rejected: BTreeMap::from([(
                 OptionKey("otherwise".into()),
                 Rejected {
                     summary: "Otherwise.".into(),
-                    because: "It fails.".into(),
+                    because: "It does not.".into(),
                 },
             )]),
             lock_in: LockIn::Cheap,

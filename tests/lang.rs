@@ -1,0 +1,714 @@
+//! The controlled language: each check on a fixture spec that triggers it and one that does not,
+//! and the commands `lint-text`, `term` and `word` through the binary.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+
+mod fixtures;
+
+use std::fs;
+use std::path::Path;
+use std::process::{Command, Output};
+
+use fixtures::{Fixture, code};
+use spottor::diag::{Code, Diagnostic, Group, Subject};
+use spottor::model::dictionary::{Term, TermKind, TermStatus};
+use spottor::model::id::{ItemId, NeedId, RequirementId};
+use spottor::model::link::{ParentId, TermName};
+
+fn base() -> (Fixture, NeedId) {
+    let mut f = Fixture::new();
+    f.area("CORE", &[]);
+    f.area("OTHER", &[]);
+    let g = f.group(901);
+    let need = f.need(901, &[g]);
+    (f, need)
+}
+
+fn requirement(f: &mut Fixture, need: NeedId, statement: &str) -> RequirementId {
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.spec.requirements.get_mut(&r).unwrap().statement = statement.into();
+    r
+}
+
+fn noun(plural: &str, definition: &str) -> Term {
+    Term {
+        kind: TermKind::Noun {
+            plural: Some(plural.into()),
+        },
+        definition: definition.into(),
+        status: TermStatus::Approved,
+    }
+}
+
+/// The language diagnostics of the fixture, saved first.
+fn lang(f: &Fixture) -> Vec<Diagnostic> {
+    f.save();
+    f.check()
+        .into_iter()
+        .filter(|d| d.code.groups().contains(&Group::Lang))
+        .collect()
+}
+
+fn lang_codes(f: &Fixture) -> Vec<Code> {
+    lang(f).iter().map(|d| d.code).collect()
+}
+
+/// Name a vocabulary file in the configuration and write these words to it.
+fn vocabulary(f: &Fixture, words: &[&str]) {
+    fs::write(
+        f.root().join("spottor.toml"),
+        "[spec]\nvocabulary = \"words.json\"\n",
+    )
+    .unwrap();
+    let words: Vec<String> = words.iter().map(|w| format!("\"{w}\"")).collect();
+    fs::write(
+        f.root().join("words.json"),
+        format!("{{\"words\": [{}]}}\n", words.join(", ")),
+    )
+    .unwrap();
+}
+
+#[test]
+fn a_word_in_no_dictionary_and_no_vocabulary_is_an_error() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "fixture SHALL frob each spike.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UnknownWord]
+    );
+    assert!(found[0].message.contains("`frob`"), "{found:?}");
+    assert_eq!(found[0].subject, Subject::Item(ItemId::Requirement(r)));
+    // A plain word of the vocabulary, or a term with its inflections, is known.
+    vocabulary(&f, &["frob"]);
+    assert_eq!(lang_codes(&f), vec![]);
+    vocabulary(&f, &[]);
+    f.spec.dictionary.insert(
+        TermName("frob".into()),
+        Term {
+            kind: TermKind::Verb {
+                third: "frobs".into(),
+                past: "frobbed".into(),
+                past_participle: "frobbed".into(),
+                gerund: "frobbing".into(),
+            },
+            definition: "To do it.".into(),
+            status: TermStatus::Approved,
+        },
+    );
+    let id = f.spec.requirements.keys().next().unwrap().clone();
+    f.spec.requirements.get_mut(&id).unwrap().statement =
+        "WHEN fixture frobs it, fixture SHALL do it.".into();
+    f.spec.requirements.get_mut(&id).unwrap().cites.terms = [(
+        TermName("frob".into()),
+        f.spec.dictionary[&TermName("frob".into())].revision(),
+    )]
+    .into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn ids_numbers_code_and_quoted_literals_are_not_words() {
+    let (mut f, need) = base();
+    requirement(
+        &mut f,
+        need,
+        "fixture SHALL do it in 1.5 or 10,000 of `frob` as \"zork\" per NEED-901.",
+    );
+    assert_eq!(
+        lang_codes(&f),
+        vec![Code::JoinedActs],
+        "only the `or` is found"
+    );
+}
+
+#[test]
+fn a_statement_over_the_word_limit_is_an_error() {
+    let (mut f, need) = base();
+    f.spec.file.settings.word_limit = 5;
+    requirement(&mut f, need, "fixture SHALL do it.");
+    assert_eq!(lang_codes(&f), vec![]);
+    f.spec.file.settings.word_limit = 3;
+    let found: Vec<_> = lang(&f)
+        .into_iter()
+        .filter(|d| matches!(d.subject, Subject::Item(ItemId::Requirement(_))))
+        .collect();
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::TooManyWords]
+    );
+    assert!(found[0].message.contains("4 words"), "{found:?}");
+}
+
+#[test]
+fn a_requirement_off_the_pattern_of_a_requirement_is_an_error() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "IF it is so, fixture SHALL do it.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::NotRequirementPattern]
+    );
+    assert!(found[0].message.contains("IF goes with THEN"), "{found:?}");
+    f.spec.requirements.get_mut(&r).unwrap().statement =
+        "WHERE it is so, WHILE it is, IF it is not, THEN fixture SHALL NOT do it.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_need_keeps_the_pattern_of_a_requirement_with_the_product_as_subject() {
+    let mut f = Fixture::new();
+    let g = f.group(901);
+    let need = f.need(901, &[g]);
+    f.spec.needs.get_mut(&need).unwrap().statement = "It is so.".into();
+    assert_eq!(lang_codes(&f), vec![Code::NotRequirementPattern]);
+    f.spec.file.subjects.systems = vec!["tool".into()];
+    f.spec.needs.get_mut(&need).unwrap().statement = "The tool SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![Code::NeedSubjectNotProduct]);
+    f.spec.needs.get_mut(&need).unwrap().statement = "fixture SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_subject_the_spec_does_not_declare_is_an_error() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "the spike SHALL do it.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UndeclaredSubject]
+    );
+    assert!(
+        found[0].help.as_deref().unwrap().contains("fixture"),
+        "{found:?}"
+    );
+    f.spec.requirements.get_mut(&r).unwrap().statement = "the fixture SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![Code::UndeclaredSubject]);
+    // A system is declared as a term of kind system, or in the setup's subjects.
+    f.spec
+        .areas
+        .get_mut(&code("CORE"))
+        .unwrap()
+        .dictionary
+        .insert(
+            TermName("index".into()),
+            Term {
+                kind: TermKind::System,
+                definition: "The one that does it.".into(),
+                status: TermStatus::Approved,
+            },
+        );
+    let pins = &mut f.spec.requirements.get_mut(&r).unwrap().cites.terms;
+    pins.insert(
+        TermName("index".into()),
+        f.spec.areas[&code("CORE")].dictionary[&TermName("index".into())].revision(),
+    );
+    f.spec.requirements.get_mut(&r).unwrap().statement = "the index SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+    f.spec.file.subjects.systems = vec!["spike".into()];
+    f.spec.requirements.get_mut(&r).unwrap().statement = "The spike SHALL do it.".into();
+    f.spec.requirements.get_mut(&r).unwrap().cites.terms.clear();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "fixture SHALL do it and do it again.");
+    assert_eq!(lang_codes(&f), vec![Code::JoinedActs]);
+    // `and` in a clause is no second act.
+    f.spec.requirements.get_mut(&r).unwrap().statement =
+        "WHEN this and that, fixture SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+    f.spec.requirements.get_mut(&r).unwrap().statement = "fixture SHALL do it or not.".into();
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .allow
+        .insert(Code::JoinedActs, "The two are one aim.".into())
+        .unwrap();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_modal_word_in_a_statement_is_an_error() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "fixture SHALL do what it can.");
+    assert_eq!(lang_codes(&f), vec![Code::ModalWord]);
+    f.spec.requirements.get_mut(&r).unwrap().statement = "fixture MUST do it.".into();
+    assert!(lang_codes(&f).contains(&Code::ModalWord));
+    // A ruling may hold a modal word.
+    f.spec.requirements.get_mut(&r).unwrap().statement = "fixture SHALL do it.".into();
+    let d = f.decision("CORE", 1);
+    f.spec.decisions.get_mut(&d).unwrap().ruling = "It can do so.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_vague_word_in_a_statement_is_a_warning() {
+    let (mut f, need) = base();
+    vocabulary(&f, &["fast"]);
+    let r = requirement(&mut f, need, "fixture SHALL do it fast.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::VagueWord]
+    );
+    assert!(found[0].message.contains("`fast`"));
+    f.spec.requirements.get_mut(&r).unwrap().statement = "fixture SHALL do it.".into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_term_only_another_area_defines_is_an_error() {
+    let (mut f, need) = base();
+    f.spec
+        .areas
+        .get_mut(&code("OTHER"))
+        .unwrap()
+        .dictionary
+        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    let r = requirement(&mut f, need, "fixture SHALL do the ledgers.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::TermOfAnotherArea]
+    );
+    assert!(found[0].message.contains("OTHER"), "{found:?}");
+    // Its own area may define it too, and then reads its own.
+    let mine = noun("ledgers", "Where it is here.");
+    let rev = mine.revision();
+    f.spec
+        .areas
+        .get_mut(&code("CORE"))
+        .unwrap()
+        .dictionary
+        .insert(TermName("ledger".into()), mine);
+    f.spec.requirements.get_mut(&r).unwrap().cites.terms =
+        [(TermName("ledger".into()), rev)].into();
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_normative_keyword_in_prose_is_a_warning() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "fixture SHALL do it.");
+    f.spec.requirements.get_mut(&r).unwrap().core.rationale =
+        vec!["It MUST be so, and nothing else is checked here: zork.".into()];
+    assert_eq!(lang_codes(&f), vec![Code::NormativeInProse]);
+    f.spec.requirements.get_mut(&r).unwrap().core.rationale = vec!["It must be so.".into()];
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_spec_may_define_a_built_in_term_again() {
+    let (mut f, need) = base();
+    let r = requirement(&mut f, need, "fixture SHALL do each spike.");
+    assert_eq!(lang_codes(&f), vec![]);
+    // The spec's own definition is the one its statements read, and record.
+    let own = noun("spikes", "It is its own.");
+    let rev = own.revision();
+    f.spec.dictionary.insert(TermName("spike".into()), own);
+    assert_eq!(lang_codes(&f), vec![Code::UnrecordedTerm]);
+    assert_eq!(
+        spottor::lang::used_terms(&f.spec, &ItemId::Requirement(r.clone())),
+        Some([(TermName("spike".into()), rev)].into())
+    );
+    spottor::lang::record_terms(&mut f.spec, &ItemId::Requirement(r));
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
+fn a_new_definition_makes_each_item_using_the_term_due() {
+    let (mut f, need) = base();
+    f.spec
+        .dictionary
+        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
+    let id = ItemId::Requirement(r);
+    spottor::lang::record_terms(&mut f.spec, &id);
+    assert_eq!(lang_codes(&f), vec![]);
+    assert_eq!(spottor::lang::stale_terms(&f.spec, &id), vec![]);
+    f.spec
+        .dictionary
+        .get_mut(&TermName("ledger".into()))
+        .unwrap()
+        .definition = "Where it was.".into();
+    let stale = spottor::lang::stale_terms(&f.spec, &id);
+    assert_eq!(stale.len(), 1);
+    assert_eq!(stale[0].name, TermName("ledger".into()));
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::TermRedefined]
+    );
+    assert_eq!(found[0].subject, Subject::Item(id));
+}
+
+#[test]
+fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
+    let (mut f, need) = base();
+    f.spec
+        .dictionary
+        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    f.spec
+        .dictionary
+        .insert(TermName("book".into()), noun("books", "Where it is."));
+    let r = requirement(&mut f, need, "fixture SHALL do the ledgers.");
+    spottor::lang::record_terms(&mut f.spec, &ItemId::Requirement(r.clone()));
+    f.spec.requirements.get_mut(&r).unwrap().core.rationale = vec!["The ledger is it.".into()];
+    assert_eq!(lang_codes(&f), vec![]);
+    f.spec
+        .dictionary
+        .get_mut(&TermName("ledger".into()))
+        .unwrap()
+        .status = TermStatus::Deprecated {
+        replacement: TermName("book".into()),
+    };
+    let found = lang(&f);
+    // In the statement and in the prose; the definition did not change, so nothing is due.
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::DeprecatedTerm, Code::DeprecatedTerm]
+    );
+    assert!(found[0].message.contains("use `book` instead"), "{found:?}");
+    // A replacement that is no term is an error of the dictionary.
+    f.spec
+        .dictionary
+        .get_mut(&TermName("ledger".into()))
+        .unwrap()
+        .status = TermStatus::Deprecated {
+        replacement: TermName("tome".into()),
+    };
+    assert!(lang_codes(&f).contains(&Code::UnknownReplacement));
+}
+
+#[test]
+fn an_unreadable_vocabulary_is_an_error() {
+    let (f, _) = base();
+    vocabulary(&f, &[]);
+    fs::write(f.root().join("words.json"), "{\"words\": 3}").unwrap();
+    assert_eq!(lang_codes(&f), vec![Code::VocabularyUnreadable]);
+}
+
+// The binary.
+
+fn spottor(dir: &Path, args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_spottor"))
+        .args(args)
+        .args(["--date", "2026-11-25", "--author", "tester"])
+        .current_dir(dir)
+        .env_remove("SPOTTOR_AGENT")
+        .env("NO_COLOR", "1")
+        .output()
+        .expect("run spottor")
+}
+
+fn text(o: &Output) -> String {
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&o.stdout),
+        String::from_utf8_lossy(&o.stderr)
+    )
+}
+
+fn ok(dir: &Path, args: &[&str]) -> String {
+    let o = spottor(dir, args);
+    assert!(o.status.success(), "{args:?}: {}", text(&o));
+    text(&o)
+}
+
+/// A repository with a spec `Demo`, area CORE, a group, a need, and a vocabulary file.
+fn repo() -> tempfile::TempDir {
+    let d = tempfile::tempdir().unwrap();
+    let o = Command::new("git")
+        .args(["init", "-q", "-b", "main"])
+        .current_dir(d.path())
+        .output()
+        .expect("run git init");
+    assert!(o.status.success(), "{}", text(&o));
+    ok(
+        d.path(),
+        &[
+            "init",
+            "spec",
+            "--title",
+            "Demo",
+            "--default-mode",
+            "options:human_first",
+            "--ceiling",
+            "autonomous",
+        ],
+    );
+    let toml = fs::read_to_string(d.path().join("spottor.toml")).unwrap();
+    let toml = toml.replace("[spec]\n", "[spec]\nvocabulary = \"words.json\"\n");
+    fs::write(d.path().join("spottor.toml"), toml).unwrap();
+    fs::write(d.path().join("words.json"), "{\"words\": [\"ledger\"]}\n").unwrap();
+    ok(
+        d.path(),
+        &[
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "low",
+        ],
+    );
+    ok(
+        d.path(),
+        &[
+            "new",
+            "group",
+            "--title",
+            "Author",
+            "--description",
+            "The author.",
+        ],
+    );
+    ok(
+        d.path(),
+        &[
+            "new",
+            "need",
+            "--title",
+            "N",
+            "--statement",
+            "Demo SHALL do it.",
+            "--serves",
+            "GROUP-001=high/likely@2027-01-25",
+        ],
+    );
+    d
+}
+
+fn new_requirement(dir: &Path, statement: &str) -> Output {
+    spottor(
+        dir,
+        &[
+            "new",
+            "requirement",
+            "--area",
+            "CORE",
+            "--title",
+            "R",
+            "--statement",
+            statement,
+            "--parent",
+            "NEED-001",
+            "--risk",
+            "low",
+            "--lock-in",
+            "cheap",
+            "--enforcer",
+            "construction",
+        ],
+    )
+}
+
+#[test]
+fn lint_text_checks_one_text_and_writes_nothing() {
+    let d = repo();
+    let before = fs::read_dir(d.path().join("spec")).unwrap().count();
+    let o = spottor(d.path(), &["lint-text", "Demo SHALL zork the ledger."]);
+    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
+    assert!(
+        text(&o).contains("L001") && text(&o).contains("`zork`"),
+        "{}",
+        text(&o)
+    );
+    let o = spottor(
+        d.path(),
+        &["lint-text", "--area", "CORE", "Demo SHALL do the ledger."],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    let o = spottor(
+        d.path(),
+        &["lint-text", "--as", "prose", "It zorks, as it MUST."],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(text(&o).contains("L011"), "{}", text(&o));
+    assert_eq!(fs::read_dir(d.path().join("spec")).unwrap().count(), before);
+}
+
+#[test]
+fn a_write_that_adds_a_language_error_is_refused() {
+    let d = repo();
+    let o = new_requirement(d.path(), "Demo SHALL zork it.");
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("L001"), "{}", text(&o));
+    assert!(
+        !d.path()
+            .join("spec/areas/CORE/requirements/001.json")
+            .exists()
+    );
+}
+
+#[test]
+fn a_term_redefined_through_the_command_makes_its_users_due() {
+    let d = repo();
+    ok(
+        d.path(),
+        &[
+            "term",
+            "add",
+            "spool",
+            "--kind",
+            "noun",
+            "--plural",
+            "spools",
+            "--definition",
+            "Where it is.",
+            "--area",
+            "CORE",
+        ],
+    );
+    let area = fs::read_to_string(d.path().join("spec/areas/CORE/dictionary.json")).unwrap();
+    assert!(area.contains("\"spools\""), "{area}");
+    // The write is recorded on the area with its mode and author.
+    let setup = fs::read_to_string(d.path().join("spec/areas/CORE/area.json")).unwrap();
+    assert!(
+        setup.contains("\"amended\"") && setup.contains("tester"),
+        "{setup}"
+    );
+    // A new requirement records the revision of the term it uses.
+    let o = new_requirement(d.path(), "Demo SHALL do the spools.");
+    assert!(o.status.success(), "{}", text(&o));
+    let req = fs::read_to_string(d.path().join("spec/areas/CORE/requirements/001.json")).unwrap();
+    assert!(
+        req.contains("\"terms\"") && req.contains("\"spool\""),
+        "{req}"
+    );
+    assert_eq!(
+        spottor(d.path(), &["check", "--deny-warnings"])
+            .status
+            .code(),
+        Some(0)
+    );
+    ok(
+        d.path(),
+        &[
+            "term",
+            "define",
+            "spool",
+            "--definition",
+            "Where it was.",
+            "--area",
+            "CORE",
+        ],
+    );
+    let o = spottor(d.path(), &["check"]);
+    assert!(
+        text(&o).contains("L009") && text(&o).contains("CORE-R001"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn a_term_deprecated_through_the_command_warns_with_its_replacement() {
+    let d = repo();
+    for name in ["spool", "reel"] {
+        let plural = format!("{name}s");
+        ok(
+            d.path(),
+            &[
+                "term",
+                "add",
+                name,
+                "--kind",
+                "noun",
+                "--plural",
+                &plural,
+                "--definition",
+                "Where it is.",
+            ],
+        );
+    }
+    assert!(
+        new_requirement(d.path(), "Demo SHALL do the spool.")
+            .status
+            .success()
+    );
+    let o = spottor(
+        d.path(),
+        &["term", "deprecate", "spool", "--replacement", "zork"],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    ok(
+        d.path(),
+        &["term", "deprecate", "spool", "--replacement", "reel"],
+    );
+    let o = spottor(d.path(), &["check"]);
+    assert!(
+        text(&o).contains("L008") && text(&o).contains("use `reel` instead"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn term_add_refuses_a_flag_its_kind_does_not_have() {
+    let d = repo();
+    let o = spottor(
+        d.path(),
+        &[
+            "term",
+            "add",
+            "spool",
+            "--kind",
+            "noun",
+            "--gerund",
+            "spooling",
+            "--definition",
+            "It.",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2));
+    assert!(text(&o).contains("--gerund"), "{}", text(&o));
+    let o = spottor(
+        d.path(),
+        &[
+            "--dry-run",
+            "term",
+            "add",
+            "requirement",
+            "--kind",
+            "noun",
+            "--definition",
+            "Its own.",
+        ],
+    );
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(text(&o).contains("+  \"requirement\""), "{}", text(&o));
+}
+
+#[test]
+fn word_adds_and_removes_plain_words_and_refuses_a_removal_still_in_use() {
+    let d = repo();
+    let o = spottor(d.path(), &["lint-text", "Demo SHALL zork it."]);
+    assert_eq!(o.status.code(), Some(1));
+    ok(d.path(), &["word", "add", "zork", "zorks"]);
+    let o = spottor(d.path(), &["lint-text", "Demo SHALL zork it."]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(
+        new_requirement(d.path(), "Demo SHALL zork it.")
+            .status
+            .success()
+    );
+    let o = spottor(d.path(), &["word", "remove", "zork"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("L001"), "{}", text(&o));
+    ok(d.path(), &["word", "remove", "zorks"]);
+    let words = fs::read_to_string(d.path().join("words.json")).unwrap();
+    assert!(
+        words.contains("\"zork\"") && !words.contains("\"zorks\""),
+        "{words}"
+    );
+    let o = spottor(d.path(), &["word", "add", "two words"]);
+    assert_eq!(o.status.code(), Some(2));
+}

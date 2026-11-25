@@ -159,6 +159,11 @@ impl<'a> ItemRef<'a> {
     pub fn links(self) -> Vec<(ItemId, Revision)> {
         self.item().links()
     }
+
+    /// The dictionary terms the item records as used, for kinds that record them.
+    pub fn terms(self) -> Option<&'a super::kinds::TermPins> {
+        self.item().terms()
+    }
 }
 
 impl Spec {
@@ -216,6 +221,26 @@ impl Spec {
             ItemId::Question(i) => self.questions.get_mut(i).map(c),
             ItemId::Assumption(i) => self.assumptions.get_mut(i).map(c),
             ItemId::Spike(i) => self.spikes.get_mut(i).map(c),
+        }
+    }
+
+    /// The terms an item records as used, to change; `None` for a missing item or a kind that
+    /// records none.
+    pub fn terms_mut(&mut self, id: &ItemId) -> Option<&mut super::kinds::TermPins> {
+        fn t<T: Item>(t: &mut T) -> Option<&mut super::kinds::TermPins> {
+            t.terms_mut()
+        }
+        match id {
+            ItemId::Need(i) => self.needs.get_mut(i).and_then(t),
+            ItemId::NonGoal(i) => self.non_goals.get_mut(i).and_then(t),
+            ItemId::Group(i) => self.groups.get_mut(i).and_then(t),
+            ItemId::Dimension(i) => self.dimensions.get_mut(i).and_then(t),
+            ItemId::Report(i) => self.reports.get_mut(i).and_then(t),
+            ItemId::Requirement(i) => self.requirements.get_mut(i).and_then(t),
+            ItemId::Decision(i) => self.decisions.get_mut(i).and_then(t),
+            ItemId::Question(i) => self.questions.get_mut(i).and_then(t),
+            ItemId::Assumption(i) => self.assumptions.get_mut(i).and_then(t),
+            ItemId::Spike(i) => self.spikes.get_mut(i).and_then(t),
         }
     }
 

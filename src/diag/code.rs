@@ -141,6 +141,36 @@ codes! {
     NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
     /// A write above the ceiling of its kind and area.
     AboveCeiling = ("A001", "above-ceiling", Deny, Free, [Auto]);
+    /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
+    UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
+    /// A statement or sentence longer than the spec's word limit.
+    TooManyWords = ("L002", "too-many-words", Deny, Free, [Lang]);
+    /// A requirement or need that does not follow the pattern of a requirement.
+    NotRequirementPattern = ("L003", "not-a-requirement-pattern", Deny, Free, [Lang]);
+    /// A requirement whose subject is not a subject the spec declares.
+    UndeclaredSubject = ("L004", "undeclared-subject", Deny, Free, [Lang]);
+    /// A response that joins two acts with `and` or `or`.
+    JoinedActs = ("L005", "joined-acts", Warn, Free, [Lang]);
+    /// A modal word in a statement other than the keyword SHALL.
+    ModalWord = ("L006", "modal-word", Deny, Free, [Lang]);
+    /// A vague word in a statement.
+    VagueWord = ("L007", "vague-word", Warn, Free, [Lang]);
+    /// A deprecated term in use.
+    DeprecatedTerm = ("L008", "deprecated-term", Warn, Free, [Lang]);
+    /// An item whose recorded revision of a term is not the term's revision now.
+    TermRedefined = ("L009", "term-redefined", Warn, Free, [Lang]);
+    /// A word that only another area defines.
+    TermOfAnotherArea = ("L010", "term-of-another-area", Deny, Free, [Lang]);
+    /// A normative keyword in a text that is not a statement.
+    NormativeInProse = ("L011", "normative-keyword-in-prose", Warn, Free, [Lang]);
+    /// A need whose subject is not the product.
+    NeedSubjectNotProduct = ("L012", "need-subject-not-product", Warn, Free, [Lang]);
+    /// A dictionary term a statement uses that its item does not record.
+    UnrecordedTerm = ("L013", "unrecorded-term", Warn, Free, [Lang]);
+    /// The vocabulary file named in the configuration cannot be read.
+    VocabularyUnreadable = ("L014", "vocabulary-unreadable", Deny, Free, [Lang]);
+    /// A deprecated term whose replacement is no term the dictionary's readers know.
+    UnknownReplacement = ("L015", "unknown-replacement", Deny, Free, [Lang]);
 }
 
 impl fmt::Display for Code {
