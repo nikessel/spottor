@@ -4,7 +4,7 @@
 use std::str::FromStr;
 
 use super::super::{CliError, Env};
-use super::apply::{Done, refuse, transact};
+use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
@@ -75,6 +75,7 @@ pub struct StatusArgs {
 pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
     let today = env.today;
     transact(env, |spec| {
+        let id = current(spec, &a.id)?;
         let next = match a.state {
             State::Proposed => Lifecycle::Proposed { since: today },
             State::Active => Lifecycle::Active { since: today },
@@ -84,7 +85,7 @@ pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
                     .cause
                     .clone()
                     .ok_or_else(|| refuse("a retired item holds its cause: add --cause CAUSE"))?;
-                check_cause(spec, &a.id, &cause.0)?;
+                check_cause(spec, &id, &cause.0)?;
                 Lifecycle::Retired {
                     since: today,
                     cause: cause.0,
@@ -94,7 +95,7 @@ pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
         if a.cause.is_some() && a.state != State::Retired {
             return Err(refuse("--cause goes with the state `retired`"));
         }
-        set(spec, &a.id, next)
+        set(spec, &id, next)
     })
 }
 

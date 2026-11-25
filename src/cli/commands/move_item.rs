@@ -12,6 +12,7 @@ use crate::model::id::{AreaCode, AreaId, ItemId, Number, ReportId, SpecId};
 use crate::model::spec::Fate;
 use crate::model::{ItemKind, Spec};
 use crate::store::load::Outcome;
+use crate::store::{layout, render};
 use crate::write::{ChangeError, Touch};
 
 /// Arguments of `move`.
@@ -176,12 +177,14 @@ fn collisions(env: &Env, onto: Option<&str>) -> Result<u8, CliError> {
         None => BTreeSet::new(),
     };
     let today = env.today;
+    let main_files = render(&on_main)?;
     transact(env, |spec| {
+        let mine_files = render(spec).map_err(|e| refuse(e.to_string()))?;
         let mine: Vec<ItemId> = spec
             .items()
             .map(|(id, _)| id)
             .filter(|id| !held_at_base.contains(id) && held_on_main.contains(id))
-            .filter(|id| !same_item(spec, &on_main, id))
+            .filter(|id| !same_item(&mine_files, &main_files, id))
             .collect();
         if mine.is_empty() {
             return Err(refuse(format!(
@@ -212,12 +215,13 @@ fn collisions(env: &Env, onto: Option<&str>) -> Result<u8, CliError> {
 
 /// Whether the branch's item at `id` is the very item the main branch holds there (the branch
 /// already has the main branch's item, by a merge or a cherry-pick).
-fn same_item(spec: &Spec, main: &Spec, id: &ItemId) -> bool {
-    match (spec.item(id), main.item(id)) {
-        (Some(a), Some(b)) => a.revision() == b.revision() && a.core().title == b.core().title,
-        _ => false,
-    }
+fn same_item(mine: &Files, theirs: &Files, id: &ItemId) -> bool {
+    let p = layout::item_path(id);
+    matches!((mine.get(&p), theirs.get(&p)), (Some(a), Some(b)) if a == b)
 }
+
+/// The canonical bytes of every file of a spec, by path.
+type Files = std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>;
 
 /// The next id of the item's kind and area that neither this branch nor the main branch has given.
 fn free_id(spec: &Spec, main: &Spec, old: &ItemId) -> Result<ItemId, ChangeError> {

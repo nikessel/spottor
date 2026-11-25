@@ -1,7 +1,7 @@
 //! `amend <ID>`: reword an item or add to it, keeping its id.
 
 use super::super::{CliError, Env};
-use super::apply::{Done, refuse, transact};
+use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
@@ -35,7 +35,7 @@ pub fn run(env: &Env, a: AmendArgs) -> Result<u8, CliError> {
 }
 
 fn amend(spec: &mut Spec, a: &AmendArgs) -> Result<Done, ChangeError> {
-    let id = &a.id;
+    let id = &current(spec, &a.id)?;
     let core = spec
         .core_mut(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;

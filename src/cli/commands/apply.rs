@@ -5,6 +5,8 @@ use super::super::env::Run;
 use super::super::{CliError, Env};
 use crate::diag::Registry;
 use crate::model::Spec;
+use crate::model::id::ItemId;
+use crate::model::spec::Resolution;
 use crate::write::{ChangeError, Touch, Transaction};
 
 /// What a change did, in words, with what it touched.
@@ -49,4 +51,15 @@ pub fn transact(
 /// A refusal in words.
 pub fn refuse(msg: impl Into<String>) -> ChangeError {
     ChangeError::Refused(msg.into())
+}
+
+/// The id an item holds now: an old id leads, through the moves recorded, to its item.
+pub fn current(spec: &Spec, id: &ItemId) -> Result<ItemId, ChangeError> {
+    match spec.resolve(id) {
+        Resolution::Held(now) | Resolution::Moved(now) => Ok(now),
+        Resolution::Erased(at) => Err(refuse(format!(
+            "{id} no longer names an item: {at} was erased"
+        ))),
+        Resolution::Nowhere => Err(ChangeError::NoSuchItem(id.clone())),
+    }
 }

@@ -2,13 +2,14 @@
 //! grade, a spike's report, a question's answer. Each link pins the target's revision (and grade).
 
 use super::super::{CliError, Env};
-use super::apply::{Done, refuse, transact};
+use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::grade::Grade;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
 use crate::model::kinds::Answer;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Pin};
+use crate::model::spec::Resolution;
 use crate::write::{ChangeError, Touch};
 
 /// Arguments of `link`.
@@ -42,7 +43,15 @@ pub fn run_link(env: &Env, a: LinkArgs) -> Result<u8, CliError> {
 
 /// Run `unlink`.
 pub fn run_unlink(env: &Env, a: UnlinkArgs) -> Result<u8, CliError> {
-    transact(env, |spec| unlink(spec, &a.from, &a.to))
+    transact(env, |spec| {
+        let from = current(spec, &a.from)?;
+        // A link to an item that is gone can still be removed under the id it names.
+        let to = match spec.resolve(&a.to) {
+            Resolution::Held(now) | Resolution::Moved(now) => now,
+            Resolution::Erased(_) | Resolution::Nowhere => a.to.clone(),
+        };
+        unlink(spec, &from, &to)
+    })
 }
 
 fn pin(spec: &Spec, id: &ItemId) -> Result<Pin, ChangeError> {
@@ -102,7 +111,7 @@ fn uncite(c: &mut Citations, to: &ItemId) -> bool {
 }
 
 fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
-    let (from, to) = (&a.from, &a.to);
+    let (from, to) = (&current(spec, &a.from)?, &current(spec, &a.to)?);
     if from == to {
         return Err(refuse(format!("{from} cannot link to itself")));
     }
