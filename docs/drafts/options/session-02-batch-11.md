@@ -95,3 +95,22 @@ When enforced, a change at a mode other than autonomous needs the human to be ac
 - **Against the recommendations:** Q1 differs (one file, not one per period); Q2 is close to C in
   effect (no overlap), but global, not per spec; Q3 drops C; Q4 replaces cut-and-flag with a timer
   that a toggle resets; Q5 goes past B to reads.
+
+## Follow-up (2026-11-25)
+
+"Global" meant not tied to an area. nikessel, on the facts given after the answers:
+
+- **One repository, several specs.** The repository may hold several specs. A file in the git
+  directory, beside spottor's index, says which spec is being worked on. The index is keyed by
+  spec, since one repository can hold several.
+- **Working on a spec not marked as the one worked on** is refused, or marks it automatically, by
+  configuration.
+- **Several branches or containers on one spec** are expected (different areas, or the same area
+  in two containers), so activity logs are merged. Periods that overlap say the human was in two
+  places at once: ideally a merge conflict; if git cannot do that, spottor reports it as a warning
+  or refuses, and it is fixed there.
+- **Q5 revised:** writes only, for now. A read cannot be told apart from the agent's, and the agent
+  must be able to work while the human is away in autonomous mode. Reads come back if there is a
+  good way to tell a human's read.
+- **Q3 revised:** a period records whether it was switched off explicitly or ended by the timeout.
+  This is crucial.

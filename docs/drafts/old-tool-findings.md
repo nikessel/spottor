@@ -1134,6 +1134,13 @@ turned off; toggling on while active resets it. Thinking counts as active, and a
 off is better than the timeout. Reads and writes done with a human are warned about or refused
 while the human is not active, by configuration.
 
+**Batch 11 follow-up (2026-11-25):** one repository may hold several specs; a file in the git
+directory, beside the index (now keyed by spec), says which spec is worked on, and working on
+another is refused or switches it, by configuration. Logs from several branches or containers are
+merged, and overlapping periods are a conflict, or else a warning or refusal from spottor.
+Enforcement covers writes only for now. A period records whether it ended by the toggle or by the
+timeout.
+
 **A fact on growth (agent, 2026-11-25):** a test repository with one JSON-lines file appended
 once per commit, 1000 commits, reached 68 KB of file and 12.2 MiB of loose objects, since each
 commit stores the whole file again. After `git gc` it packed to 282 KiB, as git stores the
