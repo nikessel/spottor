@@ -45,10 +45,15 @@ impl Rung {
 impl FromStr for Rung {
     type Err = ModeError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        [Rung::FactsOnly, Rung::Options, Rung::Recommend, Rung::Autonomous]
-            .into_iter()
-            .find(|r| r.as_str() == s)
-            .ok_or_else(|| ModeError(s.to_owned()))
+        [
+            Rung::FactsOnly,
+            Rung::Options,
+            Rung::Recommend,
+            Rung::Autonomous,
+        ]
+        .into_iter()
+        .find(|r| r.as_str() == s)
+        .ok_or_else(|| ModeError(s.to_owned()))
     }
 }
 
@@ -199,7 +204,13 @@ mod tests {
 
     #[test]
     fn modes_round_trip_through_text() {
-        for text in ["facts_only", "options:agent_first", "recommend:human_first", "autonomous", "unknown:not built yet"] {
+        for text in [
+            "facts_only",
+            "options:agent_first",
+            "recommend:human_first",
+            "autonomous",
+            "unknown:not built yet",
+        ] {
             assert_eq!(text.parse::<Mode>().unwrap().to_string(), text);
         }
         for bad in ["options", "recommend:first", "unknown:", "delegated"] {

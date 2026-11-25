@@ -1,0 +1,67 @@
+//! The check registry: each area registers passes that read a spec and return diagnostics.
+
+use std::path::Path;
+
+use jiff::civil::Date;
+
+use super::Diagnostic;
+use crate::model::Spec;
+use crate::store::Config;
+
+/// What a check pass may read besides the spec.
+#[derive(Debug, Clone, Copy)]
+pub struct Ctx<'a> {
+    /// Today's date (the only outside input).
+    pub today: Date,
+    /// The spec's directory, relative to the repository root (for paths in diagnostics).
+    pub spec_dir: &'a Path,
+    /// The configuration in force for the spec.
+    pub config: &'a Config,
+}
+
+/// One named check pass.
+#[derive(Debug, Clone, Copy)]
+pub struct CheckPass {
+    /// A short name, for tracing which pass reported what.
+    pub name: &'static str,
+    /// The pass.
+    pub run: fn(&Spec, &Ctx<'_>) -> Vec<Diagnostic>,
+}
+
+/// The passes `check` and every write run.
+#[derive(Debug, Clone, Default)]
+pub struct Registry {
+    passes: Vec<CheckPass>,
+}
+
+impl Registry {
+    /// An empty registry.
+    pub fn new() -> Registry {
+        Registry::default()
+    }
+
+    /// Every pass spottor ships: each area adds its own `register` call here.
+    pub fn standard() -> Registry {
+        let mut r = Registry::new();
+        crate::model::checks::register(&mut r);
+        r
+    }
+
+    /// Add a pass.
+    pub fn register(&mut self, name: &'static str, run: fn(&Spec, &Ctx<'_>) -> Vec<Diagnostic>) {
+        self.passes.push(CheckPass { name, run });
+    }
+
+    /// Run every pass.
+    pub fn run(&self, spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+        self.passes
+            .iter()
+            .flat_map(|p| (p.run)(spec, ctx))
+            .collect()
+    }
+
+    /// The registered passes.
+    pub fn passes(&self) -> &[CheckPass] {
+        &self.passes
+    }
+}

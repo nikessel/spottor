@@ -31,7 +31,10 @@ impl Revision {
 
     /// Parse twelve hex digits.
     pub fn parse(s: &str) -> Result<Revision, RevisionError> {
-        if s.len() == Revision::LEN && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)) {
+        if s.len() == Revision::LEN
+            && s.bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        {
             Ok(Revision(s.to_owned()))
         } else {
             Err(RevisionError(s.to_owned()))

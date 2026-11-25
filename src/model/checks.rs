@@ -1,1 +1,205 @@
-//! The checks of the item model.
+//! The checks of the item model, registered with the check registry.
+
+use std::collections::BTreeMap;
+
+use petgraph::algo::tarjan_scc;
+use petgraph::graph::{DiGraph, NodeIndex};
+
+use crate::diag::{Code, Ctx, Diagnostic, Registry, Subject};
+use crate::model::Spec;
+use crate::model::id::{ItemId, RequirementId};
+use crate::model::link::ParentId;
+use crate::store::layout;
+
+/// Register the model's passes.
+pub fn register(r: &mut Registry) {
+    r.register("broken-links", broken_links);
+    r.register("parent-cycles", parent_cycles);
+    r.register("requirements-in-areas", requirements_in_areas);
+    r.register("area-dependencies", area_dependencies);
+    r.register("citations-across-areas", citations_across_areas);
+    r.register("needs-serve-groups", needs_serve_groups);
+}
+
+fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
+    ctx.spec_dir.join(layout::item_path(id))
+}
+
+/// Every link names an item that exists (live or retired), or a tombstone that leads on.
+fn broken_links(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    for (id, item) in spec.items() {
+        for (target, _) in item.links() {
+            if spec.item(&target).is_none() && !spec.unreadable.contains(&target) {
+                let help = match spec.tombstones.get(&target) {
+                    Some(t) => format!(
+                        "{target} no longer names an item ({:?}); link to what replaced it",
+                        t.fate
+                    ),
+                    None => format!(
+                        "create {target}, or remove the link with `spottor unlink {id} {target}`"
+                    ),
+                };
+                out.push(
+                    Diagnostic::new(
+                        Code::BrokenLink,
+                        Subject::Item(id.clone()),
+                        format!("{id} links to {target}, which does not exist"),
+                    )
+                    .at(at(ctx, &id))
+                    .help(help),
+                );
+            }
+        }
+    }
+    out
+}
+
+/// The parent links of requirements form no cycle; each cycle is named in full.
+fn parent_cycles(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let mut graph = DiGraph::<&RequirementId, ()>::new();
+    let index: BTreeMap<&RequirementId, NodeIndex> = spec
+        .requirements
+        .keys()
+        .map(|k| (k, graph.add_node(k)))
+        .collect();
+    for (id, req) in &spec.requirements {
+        let from = index[id];
+        for p in req.parents.ids() {
+            if let ParentId::Requirement(parent) = p
+                && let Some(&to) = index.get(parent)
+            {
+                graph.add_edge(from, to, ());
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for scc in tarjan_scc(&graph) {
+        let is_cycle = scc.len() > 1 || scc.first().is_some_and(|n| graph.contains_edge(*n, *n));
+        if !is_cycle {
+            continue;
+        }
+        let mut members: Vec<&RequirementId> = scc.iter().map(|n| graph[*n]).collect();
+        members.sort();
+        let Some(lowest) = members.first() else {
+            continue;
+        };
+        let first = ItemId::Requirement((*lowest).clone());
+        let members: Vec<String> = members.iter().map(ToString::to_string).collect();
+        out.push(
+            Diagnostic::new(
+                Code::ParentCycle,
+                Subject::Item(first.clone()),
+                format!(
+                    "the parent links form a cycle through {}",
+                    members.join(", ")
+                ),
+            )
+            .at(at(ctx, &first))
+            .help(
+                "a parent covers a larger part than its child; remove the link that points back up",
+            ),
+        );
+    }
+    out
+}
+
+/// Each requirement belongs to an area that exists; with no area at all, say how to add one.
+fn requirements_in_areas(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    spec.requirements
+        .keys()
+        .filter(|id| !spec.areas.contains_key(id.area()))
+        .map(|id| {
+            let item = ItemId::Requirement(id.clone());
+            let help = if spec.areas.is_empty() {
+                format!("the spec has no area yet; add one first with `spottor new area {} --name NAME --purpose TEXT`", id.area())
+            } else {
+                format!("add the area with `spottor new area {} --name NAME --purpose TEXT`, or move the requirement", id.area())
+            };
+            Diagnostic::new(Code::RequirementWithoutArea, Subject::Item(item.clone()), format!("{item} is in area {}, which does not exist", id.area()))
+                .at(at(ctx, &item))
+                .help(help)
+        })
+        .collect()
+}
+
+/// `may_depend_on` names existing areas, never the area itself.
+fn area_dependencies(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    for (code, entry) in &spec.areas {
+        for dep in &entry.area.may_depend_on {
+            let why = if dep == code {
+                Some("itself")
+            } else if !spec.areas.contains_key(dep) {
+                Some("an area that does not exist")
+            } else {
+                None
+            };
+            if let Some(why) = why {
+                out.push(
+                    Diagnostic::new(
+                        Code::UnknownAreaDependency,
+                        Subject::Area(code.clone()),
+                        format!("area {code} may depend on {dep}, {why}"),
+                    )
+                    .at(ctx
+                        .spec_dir
+                        .join(layout::area_path(code))
+                        .join(layout::AREA_JSON))
+                    .help("remove it from `may_depend_on`"),
+                );
+            }
+        }
+    }
+    out
+}
+
+/// An item of one area cites an item of another only where its area may depend on that one.
+fn citations_across_areas(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    for (id, item) in spec.items() {
+        let Some(own) = id.area() else { continue };
+        let Some(entry) = spec.areas.get(own) else {
+            continue;
+        };
+        for (target, _) in item.links() {
+            let Some(theirs) = target.area() else {
+                continue;
+            };
+            if theirs != own && !entry.area.may_depend_on.contains(theirs) {
+                out.push(
+                    Diagnostic::new(
+                        Code::CitationAcrossAreas,
+                        Subject::Item(id.clone()),
+                        format!(
+                            "{id} cites {target}, but area {own} may not depend on area {theirs}"
+                        ),
+                    )
+                    .at(at(ctx, &id))
+                    .help(format!(
+                        "add {theirs} to `may_depend_on` in area {own}, or cite something else"
+                    )),
+                );
+            }
+        }
+    }
+    out
+}
+
+/// Each need serves at least one group.
+fn needs_serve_groups(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    spec.needs
+        .iter()
+        .filter(|(_, n)| n.serves.is_empty() && !n.core.status.is_retired())
+        .map(|(id, _)| {
+            let item = ItemId::Need(*id);
+            Diagnostic::new(
+                Code::NeedWithoutGroup,
+                Subject::Item(item.clone()),
+                format!("{item} serves no user group"),
+            )
+            .at(at(ctx, &item))
+            .help("link it to the groups it serves, each link with a grade")
+        })
+        .collect()
+}

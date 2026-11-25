@@ -68,7 +68,9 @@ impl Serialize for Wait {
 
 impl<'de> Deserialize<'de> for Wait {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        String::deserialize(d)?.parse().map_err(serde::de::Error::custom)
+        String::deserialize(d)?
+            .parse()
+            .map_err(serde::de::Error::custom)
     }
 }
 
@@ -84,7 +86,10 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { word_limit: 25, wait: Wait::Weeks(4) }
+        Settings {
+            word_limit: 25,
+            wait: Wait::Weeks(4),
+        }
     }
 }
 
@@ -336,8 +341,18 @@ mod tests {
 
     #[test]
     fn the_strictest_ceiling_and_the_nearest_default_hold() {
-        let mut spec = AutonomySetup { default: Mode::Autonomous, ceiling: Rung::Autonomous, kinds: BTreeMap::new() };
-        spec.kinds.insert(ItemKind::Decision, Overrides { default: None, ceiling: Some(Rung::Recommend) });
+        let mut spec = AutonomySetup {
+            default: Mode::Autonomous,
+            ceiling: Rung::Autonomous,
+            kinds: BTreeMap::new(),
+        };
+        spec.kinds.insert(
+            ItemKind::Decision,
+            Overrides {
+                default: None,
+                ceiling: Some(Rung::Recommend),
+            },
+        );
         let area = AreaAutonomy {
             default: Some(Mode::Options(Order::HumanFirst)),
             ceiling: Some(Rung::Autonomous),

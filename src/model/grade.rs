@@ -37,9 +37,15 @@ impl Confidence {
 
     /// Parse the file word.
     pub fn parse(s: &str) -> Option<Confidence> {
-        [Confidence::VeryLow, Confidence::Low, Confidence::Medium, Confidence::High, Confidence::VeryHigh]
-            .into_iter()
-            .find(|c| c.as_str() == s)
+        [
+            Confidence::VeryLow,
+            Confidence::Low,
+            Confidence::Medium,
+            Confidence::High,
+            Confidence::VeryHigh,
+        ]
+        .into_iter()
+        .find(|c| c.as_str() == s)
     }
 }
 
@@ -160,7 +166,9 @@ impl Assessment {
 
 /// Why a written grade is not a grade.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("a likelihood ({likelihood}) is given at {confidence} confidence; a likelihood needs high confidence or above")]
+#[error(
+    "a likelihood ({likelihood}) is given at {confidence} confidence; a likelihood needs high confidence or above"
+)]
 pub struct LikelihoodBelowHigh {
     /// The confidence written.
     pub confidence: &'static str,
@@ -188,7 +196,10 @@ impl TryFrom<RawAssessment> for Assessment {
 
 impl From<Assessment> for RawAssessment {
     fn from(a: Assessment) -> Self {
-        RawAssessment { confidence: a.confidence(), likelihood: a.likelihood() }
+        RawAssessment {
+            confidence: a.confidence(),
+            likelihood: a.likelihood(),
+        }
     }
 }
 
@@ -227,11 +238,16 @@ impl FromStr for Assessment {
             Some((c, l)) => (c, Some(l)),
             None => (s, None),
         };
-        let confidence = Confidence::parse(c).ok_or_else(|| GradeTextError::Confidence(c.to_owned()))?;
+        let confidence =
+            Confidence::parse(c).ok_or_else(|| GradeTextError::Confidence(c.to_owned()))?;
         let likelihood = l
             .map(|l| Likelihood::parse(l).ok_or_else(|| GradeTextError::Likelihood(l.to_owned())))
             .transpose()?;
-        Ok(RawAssessment { confidence, likelihood }.try_into()?)
+        Ok(RawAssessment {
+            confidence,
+            likelihood,
+        }
+        .try_into()?)
     }
 }
 
@@ -257,14 +273,25 @@ struct RawGrade {
 impl TryFrom<RawGrade> for Grade {
     type Error = LikelihoodBelowHigh;
     fn try_from(raw: RawGrade) -> Result<Self, Self::Error> {
-        let assessment = RawAssessment { confidence: raw.confidence, likelihood: raw.likelihood }.try_into()?;
-        Ok(Grade { assessment, review: raw.review })
+        let assessment = RawAssessment {
+            confidence: raw.confidence,
+            likelihood: raw.likelihood,
+        }
+        .try_into()?;
+        Ok(Grade {
+            assessment,
+            review: raw.review,
+        })
     }
 }
 
 impl From<Grade> for RawGrade {
     fn from(g: Grade) -> Self {
-        RawGrade { confidence: g.assessment.confidence(), likelihood: g.assessment.likelihood(), review: g.review }
+        RawGrade {
+            confidence: g.assessment.confidence(),
+            likelihood: g.assessment.likelihood(),
+            review: g.review,
+        }
     }
 }
 
@@ -274,7 +301,10 @@ impl FromStr for Grade {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (a, p) = s.split_once('@').ok_or(GradeTextError::Point)?;
         let date: jiff::civil::Date = p.parse().map_err(|_| GradeTextError::Point)?;
-        Ok(Grade { assessment: a.parse()?, review: Point::Date(date) })
+        Ok(Grade {
+            assessment: a.parse()?,
+            review: Point::Date(date),
+        })
     }
 }
 
@@ -289,13 +319,20 @@ pub fn likelihoods_below_high(value: &serde_json::Value) -> Vec<String> {
 fn walk(value: &serde_json::Value, at: String, found: &mut Vec<String>) {
     match value {
         serde_json::Value::Object(map) => {
-            let confidence = map.get("confidence").and_then(|c| c.as_str()).and_then(Confidence::parse);
+            let confidence = map
+                .get("confidence")
+                .and_then(|c| c.as_str())
+                .and_then(Confidence::parse);
             let has_likelihood = map.get("likelihood").is_some_and(|l| !l.is_null());
             if let Some(c) = confidence
                 && has_likelihood
                 && c < Confidence::High
             {
-                found.push(if at.is_empty() { "/".to_owned() } else { at.clone() });
+                found.push(if at.is_empty() {
+                    "/".to_owned()
+                } else {
+                    at.clone()
+                });
             }
             for (k, v) in map {
                 walk(v, format!("{at}/{k}"), found);
@@ -316,7 +353,8 @@ mod tests {
 
     #[test]
     fn a_likelihood_below_high_confidence_does_not_read() {
-        let text = r#"{"confidence":"medium","likelihood":"likely","review":{"date":"2027-01-01"}}"#;
+        let text =
+            r#"{"confidence":"medium","likelihood":"likely","review":{"date":"2027-01-01"}}"#;
         let err = serde_json::from_str::<Grade>(text).unwrap_err();
         assert!(err.to_string().contains("needs high confidence"), "{err}");
         assert!("low/likely@2027-01-01".parse::<Grade>().is_err());
@@ -346,6 +384,9 @@ mod tests {
             r#"{"serves":{"GROUP-001":{"grade":{"confidence":"low","likelihood":"likely"}}}}"#,
         )
         .unwrap();
-        assert_eq!(likelihoods_below_high(&v), vec!["/serves/GROUP-001/grade".to_owned()]);
+        assert_eq!(
+            likelihoods_below_high(&v),
+            vec!["/serves/GROUP-001/grade".to_owned()]
+        );
     }
 }

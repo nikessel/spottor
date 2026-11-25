@@ -6,7 +6,9 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::grade::{Assessment, Grade};
-use super::id::{AssumptionId, DecisionId, IdError, ItemId, NeedId, NonGoalId, ReportId, RequirementId};
+use super::id::{
+    AssumptionId, DecisionId, IdError, ItemId, NeedId, NonGoalId, ReportId, RequirementId,
+};
 use super::revision::Revision;
 
 /// What a link pins of its target: the revision it was reviewed at, and the target's grade then.
@@ -23,7 +25,10 @@ pub struct Pin {
 impl Pin {
     /// A pin at a revision, for an ungraded target.
     pub fn at(revision: Revision) -> Pin {
-        Pin { revision, grade: None }
+        Pin {
+            revision,
+            grade: None,
+        }
     }
 }
 
@@ -59,14 +64,26 @@ pub struct Citations {
 impl Citations {
     /// Whether nothing is cited.
     pub fn is_empty(&self) -> bool {
-        self.decisions.is_empty() && self.assumptions.is_empty() && self.reports.is_empty() && self.terms.is_empty()
+        self.decisions.is_empty()
+            && self.assumptions.is_empty()
+            && self.reports.is_empty()
+            && self.terms.is_empty()
     }
 
     /// Each cited item with its pin.
     pub fn items(&self) -> impl Iterator<Item = (ItemId, &Pin)> {
-        let d = self.decisions.iter().map(|(k, p)| (ItemId::from(k.clone()), p));
-        let a = self.assumptions.iter().map(|(k, p)| (ItemId::from(k.clone()), p));
-        let r = self.reports.iter().map(|(k, p)| (ItemId::from(k.clone()), p));
+        let d = self
+            .decisions
+            .iter()
+            .map(|(k, p)| (ItemId::from(k.clone()), p));
+        let a = self
+            .assumptions
+            .iter()
+            .map(|(k, p)| (ItemId::from(k.clone()), p));
+        let r = self
+            .reports
+            .iter()
+            .map(|(k, p)| (ItemId::from(k.clone()), p));
         d.chain(a).chain(r)
     }
 }
@@ -174,7 +191,8 @@ impl Parents {
 
     /// Every parent with its pin.
     pub fn pins(&self) -> impl Iterator<Item = (&ParentId, &Pin)> {
-        std::iter::once((&self.first.parent, &self.first.pin)).chain(self.later.iter().map(|l| (&l.parent, &l.pin)))
+        std::iter::once((&self.first.parent, &self.first.pin))
+            .chain(self.later.iter().map(|l| (&l.parent, &l.pin)))
     }
 }
 
@@ -197,7 +215,9 @@ pub enum ParentsError {
     #[error("a requirement needs at least one parent")]
     Empty,
     /// A later parent with no reason.
-    #[error("parent {position} ({parent}) has no reason; each parent after the first holds its own")]
+    #[error(
+        "parent {position} ({parent}) has no reason; each parent after the first holds its own"
+    )]
     NoReason {
         /// 1-based position.
         position: usize,
@@ -220,14 +240,28 @@ impl TryFrom<Vec<RawParent>> for Parents {
         let later = it
             .enumerate()
             .map(|(i, p)| match p.reason {
-                Some(reason) if !reason.trim().is_empty() => {
-                    Ok(LaterParent { parent: p.parent, pin: Pin { revision: p.revision, grade: p.grade }, reason })
-                }
-                _ => Err(ParentsError::NoReason { position: i + 2, parent: p.parent.to_string() }),
+                Some(reason) if !reason.trim().is_empty() => Ok(LaterParent {
+                    parent: p.parent,
+                    pin: Pin {
+                        revision: p.revision,
+                        grade: p.grade,
+                    },
+                    reason,
+                }),
+                _ => Err(ParentsError::NoReason {
+                    position: i + 2,
+                    parent: p.parent.to_string(),
+                }),
             })
             .collect::<Result<_, _>>()?;
         Ok(Parents {
-            first: FirstParent { parent: first.parent, pin: Pin { revision: first.revision, grade: first.grade } },
+            first: FirstParent {
+                parent: first.parent,
+                pin: Pin {
+                    revision: first.revision,
+                    grade: first.grade,
+                },
+            },
             later,
         })
     }
@@ -259,7 +293,11 @@ pub fn parents_without_reason(value: &serde_json::Value) -> Vec<String> {
     list.iter()
         .enumerate()
         .skip(1)
-        .filter(|(_, p)| p.get("reason").and_then(|r| r.as_str()).is_none_or(|r| r.trim().is_empty()))
+        .filter(|(_, p)| {
+            p.get("reason")
+                .and_then(|r| r.as_str())
+                .is_none_or(|r| r.trim().is_empty())
+        })
         .map(|(i, _)| format!("/parents/{i}"))
         .collect()
 }
@@ -279,7 +317,10 @@ pub fn group_links_without_grade(value: &serde_json::Value) -> Vec<String> {
     let Some(map) = value.get("serves").and_then(|p| p.as_object()) else {
         return Vec::new();
     };
-    map.iter().filter(|(_, l)| l.get("grade").is_none_or(|g| g.is_null())).map(|(k, _)| k.clone()).collect()
+    map.iter()
+        .filter(|(_, l)| l.get("grade").is_none_or(|g| g.is_null()))
+        .map(|(k, _)| k.clone())
+        .collect()
 }
 
 #[cfg(test)]

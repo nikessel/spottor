@@ -1,0 +1,182 @@
+//! The command line: global options, the commands (one module each) and how output is printed.
+
+pub mod commands;
+mod env;
+mod output;
+
+pub use env::{Env, OutputFormat};
+
+use std::path::PathBuf;
+
+use clap::{Parser, Subcommand};
+use jiff::civil::Date;
+
+use crate::diag::{EXIT_CANNOT_RUN, Leveled};
+use crate::model::history::Mode;
+use crate::store::{ConfigError, RepoError};
+use crate::write::TxError;
+use commands::*;
+
+/// spottor: a spec in a controlled language, checked, and anchored to the code.
+#[derive(Debug, Parser)]
+#[command(name = "spottor", version, about, max_term_width = 100)]
+pub struct Cli {
+    /// Run in this repository instead of the one around the current directory.
+    #[arg(long, global = true, value_name = "DIR")]
+    pub repo: Option<PathBuf>,
+    /// The spec to write to, when more than one is at or below the current directory.
+    #[arg(long, global = true, value_name = "DIR")]
+    pub spec: Option<PathBuf>,
+    /// Today's date (YYYY-MM-DD), the only outside input; defaults to the UTC date now.
+    #[arg(long, global = true, value_name = "DATE")]
+    pub date: Option<Date>,
+    /// Show the diff of every file a write would change, and write nothing.
+    #[arg(long, global = true)]
+    pub dry_run: bool,
+    /// Output for people or one JSON object per line.
+    #[arg(long, global = true, value_enum, default_value_t = OutputFormat::Human)]
+    pub format: OutputFormat,
+    /// The mode of this write: facts_only, options:ORDER, recommend:ORDER, autonomous, unknown:WHY.
+    #[arg(long, global = true, value_name = "MODE")]
+    pub mode: Option<Mode>,
+    /// The human an agent acts for (needed when SPOTTOR_AGENT is set).
+    #[arg(long = "for", global = true, value_name = "NAME")]
+    pub for_human: Option<String>,
+    /// The human delegated this choice to the agent.
+    #[arg(long, global = true)]
+    pub delegated: bool,
+    /// The person writing, instead of git's user.name.
+    #[arg(long, global = true, value_name = "NAME")]
+    pub author: Option<String>,
+    /// The command.
+    #[command(subcommand)]
+    pub command: Command,
+}
+
+/// The commands.
+#[derive(Debug, Subcommand)]
+pub enum Command {
+    /// Create a spec, leading with the autonomy setup.
+    Init(init::InitArgs),
+    /// Create an item; each kind has its own flags.
+    #[command(subcommand)]
+    New(Box<new::NewCommand>),
+    /// Reword an item or add to it.
+    Amend(stubs::AmendArgs),
+    /// Add a citation, a parent or an anchor.
+    Link(stubs::LinkArgs),
+    /// Remove a citation, a parent or an anchor.
+    Unlink(stubs::UnlinkArgs),
+    /// Move an item in its lifecycle.
+    Status(stubs::StatusArgs),
+    /// Record that an item was checked again.
+    Review(stubs::ReviewArgs),
+    /// Defer an act of an item or area to a point.
+    Defer(stubs::DeferArgs),
+    /// Fire a named event.
+    Fire(stubs::FireArgs),
+    /// Move an item to another area or number.
+    Move(stubs::MoveArgs),
+    /// Edit the dictionary.
+    Term(stubs::TermArgs),
+    /// Edit the plain vocabulary.
+    Word(stubs::WordArgs),
+    /// Check every spec at or below the current directory.
+    Check(check::CheckArgs),
+    /// Show items, with their links both ways.
+    Show(stubs::ShowArgs),
+    /// Render the markdown views.
+    Render(stubs::RenderArgs),
+    /// Rewrite spec files in canonical form.
+    Fmt(fmt::FmtArgs),
+    /// Lint one text against the language.
+    LintText(stubs::LintTextArgs),
+    /// Print a guide.
+    Guide(stubs::GuideArgs),
+    /// Toggle activity tracking.
+    Active(stubs::ActiveArgs),
+    /// Totals of modes, causes and time.
+    Stats(stubs::StatsArgs),
+    /// Record a check-in.
+    Checkin(stubs::CheckinArgs),
+}
+
+/// Why a command could not run (exit code 2).
+#[derive(Debug, thiserror::Error)]
+pub enum CliError {
+    /// The repository could not be used.
+    #[error(transparent)]
+    Repo(#[from] RepoError),
+    /// The configuration is wrong.
+    #[error(transparent)]
+    Config(#[from] ConfigError),
+    /// A transaction stopped.
+    #[error(transparent)]
+    Tx(#[from] TxError),
+    /// A load failed.
+    #[error(transparent)]
+    Load(#[from] crate::store::load::LoadError),
+    /// A write failed.
+    #[error(transparent)]
+    Write(#[from] crate::store::atomic::WriteError),
+    /// The lock could not be taken.
+    #[error(transparent)]
+    Lock(#[from] crate::store::LockError),
+    /// Rendering failed.
+    #[error(transparent)]
+    Render(#[from] crate::store::canonical::CanonicalError),
+    /// Bad usage that clap cannot catch.
+    #[error("{0}")]
+    Usage(String),
+    /// The command is not built yet.
+    #[error("`spottor {0}` is not built yet")]
+    NotBuilt(&'static str),
+    /// Output could not be written.
+    #[error("cannot write output: {0}")]
+    Output(#[from] std::io::Error),
+}
+
+/// Run a parsed command line; returns the exit code.
+pub fn run(cli: Cli) -> Result<u8, CliError> {
+    let env = Env::from_cli(&cli)?;
+    match cli.command {
+        Command::Init(a) => init::run(&env, a),
+        Command::New(c) => new::run(&env, *c),
+        Command::Check(a) => check::run(&env, a),
+        Command::Fmt(a) => fmt::run(&env, a),
+        Command::Amend(_) => stubs::not_built("amend"),
+        Command::Link(_) => stubs::not_built("link"),
+        Command::Unlink(_) => stubs::not_built("unlink"),
+        Command::Status(_) => stubs::not_built("status"),
+        Command::Review(_) => stubs::not_built("review"),
+        Command::Defer(_) => stubs::not_built("defer"),
+        Command::Fire(_) => stubs::not_built("fire"),
+        Command::Move(_) => stubs::not_built("move"),
+        Command::Term(_) => stubs::not_built("term"),
+        Command::Word(_) => stubs::not_built("word"),
+        Command::Show(_) => stubs::not_built("show"),
+        Command::Render(_) => stubs::not_built("render"),
+        Command::LintText(_) => stubs::not_built("lint-text"),
+        Command::Guide(_) => stubs::not_built("guide"),
+        Command::Active(_) => stubs::not_built("active"),
+        Command::Stats(_) => stubs::not_built("stats"),
+        Command::Checkin(_) => stubs::not_built("checkin"),
+    }
+}
+
+/// Print an error the way the binary does, and give its exit code.
+pub fn report_error(e: &CliError, format: OutputFormat) -> u8 {
+    if let CliError::Tx(TxError::Refused(new)) = e {
+        output::print_refusal(new, format);
+    }
+    eprintln!("error: {e}");
+    EXIT_CANNOT_RUN
+}
+
+/// The diagnostics a refused write would add (for callers printing them).
+pub fn refused(e: &CliError) -> Option<&[Leveled]> {
+    match e {
+        CliError::Tx(TxError::Refused(new)) => Some(new),
+        _ => None,
+    }
+}

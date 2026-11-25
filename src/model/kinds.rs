@@ -36,12 +36,30 @@ pub struct Core {
 impl Core {
     /// A new proposed item with no history yet.
     pub fn proposed(title: String, today: Date) -> Core {
-        Core { title, status: Lifecycle::Proposed { since: today }, rationale: Vec::new(), deferrals: Vec::new(), writes: Vec::new() }
+        Core {
+            title,
+            status: Lifecycle::Proposed { since: today },
+            rationale: Vec::new(),
+            deferrals: Vec::new(),
+            writes: Vec::new(),
+        }
     }
 }
 
 /// How much a mistake costs.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, clap::ValueEnum)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    clap::ValueEnum,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum Risk {
     /// Low.
@@ -55,7 +73,19 @@ pub enum Risk {
 }
 
 /// How hard a choice is to undo.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, clap::ValueEnum)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    clap::ValueEnum,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum LockIn {
     /// A setting or policy.
@@ -121,7 +151,10 @@ impl Item for Need {
         json!({ "statement": self.statement })
     }
     fn links(&self) -> Vec<(ItemId, Revision)> {
-        self.serves.iter().map(|(g, l)| (ItemId::Group(*g), l.revision.clone())).collect()
+        self.serves
+            .iter()
+            .map(|(g, l)| (ItemId::Group(*g), l.revision.clone()))
+            .collect()
     }
 }
 
@@ -260,8 +293,14 @@ pub struct ContentHashError(String);
 impl ContentHash {
     /// Parse a hash.
     pub fn parse(s: &str) -> Result<ContentHash, ContentHashError> {
-        let ok = (12..=64).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
-        if ok { Ok(ContentHash(s.to_owned())) } else { Err(ContentHashError(s.to_owned())) }
+        let ok = (12..=64).contains(&s.len())
+            && s.bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
+        if ok {
+            Ok(ContentHash(s.to_owned()))
+        } else {
+            Err(ContentHashError(s.to_owned()))
+        }
     }
 }
 
@@ -339,7 +378,11 @@ impl Item for Requirement {
         json!({ "statement": self.statement, "enforcers": self.enforcers })
     }
     fn links(&self) -> Vec<(ItemId, Revision)> {
-        let mut out: Vec<_> = self.parents.pins().map(|(p, pin)| (ItemId::from(p.clone()), pin.revision.clone())).collect();
+        let mut out: Vec<_> = self
+            .parents
+            .pins()
+            .map(|(p, pin)| (ItemId::from(p.clone()), pin.revision.clone()))
+            .collect();
         out.extend(cited(&self.cites));
         out
     }

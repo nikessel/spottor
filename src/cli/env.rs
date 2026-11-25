@@ -1,0 +1,191 @@
+//! What every command reads from the global options and the environment.
+
+use std::io::IsTerminal;
+use std::path::{Path, PathBuf};
+use std::process::Command as Process;
+
+use jiff::civil::Date;
+
+use super::{Cli, CliError};
+use crate::diag::Format;
+use crate::model::history::{Author, Delegation, Mode};
+use crate::store::{Config, Repo};
+use crate::write::Writer;
+
+/// `--format`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum OutputFormat {
+    /// For people.
+    Human,
+    /// One JSON object per line.
+    Json,
+}
+
+/// Whether a write happens or only shows its diff.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Run {
+    /// Write.
+    Write,
+    /// Show the diff; write nothing.
+    DryRun,
+}
+
+/// The resolved global options.
+#[derive(Debug, Clone)]
+pub struct Env {
+    /// Where the command runs.
+    pub cwd: PathBuf,
+    /// `--repo`.
+    pub repo: Option<PathBuf>,
+    /// `--spec`.
+    pub spec: Option<PathBuf>,
+    /// Today.
+    pub today: Date,
+    /// Write or dry run.
+    pub run: Run,
+    /// Output format.
+    pub format: OutputFormat,
+    mode: Option<Mode>,
+    for_human: Option<String>,
+    delegation: Delegation,
+    author: Option<String>,
+}
+
+impl Env {
+    /// Resolve from the parsed command line.
+    pub fn from_cli(cli: &Cli) -> Result<Env, CliError> {
+        let cwd = std::env::current_dir()?;
+        let today = match cli.date {
+            Some(d) => d,
+            None => jiff::Timestamp::now()
+                .to_zoned(jiff::tz::TimeZone::UTC)
+                .date(),
+        };
+        Ok(Env {
+            cwd,
+            repo: cli.repo.clone(),
+            spec: cli.spec.clone(),
+            today,
+            run: if cli.dry_run { Run::DryRun } else { Run::Write },
+            format: cli.format,
+            mode: cli.mode.clone(),
+            for_human: cli.for_human.clone(),
+            delegation: if cli.delegated {
+                Delegation::Delegated
+            } else {
+                Delegation::Kept
+            },
+            author: cli.author.clone(),
+        })
+    }
+
+    /// Where discovery starts.
+    pub fn start(&self) -> &Path {
+        self.repo.as_deref().unwrap_or(&self.cwd)
+    }
+
+    /// The repository.
+    pub fn repo(&self) -> Result<Repo, CliError> {
+        Ok(Repo::discover(self.start())?)
+    }
+
+    /// How to print diagnostics: colour only on a terminal (and never with `NO_COLOR`).
+    pub fn diag_format(&self) -> Format {
+        match self.format {
+            OutputFormat::Json => Format::Json,
+            OutputFormat::Human => Format::Human {
+                color: std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none(),
+            },
+        }
+    }
+
+    /// The specs a run covers: `--spec`, else those at or below where it runs.
+    pub fn specs(&self, repo: &Repo) -> Result<Vec<PathBuf>, CliError> {
+        if let Some(s) = &self.spec {
+            let abs = if s.is_absolute() {
+                s.clone()
+            } else {
+                self.cwd.join(s)
+            };
+            return Ok(vec![abs]);
+        }
+        let under = if self.repo.is_some() {
+            repo.root.clone()
+        } else {
+            self.cwd.clone()
+        };
+        Ok(repo.find_specs(&under)?)
+    }
+
+    /// The one spec a write goes to.
+    pub fn one_spec(&self, repo: &Repo) -> Result<PathBuf, CliError> {
+        let mut specs = self.specs(repo)?;
+        match specs.len() {
+            1 => Ok(specs.remove(0)),
+            0 => Err(CliError::Usage(
+                "no spec at or below this directory; create one with `spottor init`".into(),
+            )),
+            n => Err(CliError::Usage(format!(
+                "{n} specs at or below this directory; name one with --spec DIR"
+            ))),
+        }
+    }
+
+    /// The configuration for a spec directory.
+    pub fn config(&self, repo: &Repo, dir: &Path) -> Result<Config, CliError> {
+        Ok(Config::load(repo, dir)?)
+    }
+
+    /// Who writes: an agent from `SPOTTOR_AGENT` (`name/model`) acting `--for` a human, else a
+    /// person from `--author` or git's `user.name`.
+    pub fn writer(&self, repo: &Repo) -> Result<Writer, CliError> {
+        let author = match std::env::var("SPOTTOR_AGENT") {
+            Ok(agent) => {
+                let (name, model) = agent.split_once('/').ok_or_else(|| {
+                    CliError::Usage(format!("SPOTTOR_AGENT is `{agent}`; write it as NAME/MODEL, as `claude/claude-opus-5-5`"))
+                })?;
+                let acting_for = self.for_human.clone().ok_or_else(|| {
+                    CliError::Usage("an agent writes for a human: name them with --for NAME".into())
+                })?;
+                Author::Agent {
+                    name: name.to_owned(),
+                    model: model.to_owned(),
+                    acting_for,
+                    delegation: self.delegation,
+                }
+            }
+            Err(_) => {
+                if self.for_human.is_some() || self.delegation == Delegation::Delegated {
+                    return Err(CliError::Usage(
+                        "--for and --delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),
+                    ));
+                }
+                Author::Person {
+                    name: self.person(repo)?,
+                }
+            }
+        };
+        Ok(Writer {
+            date: self.today,
+            mode: self.mode.clone(),
+            author,
+        })
+    }
+
+    fn person(&self, repo: &Repo) -> Result<String, CliError> {
+        if let Some(a) = &self.author {
+            return Ok(a.clone());
+        }
+        let out = Process::new("git")
+            .args(["config", "user.name"])
+            .current_dir(&repo.root)
+            .output()?;
+        let name = String::from_utf8_lossy(&out.stdout).trim().to_owned();
+        if !out.status.success() || name.is_empty() {
+            return Err(CliError::Usage(
+                "who is writing? set git's user.name or pass --author NAME".into(),
+            ));
+        }
+        Ok(name)
+    }
+}

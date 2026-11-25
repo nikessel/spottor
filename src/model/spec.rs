@@ -9,10 +9,13 @@ use super::ItemKind;
 use super::dictionary::Dictionary;
 use super::grade::Assessment;
 use super::id::{
-    AreaCode, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId, Number, QuestionId, ReportId,
-    RequirementId, SpikeId,
+    AreaCode, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId, Number,
+    QuestionId, ReportId, RequirementId, SpikeId,
 };
-use super::kinds::{Assumption, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question, Report, Requirement, Spike};
+use super::kinds::{
+    Assumption, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question, Report,
+    Requirement, Spike,
+};
 use super::revision::Revision;
 use super::setup::{Area, SpecFile};
 

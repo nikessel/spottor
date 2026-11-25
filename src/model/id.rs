@@ -18,7 +18,9 @@ pub enum IdError {
     #[error("`{0}` has no valid number: ids count from 001")]
     Number(String),
     /// The area code breaks the area code grammar.
-    #[error("`{0}` is not an area code: 1 to 12 capital letters or digits, starting with a letter, and not NEED, WONT, DIM, GROUP or EV")]
+    #[error(
+        "`{0}` is not an area code: 1 to 6 capital letters or digits, starting with a letter, and not NEED, WONT, DIM, GROUP or EV"
+    )]
     AreaCode(String),
     /// A valid id, but of another kind than the one expected here.
     #[error("`{id}` is a {found} id, expected a {expected} id")]
@@ -57,7 +59,8 @@ impl Number {
 
     /// Parse the digits of an id (at least three, no sign).
     pub fn parse(digits: &str, whole: &str) -> Result<Number, IdError> {
-        if digits.len() < 3 || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        let padded_too_far = digits.len() > 3 && digits.starts_with('0');
+        if digits.len() < 3 || padded_too_far || !digits.bytes().all(|b| b.is_ascii_digit()) {
             return Err(IdError::Number(whole.to_owned()));
         }
         digits
@@ -87,7 +90,7 @@ impl AreaCode {
         let mut chars = s.chars();
         let first_ok = chars.next().is_some_and(|c| c.is_ascii_uppercase());
         let rest_ok = chars.all(|c| c.is_ascii_uppercase() || c.is_ascii_digit());
-        if !first_ok || !rest_ok || s.len() > 12 || SPEC_PREFIXES.contains(&s) {
+        if !first_ok || !rest_ok || s.len() > 6 || SPEC_PREFIXES.contains(&s) {
             return Err(IdError::AreaCode(s.to_owned()));
         }
         Ok(AreaCode(s.to_owned()))
@@ -232,7 +235,10 @@ pub struct SpecId<K> {
 impl<K: SpecScoped> SpecId<K> {
     /// The id with this number.
     pub fn new(number: Number) -> Self {
-        SpecId { number, kind: PhantomData }
+        SpecId {
+            number,
+            kind: PhantomData,
+        }
     }
 
     /// Its number.
@@ -242,7 +248,9 @@ impl<K: SpecScoped> SpecId<K> {
 
     /// Parse `PREFIX-NNN`.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (prefix, digits) = s.split_once('-').ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (prefix, digits) = s
+            .split_once('-')
+            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
         if prefix != K::PREFIX {
             return Err(wrong_kind(s, K::KIND));
         }
@@ -267,7 +275,11 @@ pub struct AreaId<K> {
 impl<K: AreaScoped> AreaId<K> {
     /// The id with this area and number.
     pub fn new(area: AreaCode, number: Number) -> Self {
-        AreaId { area, number, kind: PhantomData }
+        AreaId {
+            area,
+            number,
+            kind: PhantomData,
+        }
     }
 
     /// Its area.
@@ -282,13 +294,18 @@ impl<K: AreaScoped> AreaId<K> {
 
     /// Parse `AREA-XNNN`.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (area, rest) = s.rsplit_once('-').ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (area, rest) = s
+            .rsplit_once('-')
+            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
         let mut chars = rest.chars();
         let letter = chars.next().ok_or_else(|| IdError::Shape(s.to_owned()))?;
         if letter != K::LETTER {
             return Err(wrong_kind(s, K::KIND));
         }
-        Ok(AreaId::new(AreaCode::parse(area)?, Number::parse(chars.as_str(), s)?))
+        Ok(AreaId::new(
+            AreaCode::parse(area)?,
+            Number::parse(chars.as_str(), s)?,
+        ))
     }
 }
 
@@ -300,7 +317,11 @@ impl<K: AreaScoped> fmt::Display for AreaId<K> {
 
 fn wrong_kind(s: &str, expected: ItemKind) -> IdError {
     match ItemId::parse(s) {
-        Ok(id) => IdError::WrongKind { id: s.to_owned(), found: id.kind(), expected: expected.name() },
+        Ok(id) => IdError::WrongKind {
+            id: s.to_owned(),
+            found: id.kind(),
+            expected: expected.name(),
+        },
         Err(e) => e,
     }
 }
@@ -400,7 +421,9 @@ pub enum ItemId {
 impl ItemId {
     /// Parse any id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (prefix, rest) = s.rsplit_once('-').ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (prefix, rest) = s
+            .rsplit_once('-')
+            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
         let spec = |n: fn(Number) -> ItemId| Number::parse(rest, s).map(n);
         match prefix {
             "NEED" => return spec(|n| ItemId::Need(SpecId::new(n))),
@@ -580,7 +603,21 @@ mod tests {
 
     #[test]
     fn ids_round_trip_through_text() {
-        for text in ["NEED-001", "WONT-002", "DIM-010", "GROUP-001", "EV-003", "MODEL-R001", "MODEL-D021", "CLI-Q004", "REVIEW-A001", "AUTO-S002", "MODEL-E001", "NEED-1000"] {
+        for text in [
+            "NEED-001",
+            "WONT-002",
+            "DIM-010",
+            "GROUP-001",
+            "EV-003",
+            "MODEL-R001",
+            "MODEL-D021",
+            "CLI-Q004",
+            "REVIEW-A001",
+            "ANCHOR-R001",
+            "AUTO-S002",
+            "MODEL-E001",
+            "NEED-1000",
+        ] {
             let id = ItemId::parse(text).unwrap();
             assert_eq!(id.to_string(), text);
         }
@@ -588,7 +625,18 @@ mod tests {
 
     #[test]
     fn malformed_ids_are_refused() {
-        for text in ["NEED001", "NEED-01", "NEED-000", "model-R001", "MODEL-X001", "NEED-R001", "MODEL-R", "-R001"] {
+        for text in [
+            "NEED001",
+            "NEED-01",
+            "NEED-000",
+            "model-R001",
+            "MODEL-X001",
+            "NEED-R001",
+            "MODEL-R",
+            "-R001",
+            "NEED-0001",
+            "TOOLONG-R001",
+        ] {
             assert!(ItemId::parse(text).is_err(), "{text} parsed");
         }
     }
@@ -596,7 +644,13 @@ mod tests {
     #[test]
     fn a_typed_id_refuses_another_kind() {
         let err = RequirementId::parse("MODEL-D001").unwrap_err();
-        assert!(matches!(err, IdError::WrongKind { found: ItemKind::Decision, .. }));
+        assert!(matches!(
+            err,
+            IdError::WrongKind {
+                found: ItemKind::Decision,
+                ..
+            }
+        ));
         assert!(NeedId::parse("WONT-001").is_err());
     }
 }

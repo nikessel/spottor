@@ -85,15 +85,25 @@ pub struct EventName(String);
 
 /// Why an event name does not parse.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("`{0}` is not an event name: lower-case letters, digits and single dashes, as `second-user`")]
+#[error(
+    "`{0}` is not an event name: lower-case letters, digits and single dashes, as `second-user`"
+)]
 pub struct EventNameError(String);
 
 impl EventName {
     /// Parse a name.
     pub fn parse(s: &str) -> Result<EventName, EventNameError> {
         let ok = !s.is_empty()
-            && s.split('-').all(|w| !w.is_empty() && w.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()));
-        if ok { Ok(EventName(s.to_owned())) } else { Err(EventNameError(s.to_owned())) }
+            && s.split('-').all(|w| {
+                !w.is_empty()
+                    && w.bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+            });
+        if ok {
+            Ok(EventName(s.to_owned()))
+        } else {
+            Err(EventNameError(s.to_owned()))
+        }
     }
 
     /// The name as text.
