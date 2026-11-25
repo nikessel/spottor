@@ -221,6 +221,10 @@ impl<'a> Transaction<'a, Opened> {
         let mut spec = self.base.loaded.spec.clone();
         let touched = change(&mut spec)?;
         for t in touched {
+            // A write or review of an item's text records the revision of each term it uses.
+            if let Touch::Item(id, WriteAct::Created | WriteAct::Amended | WriteAct::Reviewed) = &t {
+                crate::lang::record_terms(&mut spec, id);
+            }
             record(&mut spec, writer, &t)?;
         }
         Ok(Transaction {

@@ -7,11 +7,12 @@ use jiff::civil::Date;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Value, json};
 
+use super::allow::Allows;
 use super::grade::{Assessment, Grade};
 use super::history::{Mode, WriteRecord};
 use super::id::{GroupId, ItemId, QuestionId, ReportId};
 use super::lifecycle::Lifecycle;
-use super::link::{Citations, GroupLink, Parents};
+use super::link::{Citations, GroupLink, Parents, TermName};
 use super::point::{Deferral, Point};
 use super::revision::Revision;
 
@@ -28,6 +29,9 @@ pub struct Core {
     /// Acts of this item put off to a point.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub deferrals: Vec<Deferral>,
+    /// Diagnostic codes the item allows on itself, each with its reason.
+    #[serde(default, skip_serializing_if = "Allows::is_empty")]
+    pub allow: Allows,
     /// Every write to the item, oldest first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub writes: Vec<WriteRecord>,
@@ -41,10 +45,14 @@ impl Core {
             status: Lifecycle::Proposed { since: today },
             rationale: Vec::new(),
             deferrals: Vec::new(),
+            allow: Allows::default(),
             writes: Vec::new(),
         }
     }
 }
+
+/// The dictionary terms an item uses, each with the term's revision when last written or reviewed.
+pub type TermPins = BTreeMap<TermName, Revision>;
 
 /// How much a mistake costs.
 #[derive(
@@ -112,6 +120,14 @@ pub trait Item {
     fn links(&self) -> Vec<(ItemId, Revision)> {
         Vec::new()
     }
+    /// The terms the item records as used, for kinds that record them.
+    fn terms(&self) -> Option<&TermPins> {
+        None
+    }
+    /// The recorded terms, to change.
+    fn terms_mut(&mut self) -> Option<&mut TermPins> {
+        None
+    }
     /// The revision: a short hash of [`Item::meaning`].
     fn revision(&self) -> Revision {
         Revision::of(&self.meaning())
@@ -143,6 +159,9 @@ pub struct Need {
     pub statement: String,
     /// The groups served, each link graded.
     pub serves: BTreeMap<GroupId, GroupLink>,
+    /// The dictionary terms the statement uses, with their revisions.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub terms: TermPins,
 }
 
 impl Item for Need {
@@ -156,6 +175,12 @@ impl Item for Need {
             .map(|(g, l)| (ItemId::Group(*g), l.revision.clone()))
             .collect()
     }
+    fn terms(&self) -> Option<&TermPins> {
+        Some(&self.terms)
+    }
+    fn terms_mut(&mut self) -> Option<&mut TermPins> {
+        Some(&mut self.terms)
+    }
 }
 
 /// A non-goal: what the product will not do.
@@ -166,12 +191,21 @@ pub struct NonGoal {
     pub core: Core,
     /// The statement.
     pub statement: String,
+    /// The dictionary terms the statement uses, with their revisions.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub terms: TermPins,
 }
 
 impl Item for NonGoal {
     core_access!();
     fn meaning(&self) -> Value {
         json!({ "statement": self.statement })
+    }
+    fn terms(&self) -> Option<&TermPins> {
+        Some(&self.terms)
+    }
+    fn terms_mut(&mut self) -> Option<&mut TermPins> {
+        Some(&mut self.terms)
     }
 }
 
@@ -384,6 +418,12 @@ impl Item for Requirement {
         out.extend(cited(&self.cites));
         out
     }
+    fn terms(&self) -> Option<&TermPins> {
+        Some(&self.cites.terms)
+    }
+    fn terms_mut(&mut self) -> Option<&mut TermPins> {
+        Some(&mut self.cites.terms)
+    }
 }
 
 /// A key naming an option of a decision or question: lower-case words joined by `-`.
@@ -458,6 +498,12 @@ impl Item for Decision {
     }
     fn links(&self) -> Vec<(ItemId, Revision)> {
         cited(&self.grounds)
+    }
+    fn terms(&self) -> Option<&TermPins> {
+        Some(&self.grounds.terms)
+    }
+    fn terms_mut(&mut self) -> Option<&mut TermPins> {
+        Some(&mut self.grounds.terms)
     }
 }
 

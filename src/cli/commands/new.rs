@@ -299,6 +299,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     core,
                     statement: a.statement.clone(),
                     serves,
+                    terms: BTreeMap::new(),
                 },
             );
             created = Some(id.to_string());
