@@ -46,8 +46,8 @@ Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
   tests, and spottor neither counts code lines nor runs tests.
 - **SG-COND-01 Conditions as a checklist** for the spec and each area; no per-requirement answers.
 - **SG-BOOT-02 A one-off converter** moves this spec from 0.6.0 to spottor.
-- **SG-VIEW-04 Speed:** `check` under 1 s warm and 10 s cold, on 500 items and 10,000 files. A
-  proposal for the very large repository and write commands is in the item.
+- **SG-VIEW-04 Speed:** `check` under 1 s warm and 10 s cold, on 500 items and 10,000 files. The
+  agent set the same bar, on your behalf, for 1,000,000 files and for write commands.
 - **SG-GRND-07 Deferral and "later" are two things.** "Later" is a state; a deferral waits on one
   act for an item in any state.
 - **SG-GRND-09 Events.** What spottor sees in the spec, and named events fired by hand, each with a

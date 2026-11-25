@@ -56,8 +56,8 @@ title (F32) and linked.
 **Ruled:** A, with looser numbers (nikessel, 2026-11-25). The agent is the main
 user, and is used to waiting a little for a tool call: `check` on a spec of 500 items in a
 repository of 10,000 files finishes in under 1 s with a warm cache, and in under 10 s cold. Faster
-is welcome; there is no reason to be slow. The very large repository and the write commands are
-not yet ruled (see the proposal below).
+is welcome; there is no reason to be slow. The very large repository and the write commands were
+decided by the agent on your behalf (below).
 
 You raised speed as a need (F12). Each target becomes a measured requirement with a benchmark in
 CI, run on a release build on an ordinary laptop. F12's slow case in 0.6.0 is still to be found and
@@ -79,8 +79,13 @@ much caching to build (SG-STOR-04).
 
 **Why you:** the numbers decide how much caching is built, and how much work goes into speed.
 
-**Proposal for you to review:** the same 1 s warm and 10 s cold for the repository of 1,000,000
-files with 2,000 anchors, and a write command under 1 s including its check.
+**Decided by the agent** (2026-11-25, as nikessel asked, from their ruling above; confidence
+medium): the same bar everywhere, since the agent waits on every call whatever the repository's
+size. On the repository of 1,000,000 files with 2,000 anchors, `check` finishes in under 1 s warm
+and under 10 s cold; spottor hashes only anchored files and reads git's index for the rest, so the
+file count should cost little once warm. A write command finishes in under 1 s, its check
+included. If the very large case misses 1 s once measured, it comes back to you rather than being
+loosened quietly.
 
 ## SG-VIEW-05. Deterministic output
 - kind: decision
