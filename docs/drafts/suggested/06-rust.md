@@ -199,3 +199,37 @@ file; starting a process per file would cost about 5 times as much, so one per r
 is which tokens count, which is code in each profile and fixed once hashes exist. Open points it
 found: a trust step before running a command named in a cloned repository, a circuit breaker for
 a profile that hangs, lint groups (`select = ["E"]`), and files not in UTF-8.
+
+## SG-RUST-07. A formatter spottor runs before it hashes
+- kind: decision
+- area: RUST
+- triage: decide
+- risk: medium
+- confidence: low
+- lock-in: costly
+
+You ruled that a file type without a parser is hashed as bytes, which does no harm where a
+deterministic formatter runs first (SG-RUST-06). You raised (2026-11-25) that spottor could run
+that formatter itself, on the files it checks or on the whole repository.
+
+**Question:** does spottor run a formatter before it hashes, and how?
+
+- **A. As a filter, per file type.** The configuration names a formatter that reads a file on
+  stdin and writes it formatted to stdout (`rustfmt --emit stdout`, `black -`, `prettier
+  --stdin-filepath`). spottor pipes each anchored file through it and hashes the output. The
+  working tree is never touched, and only anchored files are formatted, cached by blob hash. The
+  cost: a process per file that changed (black starts in about 0.1 s), and a new formatter version
+  that formats differently moves hashes.
+- **B. Formats the files in place, before a check.** spottor runs the formatter on the anchored
+  files and writes them, as a pre-commit hook does. The cost: `check` writes the user's files, under
+  an open editor, which a check should never do.
+- **C. One command over the whole repository** before each check (`cargo fmt`). The simplest to
+  configure, the slowest, and it writes files the user may not want touched.
+- **D. None.** The guide says to run the formatter first, in a hook or in CI.
+
+**Suggested:** A. It gives the result of a formatter run without writing anything, and works for
+any language with a formatter that reads stdin. It sits beside the parsers as a fourth kind:
+`py = { format = ["black", "-q", "-"] }`.
+
+**Why you:** it decides whether a check ever runs a user's tools, and what `check` may write.
+

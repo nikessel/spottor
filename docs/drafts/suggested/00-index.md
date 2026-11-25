@@ -45,15 +45,18 @@ Questions are ranked by risk, then by how unsure the agent is, then by lock-in.
 - **SG-GRND-09 Events.** What spottor sees in the spec, and named events fired by hand, each with a
   backstop. Your concern (who remembers to fire one) has the agent's answer to review in the item.
 
-## Decide now (4)
+## Decide now (5)
 
-1. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
+1. **SG-RUST-07** Does spottor run a formatter before it hashes: as a filter per file type (never
+   writing files), in place on the anchored files, over the whole repository, or not at all? (new,
+   from your idea; costly, low confidence)
+2. **SG-COND-01** How much of 0.6.0's conditions spottor keeps: all, a checklist per spec and area,
    the spec level only, or none? (costly, low confidence)
-2. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
+3. **SG-BOOT-02** How this spec moves from 0.6.0 to spottor: a one-off converter, by hand, or an
    `import` command? (one-way)
-3. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
+4. **SG-RUST-02** How spottor tells test code from product code: from each file alone, from the
    crate's module tree (as 0.6.0), or by asking the compiler? (costly)
-4. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
+5. **SG-VIEW-04** Which speed spottor promises: tight targets now, looser ones now, or none until
    measured? (low confidence)
 
 ## The automation session (8, led by you)
