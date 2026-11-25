@@ -3,19 +3,15 @@
 
 use std::collections::BTreeMap;
 
-use jiff::{SignedDuration, Timestamp};
+use jiff::SignedDuration;
 use serde::Serialize;
 
 use crate::model::Spec;
-use crate::model::activity::ActivityLog;
 use crate::model::grade::Assessment;
 use crate::model::history::{Mode, WriteAct};
 use crate::model::id::DecisionId;
 use crate::model::kinds::Risk;
 use crate::model::lifecycle::{Lifecycle, RetireCause};
-
-use super::activity::active_time;
-use super::config::Timeout;
 
 /// A decision an agent took for a human.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -156,15 +152,6 @@ pub fn costs(spec: &Spec) -> Costs {
         }
     }
     c
-}
-
-/// The active time of each human from the log, open periods counted until `now`.
-pub fn active(
-    log: &ActivityLog,
-    timeout: Timeout,
-    now: Timestamp,
-) -> BTreeMap<String, SignedDuration> {
-    active_time(log, timeout, now)
 }
 
 /// A duration as hours and minutes.

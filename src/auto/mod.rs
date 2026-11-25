@@ -65,7 +65,7 @@ pub enum AutoError {
         /// The human.
         human: String,
     },
-    /// Only a human toggles activity or checks in on their own.
+    /// Only a human toggles their own activity.
     #[error(
         "an agent does not toggle a human's activity; the human runs `spottor active` without SPOTTOR_AGENT"
     )]
