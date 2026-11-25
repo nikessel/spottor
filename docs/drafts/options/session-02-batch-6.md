@@ -88,3 +88,37 @@ had the highest id, the next finding gets the same id.
 **Recommendation:** A. Ids are what people and commits name findings by (this project says "F38"
 all the time), and a reused id makes an old mention point at the wrong one. B loses the name to
 cite. C leaves every old mention ambiguous.
+
+## Answers (2026-11-25)
+
+- **Q1 (what can be deferred):** most things, and for as long as the author says, but always with
+  a fallback: a date, or an event (something else changing), where an event is one generic
+  concept reused everywhere. Code may start on an area before the spec is reviewed. spottor
+  recommends, and does not enforce, that a requirement and all it depends on be settled with
+  reasonable confidence before it is built. A spec is a living document: needs are discovered,
+  areas come and go, requirements are deleted and new ones added (rephrased at most, never changed
+  in meaning), and code changes bring requirements back for review. Building runs into what nobody
+  foresaw, and the spec is revised. This project goes this far before code only because reference
+  code exists and the aim is clear; the many changes from the old tool show how much unneeded code
+  an early start would have written, and iterating on English is faster and cheaper than on code.
+  **Recommendation B changes:** the answer is wider than B (most things), and the gate between spec
+  and code is advice, not a rule.
+- **Q2 (a likelihood when evidence is thin):** a likelihood is optional, and absent where there is
+  no evidence. Enforced as the IPCC defines it: no likelihood below high confidence. The choice of
+  the IPCC measures dogfoods itself: that they model confidence well is an assumption resting on a
+  research report, and both carry their own confidence, and a likelihood where it is allowed.
+  **Recommendation B changes:** the line is high confidence, as the IPCC draws it, not medium.
+- **Q3 (where the grades sit):** nikessel asked for examples and a code sketch before answering.
+- **Q4 (what ends a chain):** a backstop is anything that fires by itself at a future date: a
+  deadline, or a review on a schedule. Whether a chain with no backstop is refused or warned about
+  is configuration. **Recommendation A changes:** schedules count, and the severity is set by
+  configuration, not fixed as an error.
+- **Q5 (the id of a deleted finding):** findings need no ids. They are sentences, temporary by
+  nature, exist only while in use, and are deleted at will; a temporary id may be shown to find
+  one, and ids may be given out again. They are not part of the record as needs and requirements
+  are. **Recommendation A changes:** the agent agrees. Something cited by id over weeks, as this
+  project's F-numbers are in 22 commit messages, has outgrown a finding: it is an open question or
+  a decision, which keep their ids.
+- **Aside, on qualified words (F38):** qualifying is enforced on both sides. Within one area, if
+  "Postgres commit" exists, bare "commit" may not stand for git's commit; it is renamed "git
+  commit". If one word needs qualifying, both are qualified.

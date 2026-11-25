@@ -794,6 +794,11 @@ wherever something is graded (needs, research, possibly spikes), with their defi
 down and explained in `guide`. A need's grades sit on its link to each user group (F39). Where
 else the measures sit, and whether a likelihood may be left out, are asked in batch 6.
 
+**Batch 6 (2026-11-25):** a likelihood is optional, and refused below high confidence, as the IPCC
+defines it. The choice of the IPCC measures dogfoods itself: that they model confidence well is an
+assumption resting on a research report, each with its own grades. That report is not written yet.
+Where grades sit (items, links or both) is still open: nikessel asked for examples first.
+
 ## F35. Robustness: git's bar, weighed by risk
 
 **Raised by:** nikessel, 2026-11-24 (batch 10).
@@ -907,6 +912,10 @@ commit", and may rename its own to "git commit", so the vocabulary is clear abou
 word has one meaning in the spec. Where it cannot, a word might have a base meaning and
 refinements for its contexts, possibly held in the type system. For session 3.
 
+**Both sides qualified (nikessel, 2026-11-25, batch 6):** enforced. Within one area, if "Postgres
+commit" exists, bare "commit" may not stand for git's commit; it is renamed "git commit". If one
+word needs qualifying, both are qualified.
+
 ## F39. A need's confidence is judged against a stated user base
 
 **Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
@@ -956,6 +965,19 @@ deadline for writing a report or for deciding not to. Deciding not to fires the 
 everything that waited on it then needs a decision. What can end a chain, and what can be deferred
 (not answered in batch 5), are asked in batch 6.
 
+**Batch 6 (2026-11-25):**
+
+- Most things can be deferred, for as long as the author says, always with a fallback: a date or
+  an event. An event is one generic concept, reused wherever something waits.
+- A backstop is anything that fires by itself at a future date: a deadline, or a review on a
+  schedule. Whether a chain with no backstop is refused or warned about is configuration.
+- Code may start on an area before the spec is reviewed. spottor recommends, without enforcing,
+  that a requirement and all it depends on be settled with reasonable confidence first. A spec is
+  a living document: needs are found, areas come and go, requirements are deleted and new ones
+  added, and building brings up what nobody foresaw. This project specs this far up front only
+  because reference code exists and the aim is clear, and iterating on English is cheaper than on
+  code. The plan's whole-spec review before code is no longer a hard gate.
+
 ## F41. A place for loose findings and ideas
 
 **Raised by:** nikessel, 2026-11-25 (session 2, batch 4).
@@ -968,3 +990,9 @@ since 0.6.0 has no such kind.
 **Status:** ruled in session 2 (batch 5). A finding is an item kind. It is deleted outright when
 done with, not hidden, and git is the record. Findings share a file, maybe one per area and one for
 the spec (storage: session 10). What deletion means for its id is asked in batch 6.
+
+**Batch 6 (2026-11-25):** findings have no ids. They are sentences, temporary by nature, and are
+deleted at will; a temporary id may be shown to find one, and may be given out again. Something
+cited by id over weeks has outgrown a finding and becomes a question or a decision. This list is
+such a case: its F-numbers are cited in commits, and its entries map to questions and decisions
+in the new tool, not to findings.
