@@ -1,4 +1,13 @@
 {
+  "backstop": {
+    "kind": {
+      "noun": {
+        "plural": "backstops"
+      }
+    },
+    "definition": "An event that fires by itself at a date, such as a date set for a choice or a review on a schedule, and so ends a chain of events.",
+    "status": "approved"
+  },
   "concurrent run": {
     "kind": {
       "noun": {
@@ -6,6 +15,13 @@
       }
     },
     "definition": "A run while another run of the tool or of git uses the same files.",
+    "status": "approved"
+  },
+  "confidence": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "The IPCC measure of how strong the evidence for a statement is, and how much its sources agree on it: very low, low, medium, high or very high.",
     "status": "approved"
   },
   "content": {
@@ -33,6 +49,36 @@
     "definition": "A run that stops before its writes finish.",
     "status": "approved"
   },
+  "defer": {
+    "kind": {
+      "verb": {
+        "third": "defers",
+        "past": "deferred",
+        "past_participle": "deferred",
+        "gerund": "deferring"
+      }
+    },
+    "definition": "To leave an item for later, until a date or an event brings it back.",
+    "status": "approved"
+  },
+  "deferral": {
+    "kind": {
+      "noun": {
+        "plural": "deferrals"
+      }
+    },
+    "definition": "A choice to leave an item for later, held with the date or the event that brings it back.",
+    "status": "approved"
+  },
+  "event": {
+    "kind": {
+      "noun": {
+        "plural": "events"
+      }
+    },
+    "definition": "Something that happens to the spec, such as a report being written, a grade that comes to a level or a date that passes, that a deferred item can wait on.",
+    "status": "approved"
+  },
   "git": {
     "kind": "proper_noun",
     "definition": "The version control program that holds the history of a repository, whose objects and index the tool reads.",
@@ -48,6 +94,24 @@
       }
     },
     "definition": "An item governs content when it says what the content does or holds, so that a change to either one is reported against the other.",
+    "status": "approved"
+  },
+  "grade": {
+    "kind": {
+      "noun": {
+        "plural": "grades"
+      }
+    },
+    "definition": "How sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, an optional IPCC likelihood.",
+    "status": "approved"
+  },
+  "lifecycle": {
+    "kind": {
+      "noun": {
+        "plural": "lifecycles"
+      }
+    },
+    "definition": "The states that an item goes through, from proposed to retired, shared by every kind of item.",
     "status": "approved"
   },
   "lone run": {
@@ -68,6 +132,13 @@
     "definition": "A file that the tool reads and that is not in the form it expects.",
     "status": "approved"
   },
+  "petgraph": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "The Rust crate for graphs that the code uses to hold items and their links.",
+    "status": "approved"
+  },
   "spec file": {
     "kind": {
       "noun": {
@@ -80,6 +151,15 @@
   "spottor": {
     "kind": "proper_noun",
     "definition": "The program that this spec is about, written to take the place of toulmin.",
+    "status": "approved"
+  },
+  "status": {
+    "kind": {
+      "noun": {
+        "plural": "statuses"
+      }
+    },
+    "definition": "The state of an item in its lifecycle.",
     "status": "approved"
   },
   "tool": {

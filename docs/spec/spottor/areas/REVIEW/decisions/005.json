@@ -1,0 +1,28 @@
+{
+  "title": "Every grade has a review point",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Every grade comes back for review at a point, and the chain of that point ends at a date.",
+  "chosen": {
+    "key": "every",
+    "summary": "A backstop for every grade.",
+    "because": "A sure report grows old too, and a review also asks whether an item is still of use, which keeps the spec small."
+  },
+  "rejected": {
+    "below-high": {
+      "summary": "Only grades below high.",
+      "because": "A high grade that turned wrong then goes unseen."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 7."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "What brings an item back",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "An item comes back for review when an item it cites changes, or when the grade of a cited item falls.",
+  "chosen": {
+    "key": "either-falls",
+    "summary": "A change, or a fall in either measure.",
+    "because": "A few false alarms cost less than one review that is missed."
+  },
+  "rejected": {
+    "confidence-first": {
+      "summary": "A fall of the grade as a whole, with confidence first.",
+      "because": "More confidence then hides a fall in likelihood."
+    },
+    "rise-too": {
+      "summary": "Any change of grade, up or down.",
+      "because": "Growing more sure gives the items that rest on it no reason for a review."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 7. A grade falls when the confidence falls, the likelihood falls, or the likelihood is taken away. Each link records the grade it was reviewed at, outside the revision of its target."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Low risk for now",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The item model and review stay at low risk until users show uses of spottor where a bug costs more.",
+  "chosen": {
+    "key": "low",
+    "summary": "Low risk for both areas, for now.",
+    "because": "With no users yet, a bug costs rework and no data, and the risk rises as users come."
+  },
+  "rejected": {
+    "expected": {
+      "summary": "Set the risk by the uses that spottor is expected to have.",
+      "because": "Where spottor is going is not known yet, while a database has data to keep safe."
+    },
+    "medium": {
+      "summary": "Medium risk for both areas.",
+      "because": "With no users yet, a bug costs rework and no data, and the risk rises as users come."
+    }
+  },
+  "assumes": {
+    "MODEL-A001": "4113b5f8727a"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be reviewed on 2026-12-25. The risk of a tool for specs grows with how far its users depend on it and with the risk of the specs they write: high for the firmware of an aircraft, low for a personal app or this spec."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Code can start before the spec is settled",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first.",
+  "chosen": {
+    "key": "advise",
+    "summary": "Advise, do not enforce.",
+    "because": "A spec is a living document, and building shows what nobody foresaw."
+  },
+  "rejected": {
+    "gate": {
+      "summary": "Refuse code until a review of the spec.",
+      "because": "Needs, areas and requirements change all the time in a project."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 6. This project specs this far ahead only because reference code exists and the aim is clear."
+  ]
+}

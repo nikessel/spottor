@@ -1,0 +1,28 @@
+{
+  "title": "A reason for each extra parent",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The first parent link needs no reason, and each later parent link holds its own reason, in its type.",
+  "chosen": {
+    "key": "typed",
+    "summary": "A reason required by the type of each later link.",
+    "because": "An extra parent without a reason is then impossible to write."
+  },
+  "rejected": {
+    "optional": {
+      "summary": "An optional reason on every link.",
+      "because": "An extra parent can then be written with no reason."
+    }
+  },
+  "evidence": {
+    "research-02-parents.md": "63ae3b8a61cd"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 2. The command that adds an extra parent takes the reason with it, and a file without one does not load. The rendered spec lists each requirement with several parents and their reasons."
+  ]
+}

@@ -6,16 +6,25 @@
 
 Each means the same in every text of the spec.
 
+- <a id="term-backstop"></a>**backstop** (noun, revision 1400b2350990): An event that fires by itself at a date, such as a date set for a choice or a review on a schedule, and so ends a chain of events.
 - <a id="term-concurrent-run"></a>**concurrent run** (noun, revision d48f8fd94234): A run while another run of the tool or of git uses the same files.
+- <a id="term-confidence"></a>**confidence** (noun, revision 890c90553b82): The IPCC measure of how strong the evidence for a statement is, and how much its sources agree on it: very low, low, medium, high or very high.
 - <a id="term-content"></a>**content** (noun, revision d031807e98c7): What an anchor selects: a directory, a file, a range of lines, or a named part of a file. The files that hold it are content files.
 - <a id="term-content-file"></a>**content file** (noun, revision b193d1af7475): A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.
 - <a id="term-cut-run"></a>**cut run** (noun, revision 3c77872b5957): A run that stops before its writes finish.
+- <a id="term-defer"></a>**defer** (verb, revision 07d63b11d61c): To leave an item for later, until a date or an event brings it back.
+- <a id="term-deferral"></a>**deferral** (noun, revision a29c13d44008): A choice to leave an item for later, held with the date or the event that brings it back.
+- <a id="term-event"></a>**event** (noun, revision fdecad064235): Something that happens to the spec, such as a report being written, a grade that comes to a level or a date that passes, that a deferred item can wait on.
 - <a id="term-git"></a>**git** (proper noun, revision 5233d1ec045a): The version control program that holds the history of a repository, whose objects and index the tool reads.
 - <a id="term-govern"></a>**govern** (verb, revision e155031abd6a): An item governs content when it says what the content does or holds, so that a change to either one is reported against the other.
+- <a id="term-grade"></a>**grade** (noun, revision 9cfa0d074d0b): How sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, an optional IPCC likelihood.
+- <a id="term-lifecycle"></a>**lifecycle** (noun, revision 6d6e128099e6): The states that an item goes through, from proposed to retired, shared by every kind of item.
 - <a id="term-lone-run"></a>**lone run** (noun, revision f074bae7e137): A run while no other run of the tool or of git uses its files.
 - <a id="term-malformed-file"></a>**malformed file** (noun, revision a0efb736c5e1): A file that the tool reads and that is not in the form it expects.
+- <a id="term-petgraph"></a>**petgraph** (noun, revision d1965f9c3502): The Rust crate for graphs that the code uses to hold items and their links.
 - <a id="term-spec-file"></a>**spec file** (noun, revision d39a923365c8): A file that holds part of a spec, such as its items, its dictionary or its configuration.
 - <a id="term-spottor"></a>**spottor** (proper noun, revision 24395d986b4f): The program that this spec is about, written to take the place of toulmin.
+- <a id="term-status"></a>**status** (noun, revision 15c6a244c331): The state of an item in its lifecycle.
 - <a id="term-tool"></a>**tool** (system, revision 45a1e872c953): spottor, the program that this spec is about. Statements name it as the tool only while toulmin checks this spec; once spottor checks it, each statement names spottor.
 - <a id="term-toulmin"></a>**toulmin** (proper noun, revision 4d8d7cfa9597): The program that came before spottor, and that checks this spec until spottor can.
 - <a id="term-well-formed-file"></a>**well-formed file** (noun, revision 469ee7baa938): A file in the form that the tool expects.

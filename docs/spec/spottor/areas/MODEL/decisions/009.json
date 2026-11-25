@@ -1,0 +1,28 @@
+{
+  "title": "Where a link is held",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "Each link is held in the file of the item that cites, with the revision of its target.",
+  "chosen": {
+    "key": "citing",
+    "summary": "The citing item holds its links.",
+    "because": "Each link belongs to one item, and two items that cite one target hold two links."
+  },
+  "rejected": {
+    "own-files": {
+      "summary": "Links in files of their own.",
+      "because": "No link is shared by several items, so a file of its own holds nothing more."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 2."
+  ]
+}

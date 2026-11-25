@@ -1,0 +1,28 @@
+{
+  "title": "One kind of event",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "An event is one concept, reused wherever something waits.",
+  "chosen": {
+    "key": "generic",
+    "summary": "One kind of event for every wait.",
+    "because": "Waits on a report, on a grade or on an area being built then work the same way."
+  },
+  "rejected": {
+    "per-use": {
+      "summary": "A kind of event for each use.",
+      "because": "Each wait then has its own rules."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 6. Which events exist is for the topic of grounds and staleness."
+  ]
+}

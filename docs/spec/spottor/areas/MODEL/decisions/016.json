@@ -1,0 +1,28 @@
+{
+  "title": "What belongs to an area",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either.",
+  "chosen": {
+    "key": "by-kind",
+    "summary": "Fixed where it is clear, and left to the author where it is not.",
+    "because": "A user does not care which area meets a need, and anything specific belongs to an area."
+  },
+  "rejected": {
+    "all-areas": {
+      "summary": "Everything in an area.",
+      "because": "Needs belong to the whole spec, and some decisions, such as which areas to make, belong to no area."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 3. A spike goes where the question it answers goes. nikessel is not highly sure that requirements of the whole spec should be ruled out."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Specific at every level",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one.",
+  "chosen": {
+    "key": "precise",
+    "summary": "Every level is precise.",
+    "because": "A vague parent is impossible to verify, and a wide part can be put as precisely as a narrow one."
+  },
+  "rejected": {
+    "leaf-only": {
+      "summary": "Only a requirement with no child is specific.",
+      "because": "A parent is then a heading, not a requirement."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 1, round 2."
+  ]
+}

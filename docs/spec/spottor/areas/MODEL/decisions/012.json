@@ -1,0 +1,28 @@
+{
+  "title": "A likelihood only at high confidence",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A likelihood is given only at high confidence or above, and is left out where the evidence allows none.",
+  "chosen": {
+    "key": "high",
+    "summary": "The line is high confidence, as the IPCC draws it.",
+    "because": "The IPCC gives a likelihood only where the evidence allows one, and the type then has no value for one below that line."
+  },
+  "rejected": {
+    "medium": {
+      "summary": "Allow a likelihood from medium confidence.",
+      "because": "It goes against the IPCC guidance the spec chose to follow."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batches 6 and 7. At high confidence and above the likelihood is optional."
+  ]
+}

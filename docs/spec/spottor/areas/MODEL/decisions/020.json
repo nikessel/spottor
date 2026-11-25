@@ -1,0 +1,28 @@
+{
+  "title": "Findings",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "A finding is a kind with no id, kept until it is done with and then deleted, with git as the record.",
+  "chosen": {
+    "key": "no-id",
+    "summary": "Findings with no id, deleted when done with.",
+    "because": "A finding is temporary by nature, and one that is cited over weeks has become a question or a decision."
+  },
+  "rejected": {
+    "retire": {
+      "summary": "Retire findings as the other kinds.",
+      "because": "A finding is not part of the record as a need or a requirement is."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batches 5 and 6. Findings share a file, perhaps one for each area and one for the spec. A temporary id may be shown to find one."
+  ]
+}

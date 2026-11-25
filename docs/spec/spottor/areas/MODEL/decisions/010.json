@@ -1,0 +1,28 @@
+{
+  "title": "petgraph for the graph",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "The code holds the graph of items and links with the petgraph crate.",
+  "chosen": {
+    "key": "petgraph",
+    "summary": "Use petgraph.",
+    "because": "It holds a graph and walks it, so the code does not write that again."
+  },
+  "rejected": {
+    "own": {
+      "summary": "Write the graph code by hand.",
+      "because": "The walks and the checks for a cycle are already written there, with tests."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 2. The topic of views and footprint counts it in the budget of dependencies."
+  ]
+}

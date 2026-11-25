@@ -1,0 +1,28 @@
+{
+  "title": "No requirement before an area",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "The first requirement is refused until the spec has an area, and the refusal says how to add one.",
+  "chosen": {
+    "key": "refuse",
+    "summary": "Refuse the first requirement until an area exists.",
+    "because": "A spec starts with work for the whole spec, and before the needs are known it is hard to tell what an area is."
+  },
+  "rejected": {
+    "init-area": {
+      "summary": "Make an area when a spec is made.",
+      "because": "It forces a guess at the areas before the needs show where the parts lie."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 4."
+  ]
+}

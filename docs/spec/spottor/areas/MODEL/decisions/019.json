@@ -1,0 +1,28 @@
+{
+  "title": "Reports are items",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "costly",
+  "ruling": "A report is an item with an id and a status, active once written, and a review records each change to it.",
+  "chosen": {
+    "key": "item",
+    "summary": "Reports as items, cited by the revision of their content.",
+    "because": "A report named but not written then shows in its status, and it retires by the same rules as the other kinds."
+  },
+  "rejected": {
+    "files": {
+      "summary": "Reports as plain files that items name.",
+      "because": "A report not written yet then shows only as a missing file."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batches 3 and 4. A finished spike is hidden, since its report is what is cited."
+  ]
+}

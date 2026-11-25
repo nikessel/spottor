@@ -1,0 +1,28 @@
+{
+  "title": "What is hidden",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "lock_in": "cheap",
+  "ruling": "An item is hidden from the main files once a reader no longer needs to see it as the project moves on.",
+  "chosen": {
+    "key": "reader-test",
+    "summary": "Hide an item that a reader no longer needs to see.",
+    "because": "The main files stay short and hold only what is still read, and git keeps the rest."
+  },
+  "rejected": {
+    "hide-decisions": {
+      "summary": "Also hide a decision once it has led to a requirement.",
+      "because": "Only the decision holds the options it rejected and why, and a developer needs to explain each decision."
+    }
+  },
+  "evidence": {
+    "briefing-02-item-model.md": "747d2e68acf3"
+  },
+  "context": [
+    "Ruled by nikessel in session 2, batch 1, rounds 1 and 2, and batch 3 and 4 (spikes). Hidden: a superseded or deleted item, an answered question, a finished or abandoned spike. Kept: an accepted decision. Where it is not clear what a user wants, a setting decides what is hidden."
+  ]
+}

@@ -4,3 +4,15 @@
 
 What the spec holds true without proof. Likelihoods follow the IPCC scale: about as likely as not 33 to 66 percent, likely 66 to 90, very likely 90 to 99, virtually certain 99 and above.
 
+## <a id="model-a001"></a> MODEL-A001: Only the author uses spottor
+
+**The only users of spottor are its author, on projects where a bug in spottor costs little.**
+
+- standing: live
+- likelihood: very likely
+- false if: A user who depends on spottor for a spec where a bug costs users or data.
+- checked again: by 2026-12-25
+- rested on by: [MODEL-D021](decisions.md#model-d021)
+
+spottor has no code and no release yet. Its author uses it for its own spec and for personal tools.
+

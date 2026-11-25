@@ -1,4 +1,7 @@
 {
+  "Rust": {
+    "noun": {}
+  },
   "able": "adjective",
   "accept": {
     "verb": {
@@ -8,9 +11,37 @@
       "gerund": "accepting"
     }
   },
+  "advise": {
+    "verb": {
+      "third": "advises",
+      "past": "advised",
+      "past_participle": "advised",
+      "gerund": "advising"
+    }
+  },
+  "alarm": {
+    "noun": {
+      "plural": "alarms"
+    }
+  },
+  "bare": "adjective",
   "basis": {
     "noun": {
       "plural": "bases"
+    }
+  },
+  "belong": {
+    "verb": {
+      "third": "belongs",
+      "past": "belonged",
+      "past_participle": "belonged",
+      "gerund": "belonging"
+    }
+  },
+  "below": "preposition",
+  "bug": {
+    "noun": {
+      "plural": "bugs"
     }
   },
   "caller": {
@@ -21,6 +52,23 @@
   "care": {
     "noun": {}
   },
+  "cause": {
+    "noun": {
+      "plural": "causes"
+    }
+  },
+  "clear": "adjective",
+  "common": "adjective",
+  "compiler": {
+    "noun": {
+      "plural": "compilers"
+    }
+  },
+  "concept": {
+    "noun": {
+      "plural": "concepts"
+    }
+  },
   "crash": {
     "verb": {
       "third": "crashes",
@@ -29,19 +77,55 @@
       "gerund": "crashing"
     }
   },
+  "crate": {
+    "noun": {
+      "plural": "crates"
+    }
+  },
+  "delete": {
+    "verb": {
+      "third": "deletes",
+      "past": "deleted",
+      "past_participle": "deleted",
+      "gerund": "deleting"
+    }
+  },
+  "dependency": {
+    "noun": {
+      "plural": "dependencies"
+    }
+  },
   "developer": {
     "noun": {
       "plural": "developers"
     }
   },
+  "down": "adverb",
   "either": "determiner",
   "else": "adverb",
+  "enforce": {
+    "verb": {
+      "third": "enforces",
+      "past": "enforced",
+      "past_participle": "enforced",
+      "gerund": "enforcing"
+    }
+  },
+  "everything": "pronoun",
   "expect": {
     "verb": {
       "third": "expects",
       "past": "expected",
       "past_participle": "expected",
       "gerund": "expecting"
+    }
+  },
+  "fall": {
+    "verb": {
+      "third": "falls",
+      "past": "fell",
+      "past_participle": "fallen",
+      "gerund": "falling"
     }
   },
   "fetch": {
@@ -52,6 +136,14 @@
       "gerund": "fetching"
     }
   },
+  "fire": {
+    "verb": {
+      "third": "fires",
+      "past": "fired",
+      "past_participle": "fired",
+      "gerund": "firing"
+    }
+  },
   "fit": {
     "verb": {
       "third": "fits",
@@ -60,9 +152,60 @@
       "gerund": "fitting"
     }
   },
+  "fold": {
+    "verb": {
+      "third": "folds",
+      "past": "folded",
+      "past_participle": "folded",
+      "gerund": "folding"
+    }
+  },
+  "force": {
+    "verb": {
+      "third": "forces",
+      "past": "forced",
+      "past_participle": "forced",
+      "gerund": "forcing"
+    }
+  },
+  "foresee": {
+    "verb": {
+      "third": "foresees",
+      "past": "foresaw",
+      "past_participle": "foreseen",
+      "gerund": "foreseeing"
+    }
+  },
+  "forget": {
+    "verb": {
+      "third": "forgets",
+      "past": "forgot",
+      "past_participle": "forgotten",
+      "gerund": "forgetting"
+    }
+  },
   "format": {
     "noun": {
       "plural": "formats"
+    }
+  },
+  "graded": "adjective",
+  "graph": {
+    "noun": {
+      "plural": "graphs"
+    }
+  },
+  "guidance": {
+    "noun": {}
+  },
+  "guide": {
+    "noun": {
+      "plural": "guides"
+    }
+  },
+  "heading": {
+    "noun": {
+      "plural": "headings"
     }
   },
   "help": {
@@ -73,6 +216,8 @@
       "gerund": "helping"
     }
   },
+  "high": "adjective",
+  "honest": "adjective",
   "hook": {
     "noun": {
       "plural": "hooks"
@@ -86,6 +231,28 @@
       "gerund": "judging"
     }
   },
+  "lack": {
+    "noun": {
+      "plural": "lacks"
+    }
+  },
+  "learn": {
+    "verb": {
+      "third": "learns",
+      "past": "learned",
+      "past_participle": "learned",
+      "gerund": "learning"
+    }
+  },
+  "lie": {
+    "verb": {
+      "third": "lies",
+      "past": "lay",
+      "past_participle": "lain",
+      "gerund": "lying"
+    }
+  },
+  "living": "adjective",
   "look": {
     "verb": {
       "third": "looks",
@@ -94,10 +261,39 @@
       "gerund": "looking"
     }
   },
+  "low": "adjective",
+  "medium": "adjective",
   "much": "determiner",
+  "narrow": "adjective",
+  "nature": {
+    "noun": {
+      "plural": "natures"
+    }
+  },
   "network": {
     "noun": {
       "plural": "networks"
+    }
+  },
+  "optional": "adjective",
+  "plan": {
+    "noun": {
+      "plural": "plans"
+    }
+  },
+  "precise": "adjective",
+  "precisely": "adverb",
+  "project": {
+    "noun": {
+      "plural": "projects"
+    }
+  },
+  "pull": {
+    "verb": {
+      "third": "pulls",
+      "past": "pulled",
+      "past_participle": "pulled",
+      "gerund": "pulling"
     }
   },
   "push": {
@@ -118,9 +314,18 @@
       "plural": "ranges"
     }
   },
+  "rarely": "adverb",
   "record": {
     "noun": {
       "plural": "records"
+    }
+  },
+  "rely": {
+    "verb": {
+      "third": "relies",
+      "past": "relied",
+      "past_participle": "relied",
+      "gerund": "relying"
     }
   },
   "report": {
@@ -131,6 +336,34 @@
       "gerund": "reporting"
     }
   },
+  "require": {
+    "verb": {
+      "third": "requires",
+      "past": "required",
+      "past_participle": "required",
+      "gerund": "requiring"
+    }
+  },
+  "reuse": {
+    "verb": {
+      "third": "reuses",
+      "past": "reused",
+      "past_participle": "reused",
+      "gerund": "reusing"
+    }
+  },
+  "rework": {
+    "noun": {}
+  },
+  "rise": {
+    "verb": {
+      "third": "rises",
+      "past": "rose",
+      "past_participle": "risen",
+      "gerund": "rising"
+    }
+  },
+  "safe": "adjective",
   "select": {
     "verb": {
       "third": "selects",
@@ -139,9 +372,11 @@
       "gerund": "selecting"
     }
   },
+  "simple": "adjective",
   "solid": "adjective",
   "something": "pronoun",
   "soon": "adverb",
+  "specific": "adjective",
   "specify": {
     "verb": {
       "third": "specifies",
@@ -150,6 +385,9 @@
       "gerund": "specifying"
     }
   },
+  "temporary": "adjective",
+  "theirs": "pronoun",
+  "thin": "adjective",
   "turn": {
     "verb": {
       "third": "turns",
@@ -158,8 +396,12 @@
       "gerund": "turning"
     }
   },
+  "twelve": "numeral",
+  "unable": "adjective",
   "unasked": "adverb",
+  "uncommon": "adjective",
   "unnoticed": "adjective",
+  "unseen": "adjective",
   "upgrade": {
     "verb": {
       "third": "upgrades",
@@ -168,6 +410,23 @@
       "gerund": "upgrading"
     }
   },
+  "useful": "adjective",
+  "vague": "adjective",
+  "verify": {
+    "verb": {
+      "third": "verifies",
+      "past": "verified",
+      "past_participle": "verified",
+      "gerund": "verifying"
+    }
+  },
+  "weak": "adjective",
+  "week": {
+    "noun": {
+      "plural": "weeks"
+    }
+  },
+  "wherever": "conjunction",
   "write": {
     "verb": {
       "third": "writes",
