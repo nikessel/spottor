@@ -70,6 +70,11 @@ lint levels do not drift; the tokens in a fixed form are hashed with git's blob 
 holds. For other languages, each profile says what its tokens are and what it skips (SG-RUST-01);
 a file read only as text drifts on its bytes.
 
+**Found since** (spike of SG-RUST-06): 0.6.0's token walk drifts on a plain `cargo fmt` run,
+since rustfmt adds tokens when it breaks a line (trailing commas, `;`, braces round a match arm).
+Proposal: the Rust profile drops the tokens rustfmt adds or removes, so a formatter run never
+drifts.
+
 F28 ruled that a part of a file is hashed with git's blob algorithm over its content. Read as the
 part's bytes, a `rustfmt` run, a reworded comment or a moved blank line makes every anchor in the
 file drift. 0.6.0 hashes a symbol's tokens instead, skipping formatting, `//` comments, doc
@@ -152,3 +157,12 @@ tree-sitter inside spottor, can be settled once one is wanted.
 
 **Why you:** the protocol or the query format becomes a public promise to every user who writes a
 profile.
+
+**Spike of B** (2026-11-25, branch `worktree-agent-a5d734442932bde12`, `spikes/language-profile-protocol/`):
+one process per run, JSON lines over stdin and stdout, three requests (`hello`, `read`, `lints`);
+the profile returns names, byte ranges, tests and token lists, and spottor hashes the tokens as a
+git blob. A Python profile in Python took 219 lines of code. The protocol adds about 0.3 ms per
+file; starting a process per file would cost about 5 times as much, so one per run. The hard part
+is which tokens count, which is code in each profile and fixed once hashes exist. Open points it
+found: a trust step before running a command named in a cloned repository, a circuit breaker for
+a profile that hangs, lint groups (`select = ["E"]`), and files not in UTF-8.
