@@ -44,6 +44,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.",
@@ -70,7 +109,11 @@
       },
       {
         "selector": "src/auto/ceiling.rs::<Limits>::is_above",
-        "hash": "6731736e2a4b435db7ef628c115d596ea41898c4"
+        "hash": "72e52014e041c111dc8f9e034e1d25bc672d5263"
+      },
+      {
+        "selector": "src/model/history.rs::<Mode>::is_above",
+        "hash": "078be4d6c182dd1280859be763973bba66a34846"
       }
     ],
     "enforcer": [
@@ -78,6 +121,11 @@
         "class": "test",
         "selector": "tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written",
         "hash": "f8688d7a1cf5883d96f2d43f143483f340e6f3c2"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous",
+        "hash": "92b56b7b166e5222d33f284935ff01265778fa8f"
       }
     ]
   },

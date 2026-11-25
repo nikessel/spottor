@@ -84,6 +84,15 @@ impl Mode {
             Mode::Unknown(_) => None,
         }
     }
+
+    /// Whether the mode is above a ceiling. An unknown mode is above every ceiling below
+    /// autonomous: a write whose mode is not known is not shown to stay within a lower one.
+    pub fn is_above(&self, ceiling: Rung) -> bool {
+        match self.rung() {
+            Some(r) => r > ceiling,
+            None => ceiling < Rung::Autonomous,
+        }
+    }
 }
 
 /// Why a mode text does not parse.

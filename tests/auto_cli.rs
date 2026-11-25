@@ -152,6 +152,25 @@ fn a_write_above_the_ceiling_is_refused_and_nothing_is_written() {
 }
 
 #[test]
+fn a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let o = new_group(d.path(), &["--mode", "unknown:not recorded"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("above its ceiling"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/001.json").exists());
+
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(new_group(d.path(), &["--mode", "unknown:not recorded"]));
+    let g = json(&d.path().join("spec/groups/001.json"));
+    assert_eq!(
+        g["writes"][0]["mode"],
+        serde_json::json!({"unknown": "not recorded"})
+    );
+}
+
+#[test]
 fn no_item_is_created_before_the_setup_holds_a_default_mode() {
     let d = repo();
     init(d.path(), "spec", "recommend");

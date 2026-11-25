@@ -46,7 +46,7 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     let (Some(default), Some(ceiling)) = (args.default_mode, args.ceiling) else {
         return Err(CliError::Usage(SETUP_HELP.to_owned()));
     };
-    if default.rung().is_some_and(|r| r > ceiling) {
+    if default.is_above(ceiling) {
         return Err(CliError::Usage(format!(
             "the default mode {default} is above the ceiling {}",
             ceiling.as_str()

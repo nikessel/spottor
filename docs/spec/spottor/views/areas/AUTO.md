@@ -83,14 +83,14 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) The rungs; [AUTO-D010](../areas/AUTO.md#auto-d010) The autonomy setup
 - **Terms:** `ceiling`, `mode`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::&lt;Limits&gt;::is_above`
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written`
+- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::&lt;Limits&gt;::is_above`, `src/model/history.rs::&lt;Mode&gt;::is_above`
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written`, test: `tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous`
 - **Code mode:** autonomous
 
 ### <a id="auto-r006"></a>AUTO-R006 The strictest ceiling
