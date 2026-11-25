@@ -97,3 +97,40 @@ Requirements always belong to an area (batch 3), so a spec has none until it has
 **Recommendation:** A. It is one question at the start, and it keeps one rule for every spec. B
 changes ids when the second area arrives, which breaks the stable ids. C refuses the first thing a
 new author tries.
+
+## Answers (2026-11-25)
+
+- **Q1 (the scale):** the IPCC scale is fine. A grade need not be one word, as long as the scale
+  can say what is meant. The IPCC scale was chosen for a reason, and that reason can be backed by
+  research and cited as a claim. **Recommendation B changes:** the answer is the IPCC scale. Still
+  open: the IPCC guidance has two measures, not one (briefing, "Likelihood, and what areas
+  check"). Batch 3 set this spec's needs to "low", which is a word from IPCC's confidence measure,
+  not from its likelihood scale; and 0.6.0 uses four of the likelihood words, with bands of its
+  own. Which measure a need carries is asked in batch 5.
+- **Q2 (review point):** an event where one can settle the confidence, a time only as a last
+  resort. Where no event exists yet, the author may plan one, such as a report to be written, and
+  the need then waits on it. **Recommendation C, unchanged.** nikessel widened this to deferral in
+  general (F40) and to a place for loose findings and ideas (F41).
+- **Q3 (user base):** user groups are a kind, and a need links to one or more groups. For now the
+  spec names the author's use as an internal design tool, and anyone using spottor as an
+  open-source tool, without being specific about who. Groups can be changed and added later.
+  **Recommendation A changes:** the agent agrees with B. The two uses nikessel names are the two of
+  F39, and they give one need two different confidences, which one statement of the user base
+  cannot hold. Whether that is one group or two, and where the confidence is held, is asked in
+  batch 5.
+- **Q4 (citing across areas):** every link is checked: a requirement cannot rest on another area's
+  assumption unless its area declares that dependency. **Recommendation B, unchanged.**
+- **Q5 (reports and spikes):** a report is written once and is then active. If it changes, a
+  review records the new hash and it stays active. A finished spike is hidden, since its report is
+  what gets cited. **Recommendation A, unchanged.**
+- **Q6 (the first area):** first answered A, then changed to C the same day: the first
+  `new requirement` is refused until an area exists. A spec starts with spec-wide work (user
+  groups, needs, research), and before the needs are known it is hard to tell what an area would
+  be. **Recommendation A changes:** the agent agrees with C. This project did the same: its areas
+  were left to sessions 1 and 2 so that the needs could show where the parts lie. Under A, `init`
+  would force that guess at the start. The refusal says how to add an area.
+- **Aside, on the briefing's vocabulary fact:** nikessel rejects 0.6.0's clash rule (two areas may
+  define one word differently only if neither may depend on the other). An area's words are meant
+  to be understood only within that area, and depending on an area does not mix the two
+  vocabularies. In db2 the git part depended on the Postgres part, and both defined "commit". Goes
+  to session 3 (F38).

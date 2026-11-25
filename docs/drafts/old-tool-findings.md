@@ -783,6 +783,12 @@ now. Confidence is judged against the spec's stated user base (F39). Needs and n
 spec-wide; an assumption under a need is spec-wide too. The scale and the review point are asked
 in batch 4.
 
+**Batch 4 (2026-11-25):** the IPCC scale is kept, and the reason it was chosen can be backed by
+research. The IPCC guidance has two measures, confidence and likelihood, and batch 3's "low" is a
+confidence word; which one a need carries is asked in batch 5. A need's confidence comes back for
+review at an event where one can settle it, and at a time only as a last resort; the author may
+plan the event, such as a report to be written (F36, F40).
+
 ## F35. Robustness: git's bar, weighed by risk
 
 **Raised by:** nikessel, 2026-11-24 (batch 10).
@@ -881,6 +887,15 @@ split a complex spec, and its words are part of it.
 **Status:** areas kept (session 2 batch 3). Where terms live (spec, area, built-in) and how an
 area's definition overrides the spec's go to session 3.
 
+**No clash across a dependency (nikessel, 2026-11-25, batch 4):** 0.6.0 lets an area read the
+words of the areas it may depend on, and reports the same word defined in two of them as a clash.
+So two areas may define one word differently only if neither may depend on the other. nikessel
+rejects that rule: an area's words are meant to be understood only within that area, and
+depending on an area does not mix the two vocabularies. In db2 the git part depended on the
+Postgres part, and both defined "commit". For session 3: if an area reads only its own words and
+the spec's, a word defined only in an area it depends on cannot be used in its statements unless
+it defines the word too, or the word moves to the spec.
+
 ## F39. A need's confidence is judged against a stated user base
 
 **Raised by:** nikessel, 2026-11-24 (session 2, batch 3).
@@ -890,4 +905,44 @@ the user base is the author alone, the author's word makes a need near certain. 
 the open-source community, one person's word makes it low, unless research backs it. So the spec
 defines its user base, and each need's confidence is judged against it.
 
-**Status:** open; where the user base is written is asked in session 2 batch 4.
+**Status:** ruled in session 2 (batch 4). User groups are a kind, and a need links to one or
+more groups. For now the spec names the author's use as an internal design tool, and anyone using
+spottor as an open-source tool, without being specific about who. Whether that is one group or
+two, and whether the confidence is held per need or per link to a group, are asked in batch 5.
+
+## F40. Deferral, brought back by an event
+
+**Raised by:** nikessel, 2026-11-25 (session 2, batch 4), from when a need's confidence comes back
+for review.
+
+**Wanted:**
+
+- Good tooling for deferring work. Not everything can be done at once: parts of the item model
+  and design decisions get deferred, and often the code starts before the spec is finished.
+- Nothing deferred may be forgotten. Every deferral says for how long, at the very least, and is
+  ideally tied to an event instead. A time is the last resort, where nothing else can bring it
+  back.
+- The triggers are dynamic. For example, when one area is implemented, the design of another area
+  comes due. An author may also plan an event, such as a report to be written, so that the event
+  is the reminder.
+
+**What the old tool has today:** an assumption comes back at a date, when a named spike concludes,
+or when a named need comes into force (F36). A question may wait on a spike. There is no deferral
+of an item or an area as such, and no event for "an area is implemented".
+
+**Status:** open. What can be deferred and what a deferral holds are part of the item model and
+are asked in session 2 batch 5. The events that can bring a deferral back go to session 4, with
+due and waiting items. Whether code may start before this project's whole spec is reviewed (plan,
+phase 2) is asked in batch 5.
+
+## F41. A place for loose findings and ideas
+
+**Raised by:** nikessel, 2026-11-25 (session 2, batch 4).
+
+**Wanted:** knowledge that comes up while discussing, before anyone knows whether it goes into the
+spec, gets researched, or is dropped, needs a place. It is written down so a record exists, and it
+can be removed without much fuss. This list of findings is an example of it, kept outside the spec
+since 0.6.0 has no such kind.
+
+**Status:** open; whether it is a kind, its statuses and where it is stored are asked in session 2
+batch 5.

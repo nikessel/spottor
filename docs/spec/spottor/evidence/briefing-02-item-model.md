@@ -149,6 +149,25 @@ Added after batch 1, once several parents per requirement were chosen.
   areas it may depend on. The same word defined in two of these is reported as a clash, so two
   areas may define one word differently only if neither may depend on the other.
 
+Added after batch 4, from the IPCC's guidance note for its fifth assessment report (Mastrandrea
+et al., 2010, <https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf>).
+
+- **Two measures, not one.** The IPCC grades a finding with two separate measures:
+  - **Confidence:** very low, low, medium, high or very high. It is judged from the evidence
+    (limited, medium or robust: its type, amount, quality and consistency) and from how far the
+    sources agree (low, medium or high). It is qualitative, and the guidance says it is not to be
+    read as a probability.
+  - **Likelihood:** a probability that an outcome holds, given only where the evidence allows it:
+    virtually certain (99 to 100 percent), extremely likely (95 to 100), very likely (90 to 100),
+    likely (66 to 100), more likely than not (over 50), about as likely as not (33 to 66),
+    unlikely (0 to 33), very unlikely (0 to 10), extremely unlikely (0 to 5) and exceptionally
+    unlikely (0 to 1). The ranges overlap: "likely" covers everything from 66 percent up.
+- A finding given a likelihood is taken to have high or very high confidence unless the text says
+  otherwise. Where the evidence is limited and the sources disagree, only the evidence and
+  agreement words are given, with no confidence and no likelihood.
+- 0.6.0 takes four of the likelihood words and gives them ranges of its own that do not overlap
+  (likely is 66 to 90 percent). The words below even odds are left out.
+
 ## Strain worth deciding on purpose
 
 - Ten kinds fanned out as ten-armed matches, and one `edit` command that rejects flags at run time.
