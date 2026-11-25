@@ -61,3 +61,32 @@ every one names its draft (SG-...) in its context.
   setting (MODEL-D021).
 - **Every assumption "nikessel agrees: ..." with medium or low confidence** is graded `about-even`;
   each is due for review on 2027-01-25 at the latest, or when nikessel changes the decision.
+
+## Choices the lead made while building spottor
+
+These were made on the code branch (`code/spottor`), after the spec above. The first is a question
+for nikessel; the rest are rulings to check.
+
+- **Question: does the converter break "never copy text from the old tool"?** spottor's built-in
+  terms are fewer than toulmin 0.6.0's, so the converter (`tools/convert`) brings into the spec's
+  dictionary the 28 old built-in terms that the converted statements use: anchor, author, builder,
+  citation, cite, claim, code, construction, dictionary, drift, due, enforcer, grounds, guard, id,
+  kind, live, measure, one-way, parent, rest, review, revision, spec, statement, term, test,
+  vocabulary. 22 definitions are copied word for word from 0.6.0's `core_terms.json`; 6 are
+  rewritten (guard, claim, grounds, measure, live, due). The rule was read as covering the code
+  and the guides, and a definition as part of the spec. If it covers definitions too, the 22 are
+  to be rewritten before the code PR merges.
+- **Allows mapped, not carried over in bulk.** toulmin 0.6.0's allows of L21 become spottor's
+  L005, and those of H21 become R003. The other allows in the 0.6.0 spec (H25, O03, L20, C21)
+  are dropped: spottor's check either has no such code or does not raise it on this spec.
+- **One selector may implement a requirement and enforce it by construction** (a type whose shape
+  makes the wrong state unwritable is both). It still holds each role once. The anchor check
+  refused this at first; the fix is in commit 975b812, with a test.
+- **Ids are allowed in tests, guides and `docs/format.md`.** spottor.toml's `[govern]
+  ids_allowed` exempts `tests/**`, `guides/**` and `docs/format.md` from ANCHOR-D007 (a spec id
+  in a content file is an error): tests build specs of their own whose ids match by chance, and
+  the guides and the format document show ids as examples.
+- **Seven requirements are enforced by construction alone**, not also by their tests: MODEL-R002,
+  MODEL-R006, MODEL-R010, MODEL-R012, REVIEW-R003, REVIEW-R004, REVIEW-R011. The tests that
+  exercise these types exist but are not anchored as enforcers, so a change to them does not
+  show as drift on these requirements.
