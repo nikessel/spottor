@@ -726,3 +726,35 @@ fn a_non_goal_that_names_no_guard_is_a_warning() {
     assert_eq!(code, Some(0), "{out}");
     assert!(!out.contains("M013"), "{out}");
 }
+
+#[test]
+fn an_erased_id_or_a_loop_of_moves_leads_to_no_item() {
+    use spottor::model::Spec;
+    use spottor::model::spec::{Fate, Tombstone};
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    let mut spec: Spec = loaded(dir);
+    let id = |s: &str| ItemId::parse(s).unwrap();
+    let stone = |fate| Tombstone {
+        since: jiff::civil::Date::constant(2026, 11, 25),
+        fate,
+    };
+    spec.tombstones
+        .insert(id("CORE-R007"), stone(Fate::MovedTo(id("CORE-R008"))));
+    spec.tombstones.insert(id("CORE-R008"), stone(Fate::Erased));
+    spec.tombstones
+        .insert(id("CORE-R005"), stone(Fate::MovedTo(id("CORE-R006"))));
+    spec.tombstones
+        .insert(id("CORE-R006"), stone(Fate::MovedTo(id("CORE-R005"))));
+    assert_eq!(
+        spec.resolve(&id("CORE-R007")),
+        Resolution::Erased(id("CORE-R008"))
+    );
+    assert_eq!(spec.resolve(&id("CORE-R005")), Resolution::Nowhere);
+    assert_eq!(spec.resolve(&id("CORE-R009")), Resolution::Nowhere);
+    assert_eq!(
+        spec.resolve(&id("CORE-R001")),
+        Resolution::Held(id("CORE-R001"))
+    );
+}
