@@ -151,7 +151,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Where a link is held
 - **Terms:** `spottor`
 - **Implemented in:** `src/model/checks.rs::broken_links`
-- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error`, test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken`
+- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error`, test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken`, test: `tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link`, test: `tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link`, test: `tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link`, test: `tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link`, test: `tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link`
 - **Code mode:** autonomous
 
 ### <a id="model-r010"></a>MODEL-R010 One lifecycle

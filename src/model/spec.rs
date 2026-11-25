@@ -17,6 +17,7 @@ use super::kinds::{
     Assumption, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question, Report,
     Requirement, Spike,
 };
+use super::lifecycle::{Lifecycle, RetireCause};
 use super::revision::Revision;
 use super::setup::{Area, SpecFile};
 
@@ -174,6 +175,25 @@ impl<'a> ItemRef<'a> {
     /// Outgoing links with their pinned revisions.
     pub fn links(self) -> Vec<(ItemId, Revision)> {
         self.item().links()
+    }
+
+    /// Every item this one names anywhere: its links, the items its own fields name, the item
+    /// that superseded it, and the items it records weak grounds on.
+    pub fn refs(self) -> Vec<ItemId> {
+        let core = self.core();
+        let mut out: Vec<ItemId> = self.links().into_iter().map(|(t, _)| t).collect();
+        out.extend(self.item().unpinned());
+        if let Lifecycle::Retired {
+            cause: RetireCause::SupersededBy(by),
+            ..
+        } = &core.status
+        {
+            out.push(by.clone());
+        }
+        out.extend(core.review.weak_grounds.keys().cloned());
+        out.sort();
+        out.dedup();
+        out
     }
 
     /// The dictionary terms the item records as used, for kinds that record them.

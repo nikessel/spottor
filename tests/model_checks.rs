@@ -5,10 +5,11 @@ mod fixtures;
 
 use fixtures::{Fixture, code, codes};
 use spottor::diag::{Code, Subject};
-use spottor::model::id::{ItemId, NeedId, RequirementId};
-use spottor::model::kinds::{Answer, LockIn};
-use spottor::model::lifecycle::Lifecycle;
+use spottor::model::id::{ItemId, NeedId, RequirementId, SpikeId};
+use spottor::model::kinds::{Answer, Core, LockIn, Spike};
+use spottor::model::lifecycle::{Lifecycle, RetireCause};
 use spottor::model::link::ParentId;
+use spottor::model::point::Point;
 use spottor::model::spec::{Fate, Tombstone};
 
 fn base() -> (Fixture, NeedId) {
@@ -368,4 +369,85 @@ fn an_answer_only_one_side_holds_is_an_error() {
     f.spec.decisions.get_mut(&d).unwrap().answers = Some(q.clone());
     f.save();
     assert!(!codes(&f.check()).contains(&Code::OneSidedAnswer));
+}
+
+/// The targets of every broken-link error, as text.
+fn broken(f: &Fixture) -> Vec<String> {
+    let diags = f.check();
+    diags
+        .iter()
+        .filter(|d| d.code == Code::BrokenLink)
+        .map(|d| {
+            assert!(d.message.contains("does not exist"), "{d:?}");
+            d.message.clone()
+        })
+        .collect()
+}
+
+#[test]
+fn a_decision_answering_a_missing_question_is_a_broken_link() {
+    let (mut f, _) = base();
+    let d = f.decision("CORE", 1);
+    f.spec.decisions.get_mut(&d).unwrap().answers = Some("CORE-Q909".parse().unwrap());
+    f.save();
+    assert_eq!(broken(&f), ["CORE-D001 names CORE-Q909, which does not exist"]);
+}
+
+#[test]
+fn a_question_answered_by_a_missing_decision_is_a_broken_link() {
+    let (mut f, _) = base();
+    let q = f.question("CORE", 1);
+    f.spec.questions.get_mut(&q).unwrap().answer =
+        Some(Answer::Decision("CORE-D909".parse().unwrap()));
+    f.save();
+    assert_eq!(broken(&f), ["CORE-Q001 names CORE-D909, which does not exist"]);
+}
+
+#[test]
+fn a_spike_whose_report_is_missing_is_a_broken_link() {
+    let (mut f, _) = base();
+    let id: SpikeId = "CORE-S901".parse().unwrap();
+    f.spec.spikes.insert(
+        id,
+        Spike {
+            core: Core::proposed("spike".into(), fixtures::today()),
+            aim: "Learn which way.".into(),
+            ends: Point::Date(fixtures::today()),
+            report: Some("EV-909".parse().unwrap()),
+        },
+    );
+    f.save();
+    assert_eq!(broken(&f), ["CORE-S901 names EV-909, which does not exist"]);
+}
+
+#[test]
+fn an_item_superseded_by_a_missing_item_is_a_broken_link() {
+    let (mut f, need) = base();
+    f.spec.needs.get_mut(&need).unwrap().core.status = Lifecycle::Retired {
+        since: fixtures::today(),
+        cause: RetireCause::SupersededBy("NEED-909".parse().unwrap()),
+    };
+    f.save();
+    assert_eq!(
+        broken(&f),
+        ["NEED-901 names NEED-909, which does not exist"]
+    );
+}
+
+#[test]
+fn weak_grounds_on_a_missing_item_are_a_broken_link() {
+    let (mut f, need) = base();
+    f.spec
+        .needs
+        .get_mut(&need)
+        .unwrap()
+        .core
+        .review
+        .weak_grounds
+        .insert("NEED-909".parse().unwrap(), "It goes ahead anyway.".into());
+    f.save();
+    assert_eq!(
+        broken(&f),
+        ["NEED-901 names NEED-909, which does not exist"]
+    );
 }

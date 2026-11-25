@@ -34,26 +34,29 @@ fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
     ctx.spec_dir.join(layout::item_path(id))
 }
 
-/// Every link names an item that exists (live or retired), or a tombstone that leads on.
+/// Every item an item names (a link, an answer, a report, a successor, a weak ground) exists, live
+/// or retired, or a tombstone leads on from it.
 fn broken_links(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     let mut out = Vec::new();
     for (id, item) in spec.items() {
-        for (target, _) in item.links() {
+        let links: Vec<ItemId> = item.links().into_iter().map(|(t, _)| t).collect();
+        for target in item.refs() {
             if spec.item(&target).is_none() && !spec.unreadable.contains(&target) {
                 let help = match spec.tombstones.get(&target) {
                     Some(t) => format!(
-                        "{target} no longer names an item ({:?}); link to what replaced it",
+                        "{target} no longer names an item ({:?}); name what replaced it",
                         t.fate
                     ),
-                    None => format!(
+                    None if links.contains(&target) => format!(
                         "create {target}, or remove the link with `spottor unlink {id} {target}`"
                     ),
+                    None => format!("create {target}, or edit {id} so it no longer names it"),
                 };
                 out.push(
                     Diagnostic::new(
                         Code::BrokenLink,
                         Subject::Item(id.clone()),
-                        format!("{id} links to {target}, which does not exist"),
+                        format!("{id} names {target}, which does not exist"),
                     )
                     .at(at(ctx, &id))
                     .help(help),

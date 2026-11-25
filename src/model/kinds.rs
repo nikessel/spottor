@@ -125,6 +125,10 @@ pub trait Item {
     fn links(&self) -> Vec<(ItemId, Revision)> {
         Vec::new()
     }
+    /// Items the kind's own fields name without pinning a revision (an answer, a report).
+    fn unpinned(&self) -> Vec<ItemId> {
+        Vec::new()
+    }
     /// The terms the item records as used, for kinds that record them.
     fn terms(&self) -> Option<&TermPins> {
         None
@@ -653,6 +657,9 @@ impl Item for Decision {
     fn links(&self) -> Vec<(ItemId, Revision)> {
         cited(&self.grounds)
     }
+    fn unpinned(&self) -> Vec<ItemId> {
+        self.answers.iter().cloned().map(ItemId::Question).collect()
+    }
     fn terms(&self) -> Option<&TermPins> {
         Some(&self.grounds.terms)
     }
@@ -698,6 +705,12 @@ impl Item for Question {
     core_access!();
     fn meaning(&self) -> Value {
         json!({ "question": self.question, "answer": self.answer })
+    }
+    fn unpinned(&self) -> Vec<ItemId> {
+        match &self.answer {
+            Some(Answer::Decision(d)) => vec![ItemId::Decision(d.clone())],
+            _ => Vec::new(),
+        }
     }
 }
 
@@ -772,5 +785,8 @@ impl Item for Spike {
     core_access!();
     fn meaning(&self) -> Value {
         json!({ "aim": self.aim })
+    }
+    fn unpinned(&self) -> Vec<ItemId> {
+        self.report.iter().cloned().map(ItemId::Report).collect()
     }
 }
