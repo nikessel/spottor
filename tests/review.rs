@@ -1016,3 +1016,57 @@ fn a_dry_run_review_writes_nothing() {
     assert!(text(&o).contains("+++"), "{}", text(&o));
     assert_eq!(fx.read(REQ), before);
 }
+
+#[test]
+fn unfired_events_are_listed_nearest_backstop_first_with_what_waits() {
+    let (mut fx, ids) = base();
+    let late = named(&mut fx, "late-one", "2027-09-01", None);
+    let soon = named(&mut fx, "soon-one", "2027-02-01", None);
+    named(&mut fx, "fired-one", "2027-01-01", Some("2026-11-20"));
+    fx.spec.assumptions.get_mut(&ids.asm).unwrap().grade.review = late;
+    fx.spec
+        .areas
+        .get_mut(&code("CORE"))
+        .unwrap()
+        .area
+        .deferrals
+        .push(deferral(Act::Build, soon));
+    let u = spottor::review::points::unfired(&fx.spec, today());
+    let names: Vec<&str> = u.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["soon-one", "late-one"]);
+    assert_eq!(u[0].waiting, [DeferTarget::Area(code("CORE"))]);
+    assert_eq!(
+        u[1].waiting,
+        [DeferTarget::Item(ItemId::Assumption(ids.asm))]
+    );
+}
+
+#[test]
+fn a_write_that_makes_citers_due_is_not_refused_when_due_items_are_errors() {
+    let (fx, _) = base();
+    fx.save();
+    fs::write(
+        fx.root().join("spottor.toml"),
+        "[lints]\ndue-for-review = \"deny\"\n",
+    )
+    .unwrap();
+    let o = spottor(
+        &fx.root(),
+        &[
+            "review",
+            "CORE-A001",
+            "--grade",
+            "low",
+            "--date",
+            "2026-11-25",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    let o = spottor(&fx.root(), &["check", "--date", "2026-11-25"]);
+    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
+    assert!(
+        text(&o).contains("CORE-D001 is due for review: the grade of CORE-A001 fell"),
+        "{}",
+        text(&o)
+    );
+}

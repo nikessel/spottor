@@ -355,3 +355,50 @@ impl<'a> Clock<'a> {
         ok
     }
 }
+
+/// A named event that has not fired, with what waits on it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Unfired<'a> {
+    /// Its name.
+    pub name: &'a crate::model::point::EventName,
+    /// How one will know it happened, and its backstop.
+    pub event: &'a crate::model::point::NamedEvent,
+    /// The items and areas whose waits name it directly.
+    pub waiting: Vec<DeferTarget>,
+}
+
+/// The named events not fired by a date, the nearest backstop first, each with what waits on it:
+/// for `status` and the attention view, so that nobody forgets to fire one.
+pub fn unfired(spec: &Spec, today: Date) -> Vec<Unfired<'_>> {
+    let names = |p: &Point, name: &crate::model::point::EventName| matches!(p, Point::Event(Event::Named { name: n }) if n == name);
+    let mut out: Vec<Unfired<'_>> = spec
+        .file
+        .events
+        .iter()
+        .filter(|(_, e)| e.fired.is_none_or(|d| d > today))
+        .map(|(name, event)| {
+            let mut waiting: Vec<DeferTarget> = spec
+                .items()
+                .filter(|(_, i)| {
+                    grade_points(*i).into_iter().any(|p| names(p, name))
+                        || i.core().deferrals.iter().any(|d| names(&d.until, name))
+                        || matches!(i, ItemRef::Spike(s) if names(&s.ends, name))
+                })
+                .map(|(id, _)| DeferTarget::Item(id))
+                .collect();
+            waiting.extend(
+                spec.areas
+                    .iter()
+                    .filter(|(_, a)| a.area.deferrals.iter().any(|d| names(&d.until, name)))
+                    .map(|(c, _)| DeferTarget::Area(c.clone())),
+            );
+            Unfired {
+                name,
+                event,
+                waiting,
+            }
+        })
+        .collect();
+    out.sort_by_key(|u| u.event.backstop);
+    out
+}
