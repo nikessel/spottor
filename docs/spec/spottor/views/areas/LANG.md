@@ -23,7 +23,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -38,7 +38,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds more words than its spec allows, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -68,7 +68,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF the subject of a requirement is not a subject that its spec declares, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -98,7 +98,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds a modal word, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -113,7 +113,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a statement holds a vague word, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -128,7 +128,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF a text uses a deprecated term, THEN spottor SHALL report a warning that names its replacement.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -143,7 +143,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > WHEN a term gets a new definition, spottor SHALL make each item that uses it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -158,7 +158,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF an item uses a term that only another area defines, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -173,7 +173,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > spottor SHALL let an author check one text against the language of a spec without a write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -187,7 +187,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > spottor SHALL let a spec give a built-in term a definition of its own.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -219,7 +219,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > An area reads its own terms and the terms of the spec, and a dependency on another area brings in none of its terms.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `own`: Own terms and spec terms only. Because: A term means one thing where it is read, and a word that means two things is then qualified.
 - **Rejected:** `inherit`: Terms flow with dependencies. Because: A word could then mean two things in one area.
 - **Lock-in:** costly
@@ -234,7 +234,7 @@ Ruled by nikessel in session 2 (F38). Draft SG-LANG-02.
 > Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `both`: A dictionary of terms and a vocabulary of plain words. Because: It did well in the old tool, and it keeps the meaning of each domain word in one place.
 - **Rejected:** `free`: Any English word. Because: A word that means two things would then go unseen.
 - **Lock-in:** costly
@@ -250,7 +250,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-
 > A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `override`: A recorded definition of its own. Because: A spec that means another thing by a built-in word is otherwise misread.
 - **Rejected:** `never`: Built-in terms are fixed. Because: The spec of spottor already needs another meaning of likelihood.
 - **Lock-in:** cheap
@@ -266,7 +266,7 @@ Raised as F48. Decided by the agent for nikessel on 2026-11-25, confidence mediu
 > A spec declares its subjects, the product by its name and each system as a term, and each requirement names one of them.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `declared`: Declared subjects, checked. Because: A reader then knows which part does the act.
 - **Rejected:** `free`: Any noun as the subject. Because: Two names for one part could then go unseen.
 - **Lock-in:** costly
@@ -312,7 +312,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-
 > A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `checked`: Limits on length, modal words and vague words. Because: Each makes a statement harder to read one way.
 - **Rejected:** `loose`: No limits. Because: Long statements in the old spec held two claims.
 - **Lock-in:** cheap
@@ -328,7 +328,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-
 > Each item records the revision of each term it uses, and a new definition makes those items due.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `due`: A new definition makes its users due. Because: A statement means what its terms mean, so a new definition can change it.
 - **Rejected:** `silent`: Terms change freely. Because: A statement could then change its meaning unseen.
 - **Lock-in:** cheap
@@ -344,7 +344,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-
 > The tool checks statements in English only, and the spec holds no non-goal for it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `english`: English only, with no non-goal. Because: A builder is unlikely to add other languages, so a non-goal says nothing.
 - **Rejected:** `non-goal`: A non-goal against other languages. Because: A non-goal is for what a builder would add unasked.
 - **Lock-in:** cheap

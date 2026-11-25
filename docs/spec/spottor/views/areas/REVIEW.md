@@ -23,7 +23,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 > WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -38,7 +38,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 > WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grades change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -56,7 +56,7 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 > spottor SHALL hold a review point in each grade.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -107,7 +107,7 @@ A backstop is a date set for a choice, or a review on a schedule. The configurat
 > IF an item rests on weak grounds with no wait and no reason, THEN spottor SHALL report it at the level the configuration sets.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grounds grow weak in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
@@ -125,7 +125,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN a deferral reaches its point, spottor SHALL make its item due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -155,7 +155,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN a named event fires, spottor SHALL make each item that waits on it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -215,7 +215,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author reviews an item, spottor SHALL record the current revision of each item that it cites.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -230,7 +230,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > IF a cited item changed only in its wording, THEN spottor SHALL mark its due citations as rephrased.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -245,7 +245,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author gives a grade with no review point, spottor SHALL set the point that the configuration gives for its confidence.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -275,7 +275,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author defers a due review, spottor SHALL record the deferral in the item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -292,7 +292,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `most`: Defer most things, never without a way back. Because: Not all work can be done at once, and nothing deferred is to be forgotten.
 - **Rejected:** `few`: Only some kinds can be deferred. Because: The work that gets deferred is of every kind, from parts of a model to design decisions.
 - **Lock-in:** cheap
@@ -337,7 +337,7 @@ Ruled by nikessel in session 2, batches 5 and 6. A backstop is a deadline or a r
 > An item comes back for review when an item it cites changes, or when the grade of a cited item falls.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `either-falls`: A change, or a fall in either measure. Because: A few false alarms cost less than one review that is missed.
 - **Rejected:** `confidence-first`: A fall of the grade as a whole, with confidence first. Because: More confidence then hides a fall in likelihood.
 - **Rejected:** `rise-too`: Any change of grade, up or down. Because: Growing more sure gives the items that rest on it no reason for a review.
@@ -353,7 +353,7 @@ Ruled by nikessel in session 2, batch 7. A grade falls when the confidence falls
 > Every grade comes back for review at a point, and the chain of that point ends at a date.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `every`: A backstop for every grade. Because: A sure report grows old too, and a review also asks whether an item is still of use, which keeps the spec small.
 - **Rejected:** `below-high`: Only grades below high. Because: A high grade that turned wrong then goes unseen.
 - **Lock-in:** cheap
@@ -368,7 +368,7 @@ Ruled by nikessel in session 2, batch 7.
 > An item that rests on weak grounds waits for them to grow more sure, or records why it does not.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `enforced`: Enforce it, with its reach and its weight set in the configuration. Because: An option rejected for lack of confidence can win once the grounds grow more sure.
 - **Rejected:** `guide`: Say it in the guide only. Because: The one case that matters is then forgotten.
 - **Lock-in:** cheap
@@ -383,7 +383,7 @@ Ruled by nikessel in session 2, batch 7. Whether it is refused or warned about, 
 > Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `advise`: Advise, do not enforce. Because: A spec is a living document, and building shows what nobody foresaw.
 - **Rejected:** `gate`: Refuse code until a review of the spec. Because: Needs, areas and requirements change all the time in a project.
 - **Lock-in:** cheap
@@ -414,7 +414,7 @@ Ruled by nikessel on 2026-11-25 (batch 12, question 1). Draft SG-GRND-07.
 > A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `named`: Events in the spec, and named events fired by hand. Because: Many real triggers are things only a person knows of, and the backstop keeps a forgotten one from waiting for good.
 - **Rejected:** `outside`: Events from git too. Because: It reads git refs on every run, and can be added later.
 - **Rejected:** `spec-only`: Only what the tool sees in the spec. Because: A wait on something only a person knows of would then have no name.
@@ -430,7 +430,7 @@ Ruled by nikessel on 2026-11-25 (batch 12, question 3). Each named event says ho
 > An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `no-waivers`: Reports, assumptions and decisions; no measurements, no waivers. Because: No item of the old spec used measurements or waivers, and a deferral of a build says what a waiver said.
 - **Rejected:** `keep`: Keep measurements and waivers. Because: Each adds a kind to learn and to check, with no item that needs it.
 - **Lock-in:** costly
@@ -446,7 +446,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-
 > A new revision brings back each citing item, and the due item says when only the wording changed.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `marked`: Bring citations back, marked as rephrased. Because: The tool is unable to tell a rephrase from a new meaning, and the mark makes the review short.
 - **Rejected:** `silent`: Bring nothing back on a rephrase. Because: A rephrase that changes the meaning would then pass unseen.
 - **Lock-in:** cheap
@@ -462,7 +462,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRN
 > One review command records the revisions an item now rests on, its next review point and a note.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `one`: One command for both acts of review. Because: An author who checked an item again has done one act, and two commands split it.
 - **Rejected:** `two`: A command for each act, as the old tool had. Because: The old tool showed that authors mixed the two up.
 - **Lock-in:** cheap
@@ -478,7 +478,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRN
 > The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `config`: A default point for each kind and confidence. Because: A lower confidence asks for a sooner review, and an author forgets to set one.
 - **Rejected:** `fixed`: One wait for every item. Because: A sure report and a guess would then come back at the same time.
 - **Lock-in:** cheap
@@ -494,7 +494,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRN
 > Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `all`: Items, areas and due reviews. Because: A whole area often waits on another, and a review put off again and again then shows.
 - **Rejected:** `items`: Items only. Because: The wait of an area would then be written into each of its items.
 - **Lock-in:** cheap
@@ -543,7 +543,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRN
 > A deferral records its point, a reason of one sentence, and the mode and author of its write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `full`: The point, a reason, the mode and the author. Because: A deferral is a choice, and the agent takes many of them.
 - **Rejected:** `point`: The point only. Because: Nobody could later tell why it waits.
 - **Lock-in:** cheap

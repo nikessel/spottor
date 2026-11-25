@@ -38,7 +38,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print a guide for each kind of item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -100,7 +100,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `files`: Markdown files built in and anchored. Because: spottor then governs its own documents as it governs those of a user.
 - **Rejected:** `strings`: Strings in the code. Because: They could not be anchored by section.
 - **Lock-in:** cheap
@@ -131,7 +131,7 @@ F9, F15, F16, F25, F30, F32. Decided by the agent for nikessel on 2026-11-25, co
 > Each kind has a guide that says what it is and the rules for writing one, read before writing one.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `per-kind`: A guide for each kind. Because: An agent then writes each item right the first time.
 - **Rejected:** `one`: One guide for every kind. Because: It is long, and most of it is about other kinds.
 - **Lock-in:** cheap

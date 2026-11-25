@@ -38,7 +38,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for a dry run, spottor SHALL show the diff of each file without a write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -83,7 +83,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for JSON, spottor SHALL print one JSON object for each diagnostic.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -143,7 +143,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author move an item to another area under a new id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -158,7 +158,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHEN an item gets a new id, spottor SHALL rewrite each mention of its old id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -173,7 +173,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL lead from an old id to the item that holds it now.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -188,7 +188,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a merged branch gives a held id to another item, THEN spottor SHALL give the item of the branch the next free id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -203,7 +203,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author amend an item with no change to its id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -233,7 +233,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL check a spec in a directory with no git repository.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -263,7 +263,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL refuse a flag that the kind of the new item does not have, before the command runs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -295,7 +295,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `main`: The main branch wins. Because: An id on the main branch is then never changed by a merge.
 - **Rejected:** `first`: The first item to be written wins. Because: Branches do not record when an item was written.
 - **Lock-in:** one-way
@@ -310,7 +310,7 @@ Ruled by nikessel on 2026-11-25. Draft SG-IDEN-02.
 > A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `converter`: A converter used once. Because: Moving by hand loses dates and links, and an import command is a promise of compatibility.
 - **Rejected:** `hand`: By hand. Because: Slow, and dates and links get lost.
 - **Rejected:** `import`: An import command. Because: A promise against the first non-goal.
@@ -326,7 +326,7 @@ Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02.
 > The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `twenty`: About twenty commands. Because: Forty commands were hard to learn, and many did one thing twice.
 - **Rejected:** `forty`: The forty of the old tool. Because: Many did one thing twice.
 - **Lock-in:** costly
@@ -357,7 +357,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-0
 > Each kind has its own subcommand of new, with only the flags that kind has.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `per-kind`: A subcommand for each kind. Because: A flag the kind lacks is then refused before the command runs.
 - **Rejected:** `one`: One command with every flag. Because: The old edit command refused flags at run time.
 - **Lock-in:** cheap
@@ -373,7 +373,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-0
 > Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `levels`: Levels in the configuration. Because: A project then sets how strict it is, as with cargo.
 - **Rejected:** `fixed`: Fixed levels. Because: One level is unable to fit every project.
 - **Lock-in:** cheap
@@ -436,7 +436,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDE
 > Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `record`: A new id, with the old one recorded. Because: A citation made before the move still leads to the item.
 - **Rejected:** `rewrite`: Rewrite mentions, with no record. Because: A link from outside the spec would break.
 - **Lock-in:** cheap
@@ -452,7 +452,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-
 > A check against a base commit reports only the errors that are new, matched by their code and their item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `new`: Report only new errors. Because: An author then sees what the change broke.
 - **Rejected:** `all`: Report every error. Because: Old errors would hide the new ones.
 - **Lock-in:** cheap
@@ -468,7 +468,7 @@ F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft S
 > The tool checks a spec with no git, and asks for git only for history.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `history`: git only for history. Because: A spec can then be checked anywhere.
 - **Rejected:** `always`: git always. Because: A spec could not be checked in an archive.
 - **Lock-in:** cheap
@@ -500,7 +500,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI
 > A spec for content that exists is written like any other spec, with no flow of its own in the first release.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `later`: Later, when a user brings existing code. Because: No user of spottor brings existing code yet.
 - **Rejected:** `now`: The flow of the old tool now. Because: It costs four commands with no user.
 - **Lock-in:** cheap
@@ -516,7 +516,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI
 > The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `self-first`: Its own spec first. Because: The work then moves to spottor soon, and its faults show early.
 - **Rejected:** `last`: Move the spec at the end. Because: Faults would show late.
 - **Lock-in:** cheap

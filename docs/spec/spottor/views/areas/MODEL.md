@@ -40,7 +40,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > spottor SHALL hold a reason in each parent link of a requirement after the first.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -55,7 +55,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF the parent links of requirements form a cycle, THEN spottor SHALL report an error that names each item of the cycle.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A cycle is a property of the whole graph, which no type can rule out.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -70,7 +70,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF a spec has no area, THEN spottor SHALL refuse a new requirement with a message that says how to add an area.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The spec files on disk decide whether an area exists, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -85,7 +85,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF an item cites an item of an area that its own area does not depend on, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The areas and their dependencies are data of a spec, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -115,7 +115,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > spottor SHALL give each new item the id after the highest id ever given in its area.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -130,7 +130,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF two items hold the same id, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -174,7 +174,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > WHEN an item retires, spottor SHALL move it to the file of retired items of its kind.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -233,7 +233,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF a one-way requirement cites no accepted decision, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-006](../needs.md#need-006) Decisions come before the content that carries them out
@@ -263,7 +263,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `twelve`: The twelve kinds, with no kind for a measurement. Because: Each kind holds something the others do not hold, and a bare number is rarely useful without the report that gives it context.
 - **Rejected:** `fold-questions`: Fold questions into decisions. Because: A question is open and a decision is a choice, and keeping them apart keeps each one simple to read.
 - **Rejected:** `measurement`: Keep measurement as a kind. Because: A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context.
@@ -279,7 +279,7 @@ Ruled by nikessel in session 2, batch 1, rounds 1 to 3, and batch 3 (reports) an
 > Each kind of item, and each kind of link, has its own type in the code.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `own-type`: A type for each kind and each link. Because: The type then holds which kind needs which field, so the code has no way to build a wrong state.
 - **Rejected:** `one-record`: One record shared by every kind, with optional fields. Because: A field left out on purpose and a field missing then look the same, and checks at run time do what the compiler does now.
 - **Lock-in:** costly
@@ -294,7 +294,7 @@ Ruled by nikessel in session 2, batch 1, round 3. Fixing the cascade of compiler
 > Every kind shares one lifecycle, and a state that only one kind has is held as data beside it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `one`: One lifecycle, with no two states that mean the same. Because: A reader learns the states once, and no state is another word for a state of another kind.
 - **Rejected:** `per-kind`: A lifecycle for each kind. Because: The kinds then name one state with different words.
 - **Lock-in:** costly
@@ -337,7 +337,7 @@ Ruled by nikessel in session 2, batch 1, round 1.
 > A requirement can refine more than one need, non-goal or requirement, and the parent links form a graph with no cycle.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `several`: Several parents, in a graph with no cycle. Because: The standards now say one or more, every tool in the report allows it, and a reason and a review meet the costs.
 - **Rejected:** `one`: One parent for each requirement. Because: A requirement that serves two parts is then split, or hides one of them.
 - **Lock-in:** costly
@@ -352,7 +352,7 @@ Ruled by nikessel in session 2, batch 1, round 4, on the research report. Covera
 > The first parent link needs no reason, and each later parent link holds its own reason, in its type.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `typed`: A reason required by the type of each later link. Because: An extra parent without a reason is then impossible to write.
 - **Rejected:** `optional`: An optional reason on every link. Because: An extra parent can then be written with no reason.
 - **Lock-in:** costly
@@ -367,7 +367,7 @@ Ruled by nikessel in session 2, batch 2. The command that adds an extra parent t
 > A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `precise`: Every level is precise. Because: A vague parent is impossible to verify, and a wide part can be put as precisely as a narrow one.
 - **Rejected:** `leaf-only`: Only a requirement with no child is specific. Because: A parent is then a heading, not a requirement.
 - **Lock-in:** cheap
@@ -382,7 +382,7 @@ Ruled by nikessel in session 2, batch 1, round 2.
 > Each link is held in the file of the item that cites, with the revision of its target.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `citing`: The citing item holds its links. Because: Each link belongs to one item, and two items that cite one target hold two links.
 - **Rejected:** `own-files`: Links in files of their own. Because: No link is shared by several items, so a file of its own holds nothing more.
 - **Lock-in:** costly
@@ -397,7 +397,7 @@ Ruled by nikessel in session 2, batch 2.
 > The code holds the graph of items and links with the petgraph crate.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `petgraph`: Use petgraph. Because: It holds a graph and walks it, so the code does not write that again.
 - **Rejected:** `own`: Write the graph code by hand. Because: The walks and the checks for a cycle are already written there, with tests.
 - **Lock-in:** costly
@@ -443,7 +443,7 @@ Ruled by nikessel in session 2, batches 6 and 7. At high confidence and above th
 > A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `world`: Grade claims about the world, and nothing else. Because: A choice rests on its grounds, so its grade is theirs, and a grade is never forced where it has no use.
 - **Rejected:** `all`: A grade on every item. Because: A grade on a choice or a plan repeats the grades of its grounds, or says nothing.
 - **Lock-in:** costly
@@ -458,7 +458,7 @@ Ruled by nikessel in session 2, batch 7. Graded: an assumption, an active report
 > A graded kind is always graded, and knowing nothing is very low confidence.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `very-low`: Very low confidence, not a missing grade. Because: Very low confidence is an honest grade, and a missing one says nothing.
 - **Rejected:** `ungraded`: A state of not graded yet. Because: It leaves a claim that the spec rests on with no grade at all.
 - **Lock-in:** cheap
@@ -473,7 +473,7 @@ Ruled by nikessel in session 2, batch 7.
 > A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `link-grade`: Grade each link from a need to a group. Because: One need can be sure for one group and not for another, which one grade on the need is unable to hold.
 - **Rejected:** `need-grade`: The grade on the need. Because: It holds one grade where each group needs its own.
 - **Rejected:** `one-base`: One set of users named for the whole spec. Because: It is unable to give one need two grades for two groups.
@@ -489,7 +489,7 @@ Ruled by nikessel in session 2, batches 3 to 5. For now there are two groups: th
 > Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `by-kind`: Fixed where it is clear, and left to the author where it is not. Because: A user does not care which area meets a need, and anything specific belongs to an area.
 - **Rejected:** `all-areas`: Everything in an area. Because: Needs belong to the whole spec, and some decisions, such as which areas to make, belong to no area.
 - **Lock-in:** cheap
@@ -504,7 +504,7 @@ Ruled by nikessel in session 2, batch 3. A spike goes where the question it answ
 > The first requirement is refused until the spec has an area, and the refusal says how to add one.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `refuse`: Refuse the first requirement until an area exists. Because: A spec starts with work for the whole spec, and before the needs are known it is hard to tell what an area is.
 - **Rejected:** `init-area`: Make an area when a spec is made. Because: It forces a guess at the areas before the needs show where the parts lie.
 - **Lock-in:** cheap
@@ -519,7 +519,7 @@ Ruled by nikessel in session 2, batch 4.
 > An item can cite an item of another area only when its own area can depend on that area.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `declared`: Check every link against the areas an area can depend on. Because: The dependencies of an area are then what its links show.
 - **Rejected:** `free`: Allow any link across areas. Because: The areas an area can depend on then say nothing.
 - **Lock-in:** cheap
@@ -534,7 +534,7 @@ Ruled by nikessel in session 2, batch 4.
 > A report is an item with an id and a status, active once written, and a review records each change to it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `item`: Reports as items, cited by the revision of their content. Because: A report named but not written then shows in its status, and it retires by the same rules as the other kinds.
 - **Rejected:** `files`: Reports as plain files that items name. Because: A report not written yet then shows only as a missing file.
 - **Lock-in:** costly
@@ -549,7 +549,7 @@ Ruled by nikessel in session 2, batches 3 and 4. A finished spike is hidden, sin
 > A finding is a kind with no id, kept until it is done with and then deleted, with git as the record.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `no-id`: Findings with no id, deleted when done with. Because: A finding is temporary by nature, and one that is cited over weeks has become a question or a decision.
 - **Rejected:** `retire`: Retire findings as the other kinds. Because: A finding is not part of the record as a need or a requirement is.
 - **Lock-in:** cheap
@@ -564,7 +564,7 @@ Ruled by nikessel in session 2, batches 5 and 6. Findings share a file, perhaps 
 > The item model and review stay at low risk until users show uses of spottor where a bug costs more.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `low`: Low risk for both areas, for now. Because: With no users yet, a bug costs rework and no data, and the risk rises as users come.
 - **Rejected:** `expected`: Set the risk by the uses that spottor is expected to have. Because: Where spottor is going is not known yet, while a database has data to keep safe.
 - **Rejected:** `medium`: Medium risk for both areas. Because: With no users yet, a bug costs rework and no data, and the risk rises as users come.
@@ -580,7 +580,7 @@ Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be 
 > The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `two`: Two groups, the author and open source users. Because: The needs were written for the author, and open source users ask for other things.
 - **Rejected:** `one`: One group for every user. Because: One grade on each need would then hide that the author is sure and others are not.
 - **Lock-in:** cheap

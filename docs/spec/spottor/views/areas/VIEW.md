@@ -38,7 +38,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a markdown index of each spec with its counts.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -53,7 +53,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > IF a committed view differs from the view that spottor writes for the same spec, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -68,7 +68,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL show each id in a view with the title of its item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -83,7 +83,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write the same views from the same spec.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -98,7 +98,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a view of the dictionary of each spec.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -113,7 +113,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a table of each requirement with its anchors.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -128,7 +128,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs on a spec of five hundred items, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -160,7 +160,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `loose`: One second warm, ten cold. Because: The agent is the main user and waits a little for a call.
 - **Rejected:** `tight`: A tenth of a second warm. Because: It costs more caching than the agent needs.
 - **Lock-in:** costly
@@ -191,7 +191,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-
 > The views are committed beside the spec, and a check reports a view that is out of step.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `committed`: Committed views. Because: The spec then reads on GitHub without the tool.
 - **Rejected:** `on-demand`: Views written on demand and never committed. Because: A reader would need the tool.
 - **Lock-in:** cheap
@@ -207,7 +207,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIE
 > The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `pages`: These pages. Because: A reader can then read the spec end to end.
 - **Rejected:** `one`: One long page. Because: A large spec would be hard to read.
 - **Lock-in:** cheap
@@ -223,7 +223,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-
 > The same spec and content give the same views and diagnostics, and the only outside input is the date.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `deterministic`: Output that depends on nothing else. Because: A committed view is then only changed by a change to the spec.
 - **Rejected:** `free`: Output in any order. Because: Views would change with no change to the spec.
 - **Lock-in:** cheap
@@ -239,7 +239,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-
 > The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `budget`: A short list of crates. Because: Each crate is code that the author does not know.
 - **Rejected:** `free`: Any crate. Because: The build would grow and slow down.
 - **Lock-in:** costly

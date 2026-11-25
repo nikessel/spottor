@@ -68,7 +68,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a change to a Rust symbol only changes what rustfmt changes, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -83,7 +83,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a change to a Rust symbol only changes its comments, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -98,7 +98,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a Rust file does not parse, THEN spottor SHALL report its anchors as unreadable.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
@@ -113,7 +113,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL count a function as a test only when an attribute whose last segment is test marks it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -128,7 +128,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a lint enforcer names a lint that the manifest does not deny, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -221,7 +221,7 @@ Ruled by nikessel on 2026-11-25. Extensions are the keys, by the agent. Draft SG
 > A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `tokens`: The tokens, without what rustfmt changes. Because: Drift then means that the code does something else.
 - **Rejected:** `bytes`: Any change to the bytes. Because: A formatter run would then drift every anchor.
 - **Lock-in:** costly
@@ -251,7 +251,7 @@ Ruled by nikessel on 2026-11-25. Draft SG-RUST-07.
 > The tool has no logic of its own for which files hold tests or which features a test needs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `none`: A parser says which parts are tests, and nothing more. Because: Nothing else in the spec needs more.
 - **Rejected:** `tree`: The module tree, as the old tool built it. Because: It rebuilt the logic of the compiler.
 - **Lock-in:** cheap
@@ -282,7 +282,7 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-
 > A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `attribute`: The attribute and the manifest. Because: Both can be read from the files alone.
 - **Rejected:** `doctests`: Doctests count too. Because: A doctest is an example, not a test of the requirement.
 - **Lock-in:** cheap

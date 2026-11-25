@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,6 +41,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
@@ -104,10 +125,10 @@
       }
     },
     "terms": {
-      "cite": "cf6ddc4bdf42",
+      "cite": "365950c154d5",
       "due": "94e0121abe21",
-      "review": "3e863906c400",
-      "revision": "51d1db31d047",
+      "review": "c2a1ec96b178",
+      "revision": "67ef9658aeda",
       "spottor": "582a21b00904"
     }
   },

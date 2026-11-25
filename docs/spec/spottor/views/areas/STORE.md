@@ -98,7 +98,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL let an author rewrite each spec file into canonical form.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -113,7 +113,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
@@ -143,7 +143,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL check each spec inside the directory where it runs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -218,7 +218,7 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
@@ -265,7 +265,7 @@ Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35.
 > A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `record`: A version record with migrations by fix. Because: An upgrade then never breaks a spec unseen.
 - **Rejected:** `none`: No version record. Because: A newer format would then be misread.
 - **Lock-in:** costly
@@ -280,7 +280,7 @@ Ruled by nikessel (F17, F29). Draft F29.
 > A repository may hold several specs, and a run covers each spec at or below the directory where it runs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `below`: The specs at or below the directory. Because: It is how cargo treats a workspace, and an author expects the same.
 - **Rejected:** `one`: One spec for each repository. Because: A repository can hold several products.
 - **Lock-in:** cheap
@@ -295,7 +295,7 @@ Ruled by nikessel in batch 11. Draft batch-11.
 > A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `by-kind`: A directory for each kind and each area. Because: A reader gets to an item from its id alone.
 - **Rejected:** `flat`: One directory for every item. Because: A large spec would then be hard to browse.
 - **Lock-in:** one-way

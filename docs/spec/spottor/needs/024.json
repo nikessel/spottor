@@ -9,6 +9,14 @@
     "Deferred until nikessel's type schema crate, which tells compatible from breaking format changes, is open source. Until then a binary older than the version that last wrote the spec refuses it.",
     "Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an anticipated need rests on in an area, and this spec has no areas yet."
   ],
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-24",
@@ -19,6 +27,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }
@@ -36,7 +57,7 @@
     }
   },
   "terms": {
-    "spec": "c0a877ad4843",
+    "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"
   }
 }

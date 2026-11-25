@@ -188,8 +188,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) The views |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget |
-| 2027-05-24 | review deferred: The non-goal is checked again every six months, as toulmin 0.6.0 recorded. | [WONT-001](needs.md#wont-001) No compatibility on disk before the first release |
-| 2027-05-24 | review deferred: The non-goal is checked again every six months, as toulmin 0.6.0 recorded. | [WONT-002](needs.md#wont-002) No network access |
 
 ### Open questions
 

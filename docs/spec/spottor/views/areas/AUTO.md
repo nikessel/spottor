@@ -38,7 +38,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL record the author in each write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -113,7 +113,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL refuse the first item of a spec until its setup holds a default mode.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -128,7 +128,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > IF an item was written above a ceiling that was lowered later, THEN spottor SHALL report it for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -173,7 +173,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL record the code mode of each built requirement.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -248,7 +248,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > IF a write names a spec other than the current spec, THEN spottor SHALL refuse it where the configuration says so.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -263,7 +263,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL total the active time of each spec from the activity log.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -293,7 +293,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -340,7 +340,7 @@ Ruled by nikessel in batch 11. Draft SG-ACTV-02.
 > The activity log is one file in the spec, one line for each period, merged by union.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `one-file`: One file, merged by union. Because: It is the simplest layout, and another can follow when it proves a problem.
 - **Rejected:** `per-day`: A file for each day. Because: More files with no problem yet to solve.
 - **Lock-in:** costly
@@ -370,7 +370,7 @@ Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-04.
 > A file in the git directory names the current spec, and a write to another spec is refused or switches it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `file`: A file in the git directory. Because: Active time then belongs to one spec.
 - **Rejected:** `none`: No such file. Because: Time could not be split between specs.
 - **Lock-in:** cheap
@@ -385,7 +385,7 @@ Ruled by nikessel in batch 11. Draft SG-ACTV-05.
 > Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `area`: An area of its own. Because: It is one subject with its own words, and a user with no agent can turn it off as a whole.
 - **Rejected:** `model`: All of it in the item model. Because: Every area would cite the item model for it.
 - **Lock-in:** cheap
@@ -418,7 +418,7 @@ Session 8, batch 1, question 1. The agent is less sure that nikessel wants no ru
 > Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `each-write`: Mode and author on each write. Because: The cost of each mode can only be compared when each version holds the mode it was written at.
 - **Rejected:** `item`: One mode for each item. Because: Acts such as a review hold choices of their own.
 - **Lock-in:** costly
@@ -434,7 +434,7 @@ Session 8, batch 1, questions 2 and 3. Decided by the agent for nikessel on 2026
 > The code of a requirement carries one mode, declared when it is built.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `requirement`: One mode for each built requirement. Because: It is simple to build and to read, and a trailer on each commit was a costly design with low confidence.
 - **Rejected:** `commit`: A trailer on each commit, read by blame. Because: It is costly to build, and the confidence in it was low.
 - **Lock-in:** costly
@@ -450,7 +450,7 @@ Session 8, batch 1, question 4: the agent first chose the trailer and changed to
 > The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `default-ceiling`: A default and a ceiling, by spec, area and kind. Because: A default says how the agent acts, and a ceiling refuses what goes past it.
 - **Rejected:** `ceiling`: A ceiling only. Because: It does not say how the agent acts.
 - **Lock-in:** cheap
@@ -482,7 +482,7 @@ F47. While the spec is held by toulmin 0.6.0, each such decision cites an assump
 > A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `binding`: Nested risk that sets the ceiling. Because: An error costs more in some parts, and the ceiling is where the tool can act on it.
 - **Rejected:** `strict`: Risk also sets how strict the checks are. Because: A check is either right or wrong, at any risk.
 - **Lock-in:** cheap

@@ -26,7 +26,7 @@
 > spottor SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral
 
@@ -38,7 +38,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let the human set how much of the spec and the code the agent decides.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling
 
@@ -47,7 +47,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost; [AUTO-R011](areas/AUTO.md#auto-r011) The code mode
 
@@ -56,7 +56,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let an author put more care where an error costs more.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R006](areas/AUTO.md#auto-r006) The strictest ceiling
 
@@ -74,7 +74,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let an author decide and specify before anything is built.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R015](areas/MODEL.md#model-r015) A one-way requirement rests on a decision
 
@@ -92,7 +92,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let a reader see what each item rests on.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R001](areas/MODEL.md#model-r001) No likelihood below high confidence; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
@@ -101,7 +101,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R006](areas/REVIEW.md#review-r006) Weak grounds wait or say why
 
@@ -110,7 +110,7 @@ For developers of complex systems who use AI well but have started to lose overs
 > spottor SHALL bring back for review each claim that no content is able to show false, at a point that an author sets.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded
 
@@ -130,7 +130,7 @@ Content outside the repository, such as a web page, could be hashed too, but tha
 > spottor SHALL let an author stop a builder from adding what it is likely to add unasked.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R016](areas/MODEL.md#model-r016) A non-goal names its guards
 
@@ -155,7 +155,7 @@ This need finds drift through content. The need that brings claims back for revi
 > spottor SHALL show an author the content that no item governs.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R008](areas/ANCHOR.md#anchor-r008) Ungoverned files are warnings
 
@@ -173,7 +173,7 @@ This need finds drift through content. The need that brings claims back for revi
 > spottor SHALL let an author govern any content, whether code, a document or any other file.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
 
@@ -185,7 +185,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL make sure the agent writes each item by the rules of the spec.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R001](areas/CLI.md#cli-r001) A write that adds an error; [CLI-R002](areas/CLI.md#cli-r002) A dry run; [CLI-R017](areas/CLI.md#cli-r017) A subcommand for each kind; [GUIDE-R001](areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R002](areas/GUIDE.md#guide-r002) A guide for each kind; [GUIDE-R004](areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-R003](areas/LANG.md#lang-r003) The pattern of a requirement; [LANG-R011](areas/LANG.md#lang-r011) One text checked alone; [MODEL-R003](areas/MODEL.md#model-r003) No cycle of parents; [MODEL-R004](areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](areas/MODEL.md#model-r005) Citations follow the area dependencies
 
@@ -194,7 +194,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL let a reader read each statement in one way only.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
 
@@ -203,7 +203,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL keep each citation of an item leading to what it meant when it was made.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R009](areas/CLI.md#cli-r009) Move to another area; [CLI-R010](areas/CLI.md#cli-r010) Mentions follow a new id; [CLI-R011](areas/CLI.md#cli-r011) An old id still leads to its item; [CLI-R012](areas/CLI.md#cli-r012) A collision takes the next id; [CLI-R013](areas/CLI.md#cli-r013) Amend keeps the id; [CLI-R014](areas/CLI.md#cli-r014) The main branch is found; [LANG-R009](areas/LANG.md#lang-r009) A new definition brings users back; [MODEL-R007](areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](areas/MODEL.md#model-r008) No id held twice; [MODEL-R009](areas/MODEL.md#model-r009) No broken link; [REVIEW-R001](areas/REVIEW.md#review-r001) A changed citation is due; [REVIEW-R013](areas/REVIEW.md#review-r013) A review records the revisions; [REVIEW-R014](areas/REVIEW.md#review-r014) A rephrase is marked
 
@@ -212,7 +212,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL keep the main spec to what is live, and keep what was retired.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R010](areas/MODEL.md#model-r010) One lifecycle; [MODEL-R011](areas/MODEL.md#model-r011) Retired items leave the main files; [MODEL-R012](areas/MODEL.md#model-r012) A cause for each retired item; [REVIEW-R004](areas/REVIEW.md#review-r004) Every deferral comes back; [REVIEW-R008](areas/REVIEW.md#review-r008) A deferred act holds back its warnings; [REVIEW-R016](areas/REVIEW.md#review-r016) A deferred area defers its items
 
@@ -230,7 +230,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL let other programs and people read a spec without spottor.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
 
@@ -248,7 +248,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 > spottor SHALL let an author upgrade spottor without breaking or losing a spec unnoticed.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused
 
@@ -260,7 +260,7 @@ Applies from the first release on crates.io. Before it, the non-goal on compatib
 > spottor SHALL let a binary read a spec written by a newer version when no breaking format change is between them.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R014](areas/STORE.md#store-r014) A newer format with the same first number is read
 
@@ -274,7 +274,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 > spottor SHALL finish soon enough that an author runs it on every edit, push and hook.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R006](areas/CLI.md#cli-r006) Exit code for a denied check; [CLI-R007](areas/CLI.md#cli-r007) Exit code for a failed run; [PARSE-R009](areas/PARSE.md#parse-r009) A custom parser runs once; [PARSE-R011](areas/PARSE.md#parse-r011) A failing parser is stopped; [STORE-R013](areas/STORE.md#store-r013) A cache by content hash; [VIEW-R008](areas/VIEW.md#view-r008) A warm check within a second
 
@@ -306,7 +306,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 > spottor SHALL let an author write a spec for content that already exists.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R018](areas/CLI.md#cli-r018) Existing content can be anchored
 
@@ -315,7 +315,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 > spottor SHALL let a person read a spec end to end as documents.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time
 
@@ -336,7 +336,7 @@ nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middl
 > spottor SHALL let an author measure how long the work on a spec takes.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R012](areas/AUTO.md#auto-r012) A toggle starts a period; [AUTO-R013](areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R014](areas/AUTO.md#auto-r014) Overlapping periods; [AUTO-R015](areas/AUTO.md#auto-r015) Writes need the human; [AUTO-R016](areas/AUTO.md#auto-r016) The current spec; [AUTO-R017](areas/AUTO.md#auto-r017) Active time
 
@@ -352,8 +352,7 @@ It rests on the report EV-005 (research-02-time.md).
 > The spec has no need for spottor to read spec files that an earlier build wrote, before spottor is first published.
 
 - **Status:** active since 2026-11-24
-- **Deferred:** review until 2027-05-24: The non-goal is checked again every six months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 Before the first release, only this repository holds spec files, and they can be written again by each new build.
 
@@ -363,8 +362,7 @@ Before the first release, only this repository holds spec files, and they can be
 > The spec has no need for spottor to reach the network, for links, updates or anything else.
 
 - **Status:** active since 2026-11-24
-- **Deferred:** review until 2027-05-24: The non-goal is checked again every six months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted.
 
