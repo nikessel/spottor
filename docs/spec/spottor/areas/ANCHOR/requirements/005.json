@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the section of a heading anchor before the next heading of its level.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/anchor/resolve.rs::sections",
+        "hash": "f86c729a76115fec50aa311138c2105f7832f7cc"
+      },
+      {
+        "selector": "src/anchor/selector.rs::slugify",
+        "hash": "8a05562df2018e687e06d29846d9db38455f7d71"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_heading_section_ends_before_the_next_heading_of_its_level",
+        "hash": "b2c1d078947c2080f01918e790528e96f389e431"
+      },
+      {
+        "class": "test",
+        "selector": "src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it",
+        "hash": "c9153d7f429cb2c3777bddbc3e094b93d4401fbd"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "ANCHOR-D004": {
@@ -60,7 +97,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

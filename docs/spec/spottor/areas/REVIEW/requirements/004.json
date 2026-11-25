@@ -32,6 +32,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold in each deferral the point that brings its item back.",
@@ -46,6 +59,21 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/point.rs::Deferral",
+        "hash": "6897498bd65d79a742e2471dd88c14a7756df6b2"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/point.rs::Deferral",
+        "hash": "6897498bd65d79a742e2471dd88c14a7756df6b2"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D001": {
@@ -60,7 +88,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

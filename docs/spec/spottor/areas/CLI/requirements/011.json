@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL lead from an old id to the item that holds it now.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/spec.rs::<Spec>::resolve",
+        "hash": "5ddd6a77eccd5f4f4cbf33bec0511f489ed34d8e"
+      },
+      {
+        "selector": "src/cli/commands/apply.rs::current",
+        "hash": "db615d2b3ff334de3b456f8b83e3dde52fca26d6"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now",
+        "hash": "1d101e65368b7eb585c776d96f214f726a290c7c"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item",
+        "hash": "af5dcf2a60717f95c96727164c9a93029f392114"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "CLI-D010": {
@@ -60,7 +97,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

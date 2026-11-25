@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the mode in each write.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/write/mod.rs::record",
+        "hash": "f084fa4d4c69f9760a0a67b558ce7e9a0ae321d1"
+      },
+      {
+        "selector": "src/auto/ceiling.rs::<Limits>::mode_of",
+        "hash": "df01b8a42af6838807442b49a502e3aa14777737"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author",
+        "hash": "79baa6e8e81ba9634e1529e6a77f00464f8f9e12"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_write_records_date_act_mode_and_author",
+        "hash": "10ed13bcbca334f44dfdc314f348d48f80848f79"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D006": {
@@ -63,7 +100,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

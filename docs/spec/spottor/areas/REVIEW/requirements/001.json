@@ -29,6 +29,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.",
@@ -47,6 +60,43 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/review/due.rs::link_cause",
+        "hash": "67cc2d55e015acd429b6b4982ce00848ecd51364"
+      },
+      {
+        "selector": "src/review/due.rs::causes",
+        "hash": "dc09fd82292c577a0b858d2937b219924385d414"
+      },
+      {
+        "selector": "src/review/due.rs::due",
+        "hash": "54254bfdea37426e0cf440b0d79fe26ade1d8c66"
+      },
+      {
+        "selector": "src/review/checks.rs::due_items",
+        "hash": "633f30ff295dd0965d30876aae188e7ee8745d70"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_changed_citation_makes_the_citing_item_due",
+        "hash": "edc7f57589f1c5b71d1cdcc69b56a1a1ca060d28"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_changed_term_makes_each_item_using_it_due",
+        "hash": "77c4f0d20c36d8d0531fe7a40617b5c5842882cc"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due",
+        "hash": "570239d57193c278063d3296e3e4bbf92bc2bd1a"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D004": {
@@ -61,7 +111,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

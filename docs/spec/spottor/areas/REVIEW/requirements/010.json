@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the date of a backstop passes, spottor SHALL fire its event.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/review/points.rs::<Clock<'a>>::bounds",
+        "hash": "d04ab8b58015aa426d1444d08b60171d84cccc96"
+      },
+      {
+        "selector": "src/review/points.rs::<Clock<'a>>::came",
+        "hash": "f60a1fe3347b8720d67d09bf7f9d7e46566d0069"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_backstop_fires_its_event_when_its_date_passes",
+        "hash": "8691d6dead3cc698e13eb531b553d5e83666efc4"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D003": {
@@ -61,7 +93,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

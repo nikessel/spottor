@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF two items hold the same id, THEN spottor SHALL report an error.",
@@ -49,13 +62,26 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/store/load.rs::retired",
+        "hash": "65a143bc390ccf1bd954c6c838fcf94479cca5d6"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::an_id_held_twice_is_an_error",
+        "hash": "9bab239d0aa3544cdd47a8395599b49ab252b7a5"
+      }
+    ]
+  },
   "cites": {
     "terms": {
       "id": "ef6645ca97f1",
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author anchor an item to any part of a content file.",
@@ -49,6 +75,44 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/anchor/selector.rs::Target",
+        "hash": "2941afa0372b811e7864143153b56aa9757b09d5"
+      },
+      {
+        "selector": "src/anchor/resolve.rs::<Resolver<'a>>::select",
+        "hash": "e2faf794c2465ec796edf04b12e9d8e75337acc7"
+      },
+      {
+        "selector": "src/cli/commands/anchor.rs::run",
+        "hash": "b7059236b50a8725a1db3e12b7de8b18b80e955e"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol",
+        "hash": "eee892dd9a3a31bc70c6cbd0cab920b53b53184b"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error",
+        "hash": "9aac246ceeb85617f6d574ad891ee7403dfb6ce3"
+      },
+      {
+        "class": "test",
+        "selector": "src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back",
+        "hash": "048cfb5f86ba32f3f9959ea11273cc22bca6d87a"
+      },
+      {
+        "class": "test",
+        "selector": "src/anchor/selector.rs::tests::bad_selectors_are_refused",
+        "hash": "c18ae14e763c48e33f25b835befcb66e8a4e7cb6"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "ANCHOR-D001": {
@@ -62,7 +126,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL count the due items in the tally of each check.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/diag/render.rs::<Tally>::of",
+        "hash": "c6b4cb9303b3ea9e57bf8993f1c074fbfd296b52"
+      },
+      {
+        "selector": "src/diag/render.rs::<Tally>::summary",
+        "hash": "106775adc510d708821d6059740f32d0a56bc704"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due",
+        "hash": "87aa78a941e6f7719ba6ec0647d5e8763b4def8b"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D018": {
@@ -60,7 +92,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

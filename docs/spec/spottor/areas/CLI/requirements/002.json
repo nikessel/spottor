@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE an author asks for a dry run, spottor SHALL show the diff of each file without a write.",
@@ -49,6 +62,53 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/active.rs::save",
+        "hash": "c7ba5d511bb152aa0bf4bbd1ffb40a90baa2219e"
+      },
+      {
+        "selector": "src/cli/commands/apply.rs::transact",
+        "hash": "cabf01f39c0a0ae5702c513ebae1b369eee061b3"
+      },
+      {
+        "selector": "src/write/mod.rs::Access::DryRun",
+        "hash": "2171ab11c9584cc41031932ac95d7bd7717ac122"
+      },
+      {
+        "selector": "src/write/diff.rs::unified",
+        "hash": "505d43a82636af965883d3beabc90d8e6bc5f205"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing",
+        "hash": "31f4c7902048b02f236fb1f06a55ec05c2cde5ce"
+      },
+      {
+        "class": "test",
+        "selector": "tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing",
+        "hash": "ddeb686981b8953f9920811fb58cb4fbee414623"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing",
+        "hash": "b87e2e87e81898323455cfa653dcb4e42668955e"
+      },
+      {
+        "class": "test",
+        "selector": "src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added",
+        "hash": "198b07ceab24f285d119e5eb13cdcb3eeb9199be"
+      },
+      {
+        "class": "test",
+        "selector": "src/write/diff.rs::tests::a_new_file_diffs_from_dev_null",
+        "hash": "8097bb25dde489d60ae19070cb0fdfef6317614b"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "CLI-D004": {
@@ -60,7 +120,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

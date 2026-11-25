@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE no human is active, spottor SHALL refuse a write at a mode other than autonomous where the configuration enforces activity.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/auto/mod.rs::<TxState>::applied",
+        "hash": "17255842dfa84e8306efc7ed19a0e0312db6683d"
+      },
+      {
+        "selector": "src/auto/config.rs::Enforce",
+        "hash": "41df46e6916344bade35218df3430f6017ae25bf"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced",
+        "hash": "64e281674cab885518d596b7786f565feed27176"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured",
+        "hash": "4bed9449ba58363ab51be8390d92bfaf8b8ff873"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D004": {
@@ -60,7 +97,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a reason in each deferral.",
@@ -45,6 +58,33 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/point.rs::Deferral",
+        "hash": "6897498bd65d79a742e2471dd88c14a7756df6b2"
+      },
+      {
+        "selector": "src/review/change.rs::defer",
+        "hash": "8e90d19154a559fb5ed7100ef3d6306d65b4ef15"
+      },
+      {
+        "selector": "src/review/checks.rs::deferral_reasons",
+        "hash": "79534200020de6ba1e65f0c8fc4b9993f5037749"
+      },
+      {
+        "selector": "src/review/checks.rs::one_sentence",
+        "hash": "78608586b44e5490f4a1d00848e15c737f8b50d4"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/point.rs::Deferral",
+        "hash": "6897498bd65d79a742e2471dd88c14a7756df6b2"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D017": {
@@ -56,7 +96,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

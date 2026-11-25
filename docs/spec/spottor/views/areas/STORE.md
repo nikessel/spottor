@@ -1,0 +1,369 @@
+# STORE: Storage
+
+<!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
+
+How a spec is held in files, read, written, locked and configured.
+
+- **Risk:** low
+- **May depend on:** [MODEL](../areas/MODEL.md) Item model
+- **Autonomy:** default options:human_first, ceiling autonomous
+
+## Conditions
+
+| dimension | answer |
+|---|---|
+| [DIM-001](../needs.md#dim-001) Runs cut short | applies |
+| [DIM-002](../needs.md#dim-002) Concurrent runs | applies |
+| [DIM-003](../needs.md#dim-003) Malformed files | applies |
+
+## Requirements
+
+### <a id="store-r001"></a>STORE-R001 Atomic writes
+
+> spottor SHALL write each spec file through a temporary file that it renames over the old one.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
+- **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
+- **Terms:** `spec file`, `spottor`
+- **Implemented in:** `src/store/atomic.rs::write_atomic`, `src/store/atomic.rs::write_with`
+- **Enforced in:** test: `src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file`, test: `src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file`, test: `src/store/atomic.rs::tests::a_whole_write_replaces_the_file`
+- **Code mode:** autonomous
+
+### <a id="store-r002"></a>STORE-R002 One writer at a time
+
+> WHILE another run holds the write lock, spottor SHALL refuse a write with a message that names the lock.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
+- **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
+- **Terms:** `spottor`, `write lock`
+- **Implemented in:** `src/store/lock.rs::&lt;LockGuard&gt;::acquire`
+- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock`, test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once`
+- **Code mode:** autonomous
+
+### <a id="store-r003"></a>STORE-R003 A stale lock is reported
+
+> IF the write lock outlives its run, THEN spottor SHALL report how to remove it.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
+- **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
+- **Terms:** `spottor`, `write lock`
+- **Implemented in:** `src/store/lock.rs::&lt;LockGuard&gt;::acquire`
+- **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it`
+- **Code mode:** autonomous
+
+### <a id="store-r004"></a>STORE-R004 A malformed file is never loaded
+
+> IF a spec file is malformed, THEN spottor SHALL report it without loading any part of it.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
+- **Cites:** [STORE-D008](../areas/STORE.md#store-d008) Hand edits are allowed and checked
+- **Terms:** `spec file`, `spottor`
+- **Implemented in:** `src/store/load.rs::&lt;Reader&lt;'_&gt;&gt;::parse`, `src/store/load.rs::unknown_fields`
+- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads`, test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed`, test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed`
+- **Code mode:** autonomous
+
+### <a id="store-r005"></a>STORE-R005 Canonical form is checked
+
+> IF a spec file is not in canonical form, THEN spottor SHALL report a warning.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [STORE-D001](../areas/STORE.md#store-d001) JSON, one file for each item
+- **Terms:** `canonical form`, `spec file`, `spottor`
+- **Implemented in:** `src/store/load.rs::canonical_diagnostics`
+- **Enforced in:** test: `tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically`, test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it`
+- **Code mode:** autonomous
+
+### <a id="store-r006"></a>STORE-R006 Canonical form on request
+
+> spottor SHALL let an author rewrite each spec file into canonical form.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [STORE-D001](../areas/STORE.md#store-d001) JSON, one file for each item
+- **Terms:** `author`, `canonical form`, `spec file`, `spottor`
+- **Implemented in:** `src/cli/commands/fmt.rs::run`, `src/store/canonical.rs::to_canonical`
+- **Enforced in:** test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it`, test: `tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline`
+- **Code mode:** autonomous
+
+### <a id="store-r007"></a>STORE-R007 A newer format is refused
+
+> IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
+- **Cites:** [STORE-D003](../areas/STORE.md#store-d003) A version record and migrations
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/store/load.rs::load`, `src/store/load.rs::written_version`
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message`
+- **Code mode:** autonomous
+
+### <a id="store-r008"></a>STORE-R008 The configuration cascades
+
+> spottor SHALL read each key of its configuration from the nearest configuration file that sets it.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [STORE-D009](../areas/STORE.md#store-d009) The configuration and its keys
+- **Terms:** `spottor`
+- **Implemented in:** `src/store/config.rs::&lt;Config&gt;::load`, `src/store/config.rs::merge`
+- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`, test: `src/store/config.rs::tests::an_unknown_section_is_an_error`
+- **Code mode:** autonomous
+
+### <a id="store-r009"></a>STORE-R009 Each spec below the run
+
+> spottor SHALL check each spec inside the directory where it runs.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [STORE-D004](../areas/STORE.md#store-d004) A run covers the specs below it
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::find_specs`
+- **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start`
+- **Code mode:** autonomous
+
+### <a id="store-r010"></a>STORE-R010 The lock is in the git directory
+
+> spottor SHALL keep its write lock in the git directory.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
+- **Terms:** `git`, `spottor`, `write lock`
+- **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::state_dir`, `docs/format.md`, `src/store/repo.rs::&lt;Repo&gt;::lock_path`, `src/store/repo.rs::&lt;Repo&gt;::discover`
+- **Enforced in:** test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git`, test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir`
+- **Code mode:** autonomous
+
+### <a id="store-r011"></a>STORE-R011 A file for each item
+
+> spottor SHALL hold each item in a file of its own.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [STORE-D005](../areas/STORE.md#store-d005) The layout of a spec
+- **Terms:** `spottor`
+- **Implemented in:** `src/store/layout.rs::item_path`, `src/store/save.rs::render`
+- **Enforced in:** test: `src/store/layout.rs::tests::items_live_where_the_layout_says`
+- **Code mode:** autonomous
+
+### <a id="store-r012"></a>STORE-R012 A broken index is built again
+
+> IF its index is unreadable, THEN spottor SHALL build the index again from the content.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
+- **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
+- **Terms:** `content`, `spottor`
+- **Implemented in:** `src/parse/cache.rs::&lt;Cache&gt;::get`, `src/parse/mod.rs::&lt;Session&lt;'a&gt;&gt;::parts`
+- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again`, test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again`
+- **Code mode:** autonomous
+
+### <a id="store-r013"></a>STORE-R013 A cache by content hash
+
+> spottor SHALL parse each file again only when its content hash changed.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
+- **Cites:** [STORE-D007](../areas/STORE.md#store-d007) A cache keyed by content hash
+- **Terms:** `content`, `spottor`
+- **Implemented in:** `src/parse/cache.rs::Cache`, `src/parse/mod.rs::&lt;Session&lt;'a&gt;&gt;::parts`
+- **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed`
+- **Code mode:** autonomous
+
+### <a id="store-r014"></a>STORE-R014 A newer format with the same first number is read
+
+> WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
+- **Cites:** [STORE-D003](../areas/STORE.md#store-d003) A version record and migrations
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/model/setup.rs::&lt;FormatVersion&gt;::compatibility`, `src/store/load.rs::load`, `src/write/mod.rs::TxError::NewerFormat`
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields`, test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written`
+- **Code mode:** autonomous
+
+## Decisions
+
+### <a id="store-d001"></a>STORE-D001 JSON, one file for each item
+
+> Each item is a JSON file of its own, in canonical form.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `json`: JSON, one file for each item. Because: Any program reads it, and one item to a file keeps merges small.
+- **Rejected:** `markdown`: Markdown with a block of fields. Because: Two formats in one file, and a hand edit can break either.
+- **Rejected:** `toml`: TOML for each item. Because: Nested types are awkward in it.
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `canonical form`
+
+Ruled by nikessel on 2026-11-25. Draft SG-STOR-01.
+
+
+### <a id="store-d002"></a>STORE-D002 Writes as git does them
+
+> Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `git`: As git does. Because: A reader then sees the old file or the new one, never part of one.
+- **Rejected:** `journal`: A journal for whole commands. Because: Runs are cheap to repeat, and git shows the rest.
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+
+Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35.
+
+
+### <a id="store-d003"></a>STORE-D003 A version record and migrations
+
+> A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `record`: A version record with migrations by fix. Because: An upgrade then never breaks a spec unseen.
+- **Rejected:** `none`: No version record. Because: A newer format would then be misread.
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `spec`
+
+Ruled by nikessel (F17, F29). Draft F29.
+
+
+### <a id="store-d004"></a>STORE-D004 A run covers the specs below it
+
+> A repository may hold several specs, and a run covers each spec at or below the directory where it runs.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `below`: The specs at or below the directory. Because: It is how cargo treats a workspace, and an author expects the same.
+- **Rejected:** `one`: One spec for each repository. Because: A repository can hold several products.
+- **Lock-in:** cheap
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `spec`
+
+Ruled by nikessel in batch 11. Draft batch-11.
+
+
+### <a id="store-d005"></a>STORE-D005 The layout of a spec
+
+> A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `by-kind`: A directory for each kind and each area. Because: A reader gets to an item from its id alone.
+- **Rejected:** `flat`: One directory for every item. Because: A large spec would then be hard to browse.
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `dictionary`, `kind`, `spec`
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02.
+
+
+### <a id="store-d006"></a>STORE-D006 The lock and the index live in the git directory
+
+> The write lock, the index and the caches live in a directory of their own inside the git directory.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `git-dir`: Inside the git directory. Because: They then never show as changes in the working tree.
+- **Rejected:** `tree`: In the working tree, ignored. Because: Each repository would need an ignore rule.
+- **Lock-in:** cheap
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `git`, `live`, `write lock`
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-03.
+
+
+### <a id="store-d007"></a>STORE-D007 A cache keyed by content hash
+
+> Each parsed file is cached by its content hash, so a run parses again only what changed.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `hash`: A cache keyed by content hash. Because: It is the main way to keep each run short without a daemon.
+- **Rejected:** `daemon`: A daemon that holds the spec. Because: A process that outlives the run adds state that can go wrong.
+- **Lock-in:** cheap
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `content`
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04.
+
+
+### <a id="store-d008"></a>STORE-D008 Hand edits are allowed and checked
+
+> A spec file may be edited by hand, and the check reports what a hand edit got wrong.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `allowed`: Allow hand edits, and check them. Because: A merge is a hand edit, and refusing them helps nobody.
+- **Rejected:** `refuse`: Refuse every file not written by the tool. Because: Each merge would then be refused.
+- **Lock-in:** cheap
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `spec file`
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-05.
+
+
+### <a id="store-d009"></a>STORE-D009 The configuration and its keys
+
+> The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key.
+
+- **Status:** active since 2026-11-25
+- **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `cascade`: A cascade of TOML files. Because: A part of a repository can then differ, as in cargo.
+- **Rejected:** `one`: One file at the root. Because: A large repository has parts with other needs.
+- **Lock-in:** cheap
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+Ruled in part by nikessel (F19). Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-06.

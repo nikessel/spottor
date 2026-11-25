@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL count a function as a test only when an attribute whose last segment is test marks it.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/parse/rust.rs::is_test",
+        "hash": "8ccc78c145dc1902cfd339b2a257845fb3efccc4"
+      },
+      {
+        "selector": "src/anchor/checks.rs::enforcer_kind",
+        "hash": "ae57b9e7a1d255296bc58fbe82f8eb2632fd4a46"
+      },
+      {
+        "selector": "src/cli/commands/anchor.rs::check_enforcer",
+        "hash": "2877d63ec1461baebe527332b3856ff4507f6f83"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test",
+        "hash": "bbb6e38146443169374d2e3a773de5484fa0e31b"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test",
+        "hash": "89abe3da42c878a65f67b207ee7964d6d3ae57ab"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D004": {
@@ -63,7 +104,5 @@
       "test": "ad99dae6650e"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

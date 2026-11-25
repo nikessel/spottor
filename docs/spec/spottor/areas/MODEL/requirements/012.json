@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a cause in each retired item.",
@@ -45,6 +58,33 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/status.rs::StatusArgs::cause",
+        "hash": "2310d08a4c4aa8b4449a17e8e6dcf30bf31fb4dd"
+      },
+      {
+        "selector": "src/cli/commands/status.rs::check_cause",
+        "hash": "d6397d9c16e3b34e4346db40ff754303fb302923"
+      },
+      {
+        "selector": "src/model/lifecycle.rs::Lifecycle::Retired",
+        "hash": "c687ea65e9f95edeff992e4ae9f7fe7aeba4684f"
+      },
+      {
+        "selector": "src/model/lifecycle.rs::RetireCause",
+        "hash": "3ec598651fa70b6839a355a7ccf13bed7acf9759"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/lifecycle.rs::Lifecycle::Retired",
+        "hash": "c687ea65e9f95edeff992e4ae9f7fe7aeba4684f"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "MODEL-D005": {
@@ -55,7 +95,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

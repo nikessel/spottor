@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a statement holds more words than its spec allows, THEN spottor SHALL report an error.",
@@ -49,6 +62,29 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::count",
+        "hash": "fd69da5e98f11e3f165184fbe692daa7c649e425"
+      },
+      {
+        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::sentences",
+        "hash": "e9fda7c5eebdeea7f4ec05b5fe558072acb12377"
+      },
+      {
+        "selector": "src/lang/check.rs::limits",
+        "hash": "a8e43763d0d9bbcfb9425b8e4cd447dd9402ab15"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_statement_over_the_word_limit_is_an_error",
+        "hash": "40b753c7dc1381bc184f0ebc5b44a582a82a5b0e"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "LANG-D007": {
@@ -61,7 +97,5 @@
       "statement": "a1adcf0c9041"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

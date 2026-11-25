@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a named event fires, spottor SHALL make each item that waits on it due for review.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/review/points.rs::<Clock<'a>>::happened",
+        "hash": "507a157e6c0d3634568b7e586fea466e263a77dc"
+      },
+      {
+        "selector": "src/review/change.rs::fire",
+        "hash": "17eb9945f0f3a0a3f7e48b8c17bfdd2862e2e056"
+      },
+      {
+        "selector": "src/cli/commands/fire.rs::run",
+        "hash": "1039fece397d9df62ddf7efcf1fb0a50c5b5ff61"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it",
+        "hash": "4b9189b2e59fa0fd47b017c147719bcd48b18186"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back",
+        "hash": "205337361aaf85d83a222f2203d142e41d2459a1"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D002": {
@@ -65,7 +106,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

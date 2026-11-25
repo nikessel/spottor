@@ -1,0 +1,170 @@
+# spottor: decisions
+
+<!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
+
+## [ANCHOR](areas/ANCHOR.md) Governed content
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects | An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree. | `four` | active |  |
+| [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git | Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file. | `git` | active |  |
+| [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) A range that moves is found again | When a range does not match, its block is searched for in the file, and a block found once is reported as moved. | `search` | active |  |
+| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | A heading anchor selects the heading and the text up to the next heading of the same or a higher level. | `section` | active | nikessel (medium) |
+| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers | A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection. | `classes` | active | nikessel (high/likely) |
+| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason. | `config` | active | nikessel (medium) |
+| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | A spec id written in a content file is an error, and the way from a file to its items is a command. | `ban` | active | nikessel (medium) |
+| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it. | `which` | active | nikessel (high/likely) |
+| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
+
+## [AUTO](areas/AUTO.md) Automation
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [AUTO-D001](areas/AUTO.md#auto-d001) One toggle for activity | The human toggles whether the human is active, and the tool logs each period. | `toggle` | active |  |
+| [AUTO-D002](areas/AUTO.md#auto-d002) A timeout ends a forgotten period | A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended. | `timeout` | active |  |
+| [AUTO-D003](areas/AUTO.md#auto-d003) The log is one file, merged by union | The activity log is one file in the spec, one line for each period, merged by union. | `one-file` | active |  |
+| [AUTO-D004](areas/AUTO.md#auto-d004) Writes need the human while enforced | While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning. | `enforce` | active |  |
+| [AUTO-D005](areas/AUTO.md#auto-d005) The current spec | A file in the git directory names the current spec, and a write to another spec is refused or switches it. | `file` | active |  |
+| [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area | Automation is an area of its own, and the item model holds only the place for the mode and the author of each write. | `area` | active | nikessel (medium) |
+| [AUTO-D007](areas/AUTO.md#auto-d007) The rungs | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | active | nikessel (medium) |
+| [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author | Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice. | `each-write` | active | nikessel (medium) |
+| [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement | The code of a requirement carries one mode, declared when it is built. | `requirement` | active | nikessel (low) |
+| [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
+| [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded | A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason. | `field` | active | nikessel (medium) |
+| [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings. | `binding` | active | nikessel (low) |
+| [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | active | nikessel (medium) |
+| [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes. | `setting` | active | nikessel (low) |
+
+## [CLI](areas/CLI.md) Command line
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [CLI-D001](areas/CLI.md#cli-d001) Ids that collide across branches | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | active |  |
+| [CLI-D002](areas/CLI.md#cli-d002) A converter moves the spec | A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once. | `converter` | active |  |
+| [CLI-D003](areas/CLI.md#cli-d003) About twenty commands | The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author. | `twenty` | active | nikessel (medium) |
+| [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | Each write is checked before it is written, and one that adds an error writes nothing. | `refuse` | active | nikessel (high/likely) |
+| [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind | Each kind has its own subcommand of new, with only the flags that kind has. | `per-kind` | active | nikessel (high/likely) |
+| [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration | Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group. | `levels` | active | nikessel (medium) |
+| [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents | Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file. | `both` | active | nikessel (medium) |
+| [CLI-D008](areas/CLI.md#cli-d008) Exit codes | A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run. | `three` | active | nikessel (high/likely) |
+| [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend | The command that rewords an item or adds to it, with no change to what it is for, is called amend. | `amend` | active | nikessel (medium) |
+| [CLI-D010](areas/CLI.md#cli-d010) Move and renumber | Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item. | `record` | active | nikessel (high/likely) |
+| [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit | A check against a base commit reports only the errors that are new, matched by their code and their item. | `new` | active | nikessel (medium) |
+| [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking | The tool checks a spec with no git, and asks for git only for history. | `history` | active | nikessel (high/likely) |
+| [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed | The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI. | `documented` | active | nikessel (medium) |
+| [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | A spec for content that exists is written like any other spec, with no flow of its own in the first release. | `later` | active | nikessel (medium) |
+| [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it. | `self-first` | active | nikessel (medium) |
+| [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit. | `one` | active | nikessel (high/likely) |
+| [CLI-D017](areas/CLI.md#cli-d017) One crate | The product is one package with a library and a thin binary, with one module for each area. | `one` | active | nikessel (high/likely) |
+| [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git. | `fixtures` | active | nikessel (high/likely) |
+
+## [GUIDE](areas/GUIDE.md) Guidance
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content | The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out. | `files` | active | nikessel (medium) |
+| [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide | The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together. | `principles` | active | nikessel (high/likely) |
+| [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind | Each kind has a guide that says what it is and the rules for writing one, read before writing one. | `per-kind` | active | nikessel (high/likely) |
+| [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off | The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks. | `readme` | active | nikessel (very_high/very_likely) |
+| [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance | How many questions to ask at once is guidance with things to weigh, which the human overrides. | `guidance` | active | nikessel (high/likely) |
+
+## [LANG](areas/LANG.md) Controlled language
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [LANG-D001](areas/LANG.md#lang-d001) An area reads its own words and the words of the spec | An area reads its own terms and the terms of the spec, and a dependency on another area brings in none of its terms. | `own` | active |  |
+| [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary | Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository. | `both` | active | nikessel (high/likely) |
+| [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again | A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning. | `override` | active | nikessel (medium) |
+| [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement | A spec declares its subjects, the product by its name and each system as a term, and each requirement names one of them. | `declared` | active | nikessel (medium) |
+| [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement | Needs keep the shape of a requirement, with the product as the subject that lets a user act. | `keep` | active | nikessel (low) |
+| [LANG-D006](areas/LANG.md#lang-d006) One act for each response | A response that joins acts is a warning, unless an allow on the item gives the reason. | `warn` | active | nikessel (high/likely) |
+| [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words | A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning. | `checked` | active | nikessel (high/likely) |
+| [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back | Each item records the revision of each term it uses, and a new definition makes those items due. | `due` | active | nikessel (high/likely) |
+| [LANG-D009](areas/LANG.md#lang-d009) English only | The tool checks statements in English only, and the spec holds no non-goal for it. | `english` | active | nikessel (medium) |
+
+## [MODEL](areas/MODEL.md) Item model
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [MODEL-D001](areas/MODEL.md#model-d001) The kinds of item | The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area. | `twelve` | active |  |
+| [MODEL-D002](areas/MODEL.md#model-d002) One type for each kind | Each kind of item, and each kind of link, has its own type in the code. | `own-type` | active |  |
+| [MODEL-D003](areas/MODEL.md#model-d003) One lifecycle | Every kind shares one lifecycle, and a state that only one kind has is held as data beside it. | `one` | active |  |
+| [MODEL-D004](areas/MODEL.md#model-d004) What is hidden | An item is hidden from the main files once a reader no longer needs to see it as the project moves on. | `reader-test` | active |  |
+| [MODEL-D005](areas/MODEL.md#model-d005) Why an item retired | A retired item records why, as one of a typed list of causes, or as free text where none fits. | `typed-text` | active |  |
+| [MODEL-D006](areas/MODEL.md#model-d006) Several parents | A requirement can refine more than one need, non-goal or requirement, and the parent links form a graph with no cycle. | `several` | active |  |
+| [MODEL-D007](areas/MODEL.md#model-d007) A reason for each extra parent | The first parent link needs no reason, and each later parent link holds its own reason, in its type. | `typed` | active |  |
+| [MODEL-D008](areas/MODEL.md#model-d008) Specific at every level | A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one. | `precise` | active |  |
+| [MODEL-D009](areas/MODEL.md#model-d009) Where a link is held | Each link is held in the file of the item that cites, with the revision of its target. | `citing` | active |  |
+| [MODEL-D010](areas/MODEL.md#model-d010) petgraph for the graph | The code holds the graph of items and links with the petgraph crate. | `petgraph` | active |  |
+| [MODEL-D011](areas/MODEL.md#model-d011) The IPCC measures | A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide. | `ipcc-both` | active |  |
+| [MODEL-D012](areas/MODEL.md#model-d012) A likelihood only at high confidence | A likelihood is given only at high confidence or above, and is left out where the evidence allows none. | `high` | active |  |
+| [MODEL-D013](areas/MODEL.md#model-d013) What carries a grade | A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not. | `world` | active |  |
+| [MODEL-D014](areas/MODEL.md#model-d014) No state of not graded yet | A graded kind is always graded, and knowing nothing is very low confidence. | `very-low` | active |  |
+| [MODEL-D015](areas/MODEL.md#model-d015) User groups | A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade. | `link-grade` | active |  |
+| [MODEL-D016](areas/MODEL.md#model-d016) What belongs to an area | Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either. | `by-kind` | active |  |
+| [MODEL-D017](areas/MODEL.md#model-d017) No requirement before an area | The first requirement is refused until the spec has an area, and the refusal says how to add one. | `refuse` | active |  |
+| [MODEL-D018](areas/MODEL.md#model-d018) Citing across areas | An item can cite an item of another area only when its own area can depend on that area. | `declared` | active |  |
+| [MODEL-D019](areas/MODEL.md#model-d019) Reports are items | A report is an item with an id and a status, active once written, and a review records each change to it. | `item` | active |  |
+| [MODEL-D020](areas/MODEL.md#model-d020) Findings | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | active |  |
+| [MODEL-D021](areas/MODEL.md#model-d021) Low risk for now | The item model and review stay at low risk until users show uses of spottor where a bug costs more. | `low` | active |  |
+| [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool. | `two` | active | nikessel (very_high/very_likely) |
+
+## [PARSE](areas/PARSE.md) Parsers
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [PARSE-D001](areas/PARSE.md#parse-d001) A parser for each file type | The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in. | `map` | active |  |
+| [PARSE-D002](areas/PARSE.md#parse-d002) Rust drift is in its tokens | A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift. | `tokens` | active |  |
+| [PARSE-D003](areas/PARSE.md#parse-d003) No formatter run by the tool | The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes. | `none` | active |  |
+| [PARSE-D004](areas/PARSE.md#parse-d004) No logic for test files or features | The tool has no logic of its own for which files hold tests or which features a test needs. | `none` | active |  |
+| [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust | The built-in Rust parser reads each file with syn, once for each run, cached by content hash. | `syn` | active | nikessel (high/likely) |
+| [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint | A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies. | `attribute` | active | nikessel (high/likely) |
+| [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs | A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row. | `once` | active | nikessel (medium) |
+
+## [REVIEW](areas/REVIEW.md) Review
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [REVIEW-D001](areas/REVIEW.md#review-d001) What can be deferred | Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event. | `most` | active |  |
+| [REVIEW-D002](areas/REVIEW.md#review-d002) One kind of event | An event is one concept, reused wherever something waits. | `generic` | active |  |
+| [REVIEW-D003](areas/REVIEW.md#review-d003) Chains end in a backstop | Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date. | `backstop` | active |  |
+| [REVIEW-D004](areas/REVIEW.md#review-d004) What brings an item back | An item comes back for review when an item it cites changes, or when the grade of a cited item falls. | `either-falls` | active |  |
+| [REVIEW-D005](areas/REVIEW.md#review-d005) Every grade has a review point | Every grade comes back for review at a point, and the chain of that point ends at a date. | `every` | active |  |
+| [REVIEW-D006](areas/REVIEW.md#review-d006) Weak grounds wait or say why | An item that rests on weak grounds waits for them to grow more sure, or records why it does not. | `enforced` | active |  |
+| [REVIEW-D007](areas/REVIEW.md#review-d007) Code can start before the spec is settled | Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first. | `advise` | active |  |
+| [REVIEW-D008](areas/REVIEW.md#review-d008) Deferral and later are two things | Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state. | `two` | active |  |
+| [REVIEW-D009](areas/REVIEW.md#review-d009) Which events exist | A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop. | `named` | active |  |
+| [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds | An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers. | `no-waivers` | active | nikessel (high/likely) |
+| [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | A new revision brings back each citing item, and the due item says when only the wording changed. | `marked` | active | nikessel (medium) |
+| [REVIEW-D012](areas/REVIEW.md#review-d012) One review command | One review command records the revisions an item now rests on, its next review point and a note. | `one` | active | nikessel (medium) |
+| [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence. | `config` | active | nikessel (medium) |
+| [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred | Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded. | `all` | active | nikessel (medium) |
+| [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | When a deferral reaches its point, its item is due until someone acts on it or defers it again. | `due` | active | nikessel (high/likely) |
+| [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | While an act of an item is deferred, the warnings about that act are held back, and every other check holds. | `hold-back` | active | nikessel (medium) |
+| [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | A deferral records its point, a reason of one sentence, and the mode and author of its write. | `full` | active | nikessel (high/likely) |
+| [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | A check reports each due item as a warning, and the configuration sets whether it fails a gate. | `warn` | active | nikessel (high/likely) |
+
+## [STORE](areas/STORE.md) Storage
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [STORE-D001](areas/STORE.md#store-d001) JSON, one file for each item | Each item is a JSON file of its own, in canonical form. | `json` | active |  |
+| [STORE-D002](areas/STORE.md#store-d002) Writes as git does them | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
+| [STORE-D003](areas/STORE.md#store-d003) A version record and migrations | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | active |  |
+| [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | active |  |
+| [STORE-D005](areas/STORE.md#store-d005) The layout of a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
+| [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
+| [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash | Each parsed file is cached by its content hash, so a run parses again only what changed. | `hash` | active | nikessel (high/likely) |
+| [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked | A spec file may be edited by hand, and the check reports what a hand edit got wrong. | `allowed` | active | nikessel (medium) |
+| [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key. | `cascade` | active | nikessel (medium) |
+
+## [VIEW](areas/VIEW.md) Views
+
+| decision | ruling | chosen | status | taken on behalf |
+|---|---|---|---|---|
+| [VIEW-D001](areas/VIEW.md#view-d001) Speed targets | A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold. | `loose` | active |  |
+| [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | The tool writes markdown views and nothing else, and a viewer in a browser is outside it. | `markdown` | active | nikessel (high/likely) |
+| [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | The views are committed beside the spec, and a check reports a view that is out of step. | `committed` | active | nikessel (medium) |
+| [VIEW-D004](areas/VIEW.md#view-d004) The views | The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title. | `pages` | active | nikessel (high/likely) |
+| [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | The same spec and content give the same views and diagnostics, and the only outside input is the date. | `deterministic` | active | nikessel (high/likely) |
+| [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | The product depends on a short list of crates, with no async runtime, no network crate and no code in another language. | `budget` | active | nikessel (medium) |

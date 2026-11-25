@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author check one text against the language of a spec without a write.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/lint_text.rs::run",
+        "hash": "2350c99c1aa751cfe52442a8d011e804c0735771"
+      },
+      {
+        "selector": "src/lang/text.rs::analyse",
+        "hash": "1bdc13c8249a5433333e1e6509d5711d4712916f"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::lint_text_checks_one_text_and_writes_nothing",
+        "hash": "ea733c4c618934693cabf2b25d2aa8f55efbe497"
+      }
+    ]
+  },
   "cites": {
     "terms": {
       "author": "a26b23fa3b4a",
@@ -56,7 +88,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

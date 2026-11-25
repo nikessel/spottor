@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL write a view of the dictionary of each spec.",
@@ -49,6 +62,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/view/pages.rs::dictionary",
+        "hash": "99e42e170c67398ffd609c102e8908a5ece5e02e"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area",
+        "hash": "28611203967609fc887bc99e433be51d33768078"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "VIEW-D004": {
@@ -62,7 +90,5 @@
       "view": "b7ff42c75f24"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

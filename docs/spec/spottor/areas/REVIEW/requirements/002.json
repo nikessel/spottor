@@ -32,6 +32,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.",
@@ -50,6 +63,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/review/due.rs::link_cause",
+        "hash": "67cc2d55e015acd429b6b4982ce00848ecd51364"
+      },
+      {
+        "selector": "src/model/grade.rs::<Assessment>::fell_from",
+        "hash": "4bd0ec13334b1ed1a0099611aab04ead6addcea2"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_fallen_grade_makes_the_citing_item_due",
+        "hash": "a2b7c5092bec7aa314ee0db5d8fab73aefcaf5db"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall",
+        "hash": "c29dcbb6594f4cf8b49b872071adb37cb51a93de"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D004": {
@@ -64,7 +101,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

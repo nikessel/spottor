@@ -29,6 +29,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the parent links of requirements form a cycle, THEN spottor SHALL report an error that names each item of the cycle.",
@@ -47,6 +60,26 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/checks.rs::parent_cycles",
+        "hash": "43a451984654b36310708f3748a6c77af1e5674d"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item",
+        "hash": "595c193a77d50ad05d094c7f888773ddd27a91fa"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_chain_of_parents_is_no_cycle",
+        "hash": "6cc0527948ef1a6fd574cfb0f751cb1e790ed5ee"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "MODEL-D006": {
@@ -61,7 +94,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

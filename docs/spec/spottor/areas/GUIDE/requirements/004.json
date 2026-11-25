@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the help of each command that writes with the rules for what it writes.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/guide/help.rs::with_rules",
+        "hash": "ff04a6826761c998afbe72609fb8198af44b8949"
+      },
+      {
+        "selector": "src/guide/help.rs::help_of",
+        "hash": "12a8061e9b028a4696eaec07fc84055dbb2fc0dd"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules",
+        "hash": "3e38584fb13a08928423ec4a09a9465a3686855c"
+      },
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement",
+        "hash": "b4c572671db5ff02b31dd6d6de12bf6ac700561a"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "GUIDE-D003": {
@@ -59,7 +96,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL list the decisions that an agent took for a human, the least sure first.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/auto/stats.rs::on_behalf",
+        "hash": "5ba949d44bf28fda581e94275b8b404d874ceedc"
+      },
+      {
+        "selector": "src/cli/commands/stats.rs::run",
+        "hash": "3622b479bf306edd66e4c9a5b938bbaa35da03b8"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first",
+        "hash": "c417efbf36b1ff30707f0045d58038c2dd256cde"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D011": {
@@ -59,7 +91,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

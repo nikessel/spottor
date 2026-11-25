@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.",
@@ -49,6 +62,48 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/anchor/govern.rs::check",
+        "hash": "c9879c48135d8a8ac031a45b13cbb9864b1eccf1"
+      },
+      {
+        "selector": "src/anchor/govern.rs::scan",
+        "hash": "7146dc321631715e3aaa4b0fb810abc51d56e286"
+      },
+      {
+        "selector": "src/anchor/govern.rs::<GovernSection>::from_config",
+        "hash": "a0acd7cf9d4041a4fd66129d1993bd7d9bc84aa7"
+      },
+      {
+        "selector": "src/anchor/govern.rs::pattern_matches",
+        "hash": "4b4f08c16dfaa71821817513e363f77be4fd15d8"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning",
+        "hash": "7f0ee9a90ea2c4af1dec4cfdfe53d542ce01e2cc"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_exclusion_without_a_reason_is_an_error",
+        "hash": "0072859e01e36a7c82ca4cf613b06f46e2048209"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error",
+        "hash": "16da218d40d7e07b1ce096a718e5eb063a9a4a10"
+      },
+      {
+        "class": "test",
+        "selector": "src/anchor/govern.rs::tests::patterns_match_paths_and_globs",
+        "hash": "7cd9c1b76f76c18e021c5c22e271c41962c08a37"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "ANCHOR-D006": {
@@ -61,7 +116,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

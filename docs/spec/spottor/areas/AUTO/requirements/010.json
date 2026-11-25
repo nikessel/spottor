@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL total the items of each mode with the share that changed later.",
@@ -49,6 +62,26 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/auto/stats.rs::costs",
+        "hash": "c61c98d7a093c51f1707d9d274931ad4b2789de7"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto.rs::the_cost_report_totals_items_per_mode_with_the_share_changed",
+        "hash": "c1cab0d70ebf80abdbad57a0ec12763a0e83b008"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::the_reports_list_on_behalf_decisions_modes_and_active_time",
+        "hash": "f49103cadaca5006a96ac372f8045f944221bc92"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D013": {
@@ -60,7 +93,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

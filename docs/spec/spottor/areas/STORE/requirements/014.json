@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/setup.rs::<FormatVersion>::compatibility",
+        "hash": "a305a27dee6000d4255ef799fb2943de787346ef"
+      },
+      {
+        "selector": "src/store/load.rs::load",
+        "hash": "a832c070b1cfa705f210550aa5c002dda1222cc6"
+      },
+      {
+        "selector": "src/write/mod.rs::TxError::NewerFormat",
+        "hash": "280a1da10627203130f7be46a066caa8db78581b"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields",
+        "hash": "696db385510097b7230e2df3d716f5bb41b848f9"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written",
+        "hash": "e32a03e45744fdbe021ffd9e20359a39dbae5792"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "STORE-D003": {
@@ -60,7 +101,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

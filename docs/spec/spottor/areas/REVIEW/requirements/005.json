@@ -32,6 +32,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a chain of events does not end in a backstop, THEN spottor SHALL report it at the level that the configuration sets.",
@@ -50,6 +63,35 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/review/points.rs::<Clock<'a>>::ending",
+        "hash": "cdba168439fad51d96112e7575d4a6fb0522dda9"
+      },
+      {
+        "selector": "src/review/checks.rs::chains_end_in_backstops",
+        "hash": "45ed7058556ee48b6888f5fe5790bb800f35699f"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_chain_without_a_backstop_is_reported",
+        "hash": "f9f280d0959aa9e174b6b1dd2f1db08e2cd59e2a"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_cycle_of_events_is_reported_through_each_event",
+        "hash": "eb38b8787a5d31ef4a9459caedf2939f150abed7"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on",
+        "hash": "98f72fa043041c0b9f9b1d9b9198439e72ed0ebf"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D003": {
@@ -62,7 +104,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a decision has no rejected option, THEN spottor SHALL report a warning.",
@@ -49,12 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/checks.rs::decisions_reject_something",
+        "hash": "1ba5c598cc4f81264296bc8ef09743f99c503375"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_decision_without_a_rejected_option_is_a_warning",
+        "hash": "3adb0cb9771e49965df60f849d08170beddc60b8"
+      }
+    ]
+  },
   "cites": {
     "terms": {
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

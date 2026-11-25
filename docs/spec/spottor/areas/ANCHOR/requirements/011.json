@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF no item governs a given file, THEN spottor SHALL list the items that govern the files beside it.",
@@ -49,6 +62,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/anchor/which.rs::which",
+        "hash": "213efbd46b17e69945e44c3cf5587cdb52e5f7c9"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs",
+        "hash": "bd9e57128f8a192d446884cac8fb9c32f75f24bc"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "ANCHOR-D008": {
@@ -60,7 +88,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

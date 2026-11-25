@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE a check names a base commit, spottor SHALL report only the errors that are new against the base commit.",
@@ -49,6 +62,38 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/check.rs::run",
+        "hash": "c39a0bcf62acf2d882b6ce9f86e95b93791548b9"
+      },
+      {
+        "selector": "src/cli/commands/check.rs::known_at",
+        "hash": "ffa0c58f1ddb058c51f1840fe482572281ff4617"
+      },
+      {
+        "selector": "src/cli/git.rs::<Git>::spec_at",
+        "hash": "9da08fb5e72e2a2c64aa3221e6992e19fee9eb76"
+      },
+      {
+        "selector": "src/cli/git.rs::<Git>::export",
+        "hash": "8d4f7b926556031a2cdeddd681ea1534603a7cdc"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new",
+        "hash": "9db9c01542383dc61a39d4f508b6a1c0a31f7e70"
+      },
+      {
+        "class": "test",
+        "selector": "src/cli/git.rs::tests::batch_output_splits_into_each_blob",
+        "hash": "84b8eb5da2bd263d77d8f99a16b424ec84ebdd91"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "CLI-D011": {
@@ -60,7 +105,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

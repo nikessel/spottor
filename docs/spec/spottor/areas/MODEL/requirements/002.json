@@ -29,6 +29,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a reason in each parent link of a requirement after the first.",
@@ -43,6 +56,25 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/link.rs::Parents",
+        "hash": "9d163d13266ed410a43c679d22eb4cd3a7672ad4"
+      },
+      {
+        "selector": "src/model/link.rs::parents_without_reason",
+        "hash": "33430426848b98044f4b8094fb974e9d2192b170"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/link.rs::Parents",
+        "hash": "9d163d13266ed410a43c679d22eb4cd3a7672ad4"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "MODEL-D007": {
@@ -54,7 +86,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

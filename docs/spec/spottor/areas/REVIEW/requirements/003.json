@@ -29,6 +29,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a review point in each grade.",
@@ -43,6 +56,25 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/grade.rs::Grade",
+        "hash": "897740cb1a8f443f2c75d110a201f4ef867bc6c2"
+      },
+      {
+        "selector": "src/review/due.rs::causes",
+        "hash": "dc09fd82292c577a0b858d2937b219924385d414"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/grade.rs::Grade",
+        "hash": "897740cb1a8f443f2c75d110a201f4ef867bc6c2"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "REVIEW-D005": {
@@ -55,7 +87,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

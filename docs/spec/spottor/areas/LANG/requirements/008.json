@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a text uses a deprecated term, THEN spottor SHALL report a warning that names its replacement.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::entry",
+        "hash": "1f1b139b739592812fd45273d2896f126cb15172"
+      },
+      {
+        "selector": "src/lang/lexicon.rs::<TermRef<'_>>::replacement",
+        "hash": "af54ac75f545a3977de1cb982c29ea3babbd1018"
+      },
+      {
+        "selector": "src/cli/commands/term.rs::run",
+        "hash": "c05f291dbeb8ad75681db9ef535610b849a0d6ff"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement",
+        "hash": "e7a7995dccbeb5704cd2eea3d9446d5b792f6f60"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement",
+        "hash": "8c374cfa728b2a8c903485257752ee9420490bf7"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "LANG-D002": {
@@ -60,7 +101,5 @@
       "term": "e3e5054085b0"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

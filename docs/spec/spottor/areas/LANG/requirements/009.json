@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a term gets a new definition, spottor SHALL make each item that uses it due for review.",
@@ -49,6 +62,47 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lang/terms.rs::record_terms",
+        "hash": "5a67da7d7010ed77e261ea1ae76040d8d27c1f27"
+      },
+      {
+        "selector": "src/lang/terms.rs::stale_terms",
+        "hash": "05b29a9ca643c9dba4ddb394c16fcc5f5e5d9ff4"
+      },
+      {
+        "selector": "src/lang/check.rs::term_records",
+        "hash": "621f7b48d2dc1096610363a86290daaf40fe313e"
+      },
+      {
+        "selector": "src/write/mod.rs::<Transaction<'a,Opened>>::apply",
+        "hash": "0ecc573c8582fc0bd86c64b47656d2015ef0d1ed"
+      },
+      {
+        "selector": "src/review/due.rs::current",
+        "hash": "58e0d9e34a8665d870cd9c24767366defb5dd27f"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due",
+        "hash": "b43550b15c863613be9616b779e2172e5f85584d"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due",
+        "hash": "238426e29cb7f616659fcd3da0891468839f398c"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_changed_term_makes_each_item_using_it_due",
+        "hash": "77c4f0d20c36d8d0531fe7a40617b5c5842882cc"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "LANG-D008": {
@@ -62,7 +116,5 @@
       "term": "e3e5054085b0"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

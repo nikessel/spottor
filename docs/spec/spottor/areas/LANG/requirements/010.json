@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF an item uses a term that only another area defines, THEN spottor SHALL report an error.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lang/lexicon.rs::Lexicon::elsewhere",
+        "hash": "0e328983ecf85da7f55ba45cd235704335d3f3e6"
+      },
+      {
+        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",
+        "hash": "2d09f526472d812fe344c56ae2409b274810fccb"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_term_only_another_area_defines_is_an_error",
+        "hash": "08a230ed598b035536f4f130e78e2146c9c34d0f"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "LANG-D001": {
@@ -60,7 +92,5 @@
       "term": "e3e5054085b0"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

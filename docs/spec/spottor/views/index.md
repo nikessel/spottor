@@ -1,0 +1,233 @@
+# spottor: index
+
+<!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
+
+## Needs attention
+
+### Decisions taken on behalf of a human, least sure first
+
+| decision | for | grade | why |
+|---|---|---|---|
+| [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D007](areas/AUTO.md#auto-d007) The rungs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D003](areas/CLI.md#cli-d003) About twenty commands | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D009](areas/LANG.md#lang-d009) English only | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D012](areas/REVIEW.md#review-d012) One review command | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D005](areas/STORE.md#store-d005) The layout of a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D008](areas/CLI.md#cli-d008) Exit codes | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D010](areas/CLI.md#cli-d010) Move and renumber | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D017](areas/CLI.md#cli-d017) One crate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D006](areas/LANG.md#lang-d006) One act for each response | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D004](areas/VIEW.md#view-d004) The views | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
+| [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
+
+### Coming back, earliest first
+
+Each review point and deferral of an item in force. `spottor show ID` says whether it is due today.
+
+| when | what | item |
+|---|---|---|
+| 2026-12-25 | grade comes back | [MODEL-A001](areas/MODEL.md#model-a001) Only the author uses spottor |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) The rungs |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D003](areas/CLI.md#cli-d003) About twenty commands |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D008](areas/CLI.md#cli-d008) Exit codes |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D010](areas/CLI.md#cli-d010) Move and renumber |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D016](areas/CLI.md#cli-d016) One gate at a time |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D017](areas/CLI.md#cli-d017) One crate |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold |
+| 2027-01-25 | grade comes back | [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems |
+| 2027-01-25 | grade comes back | [EV-002](needs.md#ev-002) Briefing 1b: the subject of a requirement |
+| 2027-01-25 | grade comes back | [EV-003](needs.md#ev-003) Briefing 2: the item model |
+| 2027-01-25 | grade comes back | [EV-004](needs.md#ev-004) Research: one parent or several |
+| 2027-01-25 | grade comes back | [EV-005](needs.md#ev-005) Research: measuring time, focus and churn |
+| 2027-01-25 | grade comes back | [EV-006](needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D006](areas/LANG.md#lang-d006) One act for each response |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D009](areas/LANG.md#lang-d009) English only |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-001](needs.md#need-001) A developer can explain the product and defend it |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-002](needs.md#need-002) The human decides how far the agent goes |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-004](needs.md#need-004) Care matches what is at stake |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-005](needs.md#need-005) The human keeps knowing what was built |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-006](needs.md#need-006) Decisions come before the content that carries them out |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-007](needs.md#need-007) A reader can tell built from planned |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-008](needs.md#need-008) A reader knows how far to trust each item |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-011](needs.md#need-011) A builder adds nothing unwanted |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-012](needs.md#need-012) The spec and the content it governs stay in step |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-014](needs.md#need-014) Whoever changes content finds the spec about it |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-015](needs.md#need-015) Any content can be specified, not only code |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-016](needs.md#need-016) Items are written right the first time |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-017](needs.md#need-017) Each statement reads one way |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-018](needs.md#need-018) A citation stays correct |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-019](needs.md#need-019) The spec holds what matters now, without losing what came before |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-020](needs.md#need-020) A check never passes on a misread file |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-021](needs.md#need-021) A spec is usable without the tool |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-022](needs.md#need-022) It fits any repository's layout |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-025](needs.md#need-025) It is fast enough to run on every edit |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-026](needs.md#need-026) It stays fast on a very large repository |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-027](needs.md#need-027) It does not flood its caller |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-028](needs.md#need-028) Existing content can be specified |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-029](needs.md#need-029) A person reads the whole spec |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-030](needs.md#need-030) A run cut short never breaks a spec |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-031](needs.md#need-031) Time is measured, not estimated |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D012](areas/REVIEW.md#review-d012) One review command |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate |
+| 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) The layout of a spec |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D002](areas/VIEW.md#view-d002) Markdown only |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D003](areas/VIEW.md#view-d003) The views are committed |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) The views |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget |
+| 2027-05-24 | review deferred: The non-goal is checked again every six months, as toulmin 0.6.0 recorded. | [WONT-001](needs.md#wont-001) No compatibility on disk before the first release |
+| 2027-05-24 | review deferred: The non-goal is checked again every six months, as toulmin 0.6.0 recorded. | [WONT-002](needs.md#wont-002) No network access |
+
+### Open questions
+
+- [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
+- [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
+
+## Counts
+
+| kind | proposed | active | later | retired | total |
+|---|---|---|---|---|---|
+| need | 0 | 31 | 0 | 0 | 31 |
+| non-goal | 0 | 2 | 0 | 0 | 2 |
+| group | 0 | 2 | 0 | 0 | 2 |
+| dimension | 0 | 3 | 0 | 0 | 3 |
+| report | 0 | 6 | 0 | 0 | 6 |
+| requirement | 0 | 138 | 0 | 0 | 138 |
+| decision | 0 | 117 | 0 | 0 | 117 |
+| question | 2 | 0 | 0 | 0 | 2 |
+| assumption | 0 | 1 | 0 | 0 | 1 |
+| spike | 0 | 0 | 0 | 0 | 0 |
+| term | | | | | 76 |
+
+## Areas
+
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 15, decisions: 9)
+- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 19, decisions: 14)
+- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 18, decisions: 18)
+- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 5, decisions: 5)
+- [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
+- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 16, decisions: 22)
+- [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 7)
+- [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 17, decisions: 18)
+- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 14, decisions: 9)
+- [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 9, decisions: 6)
+
+## Views
+
+- [Needs, groups, non-goals and dimensions](needs.md)
+- [Decisions](decisions.md)
+- [Dictionary](dictionary.md)
+- [Trace table](trace.md)

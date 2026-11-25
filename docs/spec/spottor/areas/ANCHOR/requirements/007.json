@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.",
@@ -49,6 +62,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/anchor.rs::fix_moved",
+        "hash": "f0a0574ef8a03ad9d0ccb808acaae33726512d64"
+      },
+      {
+        "selector": "src/cli/commands/check.rs::run",
+        "hash": "c39a0bcf62acf2d882b6ce9f86e95b93791548b9"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place",
+        "hash": "be4bdc7e698c92679e5b6d4032a3cca2f669bc18"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved",
+        "hash": "381fa9109e860a3ac2454dc4cb4a0e0f7b881ad7"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "ANCHOR-D003": {
@@ -61,7 +98,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

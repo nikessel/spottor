@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a human toggles activity on, spottor SHALL start a period in the activity log.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/auto/activity.rs::toggle_on",
+        "hash": "512b648c31cdd0f0140b171f8d539ab4dca43da4"
+      },
+      {
+        "selector": "src/auto/activity.rs::toggle_off",
+        "hash": "639a9b76ece6e925663bb1021009b90ac36ece18"
+      },
+      {
+        "selector": "src/cli/commands/active.rs::run",
+        "hash": "952cc2ef0e5c8f37e74a2e2bcba15fc63b6473dc"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::toggling_on_starts_a_period_and_off_ends_it",
+        "hash": "6e87b8215682e2880008a4de2f042bd69b03af7e"
+      },
+      {
+        "class": "test",
+        "selector": "src/auto/activity.rs::tests::toggling_on_while_active_resets_the_timeout",
+        "hash": "5b69097e247167176db5b9e9703cd185f972442f"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D001": {
@@ -61,7 +102,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

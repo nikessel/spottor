@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an agent writes for a human, spottor SHALL record that human in the write.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/env.rs::<Env>::writer",
+        "hash": "515261cc7120a2fb849709edcd9038b3fea80e1a"
+      },
+      {
+        "selector": "src/model/history.rs::Author::Agent",
+        "hash": "0b028a255b2cc2e42df640deead81fd02f438ce9"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::an_agent_write_records_the_human_it_wrote_for",
+        "hash": "26a86b48909194c170ca446c67b9412f3ebbfa27"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D008": {
@@ -59,7 +91,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }
