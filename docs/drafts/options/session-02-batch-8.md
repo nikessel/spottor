@@ -5,6 +5,9 @@ ones, and switching context to them is costly. Guiding the agent to save them fo
 "how much later". This is session 4 (due) and session 11 (output) ground, asked now since it came
 up (F44). nikessel answers first (F25).
 
+**Deferred (2026-11-25):** nikessel deferred Q1 to Q3 unanswered, with no research, until it is a
+real problem; review on 2027-01-25 (F44).
+
 ## Check-in on the item model (2026-11-25)
 
 nikessel answered five questions from memory.

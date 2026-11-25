@@ -1059,6 +1059,10 @@ them for later leaves "how much later" open.
 **What the old tool has today:** a due finding holds back no write, but the gate is strict and
 fails on any due item in the spec, whatever area the change touches.
 
-**Status:** open; asked in `options/session-02-batch-8.md`; belongs to session 4 (due) and
-session 11 (output).
+**Status:** deferred (nikessel, 2026-11-25): an open question, whether to build anything for it
+at all. No research and no investigation; wait until it is a real problem, or until the churn
+itself is the reminder. **Review on 2027-01-25.** The batch 8 options stay unanswered until then.
+0.6.0 could not hold this as a spec item: a question needs an area (this spec has none yet) and
+carries no review date, so the date lives here and in the agent's memory, which is the kind of gap
+F40 is about.
 
