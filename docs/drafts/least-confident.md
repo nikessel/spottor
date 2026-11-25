@@ -48,6 +48,11 @@ every one names its draft (SG-...) in its context.
   STORE-R014 (a newer format with the same first number is read, NEED-024), VIEW-R009 (one second
   on a repository of ten thousand files, NEED-026), CLI-R018 (existing content can be anchored,
   NEED-028).
+- **What a non-goal's guard is** (MODEL-R016 used the word without defining it; the lead ruled it
+  while building): a guard is a sentence naming something a builder would likely add unasked that
+  the non-goal blocks. A non-goal holds a list `guards`; toulmin 0.6.0's `inference` field becomes
+  its first entry, and `new wont` takes `--guard`, repeatable. An empty list is a warning, not an
+  error, so a non-goal can be written before its guards are known.
 - **Read-only storage requirements answer the crash and contention dimensions as `holds`**
   (STORE-R004, R005, R007, R008, R009): a run that only reads loses nothing when cut short, and
   sees a whole file because every write renames. This cleared C26 honestly but adds tests.

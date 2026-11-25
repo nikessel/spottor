@@ -2,7 +2,7 @@
   "title": "A claim that no content can show false comes back for review",
   "status": "active",
   "horizon": "now",
-  "statement": "The tool SHALL bring back for review each claim that no content can show false, at a point that an author sets.",
+  "statement": "The tool SHALL bring back for review each claim that no content is able to show false, at a point that an author sets.",
   "rationale": [
     "This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through events and time. Content is checked wherever it can be, since it gives feedback at once.",
     "The point is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force. Only where no event can, it is a time.",
