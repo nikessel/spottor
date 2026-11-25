@@ -92,3 +92,6 @@ lot over time. The agent is to weigh both.
 **On the words (nikessel, 2026-11-25):** the words of both areas are spec words until one needs a
 second definition; an area holds a word only where it is ambiguous (F38). So the split into
 `MODEL` and `REVIEW` rests on types against logic and on the code, not on vocabulary.
+
+**Agreed (2026-11-25):** two areas, `MODEL` (Item model) and `REVIEW` (Review), `REVIEW` depending
+on `MODEL`, as in the revised table. Their autonomy is asked next (Q3).
