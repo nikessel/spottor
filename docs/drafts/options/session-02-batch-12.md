@@ -91,4 +91,5 @@ autonomous part; F47 needs the mode on it to tell them apart later.
 
 ## Answers
 
-(pending)
+(pending) Folded into the suggested spec on 2026-11-25: Q1 to Q6 are SG-GRND-07 to SG-GRND-12
+in `../suggested/04-grounds-review.md`.
