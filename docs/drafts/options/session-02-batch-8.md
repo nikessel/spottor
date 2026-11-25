@@ -65,3 +65,15 @@ rules out; the grace period is the backstop. A blocks focused work on unrelated 
 
 **Recommendation:** C. The change knows the areas without being told, and a flag covers work not
 yet written (starting on an area) or a review session over several.
+
+## Check-in question 3, second try (2026-11-25)
+
+- **Scenario 2:** now right: "none" says nothing about how likely R1 is; it says the probability
+  is unknown. Going from "likely" to none takes back a claim D2 may have leaned on, so D2 is
+  reviewed to see whether that changes it.
+- **Scenario 3:** right that D2 must come back when it rejected an option for lack of confidence
+  and R1 then grows surer. Recall was loose on the mechanism: there is no rule that a rise from
+  medium or below brings items back. The author makes D2 wait on the event "R1's grade reaches a
+  level"; spottor enforces that an item on weak grounds either waits on such a rise or records why
+  not (batch 7 Q6); and the backstop is R1's own review point (Q7), not a review of D2.
+
