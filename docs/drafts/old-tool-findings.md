@@ -1073,3 +1073,53 @@ itself is the reminder. **Review on 2027-01-25.** The batch 8 options stay unans
 carries no review date, so the date lives here and in the agent's memory, which is the kind of gap
 F40 is about.
 
+
+## F45. Autonomy is tracked against what it later costs
+
+**Raised by:** nikessel, 2026-11-25, with the change of plan after session 2 (below).
+
+**Wanted:** an honest record of how much of each item and each piece of code the agent decided,
+so that, over time, one can compare the levels of autonomy by what they cost later: how much of
+what was written at a higher level had to be revised or deleted, against what was written with
+more human oversight. This project is the first test: its first sessions had close human
+oversight, and the rest is written autonomously and reviewed after.
+
+**What the old tool has today:** a mode is declared on requirements only, not on needs,
+decisions, questions or assumptions (F1). `causes` totals retirements by cause, but nothing ties
+a retirement or a revision to the mode the item was written at, and git history holds the
+revisions without saying why.
+
+**Status:** open; for the automation topic (session 8, provenance and modes), which nikessel leads
+before the rest is written autonomously.
+
+## F46. Time is measured by the tool, not estimated
+
+**Raised by:** nikessel, 2026-11-25, after asking how long the spec would take.
+
+**Wanted:** spottor measures how long work takes from what is logged, so that an estimate is
+judged by neither the human nor the agent but computed from the record. Examples: how long a need
+takes to settle, how long a requirement takes to implement on average, and whether a requirement
+should be split. Working days are a poor measure: the human runs several sessions at once and is
+not always focused on one, so some measure of focus is wanted as well.
+
+**What the old tool has today:** nothing. The only times are status dates and review dates; git
+holds commit times.
+
+**Status:** open; research started (`evidence/research-02-time.md`). nikessel wants it to be a
+large part of the human-led day.
+
+## Change of plan (2026-11-25)
+
+nikessel, after session 2's answers and the area agreement: the spec takes too long at this rate
+(about 18 active hours for sessions 0 to 2, and an estimated two weeks more), and the tool is
+needed for other projects.
+
+- About one more day led by nikessel, on deferral and automation (F40, F45), with time tracking
+  (F46).
+- Then the agent writes the rest of the spec alone, research and spikes included, inferring what
+  nikessel would have decided, in a structure based on how sessions 1 and 2 ran. All of it is
+  marked as written autonomously.
+- nikessel reviews the spec after, for anything that stands out.
+- The code is then written autonomously and marked so. Review dates are set so the spec and code
+  come back for review.
+- Everything is recorded honestly, so that the cost of autonomy can be compared later (F45).
