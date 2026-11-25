@@ -5,6 +5,7 @@
 | kind | pending | live | retired |
 |---|---|---|---|
 | need | 2 | 28 | 0 |
+| requirement | 12 | 0 | 0 |
 | decision | 28 | 0 | 0 |
 | question | 2 | 0 | 0 |
 | assumption | 0 | 1 | 0 |

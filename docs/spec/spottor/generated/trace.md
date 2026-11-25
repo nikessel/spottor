@@ -4,3 +4,15 @@
 
 | requirement | standing | level | enforcers | stale links |
 |---|---|---|---|---|
+| [MODEL-R001](areas/MODEL.md#model-r001) | pending | system | test (planned) |  |
+| [MODEL-R002](areas/MODEL.md#model-r002) | pending | system | construction (planned) |  |
+| [MODEL-R003](areas/MODEL.md#model-r003) | pending | system | test (planned) |  |
+| [MODEL-R004](areas/MODEL.md#model-r004) | pending | system | test (planned) |  |
+| [MODEL-R005](areas/MODEL.md#model-r005) | pending | system | test (planned) |  |
+| [MODEL-R006](areas/MODEL.md#model-r006) | pending | system | construction (planned) |  |
+| [REVIEW-R001](areas/REVIEW.md#review-r001) | pending | system | test (planned) |  |
+| [REVIEW-R002](areas/REVIEW.md#review-r002) | pending | system | test (planned) |  |
+| [REVIEW-R003](areas/REVIEW.md#review-r003) | pending | system | construction (planned) |  |
+| [REVIEW-R004](areas/REVIEW.md#review-r004) | pending | system | construction (planned) |  |
+| [REVIEW-R005](areas/REVIEW.md#review-r005) | pending | system | test (planned) |  |
+| [REVIEW-R006](areas/REVIEW.md#review-r006) | pending | system | test (planned) |  |

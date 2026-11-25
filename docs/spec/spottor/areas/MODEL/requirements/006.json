@@ -1,0 +1,42 @@
+{
+  "title": "A grade on each link from a need to a group",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-008",
+        "revision": "50041340fae2"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "The tool SHALL hold a grade in each link from a need to a user group.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D015": "4841a61477f4"
+  },
+  "terms": {
+    "grade": "9cfa0d074d0b",
+    "need": "e2a93fdc38a7",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

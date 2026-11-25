@@ -1,0 +1,44 @@
+{
+  "title": "Every deferral comes back",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-019",
+        "revision": "e1e6832a65d7"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "The tool SHALL hold in each deferral the point that brings its item back.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D001": "b14b197fdc87"
+  },
+  "terms": {
+    "deferral": "a29c13d44008",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  },
+  "rationale": [
+    "The point is a date or an event, and a chain of events ends in a backstop."
+  ]
+}

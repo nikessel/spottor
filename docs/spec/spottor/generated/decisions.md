@@ -75,6 +75,7 @@ Ruled by nikessel in session 2, batch 1, round 1.
 
 - standing: pending, lock-in costly
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md), [research-02-parents.md](../evidence/research-02-parents.md)
+- rested on by: [MODEL-R003](areas/MODEL.md#model-r003)
 
 Chosen, `several`: Several parents, in a graph with no cycle. Because: The standards now say one or more, every tool in the report allows it, and a reason and a review meet the costs.
 
@@ -88,6 +89,7 @@ Ruled by nikessel in session 2, batch 1, round 4, on the research report. Covera
 
 - standing: pending, lock-in costly
 - grounds: evidence: [research-02-parents.md](../evidence/research-02-parents.md)
+- rested on by: [MODEL-R002](areas/MODEL.md#model-r002)
 
 Chosen, `typed`: A reason required by the type of each later link. Because: An extra parent without a reason is then impossible to write.
 
@@ -155,6 +157,7 @@ Ruled by nikessel in session 2, batches 4 and 5. That the IPCC measures model th
 
 - standing: pending, lock-in costly
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [MODEL-R001](areas/MODEL.md#model-r001)
 
 Chosen, `high`: The line is high confidence, as the IPCC draws it. Because: The IPCC gives a likelihood only where the evidence allows one, and the type then has no value for one below that line.
 
@@ -194,6 +197,7 @@ Ruled by nikessel in session 2, batch 7.
 
 - standing: pending, lock-in costly
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [MODEL-R006](areas/MODEL.md#model-r006)
 
 Chosen, `link-grade`: Grade each link from a need to a group. Because: One need can be sure for one group and not for another, which one grade on the need is unable to hold.
 
@@ -222,6 +226,7 @@ Ruled by nikessel in session 2, batch 3. A spike goes where the question it answ
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [MODEL-R004](areas/MODEL.md#model-r004)
 
 Chosen, `refuse`: Refuse the first requirement until an area exists. Because: A spec starts with work for the whole spec, and before the needs are known it is hard to tell what an area is.
 
@@ -235,6 +240,7 @@ Ruled by nikessel in session 2, batch 4.
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [MODEL-R005](areas/MODEL.md#model-r005)
 
 Chosen, `declared`: Check every link against the areas an area can depend on. Because: The dependencies of an area are then what its links show.
 
@@ -289,6 +295,7 @@ Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be 
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [REVIEW-R004](areas/REVIEW.md#review-r004)
 
 Chosen, `most`: Defer most things, never without a way back. Because: Not all work can be done at once, and nothing deferred is to be forgotten.
 
@@ -315,6 +322,7 @@ Ruled by nikessel in session 2, batch 6. Which events exist is for the topic of 
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [REVIEW-R005](areas/REVIEW.md#review-r005)
 
 Chosen, `backstop`: Every chain ends at a date. Because: A deferral that waits on a report that nobody has to write then sits there for good.
 
@@ -328,6 +336,7 @@ Ruled by nikessel in session 2, batches 5 and 6. A backstop is a deadline or a r
 
 - standing: pending, lock-in costly
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [REVIEW-R001](areas/REVIEW.md#review-r001), [REVIEW-R002](areas/REVIEW.md#review-r002)
 
 Chosen, `either-falls`: A change, or a fall in either measure. Because: A few false alarms cost less than one review that is missed.
 
@@ -343,6 +352,7 @@ Ruled by nikessel in session 2, batch 7. A grade falls when the confidence falls
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [REVIEW-R003](areas/REVIEW.md#review-r003)
 
 Chosen, `every`: A backstop for every grade. Because: A sure report grows old too, and a review also asks whether an item is still of use, which keeps the spec small.
 
@@ -356,6 +366,7 @@ Ruled by nikessel in session 2, batch 7.
 
 - standing: pending, lock-in cheap
 - grounds: evidence: [briefing-02-item-model.md](../evidence/briefing-02-item-model.md)
+- rested on by: [REVIEW-R006](areas/REVIEW.md#review-r006)
 
 Chosen, `enforced`: Enforce it, with its reach and its weight set in the configuration. Because: An option rejected for lack of confidence can win once the grounds grow more sure.
 

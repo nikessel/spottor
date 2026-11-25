@@ -1,0 +1,47 @@
+{
+  "title": "A fallen grade is due",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-008",
+        "revision": "50041340fae2"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "WHEN the grade of an item falls, the tool SHALL make each item that cites it due for review.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "Grades change in spec files between runs, which the compiler cannot see."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D004": "b41abc78c3d1"
+  },
+  "terms": {
+    "cite": "7c251bce7fe2",
+    "due": "baf744e4af19",
+    "grade": "9cfa0d074d0b",
+    "review": "e8730de9493a",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  },
+  "rationale": [
+    "A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at."
+  ]
+}

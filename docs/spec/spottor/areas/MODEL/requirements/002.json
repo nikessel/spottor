@@ -1,0 +1,42 @@
+{
+  "title": "A reason on each later parent",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-001",
+        "revision": "1513068177d4"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "The tool SHALL hold a reason in each parent link of a requirement after the first.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D007": "24d6c62e9ee5"
+  },
+  "terms": {
+    "parent": "34ad860c3dda",
+    "requirement": "8764ccbb6c2b",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

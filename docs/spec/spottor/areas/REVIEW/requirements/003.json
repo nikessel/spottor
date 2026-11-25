@@ -1,0 +1,42 @@
+{
+  "title": "Every grade comes back",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-010",
+        "revision": "c346b1942e56"
+      }
+    }
+  },
+  "lock_in": "costly",
+  "statement": "The tool SHALL hold a review point in each grade.",
+  "enforced_by": [
+    {
+      "construction": {
+        "by": "compiler"
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D005": "0411fc17feca"
+  },
+  "terms": {
+    "grade": "9cfa0d074d0b",
+    "review": "e8730de9493a",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

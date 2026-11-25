@@ -9,6 +9,7 @@
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [MODEL-R002](areas/MODEL.md#model-r002)
 
 For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through.
 
@@ -67,6 +68,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [MODEL-R001](areas/MODEL.md#model-r001), [MODEL-R006](areas/MODEL.md#model-r006), [REVIEW-R002](areas/REVIEW.md#review-r002)
 
 ## <a id="need-009"></a> NEED-009: A commitment is never on unstated weak grounds
 
@@ -75,6 +77,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [REVIEW-R006](areas/REVIEW.md#review-r006)
 
 ## <a id="need-010"></a> NEED-010: A claim that no content can show false comes back for review
 
@@ -83,6 +86,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [REVIEW-R003](areas/REVIEW.md#review-r003), [REVIEW-R005](areas/REVIEW.md#review-r005)
 
 This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through events and time. Content is checked wherever it can be, since it gives feedback at once.
 
@@ -149,6 +153,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [MODEL-R003](areas/MODEL.md#model-r003), [MODEL-R004](areas/MODEL.md#model-r004), [MODEL-R005](areas/MODEL.md#model-r005)
 
 ## <a id="need-017"></a> NEED-017: Each statement reads one way
 
@@ -165,6 +170,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [REVIEW-R001](areas/REVIEW.md#review-r001)
 
 ## <a id="need-019"></a> NEED-019: The spec holds what matters now, without losing what came before
 
@@ -173,6 +179,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 - standing: live
 - horizon: now
 - grounds: none
+- refined by: [REVIEW-R004](areas/REVIEW.md#review-r004)
 
 ## <a id="need-020"></a> NEED-020: A check never passes on a misread file
 

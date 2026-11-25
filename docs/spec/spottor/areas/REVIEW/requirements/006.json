@@ -1,0 +1,45 @@
+{
+  "title": "Weak grounds wait or say why",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-009",
+        "revision": "dcc678bebf69"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF an item rests on weak grounds with no wait and no reason, THEN the tool SHALL report it at the level the configuration sets.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "Grounds grow weak in spec files between runs, which the compiler cannot see."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D006": "54674d76f6e1"
+  },
+  "terms": {
+    "grounds": "000d6249c84b",
+    "rest": "bbb38ce0b4fb",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  },
+  "rationale": [
+    "Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item."
+  ]
+}

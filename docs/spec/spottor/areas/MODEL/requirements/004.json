@@ -1,0 +1,43 @@
+{
+  "title": "No requirement before an area",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-016",
+        "revision": "fcd46c7bb94b"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a spec has no area, THEN the tool SHALL refuse a new requirement with a message that says how to add an area.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The spec files on disk decide whether an area exists, which the compiler cannot see."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D017": "b1f09032a011"
+  },
+  "terms": {
+    "area": "6c5a3c297682",
+    "requirement": "8764ccbb6c2b",
+    "spec": "5054a40a064c",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

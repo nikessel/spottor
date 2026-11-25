@@ -1,0 +1,42 @@
+{
+  "title": "No cycle of parents",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-016",
+        "revision": "fcd46c7bb94b"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF the parent links of requirements form a cycle, THEN the tool SHALL report an error that names each item of the cycle.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "A cycle is a property of the whole graph, which no type can rule out."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D006": "3855c3798dc9"
+  },
+  "terms": {
+    "parent": "34ad860c3dda",
+    "requirement": "8764ccbb6c2b",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  }
+}

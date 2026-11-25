@@ -1,0 +1,46 @@
+{
+  "title": "No likelihood below high confidence",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-008",
+        "revision": "50041340fae2"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a grade gives a likelihood at a confidence below high, THEN the tool SHALL report an error.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "The grade is read from a spec file at run time, where the compiler does not reach."
+      }
+    }
+  ],
+  "decisions": {
+    "MODEL-D012": "88a5c2d7250c"
+  },
+  "terms": {
+    "confidence": "890c90553b82",
+    "grade": "9cfa0d074d0b",
+    "likelihood": "6ecbf235c2a5",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  },
+  "rationale": [
+    "At high confidence or above, a likelihood is optional. Below it, the evidence allows none."
+  ]
+}

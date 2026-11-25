@@ -1,0 +1,45 @@
+{
+  "title": "Every chain ends in a backstop",
+  "status": {
+    "proposed": {
+      "since": "2026-11-25",
+      "next": "2026-12-23"
+    }
+  },
+  "level": {
+    "system": {
+      "refines": {
+        "parent": "NEED-010",
+        "revision": "c346b1942e56"
+      }
+    }
+  },
+  "lock_in": "cheap",
+  "statement": "IF a chain of events does not end in a backstop, THEN the tool SHALL report it at the level that the configuration sets.",
+  "enforced_by": [
+    {
+      "test": {
+        "why_not_construction": "A chain is a property of the events of the whole spec, which no type can rule out."
+      }
+    }
+  ],
+  "decisions": {
+    "REVIEW-D003": "d079013574d4"
+  },
+  "terms": {
+    "backstop": "1400b2350990",
+    "event": "fdecad064235",
+    "tool": "45a1e872c953"
+  },
+  "spec_mode": {
+    "options": "human_first"
+  },
+  "code_mode": {
+    "unknown": {
+      "reason": "not built yet"
+    }
+  },
+  "rationale": [
+    "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
+  ]
+}

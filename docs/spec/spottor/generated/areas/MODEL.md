@@ -9,3 +9,79 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 - [WONT-001](../non-goals.md#wont-001) No compatibility on disk before the first release: The spec has no need for the tool to read spec files that an earlier build wrote, before the tool is first published.
 - [WONT-002](../non-goals.md#wont-002) No network access: The spec has no need for the tool to reach the network, for links, updates or anything else.
 
+## Requirements
+
+### <a id="model-r001"></a> MODEL-R001: No likelihood below high confidence
+
+**IF a grade gives a likelihood at a confidence below high, THEN the tool SHALL report an error.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-008](../needs.md#need-008)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (The grade is read from a spec file at run time, where the compiler does not reach.), planned
+- terms: [confidence](../dictionary.md#term-confidence) (spec), [grade](../dictionary.md#term-grade) (spec), [likelihood](../dictionary.md#term-likelihood) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D012](../decisions.md#model-d012)
+
+At high confidence or above, a likelihood is optional. Below it, the evidence allows none.
+
+### <a id="model-r002"></a> MODEL-R002: A reason on each later parent
+
+**The tool SHALL hold a reason in each parent link of a requirement after the first.**
+
+- standing: pending, system level, lock-in costly, ubiquitous
+- refines: [NEED-001](../needs.md#need-001)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [parent](../dictionary.md#term-parent) (core), [requirement](../dictionary.md#term-requirement) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D007](../decisions.md#model-d007)
+
+### <a id="model-r003"></a> MODEL-R003: No cycle of parents
+
+**IF the parent links of requirements form a cycle, THEN the tool SHALL report an error that names each item of the cycle.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-016](../needs.md#need-016)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (A cycle is a property of the whole graph, which no type can rule out.), planned
+- terms: [parent](../dictionary.md#term-parent) (core), [requirement](../dictionary.md#term-requirement) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D006](../decisions.md#model-d006)
+
+### <a id="model-r004"></a> MODEL-R004: No requirement before an area
+
+**IF a spec has no area, THEN the tool SHALL refuse a new requirement with a message that says how to add an area.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-016](../needs.md#need-016)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (The spec files on disk decide whether an area exists, which the compiler cannot see.), planned
+- terms: [area](../dictionary.md#term-area) (core), [requirement](../dictionary.md#term-requirement) (core), [spec](../dictionary.md#term-spec) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D017](../decisions.md#model-d017)
+
+### <a id="model-r005"></a> MODEL-R005: Citations follow the area dependencies
+
+**IF an item cites an item of an area that its own area does not depend on, THEN the tool SHALL report an error.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-016](../needs.md#need-016)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (The areas and their dependencies are data of a spec, which the compiler cannot see.), planned
+- terms: [area](../dictionary.md#term-area) (core), [cite](../dictionary.md#term-cite) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D018](../decisions.md#model-d018)
+
+### <a id="model-r006"></a> MODEL-R006: A grade on each link from a need to a group
+
+**The tool SHALL hold a grade in each link from a need to a user group.**
+
+- standing: pending, system level, lock-in costly, ubiquitous
+- refines: [NEED-008](../needs.md#need-008)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [grade](../dictionary.md#term-grade) (spec), [need](../dictionary.md#term-need) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [MODEL-D015](../decisions.md#model-d015)
+

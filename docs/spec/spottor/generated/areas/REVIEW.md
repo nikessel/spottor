@@ -11,3 +11,85 @@ May depend on: [MODEL](MODEL.md)
 - [WONT-001](../non-goals.md#wont-001) No compatibility on disk before the first release: The spec has no need for the tool to read spec files that an earlier build wrote, before the tool is first published.
 - [WONT-002](../non-goals.md#wont-002) No network access: The spec has no need for the tool to reach the network, for links, updates or anything else.
 
+## Requirements
+
+### <a id="review-r001"></a> REVIEW-R001: A changed citation is due
+
+**WHEN an item gets a new revision, the tool SHALL make each item that cites it due for review.**
+
+- standing: pending, system level, lock-in cheap, event-driven
+- refines: [NEED-018](../needs.md#need-018)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (Revisions change in spec files between runs, which the compiler cannot see.), planned
+- terms: [cite](../dictionary.md#term-cite) (core), [due](../dictionary.md#term-due) (core), [review](../dictionary.md#term-review) (core), [revision](../dictionary.md#term-revision) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D004](../decisions.md#review-d004)
+
+### <a id="review-r002"></a> REVIEW-R002: A fallen grade is due
+
+**WHEN the grade of an item falls, the tool SHALL make each item that cites it due for review.**
+
+- standing: pending, system level, lock-in cheap, event-driven
+- refines: [NEED-008](../needs.md#need-008)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (Grades change in spec files between runs, which the compiler cannot see.), planned
+- terms: [cite](../dictionary.md#term-cite) (core), [due](../dictionary.md#term-due) (core), [grade](../dictionary.md#term-grade) (spec), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D004](../decisions.md#review-d004)
+
+A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at.
+
+### <a id="review-r003"></a> REVIEW-R003: Every grade comes back
+
+**The tool SHALL hold a review point in each grade.**
+
+- standing: pending, system level, lock-in costly, ubiquitous
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [grade](../dictionary.md#term-grade) (spec), [review](../dictionary.md#term-review) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D005](../decisions.md#review-d005)
+
+### <a id="review-r004"></a> REVIEW-R004: Every deferral comes back
+
+**The tool SHALL hold in each deferral the point that brings its item back.**
+
+- standing: pending, system level, lock-in costly, ubiquitous
+- refines: [NEED-019](../needs.md#need-019)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: construction by compiler, planned
+- terms: [deferral](../dictionary.md#term-deferral) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D001](../decisions.md#review-d001)
+
+The point is a date or an event, and a chain of events ends in a backstop.
+
+### <a id="review-r005"></a> REVIEW-R005: Every chain ends in a backstop
+
+**IF a chain of events does not end in a backstop, THEN the tool SHALL report it at the level that the configuration sets.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-010](../needs.md#need-010)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (A chain is a property of the events of the whole spec, which no type can rule out.), planned
+- terms: [backstop](../dictionary.md#term-backstop) (spec), [event](../dictionary.md#term-event) (spec), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D003](../decisions.md#review-d003)
+
+A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it.
+
+### <a id="review-r006"></a> REVIEW-R006: Weak grounds wait or say why
+
+**IF an item rests on weak grounds with no wait and no reason, THEN the tool SHALL report it at the level the configuration sets.**
+
+- standing: pending, system level, lock-in cheap, unwanted
+- refines: [NEED-009](../needs.md#need-009)
+- declared: text mode options:human_first, risk low (area)
+- enforced by: test (Grounds grow weak in spec files between runs, which the compiler cannot see.), planned
+- terms: [grounds](../dictionary.md#term-grounds) (core), [rest](../dictionary.md#term-rest) (core), [tool](../dictionary.md#term-tool) (spec)
+- grounds: none
+- decisions: [REVIEW-D006](../decisions.md#review-d006)
+
+Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item.
+
