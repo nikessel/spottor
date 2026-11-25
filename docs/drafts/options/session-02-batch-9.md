@@ -94,4 +94,5 @@ second definition; an area holds a word only where it is ambiguous (F38). So the
 `MODEL` and `REVIEW` rests on types against logic and on the code, not on vocabulary.
 
 **Agreed (2026-11-25):** two areas, `MODEL` (Item model) and `REVIEW` (Review), `REVIEW` depending
-on `MODEL`, as in the revised table. Their autonomy is asked next (Q3).
+on `MODEL`, as in the revised table. Their autonomy (Q3) is asked in batch 10, with their risk and
+dimensions.
