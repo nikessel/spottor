@@ -11,6 +11,9 @@ pub struct CheckArgs {
     /// Fail on warnings too.
     #[arg(long)]
     pub deny_warnings: bool,
+    /// Record the new place of each anchor whose content moved (a write).
+    #[arg(long)]
+    pub fix: bool,
 }
 
 /// Run `check`.
@@ -28,9 +31,16 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
         let config = env.config(&repo, &dir)?;
         let shown = repo.relative(&dir).to_owned();
         let mut diags = config.lints.floor_warnings();
+        if args.fix {
+            for line in super::anchor::fix_moved(env, &repo, &dir, &config)? {
+                println!("fixed: {line}");
+            }
+        }
+        let mut share = None;
         match load(&dir, &shown)? {
             Outcome::Unreadable(d) => diags.extend(d),
             Outcome::Loaded(loaded) => {
+                share = Some(crate::anchor::BuiltShare::of(&loaded.spec));
                 diags.extend(loaded.diagnostics);
                 let ctx = Ctx {
                     today: env.today,
@@ -51,6 +61,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             (&a.diagnostic.path, a.diagnostic.code).cmp(&(&b.diagnostic.path, b.diagnostic.code))
         });
         let tally = print_diagnostics(&leveled, env.diag_format(), config.output.limit, &repo)?;
+        if let (Some(s), super::super::OutputFormat::Human) = (share, env.format)
+            && s.active > 0
+        {
+            println!("{}", s.summary());
+        }
         failed |= tally.errors > 0;
     }
     Ok(if failed { EXIT_DENIED } else { 0 })

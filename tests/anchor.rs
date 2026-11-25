@@ -1,0 +1,473 @@
+//! Governed content: anchors of every kind, git's hashes, drift and its diff, moves and their fix,
+//! governed directories, spec ids in content, `which`, and the built share.
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+
+mod fixtures;
+mod support;
+
+use std::fs;
+
+use spottor::anchor::resolve::split_lines;
+use spottor::anchor::{resolver, selector::Target};
+use spottor::diag::Code;
+use spottor::model::kinds::{Enforcer, EnforcerClass};
+use spottor::model::point::{Act, Deferral, Point};
+use spottor::store::Config;
+use support::{GUIDE, LIB, Lab, codes, git, text};
+
+fn lab_with_content() -> Lab {
+    let lab = Lab::new();
+    lab.write("src/lib.rs", LIB);
+    lab.write("src/util/mod.rs", "pub fn util() {}\n");
+    lab.write("src/util/more.rs", "pub fn more() {}\n");
+    lab.write("docs/guide.md", GUIDE);
+    lab.commit();
+    lab
+}
+
+#[test]
+fn an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&[
+        "--impl",
+        "src/util",
+        "--impl",
+        "src/lib.rs:4-7",
+        "--impl",
+        "docs/guide.md#From source",
+        "--impl",
+        "src/lib.rs::Foo::new",
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+        "--why",
+        "The behaviour shows only when it runs.",
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    let req = lab.requirement();
+    let sels: Vec<&str> = req
+        .anchors
+        .implementation
+        .iter()
+        .map(|a| a.selector.0.as_str())
+        .collect();
+    assert_eq!(
+        sels,
+        [
+            "src/util/",
+            "src/lib.rs:4-7",
+            "docs/guide.md#from-source",
+            "src/lib.rs::<Foo>::new"
+        ]
+    );
+    assert_eq!(req.anchors.enforcer[0].class, EnforcerClass::Test);
+    assert!(req.enforcers.iter().any(
+        |e| matches!(e, Enforcer::Test { why_not_stronger } if why_not_stronger.contains("runs"))
+    ));
+    assert_eq!(lab.content_diags(), vec![]);
+    let o = lab.anchor(&["--impl", "src/lib.rs"]);
+    assert!(o.status.success(), "{}", text(&o));
+    let o = lab.anchor(&["--remove", "src/lib.rs"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.requirement().anchors.implementation.len(), 4);
+}
+
+#[test]
+fn a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree() {
+    let lab = lab_with_content();
+    fs_exec(&lab, "src/util/run.sh");
+    lab.commit();
+    let repo = lab.fx.repo();
+    let config = Config::load(&repo, &lab.fx.spec_dir()).unwrap();
+    let res = resolver(&repo, &config).unwrap();
+    let file = res.select(&Target::parse("src/lib.rs").unwrap()).unwrap();
+    assert_eq!(
+        file.id.hex(),
+        git(&lab.root(), &["hash-object", "src/lib.rs"])
+    );
+    for dir in ["src/util", "src", "docs"] {
+        let tree = res
+            .select(&Target::parse(&format!("{dir}/")).unwrap())
+            .unwrap();
+        assert_eq!(
+            tree.id.hex(),
+            git(&lab.root(), &["rev-parse", &format!("HEAD:{dir}")]),
+            "{dir}"
+        );
+    }
+}
+
+fn fs_exec(lab: &Lab, rel: &str) {
+    lab.write(rel, "#!/bin/sh\necho hi\n");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let p = lab.root().join(rel);
+        std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+}
+
+#[test]
+fn unchanged_content_reports_no_drift() {
+    let lab = lab_with_content();
+    lab.anchor(&[
+        "--impl",
+        "src/lib.rs::pick",
+        "--impl",
+        "src/util/",
+        "--impl",
+        "docs/guide.md",
+    ]);
+    lab.write("src/other.rs", "pub fn other() {}\n");
+    assert_eq!(lab.content_diags(), vec![]);
+}
+
+#[test]
+fn changed_content_is_reported_as_drift_until_reviewed() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&["--impl", "src/lib.rs::pick", "--impl", "src/util/"]);
+    assert!(o.status.success(), "{}", text(&o));
+    lab.write("src/lib.rs", &LIB.replace("None => 0,", "None => 7,"));
+    lab.write("src/util/more.rs", "pub fn more() { more2() }\n");
+    let drift = lab.with(&[Code::AnchorDrift]);
+    assert_eq!(drift.len(), 2, "{drift:#?}");
+    assert!(drift.iter().any(|d| d.message.contains("src/lib.rs::pick")));
+    assert!(drift.iter().any(|d| d.message.contains("src/util/")));
+    let o = lab.anchor(&["--review"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.content_diags(), vec![]);
+}
+
+#[test]
+fn a_drift_shows_the_diff_from_the_reviewed_content() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs:26-31", "--impl", "src/util/"]);
+    lab.write("src/lib.rs", &LIB.replace("None => 0,", "None => 7,"));
+    lab.write("src/util/more.rs", "pub fn more() { more2() }\n");
+    let drift = lab.with(&[Code::AnchorDrift]);
+    let help: Vec<&str> = drift.iter().filter_map(|d| d.help.as_deref()).collect();
+    let lines = help
+        .iter()
+        .find(|h| h.contains("src/lib.rs:26-31"))
+        .expect("range diff");
+    assert!(lines.contains("-        None => 0,"), "{lines}");
+    assert!(lines.contains("+        None => 7,"), "{lines}");
+    let dir = help
+        .iter()
+        .find(|h| h.contains("src/util/more.rs"))
+        .expect("dir diff");
+    assert!(dir.contains("+pub fn more() { more2() }"), "{dir}");
+}
+
+#[test]
+fn a_heading_section_ends_before_the_next_heading_of_its_level() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "docs/guide.md#install"]);
+    // The subsection is part of the section; the next `##` is not.
+    lab.write("docs/guide.md", &GUIDE.replace("Use it.", "Use it well."));
+    assert_eq!(lab.content_diags(), vec![]);
+    lab.write(
+        "docs/guide.md",
+        &GUIDE.replace("Build it.", "Build it twice."),
+    );
+    assert_eq!(codes(&lab.content_diags()), vec![Code::AnchorDrift]);
+    let repo = lab.fx.repo();
+    let res = resolver(&repo, &Config::load(&repo, &lab.root()).unwrap()).unwrap();
+    let s = res
+        .select(&Target::parse("docs/guide.md#install").unwrap())
+        .unwrap();
+    assert_eq!(s.lines, Some((5, 12)));
+}
+
+#[test]
+fn a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs:26-31"]);
+    let moved = format!("// one\n// two\n{LIB}");
+    lab.write("src/lib.rs", &moved);
+    let d = lab.content_diags();
+    assert_eq!(codes(&d), vec![Code::AnchorMoved], "{d:#?}");
+    assert!(
+        d[0].message.contains("src/lib.rs:28-33"),
+        "{}",
+        d[0].message
+    );
+    let o = lab.run(&["check", "--fix"]);
+    assert!(
+        text(&o).contains("moved to src/lib.rs:28-33"),
+        "{}",
+        text(&o)
+    );
+    assert_eq!(
+        lab.requirement().anchors.implementation[0].selector.0,
+        "src/lib.rs:28-33"
+    );
+    assert_eq!(lab.content_diags(), vec![]);
+}
+
+#[test]
+fn a_block_found_at_two_places_is_drift_not_a_guess() {
+    let lab = lab_with_content();
+    lab.write("src/twice.rs", "a\nb\nc\n");
+    lab.anchor(&["--impl", "src/twice.rs:1-2"]);
+    lab.write("src/twice.rs", "x\na\nb\na\nb\n");
+    let d = lab.content_diags();
+    assert_eq!(codes(&d), vec![Code::AnchorDrift]);
+    assert!(d[0].help.as_deref().unwrap().contains("found at 2 places"));
+}
+
+#[test]
+fn a_symbol_moved_into_another_block_and_a_renamed_file_are_moved() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick", "--impl", "src/util/more.rs"]);
+    let wrapped = LIB
+        .replace("pub fn pick", "pub mod picks {\npub fn pick")
+        .replace(
+            "        None => 0,\n    }\n}\n",
+            "        None => 0,\n    }\n}\n}\n",
+        );
+    lab.write("src/lib.rs", &wrapped);
+    git(
+        &lab.root(),
+        &["mv", "src/util/more.rs", "src/util/extra.rs"],
+    );
+    let d = lab.content_diags();
+    let moved: Vec<&str> = d
+        .iter()
+        .filter(|d| d.code == Code::AnchorMoved)
+        .map(|d| d.message.as_str())
+        .collect();
+    assert_eq!(moved.len(), 2, "{d:#?}");
+    assert!(moved.iter().any(|m| m.contains("src/lib.rs::picks::pick")));
+    assert!(moved.iter().any(|m| m.contains("src/util/extra.rs")));
+}
+
+#[test]
+fn an_anchor_whose_content_is_gone_is_lost() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    lab.write("src/lib.rs", "pub fn other() {}\n");
+    assert_eq!(codes(&lab.content_diags()), vec![Code::AnchorLost]);
+}
+
+#[test]
+fn an_ungoverned_file_in_a_governed_directory_is_a_warning() {
+    let lab = lab_with_content();
+    lab.write(
+        "spottor.toml",
+        "[govern]\ndirs = [\"src\"]\nexclude = { \"src/util/more.rs\" = \"Generated.\" }\n",
+    );
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    let d = lab.with(&[Code::UngovernedFile]);
+    let files: Vec<String> = d.iter().map(|d| d.subject.to_string()).collect();
+    assert_eq!(files, ["src/util/mod.rs"]);
+    lab.anchor(&["--impl", "src/util/"]);
+    assert_eq!(lab.with(&[Code::UngovernedFile]), vec![]);
+}
+
+#[test]
+fn an_exclusion_without_a_reason_is_an_error() {
+    let lab = lab_with_content();
+    lab.write(
+        "spottor.toml",
+        "[govern]\ndirs = [\"src\"]\nexclude = { \"src/util\" = \" \" }\n",
+    );
+    assert_eq!(
+        codes(&lab.with(&[Code::BadContentConfig])),
+        vec![Code::BadContentConfig]
+    );
+}
+
+#[test]
+fn a_spec_id_in_a_content_file_is_an_error() {
+    let lab = lab_with_content();
+    lab.write("spottor.toml", "[govern]\ndirs = [\"src\", \"docs\"]\nids_allowed = { \"docs\" = \"The guide cites ids.\" }\n");
+    lab.write(
+        "src/util/more.rs",
+        "// Implements ZZ-R001.\npub fn more() {}\n// Not ZZ-R009.\n",
+    );
+    lab.write("docs/guide.md", "See ZZ-R001.\n");
+    let d = lab.with(&[Code::SpecIdInContent]);
+    assert_eq!(d.len(), 1, "{d:#?}");
+    assert!(
+        d[0].message
+            .contains("src/util/more.rs holds the spec id ZZ-R001 (first on line 1)")
+    );
+}
+
+#[test]
+fn which_lists_the_items_that_govern_a_file_or_a_line() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick", "--impl", "src/util/"]);
+    let out = lab.ok(&["which", "src/lib.rs:27"]);
+    assert!(
+        out.contains("ZZ-R001  implements  src/lib.rs::pick (lines 26-31)"),
+        "{out}"
+    );
+    let out = lab.ok(&["which", "src/util/more.rs"]);
+    assert!(out.contains("src/util/more.rs is governed by"), "{out}");
+    let out = lab.ok(&["which", "src/lib.rs:3"]);
+    assert!(!out.contains("is governed by"), "{out}");
+}
+
+#[test]
+fn which_lists_the_items_beside_a_file_none_governs() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/util/more.rs"]);
+    let out = lab.ok(&["which", "src/util/mod.rs"]);
+    assert!(
+        out.contains("no item governs src/util/mod.rs; the items that govern files in src/util/"),
+        "{out}"
+    );
+    assert!(out.contains("ZZ-R001"), "{out}");
+}
+
+#[test]
+fn check_reports_the_share_of_built_requirements() {
+    let lab = lab_with_content();
+    let out = text(&lab.run(&["check"]));
+    assert!(
+        out.contains("0 of 1 active requirements built (0%), 1 planned"),
+        "{out}"
+    );
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    let out = text(&lab.run(&["check"]));
+    assert!(
+        out.contains("1 of 1 active requirements built (100%), 0 planned"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_weaker_enforcer_without_a_reason_is_an_error() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&["--enforcer", "test:src/lib.rs::tests::grows"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(text(&o).contains("--why"), "{}", text(&o));
+    let mut fx_req = lab.requirement();
+    fx_req.enforcers = vec![Enforcer::Inspection {
+        why_not_stronger: String::new(),
+    }];
+    let mut fx = lab.fx.loaded().spec;
+    fx.requirements.insert(lab.req.clone(), fx_req);
+    let mut lab = lab;
+    lab.fx.spec = fx;
+    lab.fx.save();
+    assert_eq!(
+        codes(&lab.with(&[Code::EnforcerWithoutReason])),
+        vec![Code::EnforcerWithoutReason]
+    );
+}
+
+#[test]
+fn an_active_requirement_neither_built_nor_deferred_is_a_warning() {
+    let mut lab = lab_with_content();
+    assert_eq!(
+        codes(&lab.with(&[Code::RequirementNotBuilt])),
+        vec![Code::RequirementNotBuilt]
+    );
+    let mut spec = lab.fx.loaded().spec;
+    spec.requirements
+        .get_mut(&lab.req)
+        .unwrap()
+        .core
+        .deferrals
+        .push(Deferral {
+            act: Act::Build,
+            until: Point::Date(jiff::civil::date(2027, 1, 25)),
+            reason: "The parser comes first.".into(),
+        });
+    lab.fx.spec = spec;
+    lab.fx.save();
+    assert_eq!(lab.with(&[Code::RequirementNotBuilt]), vec![]);
+}
+
+#[test]
+fn content_that_existed_before_the_item_can_be_anchored() {
+    let lab = lab_with_content();
+    // The content was committed with the first commit; the requirement predates nothing.
+    let o = lab.anchor(&["--impl", "src/lib.rs::<Foo as fmt::Display>::fmt"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.content_diags(), vec![]);
+    assert_eq!(split_lines(b"a\nb").len(), 2);
+}
+
+/// Replace `from` with `to` in every spec file that holds it.
+fn edit_spec(lab: &Lab, from: &str, to: &str) {
+    fn walk(dir: &std::path::Path, from: &str, to: &str, n: &mut usize) {
+        for e in fs::read_dir(dir).unwrap() {
+            let p = e.unwrap().path();
+            if p.file_name().is_some_and(|f| f == ".git") {
+                continue;
+            }
+            if p.is_dir() {
+                walk(&p, from, to, n);
+            } else if p.extension().is_some_and(|x| x == "json") {
+                let s = fs::read_to_string(&p).unwrap();
+                if s.contains(from) {
+                    fs::write(&p, s.replace(from, to)).unwrap();
+                    *n += 1;
+                }
+            }
+        }
+    }
+    let mut n = 0;
+    walk(&lab.root(), from, to, &mut n);
+    assert!(n > 0, "no spec file holds {from}");
+}
+
+#[test]
+fn a_stored_selector_that_does_not_parse_is_an_error() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs:26-31"]);
+    edit_spec(&lab, "\"src/lib.rs:26-31\"", "\"src/lib.rs:31-26\"");
+    assert_eq!(codes(&lab.content_diags()), vec![Code::BadSelector]);
+}
+
+#[test]
+fn a_content_configuration_that_does_not_read_is_an_error() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    lab.write(
+        "spottor.toml",
+        "[parsers]\ntxt = 3\n\n[govern]\ndirs = \"src\"\n",
+    );
+    assert_eq!(
+        codes(&lab.content_diags()),
+        vec![Code::BadContentConfig, Code::BadContentConfig]
+    );
+}
+
+#[test]
+fn content_git_cannot_list_is_an_error_not_an_absence() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs"]);
+    fs::write(lab.root().join(".git/index"), "not an index").unwrap();
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::ContentUnreadable), "{d:#?}");
+    assert!(!codes(&d).contains(&Code::AnchorLost), "{d:#?}");
+}
+
+#[test]
+fn an_unreadable_parse_cache_entry_is_built_again() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    let mut entries = Vec::new();
+    let mut dirs = vec![lab.root().join(".git")];
+    while let Some(d) = dirs.pop() {
+        for e in fs::read_dir(d).unwrap() {
+            let p = e.unwrap().path();
+            if p.is_dir() {
+                dirs.push(p);
+            } else if p.to_string_lossy().contains("cache/parse/") {
+                entries.push(p);
+            }
+        }
+    }
+    assert!(!entries.is_empty(), "the anchor left a cache entry");
+    for p in &entries {
+        fs::write(p, "{ broken").unwrap();
+    }
+    assert_eq!(codes(&lab.content_diags()), vec![Code::ParseCacheProblem]);
+    // The entry was written again: the next check reads it.
+    assert_eq!(lab.content_diags(), vec![]);
+}

@@ -318,6 +318,9 @@ impl<'a> Session<'a> {
         if let Parser::Bytes = parser {
             return Err(ParseFailure::NoParser);
         }
+        if let Parser::Custom(spec) = parser {
+            custom::ensure_allowed(self.repo, spec)?;
+        }
         let cache = cache::Cache::new(self.repo, parser);
         match cache.get(id) {
             Ok(Some(parts)) => return Ok(parts),

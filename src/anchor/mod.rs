@@ -17,6 +17,9 @@ pub mod which;
 
 use jiff::civil::Date;
 
+use content::ContentError;
+use resolve::ResolveError;
+
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::id::RequirementId;
@@ -27,6 +30,26 @@ use crate::parse::{ParserMap, Session};
 use crate::store::{Config, ConfigError, Repo};
 use content::Worktree;
 use resolve::Resolver;
+
+/// Why an anchor command could not run.
+#[derive(Debug, thiserror::Error)]
+pub enum AnchorError {
+    /// Content could not be read or kept in git.
+    #[error(transparent)]
+    Content(#[from] ContentError),
+    /// A selector selects nothing.
+    #[error(transparent)]
+    Resolve(#[from] ResolveError),
+    /// A selector does not parse.
+    #[error(transparent)]
+    Selector(#[from] selector::SelectorError),
+    /// The list of allowed parsers could not be used.
+    #[error(transparent)]
+    Trust(#[from] crate::parse::trust::TrustError),
+    /// The anchor is refused, in words.
+    #[error("{0}")]
+    Refused(String),
+}
 
 /// Register the checks of governed content.
 pub fn register(r: &mut Registry) {

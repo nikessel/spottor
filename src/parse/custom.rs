@@ -78,6 +78,20 @@ fn fail(spec: &CustomSpec, message: impl Into<String>) -> ParseFailure {
     }
 }
 
+/// Refuses a parser the user has not allowed, or whose program changed since; checked before
+/// the cache too, so a cached answer of a changed program is never used.
+pub fn ensure_allowed(repo: &Repo, spec: &CustomSpec) -> Result<(), ParseFailure> {
+    let allowed = trust::is_allowed(repo, spec).map_err(|e| fail(spec, e.to_string()))?;
+    if allowed {
+        Ok(())
+    } else {
+        Err(ParseFailure::NotAllowed {
+            ext: spec.ext.clone(),
+            command: spec.command.join(" "),
+        })
+    }
+}
+
 /// The named parts of a file, from its custom parser.
 pub fn parts(
     repo: &Repo,
@@ -85,13 +99,7 @@ pub fn parts(
     rel: &str,
     text: &str,
 ) -> Result<Vec<Part>, ParseFailure> {
-    let allowed = trust::is_allowed(repo, spec).map_err(|e| fail(spec, e.to_string()))?;
-    if !allowed {
-        return Err(ParseFailure::NotAllowed {
-            ext: spec.ext.clone(),
-            command: spec.command.join(" "),
-        });
-    }
+    ensure_allowed(repo, spec)?;
     let mut parsers = PARSERS.lock().unwrap_or_else(PoisonError::into_inner);
     let key = (repo.root.clone(), spec.clone());
     if !parsers.contains_key(&key) {
