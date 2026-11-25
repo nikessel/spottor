@@ -43,7 +43,7 @@ impl FromStr for CauseArg {
             Some(("superseded-by", id)) => {
                 RetireCause::SupersededBy(ItemId::parse(id).map_err(|_| bad())?)
             }
-            Some(("other", text)) if !text.trim().is_empty() => RetireCause::Other(text.to_owned()),
+            Some(("other", text)) => RetireCause::Other(text.parse().map_err(|_| bad())?),
             Some(_) => return Err(bad()),
             None => match s {
                 "deleted" => RetireCause::Deleted,

@@ -186,7 +186,7 @@ pub fn one_sentence(text: &str) -> bool {
         .any(|w| matches!(w[0], '.' | '!' | '?') && w[1] == ' ' && w[2].is_uppercase())
 }
 
-/// Each deferral whose reason is empty or more than one sentence.
+/// Each deferral whose reason is more than one sentence (an empty reason does not load).
 fn deferral_reasons(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     let mut out = Vec::new();
     let bad = |d: &&Deferral| !one_sentence(&d.reason);
@@ -212,15 +212,13 @@ fn deferral_reasons(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
 }
 
 fn reason_diag(subject: Subject, path: PathBuf, d: &Deferral) -> Diagnostic {
-    let what = if d.reason.trim().is_empty() {
-        "has no reason"
-    } else {
-        "has a reason of more than one sentence"
-    };
     Diagnostic::new(
         Code::DeferralReason,
         subject.clone(),
-        format!("the deferral of {} of {subject} {what}", act_word(d.act)),
+        format!(
+            "the deferral of {} of {subject} has a reason of more than one sentence",
+            act_word(d.act)
+        ),
     )
     .at(path)
     .help("give each deferral one sentence on why the act waits")

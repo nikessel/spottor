@@ -4,6 +4,7 @@ use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 
 use super::id::ItemId;
+use super::text::NonEmptyText;
 
 /// The state of an item, with the date it was reached.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -67,5 +68,5 @@ pub enum RetireCause {
     /// An assumption shown false.
     Refuted,
     /// Any other cause, in words.
-    Other(String),
+    Other(NonEmptyText),
 }

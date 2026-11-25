@@ -71,7 +71,7 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 > spottor SHALL hold in each deferral the point that brings its item back.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -185,14 +185,14 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > spottor SHALL hold a reason in each deferral.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [REVIEW-D017](../areas/REVIEW.md#review-d017) What a deferral records
 - **Terms:** `deferral`, `spottor`
 - **Implemented in:** `src/model/point.rs::Deferral`, `src/review/change.rs::defer`, `src/review/checks.rs::deferral_reasons`, `src/review/checks.rs::one_sentence`
-- **Enforced in:** construction: `src/model/point.rs::Deferral`
+- **Enforced in:** construction: `src/model/point.rs::Deferral`, construction: `src/model/text.rs::NonEmptyText`, test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason`
 - **Code mode:** autonomous
 
 ### <a id="review-r012"></a>REVIEW-R012 Due items in the tally

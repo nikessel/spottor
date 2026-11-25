@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::grade::Confidence;
 use super::id::{AreaCode, ItemId, ReportId};
+use super::text::NonEmptyText;
 
 /// A point in time at which something comes back: a date or an event.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -178,5 +179,5 @@ pub struct Deferral {
     /// When it comes back.
     pub until: Point,
     /// One sentence on why.
-    pub reason: String,
+    pub reason: NonEmptyText,
 }

@@ -90,7 +90,7 @@ pub fn cause_text(c: &RetireCause, label: Label<'_>) -> String {
         RetireCause::Finished => "finished".to_owned(),
         RetireCause::Abandoned => "abandoned".to_owned(),
         RetireCause::Refuted => "refuted".to_owned(),
-        RetireCause::Other(t) => t.clone(),
+        RetireCause::Other(t) => t.to_string(),
     }
 }
 

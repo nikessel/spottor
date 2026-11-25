@@ -44,6 +44,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a cause in each retired item.",
@@ -56,7 +95,12 @@
   "risk": "low",
   "lock_in": "cheap",
   "enforcers": [
-    "construction"
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
+      }
+    }
   ],
   "anchors": {
     "implementation": [
@@ -74,7 +118,7 @@
       },
       {
         "selector": "src/model/lifecycle.rs::RetireCause",
-        "hash": "3ec598651fa70b6839a355a7ccf13bed7acf9759"
+        "hash": "8f5fd0c3dd0ac0357b07d3b4378e663a1572c5f3"
       }
     ],
     "enforcer": [
@@ -82,6 +126,16 @@
         "class": "construction",
         "selector": "src/model/lifecycle.rs::Lifecycle::Retired",
         "hash": "c687ea65e9f95edeff992e4ae9f7fe7aeba4684f"
+      },
+      {
+        "class": "construction",
+        "selector": "src/model/text.rs::NonEmptyText",
+        "hash": "8e76edd6927c16326bf6ac4f366409c07b89fa3e"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load",
+        "hash": "342ee3d63d927f4384daf38f951641e26288f1ca"
       }
     ]
   },

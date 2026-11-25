@@ -10,6 +10,7 @@ use super::id::{
     AssumptionId, DecisionId, IdError, ItemId, NeedId, NonGoalId, ReportId, RequirementId,
 };
 use super::revision::Revision;
+use super::text::NonEmptyText;
 
 /// What a link pins of its target: the revision it was reviewed at, and the target's grade then.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -166,7 +167,7 @@ pub struct LaterParent {
     /// Its pin.
     pub pin: Pin,
     /// Why the requirement also refines this parent.
-    pub reason: String,
+    pub reason: NonEmptyText,
 }
 
 /// The parents of a requirement: at least one, and a reason on each after the first.
@@ -236,8 +237,8 @@ impl TryFrom<Vec<RawParent>> for Parents {
         }
         let later = it
             .enumerate()
-            .map(|(i, p)| match p.reason {
-                Some(reason) if !reason.trim().is_empty() => Ok(LaterParent {
+            .map(|(i, p)| match p.reason.map(NonEmptyText::new) {
+                Some(Ok(reason)) => Ok(LaterParent {
                     parent: p.parent,
                     pin: Pin {
                         revision: p.revision,
@@ -276,7 +277,7 @@ impl From<Parents> for Vec<RawParent> {
             parent: l.parent,
             revision: l.pin.revision,
             grade: l.pin.grade,
-            reason: Some(l.reason),
+            reason: Some(l.reason.into()),
         }))
         .collect()
     }

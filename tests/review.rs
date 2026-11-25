@@ -110,7 +110,7 @@ fn deferral(act: Act, until: Point) -> Deferral {
     Deferral {
         act,
         until,
-        reason: "It waits for the first users.".into(),
+        reason: "It waits for the first users.".parse().unwrap(),
     }
 }
 
@@ -270,6 +270,11 @@ fn a_deferral_does_not_load_without_its_point_or_its_reason() {
             v["deferrals"][0].as_object_mut().unwrap().remove(field);
         });
         assert!(malformed(&fx, rel), "{field}");
+    }
+    for blank in ["", "  "] {
+        fx.write_raw(rel, &good);
+        cut(&fx, rel, |v| v["deferrals"][0]["reason"] = blank.into());
+        assert!(malformed(&fx, rel), "{blank:?}");
     }
 }
 
@@ -609,7 +614,7 @@ fn a_deferred_area_defers_each_of_its_items() {
 fn a_deferral_reason_of_more_than_one_sentence_is_a_warning() {
     let (mut fx, ids) = base();
     let mut d = deferral(Act::Build, Point::Date(date("2027-01-25")));
-    d.reason = "It waits. Users come first.".into();
+    d.reason = "It waits. Users come first.".parse().unwrap();
     fx.spec
         .requirements
         .get_mut(&ids.req)
@@ -619,7 +624,7 @@ fn a_deferral_reason_of_more_than_one_sentence_is_a_warning() {
         .push(d);
     assert_eq!(with(&check_on(&fx, today()), Code::DeferralReason).len(), 1);
     let core = &mut fx.spec.requirements.get_mut(&ids.req).unwrap().core;
-    core.deferrals[0].reason = "It waits for users, e.g. the second one.".into();
+    core.deferrals[0].reason = "It waits for users, e.g. the second one.".parse().unwrap();
     assert!(with(&check_on(&fx, today()), Code::DeferralReason).is_empty());
 }
 

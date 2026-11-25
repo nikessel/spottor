@@ -464,7 +464,7 @@ fn an_active_requirement_neither_built_nor_deferred_is_a_warning() {
         .push(Deferral {
             act: Act::Build,
             until: Point::Date(jiff::civil::date(2027, 1, 25)),
-            reason: "The parser comes first.".into(),
+            reason: "The parser comes first.".parse().unwrap(),
         });
     lab.fx.spec = spec;
     lab.fx.save();

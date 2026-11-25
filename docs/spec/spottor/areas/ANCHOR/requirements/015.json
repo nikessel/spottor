@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF an active requirement has no anchor and no deferral of its build, THEN spottor SHALL report a warning.",
@@ -98,7 +111,7 @@
       {
         "class": "test",
         "selector": "tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning",
-        "hash": "a67217fd93362740a71c6c4905c8e588618674e6"
+        "hash": "72b04a3f56540efc169b505e225b338a6715b7db"
       }
     ]
   },

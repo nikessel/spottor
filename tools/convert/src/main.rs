@@ -774,7 +774,9 @@ impl Converter {
                     .ctx
                     .extra
                     .non_goal_recheck_reason
-                    .replace("{every}", &every_words(&every)?),
+                    .replace("{every}", &every_words(&every)?)
+                    .parse()
+                    .map_err(|_| Error::Input("the non-goal recheck reason is empty".into()))?,
             });
             self.spec.non_goals.insert(
                 id,

@@ -183,7 +183,7 @@ impl Fixture {
             .map(|p| LaterParent {
                 pin: self.pin(&p.clone().into()),
                 parent: p.clone(),
-                reason: "It also serves this.".into(),
+                reason: "It also serves this.".parse().unwrap(),
             })
             .collect();
         let req = Requirement {

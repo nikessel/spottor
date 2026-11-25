@@ -517,13 +517,13 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     usage(format!("`{s}`: a later parent needs its reason: ID=REASON"))
                 })?;
                 let parent: ParentId = p.parse().map_err(|e| usage(format!("{e}")))?;
-                if reason.trim().is_empty() {
-                    return Err(usage(format!("the later parent {parent} needs a reason")));
-                }
+                let reason = reason
+                    .parse()
+                    .map_err(|_| usage(format!("the later parent {parent} needs a reason")))?;
                 later.push(LaterParent {
                     pin: pin(spec, &parent.clone().into())?,
                     parent,
-                    reason: reason.to_owned(),
+                    reason,
                 });
             }
             let enforcers = a

@@ -73,9 +73,10 @@ in `.retired/<kind>.json`. Any other file in these directories is reported (`S00
 
 - `status`: `{"proposed": {"since"}}`, `{"active": {"since"}}`, `{"later": {"since"}}`,
   `{"retired": {"since", "cause"}}`. `cause`: `{"superseded_by": "ID"}`, `"deleted"`,
-  `"answered"`, `"finished"`, `"abandoned"`, `"refuted"`, `{"other": "free text"}`.
+  `"answered"`, `"finished"`, `"abandoned"`, `"refuted"`, `{"other": "free text"}`; the free
+  text is not empty.
 - `deferrals`: at most one per act (`decide`, `build`, `review`, `refine`); `defer` replaces the
-  deferral of the same act. A deferral of `review` is a snooze of a due review.
+  deferral of the same act. A deferral whose `reason` is empty or blank does not load (`S001`). A deferral of `review` is a snooze of a due review.
 - `review` (left out when empty): `rephrases` are revision changes the author marked as wording
   only (a citation whose pin leads to the current revision through them is due, marked
   "rephrased"); `notes` are the notes of `spottor review`; `weak_grounds` holds, per cited
@@ -146,7 +147,7 @@ reviewed).
   "code_mode": {"unknown": "not built yet"}
 ```
 
-At least one parent; the first holds no `reason`, each later one must (`M005`). A parent is a
+At least one parent; the first holds no `reason`, each later one must, not empty (`M005`). A parent is a
 need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|"test"|"inspection":
 {"why_not_stronger": TEXT}}`. An anchor `hash` is 12 to 64 lower-case hex digits. An enforcer
 anchor also holds its class: `{"class": "test", "selector": "tests/a.rs::it_works", "hash": "…"}`.

@@ -40,14 +40,14 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > spottor SHALL hold a reason in each parent link of a requirement after the first.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D007](../areas/MODEL.md#model-d007) A reason for each extra parent
 - **Terms:** `parent`, `spottor`
 - **Implemented in:** `src/model/link.rs::Parents`, `src/model/link.rs::parents_without_reason`
-- **Enforced in:** construction: `src/model/link.rs::Parents`
+- **Enforced in:** construction: `src/model/link.rs::Parents`, construction: `src/model/text.rs::NonEmptyText`, construction: `src/model/link.rs::LaterParent`, test: `tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error`, test: `tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error`
 - **Code mode:** autonomous
 
 ### <a id="model-r003"></a>MODEL-R003 No cycle of parents
@@ -189,14 +189,14 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > spottor SHALL hold a cause in each retired item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
-- **Enforced by:** construction
+- **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) Why an item retired
 - **Terms:** `spottor`
 - **Implemented in:** `src/cli/commands/status.rs::StatusArgs::cause`, `src/cli/commands/status.rs::check_cause`, `src/model/lifecycle.rs::Lifecycle::Retired`, `src/model/lifecycle.rs::RetireCause`
-- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired`
+- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired`, construction: `src/model/text.rs::NonEmptyText`, test: `tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load`
 - **Code mode:** autonomous
 
 ### <a id="model-r013"></a>MODEL-R013 Each need serves a group

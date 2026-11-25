@@ -149,6 +149,57 @@ fn a_later_parent_without_a_reason_is_an_error() {
 }
 
 #[test]
+fn a_later_parent_with_an_empty_or_blank_reason_is_an_error() {
+    let (mut f, need) = base();
+    let g2 = f.group(902);
+    let need2 = f.need(902, &[g2]);
+    f.requirement("CORE", 1, ParentId::Need(need), &[ParentId::Need(need2)]);
+    f.save();
+    let good = f.read("areas/CORE/requirements/001.json");
+    for blank in ["", " \n "] {
+        let text = good.replace(
+            "\"It also serves this.\"",
+            &format!("\"{}\"", blank.replace('\n', "\\n")),
+        );
+        f.write_raw("areas/CORE/requirements/001.json", &text);
+        let d = f.check();
+        assert!(
+            codes(&d).contains(&Code::ParentWithoutReason),
+            "{blank:?}: {d:?}"
+        );
+        assert!(f.loaded().spec.requirements.is_empty(), "{blank:?}");
+    }
+}
+
+#[test]
+fn a_retired_item_whose_cause_in_words_is_empty_does_not_load() {
+    let (mut f, need) = base();
+    f.spec.needs.get_mut(&need).unwrap().core.status = Lifecycle::Retired {
+        since: fixtures::today(),
+        cause: RetireCause::Other("It moved to another product.".parse().unwrap()),
+    };
+    f.save();
+    let rel = ".retired/need.json";
+    let good = f.read(rel);
+    let malformed = |f: &Fixture| {
+        f.check().iter().any(|d| {
+            d.code == Code::MalformedFile
+                && d.path.as_deref() == Some(std::path::Path::new("spec").join(rel).as_path())
+        })
+    };
+    assert!(!malformed(&f));
+    for blank in ["", "  "] {
+        f.write_raw(rel, &good.replace("It moved to another product.", blank));
+        assert!(malformed(&f), "{blank:?}");
+        let unread = f.loaded().spec.unreadable_retired;
+        assert!(
+            unread.contains(&spottor::model::ItemKind::Need),
+            "{blank:?}"
+        );
+    }
+}
+
+#[test]
 fn a_requirement_with_no_area_is_an_error_saying_how_to_add_one() {
     let mut f = Fixture::new();
     let g = f.group(901);

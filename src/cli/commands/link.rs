@@ -10,6 +10,7 @@ use crate::model::id::{DecisionId, ItemId, QuestionId};
 use crate::model::kinds::Answer;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Pin};
 use crate::model::spec::Resolution;
+use crate::model::text::NonEmptyText;
 use crate::write::{ChangeError, Touch};
 
 /// Arguments of `link`.
@@ -196,7 +197,7 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
                 let reason = a
                     .reason
                     .clone()
-                    .filter(|r| !r.trim().is_empty())
+                    .and_then(|r| NonEmptyText::new(r).ok())
                     .ok_or_else(|| {
                         refuse(format!(
                             "{to} would be a later parent of {from}: say why with --reason TEXT"

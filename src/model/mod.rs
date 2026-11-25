@@ -15,6 +15,7 @@ pub mod reviewlog;
 pub mod revision;
 pub mod setup;
 pub mod spec;
+pub mod text;
 
 use std::fmt;
 

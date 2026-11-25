@@ -3,6 +3,7 @@
 use super::super::{CliError, Env};
 use super::review::{DeclareArgs, write_change};
 use crate::model::point::{Act, Deferral};
+use crate::model::text::NonEmptyText;
 use crate::review::change;
 use crate::review::points::{PointText, TargetText, act_word};
 use crate::review::text::{parse_act, parse_point, parse_target};
@@ -20,7 +21,7 @@ pub struct DeferArgs {
     pub until: String,
     /// One sentence on why the act waits.
     #[arg(long, value_name = "SENTENCE")]
-    pub reason: String,
+    pub reason: NonEmptyText,
     /// Declare the named event `--until` names.
     #[command(flatten)]
     pub declare: DeclareArgs,
