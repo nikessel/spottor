@@ -362,7 +362,7 @@ fn watches(spec: &Spec, item: ItemRef<'_>, today: Date) -> Vec<Watch> {
         ItemRef::Need(n) => {
             for (g, link) in &n.serves {
                 points.push((
-                    format!("the link to {}", ItemId::Group(*g)),
+                    format!("the link to {}", titled(spec)(&ItemId::Group(*g))),
                     &link.grade.review,
                 ));
             }
