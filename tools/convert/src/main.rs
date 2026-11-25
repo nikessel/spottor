@@ -1434,6 +1434,15 @@ fn every_words(s: &str) -> Result<String, Error> {
 }
 
 /// The plain vocabulary, flattened: each word with every inflection 0.6.0 recorded.
+/// Words added to the vocabulary as they are, beyond 0.6.0's.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExtraWords {
+    #[allow(dead_code)]
+    comment: String,
+    words: Vec<String>,
+}
+
 fn vocabulary(path: &Path, notes: &mut Notes) -> Result<Vocabulary, Error> {
     let old: BTreeMap<String, Value> = read_json(path)?;
     let mut words = BTreeSet::new();
@@ -1705,7 +1714,9 @@ fn run() -> Result<(), Error> {
         write_file(&out_spec.join(dir).join(name), bytes)?;
     }
     verify(&out_spec, &c.spec)?;
-    let vocab = vocabulary(&a.input.join("words.json"), &mut c.ctx.notes)?;
+    let mut vocab = vocabulary(&a.input.join("words.json"), &mut c.ctx.notes)?;
+    let extra: ExtraWords = read_json(&a.data.join("extra-words.json"))?;
+    vocab.words.extend(extra.words);
     write_file(
         &a.output.join("words.json"),
         spottor::store::canonical::to_canonical(&vocab)?.as_bytes(),
