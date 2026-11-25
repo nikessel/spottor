@@ -1,0 +1,23 @@
+{
+  "name": "Review",
+  "purpose": "What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due.",
+  "may_depend_on": [
+    "MODEL"
+  ],
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  },
+  "bounds": {
+    "risk": "low",
+    "spec_ceiling": "autonomous",
+    "code_ceiling": "autonomous"
+  }
+}

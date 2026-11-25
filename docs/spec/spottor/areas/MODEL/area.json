@@ -1,0 +1,20 @@
+{
+  "name": "Item model",
+  "purpose": "The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on.",
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  },
+  "bounds": {
+    "risk": "low",
+    "spec_ceiling": "autonomous",
+    "code_ceiling": "autonomous"
+  }
+}

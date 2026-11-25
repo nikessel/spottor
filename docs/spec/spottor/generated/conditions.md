@@ -42,7 +42,10 @@ The conditions the spec thinks through, how each area answers them, and each ans
 
 ## Areas
 
-No area answers a dimension.
+| Area | [DIM-001](conditions.md#dim-001) | [DIM-002](conditions.md#dim-002) | [DIM-003](conditions.md#dim-003) |
+|---|---|---|---|
+| [MODEL](areas/MODEL.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
+| [REVIEW](areas/REVIEW.md) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) | excluded: [`@no-files`](#reason-no-files) |
 
 ## Not applicable or covered
 
@@ -55,6 +58,17 @@ No requirement says a dimension does not apply to it.
 Who acts there does not matter to the need.
 
 Nothing cites it.
+
+### <a id="reason-no-files"></a> `@no-files` (`spec.json`)
+
+The area reads and writes no files. Writes, locks and parsing belong to the area that stores the spec, which answers this dimension once it exists; until then the area is outside it.
+
+- area [MODEL](areas/MODEL.md): [DIM-001](conditions.md#dim-001)
+- area [MODEL](areas/MODEL.md): [DIM-002](conditions.md#dim-002)
+- area [MODEL](areas/MODEL.md): [DIM-003](conditions.md#dim-003)
+- area [REVIEW](areas/REVIEW.md): [DIM-001](conditions.md#dim-001)
+- area [REVIEW](areas/REVIEW.md): [DIM-002](conditions.md#dim-002)
+- area [REVIEW](areas/REVIEW.md): [DIM-003](conditions.md#dim-003)
 
 ### <a id="reason-one-aim"></a> `@one-aim` (`spec.json`)
 

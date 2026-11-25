@@ -10,6 +10,8 @@
 
 ## Areas
 
+- [MODEL](areas/MODEL.md) (Item model): The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on.
+- [REVIEW](areas/REVIEW.md) (Review): What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due.
 
 ## Views
 
