@@ -283,8 +283,8 @@ tree as in git.
 
 **Rust parts.** The path within the file, outermost first: `module::Item`, `Enum::Variant`,
 `Struct::field`, `Trait::method`, and an impl block as `<Type>` or `<Type as Trait>`, its items as
-`<Type>::method`. On the command line `Type::method` finds the method of `Type`'s inherent impl
-(else of its single trait impl), and generic arguments and path prefixes may be left out; the
+`<Type>::method`. On the command line `Type::method` also finds the method in an impl of `Type`
+(the inherent impl first; several trait impls are ambiguous), and generic arguments and path prefixes may be left out; the
 stored selector is written in full. Definitions of one path under different `cfg`s are one part.
 A part's text is its tokens in a fixed layout, without comments, doc comments, lint attributes
 (`allow`, `warn`, `deny`, `forbid`, `expect`), rustfmt attributes, and what rustfmt adds or removes
