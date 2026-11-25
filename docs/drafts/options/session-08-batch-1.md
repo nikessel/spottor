@@ -120,4 +120,23 @@ MODEL needs only the slot, which keeps MODEL-R005's direction: AUTO cites MODEL,
 
 ## Answers
 
-(pending)
+nikessel did not answer: before answering, they delegated the automation session to the agent
+(change of plan, overnight, 2026-11-25). The agent answered each question as it believes nikessel
+would have, with how sure it is of that (F47). Each is ruled in `../suggested/02-automation.md`.
+
+1. **The rungs:** A, with delegation recorded as attribution (Q3). *Confidence: medium.* nikessel
+   has used 0.6.0's ladder for two days without objecting to its shape; what they changed was
+   the meaning of one rung (F3). The agent is less sure that nikessel would not want `delegated`
+   as a rung of its own, since this whole night is delegated.
+2. **What carries a mode:** C, each write. *Confidence: medium-high.* F45 asks for revisions tied
+   to the mode an item was written at, which needs the mode of each version.
+3. **Who is recorded:** C. *Confidence: high.* F47 asks for attribution "too, or the mode alone".
+4. **Code:** C, per commit, with a requirement's mode computed. *Confidence: low.* It follows F45
+   best, but it puts a git trailer on every commit; nikessel may prefer 0.6.0's per-requirement
+   mode for its simplicity.
+5. **The setup:** C. *Confidence: medium-high.* F1 and F8 ask for exactly this.
+6. **An area:** A. *Confidence: medium.*
+
+The agent's recommendations above were A, C, C, C, C, A; the answers equal them. That is expected
+when the agent answers for nikessel, and it is the case F45 is meant to watch: nothing here was
+tested against nikessel's own view.

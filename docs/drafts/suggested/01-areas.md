@@ -50,9 +50,8 @@ area cites is close to being part of the model.
 - **B.** Modes in MODEL; the activity log and check-ins in their own small area.
 - **C.** All of it in MODEL.
 
-**Suggested:** none here. Automation is led by you at `options:human_first`, so the agent's pick is
-committed in the automation batch's options file before you answer (F11), not shown here.
-**Why you:** part of the automation topic, which you lead.
+**Ruled (agent, for nikessel, 2026-11-25):** A, AUTO as its own area; MODEL holds only the slot
+for a write's mode and author. Confidence: medium (session 8 batch 1, Q6).
 
 ## SG-AREA-03. One crate, library and binary, one module per area
 - kind: decision

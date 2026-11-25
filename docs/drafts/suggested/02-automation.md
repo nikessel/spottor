@@ -1,96 +1,139 @@
-# 02. Automation (led by you)
+# 02. Automation (delegated to the agent overnight)
 
-Automation stays led by nikessel in full (change of plan, 2026-11-25 evening). So this file lists
-only the questions the automation session settles, with no suggestions: the agent's options are
-committed in that session's batch files before you answer (F11), as in sessions 1 and 2. What was
-already ruled is in F1, F3 to F8, F45 to F47 and batch 11.
+Automation was led by nikessel until the overnight change of plan (2026-11-25, 20:00 CET), when
+nikessel delegated it. Session 8 batch 1 was asked (`../options/session-08-batch-1.md`) but not
+answered; the agent ruled every item below as it believes nikessel would have, and says how sure
+it is of that (**confidence**, F47). Nothing here was tested against nikessel's own view, so each
+ruling comes back for review (2027-01-25).
 
 ## SG-AUTO-01. The rungs of the ladder
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: high
-- confidence: very low
+- confidence: medium
 - lock-in: costly
 - findings: F3, F25
 
-Which rungs exist (0.6.0: `facts_only`, `options:ORDER`, `recommend:ORDER`, `autonomous`,
-`unknown:WHY`), what each one lets the agent do, and F3's new meaning of `facts_only`. Whether the
-point where `options` stops paying off (F25) is a rung, a setting or guidance.
+**Ruled (agent, for nikessel):** 0.6.0's five rungs and two orders: `facts_only`,
+`options:ORDER`, `recommend:ORDER`, `autonomous`, `unknown:WHY`, with ORDER `agent_first` or
+`human_first`. `facts_only` takes F3's meaning for spec and code alike: every idea with an effect
+is the human's, the agent may clean up the wording, and it raises any suspected error (F4). A
+human reading autonomous work after is a review (REVIEW), not a rung. Delegation is recorded as
+attribution (SG-AUTO-02), not as a rung. Where `options` stops paying off is guidance (F25).
+
+**Least sure:** whether nikessel wants `delegated` as its own rung.
 
 ## SG-AUTO-02. What carries a mode, and who wrote it
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: high
-- confidence: very low
+- confidence: medium
 - lock-in: costly
 - findings: F1, F45, F47
 
-Every kind carries a mode (F47, ruled in principle). Open: one mode per item, or per field (the
-statement written by the human, the rationale by the agent); the mode of a link, a review, a
-deferral and a status change; whether attribution (which person or agent) is recorded beside the
-mode; and how code carries its mode (per anchor, per requirement).
+**Ruled (agent, for nikessel):** each write records its mode: a new item, an edit, a status
+change, a link, a review, a deferral, a change to the setup. Beside the mode, the author (a
+person, or an agent by name and model) and, for an agent, the human it acted for and whether
+that human delegated this choice. spottor fills in the person from git and the agent from the
+environment (`SPOTTOR_AGENT`). The item's mode is the mode of the last write to its statement.
+
+Code carries its mode per commit, in a git trailer (`Spottor-Mode:`); a requirement's code mode
+is computed from the commits that last touched the lines its anchors cover.
+
+**Least sure:** the per-commit trailer for code (confidence low); 0.6.0's per-requirement mode is
+simpler and may be what nikessel would pick.
 
 ## SG-AUTO-03. The autonomy setup, first and over time
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: high
-- confidence: very low
+- confidence: medium
 - lock-in: cheap
 - findings: F1, F6, F8
 
-A spec-wide default and the areas or kinds that differ, settled before the first item (F1), and
-changed over time (F8). What the ceiling refuses (F6: a write that records a mode the setup does
-not allow) and how `init` leads with it.
+**Ruled (agent, for nikessel):** the setup has a default rung and a ceiling for the spec, and
+either may differ per area and per kind; the strictest ceiling holds. A write that names no mode
+records the default. A write above its ceiling is refused (F6). `init` asks for the setup before
+the first item, and refuses to create an item until it is set. A change to the setup is a write
+with a reason and a mode like any other, so its history is kept (F8). Items written above a
+ceiling that is later lowered are reported, not refused: they come back for review.
 
 ## SG-AUTO-04. The agent's own choices, graded
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: medium
-- confidence: very low
+- confidence: medium
 - lock-in: cheap
 - findings: F47
 
-How a choice the agent makes for the human rests on the graded claim "the human would have chosen
-X" (F47): an assumption per decision, a field on the decision, or a grade on the link. How the
-least sure choices are listed for review.
+**Ruled (agent, for nikessel):** a decision the agent takes for a human carries the claim "the
+human would have chosen this", as a field of the decision: whom it was taken for, a grade on the
+MODEL scale (confidence, and likelihood at high confidence) and a one-sentence reason. Not an
+assumption item per decision: there would be one for every decision the agent takes, each with
+one citer. A report (`spottor attention`) lists the decisions taken for a human, least sure first,
+with their risk, so that review starts where it matters.
+
+While this spec is held by 0.6.0, each such decision cites an assumption instead (F47's interim
+rule); the converter turns each into the field.
 
 ## SG-AUTO-05. Risk, nested
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: medium
-- confidence: very low
+- confidence: low
 - lock-in: cheap
 - findings: F6
 
-Risk relative to the spec, the area and the item (F6), and what risk changes: the ceiling, how
-often review points come, how strict the checks are.
+**Ruled (agent, for nikessel):** the spec names its criticality in its setup (one sentence on what
+a failure costs, and a level from `low` to `critical`); an area's risk is relative to its spec and
+an item's to its area, as 0.6.0's four words. Risk changes two things: the ceiling, through the
+spec's risk binding (as 0.6.0), and how soon an item written by the agent comes back for review
+(a shorter wait at higher risk). It does not change how strict the checks are.
+
+**Least sure:** whether the spec-level criticality should change anything mechanically. The agent
+made it a recorded statement only.
 
 ## SG-AUTO-06. Autonomy against what it later costs
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: medium
-- confidence: very low
+- confidence: medium
 - lock-in: costly
 - findings: F45, F46
 
-What spottor records and computes so that autonomy can be compared by later cost (F45): revisions,
-retirements and their causes tied to the mode an item was written at, time from the activity log
-(F46), and which report shows it.
+**Ruled (agent, for nikessel):** from the write history (SG-AUTO-02), `spottor costs` totals per
+rung: items written, how many had their statement later changed, how many were retired and by
+which cause, and the human's active time in the periods in which they were written (F46). For code,
+the same per commit trailer: lines written at each rung and how many were later changed. It is a
+report only, with its denominators.
 
 ## SG-AUTO-07. Disagreement and check-ins
-- kind: question
+- kind: decision
 - area: AUTO
 - triage: session
+- status: ruled by the agent 2026-11-25
 - risk: low
-- confidence: very low
+- confidence: low
 - lock-in: cheap
 - findings: F4, F5, F7
 
-Whether guided or direct disagreement (F4) and check-ins (F5) are settings in the types, with the
-tool reminding the agent (for example, work done since the last check-in), or guidance only (F7).
+**Ruled (agent, for nikessel):** disagreement (direct or guided, with F4's exception) is a setting
+in the configuration that `guide` reads, so the agent is told which applies; it is not recorded
+per write. Check-ins are recorded: `spottor checkin` logs one, and `check` reminds (a note, not a
+warning) when the writes above `recommend` since the last check-in pass a number the
+configuration sets (off by default).
+
+**Least sure:** whether nikessel wants the check-in reminder to warn, which would block pushes
+under `--deny-warnings`.
