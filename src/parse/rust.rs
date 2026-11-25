@@ -44,7 +44,9 @@ impl<'a> Lines<'a> {
 
     fn slice(&self, span: Span) -> &'a str {
         let (a, b) = (self.offset(span.start()), self.offset(span.end()));
-        self.src.get(a..b).unwrap_or("")
+        // Invariant: both offsets come from `char_indices` of this source (or its length), so
+        // they fall on char boundaries, and a span's start is never after its end.
+        &self.src[a..b]
     }
 }
 
@@ -61,7 +63,30 @@ pub fn parts(src: &str) -> Result<Vec<Part>, RustError> {
         out: &mut out,
     };
     w.items(&file.items, &[])?;
-    Ok(out)
+    Ok(merge_same_paths(out))
+}
+
+/// Parts of one path and kind (a definition for each `cfg`, say) are one part: their texts in
+/// file order, from the first one's first line to the last one's last line. A test only if each
+/// is.
+fn merge_same_paths(parts: Vec<Part>) -> Vec<Part> {
+    let mut out: Vec<Part> = Vec::with_capacity(parts.len());
+    for p in parts {
+        match out
+            .iter_mut()
+            .find(|o| o.path == p.path && o.kind == p.kind)
+        {
+            Some(o) => {
+                o.text.push('\n');
+                o.text.push_str(&p.text);
+                o.first_line = o.first_line.min(p.first_line);
+                o.last_line = o.last_line.max(p.last_line);
+                o.test &= p.test;
+            }
+            None => out.push(p),
+        }
+    }
+    out
 }
 
 fn is_test(attrs: &[Attribute]) -> bool {
@@ -290,6 +315,16 @@ mod tests {
         assert!(test("tests::it_waits"));
         assert!(!test("tests::helper"));
         assert!(!test("tests"));
+    }
+
+    #[test]
+    fn definitions_of_one_path_under_each_cfg_are_one_part() {
+        let src =
+            "#[cfg(unix)]\nfn sync() -> u8 { 1 }\n\n#[cfg(not(unix))]\nfn sync() -> u8 { 2 }\n";
+        let parts = parts(src).unwrap();
+        assert_eq!(parts.len(), 1);
+        assert_eq!((parts[0].first_line, parts[0].last_line), (1, 5));
+        assert!(parts[0].text.contains('1') && parts[0].text.contains('2'));
     }
 
     #[test]

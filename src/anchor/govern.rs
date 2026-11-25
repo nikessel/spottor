@@ -40,7 +40,10 @@ pub struct GovernSection {
 impl GovernSection {
     /// Read `[govern]`; a pattern without a reason is an error.
     pub fn from_config(config: &Config) -> Result<GovernSection, ConfigError> {
-        let g: GovernSection = config.section("govern")?.unwrap_or_default();
+        let Some(g) = config.section::<GovernSection>("govern")? else {
+            // No section: no governed directories and no exclusions.
+            return Ok(GovernSection::default());
+        };
         for (pattern, reason) in g.exclude.iter().chain(&g.ids_allowed) {
             if reason.trim().is_empty() {
                 return Err(ConfigError::Section {

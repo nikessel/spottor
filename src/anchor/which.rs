@@ -4,7 +4,7 @@
 use std::collections::BTreeSet;
 
 use super::content::ContentError;
-use super::resolve::Resolver;
+use super::resolve::{ResolveError, Resolver};
 use super::selector::{RelPath, Target};
 use crate::model::Spec;
 use crate::model::id::RequirementId;
@@ -42,7 +42,7 @@ pub enum Which {
 }
 
 /// Every anchor of the spec that governs `file` (any line), with the lines it covers.
-fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Vec<Governing> {
+fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governing>, ContentError> {
     let mut out = Vec::new();
     for (id, req) in &spec.requirements {
         if req.core.status.is_retired() {
@@ -62,8 +62,12 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Vec<Governing> {
             let lines = if t.is_whole() {
                 None
             } else {
-                // A part that cannot be resolved now still governs its file, at no line.
-                res.select(&t).ok().and_then(|s| s.lines)
+                match res.select(&t) {
+                    Ok(s) => s.lines,
+                    Err(ResolveError::Content(e)) => return Err(e),
+                    // A part that cannot be resolved now still governs its file, at no line.
+                    Err(_) => None,
+                }
             };
             out.push(Governing {
                 item: id.clone(),
@@ -75,7 +79,7 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Vec<Governing> {
         }
     }
     out.sort();
-    out
+    Ok(out)
 }
 
 /// The items that govern `file` (and `line`, when given), else those of its neighbours.
@@ -85,7 +89,7 @@ pub fn which(
     file: &RelPath,
     line: Option<usize>,
 ) -> Result<Which, ContentError> {
-    let mut here = governing(spec, res, file.as_str());
+    let mut here = governing(spec, res, file.as_str())?;
     if let Some(l) = line {
         here.retain(|g| g.lines.is_none_or(|(a, b)| a <= l && l <= b));
     }
@@ -94,14 +98,18 @@ pub fn which(
     }
     let mut dir = file.parent().map(str::to_owned);
     loop {
-        let d = dir.clone().unwrap_or_default();
+        let d = match &dir {
+            Some(d) => d.clone(),
+            // The root.
+            None => String::new(),
+        };
         let mut seen = BTreeSet::new();
         let mut items = Vec::new();
         for f in res.wt.files_under(&d)? {
             if f == file.as_str() {
                 continue;
             }
-            for g in governing(spec, res, f) {
+            for g in governing(spec, res, f)? {
                 if seen.insert((g.item.clone(), g.selector.clone())) {
                     items.push(g);
                 }
