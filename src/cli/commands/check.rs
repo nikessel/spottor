@@ -74,6 +74,9 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             Outcome::Unreadable(_) => None,
         };
         diags.extend(findings(&outcome, &registry, env, &shown, &config, &repo));
+        if let Outcome::Loaded(l) = &outcome {
+            diags.extend(crate::view::in_step(&l.spec, &dir, &shown)?);
+        }
         if let Some(b) = &base {
             let current = match &outcome {
                 Outcome::Loaded(l) => Some(&l.spec),

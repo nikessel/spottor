@@ -86,15 +86,15 @@ pub enum Command {
     /// Check every spec at or below the current directory.
     Check(check::CheckArgs),
     /// Show items, with their links both ways.
-    Show(stubs::ShowArgs),
+    Show(show::ShowArgs),
     /// Render the markdown views.
-    Render(stubs::RenderArgs),
+    Render(render::RenderArgs),
     /// Rewrite spec files in canonical form.
     Fmt(fmt::FmtArgs),
     /// Lint one text against the language.
     LintText(lint_text::LintTextArgs),
     /// Print a guide.
-    Guide(stubs::GuideArgs),
+    Guide(guide::GuideArgs),
     /// Toggle activity tracking.
     Active(active::ActiveArgs),
     /// Anchor a requirement to what implements and enforces it, or record its anchors as reviewed.
@@ -139,12 +139,15 @@ pub enum CliError {
     /// The vocabulary cannot be read.
     #[error(transparent)]
     Vocabulary(#[from] crate::lang::vocab::VocabularyError),
+    /// The committed views could not be read.
+    #[error(transparent)]
+    View(#[from] crate::view::ViewError),
+    /// An item cannot be shown.
+    #[error(transparent)]
+    Show(#[from] crate::view::show::ShowError),
     /// Bad usage that clap cannot catch.
     #[error("{0}")]
     Usage(String),
-    /// The command is not built yet.
-    #[error("`spottor {0}` is not built yet")]
-    NotBuilt(&'static str),
     /// An anchor command failed.
     #[error(transparent)]
     Anchor(#[from] crate::anchor::AnchorError),
@@ -174,10 +177,10 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Move(a) => move_item::run(&env, a),
         Command::Term(a) => term::run(&env, a),
         Command::Word(a) => word::run(&env, a),
-        Command::Show(_) => stubs::not_built("show"),
-        Command::Render(_) => stubs::not_built("render"),
+        Command::Show(a) => show::run(&env, a),
+        Command::Render(a) => render::run(&env, a),
         Command::LintText(a) => lint_text::run(&env, a),
-        Command::Guide(_) => stubs::not_built("guide"),
+        Command::Guide(a) => guide::run(&env, a),
         Command::Active(a) => active::run(&env, a),
         Command::Stats(a) => stats::run(&env, a),
         Command::Checkin(a) => checkin::run(&env, a),

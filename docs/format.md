@@ -49,6 +49,7 @@ reference; this page says how they look on disk.
 <spec>/.retired/<kind>.json      retired items and tombstones of one kind:
                                  need, non-goal, group, dimension, report, requirement,
                                  decision, question, assumption, spike
+<spec>/views/*.md                the markdown views, rendered (optional; see below)
 ```
 
 A live item is in its own file, named by its number. A retired item (status `retired`) lives only
@@ -282,14 +283,27 @@ The current spec is named in `.git/spottor/current-spec` (its directory relative
 `active on` sets it; a write to another spec switches it (ending the human's open period there
 with `switch` and opening one in the new spec), or is refused, as `[activity] other_spec` says.
 
+## The views: `<spec>/views/`
+
+Markdown rendered from the spec by `spottor render`, never edited by hand: `index.md` (counts,
+what comes back, decisions taken on a human's behalf least sure first, open questions),
+`areas/CODE.md` (each area's items in full), `needs.md` (groups, needs, non-goals, dimensions,
+spec-wide reports), `decisions.md`, `dictionary.md` and `trace.md` (each requirement with its
+enforcers, anchors, code mode and stale links). They are a pure function of the spec, with no
+date in them. A spec keeps views once `views/` exists: from then on every write through the
+transaction rewrites the views it changes, and `check` reports a view that differs, is missing,
+or names no part of the spec (`V001 view-out-of-step`, an error). A spec without `views/` gets
+`V002 views-not-rendered`, allowed by default. Only `.md` files under `views/` are views.
+
 ## Configuration: `spottor.toml`
 
 At the repository root (or `.config/spottor.toml`, not both); a `spottor.toml` in a subdirectory
 overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `main_branch`),
 `[lints]` (`CODE|name|group = "allow"|"warn"|"deny"`; groups: `model`, `store`, `review`, `lang`,
-`anchor`, `parse`, `auto`, `strict`, `pedantic`), `[output]` (`limit`, default 200 lines),
-`[govern]` and `[parsers]` (below), `[activity]`, `[compare]` for the areas that read them, and
-`[review]`:
+`anchor`, `parse`, `auto`, `view`, `strict`, `pedantic`), `[output]` (`limit`, default 200
+lines), `[govern]` and `[parsers]` (below), `[activity]`, `[compare]` for the areas that read them,
+`[guide]` (`disagree = "direct" | "guided"`, default `direct`: the way to disagree the method guide
+prints) and `[review]`:
 
 ```toml
 [review]
