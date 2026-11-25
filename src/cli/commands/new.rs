@@ -11,7 +11,6 @@ use super::super::{CliError, Env};
 use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
-use crate::model::grade::Grade;
 use crate::model::history::{Mode, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
@@ -27,6 +26,7 @@ use crate::model::point::{Event, EventName, Point};
 use crate::model::revision::Revision;
 use crate::model::setup::Area;
 use crate::model::spec::AreaEntry;
+use crate::review::text::GradeText;
 use crate::store::layout;
 use crate::write::{ChangeError, Touch, Transaction};
 
@@ -130,9 +130,10 @@ pub struct AssumptionArgs {
     /// The claim.
     #[arg(long)]
     pub statement: String,
-    /// How sure, with its review point: `high/likely@2027-01-25`.
+    /// How sure, with its review point: `high/likely@2027-01-25` (with no point, the
+    /// configuration's for the confidence).
     #[arg(long, value_name = "GRADE")]
-    pub grade: Grade,
+    pub grade: GradeText,
     /// What would show it wrong.
     #[arg(long)]
     pub signpost: String,
@@ -167,9 +168,10 @@ pub struct ReportArgs {
     /// The markdown file's name, already in the reports directory the sidecar goes to.
     #[arg(long, value_name = "NAME.md")]
     pub file: String,
-    /// How sure its findings are, with the review point: `medium@2027-01-25`.
+    /// How sure its findings are, with the review point: `medium@2027-01-25` (with no point,
+    /// the configuration's for the confidence).
     #[arg(long, value_name = "GRADE")]
-    pub grade: Grade,
+    pub grade: GradeText,
 }
 
 /// `new need`.
@@ -290,9 +292,10 @@ pub struct DecisionArgs {
     /// The human the agent decided for.
     #[arg(long, value_name = "NAME", requires_all = ["on_behalf_grade", "on_behalf_why"])]
     pub on_behalf_of: Option<String>,
-    /// How sure the agent is the human would have chosen this: `GRADE@DATE`.
+    /// How sure the agent is the human would have chosen this: `GRADE@DATE` (with no point,
+    /// the configuration's for the confidence).
     #[arg(long, value_name = "GRADE", requires = "on_behalf_of")]
-    pub on_behalf_grade: Option<Grade>,
+    pub on_behalf_grade: Option<GradeText>,
     /// One sentence on why.
     #[arg(long, value_name = "TEXT", requires = "on_behalf_of")]
     pub on_behalf_why: Option<String>,
@@ -450,7 +453,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     ))
                 })?;
                 let group: GroupId = g.parse().map_err(|e| usage(format!("{e}")))?;
-                let grade: Grade = grade.parse().map_err(|e| usage(format!("{e}")))?;
+                let grade: GradeText = grade.parse().map_err(|e| usage(format!("{e}")))?;
+                let grade = grade
+                    .resolve(&config.review, ItemKind::Need, today)
+                    .map_err(|e| usage(e.to_string()))?;
                 let revision = pin(spec, &ItemId::Group(group))?.revision;
                 serves.insert(group, GroupLink { revision, grade });
             }
@@ -574,7 +580,9 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             let on_behalf = match (&a.on_behalf_of, &a.on_behalf_grade, &a.on_behalf_why) {
                 (Some(of), Some(grade), Some(why)) => Some(OnBehalf {
                     of: of.clone(),
-                    grade: grade.clone(),
+                    grade: grade
+                        .resolve(&config.review, ItemKind::Decision, today)
+                        .map_err(|e| usage(e.to_string()))?,
                     why: why.clone(),
                 }),
                 (None, None, None) => None,
@@ -688,7 +696,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 Assumption {
                     core: Core::proposed(a.title.clone(), today),
                     statement: a.statement.clone(),
-                    grade: a.grade.clone(),
+                    grade: a
+                        .grade
+                        .resolve(&config.review, ItemKind::Assumption, today)
+                        .map_err(|e| usage(e.to_string()))?,
                     signpost: a.signpost.clone(),
                     verdict: Verdict::Open,
                 },
@@ -737,7 +748,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     Report {
                         core: Core::proposed(a.title.clone(), today),
                         file: a.file.clone(),
-                        grade: a.grade.clone(),
+                        grade: a
+                            .grade
+                            .resolve(&config.review, ItemKind::Report, today)
+                            .map_err(|e| usage(e.to_string()))?,
                         content,
                     },
                 );

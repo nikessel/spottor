@@ -23,14 +23,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) A write that adds an error is refused
 - **Terms:** `spottor`
-- **Implemented in:** `src/write/mod.rs::&lt;Transaction&lt;'a,Changed&gt;&gt;::check`, `src/cli/output.rs::print_refusal`
-- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written`, test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write`, test: `tests/lang.rs::a_write_that_adds_a_language_error_is_refused`
+- **Implemented in:** `src/write/mod.rs::<Transaction<'a,Changed>>::check`, `src/cli/output.rs::print_refusal`
+- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written`, test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write`, test: `tests/lang.rs::a_write_that_adds_a_language_error_is_refused`, test: `tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused`
 - **Code mode:** autonomous
 
 ### <a id="cli-r002"></a>CLI-R002 A dry run
@@ -59,7 +59,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D006](../areas/CLI.md#cli-d006) Lint levels in the configuration
 - **Terms:** `diagnostic`, `lint level`, `spottor`
-- **Implemented in:** `src/diag/levels.rs::Levels`, `src/model/allow.rs::&lt;Allows&gt;::insert`, `src/diag/registry.rs::allowed`
+- **Implemented in:** `src/diag/levels.rs::Levels`, `src/model/allow.rs::<Allows>::insert`, `src/diag/registry.rs::allowed`
 - **Enforced in:** test: `src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group`, test: `src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so`, test: `src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused`, test: `tests/cli.rs::a_lint_level_from_the_configuration_applies`, test: `tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read`, test: `src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed`
 - **Code mode:** autonomous
 
@@ -83,14 +83,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for JSON, spottor SHALL print one JSON object for each diagnostic.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [CLI-D007](../areas/CLI.md#cli-d007) Output for people and for agents
 - **Terms:** `author`, `diagnostic`, `spottor`
 - **Implemented in:** `src/diag/render.rs::render`
-- **Enforced in:** test: `tests/cli.rs::json_output_is_one_object_per_line`
+- **Enforced in:** test: `tests/cli.rs::json_output_is_one_object_per_line`, test: `tests/cli.rs::output_over_the_limit_goes_to_a_file`
 - **Code mode:** autonomous
 
 ### <a id="cli-r006"></a>CLI-R006 Exit code for a denied check
@@ -134,7 +134,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D011](../areas/CLI.md#cli-d011) Comparing against a base commit
 - **Terms:** `base commit`, `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run`, `src/cli/commands/check.rs::known_at`, `src/cli/git.rs::&lt;Git&gt;::spec_at`, `src/cli/git.rs::&lt;Git&gt;::export`
+- **Implemented in:** `src/cli/commands/check.rs::run`, `src/cli/commands/check.rs::known_at`, `src/cli/git.rs::<Git>::spec_at`, `src/cli/git.rs::<Git>::export`
 - **Enforced in:** test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new`, test: `src/cli/git.rs::tests::batch_output_splits_into_each_blob`
 - **Code mode:** autonomous
 
@@ -179,7 +179,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) Move and renumber
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::&lt;Spec&gt;::resolve`, `src/cli/commands/apply.rs::current`
+- **Implemented in:** `src/model/spec.rs::<Spec>::resolve`, `src/cli/commands/apply.rs::current`
 - **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now`, test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item`, test: `tests/view.rs::an_old_id_leads_to_the_item_it_moved_to`
 - **Code mode:** autonomous
 
@@ -224,7 +224,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D001](../areas/CLI.md#cli-d001) Ids that collide across branches
 - **Terms:** `main branch`, `spottor`
-- **Implemented in:** `src/cli/git.rs::&lt;Git&gt;::main_branch`, `src/cli/commands/init.rs::main_branch`
+- **Implemented in:** `src/cli/git.rs::<Git>::main_branch`, `src/cli/commands/init.rs::main_branch`
 - **Enforced in:** test: `tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master`
 - **Code mode:** autonomous
 
@@ -239,7 +239,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D012](../areas/CLI.md#cli-d012) git for history, not for checking
 - **Terms:** `git`, `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::discover`, `src/store/repo.rs::&lt;Repo&gt;::state_dir`
+- **Implemented in:** `src/store/repo.rs::<Repo>::discover`, `src/store/repo.rs::<Repo>::state_dir`
 - **Enforced in:** test: `tests/cli.rs::a_spec_outside_any_git_repository_is_checked`, test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git`
 - **Code mode:** autonomous
 
@@ -254,7 +254,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D012](../areas/CLI.md#cli-d012) git for history, not for checking
 - **Terms:** `git`, `spottor`
-- **Implemented in:** `src/cli/git.rs::&lt;Git&gt;::of`, `src/cli/git.rs::GitError::Absent`
+- **Implemented in:** `src/cli/git.rs::<Git>::of`, `src/cli/git.rs::GitError::Absent`
 - **Enforced in:** test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git`
 - **Code mode:** autonomous
 

@@ -117,10 +117,20 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             (&a.diagnostic.path, a.diagnostic.code).cmp(&(&b.diagnostic.path, b.diagnostic.code))
         });
         let tally = print_diagnostics(&leveled, env.diag_format(), config.output.limit, &repo)?;
-        if let (Some(s), super::super::OutputFormat::Human) = (share, env.format)
+        if let Some(s) = share
             && s.active > 0
         {
-            println!("{}", s.summary());
+            match env.format {
+                super::super::OutputFormat::Human => println!("{}", s.summary()),
+                super::super::OutputFormat::Json => println!(
+                    "{}",
+                    serde_json::json!({
+                        "built": s.built,
+                        "active": s.active,
+                        "planned": s.active - s.built,
+                    })
+                ),
+            }
         }
         failed |= tally.errors > 0;
     }

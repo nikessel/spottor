@@ -100,7 +100,8 @@ fn read_list(path: &Path) -> Result<List, TrustError> {
 }
 
 /// The hash over the command and each of its words that names a file in the repository.
-fn programs(repo: &Repo, spec: &CustomSpec) -> Result<String, TrustError> {
+/// A hash of the parser's command and of each program file it names, as they are now.
+pub fn programs(repo: &Repo, spec: &CustomSpec) -> Result<String, TrustError> {
     let mut all = Vec::new();
     for word in &spec.command {
         all.extend_from_slice(word.as_bytes());

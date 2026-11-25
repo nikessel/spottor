@@ -59,7 +59,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [VIEW-D003](../areas/VIEW.md#view-d003) The views are committed
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/step.rs::in_step`, `src/cli/commands/check.rs::run`, `src/write/mod.rs::&lt;Transaction&lt;'a,Changed&gt;&gt;::check`
+- **Implemented in:** `src/view/step.rs::in_step`, `src/cli/commands/check.rs::run`, `src/write/mod.rs::<Transaction<'a,Changed>>::check`
 - **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error`, test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors`, test: `tests/view.rs::a_write_keeps_the_views_in_step`, test: `tests/view.rs::views_in_step_are_no_error`
 - **Code mode:** autonomous
 
@@ -74,7 +74,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `id`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::&lt;Page&lt;'a&gt;&gt;::label`
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::label`
 - **Enforced in:** test: `tests/view.rs::each_id_in_a_view_is_shown_with_its_title`
 - **Code mode:** autonomous
 
@@ -89,7 +89,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D005](../areas/VIEW.md#view-d005) The same input gives the same output
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/mod.rs::&lt;Views&gt;::of`
+- **Implemented in:** `src/view/mod.rs::<Views>::of`
 - **Enforced in:** test: `tests/view.rs::the_same_spec_gives_the_same_views`
 - **Code mode:** autonomous
 
@@ -120,7 +120,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `anchor`, `spottor`
 - **Implemented in:** `src/view/pages.rs::trace`
-- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors`, test: `tests/view.rs::the_trace_table_names_a_stale_link`
+- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors`, test: `tests/view.rs::the_trace_table_names_a_stale_link`, test: `src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none`
 - **Code mode:** autonomous
 
 ### <a id="view-r008"></a>VIEW-R008 A warm check within a second

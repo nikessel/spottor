@@ -3,7 +3,7 @@
 
 pub mod diff;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use jiff::civil::Date;
@@ -318,21 +318,27 @@ impl<'a> Transaction<'a, Changed> {
         &self.state.spec
     }
 
-    /// Run the checks before and after; refuse if the change adds an error (by code and subject).
+    /// Run the checks before and after; refuse if the change adds an error (by code and subject:
+    /// a second error with the code and subject of one there before is added too).
     pub fn check(mut self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
         let base = &self.base;
         let mut before_diags = base.loaded.diagnostics.clone();
         before_diags.extend(run_checks(&base.loaded.spec, base, today));
-        let before: BTreeSet<(Code, Subject)> = errors(before_diags, base.config)
-            .iter()
-            .map(|l| moved_with(l.diagnostic.key(), &self.state.spec))
-            .collect();
+        let mut before: BTreeMap<(Code, Subject), usize> = BTreeMap::new();
+        for l in errors(before_diags, base.config) {
+            *before
+                .entry(moved_with(l.diagnostic.key(), &self.state.spec))
+                .or_default() += 1;
+        }
         let mut after_diags = base.loaded.diagnostics.clone();
         after_diags.extend(run_checks(&self.state.spec, base, today));
-        let new: Vec<Leveled> = errors(after_diags, base.config)
-            .into_iter()
-            .filter(|l| !before.contains(&l.diagnostic.key()))
-            .collect();
+        let mut new: Vec<Leveled> = Vec::new();
+        for l in errors(after_diags, base.config) {
+            match before.get_mut(&l.diagnostic.key()) {
+                Some(left) if *left > 0 => *left -= 1,
+                _ => new.push(l),
+            }
+        }
         if !new.is_empty() {
             return Err(TxError::Refused(new));
         }

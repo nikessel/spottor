@@ -29,7 +29,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D002](../areas/LANG.md#lang-d002) A dictionary and a vocabulary; [LANG-D009](../areas/LANG.md#lang-d009) English only
 - **Terms:** `dictionary`, `spottor`, `statement`, `vocabulary`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::unknown`, `src/lang/lexicon.rs::&lt;Lexicon&lt;'a&gt;&gt;::new`, `src/lang/check.rs::check`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word`, `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown`, `src/lang/lexicon.rs::<Lexicon<'a>>::new`, `src/lang/check.rs::check`
 - **Enforced in:** test: `tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error`, test: `tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words`, test: `tests/lang.rs::an_unreadable_vocabulary_is_an_error`, test: `src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words`, test: `src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word`, test: `tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words`
 - **Code mode:** autonomous
 
@@ -44,7 +44,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words
 - **Terms:** `spec`, `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::count`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::sentences`, `src/lang/check.rs::limits`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::count`, `src/lang/text.rs::<Scan<'_,'a,'_>>::sentences`, `src/lang/check.rs::limits`
 - **Enforced in:** test: `tests/lang.rs::a_statement_over_the_word_limit_is_an_error`
 - **Code mode:** autonomous
 
@@ -59,7 +59,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [LANG-D005](../areas/LANG.md#lang-d005) Needs keep the shape of a requirement
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/ears.rs::parse`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::statement`
+- **Implemented in:** `src/lang/ears.rs::parse`, `src/lang/text.rs::<Scan<'_,'a,'_>>::statement`
 - **Enforced in:** test: `tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error`, test: `src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject`, test: `src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why`
 - **Code mode:** autonomous
 
@@ -74,7 +74,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D004](../areas/LANG.md#lang-d004) The subject of a requirement
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::subject`, `src/lang/lexicon.rs::&lt;Lexicon&lt;'a&gt;&gt;::is_system`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject`, `src/lang/lexicon.rs::<Lexicon<'a>>::is_system`
 - **Enforced in:** test: `tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error`
 - **Code mode:** autonomous
 
@@ -89,7 +89,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D006](../areas/LANG.md#lang-d006) One act for each response
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::acts`, `src/model/allow.rs::Allows`, `src/diag/registry.rs::&lt;Registry&gt;::run`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::acts`, `src/model/allow.rs::Allows`, `src/diag/registry.rs::<Registry>::run`
 - **Enforced in:** test: `tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it`, test: `src/model/allow.rs::tests::an_allow_reads_by_id_or_name_and_writes_by_id`, test: `src/model/allow.rs::tests::an_unknown_code_or_an_empty_reason_does_not_read`
 - **Code mode:** autonomous
 
@@ -104,7 +104,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words
 - **Terms:** `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::keywords`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/builtin.rs::MODAL_WORDS`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords`, `src/lang/text.rs::<Scan<'_,'a,'_>>::word`, `src/lang/builtin.rs::MODAL_WORDS`
 - **Enforced in:** test: `tests/lang.rs::a_modal_word_in_a_statement_is_an_error`, test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported`
 - **Code mode:** autonomous
 
@@ -119,7 +119,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words; [MODEL-D008](../areas/MODEL.md#model-d008) Specific at every level
 - **Terms:** `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::word`, `src/lang/builtin.rs::VAGUE_WORDS`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word`, `src/lang/builtin.rs::VAGUE_WORDS`
 - **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning`, test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported`
 - **Code mode:** autonomous
 
@@ -134,7 +134,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D002](../areas/LANG.md#lang-d002) A dictionary and a vocabulary
 - **Terms:** `spottor`, `term`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::entry`, `src/lang/lexicon.rs::&lt;TermRef&lt;'_&gt;&gt;::replacement`, `src/cli/commands/term.rs::run`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::entry`, `src/lang/lexicon.rs::<TermRef<'_>>::replacement`, `src/cli/commands/term.rs::run`
 - **Enforced in:** test: `tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement`, test: `tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement`
 - **Code mode:** autonomous
 
@@ -149,7 +149,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [LANG-D008](../areas/LANG.md#lang-d008) A changed term brings its users back
 - **Terms:** `due`, `review`, `spottor`, `term`
-- **Implemented in:** `src/lang/terms.rs::record_terms`, `src/lang/terms.rs::stale_terms`, `src/lang/check.rs::term_records`, `src/write/mod.rs::&lt;Transaction&lt;'a,Opened&gt;&gt;::apply`, `src/review/due.rs::current`
+- **Implemented in:** `src/lang/terms.rs::record_terms`, `src/lang/terms.rs::stale_terms`, `src/lang/check.rs::term_records`, `src/write/mod.rs::<Transaction<'a,Opened>>::apply`, `src/review/due.rs::current`
 - **Enforced in:** test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`
 - **Code mode:** autonomous
 
@@ -164,7 +164,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D001](../areas/LANG.md#lang-d001) An area reads its own words and the words of the spec
 - **Terms:** `spottor`, `term`
-- **Implemented in:** `src/lang/lexicon.rs::Lexicon::elsewhere`, `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::unknown`
+- **Implemented in:** `src/lang/lexicon.rs::Lexicon::elsewhere`, `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown`
 - **Enforced in:** test: `tests/lang.rs::a_term_only_another_area_defines_is_an_error`
 - **Code mode:** autonomous
 
@@ -193,7 +193,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D003](../areas/LANG.md#lang-d003) A spec can define a built-in term again
 - **Terms:** `spec`, `spottor`, `term`
-- **Implemented in:** `src/lang/lexicon.rs::&lt;Lexicon&lt;'a&gt;&gt;::new`, `src/lang/builtin.rs::terms`
+- **Implemented in:** `src/lang/lexicon.rs::<Lexicon<'a>>::new`, `src/lang/builtin.rs::terms`
 - **Enforced in:** test: `tests/lang.rs::a_spec_may_define_a_built_in_term_again`, test: `src/lang/builtin.rs::tests::the_kinds_of_item_are_built_in_terms`
 - **Code mode:** autonomous
 
@@ -208,7 +208,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) Length, modal words and vague words
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/text.rs::&lt;Scan&lt;'_,'a,'_&gt;&gt;::keywords`, `src/lang/token.rs::&lt;Keyword&gt;::is_normative`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords`, `src/lang/token.rs::<Keyword>::is_normative`
 - **Enforced in:** test: `tests/lang.rs::a_normative_keyword_in_prose_is_a_warning`
 - **Code mode:** autonomous
 

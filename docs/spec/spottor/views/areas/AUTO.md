@@ -29,7 +29,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D006](../areas/AUTO.md#auto-d006) Automation is an area; [AUTO-D008](../areas/AUTO.md#auto-d008) Each write records its mode and author
 - **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::&lt;Limits&gt;::mode_of`
+- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::<Limits>::mode_of`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author`, test: `tests/transaction.rs::a_write_records_date_act_mode_and_author`
 - **Code mode:** autonomous
 
@@ -44,7 +44,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D006](../areas/AUTO.md#auto-d006) Automation is an area; [AUTO-D008](../areas/AUTO.md#auto-d008) Each write records its mode and author
 - **Terms:** `author`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record`, `src/cli/env.rs::&lt;Env&gt;::writer`
+- **Implemented in:** `src/write/mod.rs::record`, `src/cli/env.rs::<Env>::writer`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author`, test: `tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person`
 - **Code mode:** autonomous
 
@@ -59,7 +59,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D008](../areas/AUTO.md#auto-d008) Each write records its mode and author
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/env.rs::&lt;Env&gt;::writer`, `src/model/history.rs::Author::Agent`
+- **Implemented in:** `src/cli/env.rs::<Env>::writer`, `src/model/history.rs::Author::Agent`
 - **Enforced in:** test: `tests/auto_cli.rs::an_agent_write_records_the_human_it_wrote_for`
 - **Code mode:** autonomous
 
@@ -74,7 +74,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) The rungs; [AUTO-D010](../areas/AUTO.md#auto-d010) The autonomy setup
 - **Terms:** `mode`, `setup`, `spottor`
-- **Implemented in:** `src/auto/ceiling.rs::&lt;Limits&gt;::mode_of`, `src/model/setup.rs::&lt;AutonomySetup&gt;::resolve`
+- **Implemented in:** `src/auto/ceiling.rs::<Limits>::mode_of`, `src/model/setup.rs::<AutonomySetup>::resolve`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup`, test: `tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind`
 - **Code mode:** autonomous
 
@@ -89,7 +89,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) The rungs; [AUTO-D010](../areas/AUTO.md#auto-d010) The autonomy setup
 - **Terms:** `ceiling`, `mode`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::&lt;Limits&gt;::is_above`, `src/model/history.rs::&lt;Mode&gt;::is_above`
+- **Implemented in:** `src/write/mod.rs::record`, `src/auto/ceiling.rs::<Limits>::is_above`, `src/model/history.rs::<Mode>::is_above`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written`, test: `tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous`, test: `tests/transaction.rs::a_write_above_its_ceiling_is_refused`
 - **Code mode:** autonomous
 
@@ -239,7 +239,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D004](../areas/AUTO.md#auto-d004) Writes need the human while enforced
 - **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::&lt;TxState&gt;::applied`, `src/auto/config.rs::Enforce`, `src/auto/activity.rs::active_humans`
+- **Implemented in:** `src/auto/mod.rs::<TxState>::applied`, `src/auto/config.rs::Enforce`, `src/auto/activity.rs::active_humans`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced`, test: `tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured`, test: `tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active`
 - **Code mode:** autonomous
 
@@ -254,7 +254,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D005](../areas/AUTO.md#auto-d005) The current spec
 - **Terms:** `current spec`, `spec`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::&lt;TxState&gt;::open`, `src/auto/mod.rs::&lt;TxState&gt;::committed`, `src/auto/activity.rs::switch_to`, `src/auto/activity.rs::current_spec`
+- **Implemented in:** `src/auto/mod.rs::<TxState>::open`, `src/auto/mod.rs::<TxState>::committed`, `src/auto/activity.rs::switch_to`, `src/auto/activity.rs::current_spec`
 - **Enforced in:** test: `tests/auto_cli.rs::a_write_to_another_spec_is_refused_where_configured`, test: `tests/auto_cli.rs::a_write_to_another_spec_switches_to_it_by_default`
 - **Code mode:** autonomous
 
@@ -299,7 +299,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D014](../areas/AUTO.md#auto-d014) Disagreement and check-ins
 - **Terms:** `author`, `check-in`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::&lt;TxState&gt;::checked`, `src/auto/activity.rs::since_checkin`
+- **Implemented in:** `src/auto/mod.rs::<TxState>::checked`, `src/auto/activity.rs::since_checkin`
 - **Enforced in:** test: `tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend`
 - **Code mode:** autonomous
 

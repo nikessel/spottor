@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE an author asks for JSON, spottor SHALL print one JSON object for each diagnostic.",
@@ -95,6 +108,11 @@
         "class": "test",
         "selector": "tests/cli.rs::json_output_is_one_object_per_line",
         "hash": "90ea420e75699f33a95eaafd581c4f30a3a2c615"
+      },
+      {
+        "class": "test",
+        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file",
+        "hash": "9127e7855f2555688da4029a8fa407d33338357e"
       }
     ]
   },

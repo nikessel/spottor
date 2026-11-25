@@ -190,18 +190,73 @@ pub fn verdict(v: &Verdict) -> String {
 }
 
 /// Text made safe for one markdown line or table cell: no line breaks, no table bars, no HTML.
+/// Inside a code span (between backtick runs of one length) `<` and `>` stay as written, since
+/// markdown shows a code span as it is and would show `&lt;` there.
 pub fn inline(s: &str) -> String {
+    let chars: Vec<char> = s.chars().collect();
     let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
+    let mut i = 0;
+    // The length of the backtick run that closes the open code span.
+    let mut open: Option<usize> = None;
+    while i < chars.len() {
+        let c = chars[i];
+        if c == '`' {
+            let run = chars[i..].iter().take_while(|&&b| b == '`').count();
+            match open {
+                Some(n) if n == run => open = None,
+                Some(_) => {}
+                None if closes(&chars[i + run..], run) => open = Some(run),
+                None => {}
+            }
+            out.extend(std::iter::repeat_n('`', run));
+            i += run;
+            continue;
+        }
         match c {
             '\n' | '\r' => out.push(' '),
             '|' => out.push_str("\\|"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
+            '<' if open.is_none() => out.push_str("&lt;"),
+            '>' if open.is_none() => out.push_str("&gt;"),
             other => out.push(other),
         }
+        i += 1;
     }
     out
+}
+
+/// Text as one code span, made safe as `inline` makes it: the fence is one backtick longer than
+/// the longest run in the text.
+pub fn code(s: &str) -> String {
+    let mut longest = 0;
+    let mut run = 0;
+    for c in s.chars() {
+        run = if c == '`' { run + 1 } else { 0 };
+        longest = longest.max(run);
+    }
+    let fence = "`".repeat(longest + 1);
+    let pad = if s.starts_with('`') || s.ends_with('`') {
+        " "
+    } else {
+        ""
+    };
+    inline(&format!("{fence}{pad}{s}{pad}{fence}"))
+}
+
+/// Whether a backtick run of exactly `run` backticks comes later in `rest`.
+fn closes(rest: &[char], run: usize) -> bool {
+    let mut i = 0;
+    while i < rest.len() {
+        if rest[i] == '`' {
+            let n = rest[i..].iter().take_while(|&&b| b == '`').count();
+            if n == run {
+                return true;
+            }
+            i += n;
+        } else {
+            i += 1;
+        }
+    }
+    false
 }
 
 #[cfg(test)]
@@ -211,5 +266,14 @@ mod tests {
     #[test]
     fn inline_text_cannot_break_a_table_or_inject_html() {
         assert_eq!(inline("a | b\n<c>"), "a \\| b &lt;c&gt;");
+    }
+
+    #[test]
+    fn a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none() {
+        assert_eq!(inline("run `a <b> | c` <d>"), "run `a <b> \\| c` &lt;d&gt;");
+        assert_eq!(inline("``x ` <y>`` <z>"), "``x ` <y>`` &lt;z&gt;");
+        assert_eq!(inline("a ` <b>"), "a ` &lt;b&gt;");
+        assert_eq!(code("<A<'a>>::f"), "`<A<'a>>::f`");
+        assert_eq!(code("a`b"), "``a`b``");
     }
 }

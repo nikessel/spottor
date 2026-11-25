@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an author gives a grade with no review point, spottor SHALL set the point that the configuration gives for its confidence.",
@@ -113,6 +126,11 @@
         "class": "test",
         "selector": "src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait",
         "hash": "99b899b9eea02c2542b88b393400ca3a68c7f85a"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one",
+        "hash": "59632781afe58b615f7b1202275b5e5f0705b44d"
       }
     ]
   },

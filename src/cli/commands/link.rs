@@ -3,7 +3,6 @@
 
 use super::super::{CliError, Env};
 use super::apply::{Done, current, refuse, transact};
-use crate::model::Spec;
 use crate::model::grade::Grade;
 use crate::model::history::WriteAct;
 use crate::model::id::{DecisionId, ItemId, QuestionId};
@@ -11,6 +10,8 @@ use crate::model::kinds::Answer;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Pin};
 use crate::model::spec::Resolution;
 use crate::model::text::NonEmptyText;
+use crate::model::{ItemKind, Spec};
+use crate::review::text::GradeText;
 use crate::write::{ChangeError, Touch};
 
 /// Arguments of `link`.
@@ -23,9 +24,10 @@ pub struct LinkArgs {
     /// Why a requirement also refines this parent (needed for every parent after the first).
     #[arg(long)]
     pub reason: Option<String>,
-    /// The grade of a need's link to a group: `high/likely@2027-01-25`.
+    /// The grade of a need's link to a group: `high/likely@2027-01-25` (with no point, the
+    /// configuration's for the confidence).
     #[arg(long, value_name = "GRADE")]
-    pub grade: Option<Grade>,
+    pub grade: Option<GradeText>,
 }
 
 /// Arguments of `unlink`.
@@ -39,7 +41,18 @@ pub struct UnlinkArgs {
 
 /// Run `link`.
 pub fn run_link(env: &Env, a: LinkArgs) -> Result<u8, CliError> {
-    transact(env, |spec| link(spec, &a))
+    let grade = match &a.grade {
+        Some(g) => {
+            let repo = env.repo()?;
+            let config = env.config(&repo, &env.one_spec(&repo)?)?;
+            Some(
+                g.resolve(&config.review, ItemKind::Need, env.today)
+                    .map_err(|e| CliError::Usage(e.to_string()))?,
+            )
+        }
+        None => None,
+    };
+    transact(env, |spec| link(spec, &a, grade))
 }
 
 /// Run `unlink`.
@@ -164,7 +177,7 @@ fn unanswer(spec: &mut Spec, d: &DecisionId, q: &QuestionId) -> bool {
     held
 }
 
-fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
+fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, ChangeError> {
     let (from, to) = (&current(spec, &a.from)?, &current(spec, &a.to)?);
     if from == to {
         return Err(refuse(format!("{from} cannot link to itself")));
@@ -236,9 +249,9 @@ fn link(spec: &mut Spec, a: &LinkArgs) -> Result<Done, ChangeError> {
             let ItemId::Group(g) = to else {
                 return Err(cannot(from, to));
             };
-            let grade = a.grade.clone().ok_or_else(|| {
+            let grade = grade.ok_or_else(|| {
                 refuse(
-                    "a need's link to a group holds a grade: add --grade CONFIDENCE[/LIKELIHOOD]@DATE",
+                    "a need's link to a group holds a grade: add --grade CONFIDENCE[/LIKELIHOOD][@POINT]",
                 )
             })?;
             let need = spec.needs.get_mut(n).ok_or_else(missing)?;

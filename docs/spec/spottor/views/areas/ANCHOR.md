@@ -29,7 +29,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects
 - **Terms:** `anchor`, `author`, `content file`, `spottor`
-- **Implemented in:** `src/anchor/selector.rs::Target`, `src/anchor/resolve.rs::&lt;Resolver&lt;'a&gt;&gt;::select`, `src/cli/commands/anchor.rs::run`
+- **Implemented in:** `src/anchor/selector.rs::Target`, `src/anchor/resolve.rs::<Resolver<'a>>::select`, `src/cli/commands/anchor.rs::run`
 - **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol`, test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error`, test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back`, test: `src/anchor/selector.rs::tests::bad_selectors_are_refused`, test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with`
 - **Code mode:** autonomous
 
@@ -44,7 +44,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `blob`, `git`, `spottor`
-- **Implemented in:** `src/anchor/hash.rs::blob_id`, `src/anchor/hash.rs::tree_id`, `src/anchor/content.rs::&lt;Worktree&lt;'a&gt;&gt;::dir_tree`
+- **Implemented in:** `src/anchor/hash.rs::blob_id`, `src/anchor/hash.rs::tree_id`, `src/anchor/content.rs::<Worktree<'a>>::dir_tree`
 - **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree`, test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids`
 - **Code mode:** autonomous
 
@@ -74,7 +74,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/hash.rs::&lt;ObjectId&gt;::matches`
+- **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/hash.rs::<ObjectId>::matches`
 - **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift`, test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id`
 - **Code mode:** autonomous
 
@@ -104,7 +104,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) A range that moves is found again
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/anchor/resolve.rs::&lt;Resolver&lt;'a&gt;&gt;::relocate`, `src/anchor/content.rs::&lt;Worktree&lt;'a&gt;&gt;::renames`
+- **Implemented in:** `src/anchor/resolve.rs::<Resolver<'a>>::relocate`, `src/anchor/content.rs::<Worktree<'a>>::renames`
 - **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`, test: `tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess`, test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved`, test: `tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost`
 - **Code mode:** autonomous
 
@@ -134,7 +134,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-013](../needs.md#need-013) Nothing goes unspecified unnoticed
 - **Cites:** [ANCHOR-D006](../areas/ANCHOR.md#anchor-d006) Governed directories in the configuration
 - **Terms:** `content file`, `govern`, `spottor`
-- **Implemented in:** `src/anchor/govern.rs::check`, `src/anchor/govern.rs::scan`, `src/anchor/govern.rs::&lt;GovernSection&gt;::from_config`, `src/anchor/govern.rs::pattern_matches`
+- **Implemented in:** `src/anchor/govern.rs::check`, `src/anchor/govern.rs::scan`, `src/anchor/govern.rs::<GovernSection>::from_config`, `src/anchor/govern.rs::pattern_matches`
 - **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning`, test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error`, test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error`, test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs`, test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files`
 - **Code mode:** autonomous
 
@@ -194,7 +194,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) A drift report shows what changed
 - **Terms:** `anchor`, `content`, `drift`, `git`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::reviewed_diff`, `src/anchor/content.rs::&lt;Worktree&lt;'a&gt;&gt;::held_blob`, `src/anchor/content.rs::&lt;Worktree&lt;'a&gt;&gt;::held_tree`, `src/anchor/content.rs::&lt;Worktree&lt;'a&gt;&gt;::store`
+- **Implemented in:** `src/anchor/drift.rs::reviewed_diff`, `src/anchor/content.rs::<Worktree<'a>>::held_blob`, `src/anchor/content.rs::<Worktree<'a>>::held_tree`, `src/anchor/content.rs::<Worktree<'a>>::store`
 - **Enforced in:** test: `tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content`
 - **Code mode:** autonomous
 
@@ -209,7 +209,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) Implementation and enforcers
 - **Terms:** `spottor`
-- **Implemented in:** `src/anchor/mod.rs::&lt;BuiltShare&gt;::of`, `src/anchor/mod.rs::&lt;BuiltShare&gt;::summary`, `src/cli/commands/check.rs::run`
+- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of`, `src/anchor/mod.rs::<BuiltShare>::summary`, `src/cli/commands/check.rs::run`
 - **Enforced in:** test: `tests/anchor.rs::check_reports_the_share_of_built_requirements`
 - **Code mode:** autonomous
 

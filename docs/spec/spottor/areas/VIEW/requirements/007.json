@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL write a table of each requirement with its anchors.",
@@ -100,6 +126,11 @@
         "class": "test",
         "selector": "tests/view.rs::the_trace_table_names_a_stale_link",
         "hash": "449744015fd2007bc21a4ba5992bb6e87e173828"
+      },
+      {
+        "class": "test",
+        "selector": "src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none",
+        "hash": "42a001f71da451e4981713dbdf54a055db1468bd"
       }
     ]
   },

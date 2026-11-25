@@ -454,6 +454,62 @@ fn a_need_links_a_group_only_with_a_grade() {
 }
 
 #[test]
+fn a_grade_given_with_no_review_point_gets_the_configured_one() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    let path = dir.join("spottor.toml");
+    let config = fs::read_to_string(&path).unwrap();
+    fs::write(
+        path,
+        format!("{config}[review.points]\nmedium = \"3w\"\n[review.kinds.need]\nlow = \"1w\"\n"),
+    )
+    .unwrap();
+    ok(
+        dir,
+        &[
+            "new",
+            "assumption",
+            "--area",
+            "CORE",
+            "--title",
+            "A",
+            "--statement",
+            "Specs stay small.",
+            "--grade",
+            "medium",
+            "--signpost",
+            "A spec passes a thousand items.",
+        ],
+    );
+    let f = read(dir, "spec/areas/CORE/assumptions/001.json");
+    assert!(
+        f.contains("2026-12-16"),
+        "three weeks after 2026-11-25: {f}"
+    );
+    ok(
+        dir,
+        &[
+            "new",
+            "group",
+            "--title",
+            "Users",
+            "--description",
+            "Open-source users.",
+        ],
+    );
+    ok(
+        dir,
+        &["link", &sid("NEED", 1), &sid("GROUP", 2), "--grade", "low"],
+    );
+    let f = read(dir, "spec/needs/001.json");
+    assert!(
+        f.contains("2026-12-02"),
+        "the need's own wait, one week: {f}"
+    );
+}
+
+#[test]
 fn retiring_moves_the_item_to_the_retired_file_with_its_cause() {
     let d = git_repo();
     let dir = d.path();

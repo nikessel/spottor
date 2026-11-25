@@ -29,8 +29,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) A parser for each file type
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::&lt;ParserMap&gt;::from_config`, `src/parse/mod.rs::&lt;ParserMap&gt;::for_path`
-- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to`
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config`, `src/parse/mod.rs::<ParserMap>::for_path`
+- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to`, test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again`
 - **Code mode:** autonomous
 
 ### <a id="parse-r002"></a>PARSE-R002 Bytes by default
@@ -44,7 +44,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) A parser for each file type; [PARSE-D003](../areas/PARSE.md#parse-d003) No formatter run by the tool
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::&lt;ParserMap&gt;::for_path`, `src/parse/mod.rs::&lt;Session&lt;'a&gt;&gt;::parts`
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path`, `src/parse/mod.rs::<Session<'a>>::parts`
 - **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes`
 - **Code mode:** autonomous
 
@@ -134,7 +134,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [PARSE-D006](../areas/PARSE.md#parse-d006) What counts as a test and a lint
 - **Terms:** `enforcer`, `manifest`, `spottor`
-- **Implemented in:** `src/parse/cargo.rs::lint_level`, `src/parse/cargo.rs::&lt;LintLevel&gt;::denies`, `src/anchor/checks.rs::enforcer_kind`
+- **Implemented in:** `src/parse/cargo.rs::lint_level`, `src/parse/cargo.rs::<LintLevel>::denies`, `src/anchor/checks.rs::enforcer_kind`
 - **Enforced in:** test: `tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error`, test: `src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints`
 - **Code mode:** autonomous
 

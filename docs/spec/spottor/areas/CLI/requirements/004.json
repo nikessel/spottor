@@ -57,6 +57,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the output of a command is longer than the limit of the configuration, THEN spottor SHALL write it to a file.",
@@ -79,14 +92,14 @@
     "implementation": [
       {
         "selector": "src/cli/output.rs::print_diagnostics",
-        "hash": "9dca1d9c8d4256b28f11c5d3c77cd6f237ae6b09"
+        "hash": "2e0da6ab6ba59ad50563a94892877ed07907ee44"
       }
     ],
     "enforcer": [
       {
         "class": "test",
         "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file",
-        "hash": "bab2da09b2315b27bc6631f7b799e505c9e75e29"
+        "hash": "9127e7855f2555688da4029a8fa407d33338357e"
       }
     ]
   },

@@ -281,6 +281,27 @@ fn a_custom_parser_runs_only_once_the_user_allowed_it() {
 }
 
 #[test]
+fn a_changed_parser_program_parses_each_file_again() {
+    let (lab, log) = custom_lab();
+    lab.ok(&["allow-parser", "py"]);
+    let o = lab.run_env(
+        &["anchor", "ZZ-R001", "--impl", "py/a.py::main"],
+        &[("PARSER_LOG", &log)],
+    );
+    assert!(o.status.success(), "{}", text(&o));
+    let first = starts(&log);
+    // Unchanged, the parts come from the cache.
+    let o = lab.run_env(&["check"], &[("PARSER_LOG", &log)]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(starts(&log), first, "{}", text(&o));
+    lab.write("tools/parser.sh", &format!("{PARSER}\n# changed\n"));
+    lab.ok(&["allow-parser", "py"]);
+    let o = lab.run_env(&["check"], &[("PARSER_LOG", &log)]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(starts(&log), first + 1, "{}", text(&o));
+}
+
+#[test]
 fn a_custom_parser_that_exits_is_reported_with_what_it_said_on_standard_error() {
     let (lab, log) = custom_lab();
     lab.ok(&["allow-parser", "py"]);

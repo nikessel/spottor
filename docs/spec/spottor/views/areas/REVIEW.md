@@ -44,7 +44,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause`, `src/model/grade.rs::&lt;Assessment&gt;::fell_from`
+- **Implemented in:** `src/review/due.rs::link_cause`, `src/model/grade.rs::<Assessment>::fell_from`
 - **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`, test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall`, test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due`
 - **Code mode:** autonomous
 
@@ -95,7 +95,7 @@ The point is a date or an event, and a chain of events ends in a backstop.
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) Chains end in a backstop
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::&lt;Clock&lt;'a&gt;&gt;::ending`, `src/review/checks.rs::chains_end_in_backstops`
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending`, `src/review/checks.rs::chains_end_in_backstops`
 - **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported`, test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event`, test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on`
 - **Code mode:** autonomous
 
@@ -146,7 +146,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D016](../areas/REVIEW.md#review-d016) A deferred act holds back its warnings
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::held_back`, `src/review/deferral.rs::deferred`, `src/diag/registry.rs::&lt;Registry&gt;::run`, `src/diag/mod.rs::&lt;Diagnostic&gt;::about`, `src/auto/checks.rs::above_ceiling`, `src/lang/check.rs::term_records`
+- **Implemented in:** `src/review/deferral.rs::held_back`, `src/review/deferral.rs::deferred`, `src/diag/registry.rs::<Registry>::run`, `src/diag/mod.rs::<Diagnostic>::about`, `src/auto/checks.rs::above_ceiling`, `src/lang/check.rs::term_records`
 - **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other`, test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed`
 - **Code mode:** autonomous
 
@@ -161,7 +161,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D002](../areas/REVIEW.md#review-d002) One kind of event; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events exist
 - **Terms:** `due`, `named event`, `review`, `spottor`
-- **Implemented in:** `src/review/points.rs::&lt;Clock&lt;'a&gt;&gt;::happened`, `src/review/change.rs::fire`, `src/cli/commands/fire.rs::run`
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::happened`, `src/review/change.rs::fire`, `src/cli/commands/fire.rs::run`
 - **Enforced in:** test: `tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it`, test: `tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back`
 - **Code mode:** autonomous
 
@@ -176,7 +176,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) Chains end in a backstop
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::&lt;Clock&lt;'a&gt;&gt;::bounds`, `src/review/points.rs::&lt;Clock&lt;'a&gt;&gt;::came`
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds`, `src/review/points.rs::<Clock<'a>>::came`
 - **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes`
 - **Code mode:** autonomous
 
@@ -206,7 +206,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D018](../areas/REVIEW.md#review-d018) Due items and the gate
 - **Terms:** `due`, `spottor`
-- **Implemented in:** `src/diag/render.rs::&lt;Tally&gt;::of`, `src/diag/render.rs::&lt;Tally&gt;::summary`
+- **Implemented in:** `src/diag/render.rs::<Tally>::of`, `src/diag/render.rs::<Tally>::summary`
 - **Enforced in:** test: `tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due`
 - **Code mode:** autonomous
 
@@ -236,7 +236,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D011](../areas/REVIEW.md#review-d011) A rephrase brings citations back
 - **Terms:** `citation`, `cite`, `due`, `spottor`
-- **Implemented in:** `src/model/reviewlog.rs::&lt;ReviewLog&gt;::rephrased`, `src/model/reviewlog.rs::&lt;ReviewLog&gt;::mark_rephrase`, `src/review/due.rs::current`
+- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased`, `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase`, `src/review/due.rs::current`
 - **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation`, test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now`, test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase`
 - **Code mode:** autonomous
 
@@ -245,14 +245,14 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author gives a grade with no review point, spottor SHALL set the point that the configuration gives for its confidence.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D013](../areas/REVIEW.md#review-d013) Review points come from the author or the configuration
 - **Terms:** `author`, `confidence`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/config.rs::&lt;ReviewSection&gt;::default_point`, `src/review/config.rs::&lt;ReviewSection&gt;::wait`, `src/review/change.rs::set_grades`
-- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one`, test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on`, test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait`
+- **Implemented in:** `src/review/config.rs::<ReviewSection>::default_point`, `src/review/config.rs::<ReviewSection>::wait`, `src/review/change.rs::set_grades`
+- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one`, test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on`, test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait`, test: `tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one`
 - **Code mode:** autonomous
 
 ### <a id="review-r016"></a>REVIEW-R016 A deferred area defers its items

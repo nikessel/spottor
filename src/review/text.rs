@@ -9,7 +9,9 @@ use std::str::FromStr;
 
 use jiff::civil::Date;
 
-use crate::model::grade::{Assessment, Confidence, GradeTextError};
+use super::config::{DateOverflow, ReviewSection};
+use crate::model::ItemKind;
+use crate::model::grade::{Assessment, Confidence, Grade, GradeTextError};
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::point::{Act, DeferTarget, Event, EventName, Point, StateReached};
 
@@ -119,6 +121,26 @@ impl FromStr for GradeText {
         Ok(GradeText {
             assessment: a.parse()?,
             review: p.map(parse_point).transpose()?,
+        })
+    }
+}
+
+impl GradeText {
+    /// The grade, with the point the configuration gives an item of `kind` at this confidence
+    /// when the text names none.
+    pub fn resolve(
+        &self,
+        review: &ReviewSection,
+        kind: ItemKind,
+        today: Date,
+    ) -> Result<Grade, DateOverflow> {
+        let point = match &self.review {
+            Some(p) => p.clone(),
+            None => review.default_point(kind, self.assessment.confidence(), today)?,
+        };
+        Ok(Grade {
+            assessment: self.assessment,
+            review: point,
         })
     }
 }

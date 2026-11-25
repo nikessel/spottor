@@ -284,6 +284,17 @@ fn output_over_the_limit_goes_to_a_file() {
     let file = fs::read_to_string(d.path().join(".git/spottor/check-output.txt")).unwrap();
     assert_eq!(file.matches("error[S001]").count(), 3, "{file}");
     assert!(!out.contains("error[S001]"), "{out}");
+    // In JSON, the summary is a JSON object too.
+    let o = spottor(d.path(), &["--format", "json", "check"]);
+    let out = String::from_utf8_lossy(&o.stdout);
+    let lines: Vec<serde_json::Value> = out
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 1, "{out}");
+    assert_eq!(lines[0]["errors"], 3, "{out}");
+    let file = fs::read_to_string(d.path().join(".git/spottor/check-output.jsonl")).unwrap();
+    assert_eq!(file.lines().count(), 3, "{file}");
 }
 
 #[test]

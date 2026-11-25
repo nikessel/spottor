@@ -107,6 +107,43 @@ fn an_error_already_there_does_not_block_another_write() {
 }
 
 #[test]
+fn a_second_error_with_the_code_and_subject_of_one_already_there_is_refused() {
+    let mut f = fixture();
+    f.decision("OTHER", 2);
+    // CORE-R001 already cites across areas once.
+    cite_across(&mut f.spec).unwrap();
+    f.save();
+    let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
+    let registry = Registry::standard();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let err = tx
+        .apply(&writer(None), |spec| {
+            let r = AreaId::new(code("CORE"), n(1));
+            let d = AreaId::new(code("OTHER"), n(2));
+            let pin = spottor::model::link::Pin::at(spottor::model::kinds::Item::revision(
+                &spec.decisions[&d],
+            ));
+            spec.requirements
+                .get_mut(&r)
+                .unwrap()
+                .cites
+                .decisions
+                .insert(d, pin);
+            Ok(vec![Touch::Item(ItemId::Requirement(r), WriteAct::Linked)])
+        })
+        .unwrap()
+        .check(today())
+        .unwrap_err();
+    match err {
+        TxError::Refused(new) => {
+            assert_eq!(new.len(), 1);
+            assert_eq!(new[0].diagnostic.code, Code::CitationAcrossAreas);
+        }
+        other => panic!("not refused: {other}"),
+    }
+}
+
+#[test]
 fn a_write_records_date_act_mode_and_author() {
     let f = fixture();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();

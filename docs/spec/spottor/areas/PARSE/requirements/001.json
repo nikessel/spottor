@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each content file with the parser that the configuration maps to its extension.",
@@ -78,6 +91,11 @@
         "class": "test",
         "selector": "tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to",
         "hash": "a08dc61142aaf5863bb47e10e5645691d3930d55"
+      },
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_changed_parser_program_parses_each_file_again",
+        "hash": "c35bbf092d392044cc05ded42e2571e1b730ec3b"
       }
     ]
   },

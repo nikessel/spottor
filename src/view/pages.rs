@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use super::text::{self, inline};
+use super::text::{self, code, inline};
 use crate::model::dictionary::{Dictionary, TermKind, TermStatus};
 use crate::model::grade::Grade;
 use crate::model::id::{AreaCode, ItemId, RequirementId};
@@ -247,11 +247,7 @@ impl<'a> Page<'a> {
             self.line(format!("- **{name}:** {}", self.ids(items)));
         }
         if !c.terms.is_empty() {
-            let terms: Vec<String> = c
-                .terms
-                .keys()
-                .map(|t| format!("`{}`", inline(&t.0)))
-                .collect();
+            let terms: Vec<String> = c.terms.keys().map(|t| code(&t.0)).collect();
             self.line(format!("- **Terms:** {}", terms.join(", ")));
         }
     }
@@ -298,7 +294,7 @@ fn anchors(a: &[Anchor]) -> String {
         return "none".to_owned();
     }
     a.iter()
-        .map(|x| format!("`{}`", inline(&x.selector.0)))
+        .map(|x| code(&x.selector.0))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -309,7 +305,7 @@ fn enforcer_anchors(a: &[EnforcerAnchor]) -> String {
         return "none".to_owned();
     }
     a.iter()
-        .map(|x| format!("{}: `{}`", x.class, inline(&x.anchor.selector.0)))
+        .map(|x| format!("{}: {}", x.class, code(&x.anchor.selector.0)))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -887,15 +883,15 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     p.quote(&d.ruling);
     p.core_facts(&d.core);
     p.line(format!(
-        "- **Chosen:** `{}`: {} Because: {}",
-        inline(&d.chosen.key.0),
+        "- **Chosen:** {}: {} Because: {}",
+        code(&d.chosen.key.0),
         inline(&d.chosen.summary),
         inline(&d.chosen.because)
     ));
     for (k, r) in &d.rejected {
         p.line(format!(
-            "- **Rejected:** `{}`: {} Because: {}",
-            inline(&k.0),
+            "- **Rejected:** {}: {} Because: {}",
+            code(&k.0),
             inline(&r.summary),
             inline(&r.because)
         ));
@@ -931,8 +927,8 @@ fn question(p: &mut Page<'_>, id: &ItemId, q: &Question) {
     p.core_facts(&q.core);
     for (k, o) in &q.options {
         p.line(format!(
-            "- **Option** `{}`: {}",
-            inline(&k.0),
+            "- **Option** {}: {}",
+            code(&k.0),
             inline(&o.summary)
         ));
     }
@@ -1004,10 +1000,10 @@ fn decisions(spec: &Spec) -> String {
                 None => String::new(),
             };
             let row = format!(
-                "| {} | {} | `{}` | {} | {behalf} |",
+                "| {} | {} | {} | {} | {behalf} |",
                 p.label(&ItemId::Decision(id.clone())),
                 inline(&d.ruling),
-                inline(&d.chosen.key.0),
+                text::code(&d.chosen.key.0),
                 text::state(&d.core.status),
             );
             p.line(row);
@@ -1065,13 +1061,13 @@ fn terms(p: &mut Page<'_>, d: &Dictionary) {
         let status = match &t.status {
             TermStatus::Approved => "approved".to_owned(),
             TermStatus::Deprecated { replacement } => {
-                format!("deprecated: use `{}`", inline(&replacement.0))
+                format!("deprecated: use {}", code(&replacement.0))
             }
         };
         p.line(format!(
-            "| <a id=\"term-{}\"></a>`{}` | {} | {} | {status} |",
+            "| <a id=\"term-{}\"></a>{} | {} | {} | {status} |",
             name.0.replace(' ', "-"),
-            inline(&name.0),
+            code(&name.0),
             term_kind(&t.kind),
             inline(&t.definition)
         ));

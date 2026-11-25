@@ -28,13 +28,25 @@ pub fn print_diagnostics(
             Format::Json => out.text.clone(),
         };
         write_atomic(&path, plain.as_bytes())?;
-        writeln!(
-            stdout,
-            "{}; {} lines of output written to {}",
-            out.tally.summary(),
-            out.lines,
-            path.display()
-        )?;
+        match format {
+            Format::Human { .. } => writeln!(
+                stdout,
+                "{}; {} lines of output written to {}",
+                out.tally.summary(),
+                out.lines,
+                path.display()
+            )?,
+            Format::Json => writeln!(
+                stdout,
+                "{}",
+                serde_json::json!({
+                    "errors": out.tally.errors,
+                    "warnings": out.tally.warnings,
+                    "lines": out.lines,
+                    "written_to": path.display().to_string(),
+                })
+            )?,
+        }
     } else {
         stdout.write_all(out.text.as_bytes())?;
         if let Format::Human { .. } = format

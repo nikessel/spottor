@@ -70,6 +70,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.",
@@ -92,7 +118,7 @@
     "implementation": [
       {
         "selector": "src/write/mod.rs::<Transaction<'a,Changed>>::check",
-        "hash": "e8c787e9cf7f3c10d171789e1e52eec6e229bd1a"
+        "hash": "1f717443f8cd7bdcc2653cf418141961239ecee3"
       },
       {
         "selector": "src/cli/output.rs::print_refusal",
@@ -114,6 +140,11 @@
         "class": "test",
         "selector": "tests/lang.rs::a_write_that_adds_a_language_error_is_refused",
         "hash": "4bba73787613332dc465ecbfc7605e3fe25f68f9"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused",
+        "hash": "e3cc75f3a9dbd887fb860a45ca371e854db0308d"
       }
     ]
   },

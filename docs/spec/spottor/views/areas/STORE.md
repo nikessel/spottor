@@ -44,7 +44,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::&lt;LockGuard&gt;::acquire`
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire`
 - **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock`, test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once`, test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale`
 - **Code mode:** autonomous
 
@@ -59,7 +59,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::&lt;LockGuard&gt;::acquire`
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire`
 - **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it`
 - **Code mode:** autonomous
 
@@ -74,7 +74,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
 - **Cites:** [STORE-D008](../areas/STORE.md#store-d008) Hand edits are allowed and checked
 - **Terms:** `spec file`, `spottor`
-- **Implemented in:** `src/store/load.rs::&lt;Reader&lt;'_&gt;&gt;::parse`, `src/store/load.rs::unknown_fields`
+- **Implemented in:** `src/store/load.rs::<Reader<'_>>::parse`, `src/store/load.rs::unknown_fields`
 - **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads`, test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed`, test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed`, test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused`, test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`, test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it`
 - **Code mode:** autonomous
 
@@ -134,7 +134,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D009](../areas/STORE.md#store-d009) The configuration and its keys
 - **Terms:** `spottor`
-- **Implemented in:** `src/store/config.rs::&lt;Config&gt;::load`, `src/store/config.rs::merge`
+- **Implemented in:** `src/store/config.rs::<Config>::load`, `src/store/config.rs::merge`
 - **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`, test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec`
 - **Code mode:** autonomous
 
@@ -149,7 +149,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D004](../areas/STORE.md#store-d004) A run covers the specs below it
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::find_specs`
+- **Implemented in:** `src/store/repo.rs::<Repo>::find_specs`
 - **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start`
 - **Code mode:** autonomous
 
@@ -164,7 +164,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
 - **Terms:** `git`, `spottor`, `write lock`
-- **Implemented in:** `src/store/repo.rs::&lt;Repo&gt;::state_dir`, `docs/format.md`, `src/store/repo.rs::&lt;Repo&gt;::lock_path`, `src/store/repo.rs::&lt;Repo&gt;::discover`
+- **Implemented in:** `src/store/repo.rs::<Repo>::state_dir`, `docs/format.md`, `src/store/repo.rs::<Repo>::lock_path`, `src/store/repo.rs::<Repo>::discover`
 - **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir`
 - **Code mode:** autonomous
 
@@ -194,7 +194,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::&lt;Cache&gt;::get`, `src/parse/mod.rs::&lt;Session&lt;'a&gt;&gt;::parts`
+- **Implemented in:** `src/parse/cache.rs::<Cache>::get`, `src/parse/mod.rs::<Session<'a>>::parts`
 - **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again`, test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again`
 - **Code mode:** autonomous
 
@@ -209,7 +209,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [STORE-D007](../areas/STORE.md#store-d007) A cache keyed by content hash
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::Cache`, `src/parse/mod.rs::&lt;Session&lt;'a&gt;&gt;::parts`
+- **Implemented in:** `src/parse/cache.rs::Cache`, `src/parse/mod.rs::<Session<'a>>::parts`
 - **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed`
 - **Code mode:** autonomous
 
@@ -224,7 +224,7 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
 - **Cites:** [STORE-D003](../areas/STORE.md#store-d003) A version record and migrations
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/model/setup.rs::&lt;FormatVersion&gt;::compatibility`, `src/store/load.rs::load`, `src/write/mod.rs::TxError::NewerFormat`
+- **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility`, `src/store/load.rs::load`, `src/write/mod.rs::TxError::NewerFormat`
 - **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields`, test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written`
 - **Code mode:** autonomous
 

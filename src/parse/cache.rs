@@ -52,14 +52,18 @@ pub struct Cache {
 }
 
 impl Cache {
-    /// The cache of `parser` in `repo`.
+    /// The cache of `parser` in `repo`. A custom parser's cache is keyed by its program files
+    /// too, so a changed program parses every file again.
     pub fn new(repo: &Repo, parser: &Parser) -> Cache {
+        let key = match parser {
+            Parser::Custom(c) => match super::trust::programs(repo, c) {
+                Ok(hash) => format!("custom-{}-{}", c.ext, &hash[..12]),
+                Err(_) => parser_key(parser),
+            },
+            _ => parser_key(parser),
+        };
         Cache {
-            dir: repo
-                .state_dir()
-                .join("cache")
-                .join("parse")
-                .join(parser_key(parser)),
+            dir: repo.state_dir().join("cache").join("parse").join(key),
         }
     }
 

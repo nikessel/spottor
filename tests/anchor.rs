@@ -418,6 +418,18 @@ fn check_reports_the_share_of_built_requirements() {
         out.contains("1 of 1 active requirements built (100%), 0 planned"),
         "{out}"
     );
+    // In JSON, the share is one object of its own.
+    let o = lab.run(&["--format", "json", "check"]);
+    let out = String::from_utf8_lossy(&o.stdout);
+    let share: Vec<serde_json::Value> = out
+        .lines()
+        .map(|l| serde_json::from_str::<serde_json::Value>(l).unwrap())
+        .filter(|v| v.get("built").is_some())
+        .collect();
+    assert_eq!(share.len(), 1, "{out}");
+    assert_eq!(share[0]["built"], 1);
+    assert_eq!(share[0]["active"], 1);
+    assert_eq!(share[0]["planned"], 0);
 }
 
 #[test]

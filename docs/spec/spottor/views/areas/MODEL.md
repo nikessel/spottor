@@ -28,7 +28,7 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D011](../areas/MODEL.md#model-d011) The IPCC measures; [MODEL-D012](../areas/MODEL.md#model-d012) A likelihood only at high confidence; [MODEL-D013](../areas/MODEL.md#model-d013) What carries a grade; [MODEL-D014](../areas/MODEL.md#model-d014) No state of not graded yet
 - **Terms:** `confidence`, `grade`, `spottor`
-- **Implemented in:** `src/model/grade.rs::RawAssessment`, `src/model/grade.rs::likelihoods_below_high`, `src/store/load.rs::&lt;Reader&lt;'_&gt;&gt;::raw_checks`
+- **Implemented in:** `src/model/grade.rs::RawAssessment`, `src/model/grade.rs::likelihoods_below_high`, `src/store/load.rs::<Reader<'_>>::raw_checks`
 - **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read`, test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade`, test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded`, test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error`
 - **Code mode:** autonomous
 
@@ -121,7 +121,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) Why an item retired
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::&lt;Spec&gt;::next_number`
+- **Implemented in:** `src/model/spec.rs::<Spec>::next_number`
 - **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move`, test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids`, test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read`
 - **Code mode:** autonomous
 

@@ -44,7 +44,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) A guide for each kind; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/guide/mod.rs::&lt;Topic&gt;::text`, `guides/`
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text`, `guides/`
 - **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind`, test: `tests/guide.rs::there_is_a_guide_for_a_finding`
 - **Code mode:** autonomous
 
