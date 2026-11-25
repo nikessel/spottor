@@ -143,7 +143,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
