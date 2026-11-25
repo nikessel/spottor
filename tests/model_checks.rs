@@ -61,6 +61,24 @@ fn a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_
 }
 
 #[test]
+fn an_item_that_allows_a_code_that_always_stays_an_error_does_not_read() {
+    let (f, _) = base();
+    f.save();
+    let need = BAD_GRADE_NEED
+        .replace("medium", "high")
+        .replace("GROUP-901", "GROUP-999")
+        .replace(
+            "\"serves\"",
+            "\"allow\": {\"M001\": \"It is fine.\"},\n  \"serves\"",
+        );
+    f.write_raw("needs/902.json", &need);
+    let d = f.check();
+    let malformed: Vec<_> = d.iter().filter(|d| d.code == Code::MalformedFile).collect();
+    assert_eq!(malformed.len(), 1, "{d:?}");
+    assert!(malformed[0].message.contains("M001"), "{}", malformed[0].message);
+}
+
+#[test]
 fn a_likelihood_at_high_confidence_is_no_error() {
     let (f, _) = base();
     f.save();

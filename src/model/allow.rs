@@ -4,10 +4,11 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::diag::Code;
+use crate::diag::{Code, Floor};
 
 /// The codes an item allows on itself, each with the reason (a sentence, or `@key` naming a
-/// shared reason of the spec). A code that does not exist, or an empty reason, does not read.
+/// shared reason of the spec). A code that does not exist, a code that always stays an error, or an
+/// empty reason, does not read.
 ///
 /// On disk, a map from code id (`L005`) to reason; a code's name is read too, and written as its id.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -24,8 +25,11 @@ impl Allows {
         self.0.get(&code).map(String::as_str)
     }
 
-    /// Allow `code` with `reason`; an empty reason is refused.
+    /// Allow `code` with `reason`; a code that always stays an error, or an empty reason, is refused.
     pub fn insert(&mut self, code: Code, reason: String) -> Result<(), AllowError> {
+        if code.floor() == Floor::Fixed {
+            return Err(AllowError::Fixed(code.id()));
+        }
         if reason.trim().is_empty() {
             return Err(AllowError::NoReason(code.id()));
         }
@@ -45,6 +49,9 @@ pub enum AllowError {
     /// No such code.
     #[error("`{0}` is no diagnostic code; an allow names a code by its id or name")]
     UnknownCode(String),
+    /// An allow of a code that always stays an error.
+    #[error("{0} always stays an error and cannot be allowed: it means the spec does not read right")]
+    Fixed(&'static str),
     /// An allow with no reason.
     #[error("the allow of {0} gives no reason; an allow says why the warning does not apply")]
     NoReason(&'static str),
@@ -89,5 +96,15 @@ mod tests {
     fn an_unknown_code_or_an_empty_reason_does_not_read() {
         assert!(serde_json::from_str::<Allows>(r#"{"X999": "Why."}"#).is_err());
         assert!(serde_json::from_str::<Allows>(r#"{"M009": " "}"#).is_err());
+    }
+
+    #[test]
+    fn a_code_that_always_stays_an_error_is_not_allowed() {
+        assert!(serde_json::from_str::<Allows>(r#"{"M001": "It is fine."}"#).is_err());
+        let mut a = Allows::default();
+        assert_eq!(
+            a.insert(Code::IdHeldTwice, "It is fine.".into()),
+            Err(AllowError::Fixed("M002"))
+        );
     }
 }

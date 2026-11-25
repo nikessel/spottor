@@ -83,7 +83,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > IF the response of a requirement joins two acts, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way

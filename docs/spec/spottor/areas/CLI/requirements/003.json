@@ -44,6 +44,58 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL set the level of each diagnostic from the lint levels of the configuration.",
@@ -67,6 +119,14 @@
       {
         "selector": "src/diag/levels.rs::Levels",
         "hash": "eb71da3d1d47fa997ca8ab5fe830705bca5e0291"
+      },
+      {
+        "selector": "src/model/allow.rs::<Allows>::insert",
+        "hash": "3433b40e1dcc8a5dddec88b9a33f5b2ff0ae2458"
+      },
+      {
+        "selector": "src/diag/registry.rs::allowed",
+        "hash": "31c1dba2290076abf43df23cd842a6ed82527c2b"
       }
     ],
     "enforcer": [
@@ -89,6 +149,16 @@
         "class": "test",
         "selector": "tests/cli.rs::a_lint_level_from_the_configuration_applies",
         "hash": "f9dd38ca6f84ea834415db1009e42756e338e397"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read",
+        "hash": "37f21ab292eace00e6e20affbf66775e8dbad8aa"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed",
+        "hash": "b58cc160527cc660b245841aa5401d0190b16f21"
       }
     ]
   },

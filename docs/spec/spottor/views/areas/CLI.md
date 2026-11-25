@@ -59,8 +59,8 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D006](../areas/CLI.md#cli-d006) Lint levels in the configuration
 - **Terms:** `diagnostic`, `lint level`, `spottor`
-- **Implemented in:** `src/diag/levels.rs::Levels`
-- **Enforced in:** test: `src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group`, test: `src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so`, test: `src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused`, test: `tests/cli.rs::a_lint_level_from_the_configuration_applies`
+- **Implemented in:** `src/diag/levels.rs::Levels`, `src/model/allow.rs::&lt;Allows&gt;::insert`, `src/diag/registry.rs::allowed`
+- **Enforced in:** test: `src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group`, test: `src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so`, test: `src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused`, test: `tests/cli.rs::a_lint_level_from_the_configuration_applies`, test: `tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read`, test: `src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed`
 - **Code mode:** autonomous
 
 ### <a id="cli-r004"></a>CLI-R004 Long output goes to a file

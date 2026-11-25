@@ -4,7 +4,7 @@ use std::path::Path;
 
 use jiff::civil::Date;
 
-use super::{Diagnostic, Subject};
+use super::{Diagnostic, Floor, Subject};
 use crate::model::Spec;
 use crate::store::{Config, Repo};
 
@@ -21,8 +21,12 @@ pub struct Ctx<'a> {
     pub repo: &'a Repo,
 }
 
-/// Whether the item a diagnostic is about allows its code, with a reason.
+/// Whether the item a diagnostic is about allows its code, with a reason. A code that always stays
+/// an error is never allowed.
 fn allowed(spec: &Spec, d: &Diagnostic) -> bool {
+    if d.code.floor() == Floor::Fixed {
+        return false;
+    }
     match &d.subject {
         Subject::Item(id) => spec
             .item(id)
