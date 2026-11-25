@@ -1,0 +1,405 @@
+{
+  "decisions": {
+    "ANCHOR-D001": {
+      "ruled_by": "human"
+    },
+    "ANCHOR-D002": {
+      "ruled_by": "human"
+    },
+    "ANCHOR-D003": {
+      "ruled_by": "human"
+    },
+    "ANCHOR-D004": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "ANCHOR-A001"
+    },
+    "ANCHOR-D005": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "ANCHOR-A002"
+    },
+    "ANCHOR-D006": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "ANCHOR-A003"
+    },
+    "ANCHOR-D007": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "ANCHOR-A004"
+    },
+    "ANCHOR-D008": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "ANCHOR-A005"
+    },
+    "ANCHOR-D009": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "ANCHOR-A006"
+    },
+    "AUTO-D001": {
+      "ruled_by": "human"
+    },
+    "AUTO-D002": {
+      "ruled_by": "human"
+    },
+    "AUTO-D003": {
+      "ruled_by": "human"
+    },
+    "AUTO-D004": {
+      "ruled_by": "human"
+    },
+    "AUTO-D005": {
+      "ruled_by": "human"
+    },
+    "AUTO-D006": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A001"
+    },
+    "AUTO-D007": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A002"
+    },
+    "AUTO-D008": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A003"
+    },
+    "AUTO-D009": {
+      "ruled_by": "agent",
+      "confidence": "low",
+      "assumption": "AUTO-A004"
+    },
+    "AUTO-D010": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A005"
+    },
+    "AUTO-D011": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A006"
+    },
+    "AUTO-D012": {
+      "ruled_by": "agent",
+      "confidence": "low",
+      "assumption": "AUTO-A007"
+    },
+    "AUTO-D013": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "AUTO-A008"
+    },
+    "AUTO-D014": {
+      "ruled_by": "agent",
+      "confidence": "low",
+      "assumption": "AUTO-A009"
+    },
+    "CLI-D001": {
+      "ruled_by": "human"
+    },
+    "CLI-D002": {
+      "ruled_by": "human"
+    },
+    "CLI-D003": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A001"
+    },
+    "CLI-D004": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A002"
+    },
+    "CLI-D005": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A003"
+    },
+    "CLI-D006": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A004"
+    },
+    "CLI-D007": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A005"
+    },
+    "CLI-D008": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A006"
+    },
+    "CLI-D009": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A007"
+    },
+    "CLI-D010": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A008"
+    },
+    "CLI-D011": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A009"
+    },
+    "CLI-D012": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A010"
+    },
+    "CLI-D013": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A011"
+    },
+    "CLI-D014": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A012"
+    },
+    "CLI-D015": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "CLI-A013"
+    },
+    "CLI-D016": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A014"
+    },
+    "CLI-D017": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A015"
+    },
+    "CLI-D018": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "CLI-A016"
+    },
+    "GUIDE-D001": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "GUIDE-A001"
+    },
+    "GUIDE-D002": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "GUIDE-A002"
+    },
+    "GUIDE-D003": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "GUIDE-A003"
+    },
+    "GUIDE-D004": {
+      "ruled_by": "agent",
+      "confidence": "very_high",
+      "assumption": "GUIDE-A004"
+    },
+    "GUIDE-D005": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "GUIDE-A005"
+    },
+    "LANG-D001": {
+      "ruled_by": "human"
+    },
+    "LANG-D002": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "LANG-A001"
+    },
+    "LANG-D003": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "LANG-A002"
+    },
+    "LANG-D004": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "LANG-A003"
+    },
+    "LANG-D005": {
+      "ruled_by": "agent",
+      "confidence": "low",
+      "assumption": "LANG-A004"
+    },
+    "LANG-D006": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "LANG-A005"
+    },
+    "LANG-D007": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "LANG-A006"
+    },
+    "LANG-D008": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "LANG-A007"
+    },
+    "LANG-D009": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "LANG-A008"
+    },
+    "MODEL-D022": {
+      "ruled_by": "agent",
+      "confidence": "very_high",
+      "assumption": "MODEL-A002"
+    },
+    "PARSE-D001": {
+      "ruled_by": "human"
+    },
+    "PARSE-D002": {
+      "ruled_by": "human"
+    },
+    "PARSE-D003": {
+      "ruled_by": "human"
+    },
+    "PARSE-D004": {
+      "ruled_by": "human"
+    },
+    "PARSE-D005": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "PARSE-A001"
+    },
+    "PARSE-D006": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "PARSE-A002"
+    },
+    "PARSE-D007": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "PARSE-A003"
+    },
+    "REVIEW-D008": {
+      "ruled_by": "human"
+    },
+    "REVIEW-D009": {
+      "ruled_by": "human"
+    },
+    "REVIEW-D010": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "REVIEW-A001"
+    },
+    "REVIEW-D011": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "REVIEW-A002"
+    },
+    "REVIEW-D012": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "REVIEW-A003"
+    },
+    "REVIEW-D013": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "REVIEW-A004"
+    },
+    "REVIEW-D014": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "REVIEW-A005"
+    },
+    "REVIEW-D015": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "REVIEW-A006"
+    },
+    "REVIEW-D016": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "REVIEW-A007"
+    },
+    "REVIEW-D017": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "REVIEW-A008"
+    },
+    "REVIEW-D018": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "REVIEW-A009"
+    },
+    "STORE-D001": {
+      "ruled_by": "human"
+    },
+    "STORE-D002": {
+      "ruled_by": "human"
+    },
+    "STORE-D003": {
+      "ruled_by": "human"
+    },
+    "STORE-D004": {
+      "ruled_by": "human"
+    },
+    "STORE-D005": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "STORE-A001"
+    },
+    "STORE-D006": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "STORE-A002"
+    },
+    "STORE-D007": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "STORE-A003"
+    },
+    "STORE-D008": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "STORE-A004"
+    },
+    "STORE-D009": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "STORE-A005"
+    },
+    "VIEW-D001": {
+      "ruled_by": "human"
+    },
+    "VIEW-D002": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "VIEW-A001"
+    },
+    "VIEW-D003": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "VIEW-A002"
+    },
+    "VIEW-D004": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "VIEW-A003"
+    },
+    "VIEW-D005": {
+      "ruled_by": "agent",
+      "confidence": "high",
+      "assumption": "VIEW-A004"
+    },
+    "VIEW-D006": {
+      "ruled_by": "agent",
+      "confidence": "medium",
+      "assumption": "VIEW-A005"
+    }
+  }
+}
