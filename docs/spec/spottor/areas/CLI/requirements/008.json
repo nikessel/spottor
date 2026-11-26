@@ -83,6 +83,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE a check names a base commit, spottor SHALL report only the errors that are new against the base commit.",
@@ -105,19 +144,19 @@
     "implementation": [
       {
         "selector": "src/cli/commands/check.rs::run",
-        "hash": "2af714ff86458741b31d20b7db9249577f6d7a77"
+        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
       },
       {
         "selector": "src/cli/commands/check.rs::known_at",
-        "hash": "ffa0c58f1ddb058c51f1840fe482572281ff4617"
-      },
-      {
-        "selector": "src/cli/git.rs::<Git>::spec_at",
-        "hash": "9da08fb5e72e2a2c64aa3221e6992e19fee9eb76"
+        "hash": "45b93e5f47186e363e45289d6e8e89e5eb01f9cb"
       },
       {
         "selector": "src/cli/git.rs::<Git>::export",
         "hash": "8d4f7b926556031a2cdeddd681ea1534603a7cdc"
+      },
+      {
+        "selector": "src/cli/git.rs::<Git>::snapshot",
+        "hash": "8bfee3a8b2c2fffc377a41d90c383690c972358c"
       }
     ],
     "enforcer": [
@@ -130,6 +169,11 @@
         "class": "test",
         "selector": "src/cli/git.rs::tests::batch_output_splits_into_each_blob",
         "hash": "84b8eb5da2bd263d77d8f99a16b424ec84ebdd91"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base",
+        "hash": "cbf15f051e5d165d818b4b799bea99a8418e79d3"
       }
     ]
   },

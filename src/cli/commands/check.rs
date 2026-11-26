@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use super::super::git::{Commit, Git};
+use super::super::git::{Git, Snapshot};
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
 use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Floor, Level, Registry, Subject};
@@ -29,10 +29,9 @@ pub struct CheckArgs {
     pub fix: bool,
 }
 
-/// The commit `--base` names, with git to read it.
+/// The commit `--base` names, its whole tree copied out of git.
 struct Base {
-    git: Git,
-    commit: Commit,
+    tree: Snapshot,
     rev: String,
 }
 
@@ -51,8 +50,7 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             let git = Git::of(&repo, "check --base")?;
             let commit = git.commit(rev)?;
             Some(Base {
-                git,
-                commit,
+                tree: git.snapshot(&repo, &commit, "base")?,
                 rev: rev.clone(),
             })
         }
@@ -91,7 +89,7 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                 Outcome::Loaded(l) => Some(&l.spec),
                 Outcome::Unreadable(_) => None,
             };
-            let old = known_at(b, &repo, &shown, &registry, env, &config, current)?;
+            let old = known_at(b, &shown, &registry, env, &config, current)?;
             let before = diags.len();
             diags.retain(|d| !old.contains(&d.key()));
             let hidden = before - diags.len();
@@ -163,22 +161,29 @@ fn findings(
 }
 
 /// The keys (code and subject) of what the spec held at the base commit, each item followed to
-/// the id it holds now, so a finding that only moved with its item is not new.
+/// the id it holds now, so a finding that only moved with its item is not new. The spec at the
+/// base is checked against the base's own tree (its anchors, its views); the configuration is
+/// today's.
 fn known_at(
     base: &Base,
-    repo: &Repo,
     shown: &std::path::Path,
     registry: &Registry,
     env: &Env,
     config: &crate::store::Config,
     current: Option<&Spec>,
 ) -> Result<BTreeSet<(Code, Subject)>, CliError> {
-    let Some(outcome) = base.git.spec_at(repo, &base.commit, shown, "base")? else {
+    let repo = &base.tree.repo;
+    let dir = repo.root.join(shown);
+    if !dir.join(crate::store::repo::SPEC_FILE).is_file() {
         // No spec there at the base commit: everything is new.
         return Ok(BTreeSet::new());
-    };
+    }
+    let outcome = load(&dir, shown)?;
     let mut old = config.lints.floor_warnings();
     old.extend(findings(&outcome, registry, env, shown, config, repo));
+    if let Outcome::Loaded(l) = &outcome {
+        old.extend(crate::view::in_step(&l.spec, &dir, shown)?);
+    }
     Ok(old
         .into_iter()
         .map(|d| {

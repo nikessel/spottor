@@ -4,6 +4,7 @@ use jiff::civil::Date;
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use super::apply::{current, current_target};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::link::TermName;
@@ -129,6 +130,12 @@ pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
     let today = env.today;
     let shown = args.target.clone();
     write_change(env, &format!("reviewed {shown}"), |spec, config| {
+        // An old id, of the target or of the one link, leads to the item that holds it now.
+        let target = current_target(spec, &target)?;
+        let mut req = req;
+        if let Some(Cited::Item(id)) = &req.only {
+            req.only = Some(Cited::Item(current(spec, id)?));
+        }
         let mut touches = args.declare.apply(spec, declared_point.as_ref(), today)?;
         touches.extend(change::review(spec, &target, &req, &config.review, today)?);
         Ok(touches)

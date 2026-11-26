@@ -53,7 +53,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > IF a committed view differs from the view that spottor writes for the same spec, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -128,7 +128,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs on a spec of five hundred items, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -143,7 +143,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository

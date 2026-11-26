@@ -336,6 +336,47 @@ impl Git {
     }
 }
 
+/// A commit's whole tree, copied out of git into spottor's own directory and read as a
+/// repository without git, so its anchors resolve against the content of that commit. The copy is
+/// removed when the snapshot is dropped.
+#[derive(Debug)]
+pub struct Snapshot {
+    /// The copied tree, as a repository.
+    pub repo: Repo,
+}
+
+impl Drop for Snapshot {
+    fn drop(&mut self) {
+        // A copy left behind is cleared again before the next snapshot of the same name.
+        let _ = fs::remove_dir_all(&self.repo.root);
+    }
+}
+
+impl Git {
+    /// The whole tree of a commit, copied out of git.
+    pub fn snapshot(
+        &self,
+        repo: &Repo,
+        commit: &Commit,
+        scratch: &str,
+    ) -> Result<Snapshot, GitError> {
+        let into = repo.state_dir().join("history").join(scratch);
+        clear(&into)?;
+        fs::create_dir_all(&into).map_err(|source| GitError::Io {
+            path: into.clone(),
+            source,
+        })?;
+        let snapshot = Snapshot {
+            repo: Repo {
+                root: into,
+                git_dir: None,
+            },
+        };
+        self.export(commit, Path::new(""), &snapshot.repo.root)?;
+        Ok(snapshot)
+    }
+}
+
 fn clear(dir: &Path) -> Result<(), GitError> {
     match fs::remove_dir_all(dir) {
         Ok(()) => Ok(()),

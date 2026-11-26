@@ -114,6 +114,18 @@ impl ParentId {
     }
 }
 
+impl TryFrom<ItemId> for ParentId {
+    type Error = ItemId;
+    fn try_from(id: ItemId) -> Result<ParentId, ItemId> {
+        match id {
+            ItemId::Need(n) => Ok(ParentId::Need(n)),
+            ItemId::NonGoal(n) => Ok(ParentId::NonGoal(n)),
+            ItemId::Requirement(r) => Ok(ParentId::Requirement(r)),
+            other => Err(other),
+        }
+    }
+}
+
 impl From<ParentId> for ItemId {
     fn from(p: ParentId) -> ItemId {
         match p {

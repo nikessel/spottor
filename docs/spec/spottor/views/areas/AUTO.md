@@ -143,14 +143,14 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL list the decisions that an agent took for a human, the least sure first.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D011](../areas/AUTO.md#auto-d011) The choices of the agent, graded
 - **Terms:** `spottor`
-- **Implemented in:** `src/auto/stats.rs::on_behalf`, `src/cli/commands/stats.rs::run`
-- **Enforced in:** test: `tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first`
+- **Implemented in:** `src/auto/stats.rs::on_behalf`, `src/cli/commands/stats.rs::run`, `src/cli/commands/new.rs::run`
+- **Enforced in:** test: `tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first`, test: `tests/auto_cli.rs::a_delegated_decision_of_an_agent_names_whom_it_was_for`
 - **Code mode:** autonomous
 
 ### <a id="auto-r010"></a>AUTO-R010 What each mode later cost

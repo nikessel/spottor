@@ -690,6 +690,40 @@ fn an_old_id_still_leads_to_the_item_that_holds_it_now() {
     );
     let out = ok(dir, &["amend", "CORE-D001", "--title", "Format"]);
     assert!(out.contains("amended SHIP-D002"), "{out}");
+    // Every command that names an item follows an old id: review, defer, anchor, and a new
+    // item's parent and citations.
+    let out = ok(dir, &["review", "CORE-D001", "--note", "Still right."]);
+    assert!(
+        out.contains("wrote spec/areas/SHIP/decisions/002.json"),
+        "{out}"
+    );
+    let out = ok(
+        dir,
+        &[
+            "defer",
+            "CORE-D001",
+            "--act",
+            "decide",
+            "--until",
+            "2027-01-25",
+            "--reason",
+            "The format waits on the reader.",
+        ],
+    );
+    assert!(
+        out.contains("wrote spec/areas/SHIP/decisions/002.json"),
+        "{out}"
+    );
+    ok(dir, &["move", &sid("NEED", 1)]);
+    let out = requirement(dir, "CORE", &["--cites", "CORE-D001"]);
+    assert!(out.contains("created CORE-R002"), "{out}");
+    let req = read(dir, "spec/areas/CORE/requirements/002.json");
+    assert!(req.contains(&format!("\"{}\"", sid("NEED", 2))), "{req}");
+    assert!(req.contains("\"SHIP-D002\""), "{req}");
+    ok(dir, &["move", "CORE-R002", "--to", "SHIP"]);
+    fs::write(dir.join("notes.md"), "# Notes\n").unwrap();
+    let out = ok(dir, &["anchor", "CORE-R002", "--impl", "notes.md"]);
+    assert!(out.contains("SHIP-R001: implemented by notes.md"), "{out}");
 }
 
 #[test]

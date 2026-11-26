@@ -1,6 +1,7 @@
 //! `defer <ID|AREA> --act ACT --until POINT --reason SENTENCE`: put off one act to a point.
 
 use super::super::{CliError, Env};
+use super::apply::current_target;
 use super::review::{DeclareArgs, write_change};
 use crate::model::point::{Act, Deferral};
 use crate::model::text::NonEmptyText;
@@ -48,6 +49,7 @@ pub fn run(env: &Env, args: DeferArgs) -> Result<u8, CliError> {
         reason: args.reason,
     };
     write_change(env, &describe, |spec, _| {
+        let target = current_target(spec, &target)?;
         let mut touches = args.declare.apply(spec, Some(&until), today)?;
         touches.extend(change::defer(spec, &target, deferral, today)?);
         Ok(touches)

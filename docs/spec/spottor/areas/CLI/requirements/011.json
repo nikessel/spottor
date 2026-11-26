@@ -78,6 +78,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL lead from an old id to the item that holds it now.",
@@ -105,13 +131,21 @@
       {
         "selector": "src/cli/commands/apply.rs::current",
         "hash": "db615d2b3ff334de3b456f8b83e3dde52fca26d6"
+      },
+      {
+        "selector": "src/cli/commands/apply.rs::current_of",
+        "hash": "0807b00185b1c012d2b191ee0877407832095aca"
+      },
+      {
+        "selector": "src/cli/commands/apply.rs::current_target",
+        "hash": "4b29f5ebe399d59da44d3921e15b15080b243509"
       }
     ],
     "enforcer": [
       {
         "class": "test",
         "selector": "tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now",
-        "hash": "1d101e65368b7eb585c776d96f214f726a290c7c"
+        "hash": "1f0487006b1ca2f4680f9edcf5bdb6d161f23f26"
       },
       {
         "class": "test",

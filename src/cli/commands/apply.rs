@@ -6,6 +6,7 @@ use super::super::{CliError, Env};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::id::ItemId;
+use crate::model::point::DeferTarget;
 use crate::model::spec::Resolution;
 use crate::write::{ChangeError, Touch, Transaction};
 
@@ -68,4 +69,21 @@ pub fn current(spec: &Spec, id: &ItemId) -> Result<ItemId, ChangeError> {
         ))),
         Resolution::Nowhere => Err(ChangeError::NoSuchItem(id.clone())),
     }
+}
+
+/// The id an item of one kind holds now; a move keeps the kind, so another kind is a refusal.
+pub fn current_of<T>(spec: &Spec, id: &T) -> Result<T, ChangeError>
+where
+    T: Clone + std::fmt::Display + Into<ItemId> + TryFrom<ItemId, Error = ItemId>,
+{
+    T::try_from(current(spec, &id.clone().into())?)
+        .map_err(|now| refuse(format!("{id} leads to {now}, an item of another kind")))
+}
+
+/// What a review or a deferral targets, an old item id followed to the id it holds now.
+pub fn current_target(spec: &Spec, target: &DeferTarget) -> Result<DeferTarget, ChangeError> {
+    Ok(match target {
+        DeferTarget::Item(id) => DeferTarget::Item(current(spec, id)?),
+        DeferTarget::Area(a) => DeferTarget::Area(a.clone()),
+    })
 }

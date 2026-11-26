@@ -6,6 +6,7 @@ use std::path::Path;
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use super::apply::current_of;
 use crate::anchor::drift::{Status, status};
 use crate::anchor::resolve::{Resolver, Selected, Selection};
 use crate::anchor::selector::Target;
@@ -199,7 +200,11 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     let mut kept: Vec<Selected> = Vec::new();
     let mut report: Vec<String> = Vec::new();
+    let mut held = id.clone();
     let changed = tx.apply(&writer, |spec| {
+        // An old id leads to the requirement that holds it now.
+        let id = current_of(spec, &id)?;
+        held = id.clone();
         let req = spec
             .requirements
             .get_mut(&id)
@@ -297,7 +302,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         Run::Write => {
             keep(&res, &kept)?;
             for r in &report {
-                println!("{id}: {r}");
+                println!("{held}: {r}");
             }
             for f in written.files {
                 println!("  wrote {}", f.display());

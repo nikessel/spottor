@@ -289,6 +289,24 @@ fn an_anchor_whose_content_is_gone_is_lost() {
 }
 
 #[test]
+fn check_against_a_base_reports_an_anchor_lost_since_the_base() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    assert!(o.status.success(), "{}", text(&o));
+    lab.commit();
+    // Nothing changed since the base: nothing is new, views included.
+    let o = lab.run(&["check", "--base", "HEAD"]);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    // The anchored function is gone in the next commit: the lost anchor is new against the
+    // base, whose content still held it.
+    lab.write("src/lib.rs", "pub fn other() {}\n");
+    lab.commit();
+    let o = lab.run(&["check", "--base", "HEAD~1"]);
+    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
+    assert!(text(&o).contains("C003"), "{}", text(&o));
+}
+
+#[test]
 fn an_ungoverned_file_in_a_governed_directory_is_a_warning() {
     let lab = lab_with_content();
     lab.write(

@@ -516,6 +516,15 @@ macro_rules! into_item_id {
         impl From<$t> for ItemId {
             fn from(id: $t) -> ItemId { ItemId::$v(id) }
         }
+        impl TryFrom<ItemId> for $t {
+            type Error = ItemId;
+            fn try_from(id: ItemId) -> Result<$t, ItemId> {
+                match id {
+                    ItemId::$v(i) => Ok(i),
+                    other => Err(other),
+                }
+            }
+        }
     )*};
 }
 into_item_id!(

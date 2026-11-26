@@ -109,6 +109,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a check reports a diagnostic at the deny level, THEN spottor SHALL exit with the status one.",
@@ -131,7 +144,7 @@
     "implementation": [
       {
         "selector": "src/cli/commands/check.rs::run",
-        "hash": "2af714ff86458741b31d20b7db9249577f6d7a77"
+        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
       }
     ],
     "enforcer": [

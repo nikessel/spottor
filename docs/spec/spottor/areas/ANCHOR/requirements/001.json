@@ -104,6 +104,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author anchor an item to any part of a content file.",
@@ -134,7 +147,7 @@
       },
       {
         "selector": "src/cli/commands/anchor.rs::run",
-        "hash": "387522b1aa34954df3dd343a8388c8e700772059"
+        "hash": "c230824477055e5bdd9a08dcb9c625c14b318b86"
       }
     ],
     "enforcer": [

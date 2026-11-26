@@ -98,7 +98,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a check reports a diagnostic at the deny level, THEN spottor SHALL exit with the status one.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -128,14 +128,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE a check names a base commit, spottor SHALL report only the errors that are new against the base commit.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D011](../areas/CLI.md#cli-d011) Comparing against a base commit
 - **Terms:** `base commit`, `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run`, `src/cli/commands/check.rs::known_at`, `src/cli/git.rs::<Git>::spec_at`, `src/cli/git.rs::<Git>::export`
-- **Enforced in:** test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new`, test: `src/cli/git.rs::tests::batch_output_splits_into_each_blob`
+- **Implemented in:** `src/cli/commands/check.rs::run`, `src/cli/commands/check.rs::known_at`, `src/cli/git.rs::<Git>::export`, `src/cli/git.rs::<Git>::snapshot`
+- **Enforced in:** test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new`, test: `src/cli/git.rs::tests::batch_output_splits_into_each_blob`, test: `tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base`
 - **Code mode:** autonomous
 
 ### <a id="cli-r009"></a>CLI-R009 Move to another area
@@ -173,13 +173,13 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL lead from an old id to the item that holds it now.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) Move and renumber
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::<Spec>::resolve`, `src/cli/commands/apply.rs::current`
+- **Implemented in:** `src/model/spec.rs::<Spec>::resolve`, `src/cli/commands/apply.rs::current`, `src/cli/commands/apply.rs::current_of`, `src/cli/commands/apply.rs::current_target`
 - **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now`, test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item`, test: `tests/view.rs::an_old_id_leads_to_the_item_it_moved_to`
 - **Code mode:** autonomous
 
@@ -278,7 +278,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author anchor a new item to content that existed before the item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-028](../needs.md#need-028) Existing content can be specified

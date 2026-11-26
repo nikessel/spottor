@@ -8,10 +8,11 @@ use jiff::civil::Date;
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use super::apply::{current, current_of};
 use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
-use crate::model::history::{Mode, WriteAct};
+use crate::model::history::{Author, Delegation, Mode, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
     QuestionId, ReportId, SpecId, SpikeId,
@@ -318,6 +319,8 @@ fn pin(spec: &Spec, id: &ItemId) -> Result<Pin, ChangeError> {
 fn citations(spec: &Spec, ids: &[ItemId]) -> Result<Citations, ChangeError> {
     let mut c = Citations::default();
     for id in ids {
+        // An old id leads to the item that holds it now.
+        let id = &current(spec, id)?;
         let p = pin(spec, id)?;
         match id {
             ItemId::Decision(d) => {
@@ -453,6 +456,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     ))
                 })?;
                 let group: GroupId = g.parse().map_err(|e| usage(format!("{e}")))?;
+                let group = current_of(spec, &group)?;
                 let grade: GradeText = grade.parse().map_err(|e| usage(format!("{e}")))?;
                 let grade = grade
                     .resolve(&config.review, ItemKind::Need, today)
@@ -513,9 +517,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         })?,
         NewCommand::Requirement(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
+            let parent = current_of(spec, &a.parent)?;
             let first = FirstParent {
-                parent: a.parent.clone(),
-                pin: pin(spec, &a.parent.clone().into())?,
+                pin: pin(spec, &parent.clone().into())?,
+                parent,
             };
             let mut later = Vec::new();
             for s in &a.also {
@@ -523,6 +528,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     usage(format!("`{s}`: a later parent needs its reason: ID=REASON"))
                 })?;
                 let parent: ParentId = p.parse().map_err(|e| usage(format!("{e}")))?;
+                let parent = current_of(spec, &parent)?;
                 let reason = reason
                     .parse()
                     .map_err(|_| usage(format!("the later parent {parent} needs a reason")))?;
@@ -574,9 +580,11 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     },
                 );
             }
-            if let Some(q) = &a.answers {
-                pin(spec, &ItemId::Question(q.clone()))?;
-            }
+            let answers = a
+                .answers
+                .as_ref()
+                .map(|q| current_of(spec, q))
+                .transpose()?;
             let on_behalf = match (&a.on_behalf_of, &a.on_behalf_grade, &a.on_behalf_why) {
                 (Some(of), Some(grade), Some(why)) => Some(OnBehalf {
                     of: of.clone(),
@@ -592,6 +600,21 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     ));
                 }
             };
+            // A choice a human handed to an agent is listed by `stats on-behalf`, so it says
+            // whom it was for, how sure the agent is, and why.
+            if let Author::Agent {
+                acting_for,
+                delegation: Delegation::Delegated,
+                ..
+            } = &writer.author
+                && on_behalf.is_none()
+            {
+                return Err(usage(format!(
+                    "{acting_for} delegated this decision: say how sure you are that they would \
+                     choose it with --on-behalf-of {acting_for}, --on-behalf-grade and \
+                     --on-behalf-why"
+                )));
+            }
             let id: DecisionId = AreaId::new(
                 a.area.clone(),
                 spec.next_number(crate::model::ItemKind::Decision, Some(&a.area))?,
@@ -615,7 +638,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             spec.decisions.insert(id.clone(), d);
             created = Some(id.to_string());
             let mut touched = vec![Touch::Item(id.clone().into(), WriteAct::Created)];
-            if let Some(q) = &a.answers {
+            if let Some(q) = &answers {
                 // The question holds the answer too.
                 super::link::answer(spec, &id, q)?;
                 touched.push(Touch::Item(ItemId::Question(q.clone()), WriteAct::Linked));

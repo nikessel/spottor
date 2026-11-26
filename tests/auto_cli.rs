@@ -484,3 +484,71 @@ fn a_dry_run_toggle_shows_the_log_diff_and_writes_nothing() {
     );
     assert!(!d.path().join("spec/activity.log").exists());
 }
+
+#[test]
+fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    // About the record of a write, not the language.
+    config(d.path(), "\n[lints]\nlang = \"allow\"\n");
+    ok(spottor(
+        d.path(),
+        &[
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "high",
+        ],
+    ));
+    let decision = |extra: &[&str]| {
+        let mut args = vec![
+            "new",
+            "decision",
+            "--area",
+            "CORE",
+            "--title",
+            "Format",
+            "--ruling",
+            "Use JSON.",
+            "--chosen",
+            "json",
+            "--summary",
+            "JSON.",
+            "--because",
+            "Any program reads it.",
+            "--lock-in",
+            "costly",
+            "--mode",
+            "autonomous",
+            "--for",
+            "nikessel",
+            "--delegated",
+        ];
+        args.extend_from_slice(extra);
+        run(d.path(), &args, Some("claude/claude-opus-5-5"))
+    };
+    // Taken for a human without saying how sure: refused, so it is never missing from the list.
+    let o = decision(&[]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("--on-behalf-of"), "{}", text(&o));
+    assert!(!d.path().join("spec/areas/CORE/decisions/001.json").exists());
+    ok(decision(&[
+        "--on-behalf-of",
+        "nikessel",
+        "--on-behalf-grade",
+        "low",
+        "--on-behalf-why",
+        "JSON was named as a choice earlier.",
+    ]));
+    let o = ok(spottor(d.path(), &["stats", "on-behalf"]));
+    let out = String::from_utf8_lossy(&o.stdout);
+    assert!(
+        out.contains("1 decision(s)") && out.contains("CORE-D001"),
+        "{out}"
+    );
+}
