@@ -1,0 +1,84 @@
+{
+  "title": "Whose active time is totalled",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "AUTO-R017 says spottor totals the active time of each spec, but spottor totals each human's time within the one spec it runs on, and the decision it cites asked for active time beside the totals by rung.",
+    "overview": "Active time is the sum of the periods in the activity log, where a **period** is a span in which a human was active (AUTO-D001).\n\nAUTO-R017: \"spottor SHALL total the active time of each spec from the activity log.\" `spottor stats active` prints each human's total from the log of the spec it runs on; its test is named `active_time_is_totalled_per_human`. There is no total across humans, and no total across specs.\n\nAUTO-R017 cites AUTO-D013, which totals per rung \"the active time of the human\". Its draft, SG-AUTO-06, wanted the human's time in the periods in which items of each rung were written; nothing ties time to a rung.\n\n**Suggested:** human. It is what the code does, and with one human per spec it equals the spec's total; time per rung can follow when the cost study needs it.\n\n**Why you:** it decides what the time measure of F46 reports, and rewording a requirement is yours to approve.",
+    "record": "Listed by the fidelity review of the build (2026-11-25) under \"Statements that claim more than their decisions\" in `least-confident.md`. No brief was written for it. This spec has no activity log yet, so the report has never run on real periods here.",
+    "refs": [
+      {
+        "item": "AUTO-R017",
+        "revision": "6cf4ca35c804"
+      },
+      {
+        "item": "AUTO-D013",
+        "revision": "0ce38ac68a5c"
+      },
+      {
+        "item": "NEED-031",
+        "revision": "b640f8db0c8b"
+      }
+    ],
+    "as_of": {
+      "revision": "aa76f965c258"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Should spottor total the active time of each human, of each spec, or of each rung?",
+  "options": {
+    "human": {
+      "summary": "Reword AUTO-R017 to the active time of each human in a spec.",
+      "gain": "The statement matches the code and its test; nothing to build.",
+      "cost": "AUTO-D013's active time per rung stays unbuilt, so the cost report shows time beside the table, not split by it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL total the active time of each human from the activity log of a spec."
+        }
+      ]
+    },
+    "rung": {
+      "summary": "Total active time per rung: the time of the periods in which writes of each mode were made, as SG-AUTO-06 drafted.",
+      "gain": "The cost report can set time against modes, which F45 and F46 together ask for.",
+      "cost": "A period holds writes of several modes, so its time has to be split by a rule that is a guess; more code and a test; the totals invite more trust than they deserve.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "mode                    items  amended  retired  changed  code  active\noptions:human_first        96        0        0       0%     0  14h05m"
+        }
+      ]
+    },
+    "spec": {
+      "summary": "Keep the wording, and add the spec's total, all humans together, to `stats active`.",
+      "gain": "The statement stays; a team sees one number for the spec beside each person's.",
+      "cost": "Two people working at once count the hour twice, or overlaps across humans have to be merged; one more line of output.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "nikessel active 12h40m\nspec active 12h40m"
+        }
+      ]
+    }
+  }
+}

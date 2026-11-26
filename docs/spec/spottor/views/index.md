@@ -190,6 +190,12 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 ### Open questions
 
+- [AUTO-Q001](areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling
+- [AUTO-Q002](areas/AUTO.md#auto-q002) Writes to the shared vocabulary and the record of modes
+- [AUTO-Q003](areas/AUTO.md#auto-q003) The record of code that no live requirement names
+- [AUTO-Q004](areas/AUTO.md#auto-q004) Which overlapping periods are reported, and on what decision
+- [AUTO-Q005](areas/AUTO.md#auto-q005) Whose active time is totalled
+- [AUTO-Q006](areas/AUTO.md#auto-q006) How the risk binding and the rest of the setup are changed
 - [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
 - [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
 
@@ -204,7 +210,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 171 | 0 | 2 | 173 |
 | decision | 0 | 134 | 0 | 2 | 136 |
-| question | 2 | 0 | 0 | 0 | 2 |
+| question | 8 | 0 | 0 | 0 | 8 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 82 |

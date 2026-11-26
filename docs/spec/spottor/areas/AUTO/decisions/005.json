@@ -6,7 +6,31 @@
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in batch 11. Draft SG-ACTV-05."
+    "summary": "How spottor knows which spec a human's active time belongs to when one repository holds several specs. Without an answer, the logs of two specs could claim the same hour, and totals of time per spec would count it twice.",
+    "overview": "A **period** (a span in which a human is marked active, AUTO-D001) is kept in the activity log of a spec. One repository may hold several specs, and the human toggles activity for themselves, not for a spec. So something has to say which spec a toggle, and the time after it, belongs to.\n\nIt also decides which log a write reads when it checks for an active human (AUTO-D004): that of the spec written to, or that of the spec the human is working on.\n\nIt touches the totals of active time (AUTO-R017), the report of overlapping periods (AUTO-R014), and how a run finds its spec.",
+    "detail": "**Scenarios.**\n- A repository holds `docs/spec/app` and `docs/spec/lib`. nikessel toggles on and works on `app`; the agent then writes one item to `lib` to fix a term. Does the period move, split, or stay with `app`?\n- Two containers on one repository, one on each spec. Each has its own git directory, so anything kept there is per container.\n- The human toggles on at the root of the repository, where a run covers every spec below it.\n\n**Where a marker could live.** In the spec (shared by every clone, and merged), in the git directory (local to one clone, never committed), or nowhere, with time split afterwards from what was written.\n\n**Already settled.** Active is one state for the human, not one per area or spec, and a period says nothing about what it was spent on; that is read from git history afterwards (batch 11).",
+    "record": "Session 2, batch 11, question 2 (2026-11-25) asked whether active is one state or one per spec; nikessel answered one state for the human. In the follow-up that day, nikessel added that one repository may hold several specs, which raised the question of tying time to one of them. Draft SG-ACTV-05.",
+    "refs": [
+      {
+        "item": "AUTO-D001",
+        "revision": "9db9ad62374d"
+      },
+      {
+        "item": "AUTO-D004",
+        "revision": "ce3736739cdf"
+      },
+      {
+        "item": "AUTO-R016",
+        "revision": "8b02a0d6aef2"
+      },
+      {
+        "item": "AUTO-R017",
+        "revision": "6cf4ca35c804"
+      }
+    ],
+    "as_of": {
+      "revision": "da7270919863"
+    }
   },
   "review": {
     "notes": [
@@ -59,20 +83,63 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does spottor know which spec the active time of a human belongs to?",
   "options": {
     "file": {
-      "summary": "A file in the git directory."
+      "summary": "A file in the git directory names the spec being worked on; a write to another spec switches it, or is refused, by configuration.",
+      "gain": "Each period belongs to one spec, so time per spec adds up with no double counting, and the marker never enters a commit or a merge.",
+      "cost": "One more piece of local state to keep right; a write to another spec either moves the human's period or stops the agent; each clone has its own marker.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": ".git/spottor/current-spec   ->   docs/spec/app"
+        },
+        {
+          "level": "detail",
+          "lang": "toml",
+          "text": "[activity]\nother_spec = \"switch\"   # or \"refuse\""
+        }
+      ]
     },
     "none": {
-      "summary": "No such file."
+      "summary": "No marker: a period belongs to the human alone, and time is split between specs afterwards from what was written during it.",
+      "gain": "No local state and no refusals; the human toggles once, whatever spec the agent touches.",
+      "cost": "Time spent reading one spec while the agent writes another lands on the wrong one, and the split is a guess made after the fact."
     }
   },
   "ruling": "A file in the git directory names the current spec, and a write to another spec is refused or switches it.",
   "chosen": {
     "key": "file",
-    "because": "Active time then belongs to one spec."
+    "because": "Active time then belongs to one spec. nikessel decided this on 2026-11-25."
   },
   "rejected": {
     "none": "Time could not be split between specs."

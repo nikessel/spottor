@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Every write records who made it, a person or an agent, so a comparison of modes can tell people, agents and models apart.",
+    "overview": "The **author** is a person, named by `--author` or else by git's `user.name`, or an agent, read from `SPOTTOR_AGENT=name/model`. An agent name that is not valid UTF-8 is refused rather than read as a person, so a broken variable cannot turn an agent's write into a human's. It rests on AUTO-D008.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "detail": "```json\n\"author\": {\"person\": {\"name\": \"nikessel\"}}\n\"author\": {\"agent\": {\"name\": \"claude\", \"model\": \"claude-opus-5-5\",\n                     \"acting_for\": \"nikessel\", \"delegation\": \"kept\"}}\n```",
+    "refs": [
+      {
+        "item": "AUTO-D008",
+        "revision": "6ad2844e3939"
+      },
+      {
+        "item": "AUTO-R003",
+        "revision": "932424526009"
+      }
+    ],
+    "as_of": {
+      "revision": "99cf211bc309",
+      "code": "b319ccc01276"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -82,6 +101,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

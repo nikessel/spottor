@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "Session 8, batch 1, question 6. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AREA-02."
+    "summary": "Where the rules on how far the agent goes sit in spottor's own spec: modes, ceilings, risk, the activity log and check-ins. It sets which areas cite which, and whether the subject can be read, or left aside, as one piece.",
+    "overview": "spottor's spec is split into **areas**, each a subject with its own decisions, requirements and terms. MODEL holds the item model: what every item is made of. An area may cite only areas it depends on (MODEL-R005), and MODEL depends on none.\n\nThe subject in question:\n- a **mode** on each write: how much the agent decided;\n- a **ceiling**: the highest rung a write may take, from the setup and from risk;\n- the **activity log** and **check-ins**, which record the human's time and attention.\n\nEvery write of every kind carries a mode (F47), so some of it has to be in MODEL. The question is how much.",
+    "detail": "**Hard cases.**\n- MODEL-R005 runs one way. An area that holds the ceilings may cite MODEL, but MODEL may not cite it back, so whatever stays in MODEL can only say that a write has a place for a mode and an author.\n- A user with no agent has no use for modes, ceilings or check-ins. Kept together, the subject can be described, or skipped, as one piece.\n- The activity log is about the human's time, not the agent's autonomy. It could stand alone, or sit with the modes because a check on writes ties them (AUTO-D004).\n\n**What it changes.** Mostly where items live and which area each cites. Items can be moved between areas later (`spottor move`), so the lock-in is low.",
+    "record": "Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with three options: an area of its own; modes in MODEL with the log and check-ins in a small area of their own; or all of it in MODEL. The facts were F47 and MODEL-R005.",
+    "refs": [
+      {
+        "item": "MODEL-R005",
+        "revision": "7a9d2d018a77"
+      },
+      {
+        "item": "AUTO-D008",
+        "revision": "6ad2844e3939"
+      },
+      {
+        "item": "AUTO-D004",
+        "revision": "ce3736739cdf"
+      }
+    ],
+    "as_of": {
+      "revision": "35c4de15cfcf"
+    }
   },
   "review": {
     "notes": [
@@ -55,20 +75,65 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Where in the spec do modes, ceilings, risk, the activity log and check-ins live?",
   "options": {
     "area": {
-      "summary": "An area of its own."
+      "summary": "An area of its own for modes, ceilings, risk, the activity log and check-ins; MODEL holds only the place for a mode and an author on each write.",
+      "gain": "One subject with its own words (rung, ceiling, active) in one place; it cites MODEL and never the reverse; a project with no agent can leave it aside.",
+      "cost": "One more area, and a reader of the item model has to look in a second place to learn what a mode means.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "AUTO: rungs, setup, ceilings, risk, activity log, check-ins   MODEL: a place for mode and author"
+        }
+      ]
     },
     "model": {
-      "summary": "All of it in the item model."
+      "summary": "All of it in the item model, MODEL, beside the other parts of an item.",
+      "gain": "One area to read for everything an item holds, its mode included; what a mode is and where it is stored sit together.",
+      "cost": "MODEL grows by a whole subject, and every area that touches modes or ceilings cites MODEL for them, mixing autonomy into the core of the model.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL: items, writes, modes, setup, ceilings, risk, activity log, check-ins"
+        }
+      ]
     }
   },
   "ruling": "Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.",
   "chosen": {
     "key": "area",
-    "because": "It is one subject with its own words, and a user with no agent can turn it off as a whole."
+    "because": "It is one subject with its own words, and a user with no agent can ignore it as a whole. The agent decided this for nikessel, who had delegated the session, with medium confidence."
   },
   "rejected": {
     "model": "Every area would cite the item model for it."

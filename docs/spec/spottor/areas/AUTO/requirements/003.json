@@ -5,6 +5,28 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An agent's write names the human it worked for, so that a choice the human handed over can be told from one the agent made alone.",
+    "overview": "With `SPOTTOR_AGENT` set, a write needs `--for NAME`; `--delegated` marks that the human handed this choice to the agent, and without it the delegation is `kept`. Delegation is recorded on the write, not as a rung of its own (AUTO-D007, AUTO-D008).\n\nChecked by a test, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "refs": [
+      {
+        "item": "AUTO-D008",
+        "revision": "6ad2844e3939"
+      },
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "AUTO-R002",
+        "revision": "99cf211bc309"
+      }
+    ],
+    "as_of": {
+      "revision": "932424526009",
+      "code": "fc691f4042b0"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -48,6 +70,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

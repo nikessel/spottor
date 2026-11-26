@@ -1,0 +1,89 @@
+{
+  "title": "The record of code that no live requirement names",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "When the last live requirement stops naming a piece of code, its **code record** (hash and mode) can go or stay. Dropping it loses the mode of code that was removed, which is part of what the agent's work later cost (F45).",
+    "overview": "A **code record** is an entry of `code.json`, keyed by selector, holding the hash and the mode of one anchored piece of code (AUTO-D015, ANCHOR-D010).\n\n`spottor anchor REQ --remove SEL` drops the record once no requirement, live or retired, names it. A record named only by retired requirements stays, and `stats modes` counts it. This spec holds five such records; the code of one of them, `record_code_mode`, no longer exists.\n\nThe removal write records its own mode, not the mode of the code it removed, so once the record goes, the mode of that code is gone from the spec.\n\n**Suggested:** keep. F45 counts deleted code as a cost of its mode, and only a kept record can say what mode it had.\n\n**Why you:** it decides what counts as cost in F45's comparison, and it changes the format of `code.json`.",
+    "detail": "**Scenario.** An agent builds a CLI requirement at `autonomous`. nikessel deletes that code to rewrite it by hand and removes the anchor. With `drop`, the record goes and nothing in the spec says autonomous code was thrown away. With `live`, the same. With `keep`, the record stays, marked removed, and the cost report can count it.\n\n**What remains of the old finding.** RV-FMT-06 was about the code mode held on each requirement, with a placeholder `unknown: not built yet` before it was built. Code modes moved to code records, so a requirement with no code holds no mode and shows \"none\". What remains is the record of code that is no longer named.\n\n**Checks.** C012 reports a record that no requirement names; records named only by retired requirements pass it.",
+    "record": "RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-25), in `docs/drafts/review/05-format.md`. On 2026-11-26 code modes moved to code records (AUTO-D015, ANCHOR-D010), which removed the placeholder and the field it was about. This question is what of the finding holds after that move.",
+    "refs": [
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      },
+      {
+        "item": "AUTO-R020",
+        "revision": "747b293181fb"
+      },
+      {
+        "item": "AUTO-R023",
+        "revision": "8cf226dcaf72"
+      }
+    ],
+    "as_of": {
+      "revision": "ceee8e465325"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Should spottor keep the record of code that no live requirement names?",
+  "options": {
+    "drop": {
+      "summary": "The record goes once no requirement, live or retired, names it; a record named only by retired requirements stays.",
+      "gain": "No change; `code.json` holds only code some requirement names, and nothing extra to explain.",
+      "cost": "The mode of removed code is lost when the last anchor goes, unless a retired requirement still names it; whether a record stays depends on retirement, not on the code.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor anchor CLI-R004 --remove src/x.rs::f   ->  record dropped if nothing names it"
+        }
+      ]
+    },
+    "keep": {
+      "summary": "A record is never dropped; when no live requirement names it, it is marked removed with a date, kept out of the live totals, and counted as removed code.",
+      "gain": "The mode of every piece of code ever anchored survives, so the cost report can count removed code by its mode.",
+      "cost": "A format change to `code.json`; the file only grows; C012 and the code column of `stats modes` have to tell removed records apart.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\", \"removed\": \"2026-11-26\"}"
+        }
+      ]
+    },
+    "live": {
+      "summary": "The record goes once no live requirement names it, so retiring the last requirement that names some code drops its record too.",
+      "gain": "`code.json` holds only code that live requirements stand behind, and the code column of `stats modes` counts only that.",
+      "cost": "The mode of removed code is lost in every case; retiring a requirement drops the records only it named; C012 changes meaning.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor status CLI-R004 retired ...   ->  drops the records only CLI-R004 named"
+        }
+      ]
+    }
+  }
+}

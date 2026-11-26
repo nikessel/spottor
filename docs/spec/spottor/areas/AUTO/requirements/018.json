@@ -5,6 +5,29 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A check-in leaves a trail, so its time and author go into the activity log, and later reminders count from it (F5).",
+    "overview": "`spottor checkin` adds a line to `activity.log` with the author, the time, and how many writes above `recommend` the spec held then. The reminder of AUTO-R019 counts from that number. It rests on AUTO-D014.\n\nChecked by a test, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "detail": "```json\n{\"checkin\": {\"author\": {\"person\": {\"name\": \"nikessel\"}},\n             \"at\": \"2026-11-26T10:00:00Z\", \"above_recommend\": 412}}\n```",
+    "refs": [
+      {
+        "item": "AUTO-D014",
+        "revision": "0730f2e01aa7"
+      },
+      {
+        "item": "AUTO-R019",
+        "revision": "bd6ba3a98cbc"
+      },
+      {
+        "item": "NEED-005",
+        "revision": "2606992683cf"
+      }
+    ],
+    "as_of": {
+      "revision": "55f8b93b9abd",
+      "code": "f6d05977b360"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -35,6 +58,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

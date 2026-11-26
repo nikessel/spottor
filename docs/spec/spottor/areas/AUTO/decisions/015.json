@@ -6,7 +6,35 @@
     }
   },
   "context": {
-    "overview": "Supersedes AUTO-D009 (code carries its mode for each requirement), which the agent took for nikessel on 2026-11-25 with low confidence. The options were put again on 2026-11-26 with the agent's suggestion, link; nikessel chose code. 56 of the 543 anchored selectors are named by more than one requirement. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+    "summary": "Where spottor records the **mode** that a piece of code was written at: how much the agent decided, as a rung from `facts_only` to `autonomous`. The record feeds the later comparison of each rung against the rework it caused (NEED-003), so it has to give each piece of code one honest answer, including code that several requirements anchor.",
+    "overview": "A **mode** records how much the agent decided in a piece of work: `facts_only`, `options`, `recommend` or `autonomous`, or `unknown` with a reason. Every write to an item records one. This decision is about the *code*: where the mode it was written at is kept.\n\nAn **anchor** ties a requirement to the code that implements or enforces it, by a selector such as `src/cli/commands/check.rs::run` and a hash of that code. Spec ids may not appear in source files (ANCHOR-D007), so the record lives in the spec or in git.\n\nThree cases make it hard:\n- **Shared code:** when the question was put, 56 of the 543 anchored selectors were named by more than one requirement, and `check.rs::run` by seven. Each needs one answer.\n- **Mixed authorship:** the agent writes a function, and nikessel later rewrites part of it by hand.\n- **Linking existing code:** anchoring code that already exists to a further requirement says nothing about how that code was written.",
+    "detail": "**What the record is for.** F45 asks whether letting the agent decide more paid off. In outline, the comparison reads:\n\n```text\nfor each piece of anchored code:\n    mode  = the mode it was written at\n    churn = lines changed since it was first built   (from git)\nreport churn per mode, against lines built per mode\n```\n\nIt is only as fine as the record. A mode held more than once for the same code can count it under two rungs; a mode per line can tell nikessel's edit from the agent's.\n\n**What git says.** A commit's author is whoever ran git. Claude Code adds a `Co-Authored-By` trailer, which says an agent took part, not at which rung. Git alone cannot answer the question.\n\n**Comparable tools.** toulmin 0.6.0 held one `code_mode` on each requirement, set when it was built. git-ai, an outside tool, has the agent's harness write line ranges into git notes, saying which lines an agent wrote.\n\n**What else it touches.**\n- AUTO-R011 required that the code mode be recorded.\n- The ceiling: a write whose mode is above the strictest ceiling that reaches it is refused (AUTO-R005, AUTO-R006). Shared code is reached by the ceilings of every requirement that anchors it.\n- `stats modes` totals items by mode (AUTO-R010); code needs the same totals, wherever its mode is held.\n- `check --fix` rewrites a selector when its code moves, so whatever holds the mode has to move with it.",
+    "record": "Session 8, batch 1, question 4 (2026-11-25, draft SG-AUTO-02) asked how code carries its mode, with three options: per requirement, per anchor, or per commit. The agent took that decision for nikessel on the night of 2026-11-25, with low confidence, as AUTO-D009, so it was on the list of the least sure decisions.\n\nOn 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec too thin to review: a one-line context and one rejected option. That led to the design of context itself. The question was put again, as this decision, with the shared-code case spelled out and two further options for holding the mode once per piece of code (`link` and `code`). This decision supersedes AUTO-D009.",
+    "refs": [
+      {
+        "item": "NEED-003",
+        "revision": "237da1a90ae1"
+      },
+      {
+        "item": "AUTO-D009",
+        "revision": "570f81435470"
+      },
+      {
+        "item": "AUTO-R011",
+        "revision": "0e7ac19300f9"
+      },
+      {
+        "item": "ANCHOR-D007",
+        "revision": "9f3d9963cd18"
+      },
+      {
+        "item": "AUTO-R006",
+        "revision": "1cc3474d68f4"
+      }
+    ],
+    "as_of": {
+      "revision": "ca35190abd39"
+    }
   },
   "writes": [
     {
@@ -38,33 +66,110 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Where does spottor record the mode that a piece of code was written at?",
   "options": {
     "code": {
-      "summary": "One record for each piece of code, holding its hash and mode, which requirements name."
+      "summary": "One record per piece of code, holding its hash and mode, which requirements name.",
+      "gain": "One answer per piece of code, however many requirements name it; linking existing code leaves its record alone.",
+      "cost": "A further file to keep in step with renames and removals; one mode per piece of code, so a hand edit inside a function shares its label.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "code.json: {\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}"
+        },
+        {
+          "level": "detail",
+          "lang": "json",
+          "text": "// a requirement names the record by its selector\n\"anchors\": {\"implementation\": [\"src/x.rs::f\"],\n            \"enforcer\": [{\"class\": \"test\", \"selector\": \"tests/x.rs::f_works\"}]}"
+        }
+      ]
     },
     "commit": {
-      "summary": "A trailer on each commit, read through blame."
+      "summary": "A trailer on each commit, read through `git blame`.",
+      "gain": "Line by line, so mixed authorship is exact, and churn per rung comes straight from history.",
+      "cost": "Slow to read, since it walks history; rebases and squashes have to keep the trailers; the record lives outside the spec.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "Spottor-Mode: recommend:human_first   (a commit trailer)"
+        }
+      ]
     },
     "link": {
-      "summary": "One mode on each anchor, with a check that keeps the copies equal."
+      "summary": "One mode on each anchor, with a check that keeps the copies for the same code equal.",
+      "gain": "Nothing to look up elsewhere: the mode sits beside the hash it describes, and `anchor` updates every copy at once.",
+      "cost": "The mode is stored once for each requirement that anchors the code, and every write to one copy has to touch all the others.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"implementation\": [{\"selector\": \"src/x.rs::f\", \"hash\": \"…\", \"mode\": \"autonomous\"}]"
+        }
+      ]
     },
     "notes": {
-      "summary": "Line ranges in git notes, written by the harness of the agent."
+      "summary": "Line ranges in git notes, written by the agent's harness, as git-ai does.",
+      "gain": "Exact for mixed commits, with nothing for anyone to type.",
+      "cost": "It needs a hook in every agent and an outside format; notes are not pushed by default; it says agent or human, not the rung.",
+      "shapes": [
+        {
+          "level": "detail",
+          "lang": "text",
+          "text": "refs/notes/ai: commit -> [{file, lines 12-40, agent session}]"
+        }
+      ]
     },
     "requirement": {
-      "summary": "One mode on each requirement, as before."
+      "summary": "One mode on each requirement, set when it is built.",
+      "gain": "One field and one flag, and totals by rung come straight from the requirements.",
+      "cost": "Code that several requirements anchor gets one mode from each, which can disagree; linking existing code to a requirement gives it a mode nobody wrote it at.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"code_mode\": \"autonomous\"   // a field of the requirement"
+        }
+      ]
     }
   },
   "ruling": "The code mode is a property of the anchored code, held once for each piece of code.",
   "chosen": {
     "key": "code",
-    "because": "Two requirements can anchor the same code, so only a record of the code itself gives one answer, kept in the spec without walking history."
+    "because": "Two requirements can anchor the same code, so only a record of the code itself gives one answer, kept in the spec without walking history. nikessel chose this on 2026-11-26 over link, which the agent put first."
   },
   "rejected": {
     "commit": "Reading it walks history, and a trailer grows with each requirement linked to the same code.",
-    "link": "It stores one fact once for each requirement, and the mode belongs to the code, not to the link.",
+    "link": "It stores one fact once for each requirement, and the mode belongs to the code, not to the link. The agent put this option first, and nikessel chose code on 2026-11-26.",
     "notes": "It lives outside the spec, is not pushed by default, and gives agent or human rather than a rung.",
     "requirement": "Shared code would carry as many modes as requirements, and linking existing code would overwrite how it was written."
   },

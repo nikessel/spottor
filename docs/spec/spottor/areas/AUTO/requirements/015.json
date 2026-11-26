@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A mode below autonomous claims a human took part, so where the configuration asks, spottor refuses such a write while no human is active.",
+    "overview": "`[activity] enforce` is `off` (the default), `warn` or `refuse`. While no human has an open period, a write at any mode but `autonomous` is warned about or refused. A period that has timed out does not count. It also reads the log of the spec that was current before, so a write that switches specs does not lose the human. Reads, `check` included, are never held back. It rests on AUTO-D004.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "refs": [
+      {
+        "item": "AUTO-D004",
+        "revision": "ce3736739cdf"
+      },
+      {
+        "item": "AUTO-R016",
+        "revision": "8b02a0d6aef2"
+      }
+    ],
+    "as_of": {
+      "revision": "d55126b8bbc0",
+      "code": "2adde6d972aa"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -61,6 +79,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

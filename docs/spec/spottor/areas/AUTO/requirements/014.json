@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Merged logs can say a human was in two places at once, which would count the same time twice, so spottor reports overlapping periods.",
+    "overview": "`check` reports A002 `overlapping-periods` at the level the configuration gives that code. The check compares the periods of one human only; two humans may well work at once. The statement says \"two periods\", which claims more than the code and the decision; an open question of the review pass. It rests on AUTO-D003, whose union merge is what lets two branches' periods meet.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "record": "The rule is nikessel's, from the batch 11 follow-up (2026-11-25): logs from several branches or containers are merged, and periods that overlap say the human was in two places at once; ideally a merge conflict, else a warning or a refusal from spottor.",
+    "refs": [
+      {
+        "item": "AUTO-D003",
+        "revision": "a2eb7b17d9a6"
+      },
+      {
+        "item": "NEED-031",
+        "revision": "b640f8db0c8b"
+      }
+    ],
+    "as_of": {
+      "revision": "9c48b0904369",
+      "code": "e69d88c0f1dd"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -35,6 +54,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

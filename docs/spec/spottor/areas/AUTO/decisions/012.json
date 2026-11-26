@@ -6,7 +6,31 @@
     }
   },
   "context": {
-    "overview": "The agent is least sure whether the criticality of the spec should change anything by itself. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-05."
+    "summary": "What risk does in spottor. A spec, an area and a requirement can each say how much a mistake there costs; the question is whether that limits how far the agent goes, how strict the checks are, or both.",
+    "overview": "F6 says risk nests. A spec has a **criticality** set by its field (avionics against a browser's styling); an area's risk is relative to its spec, and a requirement's to its area. Even a low-risk part of an avionics spec weighs more than the riskiest part of a browser app.\n\nA **ceiling** is the highest rung a write may take (AUTO-D010). Risk could lower it through a **binding**: a map from each level of risk to a ceiling. Risk could also make the checks stricter: errors where warnings would do, or more enforcers asked for.\n\nIt touches the ceilings (AUTO-R006), the review dates of what the agent wrote, and MODEL-D021, which sets this spec's own risk.",
+    "detail": "**Scenarios.**\n- An area holding the storage format is high risk. With a binding of high to `options`, the agent cannot write there above `options`.\n- The same area risk in a spec of criticality `critical` (avionics) and one of `low` (a tool used by its author). Should it mean the same ceiling in both?\n- A check finds a dangling link. Is it less wrong in a low-risk area?\n\n**Comparable tools.** toulmin 0.6.0 had a risk binding on the spec that capped by risk; the stricter of it and the area's ceiling held. Its checks did not change with risk.\n\n**What a spec's criticality could do:** nothing by itself (a recorded sentence on what a failure costs), shift every binding, or pick a stricter set of checks.",
+    "record": "F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the types for traceability. Session 2, batch 10 noted that a development tool's risk is relative to its use. Session 8 planned the question for a later batch (draft SG-AUTO-05, 2026-11-25).",
+    "refs": [
+      {
+        "item": "NEED-004",
+        "revision": "739fd22e885f"
+      },
+      {
+        "item": "AUTO-D010",
+        "revision": "f21fbc45eb29"
+      },
+      {
+        "item": "AUTO-R006",
+        "revision": "1cc3474d68f4"
+      },
+      {
+        "item": "MODEL-D021",
+        "revision": "807c99a70332"
+      }
+    ],
+    "as_of": {
+      "revision": "38795fe182cb"
+    }
   },
   "review": {
     "notes": [
@@ -55,20 +79,65 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What should the risk of a spec, an area and an item change?",
   "options": {
     "binding": {
-      "summary": "Nested risk that sets the ceiling."
+      "summary": "Nested risk (criticality, area, item) that lowers the ceiling through a binding of risk to rungs; checks stay the same at every risk.",
+      "gain": "Risk acts where the tool can act on it, on how far the agent goes; one map to set; a check means the same in every spec.",
+      "cost": "A spec's criticality changes nothing by itself; a high-risk area gets no more scrutiny than its ceiling gives; three levels of risk to keep.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"risk_binding\": {\"high\": \"options\", \"critical\": \"facts_only\"}"
+        }
+      ]
     },
     "strict": {
-      "summary": "Risk also sets how strict the checks are."
+      "summary": "The same binding, and risk also sets how strict the checks are: a higher risk turns warnings into errors or asks for more enforcers.",
+      "gain": "A critical area gets more scrutiny, not only less autonomy, and criticality has an effect a reader can see.",
+      "cost": "Each check needs a rule per level of risk; one spec gives different results by area; a check that is right in one area is waived in another.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[risk.high]   deny = [\"warnings\"]   enforcers = 2"
+        }
+      ]
     }
   },
   "ruling": "A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.",
   "chosen": {
     "key": "binding",
-    "because": "An error costs more in some parts, and the ceiling is where the tool can act on it."
+    "because": "An error costs more in some parts, and the ceiling is where the tool can act on it. The agent decided this for nikessel, who had delegated the session, with low confidence."
   },
   "rejected": {
     "strict": "A check is either right or wrong, at any risk."

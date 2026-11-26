@@ -6,7 +6,32 @@
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in batch 11. Draft SG-ACTV-02."
+    "summary": "What happens to a **period** (a span in which a human is marked active) that the human forgets to end. Left alone, one forgotten toggle can add a night that never happened to every total of active time.",
+    "overview": "Periods are opened and closed by the human (AUTO-D001), and people forget. A period left open counts as active time, so one forgotten night outweighs a week of honest periods. It also keeps the human counted as active for any check that a write needing a human had one (AUTO-D004).\n\nAny rule here trades lost time against invented time:\n- end a period too early, and a long stretch of reading is cut short;\n- end it too late or never, and absence counts as work.\n\nIt touches the totals of active time (AUTO-R017), the cost report (AUTO-D013) and the `[activity]` section of the configuration.",
+    "detail": "**What the data says** (EV-005): gaps between prompts had quartiles of 4.8 and 30.1 minutes and a 90th percentile of 49.7. There is no clean threshold, since thinking and being away overlap between 10 and 56 minutes.\n\n**Comparable tools.** WakaTime counts a gap shorter than its timeout (15 minutes by default) in full and a longer one as nothing. RescueTime stops logging after 5 minutes without input. Toggl can detect idle time and asks whether to keep it.\n\n**Hard cases.**\n- The human toggles on, reads for 40 minutes without touching anything, and toggles off. A rule that ends periods by itself must not cut this short, or must let the human extend it.\n- The human toggles on at 18:00 and leaves for the night. With no rule, the period runs until the next toggle, perhaps the next morning.\n- A period ended by a rule is less certain than one the human ended. The cost study (F45) may want to weigh the two differently, which it can only do if the log says how each ended.",
+    "record": "F46 (2026-11-25) called tracking best effort: people forget, and then get a worse estimate. Session 2, batch 11, question 4 (2026-11-25) asked what to do with a period left open, with three options: cut it at a set limit and mark it as cut; flag it for the human to correct, with the transcripts as a guide; or nothing, leaving the human to fix it by hand. Draft SG-ACTV-02.",
+    "refs": [
+      {
+        "item": "AUTO-D001",
+        "revision": "9db9ad62374d"
+      },
+      {
+        "item": "EV-005",
+        "revision": "80fdededa846",
+        "quote": "Between 10 and 56 min the gaps are spread out, with no natural break that separates \"thinking\" from \"away\"."
+      },
+      {
+        "item": "AUTO-R013",
+        "revision": "ea8dd3aeeaed"
+      },
+      {
+        "item": "AUTO-R017",
+        "revision": "6cf4ca35c804"
+      }
+    ],
+    "as_of": {
+      "revision": "f07e9feab404"
+    }
   },
   "writes": [
     {
@@ -38,23 +63,66 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What ends a period that the human forgot to toggle off?",
   "options": {
     "none": {
-      "summary": "No timeout."
+      "summary": "No rule: a period lasts until the human toggles it off, and a forgotten one is fixed by hand in the log.",
+      "gain": "The log holds only what the human did, with no number to tune; a long stretch of silent reading is never cut short.",
+      "cost": "A forgotten period counts every hour until someone notices and edits the log; until then, the human counts as active for every write."
     },
     "timeout": {
-      "summary": "A timeout that may be turned off."
+      "summary": "A period ends by itself after a set time with no toggle, and records that it ended that way. The time is set in the configuration, or turned off.",
+      "gain": "A forgotten period costs at most the timeout; the log tells periods the human ended from those the clock ended; toggling on again extends a long stretch.",
+      "cost": "A silent stretch longer than the timeout is cut unless the human toggles again, so some real time is lost; one number has to be picked and tuned.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[activity]\ntimeout = \"30m\"   # or \"2h\", or \"off\""
+        },
+        {
+          "level": "detail",
+          "lang": "json",
+          "text": "{\"period\": {\"human\": \"nikessel\", \"start\": \"2026-11-25T18:00:00Z\",\n            \"state\": {\"ended\": {\"at\": \"2026-11-25T18:30:00Z\", \"by\": \"timeout\"}}}}"
+        }
+      ]
     }
   },
   "ruling": "A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended.",
   "chosen": {
     "key": "timeout",
-    "because": "People forget to toggle off."
+    "because": "People forget to toggle off, and a timeout bounds what one forgotten period can add. nikessel asked for a timeout of thirty minutes that may be turned off, over the other options for such a period. Each period also says how it ended."
   },
   "rejected": {
-    "none": "A forgotten period would then run for days."
+    "none": "A forgotten period would then run for days and count as active time."
   },
   "lock_in": "cheap",
   "grounds": {

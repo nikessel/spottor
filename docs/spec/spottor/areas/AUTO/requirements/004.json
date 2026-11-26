@@ -5,6 +5,29 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A write that names no mode still records one, the setup's default, so no write goes unrecorded and the agent's usual rung is the one the human set.",
+    "overview": "The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024). It rests on AUTO-D007 and AUTO-D010.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "detail": "```json\n\"autonomy\": {\"default\": {\"options\": \"human_first\"}, \"ceiling\": \"autonomous\",\n             \"kinds\": {\"requirement\": {\"default\": \"autonomous\"}}}\n```\n\nWith this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` records `options:human_first`.",
+    "refs": [
+      {
+        "item": "AUTO-D010",
+        "revision": "f21fbc45eb29"
+      },
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "NEED-002",
+        "revision": "3275464c70a9"
+      }
+    ],
+    "as_of": {
+      "revision": "2d5d07c77559",
+      "code": "e09391766599"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -35,6 +58,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -6,7 +6,39 @@
     }
   },
   "context": {
-    "overview": "Session 8, batch 1, question 5. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-03."
+    "summary": "What a spec's **setup** says about autonomy before any item is written: the rung the agent works at, the highest it may reach, or both. F1 found that nobody had asked this first, though it shapes how every session runs.",
+    "overview": "A **rung** is a step on the ladder of modes, from `facts_only` to `autonomous` (AUTO-D007), and each write records one (AUTO-D008). The setup, part of `spec.json`, is where a spec says what the agent may do.\n\nTwo things could be set:\n- a **default:** the rung the agent works at when a write names none;\n- a **ceiling:** the highest rung a write may take; above it spottor refuses the write (F6).\n\nThey could be set at several scopes: the spec, an area, a kind of item. F8 asks that each can be raised or lowered as the project goes on.\n\nIt touches `init`, every write (AUTO-R004, AUTO-R005), and risk (AUTO-D012), which may lower a ceiling further.",
+    "detail": "**Scenarios.**\n- nikessel answers every decision but lets the agent write requirements alone: decisions at `options`, the rest at `autonomous`.\n- An area proves critical and is tightened midway (F8). Items already written above the lowered ceiling need a look (AUTO-R008).\n- An agent starts a spec without asking. In F1 it began at `options:human_first` because a brief said so, and nobody asked nikessel.\n\n**Layering.** With several scopes, each value needs a rule for which layer wins: the nearest, or the strictest. For a ceiling, the strictest is the safe reading; for a default, the nearest is the natural one.\n\n**Comparable tools.** toulmin 0.6.0 had ceilings per area, for spec and code, and a cap by risk; no spec-wide default, and nothing for kinds other than requirements.",
+    "record": "F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: the global default, and the areas or kinds that differ. F6 (2026-11-24) asked that spottor refuse a write the setup does not allow. F8 asked that defaults and levels change over time. Session 8, batch 1, question 5 (2026-11-25, draft SG-AUTO-03) offered a ceiling per scope; a default and a ceiling per scope; or both, with kinds as scopes too. Risk as a scope was left to a later batch.",
+    "refs": [
+      {
+        "item": "NEED-002",
+        "revision": "3275464c70a9"
+      },
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "AUTO-D012",
+        "revision": "38795fe182cb"
+      },
+      {
+        "item": "AUTO-R004",
+        "revision": "2d5d07c77559"
+      },
+      {
+        "item": "AUTO-R005",
+        "revision": "a1c3ee0217a4"
+      },
+      {
+        "item": "AUTO-R007",
+        "revision": "5c9e22e161a3"
+      }
+    ],
+    "as_of": {
+      "revision": "f21fbc45eb29"
+    }
   },
   "review": {
     "notes": [
@@ -55,20 +87,70 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What does the setup of autonomy hold?",
   "options": {
     "ceiling": {
-      "summary": "A ceiling only."
+      "summary": "A ceiling per scope only: the highest rung a write may take, with each write naming its own mode.",
+      "gain": "One value per scope, and the one thing spottor can enforce; with nothing to fall back on, every write states its rung on purpose.",
+      "cost": "It says nothing about how the agent should work below the ceiling, so the agent guesses, or every command needs a mode typed in.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"autonomy\": {\"ceiling\": \"autonomous\"}      // and --mode on every write"
+        }
+      ]
     },
     "default-ceiling": {
-      "summary": "A default and a ceiling, by spec, area and kind."
+      "summary": "A default and a ceiling for the spec, which an area or a kind may change; a write that names no mode records the default, and the strictest ceiling holds.",
+      "gain": "The agent knows how to act without being told on each write, the setup reads as the human said it, and kinds and areas can differ.",
+      "cost": "Two values at up to four layers, with rules for which layer wins; a default can drift from what the human means without anyone noticing.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"autonomy\": {\"default\": {\"options\": \"human_first\"}, \"ceiling\": \"autonomous\"}"
+        },
+        {
+          "level": "detail",
+          "lang": "json",
+          "text": "\"autonomy\": {\"default\": {\"options\": \"human_first\"}, \"ceiling\": \"autonomous\",\n             \"kinds\": {\"requirement\": {\"default\": \"autonomous\"}}}\n// area.json may add its own default, ceiling and kinds"
+        }
+      ]
     }
   },
   "ruling": "The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.",
   "chosen": {
     "key": "default-ceiling",
-    "because": "A default says how the agent acts, and a ceiling refuses what goes past it."
+    "because": "A default says how the agent acts, and a ceiling refuses what goes past it. The agent decided this for nikessel, who had delegated the session, with medium confidence."
   },
   "rejected": {
     "ceiling": "It does not say how the agent acts."

@@ -1,0 +1,94 @@
+{
+  "title": "Where a write of unknown mode stands against a ceiling",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A write may record its mode as `unknown:WHY` when nobody can say how much the agent decided. A ceiling check has to place it: treated as below every ceiling it is a loophole; treated as above, nobody under a ceiling can record an honest \"not known\".",
+    "overview": "A **mode** records how much the agent decided: the rungs `facts_only`, `options`, `recommend`, `autonomous`, or `unknown` with a reason. A **ceiling** is the highest rung a write may take; spottor refuses a write above it (AUTO-R005). AUTO-D007 lists `unknown` but does not place it.\n\nspottor ranks `unknown` above every ceiling below `autonomous` (`Mode::is_above`). Such a write is refused under any lower ceiling, `init` refuses an unknown default under one, and A001 reports an item last written as unknown once a lower ceiling covers it. The types review found that `unknown` passed every ceiling, and the fix placed it there.\n\nWhere it comes from: history from toulmin 0.6.0; a session nobody recorded; existing code anchored to a requirement, whose mode nobody knows (CLI-R018).\n\n**Suggested:** above. It keeps the refusal F6 asked for with no loophole, and keeps `unknown` for history and for autonomous specs.\n\n**Why you:** it decides whether an honest \"I don't know\" can be written under a ceiling, a rule about your record, with a costly lock-in.",
+    "detail": "**Scenario.** The area `STORE` has risk high, and a risk binding caps it at `options`. An agent runs `spottor new requirement --area STORE ... --mode unknown:\"pairing, not recorded\"`. Is the write recorded, recorded with a warning, or refused?\n\n**Code of unknown origin.** Anchoring code written before spottor with `spottor anchor REQ --impl src/x.rs::f --code-mode unknown:\"written before spottor\"` is refused under any ceiling below `autonomous`, since the code record is held to the ceiling of each requirement that names it (AUTO-R022). Under such a ceiling, the only way to anchor it is to pick a rung.\n\n**In this spec.** The ceiling is `autonomous` and there is no risk binding, so every `unknown` write would pass here; none exists. The placeholder `unknown: not built yet`, once given to a requirement with no code, is gone with the code records.\n\n**The cost study.** F45's totals count every unknown mode as one row, so each unknown write is one the comparison cannot use.\n\n**Effort to change.** `warn` is one comparison in `Mode::is_above` and a warning code. `history-only` splits the mode type, which changes the `--mode` parser and the write path.",
+    "record": "Found by the review pass after the build (2026-11-25): the types review saw that `unknown` was below every ceiling, so `--mode unknown:x` got past all of them. The agent fixed it in code the same day, ranking `unknown` above every ceiling below `autonomous`, and left the placement to nikessel as RV-RULE-01, naming the history-only rule as the alternative (`docs/drafts/review/03-rulings-a.md`). toulmin 0.6.0 gave a warning (M02) for an unknown mode wherever a ceiling held, so `--deny-warnings` failed until someone said how the item was written. AUTO-D007, which this fills in, was taken for nikessel with medium confidence.",
+    "refs": [
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "AUTO-R005",
+        "revision": "a1c3ee0217a4"
+      },
+      {
+        "item": "AUTO-R022",
+        "revision": "5c4980f0e3cf"
+      },
+      {
+        "item": "CLI-R018",
+        "revision": "bfb25ede37a2"
+      }
+    ],
+    "as_of": {
+      "revision": "d4b1cb180656"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "How should a write of unknown mode compare with a ceiling?",
+  "options": {
+    "above": {
+      "summary": "`unknown` counts as above every ceiling below `autonomous`: refused under any lower ceiling, accepted where the ceiling is `autonomous`.",
+      "gain": "One rule closes the loophole and keeps `unknown` for history and for autonomous specs; nothing to split in the types.",
+      "cost": "Under a lower ceiling an honest \"not known\" cannot be written at all, so code of unknown origin cannot be anchored as such; the ladder reads as if `unknown` were more than `recommend`.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "None => ceiling < Rung::Autonomous   // Mode::is_above for unknown"
+        }
+      ]
+    },
+    "history-only": {
+      "summary": "No command takes `--mode unknown`; the value is only read, in old files and in imports.",
+      "gain": "No loophole, and every write names a rung, which F45's study needs.",
+      "cost": "Someone who does not know has to pick a rung anyway, so a guess is recorded as fact; imports need a way in past the write path; the model needs one type of mode for writes and another for history.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new decision ... --mode unknown:x   ->  error: a write names a rung"
+        },
+        {
+          "level": "detail",
+          "lang": "rust",
+          "text": "enum WriteMode { FactsOnly, Options(Order), Recommend(Order), Autonomous }\nenum Mode { Rung(WriteMode), Unknown(String) }   // read from history only"
+        }
+      ]
+    },
+    "warn": {
+      "summary": "The write goes through, and `check` warns while an unknown mode sits under a lower ceiling, as 0.6.0 did.",
+      "gain": "The record stays honest and nothing is blocked; a human sees the warning and records the real mode later.",
+      "cost": "A warning is the only guard: in a spec that lets warnings pass, an agent steps past any ceiling by writing `unknown`, which is not the refusal F6 asks for.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: STORE-R020 was written at unknown:pairing under the ceiling options"
+        }
+      ]
+    }
+  }
+}
