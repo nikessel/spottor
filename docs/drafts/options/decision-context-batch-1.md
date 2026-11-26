@@ -63,3 +63,34 @@ Facts:
 - **B.** They stay drafts; the items link to them.
 - **C.** Decision briefs move into the items; rulings and format changes (not yet items) stay
   drafts until they become items.
+
+## Answers (nikessel, 2026-11-26)
+
+- **Q1.** Decided without a human means not decided together with a human: everything the agent
+  decided overnight. Once nikessel has reviewed it (agreed or changed it), it is decided with a
+  human. (None of A to D: it is a state that review ends, not a property of the first write.)
+- **Q2.** What the context holds is the agent's judgment, and it grows with the autonomy: the less
+  oversight, the more the agent explains, as a developer would explain an implementation to another
+  developer: the rationale, the alternatives considered, why each was rejected. It may reference
+  grounds (a spike report, say) rather than repeat them. Context is written down for decisions made
+  with nikessel too, for the record and so a wrong decision can be traced later. (Closest to C,
+  scaled by autonomy rather than risk.)
+- **Q3.** Not answered directly; see Q4 for the upper bound.
+- **Q4.** What the human decided on review is added to the context. Context no longer relevant
+  (after a decision is revised and the code with it) is removed; git keeps the history. Context must
+  not grow without bound: a configured upper limit on its length. The UI shows less context by
+  default when the human was there from the start, more the more autonomous the work was; all of
+  it stays viewable.
+- **Q5.** A: store context, question and options apart from the answer. Context may become a general
+  concept that other kinds reuse.
+- **Q6.** Rewrite the 33 briefs to the new principles. The spec rewordings get context too.
+
+Also ruled in the same message:
+- AUTO-D009: the code mode belongs to the implementation (the code), not the requirement, since two
+  requirements can anchor the same code. The requirement keeps its own mode for how it was written.
+  Not a commit trailer (it would need a walk through history, and would grow with each requirement
+  linked to the same code).
+- Paths: handled as Cargo does, wherever spottor is invoked (to be specced).
+- The viewer keeps no state of its own for now.
+- Add the missing `[guide] disagree` and `[activity] checkin_after` settings, with the requirement
+  and anchors to the code that reads them (done on code/spottor, ea89c8c).
