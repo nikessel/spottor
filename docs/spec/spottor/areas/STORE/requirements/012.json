@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "State kept between runs can be cut short or damaged, and it only saves time, so an unreadable entry is built again, never trusted and never fatal.",
+    "overview": "No index exists. The parse cache (STORE-D007) holds the requirement: an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`). The index the statement names is F28's design, spottor's own record of content hashes, which nothing builds; an open question.",
+    "refs": [
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      },
+      {
+        "item": "STORE-D007",
+        "revision": "3b18819fdb4b"
+      }
+    ],
+    "as_of": {
+      "revision": "e219bfd3276e",
+      "code": "cae5263ed0ac"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +74,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

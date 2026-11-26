@@ -1,12 +1,44 @@
 {
-  "title": "The layout of a spec",
+  "title": "Where each item's file sits in a spec",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02."
+    "summary": "Where each item's file sits inside the directory of a spec. The layout is what a person browses on GitHub or in an editor, what other programs read without spottor (NEED-021), and what git diffs and merges; changing it later moves every file of every spec.",
+    "overview": "Each item is a JSON file of its own (STORE-D001). An id holds the kind and, for most kinds, the **area**: a part of the product with a short code. `NEED-017` is a need of the whole spec; `LANG-R003` is a requirement of the area `LANG` (R requirement, D decision, Q question, A assumption, S spike, E report).\n\nBeside the items, a spec holds `spec.json` (title, settings, autonomy), `dictionary.json`, `code.json`, and an `area.json` and a dictionary for each area. Retired items, deleted or superseded, leave the main files for a hidden place that spottor still reads (F10).\n\nThree readers to keep in mind:\n- one holds `LANG-D005` and wants its file;\n- an agent wants every decision of one area;\n- a reviewer wants a pull request's diff to show what changed at a glance.\n\nIt touches every path of the format, the converter from toulmin 0.6.0 (CLI-D002), the handling of ids that collide across branches, and STORE-R011.",
+    "detail": "**A git detail.** Two branches that add the same id create the same path, so git reports an add/add conflict by itself; spottor's handling of colliding ids relies on that. This holds in any layout where the path follows from the id.\n\n**Size.** When the blind brief was written (2026-11-26), this spec had 302 item files, the largest group 31 needs.\n\n**Hard cases.**\n- A file name such as `003.json` says nothing in an editor tab, a search hit or a diff header, unless the name is the id.\n- Moving an item to another area is a file move wherever the area is part of the path.\n- A misspelled directory, such as `requirment/`, holds items that a loader looking for fixed names never sees.\n\n**Comparable tools.** toulmin 0.6.0 put spec-wide kinds in their own top-level directories and each area's items in `areas/CODE/<kind>/NNN.json`; retired items stayed in place, marked by their status. Doorstop keeps one directory for each document, with a file for each item named by its full id. Tools for architecture decision records keep one flat directory of numbered files.\n\n**Effort to change.** The paths live in one module, so the change of code is small; the cost is moving every file, the converter, and the tests that build specs on disk. Before the first release no compatibility on disk is owed (WONT-001).",
+    "record": "nikessel ruled in F10 (2026-11-23) that retired items leave the main files for a hidden dot file, or files, that spottor still reads. Draft SG-STOR-02, in the draft spec of 2026-11-25 (EV-006), proposed a layout as a tree of paths, for review, with retired items in one hidden file for each kind. The draft's index listed it sixth among the proposals worth a closer look.\n\nOn 2026-11-26 the blind brief RV-STORE-D005 (`docs/drafts/review/02-other-decisions.md`) put the question again, with a third layout: a directory for each area, kinds mixed. The brief also noted two loose ends: STORE-R011 says each item is in a file of its own, while retired items share a file; and a misspelled kind directory is never reported.",
+    "refs": [
+      {
+        "item": "NEED-021",
+        "revision": "1f035765c9a3"
+      },
+      {
+        "item": "STORE-D001",
+        "revision": "fd3866835796"
+      },
+      {
+        "item": "STORE-R011",
+        "revision": "31ac7fada397"
+      },
+      {
+        "item": "CLI-D002",
+        "revision": "2c26ce6cca17"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "0824ca2ce228"
+    }
   },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
@@ -58,14 +90,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Where in the directory of a spec does the file of each item go?",
   "options": {
+    "by-area": {
+      "summary": "A directory for each area, kinds mixed: `areas/LANG/R003.json`, `areas/LANG/D005.json`, spec-wide items in `spec/NEED-017.json`.",
+      "gain": "An area is one directory, its decisions beside the requirements that rest on them; file names carry kind and number; shallower paths.",
+      "cost": "Kinds interleave, sorted only by their letter; the file name still lacks the area code; all decisions of a spec spread over every area.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "areas/LANG/R003.json   areas/LANG/D005.json   spec/NEED-017.json"
+        }
+      ]
+    },
     "by-kind": {
-      "summary": "A directory for each kind and each area."
+      "summary": "A directory for each kind and each area: `needs/017.json`, `areas/LANG/requirements/003.json`, `areas/LANG/decisions/005.json`.",
+      "gain": "The path follows from the id by rule; an area's items sit together, sorted by kind; directories stay small.",
+      "cost": "Deep paths; the file name alone says nothing in a tab, a search hit or a diff header; moving an item to another area is a file move.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "needs/017.json   areas/LANG/requirements/003.json   .retired/decision.json"
+        }
+      ]
     },
     "flat": {
-      "summary": "One directory for every item."
+      "summary": "One directory for every item: `items/NEED-017.json`, `items/LANG-R003.json`, `items/LANG-D005.json`.",
+      "gain": "The file name is the id, so every tab, search hit and diff line names the item; `ls items/LANG-*` lists an area; the least code.",
+      "cost": "Hundreds of files in one listing, and growing; browsing by kind or area needs a pattern; a very large spec is hard to browse in a web view.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "items/NEED-017.json   items/LANG-R003.json   items/LANG-D005.json"
+        }
+      ]
     }
   },
   "ruling": "A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.",
@@ -74,6 +176,7 @@
     "because": "A reader gets to an item from its id alone."
   },
   "rejected": {
+    "by-area": "Kinds would then share one directory, and the option came up only after the layout was set.",
     "flat": "A large spec would then be hard to browse."
   },
   "lock_in": "one_way",

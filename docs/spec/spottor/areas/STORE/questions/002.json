@@ -1,0 +1,90 @@
+{
+  "title": "What else may sit in a spec directory",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A spec is a directory with a fixed layout, and a name outside it is never read. A misspelled kind directory then loses its items without a word, while a README beside the spec is harmless. Which unknown names spottor reports decides between the two.",
+    "overview": "The layout (STORE-D005, `docs/format.md`): `spec.json`, `dictionary.json`, `code.json`, optional `findings.md` and `activity.log`, `.gitattributes`, a directory for each spec-wide kind (`needs/`, `non-goals/`, `groups/`, `dimensions/`, `reports/`), `areas/CODE/` with `area.json`, `dictionary.json` and a directory for each area kind, `.retired/`, and `views/`.\n\nReported as `S005 stray-file`, a warning: a file inside a kind directory not named `NNN.json`, and a name inside `areas/` that is not an area code or not a directory. Never reported: any other name at the top of a spec, inside an area's directory, or inside `.retired/`.\n\nHand edits are allowed (STORE-D008), and each check's level is set in `[lints]` (F42).\n\n**Suggested:** extras. It catches the misspelled directory and keeps the usual neighbours of a spec quiet.\n\n**Why you:** it sets what you may keep beside a spec, and how strict spottor is about it (F43).",
+    "detail": "**Scenario.** An agent writing by hand creates `spec/non_goals/004.json` for `spec/non-goals/004.json`, or `spec/areas/CORE/requirment/012.json`. The item does not exist for spottor: it is not loaded, not checked, not in the views, and `spottor check` passes. Its number can even go to the next new item, since only loaded, unreadable, retired and moved ids count.\n\n**What belongs there by right.**\n- a `README.md` that tells a visitor on GitHub what the directory is;\n- a nearer `spottor.toml`: the configuration cascades along the path to a spec, the spec's own directory included (STORE-R008);\n- files other tools leave, such as an editor's;\n- the temporary file of a write cut short, such as `.spec.json.spottor-tmp-PID`.\n\n**toulmin 0.6.0** reported any file or directory outside its layout as an error, with a help that listed what a spec and an area hold; a README in a spec directory was an error there too.\n\n**Effort to change.** A listing of two levels in the loader, a list of names for `extras`, a rule of distance for `near`, and a test. No change of format.",
+    "record": "The error-handling review after the build (2026-11-25, finding 14) found that unknown files and directories at the top of a spec or of an area are never reported. The agent left it, since reporting them needs a ruling on what else may live in a spec. It went to `least-confident.md` and became the blind brief RV-RULE-11 (`docs/drafts/review/04-rulings-b.md`, 2026-11-26). nikessel said earlier that defaults lean strict: \"a few false positives over one missed review\" (F43, session 2 batch 7 Q5).",
+    "refs": [
+      {
+        "item": "STORE-D005",
+        "revision": "0824ca2ce228"
+      },
+      {
+        "item": "STORE-D008",
+        "revision": "ff60af4aaabf"
+      },
+      {
+        "item": "STORE-R008",
+        "revision": "00330a24cefb"
+      }
+    ],
+    "as_of": {
+      "revision": "1419328b7fa7"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Which unknown files and directories in a spec, outside the kind directories, does spottor report?",
+  "options": {
+    "all": {
+      "summary": "Report any file or directory the layout does not name, at the top of a spec, of an area or of `.retired/`, as a stray file.",
+      "gain": "No item is ever lost without a word; one rule, as in 0.6.0.",
+      "cost": "A README or a nearer `spottor.toml` warns until its level is lowered; the list of the layout has to grow with the format.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[S005]: spec/README.md is not part of the layout"
+        }
+      ]
+    },
+    "extras": {
+      "summary": "As `all`, but a fixed list is always accepted: `README.md` in any case, `spottor.toml`, `.config/` and other dot files.",
+      "gain": "A misspelled directory is caught, and the usual neighbours stay quiet.",
+      "cost": "A fixed list to keep and document; a file not on it, say `NOTES.md`, still warns.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[S005]: spec/areas/CORE/requirment is not part of the layout    (README.md: quiet)"
+        }
+      ]
+    },
+    "near": {
+      "summary": "Report an unknown name only when it is close to a name of the layout, with \"did you mean `non-goals/`?\".",
+      "gain": "It catches the likely mistake and never bothers a README.",
+      "cost": "A rule of distance to choose and test; a name that is not close but holds item files, such as `old-needs/001.json`, passes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[S005]: spec/non_goals is not part of the layout; did you mean non-goals/?"
+        }
+      ]
+    },
+    "none": {
+      "summary": "Report nothing outside the kind directories and `areas/`; the rest of a spec directory is the user's.",
+      "gain": "No false alarms; a spec directory can hold anything.",
+      "cost": "A misspelled kind directory loses its items without a word, and `check` passes."
+    }
+  }
+}

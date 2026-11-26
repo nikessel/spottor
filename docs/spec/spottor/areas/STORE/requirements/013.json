@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Parsing is the costly part of a run (F33), so a file is parsed again only when its content changed (NEED-025).",
+    "overview": "It covers content files read by a parser: the built-in Rust parser or a custom program. The key is the parser and the file's git blob id; the Rust parser's form (`rust-1`) and a custom parser's program are part of it, so a changed parser parses again. Spec files are read and parsed on every run, although the statement and STORE-D007 speak of each file. Entries are never removed; the cache may be deleted at any time.",
+    "refs": [
+      {
+        "item": "STORE-D007",
+        "revision": "3b18819fdb4b"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "3ae2637a2478"
+      }
+    ],
+    "as_of": {
+      "revision": "20001c73cad1",
+      "code": "cb2f382dbd65"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +74,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

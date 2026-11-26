@@ -5,6 +5,29 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A newer minor format only adds fields, so a binary reads it safely by skipping what it does not know (NEED-024).",
+    "overview": "Same major, newer minor: the spec loads with unknown fields skipped, and the check of canonical form is left out. Nothing may write it: a write command is refused and `fmt` leaves it, since writing it back would drop the fields that were skipped.",
+    "record": "One of five requirements written on 2026-11-25 for needs that had none (`least-confident.md`). In session 1 batch 5 Q4 (2026-11-24), nikessel had answered \"neither for now: refuse\", with proper compatibility left to a type-schema crate of nikessel's (F29); NEED-024 was first written as a deferred need.",
+    "refs": [
+      {
+        "item": "STORE-R007",
+        "revision": "8349cd2f5a30"
+      },
+      {
+        "item": "NEED-024",
+        "revision": "d6fa3766d6a6"
+      },
+      {
+        "item": "STORE-D003",
+        "revision": "3c9b78ed21c9"
+      }
+    ],
+    "as_of": {
+      "revision": "14841a98f7e2",
+      "code": "06252e68815f"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -103,6 +126,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

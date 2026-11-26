@@ -174,17 +174,17 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [STORE-D001](areas/STORE.md#store-d001) JSON, one file for each item | Each item is a JSON file of its own, in canonical form. | `json` | active |  |
-| [STORE-D002](areas/STORE.md#store-d002) Writes as git does them | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
-| [STORE-D003](areas/STORE.md#store-d003) A version record and migrations | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | active |  |
+| [STORE-D001](areas/STORE.md#store-d001) The format each item is written in | Each item is a JSON file of its own, in canonical form. | `json` | active |  |
+| [STORE-D002](areas/STORE.md#store-d002) How a write survives a crash or a second run | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
+| [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | active |  |
 | [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it (retired) | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | retired |  |
-| [STORE-D005](areas/STORE.md#store-d005) The layout of a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
-| [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
-| [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash | Each parsed file is cached by its content hash, so a run parses again only what changed. | `hash` | active | nikessel (high/likely) |
-| [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked | A spec file may be edited by hand, and the check reports what a hand edit got wrong. | `allowed` | active | nikessel (medium) |
-| [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key. | `cascade` | active | nikessel (medium) |
-| [STORE-D010](areas/STORE.md#store-d010) A run finds the spec around it | A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository. | `around` | active |  |
-| [STORE-D011](areas/STORE.md#store-d011) An example configuration lists every option at its default | The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test. | `example` | active |  |
+| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
+| [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
+| [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files | Each parsed file is cached by its content hash, so a run parses again only what changed. | `hash` | active | nikessel (high/likely) |
+| [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | A spec file may be edited by hand, and the check reports what a hand edit got wrong. | `allowed` | active | nikessel (medium) |
+| [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key. | `cascade` | active | nikessel (medium) |
+| [STORE-D010](areas/STORE.md#store-d010) Which spec a run uses, given where it runs | A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository. | `around` | active |  |
+| [STORE-D011](areas/STORE.md#store-d011) Where a user reads the default of every option | The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test. | `example` | active |  |
 
 ## [VIEW](areas/VIEW.md) Views
 

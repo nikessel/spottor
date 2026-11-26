@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Two runs writing at once could give out one id twice or lose a write, so a second writer is refused at once, with the lock named.",
+    "overview": "There is one lock for the whole repository (STORE-R010), so a write to one spec also stops a write to another. Reads, `check` among them, and dry runs take no lock, so a read during a write may see a command half done. A lock whose holder has not yet written its process id counts as held. spottor never waits for the lock: the caller runs the command again.",
+    "refs": [
+      {
+        "item": "STORE-D002",
+        "revision": "fbe971586ff8"
+      },
+      {
+        "item": "STORE-R010",
+        "revision": "53c4d53aeb92"
+      }
+    ],
+    "as_of": {
+      "revision": "3556da30113b",
+      "code": "6b4da640cb9b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -82,6 +100,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

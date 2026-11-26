@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Canonical form keeps diffs to real changes, and lets other programs write files that spottor reads alike (NEED-021), so a file not in it is a warning.",
+    "overview": "spottor renders the spec it loaded and compares the bytes with each file on disk. It reports, as S002, a file that differs, a file that is missing, and a file holding an item that belongs in another, such as a retired item left in a live file. Files that did not load, and a spec in a newer minor format (STORE-R014), are left out.",
+    "refs": [
+      {
+        "item": "STORE-D001",
+        "revision": "fd3866835796"
+      },
+      {
+        "item": "STORE-R006",
+        "revision": "d1312dbdbaf8"
+      }
+    ],
+    "as_of": {
+      "revision": "12334f2ed107",
+      "code": "4efc1bbcbf3a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +74,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

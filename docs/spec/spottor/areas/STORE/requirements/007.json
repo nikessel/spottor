@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A binary that reads a format it does not know could misread a spec (NEED-023), so a spec whose format has a newer major version is refused.",
+    "overview": "`spec.json` holds `format.version` (`MAJOR.MINOR`), which spottor reads before anything else. A newer major is S003, which cannot be lowered: nothing loads, and the message says to install a newer spottor. A newer minor is read (STORE-R014), so \"newer than the binary reads\" means a newer major. An older or equal version is read as the binary's own format; nothing migrates it, though STORE-D003 says `check --fix` does, an open question.",
+    "refs": [
+      {
+        "item": "STORE-D003",
+        "revision": "3c9b78ed21c9"
+      },
+      {
+        "item": "STORE-R014",
+        "revision": "14841a98f7e2"
+      }
+    ],
+    "as_of": {
+      "revision": "8349cd2f5a30",
+      "code": "715790ac08de"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -103,6 +121,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A crash leaves the write lock behind, and every later write would be refused, so spottor tells a stale lock from a held one and says how to remove it.",
+    "overview": "The lock holds its holder's process id. On Linux, spottor looks for that process under `/proc`; when it is gone, the message names the lock and gives `rm PATH`. spottor never removes a lock itself. On other systems, and when another process has since taken the same id, a stale lock is reported as held, still with its path.",
+    "refs": [
+      {
+        "item": "STORE-R002",
+        "revision": "3556da30113b"
+      }
+    ],
+    "as_of": {
+      "revision": "b460a7787db6",
+      "code": "c5eb2f43abce"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -69,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

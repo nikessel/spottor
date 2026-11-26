@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Commands run inside a spec, such as `show` from its `needs/`, act on that spec, even when the repository holds others.",
+    "overview": "The spec around a directory is the nearest directory at or above it that holds `spec.json`, no higher than the root; a spec above the root is not the repository's. For a spec inside another's directory, the inner one counts. `--spec` and `--repo` come first.",
+    "refs": [
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      },
+      {
+        "item": "STORE-R016",
+        "revision": "7644e04d588e"
+      }
+    ],
+    "as_of": {
+      "revision": "228c0361180f",
+      "code": "d2c811e1aab9"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

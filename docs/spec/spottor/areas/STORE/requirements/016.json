@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A run from `src/` of a repository with one spec should find it, as Cargo finds its manifest from anywhere.",
+    "overview": "It applies when no spec is around or below the run. With several specs, the run stops, says how many there are, and asks for `--spec DIR`. The search walks the whole repository by the rules of STORE-R009, so a spec under a dot directory or a `target` directory is never the only spec.",
+    "refs": [
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      },
+      {
+        "item": "STORE-R009",
+        "revision": "89232764b4f1"
+      }
+    ],
+    "as_of": {
+      "revision": "7644e04d588e",
+      "code": "2fb8925b4711"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

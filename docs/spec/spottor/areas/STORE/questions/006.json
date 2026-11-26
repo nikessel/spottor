@@ -1,0 +1,85 @@
+{
+  "title": "How spottor treats configuration it does not know",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "An unknown section or key in any `spottor.toml` stops every run with an error, and no requirement states it. It catches typos, and it also stops an older spottor on a configuration written for a newer one.",
+    "overview": "`Config::load` knows ten sections: `spec`, `lints`, `output`, `govern`, `activity`, `compare`, `review`, `parsers`, `guide` and `context`. Any other, in any file of the cascade, stops the run with an error that names the file and the section. Each section refuses keys it does not know as well. This is not a check with a level, so `[lints]` cannot lower it. `[compare]` is accepted, though nothing reads it.\n\ntoulmin 0.6.0 refused unknown keys in `toulmin.toml` too. Cargo warns about an unused key in a manifest and goes on.\n\n**Suggested:** check. Strict by default, as F43 asks, and a team that runs two versions of spottor can lower it.\n\n**Why you:** it sets how strict spottor is with your own files (F42, F43), and whether a team has to upgrade spottor in step.",
+    "detail": "**Two scenarios.**\n- A typo: `[lint]` for `[lints]`. If it were ignored, every level would stay at its default while the user believes their levels hold. An error, or a check that denies, stops this at once.\n- Versions: a newer spottor adds a section, and the repository's configuration sets it. A CI job on an older spottor then fails before any check, though the spec itself reads fine. NEED-024 asks for the same tolerance with specs.\n\n**A check with a level.** The loader would collect what it does not know and report it as a diagnostic, deny by default. `[lints]` is read first, so a level set there applies to it.\n\n```text\nerror[S006]: spottor.toml has a section `[lint]` spottor does not know (known: spec, lints, ...)\n```",
+    "record": "The review of tests after the build (2026-11-25, findings 10 and 11) unanchored the test `an_unknown_section_is_an_error` from STORE-R008, which it does not prove, and noted that no requirement says an unknown section is an error. It went to `least-confident.md` under behaviour no requirement states. No brief was written for it.",
+    "refs": [
+      {
+        "item": "STORE-R008",
+        "revision": "00330a24cefb"
+      },
+      {
+        "item": "STORE-D009",
+        "revision": "337f2bb365bb"
+      },
+      {
+        "item": "NEED-024",
+        "revision": "d6fa3766d6a6"
+      }
+    ],
+    "as_of": {
+      "revision": "34e1adebf87b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Should an unknown section or key of the configuration stop the run, be a check with a level, or be a warning?",
+  "options": {
+    "check": {
+      "summary": "Report it as a check of the store group, deny by default, with a level that `[lints]` can set.",
+      "gain": "Strict by default; a team running two versions lowers it to warn; it shows among the other findings.",
+      "cost": "The loader has to read past what it does not know; one more code; a lowered level lets a typo pass.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints]\nunknown-config = \"warn\"   # S006, deny by default"
+        }
+      ]
+    },
+    "error": {
+      "summary": "Keep the error, and state it in a requirement: an unknown section or key stops the run.",
+      "gain": "A typo never silently does nothing; one rule; no code to change, one requirement to add.",
+      "cost": "A configuration written for a newer spottor stops every older one, and nothing can lower it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF a configuration file holds a section or key that spottor does not know, THEN spottor SHALL refuse to run."
+        }
+      ]
+    },
+    "warn": {
+      "summary": "Always a warning: the unknown part is ignored, and the run goes on.",
+      "gain": "Older binaries keep working with newer configurations, as Cargo does with manifests.",
+      "cost": "A typo leaves settings at their defaults with only a warning to say why, against F43's lean to strict.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: spottor.toml: section `[report]` is not known to this spottor; ignored"
+        }
+      ]
+    }
+  }
+}

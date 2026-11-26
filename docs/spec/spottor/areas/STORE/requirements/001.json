@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A run cut short must leave each spec file whole, old or new (NEED-030), so every file is written beside the old one and renamed over it.",
+    "overview": "It covers every file a write changes or removes: items, `code.json`, the views, and `fmt`; the parse cache and the current spec are written the same way. The temporary file, `.NAME.spottor-tmp-PID`, is synced before the rename, and the directory after it on Unix. A command that writes several files is not atomic as a whole (STORE-D002): a run stopped between two files leaves some new and some old, which `check` and git show.",
+    "detail": "A run killed before it removes its temporary file leaves it behind. Inside a kind directory, `check` reports it as a stray file (S005); at the top of a spec nothing reports it.",
+    "refs": [
+      {
+        "item": "STORE-D002",
+        "revision": "fbe971586ff8"
+      },
+      {
+        "item": "NEED-030",
+        "revision": "e331e1c5aea3"
+      }
+    ],
+    "as_of": {
+      "revision": "f32af8e9cec8",
+      "code": "c83f9a407b57"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +75,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -43,9 +43,9 @@
 | [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [STORE-D005](areas/STORE.md#store-d005) The layout of a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. |
@@ -73,8 +73,8 @@
 | [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D004](areas/VIEW.md#view-d004) The views | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -188,11 +188,11 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate |
 | 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) The layout of a spec |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D002](areas/VIEW.md#view-d002) Markdown only |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D003](areas/VIEW.md#view-d003) The views are committed |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) The views |
@@ -215,6 +215,12 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
 - [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
 - [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
+- [STORE-Q001](areas/STORE.md#store-q001) Which directories the walk for specs skips
+- [STORE-Q002](areas/STORE.md#store-q002) What else may sit in a spec directory
+- [STORE-Q003](areas/STORE.md#store-q003) Whether a retired item keeps a file of its own
+- [STORE-Q004](areas/STORE.md#store-q004) Whether spottor keeps an index of content hashes
+- [STORE-Q005](areas/STORE.md#store-q005) When the migration of a spec's format is built
+- [STORE-Q006](areas/STORE.md#store-q006) How spottor treats configuration it does not know
 
 ## Counts
 
@@ -227,7 +233,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 140 | 0 | 7 | 147 |
-| question | 13 | 0 | 0 | 0 | 13 |
+| question | 19 | 0 | 0 | 0 | 19 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |

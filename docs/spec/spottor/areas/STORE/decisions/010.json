@@ -1,12 +1,52 @@
 {
-  "title": "A run finds the spec around it",
+  "title": "Which spec a run uses, given where it runs",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "Supersedes STORE-D004 (a run covers the specs below it). nikessel, 2026-11-26: spottor works wherever it is invoked, as Cargo does; the root stays the git root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+    "summary": "A repository may hold several specs, and spottor runs from many places: the root, inside a spec, in the source. Each command has to know which spec, or specs, it acts on; a poor rule gives \"no spec\" in ordinary places, or acts on a spec the user did not mean.",
+    "overview": "A **spec directory** is a directory that holds `spec.json`. The **root** is the repository's: the nearest `.git` above. `--spec DIR` names one spec; `--repo DIR` names the repository.\n\nPlaces a run starts from:\n- the root, in a repository with one spec or with several;\n- inside a spec, such as `docs/spec/needs/`, when an agent works on its files;\n- in the source, such as `src/cli/`, when an agent anchors code;\n- a directory that holds several specs below it.\n\nIt touches NEED-022 (spottor fits any repository's layout), F19 (spottor works in any directory), CLI-D019 (typed paths read from where spottor runs), the configuration of a spec (STORE-D009), the current spec of AUTO-D005, and STORE-R009, STORE-R015 and STORE-R016.",
+    "detail": "**One repository, two specs.**\n\n```text\n/                     .git  spottor.toml\n/docs/spec/           spec.json  needs/  areas/\n/tools/gen/spec/      spec.json\n/src/cli/\n```\n\n- From `/`: both specs, for `check`; a write has to name one.\n- From `/docs/spec/needs/`: the spec that holds it, or none, if only directories below count.\n- From `/src/cli/`: neither spec is around it or below it, and the repository holds two, so there is no single answer.\n\n**Cargo** walks up from the current directory to the nearest `Cargo.toml`; a workspace root covers its members, and `-p` names one of them.\n\n**toulmin 0.6.0** had one spec for each repository, found through the configuration at the root, which it found by walking up.\n\n**Hard cases.**\n- A spec inside another spec's directory.\n- A run in `/src/` of a repository with exactly one spec: nothing is around or below, yet only one answer is possible.\n- A spec above the root, outside the repository.",
+    "record": "Session 2, batch 11, follow-up 2 (2026-11-25) gave the rule for which specs a run covers: it works like Cargo; inside a spec's directory, only that spec; at the root of the repository, every spec found below. The agent read it, to confirm, as also covering a run in a subdirectory of a spec, such as its `needs/`. STORE-D004 was written from it: a run covers each spec at or below the directory where it runs. Under STORE-D004 a run in a spec's `needs/` or in `src/` found no spec.\n\nThe question was put again in the design of context (`docs/drafts/context-writing.md`, part 3, 2026-11-26).",
+    "refs": [
+      {
+        "item": "NEED-022",
+        "revision": "9a7a074d5d5a"
+      },
+      {
+        "item": "CLI-D019",
+        "revision": "46e705716fbc"
+      },
+      {
+        "item": "STORE-D004",
+        "revision": "bbb0df1aa36c"
+      },
+      {
+        "item": "STORE-D009",
+        "revision": "337f2bb365bb"
+      },
+      {
+        "item": "AUTO-D005",
+        "revision": "da7270919863"
+      },
+      {
+        "item": "STORE-R009",
+        "revision": "89232764b4f1"
+      },
+      {
+        "item": "STORE-R015",
+        "revision": "228c0361180f"
+      },
+      {
+        "item": "STORE-R016",
+        "revision": "7644e04d588e"
+      }
+    ],
+    "as_of": {
+      "revision": "37e2873ccc72"
+    }
   },
   "writes": [
     {
@@ -38,23 +78,87 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which spec, or specs, does a run use, given the directory where it runs?",
   "options": {
     "around": {
-      "summary": "The spec around the place, then those below, then the only one."
+      "summary": "The spec around the place where it runs; else the specs at or below it; else the one spec of the repository.",
+      "gain": "It works from any directory, as Cargo does: inside a spec, in the source, at the root.",
+      "cost": "Three rules in order to learn; a run in the source of a repository with several specs still has to name one with `--spec`.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "cd docs/spec/needs && spottor show STORE-R004    # uses docs/spec"
+        }
+      ]
     },
     "below": {
-      "summary": "Only the specs at or below the place where it runs, as before."
+      "summary": "Only the specs at or below the place where it runs.",
+      "gain": "One rule, easy to state; a run at the root covers everything, as a Cargo workspace does.",
+      "cost": "A run inside a spec's subdirectory, or in the source, finds no spec, though the answer is plain.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "cd docs/spec/needs && spottor show STORE-R004    # error: no spec at or below this directory"
+        }
+      ]
+    },
+    "one": {
+      "summary": "One spec for each repository, found from anywhere in it, as toulmin 0.6.0 did.",
+      "gain": "No question of which spec: every run uses the one; the simplest rule.",
+      "cost": "A repository cannot hold the specs of two products, or a tool's spec beside the product's."
     }
   },
   "ruling": "A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository.",
   "chosen": {
     "key": "around",
-    "because": "spottor then works from any directory, as Cargo does, while the root stays the root of git."
+    "because": "spottor then works from any directory, as Cargo does, while the root stays the root of git. The answer in the first batch on context asked that spottor work as Cargo does, wherever it runs."
   },
   "rejected": {
-    "below": "A run inside a spec or in the source finds no spec."
+    "below": "A run inside a spec or in the source finds no spec.",
+    "one": "A repository can hold several products."
   },
   "lock_in": "cheap",
   "grounds": {

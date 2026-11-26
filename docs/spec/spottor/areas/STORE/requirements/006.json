@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "After a hand edit or a merge, an author needs one command that puts every spec file back in canonical form.",
+    "overview": "`spottor fmt` rewrites each file of the specs the run covers, under the write lock and through atomic writes. `--check` lists the files and writes nothing; `--dry-run` shows the diff. It also moves a retired item out of a live file. It leaves malformed files as they are, and a spec in a newer format too, with an error.",
+    "refs": [
+      {
+        "item": "STORE-R005",
+        "revision": "12334f2ed107"
+      },
+      {
+        "item": "STORE-R001",
+        "revision": "f32af8e9cec8"
+      }
+    ],
+    "as_of": {
+      "revision": "d1312dbdbaf8",
+      "code": "26378eb663b8"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +93,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

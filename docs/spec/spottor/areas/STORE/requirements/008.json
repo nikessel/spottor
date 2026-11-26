@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Parts of a large repository need settings of their own (NEED-022), so each key comes from the nearest configuration file that sets it.",
+    "overview": "At the root, `spottor.toml` or `.config/spottor.toml`, not both. Below it, a `spottor.toml` in each directory on the path from the root to the spec's directory, wherever spottor runs from. Tables merge key by key; any other value, a list included, replaces the farther one. Below the root a `.config/spottor.toml` is not read, and nothing says so, although F19 allows either name in any directory.",
+    "detail": "```text\nspottor.toml           [lints] need-without-group = \"deny\"    [output] limit = 50\ndocs/spottor.toml      [lints] need-without-group = \"allow\"\n-> docs/spec           need-without-group allow, limit 50\n```\n\nAn unknown section or key in any of the files stops the run with an error naming the file; no requirement states this, an open question.",
+    "refs": [
+      {
+        "item": "STORE-D009",
+        "revision": "337f2bb365bb"
+      },
+      {
+        "item": "NEED-022",
+        "revision": "9a7a074d5d5a"
+      }
+    ],
+    "as_of": {
+      "revision": "00330a24cefb",
+      "code": "dc92c9c22996"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -110,6 +129,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "One item to a file lets git diff and merge items apart, and two branches that add one id meet as a conflict (STORE-D005).",
+    "overview": "A live item's file is named by its number: `needs/017.json`, `areas/STORE/requirements/011.json`; a report's markdown sits beside its file. Retired items and tombstones share one file for each kind, `.retired/<kind>.json`, so the statement claims more than holds for them, an open question.",
+    "refs": [
+      {
+        "item": "STORE-D005",
+        "revision": "0824ca2ce228"
+      },
+      {
+        "item": "STORE-D001",
+        "revision": "fd3866835796"
+      }
+    ],
+    "as_of": {
+      "revision": "31ac7fada397",
+      "code": "9457340704a5"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -71,6 +89,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

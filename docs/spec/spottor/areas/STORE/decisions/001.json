@@ -1,12 +1,52 @@
 {
-  "title": "JSON, one file for each item",
+  "title": "The format each item is written in",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-STOR-01."
+    "summary": "Which text format holds each item of a spec on disk. These files are what people read on GitHub, what pull requests diff, what git merges across branches, what a person fixes by hand, and what other programs read without spottor (NEED-021), so the format decides how well each of these goes.",
+    "overview": "A **spec** is a directory that holds the items of one product. An **item** is one need, requirement, decision or other entry, with an id such as `STORE-R004`; its **kind** is what sort of entry it is. In every option here each item has a file of its own; the question is the format inside it.\n\nThe format has to hold nested types: a status with its date, a mode with its order, grades with a confidence and a review point, lists of anchors. It also holds long prose: contexts, rulings, reasons.\n\n**Canonical form** is one fixed way of writing a file: the order of the fields, the indent, a final newline. Two writers of the same item then give the same bytes, and a diff shows only real changes. Whatever the format, spottor reports a file that is not in canonical form and rewrites it on request (STORE-R005, STORE-R006).\n\nIt touches the layout of a spec (STORE-D005), hand edits and merges (STORE-D008), and the converter that moved this spec from toulmin 0.6.0 (CLI-D002).",
+    "detail": "**One decision in each format.** Take a decision with two paragraphs of context:\n\n- In JSON, each paragraph is one string on one line, with `\\n` inside. A one-word edit shows in a diff as a change to the whole line, and the raw file is hard to read.\n- In TOML, prose sits in multi-line strings and reads well raw. A status such as `{\"proposed\": {\"since\": \"2026-11-25\"}}` becomes a nested table, and a list of objects becomes an array of tables.\n- In markdown with a block of fields, the statement and the prose read as text on GitHub. The fields sit in a block at the top, in a second syntax, and a reader of the file has to tell the two apart.\n\n**Hand edits.** A missing comma in JSON breaks the whole file, which is then not loaded at all (STORE-R004). In markdown, a heading typed in the wrong place can move text from one field to another with no error.\n\n**Reading speed.** Every run reads every spec file. The draft noted that serde, the library that maps Rust types to text, reads TOML more slowly than JSON; this was not measured.\n\n**Comparable tools.** toulmin 0.6.0 kept each item in a JSON file of its own. Tools for architecture decision records keep each decision as a markdown file. Doorstop keeps each requirement as a YAML file.",
+    "record": "Draft SG-STOR-01, in the draft spec of 2026-11-25 (EV-006), put the question to nikessel as one to decide, with the three options and the cost of each. Before the first release no compatibility on disk is owed (WONT-001), so the format could still change without a migration for other users.",
+    "refs": [
+      {
+        "item": "NEED-021",
+        "revision": "1f035765c9a3"
+      },
+      {
+        "item": "STORE-R005",
+        "revision": "12334f2ed107"
+      },
+      {
+        "item": "STORE-R006",
+        "revision": "d1312dbdbaf8"
+      },
+      {
+        "item": "STORE-D005",
+        "revision": "0824ca2ce228"
+      },
+      {
+        "item": "STORE-D008",
+        "revision": "ff60af4aaabf"
+      },
+      {
+        "item": "CLI-D002",
+        "revision": "2c26ce6cca17"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "fd3866835796"
+    }
   },
   "writes": [
     {
@@ -38,27 +78,94 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "In which format does spottor write each item of a spec?",
   "options": {
     "json": {
-      "summary": "JSON, one file for each item."
+      "summary": "JSON: a file for each item, written in canonical form.",
+      "gain": "serde maps the types to it one to one; any program reads it (NEED-021); one item to a file keeps merges small.",
+      "cost": "Long prose is one escaped line, poor to read raw and to diff; a missing comma breaks the whole file.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"title\": \"Atomic writes\", \"status\": {\"active\": {\"since\": \"2026-11-25\"}}, \"statement\": \"spottor SHALL …\"}"
+        }
+      ]
     },
     "markdown": {
-      "summary": "Markdown with a block of fields."
+      "summary": "Markdown, with the fields in a block at the top and the prose below.",
+      "gain": "The statement and the prose read as text on GitHub and in an editor; a diff of prose shows words, not escaped lines.",
+      "cost": "Two formats in one file, so two parsers; a hand edit can break either, and a misplaced heading moves text between fields unseen.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "---\ntitle: Atomic writes\nstatus: {active: {since: 2026-11-25}}\n---\nspottor SHALL …"
+        }
+      ]
     },
     "toml": {
-      "summary": "TOML for each item."
+      "summary": "TOML, one file for each item.",
+      "gain": "Multi-line strings keep prose readable raw and in diffs; comments are allowed; Rust users know it from Cargo.",
+      "cost": "Nested enums (status, mode, grades) become nested tables that are awkward to read and write; serde reads it more slowly.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "title = \"Atomic writes\"\nstatement = \"spottor SHALL …\"\n[status.active]\nsince = 2026-11-25"
+        }
+      ]
     }
   },
   "ruling": "Each item is a JSON file of its own, in canonical form.",
   "chosen": {
     "key": "json",
-    "because": "Any program reads it, and one item to a file keeps merges small."
+    "because": "Any program reads it, the types map to it one to one, and one item to a file keeps merges small."
   },
   "rejected": {
-    "markdown": "Two formats in one file, and a hand edit can break either.",
-    "toml": "Nested types are awkward in it."
+    "markdown": "Two formats share one file, and a hand edit can break either.",
+    "toml": "Nested types are awkward in it, and it takes longer to read."
   },
   "lock_in": "one_way",
   "grounds": {

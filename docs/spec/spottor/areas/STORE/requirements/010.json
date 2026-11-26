@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "The lock is state of one clone; in the git directory it never shows as a change and needs no ignore rule (STORE-D006).",
+    "overview": "The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directory, so two worktrees of one repository lock apart, as their files are apart. The same directory holds the parse cache, the current spec and long output. Outside any git repository the lock is `.spottor/lock` at the root, a case the statement leaves out.",
+    "refs": [
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      },
+      {
+        "item": "STORE-R002",
+        "revision": "3556da30113b"
+      }
+    ],
+    "as_of": {
+      "revision": "53c4d53aeb92",
+      "code": "1334a93dfa6b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -153,6 +171,19 @@
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

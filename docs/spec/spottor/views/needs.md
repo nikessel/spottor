@@ -577,7 +577,7 @@ A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so
 
 Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (any program reads the files), reshaped on the agent's suggestion: the readers include people reading diffs, and the file format was left to the session on storage. nikessel ruled JSON, one file per item, on 2026-11-25 (SG-STOR-01).
 
-- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) JSON, one file for each item; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
+- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) The format each item is written in; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
 
 ### <a id="need-022"></a>NEED-022 It fits any repository's layout
 
@@ -605,7 +605,7 @@ It touches where spottor looks and what it needs:
 
 Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (any repository, given only a config). F19 (2026-11-23): 0.6.0 had one `toulmin.toml` at the root; nikessel asked for any directory, several specs, and configuration that cascades as Cargo's does. Finding the spec from anywhere came with the context design (2026-11-26).
 
-- **Refers to:** [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-D010](areas/STORE.md#store-d010) A run finds the spec around it; [CLI-D019](areas/CLI.md#cli-d019) Typed paths are read from where spottor runs; [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git
+- **Refers to:** [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-D010](areas/STORE.md#store-d010) Which spec a run uses, given where it runs; [CLI-D019](areas/CLI.md#cli-d019) Typed paths are read from where spottor runs; [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git
 
 ### <a id="need-023"></a>NEED-023 An upgrade never silently breaks a spec
 
@@ -629,7 +629,7 @@ A spec records the version of its format; a binary refuses a format newer than i
 
 Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a version pin). F17 reversed 0.6.0's non-goal "no support for old files": semantic versioning, format changes marked compatible or breaking, migration. F29 dropped the pin set by hand. Batch 5 (2026-11-24) settled that an older binary refuses a spec in a later format (NEED-024).
 
-- **Refers to:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused; [STORE-D003](areas/STORE.md#store-d003) A version record and migrations; [WONT-001](needs.md#wont-001) No compatibility on disk before the first release; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks
+- **Refers to:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused; [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [WONT-001](needs.md#wont-001) No compatibility on disk before the first release; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks
 
 ### <a id="need-024"></a>NEED-024 A newer spec is read when nothing breaks
 
@@ -854,7 +854,7 @@ summary = { max = 60 }
 
 nikessel, round 1 of the context design (2026-11-26, context-writing.md): an example configuration lists every option at its default, a test keeps the code and the example in step, and "A need and a requirement against drift." Agreed in round 2 and, with the item list, in round 3 the same day. The agent wrote it for nikessel in Phase 0.
 
-- **Refers to:** [STORE-D011](areas/STORE.md#store-d011) An example configuration lists every option at its default; [STORE-R017](areas/STORE.md#store-r017) An example configuration
+- **Refers to:** [STORE-D011](areas/STORE.md#store-d011) Where a user reads the default of every option; [STORE-R017](areas/STORE.md#store-r017) An example configuration
 
 ## Non-goals
 
@@ -880,7 +880,7 @@ Including it later costs nothing extra: from the first release on crates.io, NEE
 
 F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverses toulmin 0.6.0's non-goal "no support for old files" only from the first release. That old non-goal was F16's one good example, since a builder writes compatibility code unasked, and the briefing found it broken in 0.6.0 itself (EV-001). In batch 7 (2026-11-24, F33) nikessel found compatibility code the one candidate a modern agent adds without asking.
 
-- **Refers to:** [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [STORE-D003](areas/STORE.md#store-d003) A version record and migrations; [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
+- **Refers to:** [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
 - **Quotes** [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems: "The non-goal "no support for old files" sits beside schema shims for files written before modes and causes existed."
 
 ### <a id="wont-002"></a>WONT-002 No network access
