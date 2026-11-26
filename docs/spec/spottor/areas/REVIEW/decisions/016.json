@@ -1,12 +1,36 @@
 {
-  "title": "A deferred act holds back its warnings",
+  "title": "What check reports about an act while it is deferred",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-11."
+    "summary": "While an act of an item waits, such as the build of a requirement, a check may keep saying that the act is not done. This decides whether the item is hidden, whether those reports are held back, or whether every report stays, so that a reader sees what matters without losing planned work from view.",
+    "overview": "Some diagnostics are about one act of an item:\n- an active requirement with no anchor (C008, `requirement-not-built`) is about its build;\n- an item due for review (R001), a term redefined since the item recorded it (L009), and an item written above a lowered ceiling (A001) are about its review.\n\nAn **anchor** points a requirement at the code that implements or enforces it.\n\nMODEL-D004 hides an item from the main files once a reader no longer needs it.\n\nIt touches REVIEW-R008, a deferred area (REVIEW-R016), the views, and whether the gate fails on planned work.",
+    "detail": "**Scenario.** VIEW-R012 is active, and its build is deferred to 2027-02-01.\n- Hidden: it leaves the views until February; a reader of the area does not see it.\n- Held back: the views show it marked as waiting, with its point; C008 is silent until February; a broken link in it is still an error.\n- Nothing changes: C008 fires on every run until February.\n\n**Hard cases.**\n- A diagnostic about the act that a project has raised to an error. Holding it back silences an error.\n- A snooze is a deferral of the review; the due warning it would hold back is the reason the snooze exists.\n- An area deferred as a whole: each of its items is affected at once.\n- 30 warnings that each say \"planned for later\" hide the one warning that is new.\n\n**Facts at the time.** Checked by toulmin 0.6.0, this spec gave 30 warnings that nothing refined a need; each was true, and each was planned work for later areas.",
+    "record": "Session 2, batch 12, question 5 (2026-11-25) asked it, with three options: shown and marked as deferred, with the warnings about the act that waits held back and every other check kept; hidden from the main files until it comes back, as MODEL-D004 hides what a reader no longer needs; or nothing changes but the mark. Its facts named the 30 warnings above. The question went unanswered into the agent's draft spec as draft SG-GRND-11.",
+    "refs": [
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "REVIEW-D008",
+        "revision": "5e2c1572294a"
+      },
+      {
+        "item": "REVIEW-R008",
+        "revision": "5ad58d72a6c8"
+      },
+      {
+        "item": "REVIEW-R016",
+        "revision": "9ffc8dddc286"
+      }
+    ],
+    "as_of": {
+      "revision": "9186872592c0"
+    }
   },
   "writes": [
     {
@@ -34,17 +58,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What does a check report about an item while one of its acts is deferred?",
   "options": {
     "hide": {
-      "summary": "Hide the item until it comes back."
+      "summary": "The item is hidden from the main files and the views until the deferral comes back.",
+      "gain": "A reader sees only what is in play; nothing about the waiting item can distract or fail a check.",
+      "cost": "Work that is still wanted drops out of sight, and a reader of an area cannot see what it plans; every other check on the item stops too.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "views/areas/VIEW.md   # VIEW-R012 absent until 2027-02-01"
+        }
+      ]
     },
     "hold-back": {
-      "summary": "Hold back the warnings about the act that waits."
+      "summary": "The item stays in view, marked with its wait; warnings about the act that waits are held back until it comes back; every other check holds.",
+      "gain": "Planned work shows as a plan, not as a warning; the warnings that remain are the ones that are new.",
+      "cost": "Each diagnostic has to say which act it is about; a problem reported only through a held-back warning stays unseen until the wait ends.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "VIEW-R012  build deferred until 2027-02-01   # no C008 until then"
+        }
+      ]
     },
     "nothing": {
-      "summary": "Keep every warning."
+      "summary": "The item is marked as deferred, and every warning stays as it is.",
+      "gain": "Nothing is held back, so nothing can be hidden by a deferral; the rule is the simplest.",
+      "cost": "Warnings about planned work repeat on every run, and a new warning is lost among them; a strict gate fails on plans.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[C008]: VIEW-R012 is active and has no anchor   # every run until it is built"
+        }
+      ]
     }
   },
   "ruling": "While an act of an item is deferred, the warnings about that act are held back, and every other check holds.",

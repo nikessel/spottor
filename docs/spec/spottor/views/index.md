@@ -39,11 +39,11 @@
 | [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
 | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
-| [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [REVIEW-D012](areas/REVIEW.md#review-d012) One review command | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D011](areas/REVIEW.md#review-d011) Whether a rephrase brings citing items back | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D012](areas/REVIEW.md#review-d012) How many commands record a review | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D013](areas/REVIEW.md#review-d013) Where review points come from | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D014](areas/REVIEW.md#review-d014) What a deferral can apply to | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -70,10 +70,10 @@
 | [PARSE-D005](areas/PARSE.md#parse-d005) What reads Rust files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [PARSE-D008](areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
 | [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
-| [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D010](areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D015](areas/REVIEW.md#review-d015) What happens when a deferral comes back | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [REVIEW-D018](areas/REVIEW.md#review-d018) How due items weigh on a check | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D002](areas/VIEW.md#view-d002) In what form a person reads a spec | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -180,15 +180,15 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D012](areas/REVIEW.md#review-d012) One review command |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D010](areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D011](areas/REVIEW.md#review-d011) Whether a rephrase brings citing items back |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D012](areas/REVIEW.md#review-d012) How many commands record a review |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D013](areas/REVIEW.md#review-d013) Where review points come from |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D014](areas/REVIEW.md#review-d014) What a deferral can apply to |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D015](areas/REVIEW.md#review-d015) What happens when a deferral comes back |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D018](areas/REVIEW.md#review-d018) How due items weigh on a check |
 | 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches |
@@ -217,6 +217,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [CLI-Q001](areas/CLI.md#cli-q001) Which commands send output over the line limit to a file
 - [CLI-Q002](areas/CLI.md#cli-q002) What a move does to an old id in other items' prose
 - [CLI-Q003](areas/CLI.md#cli-q003) The exit code when a command refuses, or finds no spec
+- [CLI-Q004](areas/CLI.md#cli-q004) What a check against a base commit reads the base with
 - [LANG-Q001](areas/LANG.md#lang-q001) Which kinds of item record the terms they use
 - [LANG-Q002](areas/LANG.md#lang-q002) Which texts of a spec the language check reads
 - [LANG-Q003](areas/LANG.md#lang-q003) How a term of another area made of several words is caught
@@ -227,6 +228,11 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
 - [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
 - [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
+- [REVIEW-Q002](areas/REVIEW.md#review-q002) Whether a delegated decision's grade and a need's grade bring citing items back
+- [REVIEW-Q003](areas/REVIEW.md#review-q003) How the reason for not waiting on weak grounds is written
+- [REVIEW-Q004](areas/REVIEW.md#review-q004) Which kinds the weak-grounds check covers
+- [REVIEW-Q005](areas/REVIEW.md#review-q005) What reports a wait on an item that does not exist
+- [REVIEW-Q006](areas/REVIEW.md#review-q006) What spottor does when a report's markdown does not read
 - [STORE-Q001](areas/STORE.md#store-q001) Which directories the walk for specs skips
 - [STORE-Q002](areas/STORE.md#store-q002) What else may sit in a spec directory
 - [STORE-Q003](areas/STORE.md#store-q003) Whether a retired item keeps a file of its own
@@ -246,7 +252,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 141 | 0 | 8 | 149 |
-| question | 30 | 0 | 0 | 0 | 30 |
+| question | 36 | 0 | 0 | 0 | 36 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |

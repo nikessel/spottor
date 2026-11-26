@@ -5,6 +5,29 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A context explains an item at one revision, with its code and the items it refers to; when any changes, it may no longer hold (REVIEW-D022).",
+    "overview": "`check` reports R005 `context-due`, listing what changed: \"the item was rephrased\", \"its anchored code changed\", or \"MODEL-D009 changed\". The code part follows the hashes in `code.json`, so a code edit shows first as anchor drift, and makes the context due once `spottor anchor ID --review` records the new hash. A context never written through `spottor context` has no pins and is never due. Retired items are skipped.",
+    "detail": "A code record is shared, so reviewing it for one requirement brings back the context of every requirement that names it. A reference to an item that is gone is reported as unknown (M017), not as due. A change to the context alone never makes it due.",
+    "refs": [
+      {
+        "item": "REVIEW-D022",
+        "revision": "1ab6c1a4d52e"
+      },
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      },
+      {
+        "item": "REVIEW-R023",
+        "revision": "5eac5d394cab"
+      }
+    ],
+    "as_of": {
+      "revision": "1878336eca5d",
+      "code": "17b1028c4994"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -77,6 +100,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,12 +1,44 @@
 {
-  "title": "What can be deferred",
+  "title": "How much of a spec can be deferred",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batches 4 to 6 (F40)."
+    "summary": "How much of the work in a spec an author can put off, and for how long. Not everything can be done at once: a design waits on another area being built, a decision waits on a report. Putting work off must not mean losing it.",
+    "overview": "A **deferral** records that one act on an item (deciding it, building it, reviewing it, refining it) waits. Its **point** is what brings it back: a date, or an **event**, something that happens in the spec, such as a report being written. When the point comes, the item is **due**: brought back for review and listed by `check` until someone acts.\n\nThe problem (F40): work of every kind waits, from part of the item model to a design decision, and code often starts before the spec is finished. toulmin 0.6.0 let only an assumption wait (on a date, a spike or a need coming into force), and gave every proposal the same date four weeks on. Ideas and planned work were forgotten.\n\nIt touches:\n- the exact acts and targets a deferral can name (REVIEW-D014);\n- a deferral beside the \"later\" state (REVIEW-D008);\n- the events a wait can name (REVIEW-D002, REVIEW-D009) and what ends a chain of them (REVIEW-D003);\n- whether code can start before the spec is reviewed (REVIEW-D007).",
+    "detail": "**Scenarios.**\n- The design of the views waits until the store is built.\n- A decision waits for a spike's report.\n- A due review is put off a week, since the author is in the middle of another area.\n- An assumption about a second user waits until one turns up.\n\n**Hard cases.**\n- A wait on an event that never comes: a report nobody is bound to write.\n- Deferring used to silence `check`: every warning put off, none settled.\n- An area that waits as a whole: one wait per item means dozens of the same wait.\n- A wait on another wait, which waits on the first: nothing ever comes back.\n\n**What a deferral holds**, in the item's file:\n\n```json\n\"deferrals\": [{\"act\": \"build\",\n               \"until\": {\"event\": {\"report_written\": {\"report\": \"EV-007\"}}},\n               \"reason\": \"The parser waits on the spike's numbers.\"}]\n```\n\n**Comparable tools.** Issue trackers have a \"snooze\" or a due date on a ticket, with no tie to what the ticket waits for. GitHub Actions jobs wait on other jobs by name (`needs:`), within one run only.",
+    "record": "nikessel raised deferral in session 2, batch 4, question 2 (2026-11-25). Asked when a need's confidence comes back for review, nikessel widened it to waiting in general (F40): \"Nothing deferred may be forgotten.\" F41, on loose findings and ideas, came from the same answer.\n\nBatch 5, question 3 (2026-11-25) asked which items can wait, with three options: any proposed item; any item and whole areas; only questions and spikes. It also asked whether code may start on an area before the whole spec is reviewed (REVIEW-D007). It was left unanswered, and asked again unchanged as batch 6, question 1, the same day.",
+    "refs": [
+      {
+        "item": "REVIEW-D014",
+        "revision": "f7b627ecd96c"
+      },
+      {
+        "item": "REVIEW-D008",
+        "revision": "5e2c1572294a"
+      },
+      {
+        "item": "REVIEW-D002",
+        "revision": "888c8652b43c"
+      },
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      },
+      {
+        "item": "REVIEW-D009",
+        "revision": "96052c7900fd"
+      },
+      {
+        "item": "REVIEW-D007",
+        "revision": "e92aff455e9f"
+      }
+    ],
+    "as_of": {
+      "revision": "497762faf7b3"
+    }
   },
   "review": {
     "notes": [
@@ -53,23 +85,107 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which parts of a spec can an author put off, and how long can they wait?",
   "options": {
+    "any-item": {
+      "summary": "Any proposed item of any kind can be deferred. A part of the design waits by deferring the question or decision that holds it.",
+      "gain": "One rule for every kind, and the wait sits on the item it concerns, so a reader sees it where the work is.",
+      "cost": "Only proposals wait: an accepted requirement whose build is put off has no form, and an area that waits as a whole waits item by item.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor defer VIEW-D003 --until EV-007:written"
+        }
+      ]
+    },
     "few": {
-      "summary": "Only some kinds can be deferred."
+      "summary": "Only questions and spikes can be deferred; any other item that waits does so by citing an open question or a spike.",
+      "gain": "One way to wait, easy to check and to show: every wait is a question with its options, so nothing waits without a stated choice behind it.",
+      "cost": "An author writes a question for every wait, even to put off a build or a review. A part of the model or a whole area has no direct way to wait.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "VIEW-R004 cites VIEW-Q002 (open)   # the requirement waits while the question is open"
+        }
+      ]
+    },
+    "items-and-areas": {
+      "summary": "As any-item, and whole areas: a deferred area defers what is in it, and its requirements are not expected to be built.",
+      "gain": "Covers the common case of one area's design waiting on another area being built, in one record instead of one per item.",
+      "cost": "A fixed list of what can wait: an accepted item, a single act of an item, or a due review still has no form.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor defer VIEW --until STORE:built"
+        }
+      ]
     },
     "most": {
-      "summary": "Defer most things, never without a way back."
+      "summary": "Most things can be deferred, for as long as the author says, and every deferral holds its way back: a date, or an event.",
+      "gain": "Any kind of work can wait with no workaround, and nothing that waits is lost, since each wait names what brings it back.",
+      "cost": "More waits to hold, check and show; deferring can be used to quiet warnings; which acts and targets exactly is left to settle apart.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor defer ITEM-OR-AREA --act build --until DATE-OR-EVENT --reason \"...\""
+        }
+      ]
     }
   },
   "ruling": "Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event.",
   "chosen": {
     "key": "most",
-    "because": "Not all work can be done at once, and nothing deferred is to be forgotten."
+    "because": "Not all work can be done at once, and nothing that is deferred may be forgotten. The answer went past the three options put to it."
   },
   "rejected": {
-    "few": "The work that gets deferred is of every kind, from parts of a model to design decisions."
+    "any-item": "It stops at proposals and at single items, while accepted items and whole areas wait too.",
+    "few": "The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.",
+    "items-and-areas": "It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014."
   },
   "lock_in": "cheap",
   "grounds": {

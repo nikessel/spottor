@@ -1,12 +1,44 @@
 {
-  "title": "One review command",
+  "title": "How many commands record a review",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-04."
+    "summary": "How many commands an author uses to say that an item was read again and still holds. Two things happen when an item is checked: the citations it holds are marked as read, and the next point at which its own grade comes back is set. They can be one command or two.",
+    "overview": "A **revision** is a hash over the parts of an item that hold its meaning. A **citation** is a link from one item to another that holds the target's revision at its last review, a **pin** (MODEL-D009). When the target gets a new revision, the citing item is **due**: brought back for review (REVIEW-D004).\n\nA **grade** (how sure the spec is of a claim) has a **review point**: a date or an event at which the claim is read again (REVIEW-D005).\n\nSo an author who checks an item may:\n- re-pin its citations, so that they stop being due;\n- set the next review point of its own grade;\n- leave a note of what they found.\n\nIt touches the number of commands (about twenty, CLI-D003), how a person's feedback on an item is recorded (REVIEW-D019), and NEED-018: a citation stays correct.",
+    "detail": "**Scenarios.**\n- MODEL-D009 is reworded. Each requirement citing it is due. The author reads one, finds it still holds, and re-pins it. Its own grade is not involved.\n- An assumption's review point comes. The author reads it, keeps the grade, and sets the next point. Nothing it cites changed.\n- A decision cites a report that changed, and the decision's own grade came due the same week. One reading settles both.\n\n**Hard cases.**\n- Three of an item's citations changed, and the author has read only one. Re-pinning all three claims a reading that did not happen.\n- An item with no grade (a requirement) has citations but no review point.\n- A report's review also has to record its markdown as it stands, since a changed report is a new revision.\n\n**What a review changes in the item file:**\n\n```json\n\"cites\": {\"decisions\": {\"MODEL-D009\": {\"revision\": \"b5ae72b91611\"}}},\n\"review\": {\"notes\": [{\"date\": \"2026-12-01\", \"note\": \"MODEL-D009 reworded; still holds\"}]}\n```\n\n**toulmin 0.6.0** had two commands: `ack`, which recorded the current revisions of what an item cites, and `review`, which recorded that a claim was checked again and set its next point.",
+    "record": "No session batch asked it. Draft SG-GRND-04 of the agent's draft spec of 2026-11-25 stated it as a proposal for nikessel to read, among those where silence lets a proposal stand. F18 (2026-11-23) names 0.6.0's `ack` as the only safeguard when an item is reworded in place. Session 2, batch 11, question 5 (2026-11-25) named `ack` and `review` as the records that claim a human looked, on another subject (what activity enforcement holds back).",
+    "refs": [
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      },
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "CLI-D003",
+        "revision": "60dfddd01dd5"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      }
+    ],
+    "as_of": {
+      "revision": "d98717d3900f"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +87,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How many commands does an author use to pin the citations of an item again and set the next review point of its grade?",
   "options": {
     "one": {
-      "summary": "One command for both acts of review."
+      "summary": "One command, `review`, re-pins the item's citations, sets the next point of its grade, and keeps a note; a flag limits it to one citation.",
+      "gain": "One step for what the author does as one act of reading; the note sits beside the revisions it explains; one name to learn.",
+      "cost": "One command with many flags; without the flag it re-pins every citation, including ones the author did not read.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor review MODEL-R003 --note \"MODEL-D009 reworded; still holds\" [--next 2027-03-01] [--only MODEL-D009]"
+        }
+      ]
     },
     "two": {
-      "summary": "A command for each act, as the old tool had."
+      "summary": "One command re-pins the citations, and another records that a claim was checked again and sets its next point, as 0.6.0 had.",
+      "gain": "Each command does one thing, and each write says which: marking citations read never moves a grade's point, and the reverse.",
+      "cost": "Two names for what the author does as one reading; running one and forgetting the other leaves the item due.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor ack MODEL-R003 [--only MODEL-D009]\nspottor review MODEL-A001 --next 2027-03-01 --note \"still holds\""
+        }
+      ]
     }
   },
   "ruling": "One review command records the revisions an item now rests on, its next review point and a note.",
@@ -71,7 +161,7 @@
     "because": "An author who checked an item again has done one act, and two commands split it."
   },
   "rejected": {
-    "two": "The old tool showed that authors mixed the two up."
+    "two": "In the old tool, authors mixed the two up."
   },
   "lock_in": "cheap",
   "grounds": {

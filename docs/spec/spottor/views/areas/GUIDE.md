@@ -90,7 +90,7 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Code can start before the spec is settled
+- **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed
 - **Terms:** `spottor`
 - **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (autonomous)
@@ -216,7 +216,7 @@ The test checks that the guide prints with its main sections, and that the metho
 
 Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.
 
-- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context
+- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held
 
 ## Decisions
 
@@ -593,7 +593,7 @@ An agent reads the method guide at the start and a kind's guide before writing a
 
 The design of context began on 2026-11-26, when nikessel found the spec of AUTO-D009 too thin to review. The plan for that work first put how to write context into the guides of decision and question. The draft `docs/drafts/context-writing.md` (2026-11-26) set out the principles and levels; in round 1 nikessel answered: "The principles go into the guide." Part 3 of the draft then listed this decision with three options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [REVIEW-D020](../areas/REVIEW.md#review-d020) The agent records the reviews a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
+- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
 
 **Question.** Where should spottor give the rules for writing the context of an item?
 

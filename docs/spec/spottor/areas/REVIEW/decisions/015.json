@@ -1,12 +1,36 @@
 {
-  "title": "A deferral that comes back makes the item due",
+  "title": "What happens when a deferral comes back",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-10."
+    "summary": "When the date or the event of a deferral arrives, its item has to come back to someone's attention. This decides how, and for how long, so that nothing deferred is forgotten (F40) while an agent working alone is not stopped by it.",
+    "overview": "A deferral **comes back** when its point is reached: a date passes, an event fires, or a backstop (an event that fires by itself at a date) ends the chain (REVIEW-D003).\n\nAn item is **due** when it is brought back for review. `check` lists each due item as a diagnostic and counts it in its last line (REVIEW-R012).\n\nThe **gate** is the check that has to pass before a push or in CI.\n\nIt touches REVIEW-R007, how due items weigh on a check (REVIEW-D018), and what ends the return: a review, a new deferral, or nothing at all.",
+    "detail": "**Scenario.** On 2026-12-01 an author runs `spottor defer MODEL-R012 --act build --until 2027-01-25 --reason \"...\"`. On 2027-01-26:\n- if the item stays due, every `check` lists it until someone reviews it or defers it again;\n- if it is reported once, the first check after that date names it, and the deferral is gone;\n- if it turns into an error after a set time, it is a warning for, say, two weeks, then fails the gate.\n\n**Hard cases.**\n- Nobody runs `check` for a month, or the first run after the date is in a CI log nobody reads.\n- An agent works overnight at `autonomous` (deciding alone). An item that turns into an error stops its pushes until a human acts.\n- Many deferrals share one date, so a whole batch comes back on the same day.\n\n**toulmin 0.6.0** had a severity of its own for due items. It held back no write, and only a strict check failed on it; the pre-push gate was strict.",
+    "record": "F40 (2026-11-25): nothing deferred may be forgotten. F42 (2026-11-25): how strict each check is belongs in one scheme of configuration.\n\nSession 2, batch 12, question 4 (2026-11-25) asked it, with three options: the item is due until someone acts on it or defers it again; the same, and a due item turns from warning to error after a time the configuration sets; or it is reported once and the deferral is gone. The question went unanswered into the agent's draft spec as draft SG-GRND-10.",
+    "refs": [
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      },
+      {
+        "item": "REVIEW-D018",
+        "revision": "e6cc88b7cbc8"
+      },
+      {
+        "item": "REVIEW-R007",
+        "revision": "f4bb2d2fc57e"
+      },
+      {
+        "item": "REVIEW-R012",
+        "revision": "cc846896b957"
+      }
+    ],
+    "as_of": {
+      "revision": "e6be5ebf66f4"
+    }
   },
   "writes": [
     {
@@ -34,14 +58,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What happens to an item when a deferral of one of its acts comes back?",
   "options": {
     "due": {
-      "summary": "The item is due until someone acts."
+      "summary": "The item is due, in every check and in the tally, until someone reviews it or defers it again.",
+      "gain": "The same mechanism that brings back a changed citation; it cannot be missed by skipping one run.",
+      "cost": "A due item that nobody acts on stays a warning for good, and the list of due items can grow unread.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[R001]: MODEL-R012 is due for review: its deferred build came back: 2027-01-25 passed"
+        }
+      ]
+    },
+    "escalate": {
+      "summary": "The item is due until someone acts, and after a time the configuration sets, it turns from a warning into an error.",
+      "gain": "A due item cannot be ignored for ever: past its grace it fails the gate, so someone has to act.",
+      "cost": "An error fails the gate, so an agent working alone stops until a human acts; one more setting to tune.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\ndue_becomes_error_after = \"14d\""
+        }
+      ]
     },
     "once": {
-      "summary": "Report it once."
+      "summary": "The first check after the point reports it once, and the deferral is then gone.",
+      "gain": "Nothing piles up; a reminder appears once and the author decides what to do with it.",
+      "cost": "A report shown once in a run nobody reads is lost, and with it the wait; nothing marks the item afterwards.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "note: the deferred build of MODEL-R012 came back (2027-01-25); the deferral is removed"
+        }
+      ]
     }
   },
   "ruling": "When a deferral reaches its point, its item is due until someone acts on it or defers it again.",
@@ -50,6 +144,7 @@
     "because": "Due is how the spec already brings work back, and a report shown once is soon missed."
   },
   "rejected": {
+    "escalate": "An error after a time fails the gate, so an agent working alone would wait on the human. The batch kept it only as a setting, off by default.",
     "once": "A missed report then loses the wait."
   },
   "lock_in": "cheap",

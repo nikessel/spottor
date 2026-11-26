@@ -6,7 +6,22 @@
     }
   },
   "context": {
-    "overview": "The point is a date or an event, and a chain of events ends in a backstop."
+    "summary": "A deferral with no way back is a way to forget work, which REVIEW-D001 rules out.",
+    "overview": "The point is a date or an event, and a chain of events ends in a backstop (REVIEW-R005). An item or an area holds at most one deferral per act, and `defer` replaces the one it had; an area's deferrals sit in its `area.json`. `defer` refuses a date in the past, a named event nobody declared, and a wait on the deferral's own return.",
+    "refs": [
+      {
+        "item": "REVIEW-D001",
+        "revision": "497762faf7b3"
+      },
+      {
+        "item": "REVIEW-R005",
+        "revision": "ecb31480ba9f"
+      }
+    ],
+    "as_of": {
+      "revision": "69bec6bd9c15",
+      "code": "604c260276d2"
+    }
   },
   "writes": [
     {
@@ -62,6 +77,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

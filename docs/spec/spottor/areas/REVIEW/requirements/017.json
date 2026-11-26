@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Putting off a due review is the most common deferral; recording it keeps a review put off again and again from vanishing (REVIEW-D014).",
+    "overview": "`spottor defer ID --act review --until POINT --reason SENTENCE` adds a deferral of the review to the item, and holds back its due warning until the point comes, at any level. A later review clears it. The item holds one deferral per act, so a second snooze replaces the first: how often a review was put off shows only in the item's `deferred` writes, which do not name the act, and in git. `defer` takes a review that is not yet due as well.",
+    "refs": [
+      {
+        "item": "REVIEW-D014",
+        "revision": "f7b627ecd96c"
+      },
+      {
+        "item": "REVIEW-R008",
+        "revision": "5ad58d72a6c8"
+      }
+    ],
+    "as_of": {
+      "revision": "fef6ae2f059b",
+      "code": "076274214a99"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -114,6 +132,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

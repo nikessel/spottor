@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item."
+    "summary": "A choice made for lack of confidence can flip once its grounds grow more sure, and nothing else brings it back (REVIEW-D006).",
+    "overview": "A ground is weak below `[review] weak_below` (medium by default). The wait is a deferral of the item until the ground's grade reaches that level, as `--until MODEL-A001:medium`; the reason is a sentence in the item's `review.weak_grounds`, keyed by the ground. Requirements and decisions are covered, fixed, where REVIEW-D006 set the kinds in the configuration; no command writes the reason. Two open questions ask about both. No ground in this spec is below medium.",
+    "refs": [
+      {
+        "item": "REVIEW-D006",
+        "revision": "97b47466510e"
+      }
+    ],
+    "as_of": {
+      "revision": "ff30e534bda7",
+      "code": "fc3310d29135"
+    }
   },
   "review": {
     "notes": [
@@ -57,6 +68,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

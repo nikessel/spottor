@@ -1,12 +1,33 @@
 {
-  "title": "What brings an item back",
+  "title": "Which changes to a cited item bring its citing items back",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 7. A grade falls when the confidence falls, the likelihood falls, or the likelihood is taken away. Each link records the grade it was reviewed at, outside the revision of its target."
+    "summary": "Which changes to an item bring back for review the items that cite it. A change of meaning has to; a grade that changes is the open part, since a grade can rise, fall, or do both at once.",
+    "overview": "An item **cites** another when it rests on it: a requirement on a decision, a decision on a report. The link **pins** the target: it holds the target's **revision**, a hash of the fields that carry its meaning. When the revision moves, the citing item is **due**: brought back for review.\n\nA **grade** says how sure the spec is of a claim. It has two measures, from the IPCC: a **confidence** (very low to very high) and, at high confidence or above, a **likelihood** (exceptionally unlikely to virtually certain). Assumptions and reports hold one.\n\nThe problem: a grade can rise (more sure), fall, or rise in one measure while it falls in the other. Each change is a reason to read the citing items again, or not.\n\nIt touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D006) and how often items come back.",
+    "detail": "**Scenarios.**\n- A report goes from medium to low confidence. A decision that rests on it may no longer hold.\n- An assumption goes from high and likely to very high and about as likely as not. More confidence, less likelihood.\n- A likelihood is taken away: the evidence no longer supports one.\n- An assumption grows from low to high. A decision that rejected an option for lack of confidence might then choose it.\n\n**Hard cases.**\n- A change in both measures, in opposite ways: is that a fall?\n- A rise that matters, as in the last scenario: either every citing item comes back, or only an item that waits on the rise (REVIEW-D006).\n\n**What a link holds:**\n\n```json\n\"cites\": {\"assumptions\": {\"MODEL-A001\": {\"revision\": \"a1b2c3d4e5f6\",\n                                         \"grade\": {\"confidence\": \"high\", \"likelihood\": \"likely\"}}}}\n```\n\nA rule of \"due unless neither measure fell\" is the same as either-falls, stated the other way.",
+    "record": "Session 2, batch 7, question 4 (2026-11-25) asked whether a grade is part of an item's revision, so that a change to it brings back everything that cites it.\n\nQuestion 5 of the same batch asked what counts as a fall when one measure rises and the other falls: either measure falls; grades ordered by confidence, then likelihood; or any change but a clean rise. EV-003, the briefing on the item model, describes links in the old tool as pinning their target.",
+    "refs": [
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      },
+      {
+        "item": "REVIEW-D006",
+        "revision": "97b47466510e"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8f0db185580b",
+        "quote": "When the target changes, the link is stale and the citing item is due for review."
+      }
+    ],
+    "as_of": {
+      "revision": "bc1462888819"
+    }
   },
   "review": {
     "notes": [
@@ -53,17 +74,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which changes to a cited item bring back for review the items that cite it?",
   "options": {
     "confidence-first": {
-      "summary": "A fall of the grade as a whole, with confidence first."
+      "summary": "Grades are ordered by confidence, then by likelihood, and a citing item comes back only when the grade as a whole falls in that order.",
+      "gain": "One order for grades, easy to state and to sort by; fewer reviews when a grade moves both ways.",
+      "cost": "More confidence hides a fall in likelihood, though very sure that a claim is about as likely as not says more firmly that it may not hold.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "due if (confidence, likelihood) < pinned (confidence, likelihood)"
+        }
+      ]
     },
     "either-falls": {
-      "summary": "A change, or a fall in either measure."
+      "summary": "A citing item comes back when the cited item's revision moves, or when either measure of its grade falls: the confidence, the likelihood, or the likelihood taken away.",
+      "gain": "No fall in either measure goes unseen; each measure is its own claim, and a citing item may rest on either.",
+      "cost": "Some reviews bring nothing: a fall in likelihood beside a rise in confidence may leave the citing item as it was. A rise brings nothing back.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "due if revision moved || confidence fell || likelihood fell || likelihood removed"
+        }
+      ]
     },
     "rise-too": {
-      "summary": "Any change of grade, up or down."
+      "summary": "Any change of grade, up or down, brings the citing items back, as a change of meaning does: the grade is part of the revision.",
+      "gain": "One rule and nothing to order; a decision that rejected an option for lack of confidence comes back by itself when the grounds rise.",
+      "cost": "Every rise brings back every citing item, most of which a surer ground does not change.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "revision = hash(statement, grade, ...)   # any change of grade moves it"
+        }
+      ]
     }
   },
   "ruling": "An item comes back for review when an item it cites changes, or when the grade of a cited item falls.",
@@ -73,7 +161,7 @@
   },
   "rejected": {
     "confidence-first": "More confidence then hides a fall in likelihood.",
-    "rise-too": "Growing more sure gives the items that rest on it no reason for a review."
+    "rise-too": "Growing more sure gives the items that rest on it no reason for a review. This option was put first, and a wait on a grade covers the one case where a rise matters."
   },
   "lock_in": "costly",
   "grounds": {

@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A named event is a trigger only a person sees; firing it by hand is how spottor learns that it came (REVIEW-D009).",
+    "overview": "`defer` or `review` with `--know` and `--backstop` declares a named event in `spec.json`; `spottor fire NAME` records the day it fired. A wait on it comes back, through a chain too. No command or view lists the named events not yet fired.",
+    "detail": "```json\n\"events\": {\"second-user\": {\"how_you_will_know\": \"A second user opens an issue.\",\n                           \"backstop\": \"2027-06-01\", \"fired\": \"2027-02-01\"}}\n```",
+    "refs": [
+      {
+        "item": "REVIEW-D009",
+        "revision": "96052c7900fd"
+      },
+      {
+        "item": "REVIEW-D002",
+        "revision": "888c8652b43c"
+      }
+    ],
+    "as_of": {
+      "revision": "3a29e7daf4bf",
+      "code": "845c5da30752"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +94,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

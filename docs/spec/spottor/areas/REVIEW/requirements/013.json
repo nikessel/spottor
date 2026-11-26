@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Recording the revisions a review read is what stops the reviewed item's citations from being due.",
+    "overview": "`spottor review ID` pins every link that holds a revision: parents, cited decisions, assumptions and reports (with their grade), terms, and a need's links to its groups. `--only LINK` pins one and leaves the rest due. A link whose target is gone is left as it is, and reported as a broken link. A review of a report also records its markdown as it stands.",
+    "refs": [
+      {
+        "item": "REVIEW-D012",
+        "revision": "d98717d3900f"
+      },
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      }
+    ],
+    "as_of": {
+      "revision": "15927536be62",
+      "code": "a5a75195ab8c"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -103,6 +121,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

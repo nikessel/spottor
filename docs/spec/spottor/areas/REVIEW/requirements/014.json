@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A change of wording still brings citing items back (REVIEW-D011), marked, so the reviewer knows a quick read will do.",
+    "overview": "The author marks an amendment as wording only with `spottor amend ID --wording-only`, and the item records the step from its old revision to its new one. A due citation reads \"MODEL-D009 was rephrased (wording only)\" when a chain of such steps leads from the pinned revision to the current one. A change of meaning anywhere in the chain drops the mark. spottor trusts the author's mark: it cannot tell wording from meaning.",
+    "record": "F18 (2026-11-23) left open whether items citing a rephrased item are told. `--wording-only` was the lead's choice while building: the statement had no way to mark a rephrase but a hand edit, and CLI-D009 keeps one command for rewording (`least-confident.md`).",
+    "refs": [
+      {
+        "item": "REVIEW-D011",
+        "revision": "641e62e1f030"
+      },
+      {
+        "item": "CLI-D009",
+        "revision": "3e17a207c3cf"
+      }
+    ],
+    "as_of": {
+      "revision": "7c538c82d0e0",
+      "code": "27151a532825"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -101,6 +120,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

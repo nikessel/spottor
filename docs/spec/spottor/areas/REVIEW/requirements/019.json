@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An agent records reviews for the person it works for (REVIEW-D020); refusing any other keeps it from claiming that someone else has seen an item.",
+    "overview": "The person is taken from the write's author: an agent records a review only for the human it acts for (`--for`), and a person only for themselves. `--by` names the person and has to match; without it, that person is used. Nothing checks that the person gave the feedback: the entry rests on the agent's word.",
+    "refs": [
+      {
+        "item": "REVIEW-D020",
+        "revision": "3123fd3403cf"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "25a5b1b92ea8"
+      }
+    ],
+    "as_of": {
+      "revision": "e9b9404e2996",
+      "code": "3966eb0bf84a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

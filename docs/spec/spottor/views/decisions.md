@@ -149,28 +149,28 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [REVIEW-D001](areas/REVIEW.md#review-d001) What can be deferred | Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event. | `most` | active |  |
-| [REVIEW-D002](areas/REVIEW.md#review-d002) One kind of event | An event is one concept, reused wherever something waits. | `generic` | active |  |
-| [REVIEW-D003](areas/REVIEW.md#review-d003) Chains end in a backstop | Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date. | `backstop` | active |  |
-| [REVIEW-D004](areas/REVIEW.md#review-d004) What brings an item back | An item comes back for review when an item it cites changes, or when the grade of a cited item falls. | `either-falls` | active |  |
-| [REVIEW-D005](areas/REVIEW.md#review-d005) Every grade has a review point | Every grade comes back for review at a point, and the chain of that point ends at a date. | `every` | active |  |
-| [REVIEW-D006](areas/REVIEW.md#review-d006) Weak grounds wait or say why | An item that rests on weak grounds waits for them to grow more sure, or records why it does not. | `enforced` | active |  |
-| [REVIEW-D007](areas/REVIEW.md#review-d007) Code can start before the spec is settled | Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first. | `advise` | active |  |
-| [REVIEW-D008](areas/REVIEW.md#review-d008) Deferral and later are two things | Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state. | `two` | active |  |
-| [REVIEW-D009](areas/REVIEW.md#review-d009) Which events exist | A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop. | `named` | active |  |
-| [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds | An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers. | `no-waivers` | active | nikessel (high/likely) |
-| [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | A new revision brings back each citing item, and the due item says when only the wording changed. | `marked` | active | nikessel (medium) |
-| [REVIEW-D012](areas/REVIEW.md#review-d012) One review command | One review command records the revisions an item now rests on, its next review point and a note. | `one` | active | nikessel (medium) |
-| [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence. | `config` | active | nikessel (medium) |
-| [REVIEW-D014](areas/REVIEW.md#review-d014) What can be deferred | Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded. | `all` | active | nikessel (medium) |
-| [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | When a deferral reaches its point, its item is due until someone acts on it or defers it again. | `due` | active | nikessel (high/likely) |
-| [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | While an act of an item is deferred, the warnings about that act are held back, and every other check holds. | `hold-back` | active | nikessel (medium) |
+| [REVIEW-D001](areas/REVIEW.md#review-d001) How much of a spec can be deferred | Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event. | `most` | active |  |
+| [REVIEW-D002](areas/REVIEW.md#review-d002) Whether waits share one kind of event | An event is one concept, reused wherever something waits. | `generic` | active |  |
+| [REVIEW-D003](areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good | Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date. | `backstop` | active |  |
+| [REVIEW-D004](areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back | An item comes back for review when an item it cites changes, or when the grade of a cited item falls. | `either-falls` | active |  |
+| [REVIEW-D005](areas/REVIEW.md#review-d005) Which grades have a review point | Every grade comes back for review at a point, and the chain of that point ends at a date. | `every` | active |  |
+| [REVIEW-D006](areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why | An item that rests on weak grounds waits for them to grow more sure, or records why it does not. | `enforced` | active |  |
+| [REVIEW-D007](areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed | Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first. | `advise` | active |  |
+| [REVIEW-D008](areas/REVIEW.md#review-d008) How a deferral relates to the later state | Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state. | `two` | active |  |
+| [REVIEW-D009](areas/REVIEW.md#review-d009) Which events a wait can name | A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop. | `named` | active |  |
+| [REVIEW-D010](areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on | An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers. | `no-waivers` | active | nikessel (high/likely) |
+| [REVIEW-D011](areas/REVIEW.md#review-d011) Whether a rephrase brings citing items back | A new revision brings back each citing item, and the due item says when only the wording changed. | `marked` | active | nikessel (medium) |
+| [REVIEW-D012](areas/REVIEW.md#review-d012) How many commands record a review | One review command records the revisions an item now rests on, its next review point and a note. | `one` | active | nikessel (medium) |
+| [REVIEW-D013](areas/REVIEW.md#review-d013) Where review points come from | The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence. | `config` | active | nikessel (medium) |
+| [REVIEW-D014](areas/REVIEW.md#review-d014) What a deferral can apply to | Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded. | `all` | active | nikessel (medium) |
+| [REVIEW-D015](areas/REVIEW.md#review-d015) What happens when a deferral comes back | When a deferral reaches its point, its item is due until someone acts on it or defers it again. | `due` | active | nikessel (high/likely) |
+| [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred | While an act of an item is deferred, the warnings about that act are held back, and every other check holds. | `hold-back` | active | nikessel (medium) |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | A deferral records its point, a reason of one sentence, and the mode and author of its write. | `full` | active | nikessel (high/likely) |
-| [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | A check reports each due item as a warning, and the configuration sets whether it fails a gate. | `warn` | active | nikessel (high/likely) |
-| [REVIEW-D019](areas/REVIEW.md#review-d019) A person's review is recorded in the context | An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context. | `entry` | active |  |
-| [REVIEW-D020](areas/REVIEW.md#review-d020) The agent records the reviews a person gives | The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees. | `agent` | active |  |
+| [REVIEW-D018](areas/REVIEW.md#review-d018) How due items weigh on a check | A check reports each due item as a warning, and the configuration sets whether it fails a gate. | `warn` | active | nikessel (high/likely) |
+| [REVIEW-D019](areas/REVIEW.md#review-d019) How a person's review of an item is held | An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context. | `entry` | active |  |
+| [REVIEW-D020](areas/REVIEW.md#review-d020) Who records the review a person gives | The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees. | `agent` | active |  |
 | [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item | A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it. | `recorded` | active |  |
-| [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes | A context records the revision, the anchored code and the references it explains, and is due when one of them changes. | `pinned` | active |  |
+| [REVIEW-D022](areas/REVIEW.md#review-d022) What brings a context back for another look | A context records the revision, the anchored code and the references it explains, and is due when one of them changes. | `pinned` | active |  |
 
 ## [STORE](areas/STORE.md) Storage
 

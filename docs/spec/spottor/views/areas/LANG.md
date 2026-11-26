@@ -1009,7 +1009,7 @@ It touches NEED-018 (a citation keeps leading to what it meant), the commands `t
 
 Draft SG-LANG-08 of the draft spec (EV-006, 2026-11-25) put it, as REVIEW-D004 applied to terms. No session asked it. F43 (nikessel, 2026-11-25) asks that defaults lean strict: "a few false positives over one missed review".
 
-- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back; [LANG-R009](../areas/LANG.md#lang-r009) A new definition brings users back; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [LANG-R009](../areas/LANG.md#lang-r009) A new definition brings users back; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** What happens to the items that use a term when the term gets a new definition?
 

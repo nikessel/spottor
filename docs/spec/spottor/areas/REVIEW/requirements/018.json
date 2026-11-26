@@ -6,7 +6,23 @@
     }
   },
   "context": {
-    "overview": "The entry holds the person, the date, the outcome (agreed or changed) and a note."
+    "summary": "A person's feedback is what ends an item being taken without a human (REVIEW-D019); keeping it in the context puts it where a reader looks.",
+    "overview": "`spottor review ID --outcome agreed|changed --note TEXT` adds the date, the person, the outcome and the note to `context.reviews`. The note may be left out, although REVIEW-D019 names it. A review without `--outcome`, an author's check that the links still hold, keeps its note in the item's review notes, outside the context. An area takes no entry.",
+    "detail": "```json\n\"context\": {\"reviews\": [{\"date\": \"2026-11-26\", \"by\": \"nikessel\", \"outcome\": \"changed\",\n                         \"note\": \"Options shown with the agent's choice; nikessel chose code.\"}]}\n```",
+    "refs": [
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "REVIEW-D020",
+        "revision": "3123fd3403cf"
+      }
+    ],
+    "as_of": {
+      "revision": "d5a5f75a5d91",
+      "code": "c0bad0923f42"
+    }
   },
   "review": {
     "rephrases": [
@@ -80,6 +96,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

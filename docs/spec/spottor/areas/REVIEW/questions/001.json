@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "F44 in the findings. Deferred by nikessel on 2026-11-25, with no research, to a review on 2027-01-25, or sooner if the churn itself becomes the reminder. 0.6.0 has no date on a question, so the date is held here and in the findings."
+    "summary": "Whether an author working in one area should be shown, and held up by, items due for review in other areas. Events fire for areas the author is not working on, and switching to them costs focus; saving them for later risks forgetting them.",
+    "overview": "An item is **due** when something brings it back for review: an item it cites changed, a grade fell, a review point or a deferral came (REVIEW-D004, REVIEW-D005). A **gate** is a check that has to pass before a change is pushed.\n\nWhat spottor does today:\n- every `check` lists every due item in the spec, in every area, as a warning (REVIEW-D018); the levels configuration decides whether a gate fails on them;\n- `check --base REV` reports only what is new against a commit, so an item already due there is not shown.\n\nThe problem (F44): working in one area, the author sees items come due in unrelated ones, and \"save them for later\" leaves open how much later. It holds three parts: when the author hears of such an item, what it blocks, and how spottor knows which areas are in focus.\n\n**Suggested:** as-is. Due items are warnings by default, `--base` already hides what was due before the change, and an author can defer or snooze an item; build more once the churn shows.\n\n**Why you:** it turns on your working habits and the churn you accept, and you deferred it yourself until it is a real problem.",
+    "detail": "**Scenarios.**\n- An author works on the views. An assumption in the item model reaches its review point. Every `check` of the views now shows it.\n- A report is rewritten, and twelve requirements in four areas come due in one run.\n- Nobody works on the language area for two months; its due items pile up.\n\n**Hard cases.**\n- A change that spans several areas, or starts a new one with no items yet.\n- A due item in an area the change depends on: it may matter to the work at hand.\n- An agent working alone: holding back too much stops it on the human; showing too much pulls it off its task.\n\n**The shapes:**\n\n```text\nas-is:       warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came   (one line per item)\nfocus:       VIEW: 2 due (shown in full)      MODEL: 3 due      LANG: 1 due\nsession:     spottor check --due              # run on a schedule, say weekly\nnext-touch:  LANG-R004 due since 2026-11-01, overdue past 30 days: shown everywhere\n```",
+    "record": "nikessel raised F44 on 2026-11-25, after the session 2 check-in: events firing for unrelated areas pull an author out of focus, and the author also chooses when to run spottor and can set a review further out or defer longer. toulmin 0.6.0 had a third severity, due, that held back no write; its strict gate failed on any due item in the spec, whatever area the change touched.\n\nSession 2, batch 8 (2026-11-25) put three questions: when an author hears of a due item in another area (at once; in full only for focus areas, a count for others; at a review session on a schedule; when someone next works there, everywhere once overdue past a grace period); what a due item blocks (any; only in areas the change touches; nothing; touched areas, plus overdue past a grace period everywhere); and how spottor knows the focus (from the change; declared; both).\n\nnikessel deferred all three unanswered, with no research, until it is a real problem, or until the churn itself is the reminder, with a review on 2027-01-25. 0.6.0 could not hold the question as an item, so the date lived in the findings.",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-D018",
+        "revision": "e6cc88b7cbc8"
+      }
+    ],
+    "as_of": {
+      "revision": "6126526283a0"
+    }
   },
   "deferrals": [
     {
@@ -29,7 +49,96 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
-  "question": "Whether spottor keeps the due items of other areas from pulling an author out of the area they work on."
+  "question": "Should spottor keep the due items of other areas from pulling an author out of the area they work on?",
+  "options": {
+    "as-is": {
+      "summary": "Build nothing for it: every check lists every due item as a warning, and the levels configuration decides whether due items fail a gate.",
+      "gain": "Nothing to build; nothing is hidden; the author already chooses when to run spottor, and can set a later point, defer, or snooze a review.",
+      "cost": "A session in one area shows due items from every area, and the agent judges alone how long to leave them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came"
+        }
+      ]
+    },
+    "focus": {
+      "summary": "Due items in the areas in focus show in full, the others as one line per area with a count. A gate fails only on focus areas, and on anything overdue past a grace period.",
+      "gain": "The author stays aware without being pulled over; the grace period is the backstop for an area nobody works in.",
+      "cost": "A notion of focus, taken from the change against the base and widened by a flag, plus a grace period to build and set.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor check --focus VIEW     # VIEW in full; MODEL: 3 due; LANG: 1 due"
+        }
+      ]
+    },
+    "next-touch": {
+      "summary": "A due item shows when someone next works in its area, and everywhere once it is overdue past a grace period.",
+      "gain": "Each due item reaches an author who is already in its context, where settling it costs least.",
+      "cost": "An area nobody works in hides its due items until the grace period runs out; a grace period to set.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\ngrace = \"30d\""
+        }
+      ]
+    },
+    "session": {
+      "summary": "Due items are held back from ordinary checks and shown at a review session on a schedule, say weekly, which is itself the backstop.",
+      "gain": "One planned switch of context a week instead of many small ones; a clear time to settle due items.",
+      "cost": "What is cheap to settle at once waits for the session; a schedule to keep, and a session nobody holds lets items wait.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\nsession = \"weekly\""
+        }
+      ]
+    }
+  }
 }

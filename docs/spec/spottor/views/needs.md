@@ -178,7 +178,7 @@ The more the agent writes, the less the human remembers of it. Three things rest
 
 F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after a substantial amount of work, and higher autonomy warrants more of them. It became N5 of the needs draft. The reviews and the date last seen came with the context design (2026-11-26).
 
-- **Refers to:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-D019](areas/REVIEW.md#review-d019) A person's review is recorded in the context; [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item
+- **Refers to:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-D019](areas/REVIEW.md#review-d019) How a person's review of an item is held; [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item
 
 ### <a id="need-006"></a>NEED-006 Decisions come before the content that carries them out
 
@@ -204,7 +204,7 @@ It does not ask for the whole spec first: code may start on an area before the s
 
 Session 1, question 1 (2026-11-23), nikessel on the problem: "code locks decisions in, and other code comes to depend on it. Code is liability." It became N6 of the needs draft, from toulmin 0.6.0's need 013 (plan before building). F40 (session 2, batch 6, 2026-11-25) let code start on an area before the spec is reviewed.
 
-- **Refers to:** [REVIEW-D007](areas/REVIEW.md#review-d007) Code can start before the spec is settled; [MODEL-R015](areas/MODEL.md#model-r015) A one-way requirement rests on a decision
+- **Refers to:** [REVIEW-D007](areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed; [MODEL-R015](areas/MODEL.md#model-r015) A one-way requirement rests on a decision
 
 ### <a id="need-007"></a>NEED-007 A reader can tell built from planned
 
@@ -311,7 +311,7 @@ The repository is part of the world too; what matters is only whether content ca
 
 Session 1 (2026-11-23), N10 of the needs draft, from toulmin 0.6.0's need 006 (report a claim due for review), first worded as a claim "that the world falsifies". In the session 2 check-in (2026-11-24, F36), nikessel found "the world" confusing, since the repository is part of it, and the need was reworded to claims no content can show false. In batch 1, round 2, nikessel asked for events as well as times, from toulmin 0.6.0, which brings an assumption back when a spike concludes. On 2026-11-25 "can show" became "is able to show" in the statement, since spottor's language allows no modal word.
 
-- **Refers to:** [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [REVIEW-D005](areas/REVIEW.md#review-d005) Every grade has a review point; [REVIEW-D003](areas/REVIEW.md#review-d003) Chains end in a backstop; [WONT-002](needs.md#wont-002) No network access
+- **Refers to:** [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [REVIEW-D005](areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D003](areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [WONT-002](needs.md#wont-002) No network access
 
 ### <a id="need-011"></a>NEED-011 A builder adds nothing unwanted
 
@@ -361,7 +361,7 @@ This need finds drift through content; NEED-010 finds it through events and time
 
 Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "report drift", which nikessel found too vague to act on (F15). In batch 7 (2026-11-24) nikessel wanted N13, "a report of change can be trusted", as a need of its own; in batch 8 the same day N13 was merged into this one, on the agent's reason that a false report is this need's problem. F21 and F28 shaped how content is anchored and hashed.
 
-- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
+- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) What brings a context back for another look
 
 ### <a id="need-013"></a>NEED-013 Nothing goes unspecified unnoticed
 
@@ -529,7 +529,7 @@ A retired item, deleted or superseded, moves to a file of retired items that spo
 
 F10 (2026-11-23): toulmin 0.6.0 never deleted an item, and withdrawn and superseded items stayed in the main files. nikessel asked for deletion that keeps the id used, retired items out of the main files, and "retired" as one concept for all of them. It became N20 of the needs draft.
 
-- **Refers to:** [MODEL-R011](areas/MODEL.md#model-r011) Retired items leave the main files; [MODEL-R012](areas/MODEL.md#model-r012) A cause for each retired item; [REVIEW-D008](areas/REVIEW.md#review-d008) Deferral and later are two things
+- **Refers to:** [MODEL-R011](areas/MODEL.md#model-r011) Retired items leave the main files; [MODEL-R012](areas/MODEL.md#model-r012) A cause for each retired item; [REVIEW-D008](areas/REVIEW.md#review-d008) How a deferral relates to the later state
 
 ### <a id="need-020"></a>NEED-020 A check never passes on a misread file
 

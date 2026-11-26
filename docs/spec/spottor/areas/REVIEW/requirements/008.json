@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A warning about work planned for later says nothing new; holding it back keeps planned work from hiding the rest (REVIEW-D016).",
+    "overview": "Only warnings about the deferred act are held back, whether the item's own act or its area's is deferred; errors always show, and a due item counts as a warning at any level. A due review, an item above its ceiling and a redefined term are about review; a requirement not built is about build. No diagnostic is about decide or refine, so deferring those holds nothing back.",
+    "refs": [
+      {
+        "item": "REVIEW-D016",
+        "revision": "9186872592c0"
+      }
+    ],
+    "as_of": {
+      "revision": "5ad58d72a6c8",
+      "code": "b38611204c40"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -108,6 +122,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

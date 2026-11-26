@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Authors forget review points, and a grade with none would never come back; the configuration gives one, sooner for a lower confidence.",
+    "overview": "The wait comes from the kind's entry in `[review.kinds]`, else `[review.points]`, else the built-in waits: 2, 4, 12, 26 and 52 weeks from very low to very high, counted from the day of the write. It also applies when a review finds that a grade's point has come and names no new one. The statement names only the confidence; the kind is used too (REVIEW-D013). A need holds one grade per group link, so `review --grade` is refused there; each link is graded with `link`.",
+    "refs": [
+      {
+        "item": "REVIEW-D013",
+        "revision": "c54fc1987160"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      }
+    ],
+    "as_of": {
+      "revision": "c83345da0b26",
+      "code": "7f12a646b43d"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -88,6 +106,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,0 +1,80 @@
+{
+  "title": "What a check against a base commit reads the base with",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "`check --base REV` reports only what is new against a commit: it checks the spec at that commit and hides each finding that was there too. It reads the old spec with the configuration and the date of today, and trusts none of its custom parsers.",
+    "overview": "A **custom parser** is a program a spec names to find the anchors of a language spottor does not know; an **anchor** ties a requirement to the code that builds it. A person allows each parser with `spottor allow-parser`, and that trust is kept per repository root and per program.\n\nWhat spottor does today with `--base REV`:\n- it checks a copy of the base, with the working tree's configuration and today's date, and matches findings by code and item, following moves;\n- the copy sits in another root, so no custom parser is trusted there: every requirement anchored through one gets `P004 parser-not-allowed` at the base. A P004 on the same requirement in the working tree then reads as old, and is hidden;\n- a configuration made stricter in the change flags the old spec too, so what it adds reads as old.\n\nNo custom parser is used in this spec.\n\n**Suggested:** trust-base. It ends the false P004 at the base and keeps \"new\" meaning new in content.\n\n**Why you:** it sets what a gate on a pull request shows, and whether a stricter configuration counts as a new error.",
+    "detail": "**Scenarios.**\n- A change adds a custom parser's program file that has not been allowed. The working tree reports P004; the base, read with no trust, reported P004 on the same requirement; the error is hidden.\n- A change raises `R003 weak-grounds` to an error. Every item on weak grounds fails in the working tree, and also at the base, so `--base` shows none of them.\n- A review point passed last week. Read with today's date, the base shows it due too, so it is not new.\n\n**The shapes:**\n\n```text\nspottor check --base origin/main     # only what this branch adds\n```",
+    "refs": [
+      {
+        "item": "CLI-R008",
+        "revision": "003e31ea5dcc"
+      },
+      {
+        "item": "CLI-D011",
+        "revision": "08b7b5bdd549"
+      }
+    ],
+    "as_of": {
+      "revision": "8bf7101d3f9d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "When `check --base` checks the spec at a base commit, which configuration does it use, and which parsers does it allow?",
+  "options": {
+    "as-is": {
+      "summary": "Keep it: the base is read with today's configuration and date, and its custom parsers are not trusted.",
+      "gain": "Nothing to build; a change to the configuration never makes old findings look new.",
+      "cost": "A P004 in the working tree hides behind the false P004 at the base, and anchors through a custom parser are not compared at all.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "base: today's spottor.toml, today's date, no parser trusted"
+        }
+      ]
+    },
+    "own-config": {
+      "summary": "As trust-base, but the base is read with its own configuration, from the base commit.",
+      "gain": "A change that makes the configuration stricter shows what it adds as new, on the pull request that makes it.",
+      "cost": "Tightening a rule fails the pull request on every old case at once; two configurations to load and compare.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "base: the base commit's spottor.toml, today's date, parsers trusted by program hash"
+        }
+      ]
+    },
+    "trust-base": {
+      "summary": "Today's configuration and date, and a parser at the base runs when its program files are the same as a parser trusted in the working tree.",
+      "gain": "Anchors through a custom parser are compared as any other; the false P004 at the base goes.",
+      "cost": "Trust keyed by the program's content as well as the root, to build and test; a stricter configuration still hides what it adds.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "base: today's spottor.toml, today's date, parsers trusted by program hash"
+        }
+      ]
+    }
+  }
+}

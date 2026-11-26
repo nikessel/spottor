@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A reader of `check` sees at once how many items wait for review, even when warnings are many.",
+    "overview": "The last line reads `2 errors, 5 warnings, 3 due for review`, and leaves the due part out when none is due. A due item is counted once, however many causes it has, and also among the warnings or errors at its level. An item whose review is snoozed, or whose level is `allow`, is not counted. `check --due` lists the due items alone.",
+    "refs": [
+      {
+        "item": "REVIEW-D018",
+        "revision": "e6cc88b7cbc8"
+      }
+    ],
+    "as_of": {
+      "revision": "cc846896b957",
+      "code": "9c89e73e198d"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +70,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

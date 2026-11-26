@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An area often waits as a whole; holding its items deferred with it saves writing one wait into every item (REVIEW-D014).",
+    "overview": "An act of an item is deferred while its own deferral of that act has not come back, or its area's has not. Items added to the area after the deferral wait with it. A deferral of one act (build) defers no other (review). The area itself comes due when its deferral comes back, not each item, and `spottor review AREA` clears it.",
+    "detail": "```text\nspottor defer VIEW --act build --until STORE:built --reason \"The views wait on the store's layout.\"\n```\n\nThe deferral is kept in the area's `area.json`, in `deferrals`, with the same shape as an item's.",
+    "refs": [
+      {
+        "item": "REVIEW-D014",
+        "revision": "f7b627ecd96c"
+      },
+      {
+        "item": "REVIEW-R008",
+        "revision": "5ad58d72a6c8"
+      }
+    ],
+    "as_of": {
+      "revision": "9ffc8dddc286",
+      "code": "4d5f13ac5363"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +75,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

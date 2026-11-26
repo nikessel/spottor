@@ -6,7 +6,22 @@
     }
   },
   "context": {
-    "overview": "Never, when no human has."
+    "summary": "How much context the viewer and the agent show depends on how long ago a human last saw an item (REVIEW-D021), so spottor shows that date.",
+    "overview": "`show` prints `last seen by a human DATE` or `never seen by a human`, and each item's page in the views prints the same date. The date is the latest write by a person, write by an agent below `autonomous`, or review entry by a person; the `reviewed` write that recorded an entry counts at any mode. spottor picks no depth from the date (VIEW-D008).",
+    "refs": [
+      {
+        "item": "REVIEW-D021",
+        "revision": "dc32628ec8a3"
+      },
+      {
+        "item": "VIEW-D008",
+        "revision": "dc26d47c5b81"
+      }
+    ],
+    "as_of": {
+      "revision": "18b43e5c5f36",
+      "code": "d55d187c1554"
+    }
   },
   "review": {
     "rephrases": [
@@ -95,6 +110,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

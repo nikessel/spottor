@@ -1,12 +1,28 @@
 {
-  "title": "Weak grounds wait or say why",
+  "title": "Whether an item on weak grounds has to wait or say why",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 7. Whether it is refused or warned about, and which kinds it reaches, are set in the configuration, with a default (F42). The event is that a grade reaches a level, and its backstop is the review point of the cited item."
+    "summary": "Whether spottor makes an item that rests on weak grounds either wait for them to grow more sure, or record why it goes ahead. A choice made for lack of confidence can flip when the grounds improve, and nothing brings it back by itself.",
+    "overview": "An item's **grounds** are the assumptions and reports it rests on. A ground is **weak** when its grade, how sure the spec is of it, is low. A fall in a ground's grade brings the items that cite it back (REVIEW-D004); a rise does not.\n\nThe problem: a decision that rejected an option for lack of confidence may choose differently once the ground is more sure. It can wait on the event \"the grade of X reaches high\", but only if someone remembers to write that wait. Most items on a weak ground, such as a requirement under a need of low confidence, would not change when the ground grows more sure.\n\nThe wait's backstop is the ground's own review point (REVIEW-D005). The way of setting how strict a check is follows F42: one scheme for every such check.",
+    "detail": "**Scenarios.**\n- A decision chose SQLite over Postgres, resting on an assumption at low confidence that one machine holds the load. Should the assumption rise to high, the choice may flip.\n- A requirement serves a need of low confidence. Should the need grow more sure, the requirement stays as it is.\n\n**Hard cases.**\n- Every requirement of a young spec rests on low grounds: a check on all of them asks for dozens of waits or reasons.\n- A reason that explains a weak ground away, with no record of who wrote it.\n\n**The two ways out**, for an item resting on assumption CORE-A002 at low:\n\n```text\nwait:    spottor defer CORE-D003 --act review --until CORE-A002:high --reason \"...\"\nreason:  review.weak_grounds = {\"CORE-A002\": \"SQLite ships at once; a move costs a week.\"}\n```\n\n**Comparable tools.** rustc and clippy set allow, warn or deny per lint; an allowed lint can carry a reason written beside it.",
+    "record": "In session 2, batch 7 (2026-11-25), after the question of what counts as a fall, nikessel asked how an item that waits on a grade rising is kept from being forgotten: the event must be defined, guidance must say which kinds should wait on it, and something down the chain must end in a time.\n\nQuestion 6 of that batch then asked whether spottor checks it: guidance only; every item that cites a ground below a set confidence waits on its rise or records why not, refused or warned by configuration; or the same for decisions only. F42 and F43 were raised in the answer.",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      }
+    ],
+    "as_of": {
+      "revision": "97b47466510e"
+    }
   },
   "review": {
     "notes": [
@@ -53,22 +69,106 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Does spottor make an item on weak grounds wait for them to grow more sure, or record why it does not wait?",
   "options": {
+    "decisions": {
+      "summary": "Check it for decisions only: a decision on a ground below a set confidence waits on its rise or says why.",
+      "gain": "It covers the kind whose choice can flip, and spares requirements, which a surer ground does not change.",
+      "cost": "A requirement that was shaped by a weak ground is never asked; the reach is fixed for every spec.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: CORE-D003 rests on CORE-A002 (low) with no wait and no reason"
+        }
+      ]
+    },
     "enforced": {
-      "summary": "Enforce it, with its reach and its weight set in the configuration."
+      "summary": "Enforce it, with its reach and its weight set in the configuration: which kinds it covers, and whether a breach is refused or warned about.",
+      "gain": "The one case that matters cannot be forgotten, and each spec tunes the churn: decisions only, or every kind, warned or refused.",
+      "cost": "A configuration key and a default to choose; a spec that covers every kind gets many waits or reasons to write.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\nweak_below = \"medium\""
+        }
+      ]
+    },
+    "every-item": {
+      "summary": "Check it for every item that cites a ground below a set confidence; refused or warned by configuration.",
+      "gain": "No case is missed, whatever the kind; one rule to state.",
+      "cost": "Every requirement under a low need asks for a wait or a reason, though a surer need changes none of them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: MODEL-R001 rests on NEED-008 (low) with no wait and no reason"
+        }
+      ]
     },
     "guide": {
-      "summary": "Say it in the guide only."
+      "summary": "Say it in the guide only: an agent or author reads which items should wait on a rise, and spottor checks nothing.",
+      "gain": "No check, no configuration, no churn; the author judges each case.",
+      "cost": "The rule lives in memory: an item written on a weak ground, with no wait, stays as it is when the ground grows more sure.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide review   # \"a decision on weak grounds waits on their rise\""
+        }
+      ]
     }
   },
   "ruling": "An item that rests on weak grounds waits for them to grow more sure, or records why it does not.",
   "chosen": {
     "key": "enforced",
-    "because": "An option rejected for lack of confidence can win once the grounds grow more sure."
+    "because": "An option rejected for lack of confidence can win once the grounds grow more sure. Its reach in the configuration came from the answer, which went past the options put to it."
   },
   "rejected": {
+    "decisions": "The check is the same, but which kinds it reaches is set by each spec. This option was put first.",
+    "every-item": "Its reach is fixed, where each spec has to be able to set which kinds it covers.",
     "guide": "The one case that matters is then forgotten."
   },
   "lock_in": "cheap",

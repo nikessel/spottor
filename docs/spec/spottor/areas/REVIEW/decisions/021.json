@@ -6,7 +6,47 @@
     }
   },
   "context": {
-    "overview": "Never counts as the longest time ago. A later write by an agent at autonomous keeps the date and marks the item changed since (round 3, question 4). The viewer picks its default depth from this date: summary within 7 days, overview within 30, detail within 90, everything after that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+    "summary": "The viewer and the agent choose how much of an item's context to show by how long ago a human last saw it, and a decision no human has seen is shown blind (VIEW-D007). This decides what counts as a human having seen it, so the date is honest and every reader gets the same answer.",
+    "overview": "Every write records its **mode** (how much the agent decided, as a rung from `facts_only` to `autonomous`) and its author: a person, or an agent and the human it acts for (AUTO-D017, AUTO-D018). A person's feedback is a review entry in the context (REVIEW-D019).\n\nThe viewer shows `summary` for an item seen within 7 days, `overview` within 30, `detail` within 90, and everything after that or if never; the guide tells the agent the same (VIEW-D008). Never counts as the longest time ago.\n\nIt touches REVIEW-R020 and R021, what a decision shows first (VIEW-D007), and writes of context at `autonomous` (AUTO-D016).",
+    "detail": "**Scenarios.** Which of these mean a human saw the item?\n- The agent created it at `autonomous`, working alone overnight.\n- The agent amended it at the rung `recommend`, agent first: it proposed, and nikessel agreed.\n- The agent wrote nikessel's ruling at the rung `options`, human first.\n- nikessel opened its page in the viewer yesterday and said nothing.\n- nikessel reviewed it a year ago, and nobody has touched it since.\n\n**Hard cases.**\n- The agent changes the item alone after a human saw it. Round 3, question 4 asked separately how that counts.\n- One message agrees with twenty items at once.\n- A read in the viewer cannot be told apart from the agent's read of the same file.\n\n**Shape** of what a reader sees:\n\n```text\nMODEL-D023 Every item carries its context\n  decision, active since 2026-11-26\n  last seen by a human 2026-11-26\n\nAUTO-D017 What carries a mode\n  decision, active since 2026-11-26\n  never seen by a human\n```",
+    "record": "Round 1 of the design of context (2026-11-26, `docs/drafts/context-writing.md`): nikessel asked that the viewer pick its default depth \"from one metric: the time since a human last looked at the item\", with never as the longest possible time. Decision-context batch 1 had ruled the same day that the viewer keeps no state of its own for the time being, and asked what counts as decided without a human (REVIEW-D019 holds that answer).\n\nSession 2, batch 11, follow-up 2 (2026-11-25) put off whether opening a view counts as the human's activity until the views topic, and at the latest 2027-01-25. Part 3 of the draft set out three options.",
+    "refs": [
+      {
+        "item": "VIEW-D007",
+        "revision": "875785096e93"
+      },
+      {
+        "item": "VIEW-D008",
+        "revision": "dc26d47c5b81"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "25a5b1b92ea8"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "AUTO-D016",
+        "revision": "391131825214"
+      },
+      {
+        "item": "REVIEW-R020",
+        "revision": "18b43e5c5f36"
+      },
+      {
+        "item": "REVIEW-R021",
+        "revision": "db33bffe605f"
+      }
+    ],
+    "as_of": {
+      "revision": "dc32628ec8a3"
+    }
   },
   "writes": [
     {
@@ -38,23 +78,77 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What counts as a human having seen an item, and so gives the date a human last saw it?",
   "options": {
     "opened": {
-      "summary": "The viewer also records each time a person opens an item."
+      "summary": "The recorded events, and the viewer also records each time a person opens an item.",
+      "gain": "A human's quiet reading counts, so items read but not commented on are shown at a shallower depth.",
+      "cost": "The viewer has to keep state or write to the spec; opening a page is not reading it; a read cannot be told from the agent's.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": ".git/spottor/seen.json: {\"REVIEW-D014\": \"2026-11-26\"}   # written by the viewer"
+        }
+      ]
     },
     "recorded": {
-      "summary": "Recorded events only."
+      "summary": "Recorded events only: a write by a person, a write by an agent at a rung below `autonomous`, and a review entry by a person; with none, never.",
+      "gain": "The answer comes from the spec alone, so `show`, the views and the viewer agree, and git keeps it.",
+      "cost": "Reading without a word leaves no trace, so an item a human read closely can still show as never seen.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "last = max(write by a person, write by an agent below autonomous, review entry by a person)"
+        }
+      ]
     },
     "rung": {
-      "summary": "No date, only whether a human ever took part."
+      "summary": "No date: only whether a human ever took part, from the rungs of the writes.",
+      "gain": "One yes or no per item, simple to compute and to show; nothing depends on the date.",
+      "cost": "An item seen a year ago shows like one seen yesterday, so the depth of what is shown cannot follow time.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "human_took_part = any(write by a person or below autonomous)"
+        }
+      ]
     }
   },
   "ruling": "A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.",
   "chosen": {
     "key": "recorded",
-    "because": "Each one is in the spec, so every reader gets the same answer without state in a viewer."
+    "because": "Each one is in the spec, so every reader gets the same answer without state in a viewer. The agent put this option first."
   },
   "rejected": {
     "opened": "It needs state in the viewer, and opening is not reading.",

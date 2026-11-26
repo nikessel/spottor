@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A claim that no content can show false is found wrong only by reading it again; a grade with no review point would never come back (REVIEW-D005).",
+    "overview": "Assumptions, reports and each link from a need to a user group hold a grade, and a grade cannot be built without its point. When the author names none, the configuration gives one, sooner for a lower confidence (REVIEW-R015).",
+    "refs": [
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-R015",
+        "revision": "c83345da0b26"
+      }
+    ],
+    "as_of": {
+      "revision": "b0f43f2b6cdf",
+      "code": "1a4d4d0f38d3"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -80,6 +98,19 @@
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

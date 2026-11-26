@@ -909,7 +909,7 @@ weak-grounds = "deny"
 
 F42 (nikessel, session 2, batch 7, 2026-11-25): several rules end in "refused or warned about, by configuration", and these should share one scheme, something like warn-on and deny-on lists with presets, perhaps grouped by event or by kind. F42 was left for a later session on diagnostics and their defaults. Draft SG-CLI-04 (2026-11-25) made a proposal, in the review group of EV-006, fifth in the list worth a closer look.
 
-- **Refers to:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [REVIEW-D006](../areas/REVIEW.md#review-d006) Weak grounds wait or say why; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "Silence lets it stand."
 
 **Question.** How is the level of each diagnostic set?
@@ -2206,6 +2206,78 @@ Found by the fidelity review after the build (2026-11-25, finding 34): the decis
 
     ```text
     new (refused) 2 | render (spec does not read) 2 | fmt (no spec) 2 | check (errors) 1
+    ```
+
+
+- **Answer:** open
+
+### <a id="cli-q004"></a>CLI-Q004 What a check against a base commit reads the base with
+
+> When `check --base` checks the spec at a base commit, which configuration does it use, and which parsers does it allow?
+
+- **Status:** proposed since 2026-11-26
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+
+**Summary.**
+
+`check --base REV` reports only what is new against a commit: it checks the spec at that commit and hides each finding that was there too. It reads the old spec with the configuration and the date of today, and trusts none of its custom parsers.
+
+**Overview.**
+
+A **custom parser** is a program a spec names to find the anchors of a language spottor does not know; an **anchor** ties a requirement to the code that builds it. A person allows each parser with `spottor allow-parser`, and that trust is kept per repository root and per program.
+
+What spottor does today with `--base REV`:
+- it checks a copy of the base, with the working tree's configuration and today's date, and matches findings by code and item, following moves;
+- the copy sits in another root, so no custom parser is trusted there: every requirement anchored through one gets `P004 parser-not-allowed` at the base. A P004 on the same requirement in the working tree then reads as old, and is hidden;
+- a configuration made stricter in the change flags the old spec too, so what it adds reads as old.
+
+No custom parser is used in this spec.
+
+**Suggested:** trust-base. It ends the false P004 at the base and keeps "new" meaning new in content.
+
+**Why you:** it sets what a gate on a pull request shows, and whether a stricter configuration counts as a new error.
+
+**Detail.**
+
+**Scenarios.**
+- A change adds a custom parser's program file that has not been allowed. The working tree reports P004; the base, read with no trust, reported P004 on the same requirement; the error is hidden.
+- A change raises `R003 weak-grounds` to an error. Every item on weak grounds fails in the working tree, and also at the base, so `--base` shows none of them.
+- A review point passed last week. Read with today's date, the base shows it due too, so it is not new.
+
+**The shapes:**
+
+```text
+spottor check --base origin/main     # only what this branch adds
+```
+
+- **Refers to:** [CLI-R008](../areas/CLI.md#cli-r008) Only new errors against a base commit; [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports
+
+- **Option** `as-is`: Keep it: the base is read with today's configuration and date, and its custom parsers are not trusted.
+  - **Gains:** Nothing to build; a change to the configuration never makes old findings look new.
+  - **Costs:** A P004 in the working tree hides behind the false P004 at the base, and anchors through a custom parser are not compared at all.
+  - **Shape** (summary):
+
+    ```text
+    base: today's spottor.toml, today's date, no parser trusted
+    ```
+
+- **Option** `own-config`: As trust-base, but the base is read with its own configuration, from the base commit.
+  - **Gains:** A change that makes the configuration stricter shows what it adds as new, on the pull request that makes it.
+  - **Costs:** Tightening a rule fails the pull request on every old case at once; two configurations to load and compare.
+  - **Shape** (summary):
+
+    ```text
+    base: the base commit's spottor.toml, today's date, parsers trusted by program hash
+    ```
+
+- **Option** `trust-base`: Today's configuration and date, and a parser at the base runs when its program files are the same as a parser trusted in the working tree.
+  - **Gains:** Anchors through a custom parser are compared as any other; the false P004 at the base goes.
+  - **Costs:** Trust keyed by the program's content as well as the root, to build and test; a stricter configuration still hides what it adds.
+  - **Shape** (summary):
+
+    ```text
+    base: today's spottor.toml, today's date, parsers trusted by program hash
     ```
 
 

@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Whoever meets a deferral later needs to know why the work waits, to judge whether the wait still makes sense (REVIEW-D017).",
+    "overview": "`defer` refuses a reason that is empty or not one sentence; a hand edit that leaves such a reason is reported as `R004 deferral-reason`. The mode and the author of the deferral are in its write, not in the deferral.",
+    "refs": [
+      {
+        "item": "REVIEW-D017",
+        "revision": "cecf34655b15"
+      }
+    ],
+    "as_of": {
+      "revision": "eaa515ad38a5",
+      "code": "8505055289d9"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -74,6 +88,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

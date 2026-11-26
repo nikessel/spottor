@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
+    "summary": "An event can fail to come, and a chain that ends in no date leaves whatever waits on it waiting for good (REVIEW-D003).",
+    "overview": "A chain is bounded when an event in it has a date: a named event's backstop; for an event on an item, that item's review points, deferrals and a spike's end. A cycle and an undeclared named event are reported with their cause. An event that names an item that does not exist is reported as a chain with no date, with no word that the item is missing, which an open question asks about.",
+    "refs": [
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      }
+    ],
+    "as_of": {
+      "revision": "ecb31480ba9f",
+      "code": "ea4a943d8e91"
+    }
   },
   "writes": [
     {
@@ -36,6 +47,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

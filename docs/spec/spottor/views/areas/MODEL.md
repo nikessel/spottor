@@ -2589,7 +2589,7 @@ On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and found the spec itse
 
 The first batch on decision context (2026-11-26) asked, among others, what counts as decided without a human (question 1: a decision taken for a human, a write at a high rung, any agent's write, or the same for every kind), what the context must hold (question 2), and what becomes of the 33 briefs (question 6: moved into the items, kept as drafts the items link to, or split). The first draft of the context design (`docs/drafts/context-writing.md`, commit f6c6373) then set out where the context lives.
 
-- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [MODEL-R017](../areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R018](../areas/MODEL.md#model-r018) A change of context keeps the revision
+- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [MODEL-R017](../areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R018](../areas/MODEL.md#model-r018) A change of context keeps the revision
 
 **Question.** Which items hold an account of what they are and why, and where is it kept?
 
@@ -2981,7 +2981,7 @@ It touches the reports (EV-001 to EV-006), the due check, the views and the view
 
 The first draft of the context design (commit f6c6373, 2026-11-26) held references as a list of ids, and asked writers to put a report's id in `refs` and say in one sentence what it shows, rather than copy it. Round 1 (2026-11-26) took up how a reference reaches into a report.
 
-- **Refers to:** [REVIEW-D022](../areas/REVIEW.md#review-d022) A context is checked again when what it explains changes; [MODEL-D019](../areas/MODEL.md#model-d019) How the spec holds a report; [MODEL-R023](../areas/MODEL.md#model-r023) A reference to no item; [MODEL-R024](../areas/MODEL.md#model-r024) A lost quote; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn
+- **Refers to:** [REVIEW-D022](../areas/REVIEW.md#review-d022) What brings a context back for another look; [MODEL-D019](../areas/MODEL.md#model-d019) How the spec holds a report; [MODEL-R023](../areas/MODEL.md#model-r023) A reference to no item; [MODEL-R024](../areas/MODEL.md#model-r024) A lost quote; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn
 
 **Question.** How does a context point a reader to the part of a report that matters?
 

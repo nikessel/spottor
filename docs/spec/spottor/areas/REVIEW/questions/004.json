@@ -1,0 +1,81 @@
+{
+  "title": "Which kinds the weak-grounds check covers",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "The check that an item on weak grounds waits or says why covers requirements and decisions, fixed in the code. The ruling it rests on (REVIEW-D006) set its reach in the configuration, with a default.",
+    "overview": "A ground is **weak** when its confidence is below `[review] weak_below`. Requirements (through `cites`) and decisions (through `grounds`) are the only kinds that rest on assumptions and reports, and the check covers both. The configuration sets the threshold and the level (`[lints]`), not the kinds.\n\nThe case for decisions only: a decision that rejected an option for lack of confidence can flip when its grounds grow more sure; a requirement under a weak ground does not change. The case for both: F43 leans the defaults strict, since an agent absorbs much of the churn. One scheme for all such settings is F42's; the default was left to session 11.\n\n**Suggested:** config-both. It follows the ruling as worded, keeps the strict default that F43 asks for, and a spec that wants only decisions narrows it in one line.\n\n**Why you:** the ruling is yours and the code departs from it, and the default was left for you to set.",
+    "detail": "**Scenarios.**\n- A young spec whose needs are all at low confidence: with requirements covered, every requirement asks for a wait or a reason.\n- A spec that wants decisions checked only: with the reach fixed, it lowers R003 as a whole, or writes a reason on every requirement.\n\n**The shapes:**\n\n```toml\n[review]\nweak_below = \"medium\"\nweak_kinds = [\"decision\", \"requirement\"]\n```",
+    "record": "The record of nikessel's answer to session 2, batch 7, question 6 (2026-11-25) reads: the check \"is the same, but its reach is configured, not fixed to decisions; the default is left to session 11\". The review pass found the reach fixed in the code and left it for a ruling, with the way the reason is written (RV-RULE-10).",
+    "refs": [
+      {
+        "item": "REVIEW-D006",
+        "revision": "97b47466510e"
+      },
+      {
+        "item": "REVIEW-R006",
+        "revision": "ff30e534bda7"
+      }
+    ],
+    "as_of": {
+      "revision": "42532bf08d6e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Is the set of kinds that the weak-grounds check covers fixed, or set in the configuration?",
+  "options": {
+    "config-both": {
+      "summary": "A key sets the kinds, with requirements and decisions by default.",
+      "gain": "Follows the ruling as worded; the strict default catches every case; a spec narrows it in one line.",
+      "cost": "A key to build, test and document; a young spec on low needs gets many warnings until it narrows the key.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "weak_kinds = [\"decision\", \"requirement\"]   # the default"
+        }
+      ]
+    },
+    "config-decisions": {
+      "summary": "A key sets the kinds, with decisions only by default.",
+      "gain": "Follows the ruling; the default covers the kind whose choice can flip and spares requirements.",
+      "cost": "A key to build; a requirement shaped by a weak ground goes unchecked unless a spec widens the key.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "weak_kinds = [\"decision\"]   # the default"
+        }
+      ]
+    },
+    "fixed": {
+      "summary": "Fixed: the check covers requirements and decisions, and no key sets the kinds.",
+      "gain": "One setting fewer to build and document; every kind that can rest on weak grounds is checked.",
+      "cost": "It departs from the ruling on reach; a spec that wants only decisions checked lowers R003 as a whole, or writes a reason on every requirement.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\nweak_below = \"medium\""
+        }
+      ]
+    }
+  }
+}
