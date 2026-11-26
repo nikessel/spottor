@@ -19,7 +19,8 @@ enforced, and is anchored to the content that implements and enforces it.
 - Cite the decisions, assumptions and reports it rests on. A one-way requirement rests on an
   accepted decision (`M012 one-way-without-decision`).
 - Name the strongest enforcer that can hold it: construction, then analysis, then test, then
-  inspection. A weaker class says why a stronger one cannot.
+  inspection. A weaker class says why a stronger one cannot hold this requirement in particular,
+  not why it cannot hold requirements in general.
 - Set risk relative to the area, and lock-in by how hard it is to undo: `cheap`, `costly` or
   `one_way`.
 - Say how, not why: the why belongs in its parent need or in its context.

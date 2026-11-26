@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Active time belongs to one spec at a time, so a write to another spec switches the current spec, or is refused where the configuration says so.",
-    "overview": "The **current spec** is named in `.git/spottor/current-spec`, local to each clone. `[activity] other_spec` is `switch` (the default) or `refuse`. On a switch, the human's open period in the old spec ends with `by: switch` and one opens in the spec written to. It rests on AUTO-D005.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "overview": "The **current spec** is named in `.git/spottor/current-spec`, local to each clone. `[activity] other_spec` is `switch` (the default) or `refuse`. On a switch, the human's open period in the old spec ends with `by: switch` and one opens in the spec written to.",
     "refs": [
       {
         "item": "AUTO-D005",
@@ -74,6 +74,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,0 +1,135 @@
+{
+  "title": "What carries a mode",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "What a **mode** (how much the agent decided) is attached to: an item, each part of it, or each change to it. The cost of autonomy is studied from this record (F45), so it decides what that study can tell apart.",
+    "overview": "toulmin 0.6.0 kept a mode on requirements only: one for the text and one for the code, each the latest declaration. Past versions kept no mode, and other kinds had none (F1, F47).\n\nThree things could carry it:\n- the item as a whole;\n- each part of it: the statement, the rationale, the options of a decision, each link;\n- each change to it, from which the mode of an item or of a part could be read.\n\nWho is recorded beside the mode is a question of its own. This one touches the rungs (AUTO-D007), the cost report (AUTO-D013), every command that writes, and the storage format, which has to hold whatever is picked.",
+    "detail": "**Scenarios.**\n- nikessel writes a statement; the agent later rewrites its rationale alone. One mode per item has to pick one of the two.\n- A review or a deferral is a choice made at some rung, though it changes no text.\n- A cost study asks how many of the items written at `autonomous` were amended later. It needs the mode each version was written at, not the latest one.\n\n**Growth.** A record per change grows with history: every link, review and status change adds one. A mode per item stays one field; a mode per part is one field for each part.",
+    "record": "Session 8, batch 1, question 2 (2026-11-25, draft SG-AUTO-02) asked it, with three options: a mode on the item; on each part (the statement, the rationale, the options of a decision, each link); or on each write. F1, F45 and F47 were the facts. It was first ruled together with who is recorded beside the mode (question 3), as AUTO-D008. On 2026-11-26 nikessel asked for that decision to be split, since its options answered only this half.",
+    "refs": [
+      {
+        "item": "NEED-003",
+        "revision": "237da1a90ae1"
+      },
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "AUTO-D013",
+        "revision": "0ce38ac68a5c"
+      },
+      {
+        "item": "AUTO-D008",
+        "revision": "6ad2844e3939"
+      }
+    ],
+    "as_of": {
+      "revision": "e43f922551aa"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "What should carry a mode?",
+  "options": {
+    "each-part": {
+      "summary": "A mode on each part of an item: the statement, the rationale, the options of a decision, each link.",
+      "gain": "The human's statement and the agent's rationale keep their own modes, so mixed work on one item is told apart.",
+      "cost": "Past versions still lose their mode; a review or a status change belongs to no part; each kind needs its own list of parts.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"statement\": {\"text\": \"...\", \"mode\": \"options:human_first\"}, \"rationale\": {\"text\": \"...\", \"mode\": \"autonomous\"}"
+        }
+      ]
+    },
+    "each-write": {
+      "summary": "Every write (create, amend, status, link, review, deferral, setup) records its mode; the mode of an item or of a part is read from its writes.",
+      "gain": "Every version holds the mode it was written at; acts like a review keep their own; a mode per item or per part can be computed.",
+      "cost": "A record on every write, which grows with history; every command has to fill it in; reading the mode of a part means finding its last write.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"writes\": [{\"date\": \"2026-11-25\", \"act\": \"created\", \"mode\": \"autonomous\", \"author\": {...}}]"
+        }
+      ]
+    },
+    "item": {
+      "summary": "One mode per item, the latest declared, as 0.6.0 held for requirements, extended to every kind.",
+      "gain": "One field per item, easy to read and to total by rung; nothing grows with history.",
+      "cost": "Past versions lose their mode, so later cost cannot be tied to the mode a version was written at; a review or a deferral has no mode of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"mode\": \"autonomous\"   // one field of the item"
+        }
+      ]
+    }
+  },
+  "ruling": "Each write records its mode, and the mode of an item or of a part of it is read from its writes.",
+  "chosen": {
+    "key": "each-write",
+    "because": "The cost of each mode can only be compared when each version holds the mode it was written at."
+  },
+  "rejected": {
+    "each-part": "A part keeps only its latest mode, and acts such as a review belong to no part.",
+    "item": "Acts such as a review hold choices of their own."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "mode": "fbf90a8b4ad7"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

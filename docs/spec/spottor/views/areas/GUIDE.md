@@ -39,7 +39,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -84,11 +84,11 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 linked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [AUTO-D014](../areas/AUTO.md#auto-d014) Disagreement and check-ins
+- **Cites:** [AUTO-D019](../areas/AUTO.md#auto-d019) How the way to disagree is kept
 - **Terms:** `spottor`
 - **Implemented in:** `src/guide/mod.rs::disagree_of` (autonomous), `src/guide/mod.rs::method` (autonomous), `src/guide/mod.rs::GuideSection` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets` (autonomous)
@@ -99,7 +99,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it

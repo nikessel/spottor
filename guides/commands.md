@@ -29,8 +29,10 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Write an item's context in levels: `summary` (what it is and why it exists, in two or three
   sentences), `overview`, `detail`, `record`. Each level reads on from the one before; stop where
   the item needs no more. `spottor guide context` says what each level holds.
-- Reference, don't repeat: give `--ref ID` for an item that explains something already, and
-  `--quote ID=TEXT` when one sentence of a report is what matters; `check` holds the quote to it.
+- Reference, don't repeat: never restate what the spec holds in a better form (the item's own
+  fields, its writes and `on_behalf`, another item, a report). Give `--ref ID` for an item that
+  explains something already, and `--quote ID=TEXT` when one sentence of a report is what matters;
+  `check` holds the quote to it.
 - When the context is due and still right, mark it current with `--reviewed` instead of rewriting
   it.
 - A context is no part of the item's meaning: writing it changes no revision and brings nothing
@@ -42,7 +44,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
   real gain and its real cost, and a shape where it changes data, a file, a command or code.
 - The question and the options are shown before the answer while no human has seen a decision:
   they must not reveal or hint at the choice. Why an option was chosen or rejected goes in
-  `because`.
+  `because`, specific to that option; who decided and when are in the writes, not in `because`.
+- Every option that was weighed is an option, so the options are the record of what was weighed.
 
 ## link
 
@@ -123,7 +126,7 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Anchor a requirement to the code that implements it once that code exists, and to the strongest
   enforcer there is: construction, then analysis, then a test, then inspection. A weaker class
-  names why no stronger one can enforce it (`--why`).
+  names why no stronger one can enforce this requirement in particular (`--why`).
 - After reading a drifted anchor's diff and finding the requirement still met, record it with
   `--review`; if the requirement is no longer met, fix the code instead.
 - `--code-mode` names the mode the code was written at, when it differs from the mode of the write.

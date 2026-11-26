@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Time is measured, not estimated (NEED-031), so spottor adds up the periods of the activity log into active time.",
-    "overview": "`spottor stats active` totals the periods of the spec's own log, per human; an open period counts up to the report, or to its timeout if sooner. `stats modes` prints them too. It rests on AUTO-D013, which asks for active time beside the totals by mode.\n\nThe statement says \"of each spec\", while the code and its test give each human's time within one spec, and nothing ties time to a rung; an open question of the review pass.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "overview": "`spottor stats active` totals the periods of the spec's own log, per human; an open period counts up to the report, or to its timeout if sooner. `stats modes` prints them too. AUTO-D013 asks for active time beside the totals by mode.\n\nThe statement says \"of each spec\", while the code and its test give each human's time within one spec, and nothing ties time to a rung; an open question of the review pass.",
     "refs": [
       {
         "item": "AUTO-D013",
@@ -100,6 +100,19 @@
           "model": "claude-opus-5-5",
           "acting_for": "nikessel",
           "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     },

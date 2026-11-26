@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A write above its ceiling is refused, so the limit the human set on how far the agent goes holds (F6), rather than being only reported.",
-    "overview": "A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` counts as above every ceiling below `autonomous`; where it should sit is an open question of the review pass (RV-RULE-01). It rests on AUTO-D007 and AUTO-D010.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "overview": "A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` counts as above every ceiling below `autonomous`; where it should sit is an open question of the review pass (RV-RULE-01).",
     "detail": "Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spottor new requirement --area STORE --mode autonomous ...`. spottor refuses it, names the ceiling, points to `--mode`, and writes nothing.\n\nThis spec's setup has a ceiling of `autonomous` and no risk binding, so no write in it has been refused for this reason.",
     "refs": [
       {
@@ -114,6 +114,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

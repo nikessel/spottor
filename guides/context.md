@@ -32,10 +32,12 @@ question and options of a decision or a question with `spottor options ID`.
    `summary` within 7 days, `overview` within 30, `detail` within 90, and everything after that or
    if never. `spottor show ID --level LEVEL` prints the depth you ask for; the views print every
    level.
-5. **Reference, don't repeat.** When a report, another item or a finding already explains
-   something, give its id (`--ref ID`) and say in one sentence what it shows. When one sentence of
-   a report is what matters, quote it (`--quote ID=TEXT`); `check` makes sure the report still
-   says it (`M018 quote-not-found`).
+5. **Reference, don't repeat.** Never repeat what the spec already holds in a better form: the
+   item's own fields (title, statement, ruling, enforcers and why a stronger one wasn't possible,
+   `on_behalf`, the writes with their dates, modes and authors, the links), another item, a report
+   or a finding. Point to it instead: give its id (`--ref ID`) and say in one sentence what it
+   shows. The one exception is a quote: when one sentence of a report is what matters, quote it
+   (`--quote ID=TEXT`); `check` makes sure the report still says it (`M018 quote-not-found`).
 6. **For a decision, the context and the options are the blind part.** The levels, the question
    and the options are shown before the answer while no human has seen the decision, and
    `spottor show ID --blind` leaves the answer out. They must not reveal or hint at the choice:
@@ -43,7 +45,10 @@ question and options of a decision or a question with `spottor options ID`.
    - no "currently", "today" or "the code does";
    - the `record` tells the history up to the question. How it was answered, and who suggested
      what, goes into the reason of the choice, the reasons of the rejected options and the review
-     entries, which sit behind the answer.
+     entries, which sit behind the answer;
+   - the title is shown with the blind part, so a decision's title names what is decided, not the
+     answer: "Where the mode of code is recorded", not "A record per piece of code holds its
+     mode". The ruling states the answer.
 
    Other kinds have no hidden answer, so their context may explain directly.
 7. **Show the shape.** Where an option or an item changes data, a file, a command or code, show
@@ -67,8 +72,10 @@ question and options of a decision or a question with `spottor options ID`.
 11. **Plain English and the house style.** Short sentences, active voice, lists where they help.
     No undefined jargon, no marketing words, no emoji. Inline code for commands, files and fields.
     Describe other tools and their documents in your own words; don't copy their text.
-12. **Honest about the record.** Say who decided and how sure they were where it matters. Say what
-    is unverified ("not run", "from memory") rather than implying it was checked.
+12. **Honest about the record.** Who decided, when, at which mode and how sure the agent was are
+    in the writes and `on_behalf`; don't restate them. Say what those fields cannot hold, where it
+    matters: who suggested which option, what a human said. Say what is unverified ("not run",
+    "from memory") rather than implying it was checked.
 
 ## What each level holds, by kind
 
@@ -83,15 +90,19 @@ judgment, within the maximum per level.
     said before that bears on it, quoted briefly with where they said it.
 
   Besides the levels, the question, and 2 to 5 options, each with a summary, a gain, a cost and
-  shapes where they apply. The choice says why; each rejected option gets a reason of one or two
-  sentences.
+  shapes where they apply. Every option that was weighed (in a session, a draft, a report) is an
+  option of the decision, so the options are the record of what was weighed. A decision that
+  needs more than five, or whose options answer only part of its question, asks two questions:
+  split it. The choice says why; each rejected option gets a reason of one or two sentences,
+  specific to that option.
 - **Question:** like a decision, with no answer yet. The options must be complete enough for the
   human to pick one.
 - **Requirement:**
   - `summary`: why this statement;
-  - `overview`: what it covers and what it leaves out; how it is checked (the enforcer, and why a
-    stronger one wasn't possible); the decision it rests on (as a reference and a clause, not
-    restated);
+  - `overview`: what it covers and what it leaves out; how it is checked, only where something
+    is particular to this requirement and not already in its enforcer fields (a gap in what the
+    enforcer proves, a second way it is held); the decision it rests on, only where a clause adds
+    to the link (why this decision, or which part of it);
   - `detail`: edge cases, and the shape of what it reads or writes;
   - `record`: where it came from.
 - **Need:**

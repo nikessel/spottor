@@ -1,5 +1,242 @@
 {
   "items": {
+    "AUTO-D008": {
+      "title": "What carries a mode, and who is recorded beside it",
+      "status": {
+        "retired": {
+          "since": "2026-11-26",
+          "cause": {
+            "other": "split into AUTO-D017 and AUTO-D018"
+          }
+        }
+      },
+      "context": {
+        "summary": "What a **mode** (how much the agent decided) is attached to, and who is recorded beside it. The cost of autonomy is studied from this record (F45), so it decides what that study can and cannot tell apart.",
+        "overview": "toulmin 0.6.0 kept a mode on requirements only: one for the text and one for the code, each the latest declaration. Past versions kept no mode, and other kinds had none (F1, F47).\n\nTwo questions sit together here:\n- **what carries a mode:** the item as a whole, each part of it, or each change to it;\n- **who is recorded:** nobody, an author (a person, or an agent by name and model), or also the human an agent worked for and whether that human handed this choice over.\n\nIt touches the rungs (AUTO-D007), the cost report (AUTO-D013), every command that writes, and the storage format, which has to hold whatever is picked.",
+        "detail": "**Scenarios.**\n- nikessel writes a statement; the agent later rewrites its rationale alone. One mode per item has to pick one of the two.\n- A review or a deferral is a choice made at some rung, though it changes no text.\n- One human runs several agents and models over months. A comparison by mode is fair only if it can tell them apart, and tell a choice the human handed over from one the setup allowed.\n\n**What can be filled in for free.** A person's name comes from git's `user.name` or a flag; an agent's from an environment variable its harness sets. Whom the agent works for, and whether this choice was handed over, only the agent can say.\n\n**Growth.** A record per change grows with history: every link, review and status change adds one. A mode per item stays one field.",
+        "record": "Session 8, batch 1, questions 2 and 3 (2026-11-25, draft SG-AUTO-02). Question 2 offered a mode on the item; on each part (the statement, the rationale, the options of a decision, each link); or on each write. Question 3 offered the mode alone; the mode and an author; or both, plus the human an agent worked for and whether that human delegated the choice. F1, F45 and F47 were the facts behind both.",
+        "refs": [
+          {
+            "item": "NEED-003",
+            "revision": "237da1a90ae1"
+          },
+          {
+            "item": "AUTO-D007",
+            "revision": "591c159a1c6c"
+          },
+          {
+            "item": "AUTO-D013",
+            "revision": "0ce38ac68a5c"
+          },
+          {
+            "item": "AUTO-R001",
+            "revision": "ade2b7abe199"
+          }
+        ],
+        "as_of": {
+          "revision": "6ad2844e3939"
+        }
+      },
+      "allow": {
+        "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "What should carry a mode, and who should be recorded beside it?",
+      "options": {
+        "each-write": {
+          "summary": "Every write (create, amend, status, link, review, deferral, setup) records its mode and author; for an agent, also the human it worked for and whether that human delegated the choice.",
+          "gain": "Every version holds the mode it was written at, so a mode per item or per part can be computed; acts like a review keep their own; agents and models can be told apart.",
+          "cost": "A record on every write, which grows with history; every command has to fill it in; an agent has to say whom it works for on every run.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"writes\": [{\"date\": \"2026-11-25\", \"act\": \"created\", \"mode\": \"autonomous\", \"author\": {...}}]"
+            },
+            {
+              "level": "detail",
+              "lang": "json",
+              "text": "\"author\": {\"agent\": {\"name\": \"claude\", \"model\": \"claude-opus-5-5\",\n                      \"acting_for\": \"nikessel\", \"delegation\": \"delegated\"}}"
+            }
+          ]
+        },
+        "item": {
+          "summary": "One mode per item, the latest declared, as 0.6.0 held for requirements, extended to every kind.",
+          "gain": "One field per item, easy to read and to total by rung; nothing grows with history; no author to fill in.",
+          "cost": "Past versions lose their mode, so later cost cannot be tied to the mode a version was written at; a review or a deferral has no mode of its own; agents cannot be told apart.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"mode\": \"autonomous\"   // one field of the item"
+            }
+          ]
+        }
+      },
+      "ruling": "Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice.",
+      "chosen": {
+        "key": "each-write",
+        "because": "The cost of each mode can only be compared when each version holds the mode it was written at."
+      },
+      "rejected": {
+        "item": "Acts such as a review hold choices of their own."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "3fa7119e2203",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "author": "a87df090d4a3",
+          "mode": "fbf90a8b4ad7"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "medium",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
     "AUTO-D009": {
       "title": "Code carries its mode for each requirement",
       "status": {
@@ -109,6 +346,218 @@
         "terms": {
           "code": "f61ccb9bc58e",
           "mode": "fbf90a8b4ad7"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "low",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
+      }
+    },
+    "AUTO-D014": {
+      "title": "How the agent disagrees, and how check-ins are kept",
+      "status": {
+        "retired": {
+          "since": "2026-11-26",
+          "cause": {
+            "other": "split into AUTO-D019 and AUTO-D020"
+          }
+        }
+      },
+      "context": {
+        "summary": "Two working rules the human sets for the agent: how it says that something is wrong, and when it stops to check that the human still knows what was built. The question is how spottor holds them: as settings and records, or as warnings.",
+        "overview": "**Disagreeing** (F4): in any mode, the agent raises at once what it believes is wrong. The human picks how: **direct** (the agent says what and why) or **guided** (it says that something is wrong, gives the facts, and lets the human find it), with exceptions. This project is guided.\n\nA **check-in** (F5) is a pause in which the agent quizzes the human on what was built and why, so they remember it. F5: \"Higher autonomy warrants more check-ins: the human wrote less of it.\" How often is a setting.\n\nF7 puts a rule in the types where it can be enforced or the trail is wanted, and in the guide otherwise.\n\nIt touches the guide, the activity log (AUTO-D003), `check`, and pushes under a strict gate.",
+        "detail": "**Scenarios.**\n- The agent has written 40 items at `autonomous` since the human last looked. Should something prompt a check-in, and should that be able to stop a push?\n- nikessel switches a project from guided to direct. Should past writes say which way held?\n- The human is away and the agent works alone at `autonomous`. A check-in falls due with nobody to quiz.\n\n**Counting.** Writes above `recommend` since the last check-in grow with autonomous work, which is what F5 ties to more check-ins. Counting from a check-in needs a record of each one.\n\n**Warnings and gates.** A project that denies warnings (`check --deny-warnings`) fails a push on any warning, so a check-in that warns when due stops the push until someone checks in.",
+        "record": "nikessel raised F4, F5 and F7 on 2026-11-23 (session 0). F5 said check-ins are on for this project, at the agent's pace, after a substantial amount of work rather than after sessions where nikessel gave every answer; F5 also called enforcement possible, as a setting. Draft SG-AUTO-07 (2026-11-25) put the question; session 8 had planned it for a later batch.",
+        "refs": [
+          {
+            "item": "NEED-005",
+            "revision": "2606992683cf"
+          },
+          {
+            "item": "GUIDE-R005",
+            "revision": "810f0c3041c2"
+          },
+          {
+            "item": "AUTO-R018",
+            "revision": "55f8b93b9abd"
+          },
+          {
+            "item": "AUTO-R019",
+            "revision": "bd6ba3a98cbc"
+          }
+        ],
+        "as_of": {
+          "revision": "0730f2e01aa7"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How should the agent disagree with the human, and how should check-ins be kept?",
+      "options": {
+        "setting": {
+          "summary": "Disagreeing is a setting the guide reads; each check-in is recorded in the activity log, and spottor reminds after a set number of writes above `recommend`.",
+          "gain": "The agent is told how to disagree in every session; check-ins leave a trail later reports can use; a reminder never stops a push.",
+          "cost": "A reminder can be ignored; one more record in the log and one more setting; the count that triggers it is a guess at \"substantial\".",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[guide]\ndisagree = \"guided\"     # or \"direct\"\n[activity]\ncheckin_after = 20      # writes above recommend; unset means never"
+            },
+            {
+              "level": "detail",
+              "lang": "text",
+              "text": "spottor checkin    # logs {\"checkin\": {\"author\": ..., \"at\": ..., \"above_recommend\": 412}}"
+            }
+          ]
+        },
+        "warning": {
+          "summary": "`check` gives a warning when a check-in is due, counted from the last one.",
+          "gain": "Hard to ignore: under a strict gate the work stops until the human checks in, which is the enforcement F5 calls possible.",
+          "cost": "A due check-in fails a push under `--deny-warnings`, even while the human is away and the agent works alone; it says nothing about how to disagree.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning: 24 writes above recommend since the last check-in"
+            }
+          ]
+        }
+      },
+      "ruling": "Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes.",
+      "chosen": {
+        "key": "setting",
+        "because": "A check-in leaves a trail worth keeping, and the way of disagreeing is a way to work."
+      },
+      "rejected": {
+        "warning": "A warning blocks a push under a strict gate."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "3fa7119e2203",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "check-in": "cd6e75d8716c"
         }
       },
       "on_behalf": {

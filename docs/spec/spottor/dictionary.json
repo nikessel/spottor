@@ -59,6 +59,15 @@
     "definition": "The commit that a check compares the spec against, so that it reports only what is new.",
     "status": "approved"
   },
+  "binding": {
+    "kind": {
+      "noun": {
+        "plural": "bindings"
+      }
+    },
+    "definition": "The map in the setup from each level of risk to the highest rung that a write at that risk may take.",
+    "status": "approved"
+  },
   "blob": {
     "kind": {
       "noun": {

@@ -8,19 +8,21 @@
 
 | decision | for | grade | why |
 |---|---|---|---|
-| [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
-| [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D007](areas/AUTO.md#auto-d007) The rungs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D003](areas/CLI.md#cli-d003) About twenty commands | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -88,14 +90,16 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) The rungs |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D003](areas/CLI.md#cli-d003) About twenty commands |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind |
@@ -209,16 +213,16 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 171 | 0 | 2 | 173 |
-| decision | 0 | 134 | 0 | 2 | 136 |
+| decision | 0 | 136 | 0 | 4 | 140 |
 | question | 8 | 0 | 0 | 0 | 8 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
-| term | | | | | 82 |
+| term | | | | | 83 |
 
 ## Areas
 
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 17, decisions: 10)
-- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 15)
+- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 6)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)

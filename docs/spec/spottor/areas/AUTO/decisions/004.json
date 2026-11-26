@@ -1,5 +1,5 @@
 {
-  "title": "Writes need the human while enforced",
+  "title": "Whether a write needs an active human",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -88,6 +88,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "Should spottor hold back a write that claims a human took part while no human is active?",
@@ -113,7 +154,7 @@
   "ruling": "While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning.",
   "chosen": {
     "key": "enforce",
-    "because": "A write that claims a human took part then shows that one did. nikessel decided this on 2026-11-25, and left the choice between a refusal and a warning to the configuration."
+    "because": "A write that claims a human took part then shows that one did."
   },
   "rejected": {
     "never": "The record would then rest on memory alone."

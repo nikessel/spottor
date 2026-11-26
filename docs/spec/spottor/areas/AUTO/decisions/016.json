@@ -1,5 +1,5 @@
 {
-  "title": "Writing context has its own autonomy",
+  "title": "Which mode and ceiling govern a write of context",
   "status": {
     "active": {
       "since": "2026-11-26"
@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Which **mode** (how much the agent decided) and **ceiling** (the highest rung allowed) apply when someone writes the context of an item: the explanation of what it is and why. Every item gets a context written in full, so this rule decides who writes most of the words in a spec.",
-    "overview": "Every item holds a **context** (MODEL-D023): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.\n\nThe **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.\n\nWhatever rule applies, writes of context show up in the cost report (AUTO-D013), in the count that triggers a check-in (AUTO-D014), and in when a human last saw an item (REVIEW-D021). Each of these has to decide whether a write of context counts.",
+    "overview": "Every item holds a **context** (MODEL-D023): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.\n\nThe **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.\n\nWhatever rule applies, writes of context show up in the cost report (AUTO-D013), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D021). Each of these has to decide whether a write of context counts.",
     "detail": "**Scenarios.**\n- A spec at `options:human_first` for every kind, with 300 items. The agent is asked to write their context. Under the kind's mode, each of 300 contexts waits for the human to choose among drafts.\n- A project where the human wants to write the explanation of every decision themselves, because writing it is how they think it through.\n- An agent rewrites the context of a decision the human ruled. Is that a choice of its own, or a clerical act?\n\n**What context shapes.** It changes nothing an item says, but it shapes what a human reads before deciding: a decision's levels are shown blind, before its answer (VIEW-D007). A context that leans toward one option leans the human with it, whoever wrote it.\n\n**Layering.** A setting for context could sit at the spec, at each area, or at each kind, as the item's own setup does.",
     "record": "It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.",
     "refs": [
@@ -100,6 +100,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "What mode and ceiling govern a write of context?",
@@ -132,16 +173,29 @@
           "text": "\"autonomy\": {\"default\": {\"options\": \"human_first\"}, \"ceiling\": \"autonomous\",\n             \"context\": {\"default\": \"autonomous\", \"ceiling\": \"autonomous\"}}"
         }
       ]
+    },
+    "per-kind": {
+      "summary": "An entry for context with its own default and ceiling at the spec, at each area, and at each kind.",
+      "gain": "A project can have the human explain its decisions and the agent its requirements, as fine as the item's own setup.",
+      "cost": "Up to four layers for context beside the four for items; most projects would set it once, so the extra layers rarely pay.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"context\": {\"default\": \"autonomous\", \"kinds\": {\"decision\": {\"ceiling\": \"recommend\"}}}"
+        }
+      ]
     }
   },
   "ruling": "The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous.",
   "chosen": {
     "key": "own",
-    "because": "Context explains an item rather than deciding it, so the agent can write it in full where the item itself waits for the human. nikessel decided this in the design of context on 2026-11-26."
+    "because": "Context explains an item rather than deciding it, so the agent can write it in full where the item itself waits for the human."
   },
   "rejected": {
     "fixed": "A project that wants the human to write the context could not say so.",
-    "kind": "Where the human decides each item, the agent could not write the account of it alone."
+    "kind": "Where the human decides each item, the agent could not write the account of it alone.",
+    "per-kind": "More settings by kind add rules for a choice no project has asked for."
   },
   "lock_in": "cheap",
   "grounds": {

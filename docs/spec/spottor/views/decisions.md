@@ -21,22 +21,26 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [AUTO-D001](areas/AUTO.md#auto-d001) One toggle for activity | The human toggles whether the human is active, and the tool logs each period. | `toggle` | active |  |
-| [AUTO-D002](areas/AUTO.md#auto-d002) A timeout ends a forgotten period | A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended. | `timeout` | active |  |
-| [AUTO-D003](areas/AUTO.md#auto-d003) The log is one file, merged by union | The activity log is one file in the spec, one line for each period, merged by union. | `one-file` | active |  |
-| [AUTO-D004](areas/AUTO.md#auto-d004) Writes need the human while enforced | While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning. | `enforce` | active |  |
-| [AUTO-D005](areas/AUTO.md#auto-d005) The current spec | A file in the git directory names the current spec, and a write to another spec is refused or switches it. | `file` | active |  |
-| [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area | Automation is an area of its own, and the item model holds only the place for the mode and the author of each write. | `area` | active | nikessel (medium) |
-| [AUTO-D007](areas/AUTO.md#auto-d007) The rungs | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | active | nikessel (medium) |
-| [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author | Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice. | `each-write` | active | nikessel (medium) |
+| [AUTO-D001](areas/AUTO.md#auto-d001) How spottor learns when the human is active | The human toggles whether the human is active, and the tool logs each period. | `toggle` | active |  |
+| [AUTO-D002](areas/AUTO.md#auto-d002) What ends a period the human forgot to end | A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended. | `timeout` | active |  |
+| [AUTO-D003](areas/AUTO.md#auto-d003) How the activity log is kept in git | The activity log is one file in the spec, one line for each period, merged by union. | `one-file` | active |  |
+| [AUTO-D004](areas/AUTO.md#auto-d004) Whether a write needs an active human | While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning. | `enforce` | active |  |
+| [AUTO-D005](areas/AUTO.md#auto-d005) Which spec active time belongs to | A file in the git directory names the current spec, and a write to another spec is refused or switches it. | `file` | active |  |
+| [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | Automation is an area of its own, and the item model holds only the place for the mode and the author of each write. | `area` | active | nikessel (medium) |
+| [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | active | nikessel (medium) |
+| [AUTO-D008](areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired) | Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice. | `each-write` | retired | nikessel (medium) |
 | [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired) | The code of a requirement carries one mode, declared when it is built. | `requirement` | retired | nikessel (low) |
-| [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
-| [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded | A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason. | `field` | active | nikessel (medium) |
-| [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings. | `binding` | active | nikessel (low) |
-| [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | active | nikessel (medium) |
-| [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes. | `setting` | active | nikessel (low) |
-| [AUTO-D015](areas/AUTO.md#auto-d015) Code carries its mode for each piece of code | The code mode is a property of the anchored code, held once for each piece of code. | `code` | active |  |
-| [AUTO-D016](areas/AUTO.md#auto-d016) Writing context has its own autonomy | The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous. | `own` | active |  |
+| [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
+| [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded | A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason. | `field` | active | nikessel (medium) |
+| [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes | A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings. | `binding` | active | nikessel (low) |
+| [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | active | nikessel (medium) |
+| [AUTO-D014](areas/AUTO.md#auto-d014) How the agent disagrees, and how check-ins are kept (retired) | Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes. | `setting` | retired | nikessel (low) |
+| [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded | The code mode is a property of the anchored code, held once for each piece of code. | `code` | active |  |
+| [AUTO-D016](areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context | The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous. | `own` | active |  |
+| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | Each write records its mode, and the mode of an item or of a part of it is read from its writes. | `each-write` | active | nikessel (medium) |
+| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice. | `acting-for` | active | nikessel (medium) |
+| [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | The way to disagree is a setting that the guide reads. | `setting` | active | nikessel (low) |
+| [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | Each check-in is recorded in the activity log, and spottor gives a note after a set number of writes above recommend since the last one. | `log` | active | nikessel (low) |
 
 ## [CLI](areas/CLI.md) Command line
 

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "People forget to toggle off, so a period ends by itself after the timeout and says so, which bounds what one forgotten toggle can add.",
-    "overview": "The timeout is `[activity] timeout`: minutes (`30m`), hours (`2h`) or `off`; 30 minutes by default. It runs from the last toggle on. It is applied when the log is next read, and the period ends at the time it ran out, with `by: timeout`, not at the time it was noticed. It rests on AUTO-D002.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "overview": "The timeout is `[activity] timeout`: minutes (`30m`), hours (`2h`) or `off`; 30 minutes by default. It runs from the last toggle on. It is applied when the log is next read, and the period ends at the time it ran out, with `by: timeout`, not at the time it was noticed.",
     "refs": [
       {
         "item": "AUTO-D002",
@@ -66,6 +66,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

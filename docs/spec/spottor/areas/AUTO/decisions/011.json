@@ -1,5 +1,5 @@
 {
-  "title": "The choices of the agent, graded",
+  "title": "How a decision taken for a human is recorded",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -80,6 +80,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "How does a decision record that the agent took it for a human?",
@@ -112,7 +153,7 @@
   "ruling": "A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason.",
   "chosen": {
     "key": "field",
-    "because": "An assumption for each decision would have one citer each, and the field is listed the same way. The agent decided this for nikessel, who had delegated the session, with medium confidence."
+    "because": "An assumption for each decision would have one citer each, and the field is listed the same way."
   },
   "rejected": {
     "assumption": "It doubles the items, each with one citer."

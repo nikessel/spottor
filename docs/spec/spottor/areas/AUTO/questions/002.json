@@ -16,8 +16,8 @@
         "revision": "ade2b7abe199"
       },
       {
-        "item": "AUTO-D008",
-        "revision": "6ad2844e3939"
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
       },
       {
         "item": "NEED-003",
@@ -32,6 +32,32 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

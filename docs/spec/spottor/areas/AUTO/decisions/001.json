@@ -1,5 +1,5 @@
 {
-  "title": "One toggle for activity",
+  "title": "How spottor learns when the human is active",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -93,6 +93,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "How does spottor learn when the human is active?",
@@ -108,6 +149,23 @@
           "text": "active = union of gaps between prompts shorter than T   (T fixed, e.g. 15 min)"
         }
       ]
+    },
+    "input": {
+      "summary": "A program on the human's machine marks them active while the keyboard, the mouse or the focused window shows use, as ActivityWatch does.",
+      "gain": "Nothing to remember or press; scrolling and moving the mouse while reading count; periods open and close by themselves.",
+      "cost": "It needs a program outside spottor on every machine the human uses; reading without touching anything still looks idle; it records the human's screen, which is private.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "no input for 3 min   ->   the period ends at the last input"
+        }
+      ]
+    },
+    "telemetry": {
+      "summary": "Read activity from the agent's own telemetry, such as the records Claude Code keeps of each session.",
+      "gain": "Nothing to remember or install beyond the agent; every session already says when it ran, past ones included.",
+      "cost": "It measures when the agent ran, not when the human worked; it ties spottor to one agent and its format; sessions in parallel overlap."
     },
     "toggle": {
       "summary": "The human toggles activity on and off with a command bound to a key, and spottor logs each period.",
@@ -130,10 +188,12 @@
   "ruling": "The human toggles whether the human is active, and the tool logs each period.",
   "chosen": {
     "key": "toggle",
-    "because": "Reading leaves no trace that a tool can see, so only the human can say when the human is at work. nikessel decided this on 2026-11-25, after the research on time."
+    "because": "Reading leaves no trace that a tool can see, so only the human can say when the human is at work."
   },
   "rejected": {
-    "infer": "A message is not a sign of activity: the human reads and works for a long time before writing one."
+    "infer": "A message is not a sign of activity: the human reads and works for a long time before writing one.",
+    "input": "It needs a tool outside spottor wherever the human works, and reading that touches nothing still goes unseen.",
+    "telemetry": "It says when the agent was at work, not when the human was."
   },
   "lock_in": "cheap",
   "grounds": {

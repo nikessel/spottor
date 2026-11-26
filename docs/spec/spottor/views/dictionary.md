@@ -12,6 +12,7 @@
 | <a id="term-author"></a>`author` | noun (plural authors) | The person who writes the items of a spec and edits them later. | approved |
 | <a id="term-backstop"></a>`backstop` | noun (plural backstops) | An event that fires by itself at a date, such as a date set for a choice or a review on a schedule, and so ends a chain of events. | approved |
 | <a id="term-base-commit"></a>`base commit` | noun (plural base commits) | The commit that a check compares the spec against, so that it reports only what is new. | approved |
+| <a id="term-binding"></a>`binding` | noun (plural bindings) | The map in the setup from each level of risk to the highest rung that a write at that risk may take. | approved |
 | <a id="term-blob"></a>`blob` | noun (plural blobs) | The object in which git holds the content of one file, named by its hash. | approved |
 | <a id="term-builder"></a>`builder` | noun (plural builders) | Whoever writes the code that a spec asks for, a person or an agent. | approved |
 | <a id="term-canonical-form"></a>`canonical form` | noun (plural canonical forms) | The one layout of a spec file that the tool writes: fields in the order of their type, two spaces for each level and a line break at the end. | approved |

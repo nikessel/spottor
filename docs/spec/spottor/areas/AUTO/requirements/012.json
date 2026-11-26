@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Only the human can say when they are working, so a toggle the human makes opens a period in the log (F46).",
-    "overview": "`spottor active on` opens a **period**, a span in which a human is active, in the spec's `activity.log`; `active off` ends it. Toggling on while active resets the timeout rather than opening a second period. An agent's toggle is refused: it would defeat the check that a human was there. It rests on AUTO-D001.\n\nChecked by tests, since the behaviour depends on files read at run time, where the compiler does not reach.",
+    "overview": "`spottor active on` opens a **period**, a span in which a human is active, in the spec's `activity.log`; `active off` ends it. Toggling on while active resets the timeout rather than opening a second period. An agent's toggle is refused: it would defeat the check that a human was there.",
     "detail": "```json\n{\"period\": {\"human\": \"nikessel\", \"start\": \"2026-11-25T19:30:00Z\",\n            \"state\": {\"open\": {\"renewed\": \"2026-11-25T19:30:00Z\"}}}}\n```\n\n`--at TIME` records a toggle at another time. `active status` shows who is active and which spec is current.",
     "refs": [
       {
@@ -54,6 +54,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

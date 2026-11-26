@@ -1,5 +1,5 @@
 {
-  "title": "The current spec",
+  "title": "Which spec active time belongs to",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -109,6 +109,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "How does spottor know which spec the active time of a human belongs to?",
@@ -139,7 +180,7 @@
   "ruling": "A file in the git directory names the current spec, and a write to another spec is refused or switches it.",
   "chosen": {
     "key": "file",
-    "because": "Active time then belongs to one spec. nikessel decided this on 2026-11-25."
+    "because": "Active time then belongs to one spec."
   },
   "rejected": {
     "none": "Time could not be split between specs."

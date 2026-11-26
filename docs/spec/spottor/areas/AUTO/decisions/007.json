@@ -1,5 +1,5 @@
 {
-  "title": "The rungs",
+  "title": "Which rungs a mode is made of",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -7,13 +7,17 @@
   },
   "context": {
     "summary": "Which steps a **mode** is made of. A mode records how much the agent decided in a write, and every write records one, so these steps are the units in which every later count and comparison of autonomy is made.",
-    "overview": "A **rung** is one step of a ladder of modes. toulmin 0.6.0, the tool spottor replaces, had `facts_only`, `options`, `recommend` and `autonomous`, plus `unknown:WHY` for work whose rung nobody knows. `options` and `recommend` also carried an order, `agent_first` or `human_first`: who speaks first.\n\nTwo findings shape what is wanted:\n- F3: at `facts_only` every idea with an effect is the human's; the agent may clean up the wording and still raises a suspected error. It no longer means word for word.\n- F45: modes are compared over time by what they later cost, which needs categories few and stable enough to count.\n\nIt touches every write (AUTO-D008), the default and ceiling of the setup (AUTO-D010) and the cost report (AUTO-D013).",
+    "overview": "A **rung** is one step of a ladder of modes. toulmin 0.6.0, the tool spottor replaces, had `facts_only`, `options`, `recommend` and `autonomous`, plus `unknown:WHY` for work whose rung nobody knows. `options` and `recommend` also carried an order, `agent_first` or `human_first`: who speaks first.\n\nTwo findings shape what is wanted:\n- F3: at `facts_only` every idea with an effect is the human's; the agent may clean up the wording and still raises a suspected error. It no longer means word for word.\n- F45: modes are compared over time by what they later cost, which needs categories few and stable enough to count.\n\nIt touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018), the default and ceiling of the setup (AUTO-D010) and the cost report (AUTO-D013).",
     "detail": "**Delegation.** At any rung, the human may hand one choice to the agent: \"you decide this one\". That differs from `autonomous`, where the human may never have seen the question. It can be a value of its own, or a fact recorded beside the mode.\n\n**When the human saw it.** An item written at `autonomous` and read by the human the next day differs from one never read. That can be part of the value, or a review recorded elsewhere.\n\n**Where unknown sits.** `unknown` says no rung is known. A ceiling check has to place it: below every ceiling lets any write past by claiming not to know; above every ceiling lets no honest \"not known\" through.\n\n**Counting.** A cost study splits its counts by value. Two orders on two rungs already make six values; every added value or axis divides the same small number of items further.",
     "record": "Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with four options: 0.6.0's values and orders with F3's meaning of `facts_only`; the same with a value for delegation between the top two; two axes in place of a ladder; or fewer values (decided by the human, by the agent, or unknown). Where `options` stops paying off was left to the guide (F25). The facts were F3, F45 and F47.",
     "refs": [
       {
-        "item": "AUTO-D008",
-        "revision": "6ad2844e3939"
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "25a5b1b92ea8"
       },
       {
         "item": "AUTO-D010",
@@ -87,6 +91,47 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "question": "Which rungs should a mode be made of?",
@@ -115,6 +160,18 @@
         }
       ]
     },
+    "fewer": {
+      "summary": "Fewer rungs: decided by the human, decided by the agent, or unknown; how the human was asked is left to the guide.",
+      "gain": "Three values are the easiest to give and to count, and a cost study gets the largest groups.",
+      "cost": "Offering options and recommending one fall together, though the human's part differs; F3's `facts_only` has no place; 0.6.0's records map onto it with loss.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "human | agent | unknown:WHY"
+        }
+      ]
+    },
     "ladder": {
       "summary": "0.6.0's ladder kept, with F3's meaning of `facts_only`: four steps in order, `unknown` with a reason, and an order on the middle two.",
       "gain": "Already learnt over two sessions; few, stable categories suit a cost study; each write names one value that a ceiling compares directly.",
@@ -131,11 +188,12 @@
   "ruling": "The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.",
   "chosen": {
     "key": "ladder",
-    "because": "It carried two sessions without strain, and a study of cost needs few stable rungs. The agent decided this for nikessel, who had delegated the session, with medium confidence."
+    "because": "It carried two sessions without strain, and a study of cost needs few stable rungs."
   },
   "rejected": {
     "axes": "More to learn, and no case yet needs it.",
-    "delegated": "Who asked belongs to the author of the write, not to the rung."
+    "delegated": "Who asked belongs to the author of the write, not to the rung.",
+    "fewer": "It loses how much the human took part, which a comparison of modes is about."
   },
   "lock_in": "costly",
   "grounds": {
