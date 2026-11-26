@@ -5,6 +5,28 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "An author with code that already exists needs to write a spec for it. Most software is not started fresh, and a tool only for fresh projects misses it.",
+    "overview": "An author can anchor an item to content that existed before it (CLI-R018). Linking existing code to a requirement leaves the mode that code was written at alone, since the mode belongs to the code (AUTO-D015). A guided flow for adopting a whole code base is a separate choice (CLI-D014).",
+    "record": "Session 1 (2026-11-23), N27 of the needs draft, from toulmin 0.6.0's need 027 (a spec for code that exists). F1 holds here too: the autonomy setup is the first step for a spec added to an existing code base as well.",
+    "refs": [
+      {
+        "item": "CLI-R018",
+        "revision": "78a34fc92060"
+      },
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "CLI-D014",
+        "revision": "663f6404865b"
+      }
+    ],
+    "as_of": {
+      "revision": "ba635c0d42ef"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +51,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,10 +5,41 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Anyone who uses spottor as an open source tool. It exists so that a need can be graded for users other than the author, whose needs nobody has asked yet.",
+    "overview": "No need serves it yet: the needs were written from the author's answers. Draft SG-MODL-01 planned a link from each need to this group at low confidence, until research or users back it (F34); none was written. A need gains a link once there is something to grade it on.",
+    "record": "Session 2, batch 5, question 2 (2026-11-25): nikessel named two groups, the author's use as a design tool and anyone using spottor as an open source tool, with a grade on each link from a need to a group.",
+    "refs": [
+      {
+        "item": "GROUP-001",
+        "revision": "df221598b2e8"
+      },
+      {
+        "item": "MODEL-R013",
+        "revision": "7d0fa2ae1544"
+      }
+    ],
+    "as_of": {
+      "revision": "0744a3d3e4a7"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted."
+    "summary": "spottor never reaches the network. A result from it can fail or vary for reasons outside the repository, so a check that rests on it cannot be trusted.",
+    "overview": "A builder would add it unasked: \"any content\" invites links to check, pages to fetch, and an update check is a common habit. What spottor reads instead is the files, git, its configuration and the date, which a run is given and tests set. It depends on no network crate.\n\nIncluding it later means checks that can fail for outside reasons. NEED-010 says what would follow: content outside the repository is checked as content.",
+    "record": "Session 1, batch 7, question 1 (2026-11-24): of the agent's four proposed non-goals, nikessel kept only network access, widened to \"nothing that is not deterministic\". Batch 8 the same day narrowed it to \"nothing potentially unreliable\": the clock is an input, and tests set it. Determinism went to a requirement, and the non-goal kept the network, the part a builder could reach for (F33).",
+    "refs": [
+      {
+        "item": "NEED-010",
+        "revision": "bc28f8f24f57"
+      }
+    ],
+    "as_of": {
+      "revision": "dc87b5a626b1"
+    }
   },
   "review": {
     "notes": [
@@ -32,6 +43,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

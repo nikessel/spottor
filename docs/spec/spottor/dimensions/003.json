@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "As git does when it meets a corrupt object, the tool stops and names the file. A malformed spec file, such as one with merge conflict markers, is reported and never loaded in part. A content file that does not parse is reported where an anchor names a part of it; an anchor on a whole file or a directory needs no parse.\n\nThe bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
+    "summary": "The fault of a file not in the form spottor expects, such as a spec file a merge broke. It keeps a check from passing on a misread file (NEED-020).",
+    "overview": "Its degrees are a well-formed file and a malformed file. STORE meets it for spec files and PARSE for content files; the areas that read and write no files are outside it. The bar is git's, as for every dimension (F35).",
+    "detail": "As git does when it meets a corrupt object, spottor stops and names the file. A malformed spec file, such as one with merge conflict markers, is reported and none of it is loaded (STORE-R004). A content file that does not parse is reported where an anchor names a part of it (PARSE-R006); an anchor on a whole file or a directory needs no parse.",
+    "record": "Session 1, batch 10 (2026-11-24), with DIM-001. The agent's option to exclude every core dimension was set aside in that batch because it would contradict NEED-020.",
+    "refs": [
+      {
+        "item": "NEED-020",
+        "revision": "a60fd6d8a04f"
+      },
+      {
+        "item": "STORE-R004",
+        "revision": "209b1e93bc7e"
+      },
+      {
+        "item": "PARSE-R006",
+        "revision": "1d0b6e3f1780"
+      }
+    ],
+    "as_of": {
+      "revision": "8944524c046a"
+    }
   },
   "writes": [
     {
@@ -18,6 +38,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

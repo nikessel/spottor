@@ -1056,15 +1056,25 @@ Raised by nikessel at the check-in of session 2, batch 8: the rule that a requir
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-25 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/very_likely, review 2026-12-25
 - **Signpost:** A user who depends on spottor for a spec where a bug costs users or data.
 - **Verdict:** open
 - **Cited by:** [MODEL-D021](../areas/MODEL.md#model-d021) Low risk for now
 
+**Summary.**
+
+The assumption that spottor's only users are its author, on projects where a bug in spottor costs little. The low risk of the spec rests on it.
+
 **Overview.**
 
-spottor has no code and no release yet. Its author uses it for its own spec and for personal tools.
+An **assumption** is a claim about the world that the spec relies on but cannot prove, with a grade and a signpost: what would show it wrong. With no release and no users, a bug costs its author rework and no one's data. So the spec states a low criticality, and its areas a low risk (MODEL-D021). The risk rises as users come and say what they use spottor for.
+
+**Record.**
+
+Session 2, batch 10, question 2 (2026-11-25): nikessel set the risk of the first two areas to low, against the agent's suggestion of medium. A development tool's risk is relative to its use: high for an aircraft's firmware, low for a personal app or this spec. A database is set by its expected use, since its data must be kept safe, but where spottor is going is not known yet.
+
+- **Refers to:** [MODEL-D021](../areas/MODEL.md#model-d021) Low risk for now
 
 ## Retired
 

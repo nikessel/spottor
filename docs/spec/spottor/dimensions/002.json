@@ -6,7 +6,23 @@
     }
   },
   "context": {
-    "overview": "As git does: a run that writes takes a lock file first, and when another run holds it, refuses at once and names the lock, without waiting. A lock left by a crashed run is reported with how to remove it, as git reports its index lock. A run that only reads takes no lock.\n\nCorner cut: a run that only reads while another writes several files can see some new and some old, and its report can be wrong once. Running it again gives the right report; locking reads would slow every check to guard a rare case.\n\nThe bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
+    "summary": "The load of two runs, of spottor or git, on the same files at once. Agents call tools in parallel, and two writes could take the same id.",
+    "overview": "Its degrees are a lone run and a concurrent run. STORE meets it; the other areas answer it as they answer DIM-001. The bar is git's, as for every dimension (F35).",
+    "detail": "**How STORE meets it**, as git does with its index lock: a run that writes takes a lock file in the git directory first. When another run holds it, the write is refused at once, naming the lock, without waiting (STORE-R002). A lock left by a process that is gone is reported with how to remove it (STORE-R003):\n\n```text\nthe write lock .git/spottor/lock was left by process 4242, which is no longer running; if no spottor run is active, remove it with `rm .git/spottor/lock`\n```\n\n**Corner cut:** a run that only reads takes no lock. While another run writes several files, it can see some files changed and some not, and its report can be wrong once. Running it again gives the right report; locking reads would slow every check to guard a rare case.",
+    "record": "Session 1, batch 10 (2026-11-24), with DIM-001. In the session 2 check-in the same day (F35), nikessel first answered that concurrent runs were out of scope, with only a line in the docs, since a lock leaves stale locks after a crash. The agent gave the facts: agents call tools in parallel, and `new` takes the next free id. nikessel took the answer back the same day, and the lock stayed.",
+    "refs": [
+      {
+        "item": "STORE-R002",
+        "revision": "3556da30113b"
+      },
+      {
+        "item": "STORE-R003",
+        "revision": "b460a7787db6"
+      }
+    ],
+    "as_of": {
+      "revision": "795a66103ce6"
+    }
   },
   "writes": [
     {
@@ -18,6 +34,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

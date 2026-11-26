@@ -5,6 +5,36 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "How developer time, focus and churn can be measured, and what this project's own records show, gathered on 2026-11-25 for F46.",
+    "overview": "It covers tools that measure time (WakaTime, ActivityWatch, RescueTime, Toggl, git-hours), forecasts from statistics, a worked example over three days of this project's transcripts and commits, ways to attribute time to items, and eight design options, unranked. Items marked unverified come from search summaries.\n\nNEED-031 and the decisions on activity draw on it (AUTO-D001, AUTO-D002, AUTO-D013), though no item links to it.",
+    "refs": [
+      {
+        "item": "EV-005",
+        "revision": "80fdededa846",
+        "quote": "Depending on the rule, the same days come out between about 1 and 11 hours."
+      },
+      {
+        "item": "NEED-031",
+        "revision": "b640f8db0c8b"
+      },
+      {
+        "item": "AUTO-D001",
+        "revision": "9db9ad62374d"
+      },
+      {
+        "item": "AUTO-D002",
+        "revision": "f07e9feab404"
+      },
+      {
+        "item": "AUTO-D013",
+        "revision": "0ce38ac68a5c"
+      }
+    ],
+    "as_of": {
+      "revision": "80fdededa846"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -15,6 +45,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

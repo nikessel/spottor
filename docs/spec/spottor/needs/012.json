@@ -6,7 +6,34 @@
     }
   },
   "context": {
-    "overview": "Both halves are one aim: reports match what actually changed. A report that fires when nothing changed gets acknowledged unread, and then a real change slips through.\n\nTwo needs, merged on 2026-11-24.\n\nThis need finds drift through content. The need that brings claims back for review finds it through events in the spec and through time, for what no content can show."
+    "summary": "The author needs spottor to report where an item and its content went apart, and stay quiet elsewhere. Reports on no change get waved through, and real change slips by.",
+    "overview": "**Content** is what an anchor selects: a directory, a file, a range of lines or a named part of a file. **Drift** is what changed in it, or in its item, since the last review. Both halves of the statement are one aim: reports match what changed.\n\nThis need finds drift through content; NEED-010 finds it through events and time. What rests on it includes git's hashes (ANCHOR-D002), finding a moved range again (ANCHOR-D003), drift of Rust in its tokens only (PARSE-D002), and a context that is due when what it explains changes (REVIEW-D022).",
+    "record": "Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, \"report drift\", which nikessel found too vague to act on (F15). In batch 7 (2026-11-24) nikessel wanted N13, \"a report of change can be trusted\", as a need of its own; in batch 8 the same day N13 was merged into this one, on the agent's reason that a false report is this need's problem. F21 and F28 shaped how content is anchored and hashed.",
+    "refs": [
+      {
+        "item": "NEED-010",
+        "revision": "bc28f8f24f57"
+      },
+      {
+        "item": "ANCHOR-D002",
+        "revision": "ace0cda62f70"
+      },
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      },
+      {
+        "item": "REVIEW-D022",
+        "revision": "1ab6c1a4d52e"
+      }
+    ],
+    "as_of": {
+      "revision": "6537d467ba39"
+    }
   },
   "allow": {
     "L005": "@one-aim"
@@ -21,6 +48,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

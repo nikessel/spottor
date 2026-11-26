@@ -5,6 +5,32 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The caller, often an agent with limited context, needs no more output than it can use. A flood crowds out the work, and the line that matters gets lost.",
+    "overview": "Output past a set length goes to a file, and the path is printed (CLI-R004). The configuration sets the level of each diagnostic (CLI-R003). A check against a base commit reports only the errors a change adds (CLI-R008). `show --level` prints a context only to the depth asked for (VIEW-D008).",
+    "record": "F22 (2026-11-23): Claude Code already saves long tool output to a file and gives the path; spottor doing it itself serves other agents and people too. It became N26 of the needs draft. On 2026-11-25 \"it can use\" became \"the caller is able to use\" in the statement, since spottor's language allows no modal word.",
+    "refs": [
+      {
+        "item": "CLI-R004",
+        "revision": "2064f249f739"
+      },
+      {
+        "item": "CLI-R003",
+        "revision": "e517d561d38e"
+      },
+      {
+        "item": "CLI-R008",
+        "revision": "003e31ea5dcc"
+      },
+      {
+        "item": "VIEW-D008",
+        "revision": "dc26d47c5b81"
+      }
+    ],
+    "as_of": {
+      "revision": "0cc9b06f8158"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-24",
@@ -15,6 +41,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

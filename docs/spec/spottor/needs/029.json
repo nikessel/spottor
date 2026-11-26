@@ -5,6 +5,40 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "A person needs to read a spec end to end as documents, not item by item through a tool. Review and understanding need the whole picture in reading order.",
+    "overview": "`spottor render` writes markdown views: an index of each spec (VIEW-R002), a page for each area (VIEW-R001), a trace table (VIEW-R007) and others. The same spec gives the same views (VIEW-R005), and every level of each context is printed (VIEW-R013). What spottor writes beyond markdown is a separate choice (VIEW-D002).",
+    "record": "Session 1 (2026-11-23), N28 of the needs draft, from toulmin 0.6.0's need 022 (read a spec in a browser), reshaped on the agent's suggestion to \"a person reads the whole spec as documents\", which rendered markdown meets. In session 2, batch 10 (2026-11-25), nikessel asked for a viewer to click through the spec; it became a separate local repository, not specced.",
+    "refs": [
+      {
+        "item": "VIEW-R002",
+        "revision": "08528f674645"
+      },
+      {
+        "item": "VIEW-R001",
+        "revision": "98b1c97395e7"
+      },
+      {
+        "item": "VIEW-R007",
+        "revision": "39b642a8ad1e"
+      },
+      {
+        "item": "VIEW-R005",
+        "revision": "7177c2520b67"
+      },
+      {
+        "item": "VIEW-R013",
+        "revision": "b7ee445f9198"
+      },
+      {
+        "item": "VIEW-D002",
+        "revision": "7b5671f5356f"
+      }
+    ],
+    "as_of": {
+      "revision": "b10991ff5705"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +63,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -6,7 +6,35 @@
     }
   },
   "context": {
-    "overview": "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent.\n\nIt rests on the report EV-005 (research-02-time.md)."
+    "summary": "The author needs to know how long work on a spec takes, from a record rather than a guess. Neither the human's nor the agent's estimate is a good answer.",
+    "overview": "A **period** is a time in which a human was active, from a toggle on to a toggle off or a timeout; the **activity log** holds the periods. Working days measure badly, since the human runs several sessions at once. The research found that nothing in reach records reading or thinking (EV-005).\n\nWhat rests on it: the toggle (AUTO-D001), the timeout (AUTO-D002), active time per spec (AUTO-R017), and the cost of each rung later on (AUTO-R010).",
+    "record": "F46, raised by nikessel on 2026-11-25 after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent. nikessel's examples: how long a need takes to settle, how long a requirement takes to build, and whether one should be split. The research (EV-005) was gathered the same day, and the ruling on the toggle followed.",
+    "refs": [
+      {
+        "item": "EV-005",
+        "revision": "80fdededa846",
+        "quote": "Nothing records keyboard or mouse input, which window has focus, or whether a prompt was dictated."
+      },
+      {
+        "item": "AUTO-D001",
+        "revision": "9db9ad62374d"
+      },
+      {
+        "item": "AUTO-D002",
+        "revision": "f07e9feab404"
+      },
+      {
+        "item": "AUTO-R017",
+        "revision": "b29327bf6662"
+      },
+      {
+        "item": "AUTO-R010",
+        "revision": "e4f0571014e6"
+      }
+    ],
+    "as_of": {
+      "revision": "b640f8db0c8b"
+    }
   },
   "review": {
     "notes": [
@@ -35,6 +63,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -6,7 +6,30 @@
     }
   },
   "context": {
-    "overview": "Applies from the first release on crates.io. Before it, the non-goal on compatibility on disk holds."
+    "summary": "An author needs to upgrade spottor without a spec breaking or getting lost unnoticed. Once spottor is released, specs outlive any one version of it.",
+    "overview": "A spec records the version of its format; a binary refuses a format newer than it reads (STORE-R007), and `check --fix` moves an older spec forward (STORE-D003). It applies from the first release on crates.io. Until then the non-goal WONT-001 holds: no compatibility with what an earlier build wrote.",
+    "record": "Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a version pin). F17 reversed 0.6.0's non-goal \"no support for old files\": semantic versioning, format changes marked compatible or breaking, migration. F29 dropped the pin set by hand. Batch 5 (2026-11-24) settled that an older binary refuses a spec in a later format (NEED-024).",
+    "refs": [
+      {
+        "item": "STORE-R007",
+        "revision": "8349cd2f5a30"
+      },
+      {
+        "item": "STORE-D003",
+        "revision": "3c9b78ed21c9"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "NEED-024",
+        "revision": "d6fa3766d6a6"
+      }
+    ],
+    "as_of": {
+      "revision": "6107ae7991c3"
+    }
   },
   "allow": {
     "L005": "@one-aim"
@@ -35,6 +58,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

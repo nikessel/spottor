@@ -5,6 +5,24 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs to set how much the agent decides, in the spec and the code. Otherwise the agent picks its own level, and later work rests on that guess.",
+    "overview": "A **mode** records how much the agent decided in a piece of work, as a **rung** from `facts_only` to `autonomous`. The **setup** holds a default mode, recorded where a write names none (AUTO-R004), and a **ceiling**, the highest rung a write may take; a write above it is refused (AUTO-R005).\n\nThe level changes how the work runs: at `autonomous` the agent can write a whole spec in one go; at `options` it runs question sessions. The level also moves over time, per area, as one turns out critical or secondary (F8).",
+    "record": "F1, raised by nikessel at the start of session 1 (2026-11-23): the agent began this spec at `options:human_first` because the coordinator's brief said so, and nikessel was never asked. It became N2 of the needs draft, from toulmin 0.6.0's need 026 (limit the mode of each requirement), F1 and F8. F6 first said autonomy is tracked, not enforced; on 2026-11-24 nikessel added that spottor refuses a write whose mode the setup does not allow, where it can tell.",
+    "refs": [
+      {
+        "item": "AUTO-R004",
+        "revision": "f50258a5f6ed"
+      },
+      {
+        "item": "AUTO-R005",
+        "revision": "b520a1f3108e"
+      }
+    ],
+    "as_of": {
+      "revision": "3275464c70a9"
+    }
+  },
   "allow": {
     "L005": "@one-aim"
   },
@@ -32,6 +50,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

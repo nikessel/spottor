@@ -5,6 +5,24 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs more care where an error costs more. One level of care everywhere is too much for some parts and too little for others.",
+    "overview": "Risk is relative and nests (F6). A spec has a criticality set by its industry; an area's risk is relative to its spec, and a requirement's to its area. Even the lowest-risk part of avionics weighs more than the highest-risk part of a browser app's styling.\n\nWhat rests on it: risk sets ceilings, and a write is held to the strictest ceiling that reaches it (AUTO-R006). This spec's own risk is low while its author is its only user (MODEL-D021).",
+    "record": "F6, from session 0 (2026-11-23), where nikessel asked that risk be tagged relative to area and spec. It became N4 of the needs draft.",
+    "refs": [
+      {
+        "item": "AUTO-R006",
+        "revision": "03e1f50345d6"
+      },
+      {
+        "item": "MODEL-D021",
+        "revision": "807c99a70332"
+      }
+    ],
+    "as_of": {
+      "revision": "739fd22e885f"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +47,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

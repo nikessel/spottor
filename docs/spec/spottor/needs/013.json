@@ -5,6 +5,20 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs to see the content that no item governs. That is code nobody specified, the plainest form of the oversight that spottor exists to keep.",
+    "overview": "An item **governs** content when it says what the content does or holds, so a change to either is reported against the other. The configuration names the directories a spec governs, and a content file in them that no item governs and no rule excludes is a warning (ANCHOR-R008).",
+    "record": "Session 1 (2026-11-23), N14 of the needs draft, from toulmin 0.6.0's need 016 (show code that no item anchors). The agent's note on the old needs: it \"answers the oversight problem directly\".",
+    "refs": [
+      {
+        "item": "ANCHOR-R008",
+        "revision": "0281648f52d5"
+      }
+    ],
+    "as_of": {
+      "revision": "4b7d8f8e7f51"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +43,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

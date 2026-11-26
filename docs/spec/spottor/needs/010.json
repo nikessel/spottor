@@ -6,7 +6,31 @@
     }
   },
   "context": {
-    "overview": "This need and the need that keeps the spec and its content in step both find drift: that one through content, this one through events and time. Content is checked wherever it can be, since it gives feedback at once.\n\nThe point is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force. Only where no event can, it is a time.\n\nTime is for what neither content nor an event can show: an assumption about agents, a library or how users work, or a decision not taken yet. The repository is part of the world too; what matters is only whether content can show the claim false.\n\nA review date has a cost: a claim that turns false a week after its review stays unseen until the next one. So an author sets each time by how likely the claim is to change and what it costs if it does.\n\nContent outside the repository, such as a web page, could be hashed too, but that needs the network, which is a non-goal. If that ever changes, such content is checked as content."
+    "summary": "The author needs each claim that no content can show false to come back for review. Otherwise an assumption about agents, a library or how users work goes stale unseen.",
+    "overview": "A **claim** is an assumption or a non-goal: a statement about the world that can stop being true. Drift is found two ways. NEED-012 finds it through content, which gives feedback at once, so content is checked wherever it can be. This need covers the rest, through events and time.\n\nThe point of review is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force; a time only where no event can (REVIEW-D005, REVIEW-D003).",
+    "detail": "A review date has a cost: a claim that turns false a week after its review stays unseen until the next one. So an author sets each time by how likely the claim is to change and what it costs if it does. A claim whose falsity would hurt little can wait long.\n\nThe repository is part of the world too; what matters is only whether content can show the claim false. Content outside the repository, such as a web page, could be hashed too, but that needs the network (WONT-002). If that ever changes, such content is checked as content.",
+    "record": "Session 1 (2026-11-23), N10 of the needs draft, from toulmin 0.6.0's need 006 (report a claim due for review), first worded as a claim \"that the world falsifies\". In the session 2 check-in (2026-11-24, F36), nikessel found \"the world\" confusing, since the repository is part of it, and the need was reworded to claims no content can show false. In batch 1, round 2, nikessel asked for events as well as times, from toulmin 0.6.0, which brings an assumption back when a spike concludes. On 2026-11-25 \"can show\" became \"is able to show\" in the statement, since spottor's language allows no modal word.",
+    "refs": [
+      {
+        "item": "NEED-012",
+        "revision": "6537d467ba39"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      },
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      }
+    ],
+    "as_of": {
+      "revision": "bc28f8f24f57"
+    }
   },
   "review": {
     "notes": [
@@ -32,6 +56,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

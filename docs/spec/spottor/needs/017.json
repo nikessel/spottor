@@ -5,6 +5,40 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "A reader needs each statement to have one meaning. A sentence that reads two ways lets the builder and the reviewer agree on different things.",
+    "overview": "The controlled language holds it. A word in no dictionary and no vocabulary is an error (LANG-R001). A requirement has a subject its spec declares (LANG-R004), one act for each response (LANG-R005), no modal word such as \"may\" (LANG-R006), and a limit on length (LANG-R002). An area may define a word again where two parts of a system need two meanings (LANG-D001).",
+    "record": "Session 1 (2026-11-23), N18 of the needs draft, from toulmin 0.6.0's need 008 (one meaning per word), reshaped: the need is that a reader reads each statement one way, and how far the language is checked was left to the session on language. F38 (session 2, 2026-11-24 and 25) gave the hard case: in nikessel's project db2, \"commit\" meant two things in two parts.",
+    "refs": [
+      {
+        "item": "LANG-R001",
+        "revision": "6c6be6409725"
+      },
+      {
+        "item": "LANG-R004",
+        "revision": "5eac3ec52e2a"
+      },
+      {
+        "item": "LANG-R005",
+        "revision": "cc3d02bb5f3e"
+      },
+      {
+        "item": "LANG-R006",
+        "revision": "ac8da3efdd42"
+      },
+      {
+        "item": "LANG-R002",
+        "revision": "d449cce8f625"
+      },
+      {
+        "item": "LANG-D001",
+        "revision": "242bcdfa56ae"
+      }
+    ],
+    "as_of": {
+      "revision": "3cb0deae007c"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +63,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

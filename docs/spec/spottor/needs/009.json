@@ -5,6 +5,20 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs each decision on solid grounds, or a record that it is not. Otherwise a weak basis stays hidden until the decision has locked in.",
+    "overview": "Saying so on the record means one of two things: no more solid basis can be had, or the risk of going on without one is accepted. spottor holds this through REVIEW-R006: an item on weak grounds waits for them to grow more sure, or records why not, and the configuration sets whether it is refused or warned about (F42).",
+    "record": "F24, raised by nikessel on 2026-11-23 while correcting the README's story: the tool helps correct course before decisions lock in. It became N9 of the needs draft. Session 2, batch 7 (2026-11-25), ruled the shape: wait on the rise, or give a reason.",
+    "refs": [
+      {
+        "item": "REVIEW-R006",
+        "revision": "ff30e534bda7"
+      }
+    ],
+    "as_of": {
+      "revision": "51689bdb2463"
+    }
+  },
   "allow": {
     "L005": "@one-aim"
   },
@@ -32,6 +46,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

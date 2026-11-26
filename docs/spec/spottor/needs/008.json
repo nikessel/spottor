@@ -5,6 +5,32 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "A reader needs to see what each item rests on, and how sure the spec is of it. Without that, a guess reads like a fact.",
+    "overview": "An item's **grounds** are the reports, assumptions and decisions it rests on. A **grade** says how sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, a likelihood (MODEL-D011). Only statements about the world carry one (MODEL-D013).\n\nA need's grade sits on its link to each user group, since how sure one can be depends on who the users are (MODEL-D015). A fallen grade brings back what cites it (REVIEW-R002).",
+    "record": "Session 1 (2026-11-23), N8 of the needs draft, from toulmin 0.6.0's need 004 (show the grounds of each item). Session 2, batches 3 to 7 (2026-11-24 and 25), worked out the grades: F34 (evidence of a need comes from users) and F39 (confidence is judged against a stated user base).",
+    "refs": [
+      {
+        "item": "MODEL-D011",
+        "revision": "e6821f559f18"
+      },
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      },
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "REVIEW-R002",
+        "revision": "146c22aeb5fc"
+      }
+    ],
+    "as_of": {
+      "revision": "d4e459284a5e"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +55,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

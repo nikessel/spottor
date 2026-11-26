@@ -5,6 +5,28 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs the spec to show only what is live, while retired items stay readable. A retired item left in view is noise at best, misread at worst.",
+    "overview": "A retired item, deleted or superseded, moves to a file of retired items that spottor still reads (MODEL-R011), with a cause (MODEL-R012). Git keeps the content. Work put off is kept apart from retired work: \"later\" is a state, and a deferral waits on one act of an item (REVIEW-D008).",
+    "record": "F10 (2026-11-23): toulmin 0.6.0 never deleted an item, and withdrawn and superseded items stayed in the main files. nikessel asked for deletion that keeps the id used, retired items out of the main files, and \"retired\" as one concept for all of them. It became N20 of the needs draft.",
+    "refs": [
+      {
+        "item": "MODEL-R011",
+        "revision": "9d1ee4876973"
+      },
+      {
+        "item": "MODEL-R012",
+        "revision": "af8cc5c5c7be"
+      },
+      {
+        "item": "REVIEW-D008",
+        "revision": "5e2c1572294a"
+      }
+    ],
+    "as_of": {
+      "revision": "362943b56330"
+    }
+  },
   "allow": {
     "L005": "@one-aim"
   },
@@ -32,6 +54,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

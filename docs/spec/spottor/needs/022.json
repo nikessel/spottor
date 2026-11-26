@@ -5,6 +5,36 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "An author needs spottor to fit any repository's layout, large ones with several specs included. A tool that wants one spec at the root fits few real repositories.",
+    "overview": "It touches where spottor looks and what it needs:\n- configuration cascades from the current directory up to the top of the repository (STORE-R008);\n- a run uses the spec around it, else the specs below it, else the only one (STORE-D010);\n- a typed path is read from where spottor runs (CLI-D019);\n- a spec is checked with no git at all (CLI-R015), and a command that needs history says so when git is absent (CLI-R016).",
+    "record": "Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (any repository, given only a config). F19 (2026-11-23): 0.6.0 had one `toulmin.toml` at the root; nikessel asked for any directory, several specs, and configuration that cascades as Cargo's does. Finding the spec from anywhere came with the context design (2026-11-26).",
+    "refs": [
+      {
+        "item": "STORE-R008",
+        "revision": "00330a24cefb"
+      },
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      },
+      {
+        "item": "CLI-D019",
+        "revision": "46e705716fbc"
+      },
+      {
+        "item": "CLI-R015",
+        "revision": "81c2f072540d"
+      },
+      {
+        "item": "CLI-R016",
+        "revision": "ba9b5c580943"
+      }
+    ],
+    "as_of": {
+      "revision": "9a7a074d5d5a"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-24",
@@ -15,6 +45,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

@@ -5,6 +5,24 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "nikessel wants to know later what the agent decided, in the spec and the code, and at what rung, to tell whether that paid off or caused rework.",
+    "overview": "A **rung** is one step of the ladder of modes, from `facts_only` to `autonomous`, saying how much the agent decided. This need is why every write records a mode, and why each piece of anchored code records one too (AUTO-D015). F45 builds on it the comparison of rungs by how much of what each wrote changed later (AUTO-R010).",
+    "record": "It came from session 1 (2026-11-23), as N3 of the needs draft, from toulmin 0.6.0's need 026 and F6. F45 (2026-11-25) made the purpose explicit: this project is the first test, with close human oversight in its first sessions and autonomous work after.",
+    "refs": [
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "AUTO-R010",
+        "revision": "e4f0571014e6"
+      }
+    ],
+    "as_of": {
+      "revision": "237da1a90ae1"
+    }
+  },
   "allow": {
     "L005": "@one-aim"
   },
@@ -32,6 +50,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,6 +5,28 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "What standards, literature and tools say on whether a requirement has one parent or several, gathered for session 2.",
+    "overview": "It covers ISO/IEC/IEEE 29148, the INCOSE guides, NASA's handbook, forum practice around DOORS, SysML, Doorstop and others; items marked unverified come from a search summary or memory. The decisions to allow several parents and to hold a reason on each extra one rest on it (MODEL-D006, MODEL-D007).",
+    "refs": [
+      {
+        "item": "MODEL-D006",
+        "revision": "0daee6f0599a"
+      },
+      {
+        "item": "MODEL-D007",
+        "revision": "cd8d0b90049f"
+      },
+      {
+        "item": "EV-004",
+        "revision": "9016730c3b58",
+        "quote": "Record why each multi-parent link exists; report all children with several parents for review (ArgonDigital)."
+      }
+    ],
+    "as_of": {
+      "revision": "9016730c3b58"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-24",
@@ -15,6 +37,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

@@ -5,6 +5,28 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The agent needs to write each item by the spec's rules the first time. A wrong item found later costs a rewrite and a reviewer's time.",
+    "overview": "spottor reaches the agent in two ways. Before a write, through its guides: one for each kind (GUIDE-R002), and the rules at the end of each command's help. At the write, through refusal: a write that adds an error writes nothing and names the errors (CLI-R001), and a dry run shows the diff first (CLI-R002). The guides start with the autonomy setup (F1).",
+    "record": "Session 1 (2026-11-23), N17 of the needs draft, from toulmin 0.6.0's need 007 (show the rules before writing), which the agent suggested widening to the method and the autonomy setup first.",
+    "refs": [
+      {
+        "item": "GUIDE-R002",
+        "revision": "3e7a9ad79fed"
+      },
+      {
+        "item": "CLI-R001",
+        "revision": "55aa99278a05"
+      },
+      {
+        "item": "CLI-R002",
+        "revision": "c1b8a05db212"
+      }
+    ],
+    "as_of": {
+      "revision": "a43d7986195c"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +51,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

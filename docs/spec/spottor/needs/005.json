@@ -5,6 +5,36 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "The author needs to keep knowing what was built and why, as the work goes on. Without it, a later change cannot tell what to reuse and what to rewrite.",
+    "overview": "The more the agent writes, the less the human remembers of it. Three things rest on this need:\n- **check-ins**: the human recalls what was built and why, and the agent gathers the facts but does not give the answers unless the human skips (F5; AUTO-R018, AUTO-R019);\n- **the way to disagree**: the agent raises what it believes is wrong at once, and may let the human find the error, as the configuration sets (F4; GUIDE-R005);\n- **reviews**: a person's review is recorded, and so is when a human last saw an item (REVIEW-D019, REVIEW-D021).",
+    "record": "F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after a substantial amount of work, and higher autonomy warrants more of them. It became N5 of the needs draft. The reviews and the date last seen came with the context design (2026-11-26).",
+    "refs": [
+      {
+        "item": "AUTO-R018",
+        "revision": "1b8629d73aef"
+      },
+      {
+        "item": "AUTO-R019",
+        "revision": "a67f88effa4c"
+      },
+      {
+        "item": "GUIDE-R005",
+        "revision": "c3ca26477066"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "REVIEW-D021",
+        "revision": "dc32628ec8a3"
+      }
+    ],
+    "as_of": {
+      "revision": "2606992683cf"
+    }
+  },
   "allow": {
     "L005": "@one-aim"
   },
@@ -18,6 +48,19 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

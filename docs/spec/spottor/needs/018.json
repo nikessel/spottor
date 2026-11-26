@@ -5,6 +5,28 @@
       "since": "2026-11-24"
     }
   },
+  "context": {
+    "summary": "Whoever cites an item needs its id to keep leading to what it meant. Otherwise an old citation, in the spec, a commit or a document, points elsewhere unnoticed.",
+    "overview": "A **revision** is a hash over the parts of an item that hold its meaning; a **pin** is what a link holds of its target, its revision. A change of meaning is another item under another id, and `amend` only rewords or adds (F18). An id is never given twice (MODEL-R008), and an old id still leads to its item after a move (CLI-R011). When a cited item changes, what cites it comes back for review (REVIEW-R001).",
+    "record": "Session 1 (2026-11-23), N19 of the needs draft, from toulmin 0.6.0's need 002 (an id keeps its meaning). F18 (2026-11-23): 0.6.0 let a statement be rewritten in place, with nothing to stop a change of meaning, and nikessel asked for a command whose name says the purpose stays. F10 added that a deleted id is never reused.",
+    "refs": [
+      {
+        "item": "MODEL-R008",
+        "revision": "88ab5a1df155"
+      },
+      {
+        "item": "CLI-R011",
+        "revision": "c7106c364e47"
+      },
+      {
+        "item": "REVIEW-R001",
+        "revision": "1912b7fb092d"
+      }
+    ],
+    "as_of": {
+      "revision": "aaf6a3b9b770"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -29,6 +51,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
