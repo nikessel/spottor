@@ -313,3 +313,28 @@ nikessel gives one.
 3. The Phase 0 items, their options and the chosen keys (part 3).
 4. The samples (part 4): is AUTO-D009 the right depth and shape?
 5. The process (part 5): pilot on AUTO, you read it, then the rest.
+
+## Answers, round 1 (nikessel, 2026-11-26)
+
+- Principle 1 extends to the developer who *was* there and forgot.
+- Context is always written in full; the amount in absolute terms is the model's judgment (a small
+  item needs little). "The less a human was involved, the more you explain" becomes a rule for
+  *display*, not for writing.
+- Context is split into **levels of detail**. Limits are per level (and per kind, with defaults),
+  not per rung. Configuration allows a minimum and a maximum per level; this repo sets no minimum.
+  Each level's default is relative to the one before (an addition of N words). The first level is
+  a short summary. Names and numbers to be proposed.
+- spottor's commands are run by an agent, which filters by level and decides what to bring up; the
+  guide tells it how. The viewer picks its default depth from one metric: the time since a human
+  last looked at the item. Never counts as the longest possible time.
+- Keeping context current: a change to the code or a rephrased item triggers a re-review of the
+  context (revise, remove what no longer applies).
+- The principles go into the guide.
+- Writing context has its own automation setting, separate from the kind's mode, defaulting to
+  autonomous.
+- Warn or deny on missing context is configurable.
+- Shape includes code (real or pseudo code); anything markdown can hold. Diagrams later.
+- A reference can quote a part of a report (a sentence), read inline.
+- An example configuration lists every option at its default; a test keeps the code's defaults
+  and the example in step, and holds that the example lists every option. A need and a
+  requirement against drift. This repo's own configuration stays as it is (it sets non-defaults).
