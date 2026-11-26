@@ -1,0 +1,115 @@
+{
+  "title": "What spottor does with output too long for its caller",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How spottor answers when a run has more to say than its caller can take in. Most callers are agents, whose context is small and costly to fill, and nikessel asked that the tool not flood its caller (F22, NEED-027); a person, though, wants to see the output.",
+    "overview": "Three callers read spottor's output:\n- a person at a terminal;\n- a program, which parses it;\n- an agent, which reads text but pays for every line in its context.\n\nF22 (nikessel): when output would be too long, the tool writes it to a file and says where, so the agent can search it. Claude Code already saves any tool output over its own limit to a file, which covers one agent, but neither others nor people.\n\nIt touches the line limit in the configuration (CLI-R004), the forms of output (CLI-D020), and which commands the limit applies to, a question still open.",
+    "detail": "**Scenario.** `spottor check` on this spec reported 317 warnings on 2026-11-26, about 1,270 lines. An agent wants the totals and a place to search, not 1,270 lines in its context.\n\n**Hard cases.**\n- A person in a terminal who wants the whole list has to open a file, or raise the limit.\n- A program asking for JSON counts lines too, so a long run sends it a path, not objects.\n\n**Comparable tools.** Claude Code saves a tool's output over its own limit to a file and shows the start of it. toulmin 0.6.0 had no limit on output.",
+    "record": "F22 (nikessel, 2026-11-23) asked for it, noting that Claude Code already does a version of it. Draft SG-CLI-05 (2026-11-25), in the review group of EV-006, set a limit of 200 lines by default.\n\nWriting the context of CLI-D007 on 2026-11-26 showed it answered two questions: whether there is a form for programs, and what happens to long output. It was split, and this is the second.",
+    "refs": [
+      {
+        "item": "CLI-D020",
+        "revision": "8576bac21f67"
+      },
+      {
+        "item": "CLI-R004",
+        "revision": "2064f249f739"
+      },
+      {
+        "item": "NEED-027",
+        "revision": "0cc9b06f8158"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "af6450dc02eb"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Does spottor print long output in full, or write it to a file and print a line that says where?",
+  "options": {
+    "file": {
+      "summary": "Output over a set number of lines, 200 by default, is written to a file, and spottor prints one line with the totals and the path.",
+      "gain": "An agent gets totals and a path to search; the limit is set in the configuration.",
+      "cost": "A caller over the limit must open a file to see anything; a limit to choose.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "0 errors, 317 warnings; 1268 lines of output written to .git/spottor/check-output.txt"
+        }
+      ]
+    },
+    "full": {
+      "summary": "Every line is printed in full, however long, as toulmin 0.6.0 did.",
+      "gain": "Nothing to configure, and no second step; a person sees the whole list at once.",
+      "cost": "A long run fills an agent's context, and costs it the room it needs for the work."
+    }
+  },
+  "ruling": "Long output goes to a file, and spottor prints a line that says where.",
+  "chosen": {
+    "key": "file",
+    "because": "An agent then gets no more than it can use."
+  },
+  "rejected": {
+    "full": "An agent would get more than it can use."
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of CLI-D007; it split CLI-D007 on 2026-11-26."
+  }
+}

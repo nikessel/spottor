@@ -2539,7 +2539,7 @@ It also touches AUTO-R008: an item written above a lowered ceiling is reported, 
 
 Listed by the fidelity review of the build (2026-11-25) under "Decisions no code carries" in `least-confident.md`. No brief was written for it. F8 (2026-11-23) asked that the default and the level of any area be raised or lowered as the project goes on.
 
-- **Refers to:** [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [AUTO-D012](../areas/AUTO.md#auto-d012) What risk changes; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R008](../areas/AUTO.md#auto-r008) A lowered ceiling; [CLI-D003](../areas/CLI.md#cli-d003) About twenty commands
+- **Refers to:** [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [AUTO-D012](../areas/AUTO.md#auto-d012) What risk changes; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R008](../areas/AUTO.md#auto-r008) A lowered ceiling; [CLI-D003](../areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut
 
 - **Option** `hand`: Keep it to a hand edit of `spec.json`, and say so in the guide and in AUTO-D012's context.
   - **Gains:** No command to build or name; the format is plain JSON that a human can read and edit.

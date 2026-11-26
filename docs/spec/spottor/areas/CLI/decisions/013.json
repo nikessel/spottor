@@ -1,12 +1,33 @@
 {
-  "title": "Hooks are documented, not installed",
+  "title": "Whether spottor installs git hooks",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-08."
+    "summary": "Whether spottor writes git hooks into a repository, such as a pre-push hook that runs `spottor check`, or only shows how. A hook is the gate that keeps a broken spec from being pushed, but writing one changes a repository's setup.",
+    "overview": "A **git hook** is a script in `.git/hooks/` that git runs at a step such as a commit, a merge or a push; it belongs to each clone and is not versioned. A CI step runs the same checks on a server.\n\nIds that clash across branches (CLI-D001) are a case git catches only in part: an id that is a file on one side and a line in a shared file on the other gives no conflict. The ruling on that case asked `init` to offer a hook for it.\n\nIt touches `init`, the method guide (GUIDE-R003), and repositories that already manage hooks with a tool such as pre-commit or husky.",
+    "detail": "**Scenario.** A user runs `spottor init` in a repository whose `.git/hooks/pre-push` already runs their tests. Writing spottor's hook replaces it, appends to it, or asks first.\n\n**A gate, in outline:**\n\n```sh\n# .git/hooks/pre-push\nspottor check --deny-warnings\nspottor render --check\nspottor fmt --check\n```\n\n**Hard cases.**\n- A merge made on GitHub runs no local hook, so only CI sees it.\n- Hook managers (pre-commit, husky, lefthook) own `.git/hooks`; a tool that writes there fights them.\n- An agent running `init` cannot answer a prompt the way a person can.\n\n**Comparable tools.** pre-commit and husky install hooks only when asked (`pre-commit install`). Git LFS installs its hooks with `git lfs install`.",
+    "record": "Draft SG-CLI-08 (2026-11-25), in the later group of EV-006. The same day, nikessel's ruling on ids that clash across branches (SG-IDEN-02) brought one hook forward: where git does not catch a clash, `init` asks whether to install a hook that does.",
+    "refs": [
+      {
+        "item": "CLI-D001",
+        "revision": "24a45b273fa5"
+      },
+      {
+        "item": "GUIDE-R003",
+        "revision": "3c0be01d462a"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "put off, with what brings it back."
+      }
+    ],
+    "as_of": {
+      "revision": "5efe62f2e1f3"
+    }
   },
   "writes": [
     {
@@ -34,14 +55,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Does spottor install git hooks, or only show how to write them?",
   "options": {
+    "command": {
+      "summary": "A command that installs the hooks when the user runs it, such as `spottor hooks install`.",
+      "gain": "One step to a gate, at the user's choice, with lines kept in step with spottor.",
+      "cost": "One more command and its tests; it still has to handle existing hooks and hook managers.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor hooks install    # writes pre-push; refuses if one is there"
+        }
+      ]
+    },
     "documented": {
-      "summary": "Documented hooks."
+      "summary": "Install no hook unless the user agrees; the guide shows a pre-push hook and a CI step to copy.",
+      "gain": "No repository's setup changes unasked; it works beside any hook manager; the same lines serve CI.",
+      "cost": "A gate exists only if someone copies it; a user who never reads the guide has none.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide method    # \"Hooks and CI\": a pre-push hook and a CI step"
+        }
+      ]
     },
     "install": {
-      "summary": "Install hooks at init."
+      "summary": "`init` writes the hooks it needs, such as a pre-push hook that runs `check`.",
+      "gain": "Every repository with a spec has a gate from its first day, with nothing to copy.",
+      "cost": "It changes a repository's setup unasked; it may clash with an existing hook or a hook manager; each clone still needs it again.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor init ...    # also writes .git/hooks/pre-push"
+        }
+      ]
     }
   },
   "ruling": "The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI.",
@@ -50,6 +141,7 @@
     "because": "A tool that writes hooks unasked surprises a user."
   },
   "rejected": {
+    "command": "It adds a command for a step the guide already shows, and it can come later if users ask.",
     "install": "It changes the setup of a repository unasked."
   },
   "lock_in": "cheap",

@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Each project sets how strict each check is, so one spottor serves a strict project and a lenient one (F42).",
+    "overview": "`[lints]` takes a code (`R003`), a name (`weak-grounds`) or a group (an area such as `review`, or `strict`, `pedantic`), each set to `allow`, `warn` or `deny`. A code's own entry beats its groups; among groups, the strictest wins. Five codes stay errors whatever the configuration says (S001, S003, M001, M002, C011), and trying to lower one is itself a warning (S004). An unknown key or level is refused. There are no presets.",
+    "as_of": {
+      "revision": "e517d561d38e",
+      "code": "a7b66b0e6372"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -108,6 +116,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

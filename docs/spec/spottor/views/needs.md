@@ -605,7 +605,7 @@ It touches where spottor looks and what it needs:
 
 Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (any repository, given only a config). F19 (2026-11-23): 0.6.0 had one `toulmin.toml` at the root; nikessel asked for any directory, several specs, and configuration that cascades as Cargo's does. Finding the spec from anywhere came with the context design (2026-11-26).
 
-- **Refers to:** [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-D010](areas/STORE.md#store-d010) Which spec a run uses, given where it runs; [CLI-D019](areas/CLI.md#cli-d019) Typed paths are read from where spottor runs; [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git
+- **Refers to:** [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-D010](areas/STORE.md#store-d010) Which spec a run uses, given where it runs; [CLI-D019](areas/CLI.md#cli-d019) Where a path typed on the command line is read from; [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git
 
 ### <a id="need-023"></a>NEED-023 An upgrade never silently breaks a spec
 
@@ -749,7 +749,7 @@ An author can anchor an item to content that existed before it (CLI-R018). Linki
 
 Session 1 (2026-11-23), N27 of the needs draft, from toulmin 0.6.0's need 027 (a spec for code that exists). F1 holds here too: the autonomy setup is the first step for a spec added to an existing code base as well.
 
-- **Refers to:** [CLI-R018](areas/CLI.md#cli-r018) Existing content can be anchored; [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded; [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later
+- **Refers to:** [CLI-R018](areas/CLI.md#cli-r018) Existing content can be anchored; [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded; [CLI-D014](areas/CLI.md#cli-d014) When spottor supports writing a spec for code that already exists
 
 ### <a id="need-029"></a>NEED-029 A person reads the whole spec
 

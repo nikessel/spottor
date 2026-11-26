@@ -47,25 +47,27 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [CLI-D001](areas/CLI.md#cli-d001) Ids that collide across branches | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | active |  |
-| [CLI-D002](areas/CLI.md#cli-d002) A converter moves the spec | A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once. | `converter` | active |  |
-| [CLI-D003](areas/CLI.md#cli-d003) About twenty commands | The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author. | `twenty` | active | nikessel (medium) |
-| [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | Each write is checked before it is written, and one that adds an error writes nothing. | `refuse` | active | nikessel (high/likely) |
-| [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind | Each kind has its own subcommand of new, with only the flags that kind has. | `per-kind` | active | nikessel (high/likely) |
-| [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration | Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group. | `levels` | active | nikessel (medium) |
-| [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents | Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file. | `both` | active | nikessel (medium) |
-| [CLI-D008](areas/CLI.md#cli-d008) Exit codes | A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run. | `three` | active | nikessel (high/likely) |
-| [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend | The command that rewords an item or adds to it, with no change to what it is for, is called amend. | `amend` | active | nikessel (medium) |
-| [CLI-D010](areas/CLI.md#cli-d010) Move and renumber | Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item. | `record` | active | nikessel (high/likely) |
-| [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit | A check against a base commit reports only the errors that are new, matched by their code and their item. | `new` | active | nikessel (medium) |
-| [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking | The tool checks a spec with no git, and asks for git only for history. | `history` | active | nikessel (high/likely) |
-| [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed | The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI. | `documented` | active | nikessel (medium) |
-| [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | A spec for content that exists is written like any other spec, with no flow of its own in the first release. | `later` | active | nikessel (medium) |
-| [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it. | `self-first` | active | nikessel (medium) |
-| [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit. | `one` | active | nikessel (high/likely) |
-| [CLI-D017](areas/CLI.md#cli-d017) One crate | The product is one package with a library and a thin binary, with one module for each area. | `one` | active | nikessel (high/likely) |
+| [CLI-D001](areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | active |  |
+| [CLI-D002](areas/CLI.md#cli-d002) How this spec moves from toulmin 0.6.0 to spottor | A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once. | `converter` | active |  |
+| [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut | The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author. | `twenty` | active | nikessel (medium) |
+| [CLI-D004](areas/CLI.md#cli-d004) What happens to a write that would add an error | Each write is checked before it is written, and one that adds an error writes nothing. | `refuse` | active | nikessel (high/likely) |
+| [CLI-D005](areas/CLI.md#cli-d005) How the command that creates items takes the fields of each kind | Each kind has its own subcommand of new, with only the flags that kind has. | `per-kind` | active | nikessel (high/likely) |
+| [CLI-D006](areas/CLI.md#cli-d006) How the level of each diagnostic is set | Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group. | `levels` | active | nikessel (medium) |
+| [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents (retired) | Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file. | `both` | retired | nikessel (medium) |
+| [CLI-D008](areas/CLI.md#cli-d008) What a command's exit code says | A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run. | `three` | active | nikessel (high/likely) |
+| [CLI-D009](areas/CLI.md#cli-d009) The name of the command that rewords an item | The command that rewords an item or adds to it, with no change to what it is for, is called amend. | `amend` | active | nikessel (medium) |
+| [CLI-D010](areas/CLI.md#cli-d010) What a move does to an item's id | Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item. | `record` | active | nikessel (high/likely) |
+| [CLI-D011](areas/CLI.md#cli-d011) Which errors a check against a base commit reports | A check against a base commit reports only the errors that are new, matched by their code and their item. | `new` | active | nikessel (medium) |
+| [CLI-D012](areas/CLI.md#cli-d012) What spottor needs git for | The tool checks a spec with no git, and asks for git only for history. | `history` | active | nikessel (high/likely) |
+| [CLI-D013](areas/CLI.md#cli-d013) Whether spottor installs git hooks | The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI. | `documented` | active | nikessel (medium) |
+| [CLI-D014](areas/CLI.md#cli-d014) When spottor supports writing a spec for code that already exists | A spec for content that exists is written like any other spec, with no flow of its own in the first release. | `later` | active | nikessel (medium) |
+| [CLI-D015](areas/CLI.md#cli-d015) When spottor takes over its own spec | The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it. | `self-first` | active | nikessel (medium) |
+| [CLI-D016](areas/CLI.md#cli-d016) Which tool gates this spec while it moves to spottor | Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit. | `one` | active | nikessel (high/likely) |
+| [CLI-D017](areas/CLI.md#cli-d017) How spottor's code is split into packages | The product is one package with a library and a thin binary, with one module for each area. | `one` | active | nikessel (high/likely) |
 | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git. | `fixtures` | active | nikessel (high/likely) |
-| [CLI-D019](areas/CLI.md#cli-d019) Typed paths are read from where spottor runs | A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository. | `here` | active |  |
+| [CLI-D019](areas/CLI.md#cli-d019) Where a path typed on the command line is read from | A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository. | `here` | active |  |
+| [CLI-D020](areas/CLI.md#cli-d020) Whether spottor prints JSON for programs as well as text for people | Diagnostics print as rustc prints them, and as JSON lines on request. | `both` | active | nikessel (medium) |
+| [CLI-D021](areas/CLI.md#cli-d021) What spottor does with output too long for its caller | Long output goes to a file, and spottor prints a line that says where. | `file` | active | nikessel (medium) |
 
 ## [GUIDE](areas/GUIDE.md) Guidance
 

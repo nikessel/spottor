@@ -24,14 +24,15 @@
 | [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D003](areas/CLI.md#cli-d003) About twenty commands | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D006](areas/CLI.md#cli-d006) How the level of each diagnostic is set | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D009](areas/CLI.md#cli-d009) The name of the command that rewords an item | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D011](areas/CLI.md#cli-d011) Which errors a check against a base commit reports | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D013](areas/CLI.md#cli-d013) Whether spottor installs git hooks | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D014](areas/CLI.md#cli-d014) When spottor supports writing a spec for code that already exists | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D015](areas/CLI.md#cli-d015) When spottor takes over its own spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [CLI-D020](areas/CLI.md#cli-d020) Whether spottor prints JSON for programs as well as text for people | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of CLI-D007; it split CLI-D007 on 2026-11-26. |
+| [CLI-D021](areas/CLI.md#cli-d021) What spottor does with output too long for its caller | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of CLI-D007; it split CLI-D007 on 2026-11-26. |
 | [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -52,13 +53,13 @@
 | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25). |
 | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D008](areas/CLI.md#cli-d008) Exit codes | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D010](areas/CLI.md#cli-d010) Move and renumber | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [CLI-D017](areas/CLI.md#cli-d017) One crate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D004](areas/CLI.md#cli-d004) What happens to a write that would add an error | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D005](areas/CLI.md#cli-d005) How the command that creates items takes the fields of each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D008](areas/CLI.md#cli-d008) What a command's exit code says | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D010](areas/CLI.md#cli-d010) What a move does to an item's id | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D012](areas/CLI.md#cli-d012) What spottor needs git for | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D016](areas/CLI.md#cli-d016) Which tool gates this spec while it moves to spottor | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [CLI-D017](areas/CLI.md#cli-d017) How spottor's code is split into packages | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -104,22 +105,23 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D003](areas/CLI.md#cli-d003) About twenty commands |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D006](areas/CLI.md#cli-d006) Lint levels in the configuration |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D007](areas/CLI.md#cli-d007) Output for people and for agents |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D008](areas/CLI.md#cli-d008) Exit codes |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D009](areas/CLI.md#cli-d009) The command that rewords is amend |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D010](areas/CLI.md#cli-d010) Move and renumber |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D011](areas/CLI.md#cli-d011) Comparing against a base commit |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D012](areas/CLI.md#cli-d012) git for history, not for checking |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D016](areas/CLI.md#cli-d016) One gate at a time |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D017](areas/CLI.md#cli-d017) One crate |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D004](areas/CLI.md#cli-d004) What happens to a write that would add an error |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D005](areas/CLI.md#cli-d005) How the command that creates items takes the fields of each kind |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D006](areas/CLI.md#cli-d006) How the level of each diagnostic is set |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D008](areas/CLI.md#cli-d008) What a command's exit code says |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D009](areas/CLI.md#cli-d009) The name of the command that rewords an item |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D010](areas/CLI.md#cli-d010) What a move does to an item's id |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D011](areas/CLI.md#cli-d011) Which errors a check against a base commit reports |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D012](areas/CLI.md#cli-d012) What spottor needs git for |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D013](areas/CLI.md#cli-d013) Whether spottor installs git hooks |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D014](areas/CLI.md#cli-d014) When spottor supports writing a spec for code that already exists |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D015](areas/CLI.md#cli-d015) When spottor takes over its own spec |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D016](areas/CLI.md#cli-d016) Which tool gates this spec while it moves to spottor |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D017](areas/CLI.md#cli-d017) How spottor's code is split into packages |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D020](areas/CLI.md#cli-d020) Whether spottor prints JSON for programs as well as text for people |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D021](areas/CLI.md#cli-d021) What spottor does with output too long for its caller |
 | 2027-01-25 | grade comes back | [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems |
 | 2027-01-25 | grade comes back | [EV-002](needs.md#ev-002) Briefing 1b: the subject of a requirement |
 | 2027-01-25 | grade comes back | [EV-003](needs.md#ev-003) Briefing 2: the item model |
@@ -212,6 +214,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [AUTO-Q004](areas/AUTO.md#auto-q004) Which overlapping periods are reported, and on what decision
 - [AUTO-Q005](areas/AUTO.md#auto-q005) Whose active time is totalled
 - [AUTO-Q006](areas/AUTO.md#auto-q006) How the risk binding and the rest of the setup are changed
+- [CLI-Q001](areas/CLI.md#cli-q001) Which commands send output over the line limit to a file
+- [CLI-Q002](areas/CLI.md#cli-q002) What a move does to an old id in other items' prose
+- [CLI-Q003](areas/CLI.md#cli-q003) The exit code when a command refuses, or finds no spec
 - [LANG-Q001](areas/LANG.md#lang-q001) Which kinds of item record the terms they use
 - [LANG-Q002](areas/LANG.md#lang-q002) Which texts of a spec the language check reads
 - [LANG-Q003](areas/LANG.md#lang-q003) How a term of another area made of several words is caught
@@ -237,8 +242,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
-| decision | 0 | 140 | 0 | 7 | 147 |
-| question | 24 | 0 | 0 | 0 | 24 |
+| decision | 0 | 141 | 0 | 8 | 149 |
+| question | 27 | 0 | 0 | 0 | 27 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
@@ -247,7 +252,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 20, decisions: 11)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
-- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
+- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 20)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)

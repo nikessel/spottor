@@ -506,7 +506,7 @@ It touches the layout of a spec (STORE-D005), hand edits and merges (STORE-D008)
 
 Draft SG-STOR-01, in the draft spec of 2026-11-25 (EV-006), put the question to nikessel as one to decide, with the three options and the cost of each. Before the first release no compatibility on disk is owed (WONT-001), so the format could still change without a migration for other users.
 
-- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [STORE-R005](../areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](../areas/STORE.md#store-r006) Canonical form on request; [STORE-D005](../areas/STORE.md#store-d005) Where each item's file sits in a spec; [STORE-D008](../areas/STORE.md#store-d008) Whether spec files may be edited by hand; [CLI-D002](../areas/CLI.md#cli-d002) A converter moves the spec; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [STORE-R005](../areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](../areas/STORE.md#store-r006) Canonical form on request; [STORE-D005](../areas/STORE.md#store-d005) Where each item's file sits in a spec; [STORE-D008](../areas/STORE.md#store-d008) Whether spec files may be edited by hand; [CLI-D002](../areas/CLI.md#cli-d002) How this spec moves from toulmin 0.6.0 to spottor; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** In which format does spottor write each item of a spec?
 
@@ -782,7 +782,7 @@ nikessel ruled in F10 (2026-11-23) that retired items leave the main files for a
 
 On 2026-11-26 the blind brief RV-STORE-D005 (`docs/drafts/review/02-other-decisions.md`) put the question again, with a third layout: a directory for each area, kinds mixed. The brief also noted two loose ends: STORE-R011 says each item is in a file of its own, while retired items share a file; and a misspelled kind directory is never reported.
 
-- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in; [STORE-R011](../areas/STORE.md#store-r011) A file for each item; [CLI-D002](../areas/CLI.md#cli-d002) A converter moves the spec; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in; [STORE-R011](../areas/STORE.md#store-r011) A file for each item; [CLI-D002](../areas/CLI.md#cli-d002) How this spec moves from toulmin 0.6.0 to spottor; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Where in the directory of a spec does the file of each item go?
 
@@ -1214,7 +1214,7 @@ Session 2, batch 11, follow-up 2 (2026-11-25) gave the rule for which specs a ru
 
 The question was put again in the design of context (`docs/drafts/context-writing.md`, part 3, 2026-11-26).
 
-- **Refers to:** [NEED-022](../needs.md#need-022) It fits any repository's layout; [CLI-D019](../areas/CLI.md#cli-d019) Typed paths are read from where spottor runs; [STORE-D004](../areas/STORE.md#store-d004) A run covers the specs below it (retired); [STORE-D009](../areas/STORE.md#store-d009) How the configuration is found and combined; [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to; [STORE-R009](../areas/STORE.md#store-r009) Each spec below the run; [STORE-R015](../areas/STORE.md#store-r015) The spec around the run; [STORE-R016](../areas/STORE.md#store-r016) The only spec
+- **Refers to:** [NEED-022](../needs.md#need-022) It fits any repository's layout; [CLI-D019](../areas/CLI.md#cli-d019) Where a path typed on the command line is read from; [STORE-D004](../areas/STORE.md#store-d004) A run covers the specs below it (retired); [STORE-D009](../areas/STORE.md#store-d009) How the configuration is found and combined; [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to; [STORE-R009](../areas/STORE.md#store-r009) Each spec below the run; [STORE-R015](../areas/STORE.md#store-r015) The spec around the run; [STORE-R016](../areas/STORE.md#store-r016) The only spec
 
 **Question.** Which spec, or specs, does a run use, given the directory where it runs?
 

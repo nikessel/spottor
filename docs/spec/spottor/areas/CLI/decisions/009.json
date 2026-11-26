@@ -1,12 +1,29 @@
 {
-  "title": "The command that rewords is amend",
+  "title": "The name of the command that rewords an item",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-03."
+    "summary": "The name of the command that changes an item's wording, or adds to it, without changing what it is for. A change of meaning gets a new id (F18), so the name should say that the purpose stays; agents and nikessel type it often.",
+    "overview": "toulmin 0.6.0's `edit` rewrote any field in place, the central sentence included, so nothing stopped a change of meaning under the same id. F18 replaced it with a command whose name says the purpose of the item does not change; `rephrase` was the working name, and the final word was left open.\n\nThe command does more than reword: in the draft it also added a rationale or a link, which are additions rather than rewording.\n\nF25 put a name with little design in it among the questions where options come first and are cheap to change.",
+    "detail": "**What each candidate says.**\n- `rephrase`: say the same thing in other words.\n- `reword`: change the words; git uses it for a commit message in an interactive rebase.\n- `amend`: correct or add to a text without replacing it, as `git commit --amend` and an amended law.\n- `revise`: go over a text again and change it, which may reach its substance.\n\n**Scenario.** An agent adds a guard to a non-goal: `spottor NAME WONT-001 --guard \"...\"`. A name that says only \"reword\" reads oddly here; a name that says only \"change\" invites a change of meaning.",
+    "record": "F18 (nikessel, 2026-11-23, on old need 002) decided that `edit` is replaced by a command whose name says the item's purpose does not change, with `rephrase` as the working name and the word left open. Draft SG-IDEN-03 (2026-11-25) listed four candidates, in the review group of EV-006.",
+    "refs": [
+      {
+        "item": "CLI-D005",
+        "revision": "c59ab640fd06"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "Silence lets it stand."
+      }
+    ],
+    "as_of": {
+      "revision": "3e17a207c3cf"
+    }
   },
   "writes": [
     {
@@ -34,14 +51,96 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What is the name of the command that rewords an item or adds to it?",
   "options": {
     "amend": {
-      "summary": "amend."
+      "summary": "`amend`: correct or add to an item without replacing it.",
+      "gain": "Covers both acts, rewording and adding; familiar from `git commit --amend`.",
+      "cost": "It does not say by itself that the purpose stays; an amended law can mean something new.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor amend WONT-001 --guard \"...\""
+        }
+      ]
     },
     "rephrase": {
-      "summary": "rephrase."
+      "summary": "`rephrase`: say the same thing in other words, the working name from F18.",
+      "gain": "Says exactly that the meaning stays, which is the point of F18.",
+      "cost": "It names only rewording, so adding a guard or a reason reads oddly.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor rephrase STORE-R004 --text \"...\""
+        }
+      ]
+    },
+    "revise": {
+      "summary": "`revise`: go over an item again and change it.",
+      "gain": "Covers rewording and adding alike, and is a common word.",
+      "cost": "It suggests a change of substance as readily as of wording, the opposite of what F18 asks the name to say.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor revise STORE-R004 --text \"...\""
+        }
+      ]
+    },
+    "reword": {
+      "summary": "`reword`: change the words of an item.",
+      "gain": "Short and plain; says the text changes and nothing else.",
+      "cost": "Like `rephrase`, it names only rewording; in git it names a narrower act on a commit message.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor reword STORE-R004 --text \"...\""
+        }
+      ]
     }
   },
   "ruling": "The command that rewords an item or adds to it, with no change to what it is for, is called amend.",
@@ -50,7 +149,9 @@
     "because": "It also covers adding a rationale or a link, which is not rewording."
   },
   "rejected": {
-    "rephrase": "It names only a part of what the command does."
+    "rephrase": "It names only a part of what the command does.",
+    "revise": "It reads as a change of what the item says, which the name is meant to rule out.",
+    "reword": "Like the name rephrase, it names only the part of the command that rewords."
   },
   "lock_in": "cheap",
   "grounds": {

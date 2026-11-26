@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "spottor runs from any directory, so a path the user or the shell types must name the file it names from there.",
+    "overview": "`anchor` reads the path of `--impl`, `--enforcer` and `--remove` from the current directory and stores it from the root. `.` and `..` resolve by their text alone, so `--remove` can name content that is gone; a path above the root is refused. `lint:NAME` names a lint in the root `Cargo.toml`, wherever spottor runs. `which FILE` reads its path from the current directory too.",
+    "record": "nikessel asked on 2026-11-26 that paths be handled as Cargo does, wherever spottor is invoked; it was built with the search for the spec around a run (STORE-D010).",
+    "refs": [
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      }
+    ],
+    "as_of": {
+      "revision": "e5e3f75809b3",
+      "code": "ad672c3468b8"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +77,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

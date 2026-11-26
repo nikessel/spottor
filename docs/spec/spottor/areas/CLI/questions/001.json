@@ -1,0 +1,97 @@
+{
+  "title": "Which commands send output over the line limit to a file",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Output over `[output] limit` (200 lines by default) goes to a file, so it does not flood an agent's context (F22). Only `check` and `lint-text` apply the limit, while CLI-R004 says the output of any command. Either the limit covers more commands, or the requirement is narrowed.",
+    "overview": "Over the limit, spottor writes the whole output to `check-output.txt` (or `.jsonl`) in its own directory and prints one line with the totals, the line count and the path.\n\nCommands whose output can grow long, and print in full:\n- `show ID...`: any number of items, each with its links both ways and its context;\n- `--dry-run` on a write: a diff of every file it would change;\n- `which FILE` and `stats` (`stats on-behalf` lists every decision taken for a human);\n- `guide`: `guide method` alone is 154 lines.\n\n`show --level LEVEL` bounds the context of each item shown, not the number of items.\n\n**Suggested:** except-read-whole. It covers what grows with the spec and keeps instructions whole, which an agent has to read in full anyway.\n\n**Why you:** F22 is your rule, and this decides what you get when you run a command yourself.",
+    "detail": "**Scenarios.**\n- An agent runs `spottor show AUTO-R001 ... AUTO-R020` and gets several hundred lines, or previews a move with `--dry-run` that would rewrite 40 files. Does that land in its context, or in a file?\n- A person runs `spottor guide method` in a terminal. Do they get the guide, or a path to it?\n\n**A fact from F22.** Claude Code already saves any tool output over its own limit to a file, so one agent is partly covered either way; other agents and people are not.\n\n**Effort.** Every option but `diagnostics` routes each command's printing through `src/cli/output.rs`, names a file per command, and adds tests. `diagnostics` changes only the statement.",
+    "record": "Found by the fidelity review after the build (2026-11-25): the requirement says any command, and only the diagnostics are limited. The reviewers left it to nikessel as RV-RULE-04 (`docs/drafts/review/03-rulings-a.md`). toulmin 0.6.0 had no limit. Checked against the code on 2026-11-26: the finding holds; since then contexts in levels have made `show` longer, and `show --level` was added.",
+    "refs": [
+      {
+        "item": "CLI-R004",
+        "revision": "2064f249f739"
+      },
+      {
+        "item": "CLI-D021",
+        "revision": "af6450dc02eb"
+      },
+      {
+        "item": "NEED-027",
+        "revision": "0cc9b06f8158"
+      }
+    ],
+    "as_of": {
+      "revision": "af1a34ba1249"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Which commands should write output over the line limit to a file?",
+  "options": {
+    "diagnostics": {
+      "summary": "Diagnostics only (`check`, `lint-text`); other commands print in full, and CLI-R004 is narrowed to diagnostics.",
+      "gain": "Covers the output that grows with the spec without the caller asking; elsewhere the caller's own arguments set the size; no code to change.",
+      "cost": "`show` of many items, `stats` and the diff of a dry run can still flood an agent; F22 spoke of the tool as a whole.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF the diagnostics of a command are longer than the limit of the configuration, THEN spottor SHALL write them to a file."
+        }
+      ]
+    },
+    "every": {
+      "summary": "Every command prints through one writer that applies the limit.",
+      "gain": "One rule and no surprises for an agent; the requirement holds as written.",
+      "cost": "A guide or a help text over the limit becomes a summary and a path, so reading it takes a second step; a person piping `show` into a pager gets a path; each command needs a file name of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide method    # 154 lines of output written to .git/spottor/guide-output.txt"
+        }
+      ]
+    },
+    "except-read-whole": {
+      "summary": "Every command except text meant to be read whole: lists, reports and diffs are limited; `guide` and `--help` are not.",
+      "gain": "Covers what grows with the spec, and keeps instructions whole.",
+      "cost": "Two rules to learn; where the line falls (is `show` of one item text to read whole?) is a judgement each new command repeats; a guide that grows still floods.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF the output of a command other than guide or help is longer than the limit of the configuration, THEN spottor SHALL write it to a file."
+        }
+      ]
+    },
+    "not-terminal": {
+      "summary": "Every command applies the limit when its output goes to a pipe or a file, and prints in full to a terminal.",
+      "gain": "A person at a terminal reads everything; an agent, which reads through a pipe, is covered for every command.",
+      "cost": "A person piping into a pager or a file gets a path; one command acts differently by where its output goes, which tests must fake; an agent given a terminal is not covered.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor show AUTO-R001 ... | cat    # summary and path; the same in a terminal prints in full"
+        }
+      ]
+    }
+  }
+}

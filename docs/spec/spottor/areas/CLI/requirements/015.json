@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A spec in an archive, a container or a plain directory must still be checkable (NEED-022).",
+    "overview": "With no `.git` at or above the directory, a `spottor.toml` marks the root; with neither, the directory itself stands in as the root. spottor's own files (the lock, long output) then live in `.spottor/` at the root instead of `.git/spottor/`. Content is hashed in-process with git's algorithm, so no git is needed to check.",
+    "as_of": {
+      "revision": "81c2f072540d",
+      "code": "f67d3c6ef23e"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

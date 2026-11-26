@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A script must tell a run that could not happen from a check that failed, to report the right fault or to retry.",
+    "overview": "Bad arguments (clap's own exit), a configuration error, a held lock, a failing git, no spec found: each ends with 2. So does a write refused for the errors it would add or for its mode, since every error a command returns goes through one path; whether that is right is the open question on exit codes. The enforcer covers one case only: `init` refused without the autonomy setup.",
+    "as_of": {
+      "revision": "d3f5849c53bb",
+      "code": "5b649376126d"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +64,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

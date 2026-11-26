@@ -90,7 +90,7 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Hooks are documented, not installed; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Code can start before the spec is settled
+- **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Code can start before the spec is settled
 - **Terms:** `spottor`
 - **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (autonomous)

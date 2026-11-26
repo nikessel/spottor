@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An id cited before a move, in a commit, a document or a person's memory, must still lead to the item (NEED-018).",
+    "overview": "`show`, `review`, `defer`, `anchor`, `check --base` and the links of `new` follow tombstones from an old id to the item, through chains of moves. An erased id, or a loop of tombstones, leads to no item and says so. Two gaps: an id inside a point (`--until X:word`, `--next`) is stored as typed, so a wait on an old id never comes back by itself; and `review` and `defer` print the id as typed, not the one they wrote to.",
+    "as_of": {
+      "revision": "c7106c364e47",
+      "code": "05eb49659074"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -114,6 +122,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

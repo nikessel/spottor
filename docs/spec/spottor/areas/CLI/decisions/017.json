@@ -1,12 +1,25 @@
 {
-  "title": "One crate",
+  "title": "How spottor's code is split into packages",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-03."
+    "summary": "Whether spottor's Rust code is one package or a workspace of several crates. It shapes compile times, how the areas may depend on each other, and what a second program, such as a viewer, could reuse.",
+    "overview": "A Rust **package** holds one library and any number of binaries; a **workspace** groups several packages that build together. spottor's spec has ten areas (MODEL, STORE, LANG, REVIEW, ANCHOR, PARSE, AUTO, VIEW, CLI, GUIDE), and each could be a module or a crate.\n\nA spec viewer exists outside spottor, in a repository of its own, and reads spec files directly.",
+    "detail": "**Trade-offs.**\n- Crates make the dependencies between areas explicit and checked by the compiler, and build in parallel; each adds a manifest, a version and a public interface to keep.\n- Modules in a single crate keep internal types private to the crate, can be refactored across areas freely, and build as one unit.\n\n**Comparable tools.** ripgrep and Cargo are workspaces of several crates; many command-line tools of spottor's size are one package with a thin `main.rs`.",
+    "record": "Draft SG-AREA-03 (2026-11-25), in the review group of EV-006, written after the areas were agreed in session 2.",
+    "refs": [
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "Silence lets it stand."
+      }
+    ],
+    "as_of": {
+      "revision": "cade944ef273"
+    }
   },
   "writes": [
     {
@@ -34,14 +47,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Is spottor's code one package, or a workspace of several crates?",
   "options": {
     "one": {
-      "summary": "One package."
+      "summary": "One package: a library with one module per area, and a thin binary for arguments and output.",
+      "gain": "One manifest, free refactoring across areas, one build; the binary stays thin.",
+      "cost": "The compiler does not stop one area reaching into another; a second program must depend on the whole library.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lib.rs (mod model; mod store; ...)   src/main.rs (parse, run, print)"
+        }
+      ]
     },
     "workspace": {
-      "summary": "A workspace of crates."
+      "summary": "A workspace with a crate per area, or per group of areas, and a crate for the binary.",
+      "gain": "Dependencies between areas are explicit and checked; crates build in parallel; a viewer takes only what it needs.",
+      "cost": "A manifest and a public interface per crate; a change across areas touches several crates; more to version.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[workspace]\nmembers = [\"crates/model\", \"crates/store\", \"crates/lang\", \"crates/cli\"]"
+        }
+      ]
     }
   },
   "ruling": "The product is one package with a library and a thin binary, with one module for each area.",

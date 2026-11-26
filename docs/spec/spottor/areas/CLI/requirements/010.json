@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Links inside the spec should name the id an item holds, so a reader and every check see one id per item.",
+    "overview": "A move rewrites every JSON string or key that is exactly the old id, in items, areas and the spec file: citations, parents, the answer to a question, review points, context references. Each item it changes records a `linked` write. An id inside a sentence (a context level, a rationale, a note) is left as written, so the statement's \"each mention\" holds for links only; whether prose should follow is an open question.",
+    "as_of": {
+      "revision": "8a3853b039c4",
+      "code": "d7a7ef08ef3b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

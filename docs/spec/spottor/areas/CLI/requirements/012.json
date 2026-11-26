@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Two branches can give one id to two items; the branch's item gives way, by the rule of CLI-D001.",
+    "overview": "git reports the common case as an add/add conflict, since each item is a file named by its id. `move --collisions` renumbers each item of this branch whose id the main branch (or `--onto REV`) gives to another item: it takes a number neither side has given, its mentions follow, and no tombstone is left, since the old id belongs to the other item. `check` reports any id held twice (MODEL-R008). `init` says that ids are final only on the main branch; it offers no hook.",
+    "refs": [
+      {
+        "item": "MODEL-R008",
+        "revision": "88ab5a1df155"
+      }
+    ],
+    "as_of": {
+      "revision": "6be96b7ed1ff",
+      "code": "9f118e7f5cef"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -88,6 +102,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

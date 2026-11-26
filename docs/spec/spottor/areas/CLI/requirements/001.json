@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A write is checked before it lands, so an error is caught while its author can still fix it, and the refusal lists exactly what the write would add.",
+    "overview": "An error is a diagnostic at the deny level after the configuration's levels (CLI-R003). What a write adds is counted by code and subject: an error already there does not block another write, an error that only moved with a renamed item is not new (F20), and a second error of one code on the same item is. A refused write writes nothing and exits 2; whether it should is open (the question on exit codes).",
+    "refs": [
+      {
+        "item": "CLI-R003",
+        "revision": "e517d561d38e"
+      }
+    ],
+    "as_of": {
+      "revision": "55aa99278a05",
+      "code": "c4d09690d782"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -108,6 +122,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

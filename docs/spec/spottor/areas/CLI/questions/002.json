@@ -1,0 +1,97 @@
+{
+  "title": "What a move does to an old id in other items' prose",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A move rewrites every link field that names the old id, but an id written inside a sentence stays as it was. Contexts in levels, with ids in their text, make such sentences common, so the gap between CLI-R010's \"each mention\" and what spottor does grows.",
+    "overview": "`spottor move ID --to AREA` gives the item a new id and leaves a **tombstone** under the old one, a record that leads to the new id, so the old id still works and is never given again. Fields that are exactly the old id are rewritten: citations, parents, answers, review points, context references. An id inside a sentence is not: a context level, a rationale, a review note, an option's text.\n\nTwo facts shape the choice:\n- An item's **revision** is a hash of what it means: a statement, a ruling with its chosen key, a question. Changing it brings every citer back for review. Context, rationale and option texts are no part of it.\n- On 2026-11-26, 43 of 362 items held an id in their context's text, and no statement or ruling held one. Every item is to get a context with ids in its text.\n\n**Suggested:** outside-meaning. It rewrites where ids are common and the change costs nothing, and reports the rare case where a rewrite would change meaning.\n\n**Why you:** it decides whether a command may change other items' words without asking, a rule about your record.",
+    "detail": "**Scenario.** MOVE-D001's context says \"This decision serves MOVE-R002 and its test.\" Someone runs `spottor move MOVE-R002 --to FILE`. Its references then show FILE-R002, while its text still says MOVE-R002. A reader looks the old id up, and the tombstone leads them on.\n\n**Hard cases.**\n- **On purpose.** A record such as \"was MOVE-R002 until the area split\" means the old id.\n- **Inside meaning.** A statement or ruling naming an id: rewriting it gives a new revision and brings citers back, marked as rephrased if marked as a change of wording only.\n- **History.** Every item rewritten gets a write recorded, with a mode and an author.\n\n**Comparable tools.** toulmin 0.6.0 rewrote whole-word ids in fields and prose alike, and recorded the old ids it took away.\n\n**Effort.** `rewrite` in `src/cli/rename.rs` walks the JSON and matches whole strings. A rewrite of words inside text needs the list of prose fields; reporting needs a new check code.",
+    "record": "Found by the fidelity review after the build (2026-11-25): the decision says the move rewrites each mention, and a run left a decision's context naming the old id, with nothing reported. The reviewers left it to nikessel as RV-RULE-06 (`docs/drafts/review/03-rulings-a.md`), naming the narrowing of the decision as the other way out. Checked against the code on 2026-11-26: the finding holds. Context references came later and are rewritten, since each is a whole string.",
+    "refs": [
+      {
+        "item": "CLI-R010",
+        "revision": "8a3853b039c4"
+      },
+      {
+        "item": "CLI-D010",
+        "revision": "c4c73dd89e9f"
+      },
+      {
+        "item": "CLI-R011",
+        "revision": "c7106c364e47"
+      }
+    ],
+    "as_of": {
+      "revision": "834fc3ef2869"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "When an item gets a new id, what should become of its old id where other items' prose names it?",
+  "options": {
+    "everywhere": {
+      "summary": "Rewrite whole-word ids in all prose too, meaning included, marking each as a change of wording only, as toulmin 0.6.0 did.",
+      "gain": "The spec reads with current ids everywhere.",
+      "cost": "A statement or ruling that names the id gets a new revision, and its citers come back marked as rephrased; a note that meant the old id is changed too; a move writes to every such item.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MOVE-D001 context: \"serves MOVE-R002\"  ->  \"serves FILE-R002\""
+        }
+      ]
+    },
+    "links-only": {
+      "summary": "Rewrite link fields only; prose stays as written, and the tombstone leads a reader on. CLI-R010 is narrowed to links.",
+      "gain": "A move never changes another item's words or revision, and a deliberate mention stays true; no code to change.",
+      "cost": "Prose drifts from the ids, so a reader meets old ids and looks each up; within one context, the references and the text can name different ids.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "WHEN an item gets a new id, spottor SHALL rewrite each link that names its old id."
+        }
+      ]
+    },
+    "outside-meaning": {
+      "summary": "Rewrite whole-word ids in prose that is no part of an item's meaning (context, rationale, option texts, notes); leave statements, rulings and questions, and report an old id left there.",
+      "gain": "Fixes the common case at no cost to revisions or reviews; the rare id in a statement is seen, not changed in silence.",
+      "cost": "Two rules where there was one; a deliberate mention in a context's record is rewritten too; a list of prose fields to keep in step with the format, and a new check.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "moved MOVE-R002 to FILE-R002; 3 links and 2 contexts now name FILE-R002; 1 statement still names MOVE-R002 (warning)"
+        }
+      ]
+    },
+    "report": {
+      "summary": "Leave prose, and report each prose mention of a moved id as a warning, with the new id in its help; the author fixes it or marks it as meant.",
+      "gain": "Nothing changes behind the author's back, and nothing stale goes unseen.",
+      "cost": "A new check, and a way to mark a deliberate mention; every move adds warnings until someone acts.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: MOVE-D001 names MOVE-R002, which moved to FILE-R002 (moved-id-in-prose)"
+        }
+      ]
+    }
+  }
+}

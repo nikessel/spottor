@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A command that reads history should say why it cannot run, rather than fail with an error from git.",
+    "overview": "Two commands need history: `check --base` and `move --collisions`. Outside a git repository each stops with a message naming the command and the directory, and exits 2. `init` looks for the main branch only where git is, and otherwise writes `main`.",
+    "as_of": {
+      "revision": "ba9b5c580943",
+      "code": "bf1a63f97378"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +64,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
