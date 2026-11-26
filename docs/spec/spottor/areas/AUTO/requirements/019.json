@@ -65,6 +65,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.",
@@ -92,6 +107,10 @@
       {
         "selector": "src/auto/activity.rs::since_checkin",
         "hash": "066fd5c17c0a389bca7f56d0d10b392de865350e"
+      },
+      {
+        "selector": "src/auto/config.rs::ActivitySection",
+        "hash": "951cd4bcb2d519d6d0b54b0a454400a0d37394df"
       }
     ],
     "enforcer": [

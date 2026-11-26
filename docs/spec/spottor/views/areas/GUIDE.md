@@ -83,13 +83,13 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print in the method guide the way to disagree that the configuration sets.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D014](../areas/AUTO.md#auto-d014) Disagreement and check-ins
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::disagree_of`, `src/guide/mod.rs::method`
+- **Implemented in:** `src/guide/mod.rs::disagree_of`, `src/guide/mod.rs::method`, `src/guide/mod.rs::GuideSection`
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets`
 - **Code mode:** autonomous
 

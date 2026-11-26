@@ -293,13 +293,13 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D014](../areas/AUTO.md#auto-d014) Disagreement and check-ins
 - **Terms:** `author`, `check-in`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::<TxState>::checked`, `src/auto/activity.rs::since_checkin`
+- **Implemented in:** `src/auto/mod.rs::<TxState>::checked`, `src/auto/activity.rs::since_checkin`, `src/auto/config.rs::ActivitySection`
 - **Enforced in:** test: `tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend`
 - **Code mode:** autonomous
 
