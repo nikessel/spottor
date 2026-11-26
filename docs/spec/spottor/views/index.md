@@ -46,8 +46,8 @@
 | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [VIEW-D003](areas/VIEW.md#view-d003) Whether the rendered views are kept in git | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [VIEW-D006](areas/VIEW.md#view-d006) Which crates spottor may depend on | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. |
 | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25). |
 | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -75,9 +75,9 @@
 | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [VIEW-D004](areas/VIEW.md#view-d004) The views | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D002](areas/VIEW.md#view-d002) In what form a person reads a spec | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D004](areas/VIEW.md#view-d004) Which pages the views are made of | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 
@@ -193,11 +193,11 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D002](areas/VIEW.md#view-d002) Markdown only |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D003](areas/VIEW.md#view-d003) The views are committed |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) The views |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D002](areas/VIEW.md#view-d002) In what form a person reads a spec |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D003](areas/VIEW.md#view-d003) Whether the rendered views are kept in git |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) Which pages the views are made of |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) Which crates spottor may depend on |
 | 2027-02-18 | taken on behalf of nikessel: comes back | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written |
 
 ### Open questions
@@ -225,6 +225,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [STORE-Q004](areas/STORE.md#store-q004) Whether spottor keeps an index of content hashes
 - [STORE-Q005](areas/STORE.md#store-q005) When the migration of a spec's format is built
 - [STORE-Q006](areas/STORE.md#store-q006) How spottor treats configuration it does not know
+- [VIEW-Q001](areas/VIEW.md#view-q001) How an id written inside prose is shown in the views
 
 ## Counts
 
@@ -237,7 +238,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 140 | 0 | 7 | 147 |
-| question | 23 | 0 | 0 | 0 | 23 |
+| question | 24 | 0 | 0 | 0 | 24 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |

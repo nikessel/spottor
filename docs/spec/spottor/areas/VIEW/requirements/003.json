@@ -5,6 +5,21 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Committed views that differ from the spec mislead a reader who has no spottor, so a view out of step is an error (NEED-021).",
+    "overview": "`check` reports V001 `view-out-of-step` for a page that differs from a fresh render, is missing, or names no area of the spec; `render --check` lists them. A write through spottor rewrites the pages it changes in the same transaction. A spec with no `views/` directory keeps no views at all: V002 `views-not-rendered` reports it, at `allow` by default, so committing views is a choice per spec.",
+    "detail": "A hand edit to an item's JSON leaves its page behind until `spottor render` runs; the next `check` catches it. Two branches that changed one area conflict in its page; rendering after the merge resolves it.",
+    "refs": [
+      {
+        "item": "NEED-021",
+        "revision": "1f035765c9a3"
+      }
+    ],
+    "as_of": {
+      "revision": "625a78e899a0",
+      "code": "66076c90532c"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -153,6 +168,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

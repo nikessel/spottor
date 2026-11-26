@@ -1,12 +1,53 @@
 {
-  "title": "Markdown only",
+  "title": "In what form a person reads a spec",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-01."
+    "summary": "How a person reads a spec through spottor: as markdown pages, as HTML pages with a server, or through a viewer kept apart from the tool. toulmin 0.6.0 grew a web server and plugins that took a large part of its scope, so this sets how much of spottor is about reading rather than checking (NEED-029).",
+    "overview": "A **view** is a page spottor writes from the spec's files for a person to read. The files are JSON, one per item, which read poorly end to end.\n\ntoulmin 0.6.0 had three ways to read a spec besides its markdown pages:\n- `html`: static HTML pages;\n- `serve`: a web server for those pages, with passwords for a public domain;\n- **lenses**: TypeScript plugins that render a spec in a way of their own, which needed Node and npm at run time.\n\nBriefing 1 (EV-001) found these to be the main strain of the old tool.\n\nIt touches:\n- NEED-029 (a person reads the whole spec) and NEED-021 (other programs read a spec without spottor);\n- WONT-002 (no network access), since a server listens on a port;\n- which crates spottor may use (VIEW-D006): a server needs an async runtime;\n- whether the pages are committed (VIEW-D003) and what they hold (VIEW-D004).",
+    "detail": "**Scenario.** nikessel reviews 60 decisions the agent took overnight. Wanted: each decision blind first, folding, search, depth by how long ago a human last saw the item, and the date a page was opened as a sign of activity.\n\n- **Markdown** shows on GitHub and in any editor with no tool, but holds no state: it can fold a block with `<details>`, and nothing more interactive. It cannot tell when a page was opened.\n- **HTML with a server** can do all of it, and can record when the human opens a page. It needs a runtime, a port and its own tests, and it is a second product inside the first.\n- **A separate viewer** reads the spec files, whose format is public (NEED-021), so it can use any stack. It can drift from the format unless something holds it to it, and it is either specced as part of the project or left outside the spec.\n\n**Comparable tools.** rustdoc writes static HTML with no server. mdBook turns markdown into a static site. GitHub renders markdown in place, which needs nothing from the tool.",
+    "record": "Session 1, batch 1, question 2 (2026-11-23) listed the browser parts of 0.6.0 (server, lenses, HTML) with three choices: keep them in the tool; move them to a separate crate or tool that reads the files; or drop them, keeping only markdown views. In the review of the old needs the same day, the agent proposed to reshape \"read a spec in a browser\" into \"a person reads the whole spec as documents\" (NEED-029), with a browser left as a later choice, and to drop the needs to serve a spec, add a lens and set a password.\n\nIn the batch 11 follow-up (2026-11-25), nikessel deferred the rendered views (`serve` and the generated pages), noting that opening a view could count as the human's activity, or be refused while the human is not active. It comes back with the views topic, at the latest on 2027-01-25.\n\nThe question was taken up the same night as SG-VIEW-01 in the draft spec (EV-006). A browser viewer written for this project, `/root/spec-viewer`, already read the spec files from outside the tool at the time.",
+    "refs": [
+      {
+        "item": "NEED-029",
+        "revision": "b10991ff5705"
+      },
+      {
+        "item": "NEED-021",
+        "revision": "1f035765c9a3"
+      },
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      },
+      {
+        "item": "VIEW-D003",
+        "revision": "124581169fab"
+      },
+      {
+        "item": "VIEW-D004",
+        "revision": "168b82319a30"
+      },
+      {
+        "item": "VIEW-D006",
+        "revision": "d0a702bed380"
+      },
+      {
+        "item": "EV-001",
+        "revision": "0856ebc1929a",
+        "quote": "The scope grew a web server and TypeScript lenses that need Node and npm at run time and a private git dependency: 51 requirements and 10 of the 17 non-goals."
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "7b5671f5356f"
+    }
   },
   "writes": [
     {
@@ -34,14 +75,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "In what form does spottor show a spec to a person who reads it?",
   "options": {
     "html": {
-      "summary": "Pages and a server as before."
+      "summary": "HTML pages and a web server in the tool, as 0.6.0 had them, possibly without the lenses.",
+      "gain": "Interactive reading: blind first, folding, search, and a record of when a page was opened; one install gives everything.",
+      "cost": "A server, an async runtime and their tests inside the tool; a port to guard; in 0.6.0 this part held about a fifth of the requirements.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor serve --port 8180     # pages at http://localhost:8180"
+        }
+      ]
     },
     "markdown": {
-      "summary": "Markdown only."
+      "summary": "spottor writes markdown pages and nothing else; any viewer in a browser lives outside the tool and its spec.",
+      "gain": "The smallest tool; pages read on GitHub and in any editor; no runtime, port or second language.",
+      "cost": "Nothing interactive in spottor itself: folding is the most markdown gives, and opening a page cannot count as activity.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor render    # writes <spec>/views/*.md"
+        }
+      ]
+    },
+    "separate": {
+      "summary": "A viewer as a separate crate or tool of the project, specced, that reads the spec files.",
+      "gain": "Interactive reading without a server in the checker; the viewer can use any stack and ship on its own schedule.",
+      "cost": "A second product to spec, build and keep in step with the file format; two installs for a reader who wants it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor        # checks, writes, renders markdown\nspottor-view   # reads docs/spec/**, serves pages"
+        }
+      ]
     }
   },
   "ruling": "The tool writes markdown views and nothing else, and a viewer in a browser is outside it.",
@@ -50,7 +161,8 @@
     "because": "The old pages, server and lenses took a fifth of its requirements and needed a second runtime."
   },
   "rejected": {
-    "html": "They cost much and few used them."
+    "html": "They cost much and few used them.",
+    "separate": "A viewer can read the spec files from outside with no spec of its own, so a specified viewer would add a second product."
   },
   "lock_in": "costly",
   "grounds": {

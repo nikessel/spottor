@@ -677,7 +677,7 @@ The targets: a check of 500 items in a repository of 10,000 files within one sec
 
 F12 (2026-11-23): toulmin 0.6.0's README claimed about 150 ms per check, but in nikessel's use it was slow to load its files; speed is a need, not a non-goal. It became N25 of the needs draft, from 0.6.0's need 021 (answer at once). nikessel ruled the targets on 2026-11-25 (SG-VIEW-04), looser than the agent's draft, since the agent is the main user and is used to waiting a little for a call.
 
-- **Refers to:** [VIEW-D001](areas/VIEW.md#view-d001) Speed targets; [STORE-R013](areas/STORE.md#store-r013) A cache by content hash
+- **Refers to:** [VIEW-D001](areas/VIEW.md#view-d001) How fast a check has to be; [STORE-R013](areas/STORE.md#store-r013) A cache by content hash
 
 ### <a id="need-026"></a>NEED-026 It stays fast on a very large repository
 
@@ -725,7 +725,7 @@ Output past a set length goes to a file, and the path is printed (CLI-R004). The
 
 F22 (2026-11-23): Claude Code already saves long tool output to a file and gives the path; spottor doing it itself serves other agents and people too. It became N26 of the needs draft. On 2026-11-25 "it can use" became "the caller is able to use" in the statement, since spottor's language allows no modal word.
 
-- **Refers to:** [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit; [VIEW-D008](areas/VIEW.md#view-d008) spottor shows the depth it is asked for
+- **Refers to:** [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit; [VIEW-D008](areas/VIEW.md#view-d008) How deep a context is shown, and who picks
 
 ### <a id="need-028"></a>NEED-028 Existing content can be specified
 
@@ -773,7 +773,7 @@ A person needs to read a spec end to end as documents, not item by item through 
 
 Session 1 (2026-11-23), N28 of the needs draft, from toulmin 0.6.0's need 022 (read a spec in a browser), reshaped on the agent's suggestion to "a person reads the whole spec as documents", which rendered markdown meets. In session 2, batch 10 (2026-11-25), nikessel asked for a viewer to click through the spec; it became a separate local repository, not specced.
 
-- **Refers to:** [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R007](areas/VIEW.md#view-r007) A trace table; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views; [VIEW-D002](areas/VIEW.md#view-d002) Markdown only
+- **Refers to:** [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R007](areas/VIEW.md#view-r007) A trace table; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views; [VIEW-D002](areas/VIEW.md#view-d002) In what form a person reads a spec
 
 ### <a id="need-030"></a>NEED-030 A run cut short never breaks a spec
 

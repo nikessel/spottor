@@ -5,6 +5,15 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An id alone says nothing to a reader (F32), so a view shows the title beside every id it prints.",
+    "overview": "Every link field (parents, citations, grounds, a context's references) is shown as a link with the item's title, or with what became of the id: retired, moved to another id, erased, or missing. An id written inside prose (a context, a ruling, a reason, a note) is printed as written, without its title, which falls short of the statement; an open question asks how it should be shown. The test passes because its sample spec has no ids in prose.",
+    "detail": "```markdown\n- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote\n- **Rejected:** `dated`. Because: The views would change with the date, against VIEW-D005.\n```",
+    "as_of": {
+      "revision": "1ee1c5ad63e8",
+      "code": "8f52ba24d700"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +84,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

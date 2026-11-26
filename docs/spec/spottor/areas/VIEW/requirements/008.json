@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A check has to be fast enough to run after every write (NEED-025); VIEW-D001 sets one second for a warm check of 500 items.",
+    "overview": "The test measures CPU time, spottor's and that of the git it runs, not the time on a clock: on a shared build machine, other builds pushed a 0.6 s check past the limit. A run that waits on a slow disk is not caught. It takes the best of three warm runs of `check --deny-warnings`, in whatever build the tests run, on 5 groups, 45 needs, 300 requirements and 150 decisions in ten areas. VIEW-D001's ten seconds cold has no requirement.",
+    "refs": [
+      {
+        "item": "VIEW-D001",
+        "revision": "d23ef7406cae"
+      }
+    ],
+    "as_of": {
+      "revision": "316b5f1d504b",
+      "code": "58ca54a3105b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -140,6 +154,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

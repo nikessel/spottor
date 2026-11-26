@@ -1,12 +1,44 @@
 {
-  "title": "The views",
+  "title": "Which pages the views are made of",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-03."
+    "summary": "How the rendered views of a spec are cut into pages, and what each page lists. The cut decides whether a person can read the spec end to end (NEED-029), and how quickly they get from an item to an item it names.",
+    "overview": "A spec holds items of many kinds: needs, non-goals, groups, dimensions and reports for the whole spec, and requirements, decisions, questions, assumptions and spikes in each **area**, a part of the spec with its own code such as `AUTO`. Beside them are the dictionary of terms, and the links between items, read both ways.\n\nViews of a spec have to serve several readings:\n- end to end, area by area (NEED-029);\n- built against planned: which requirement has code and tests (NEED-007);\n- the words a statement may use (NEED-017);\n- what needs attention: items due, decisions taken for a human.\n\nF32 (nikessel): an id alone says nothing to a reader.\n\nIt touches VIEW-D002 (views are markdown), VIEW-D003 (whether they are committed) and the open question on ids written inside prose.",
+    "detail": "**Size.** This spec held about 360 items on 2026-11-26; rendered with every item in full, that is about 9,100 lines of markdown.\n\n**One page.** One file, so search finds everything and each item has one anchor (`#auto-d007`). At thousands of lines it is slow to scroll, and every write changes the same file, so branches conflict there.\n\n**Pages.** A page per area, with the items in full, and pages for the spec-wide parts:\n\n```text\nviews/index.md         counts, what needs attention, the areas\nviews/needs.md         groups, needs, non-goals, dimensions, reports\nviews/decisions.md     every decision in one table\nviews/dictionary.md    the terms\nviews/trace.md         each requirement with its anchors\nviews/areas/AUTO.md    the items of AUTO in full\n```\n\nA link from one page to an item on another is a relative link, such as `../areas/MODEL.md#model-d015`.\n\n**Hard cases.** A retired item, or an id that moved: it needs a place to be shown, or a note of where it went. A long area page grows with its area.\n\n**Comparable tools.** toulmin 0.6.0 wrote 15 pages and one per area, including assumptions, conditions, crates, measurements, refinement and waivers. rustdoc writes a page per item.",
+    "record": "SG-VIEW-03 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to write alone, listed an index (counts, what is due), a page per area with its items in full, the needs, non-goals, decisions and questions, the dictionary, the refinement tree, the trace table, and modes and time once the AUTO area existed. F32 (2026-11-24) came from nikessel being asked about \"N12\".",
+    "refs": [
+      {
+        "item": "NEED-029",
+        "revision": "b10991ff5705"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      },
+      {
+        "item": "NEED-017",
+        "revision": "3cb0deae007c"
+      },
+      {
+        "item": "VIEW-D002",
+        "revision": "7b5671f5356f"
+      },
+      {
+        "item": "VIEW-D003",
+        "revision": "124581169fab"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "168b82319a30"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +87,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does spottor split its views of a spec into pages?",
   "options": {
     "one": {
-      "summary": "One long page."
+      "summary": "One long page holding every item, the dictionary and the trace table.",
+      "gain": "Search finds everything in one place; one file to open, link to and print.",
+      "cost": "Thousands of lines for a spec this size; every write changes the same file, so branches conflict there; no page to read one area alone.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "views/spec.md     # everything, in order"
+        }
+      ]
     },
     "pages": {
-      "summary": "These pages."
+      "summary": "An index, a page per area, and pages for the needs, the decisions, the dictionary and a trace table.",
+      "gain": "Each area reads as one document; a write changes few pages; the index points to what needs attention.",
+      "cost": "A reader follows links across pages; search spans files; a spec-wide item and an area item sit on different pages.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "views/index.md  views/areas/AUTO.md  views/needs.md  views/decisions.md ..."
+        }
+      ]
     }
   },
   "ruling": "The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title.",

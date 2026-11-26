@@ -1,0 +1,106 @@
+{
+  "title": "How an id written inside prose is shown in the views",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "The views show an id in a link field as a link with its item's title, but an id written inside prose as bare text. VIEW-R004 says every id in a view has its title, so the code and the spec disagree, and a reader of the views looks such ids up by hand (F32).",
+    "overview": "Ids appear in two places:\n- **Link fields** (parents, citations, grounds, a context's references): a view writes a link and the title, or what became of the id (retired, moved, erased, missing).\n- **Prose** (the levels of a context, a ruling, a reason, a review note): a view only makes the text safe for markdown. Ids stay bare.\n\nSince contexts gained references (2026-11-26), the guide asks a writer to list each id a context mentions as a reference, and the view prints those with titles under \"Refers to\". On 2026-11-26 the contexts of this spec held 127 ids in prose: 13 named retired items, and 24 named live items missing from the references. Rulings and reasons have no references at all. Nothing checks a prose id: `spottor lint-text --as prose \"It follows NEED-999.\"` reports nothing.\n\n**Suggested:** checked. It meets F32 wherever an id is written, and every prose id in this spec resolves, so the check costs no edits here.\n\n**Why you:** it decides how far the views may differ from the files you wrote, and whether a mention in prose becomes something spottor holds you to.",
+    "detail": "**Scenario.** VIEW-D008 rejects an option \"against VIEW-D005\". The views print that reason with the id bare; the reader has to open VIEW-D005 to learn it is the decision on what output may depend on.\n\n**Hard cases.**\n- **Code spans.** Ids in examples, such as `spottor show AUTO-D007`, are not mentions and are skipped.\n- **Ids inside other names.** The brief name `RV-AUTO-D009` holds a valid id; a scanner that matches whole words still sees `AUTO-D009` in it.\n- **Old ids.** `move` leaves other items' prose as written (a separate open ruling), so a prose id may lead through a tombstone, the record of what became of an id.\n- **Title changes.** A view that prints titles in prose changes when a mentioned item's title does. Every write already renders the pages it changes, so the cost is diff noise, not work.\n\n**Comparable tools.** rustdoc links `[Foo]` in doc prose and warns when it resolves to nothing. GitHub links `#123` and leaves it plain when there is no such issue. toulmin 0.6.0 printed prose as written, but its check reported an id mentioned in a checked text that the spec lacked, as an error.\n\n**Effort.** `linked` needs an id scanner in the view's text code, which already tracks code spans and fences, and a render of this spec. `checked` adds a diagnostic code with a level in `[lints]`. `refs` adds a check over contexts only.",
+    "record": "Found by the fidelity review after the build (2026-11-25, finding 39, low): ids in prose are shown bare in the views. The reviewers left it to nikessel as RV-RULE-09 (`docs/drafts/review/04-rulings-b.md`), since linking them needs a ruling on prose ids that resolve to nothing, or a narrower decision on the views. F32 (nikessel, 2026-11-24): an id alone says nothing to a reader; it was about the agent's messages, and is why the views show titles. Checked against the code on 2026-11-26: the finding holds, and contexts with references now carry most prose ids.",
+    "refs": [
+      {
+        "item": "VIEW-R004",
+        "revision": "1ee1c5ad63e8"
+      },
+      {
+        "item": "VIEW-D004",
+        "revision": "168b82319a30"
+      },
+      {
+        "item": "VIEW-D008",
+        "revision": "dc26d47c5b81"
+      },
+      {
+        "item": "VIEW-D005",
+        "revision": "dd2cbd9972b3"
+      }
+    ],
+    "as_of": {
+      "revision": "240f88d4f4de"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "How should the views show an id that is written inside prose?",
+  "options": {
+    "as-written": {
+      "summary": "Prose is printed as written; only link fields carry links and titles. VIEW-R004 is narrowed to link fields.",
+      "gain": "A view reads exactly as the file; no false links; a page does not change when a mentioned item's title does.",
+      "cost": "A reader of \"against VIEW-D005\" looks it up, against F32; a prose id that names nothing goes unnoticed.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL show each id in a link field of a view with the title of its item."
+        }
+      ]
+    },
+    "checked": {
+      "summary": "As `linked`, and `check` reports a prose id that names no item, as 0.6.0 did, at a level set in the configuration.",
+      "gain": "Every reader gets titles, and no prose id dangles: a typo is caught when it is written.",
+      "cost": "A new diagnostic code; text that looks like an id but is not needs a code span to escape; prose of other specs may need edits before it checks clean.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: VIEW-D008 mentions VIEW-D099, which names no item"
+        },
+        {
+          "level": "detail",
+          "lang": "toml",
+          "text": "[lints]\nprose-id-unknown = \"deny\"   # warn | allow"
+        }
+      ]
+    },
+    "linked": {
+      "summary": "The view finds ids in prose, outside code, and links each one that names an item, with its title; an id that names nothing stays plain.",
+      "gain": "Meets F32 for every reader; an old id leads to the moved item.",
+      "cost": "The view's prose differs from the file, and its sentences grow; a title change renders every page that mentions the item; an id that names nothing passes silently.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "against [VIEW-D005](#view-d005) (What the output of a run may depend on)."
+        }
+      ]
+    },
+    "refs": {
+      "summary": "Prose is printed as written, and `check` reports an id in a context's prose that its references lack, so its title shows under \"Refers to\".",
+      "gain": "The text stays as written, and every id a context mentions gets its title one line down; it holds the guide's own rule.",
+      "cost": "Rulings, reasons and notes have no references, so their ids stay bare; the title is under the text, not beside the id; a new diagnostic.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: MODEL-D022 mentions MODEL-D015 in its context but does not refer to it"
+        }
+      ]
+    }
+  }
+}

@@ -190,11 +190,11 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [VIEW-D001](areas/VIEW.md#view-d001) Speed targets | A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold. | `loose` | active |  |
-| [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | The tool writes markdown views and nothing else, and a viewer in a browser is outside it. | `markdown` | active | nikessel (high/likely) |
-| [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | The views are committed beside the spec, and a check reports a view that is out of step. | `committed` | active | nikessel (medium) |
-| [VIEW-D004](areas/VIEW.md#view-d004) The views | The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title. | `pages` | active | nikessel (high/likely) |
-| [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | The same spec and content give the same views and diagnostics, and the only outside input is the date. | `deterministic` | active | nikessel (high/likely) |
-| [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | The product depends on a short list of crates, with no async runtime, no network crate and no code in another language. | `budget` | active | nikessel (medium) |
-| [VIEW-D007](areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision | A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them. | `follow` | active |  |
-| [VIEW-D008](areas/VIEW.md#view-d008) spottor shows the depth it is asked for | The views print every level, and show prints up to the level asked for, so the reader chooses the depth. | `asked` | active |  |
+| [VIEW-D001](areas/VIEW.md#view-d001) How fast a check has to be | A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold. | `loose` | active |  |
+| [VIEW-D002](areas/VIEW.md#view-d002) In what form a person reads a spec | The tool writes markdown views and nothing else, and a viewer in a browser is outside it. | `markdown` | active | nikessel (high/likely) |
+| [VIEW-D003](areas/VIEW.md#view-d003) Whether the rendered views are kept in git | The views are committed beside the spec, and a check reports a view that is out of step. | `committed` | active | nikessel (medium) |
+| [VIEW-D004](areas/VIEW.md#view-d004) Which pages the views are made of | The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title. | `pages` | active | nikessel (high/likely) |
+| [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on | The same spec and content give the same views and diagnostics, and the only outside input is the date. | `deterministic` | active | nikessel (high/likely) |
+| [VIEW-D006](areas/VIEW.md#view-d006) Which crates spottor may depend on | The product depends on a short list of crates, with no async runtime, no network crate and no code in another language. | `budget` | active | nikessel (medium) |
+| [VIEW-D007](areas/VIEW.md#view-d007) What a decision shows first | A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them. | `follow` | active |  |
+| [VIEW-D008](areas/VIEW.md#view-d008) How deep a context is shown, and who picks | The views print every level, and show prints up to the level asked for, so the reader chooses the depth. | `asked` | active |  |

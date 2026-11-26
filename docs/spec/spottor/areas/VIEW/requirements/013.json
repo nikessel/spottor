@@ -5,6 +5,14 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The committed views are read without spottor, where nobody can ask for more, so they print every level (VIEW-D008).",
+    "overview": "Each item's entry prints its levels in order under their names, then its references with titles and any quotes. Every shape of every option is printed, whatever its level.",
+    "as_of": {
+      "revision": "b7ee445f9198",
+      "code": "c06c5b922241"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +70,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

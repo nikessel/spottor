@@ -6,7 +6,12 @@
     }
   },
   "context": {
-    "overview": "The shapes of its options show up to that level too."
+    "summary": "An agent brings up only the depth a person needs (NEED-027), so `show` takes a level.",
+    "overview": "`show --level LEVEL` prints the context up to that level, and the shapes of options placed at that level or a shallower one; with no level, it prints all. References and their quotes are always printed, since they belong to no level.",
+    "as_of": {
+      "revision": "f394e61fa32d",
+      "code": "ee4793b5d389"
+    }
   },
   "review": {
     "rephrases": [
@@ -80,6 +85,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

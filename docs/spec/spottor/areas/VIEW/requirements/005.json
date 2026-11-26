@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Committed views are checked against a fresh render (VIEW-R003), which only works if the same spec always renders to the same bytes.",
+    "overview": "The views depend on the spec alone: items are listed in id order, and nothing in a page depends on the date, although VIEW-D005 would allow it as an input. The test renders twice through the library and compares the bytes, then renders through the binary and checks the result again with a date five years later.",
+    "refs": [
+      {
+        "item": "VIEW-R003",
+        "revision": "625a78e899a0"
+      },
+      {
+        "item": "VIEW-D005",
+        "revision": "dd2cbd9972b3"
+      }
+    ],
+    "as_of": {
+      "revision": "7177c2520b67",
+      "code": "d453cd04aaf6"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +93,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

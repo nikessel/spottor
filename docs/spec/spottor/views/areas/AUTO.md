@@ -1810,7 +1810,7 @@ Whatever rule applies, writes of context show up in the cost report (AUTO-D013),
 
 It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
 
 **Question.** What mode and ceiling govern a write of context?
 

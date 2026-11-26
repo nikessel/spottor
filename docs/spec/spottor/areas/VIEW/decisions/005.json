@@ -1,12 +1,32 @@
 {
-  "title": "The same input gives the same output",
+  "title": "What the output of a run may depend on",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-05."
+    "summary": "What spottor's views and diagnostics may depend on besides the spec, and how the date enters. Committed views are compared with a fresh render (VIEW-D003), while a review date falls due by the calendar, so the two pull against each other.",
+    "overview": "A **diagnostic** is a finding of `check`, with a code and a level. A run reads the spec, its configuration, the anchored content and git. Other things can leak into its output: the clock, the order in which a directory lists its files, the order of a hash map, the environment.\n\nThe date matters on its own. A **review point** brings an item back for review on a date (REVIEW), so a check's diagnostics change from one day to the next with no change to the files.\n\nIt touches:\n- VIEW-D003: a committed view can be compared with a fresh render only if the same spec gives the same bytes;\n- WONT-002: no network access;\n- tests, which need runs they can repeat;\n- every review point set by date.",
+    "detail": "**Scenario.** A decision's review point is 2027-01-25. `check` passes in CI on 2027-01-24 and warns on 2027-01-25, with no commit in between; with warnings denied, the pipeline fails on a date.\n\n**Hard cases.**\n- A page that says when it was rendered changes on every render, so it is never in step.\n- A repository nobody commits to: if the date came from git, a review point there would never fall due, which is when a claim goes stale unnoticed.\n- Time zones: the same moment is two dates in two places, so a date has to be taken in one zone.\n- Maps and directory listings: their order differs between runs or machines unless sorted.\n\n**Shapes.** A date given on the command line, the only outside input:\n\n```text\nspottor check --date 2026-11-25\n```\n\n**Comparable tools.** Reproducible builds read the time from `SOURCE_DATE_EPOCH` so the same source gives the same bytes.",
+    "record": "Session 1, batch 8, question 1 (2026-11-24) set the non-goal \"nothing that is not deterministic\" against claims that fall due, with three options: the date of the run as an input like the files, read from the clock and settable so a run can be repeated; the date of the last commit; or due claims left out of `check`, in a command of their own. Question 2 asked whether determinism belongs in the non-goal or in a requirement. The same day, nikessel narrowed the non-goal (F33) from \"nothing that is not deterministic\" to \"nothing potentially unreliable\", and it became WONT-002, no network access.\n\nSG-VIEW-05 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to write alone, took up the views and diagnostics.",
+    "refs": [
+      {
+        "item": "VIEW-D003",
+        "revision": "124581169fab"
+      },
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "dd2cbd9972b3"
+    }
   },
   "review": {
     "notes": [
@@ -55,23 +75,100 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What may the views and the diagnostics of a run depend on?",
   "options": {
     "deterministic": {
-      "summary": "Output that depends on nothing else."
+      "summary": "The same spec and content give the same views and diagnostics, byte for byte; the only outside input is the date, read from the clock or given with `--date`.",
+      "gain": "A committed view can be compared byte for byte; any run can be repeated by giving its date; review points still fall due.",
+      "cost": "Every source of order has to be sorted; diagnostics change from one day to the next without a commit, so CI can fail on a date.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "output = f(spec, content, configuration, date)"
+        }
+      ]
     },
     "free": {
-      "summary": "Output in any order."
+      "summary": "No promise: output may follow directory order, map order or the time of the run.",
+      "gain": "Nothing to sort or pass through; a page may say when it was rendered.",
+      "cost": "A committed view changes with no change to the spec, so no check can hold views in step; a run cannot be repeated to find a bug."
+    },
+    "git-date": {
+      "summary": "The date is that of the last commit, so output depends on the repository alone.",
+      "gain": "The same commit gives the same output anywhere, at any time, with no flag.",
+      "cost": "In a repository nobody commits to, no review point ever falls due; the date jumps with each commit.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "date = git log -1 --format=%cs"
+        }
+      ]
+    },
+    "no-date": {
+      "summary": "`check` reads no date at all; items that fall due are listed by a command of their own.",
+      "gain": "`check` depends on the files alone, so CI never fails on a date.",
+      "cost": "Due items drop out of the one command everyone runs, so only those who ask see them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor check     # files only\nspottor due       # what the calendar brings back"
+        }
+      ]
     }
   },
   "ruling": "The same spec and content give the same views and diagnostics, and the only outside input is the date.",
   "chosen": {
     "key": "deterministic",
-    "because": "A committed view is then only changed by a change to the spec."
+    "because": "A committed view is then only changed by a change to the spec, and the date is an input like the files, which tests set."
   },
   "rejected": {
-    "free": "Views would change with no change to the spec."
+    "free": "Views would change with no change to the spec.",
+    "git-date": "A claim would never fall due in a repository where nobody makes a commit, which is when it goes stale unseen.",
+    "no-date": "It hides items that are due from the one command that everyone runs."
   },
   "lock_in": "cheap",
   "grounds": {
