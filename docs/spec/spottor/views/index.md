@@ -16,6 +16,7 @@
 | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | nikessel | medium, review 2027-02-18 | nikessel let the agent decide; the guide asks each requirement for a reason of its own, which a shared reason meets only in part. |
 | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -191,6 +192,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D004](areas/VIEW.md#view-d004) The views |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget |
+| 2027-02-18 | taken on behalf of nikessel: comes back | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written |
 
 ### Open questions
 
@@ -212,8 +214,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 171 | 0 | 2 | 173 |
-| decision | 0 | 136 | 0 | 4 | 140 |
+| requirement | 0 | 174 | 0 | 2 | 176 |
+| decision | 0 | 137 | 0 | 4 | 141 |
 | question | 8 | 0 | 0 | 0 | 8 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
@@ -221,7 +223,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 ## Areas
 
-- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 17, decisions: 10)
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 20, decisions: 11)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 6)

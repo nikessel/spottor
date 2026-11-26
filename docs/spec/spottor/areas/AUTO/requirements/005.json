@@ -20,7 +20,7 @@
       },
       {
         "item": "AUTO-R006",
-        "revision": "1cc3474d68f4"
+        "revision": "03e1f50345d6"
       },
       {
         "item": "NEED-002",
@@ -28,9 +28,17 @@
       }
     ],
     "as_of": {
-      "revision": "a1c3ee0217a4",
+      "revision": "b520a1f3108e",
       "code": "a5da9999333b"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "a1c3ee0217a4",
+        "to": "b520a1f3108e"
+      }
+    ]
   },
   "writes": [
     {
@@ -149,6 +157,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.",
@@ -163,7 +197,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

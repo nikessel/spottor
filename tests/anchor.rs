@@ -11,8 +11,9 @@ use spottor::anchor::resolve::split_lines;
 use spottor::anchor::{resolver, selector::Target};
 use spottor::diag::{Code, Level};
 use spottor::model::history::Mode;
-use spottor::model::kinds::{Enforcer, EnforcerClass};
+use spottor::model::kinds::{Enforcer, EnforcerClass, Item};
 use spottor::model::point::{Act, Deferral, Point};
+use spottor::model::setup::ReasonKey;
 use spottor::store::Config;
 use support::{GUIDE, LIB, Lab, codes, git, text};
 
@@ -489,6 +490,96 @@ fn a_weaker_enforcer_without_a_reason_is_an_error() {
         codes(&lab.with(&[Code::EnforcerWithoutReason])),
         vec![Code::EnforcerWithoutReason]
     );
+}
+
+#[test]
+fn a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds() {
+    let mut lab = lab_with_content();
+    let mut fx_req = lab.requirement();
+    fx_req.enforcers = vec![Enforcer::Test {
+        why_not_stronger: "@runs".into(),
+    }];
+    let mut fx = lab.fx.loaded().spec;
+    fx.requirements.insert(lab.req.clone(), fx_req);
+    lab.fx.spec = fx;
+    lab.fx.save();
+    // The spec holds no reason `runs`, so the enforcer gives none.
+    let found = lab.with(&[Code::EnforcerWithoutReason]);
+    assert_eq!(codes(&found), vec![Code::EnforcerWithoutReason]);
+    assert!(found[0].message.contains("`@runs`"), "{}", found[0].message);
+    let mut fx = lab.fx.loaded().spec;
+    fx.file.reasons.insert(
+        ReasonKey("runs".into()),
+        "It shows only when it runs.".into(),
+    );
+    lab.fx.spec = fx;
+    lab.fx.save();
+    assert!(lab.with(&[Code::EnforcerWithoutReason]).is_empty());
+}
+
+#[test]
+fn amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names() {
+    let mut lab = lab_with_content();
+    let mut fx_req = lab.requirement();
+    fx_req.enforcers = vec![Enforcer::Test {
+        why_not_stronger: "It shows only when it runs.".into(),
+    }];
+    let mut fx = lab.fx.loaded().spec;
+    fx.requirements.insert(lab.req.clone(), fx_req);
+    lab.fx.spec = fx;
+    lab.fx.save();
+    let id = lab.req.to_string();
+    let before = lab.requirement().revision();
+    // A key the spec does not hold leaves the enforcer without a reason: the write is refused.
+    let o = lab.run(&["amend", &id, "--why", "test:@runs"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("--shared"), "{}", text(&o));
+    // A class the requirement does not list, construction, and a bare --shared are refused too.
+    for args in [
+        &["--why", "inspection:A person reads it."][..],
+        &["--why", "construction:@runs"],
+        &["--why", "test:Written out.", "--shared", "It shows."],
+    ] {
+        let mut all = vec!["amend", id.as_str()];
+        all.extend_from_slice(args);
+        let o = lab.run(&all);
+        assert_eq!(o.status.code(), Some(2), "{args:?}: {}", text(&o));
+    }
+    lab.ok(&[
+        "amend",
+        &id,
+        "--why",
+        "test:@runs",
+        "--shared",
+        "It shows only when it runs.",
+        "--wording-only",
+    ]);
+    let loaded = lab.fx.loaded().spec;
+    assert_eq!(
+        loaded
+            .file
+            .reasons
+            .get(&ReasonKey("runs".into()))
+            .map(String::as_str),
+        Some("It shows only when it runs.")
+    );
+    let req = lab.requirement();
+    assert!(
+        matches!(&req.enforcers[..], [Enforcer::Test { why_not_stronger }] if why_not_stronger == "@runs")
+    );
+    assert_ne!(req.revision(), before);
+    assert!(lab.with(&[Code::EnforcerWithoutReason]).is_empty());
+    // The shared reason is written once; another text for the same key is refused.
+    let o = lab.run(&["amend", &id, "--why", "test:@runs", "--shared", "Other."]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    lab.ok(&[
+        "amend",
+        &id,
+        "--why",
+        "test:@runs",
+        "--shared",
+        "It shows only when it runs.",
+    ]);
 }
 
 #[test]

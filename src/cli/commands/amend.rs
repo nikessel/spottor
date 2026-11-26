@@ -5,7 +5,9 @@ use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
+use crate::model::kinds::{Enforcer, EnforcerClass};
 use crate::model::revision::Revision;
+use crate::model::setup::Reason;
 use crate::write::{ChangeError, Touch};
 
 /// Arguments of `amend`.
@@ -25,9 +27,17 @@ pub struct AmendArgs {
     /// A guard to add to a non-goal.
     #[arg(long, group = "change")]
     pub guard: Vec<crate::model::text::NonEmptyText>,
+    /// A new reason why no stronger class can enforce a requirement, for a class it lists:
+    /// `CLASS:REASON`, the reason a sentence or `@key`, naming a shared reason of the spec.
+    #[arg(long, group = "change", value_name = "CLASS:REASON")]
+    pub why: Option<String>,
+    /// With `--why CLASS:@key`: the text of the shared reason `key`, added to the spec when it
+    /// holds none of that key.
+    #[arg(long, requires = "why", value_name = "TEXT")]
+    pub shared: Option<String>,
     /// Mark the new wording as a change of wording only: items citing this one come back for
     /// review marked as rephrased.
-    #[arg(long, requires = "text")]
+    #[arg(long)]
     pub wording_only: bool,
 }
 
@@ -66,13 +76,105 @@ fn amend(spec: &mut Spec, a: &AmendArgs) -> Result<Done, ChangeError> {
             .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
         ng.guards.extend(a.guard.iter().cloned());
     }
+    let mut touched = vec![Touch::Item(id.clone(), WriteAct::Amended)];
+    if let Some(why) = &a.why
+        && reword_reason(spec, id, why, a.shared.as_deref())?
+    {
+        touched.push(Touch::Setup(WriteAct::Setup));
+    }
     if a.wording_only {
+        if a.text.is_none() && a.why.is_none() {
+            return Err(refuse(
+                "--wording-only marks a new wording: give it with --text or --why".to_owned(),
+            ));
+        }
         mark_rephrase(spec, id, before)?;
     }
     Ok(Done {
-        touched: vec![Touch::Item(id.clone(), WriteAct::Amended)],
+        touched,
         said: format!("amended {id}"),
     })
+}
+
+/// Reword the reason of each enforcer of class `CLASS` that requirement `id` lists, from `why`
+/// (`CLASS:REASON`); with `shared`, add the shared reason the new reason names. Whether the spec's
+/// setup changed.
+fn reword_reason(
+    spec: &mut Spec,
+    id: &ItemId,
+    why: &str,
+    shared: Option<&str>,
+) -> Result<bool, ChangeError> {
+    let ItemId::Requirement(r) = id else {
+        return Err(refuse(format!(
+            "{id} is a {}; only a requirement has enforcers",
+            id.kind()
+        )));
+    };
+    let (class, reason) = why.split_once(':').ok_or_else(|| {
+        refuse(format!(
+            "`{why}` is not CLASS:REASON, as `test:@runtime-files` or `test:A sentence.`"
+        ))
+    })?;
+    let class = EnforcerClass::parse(class.trim()).ok_or_else(|| {
+        refuse(format!(
+            "`{class}` is no enforcer class; give analysis, test or inspection"
+        ))
+    })?;
+    if class == EnforcerClass::Construction {
+        return Err(refuse(
+            "construction is the strongest class, so it gives no reason".to_owned(),
+        ));
+    }
+    let reason = reason.trim();
+    if reason.is_empty() {
+        return Err(refuse(format!("give the reason after `{class}:`")));
+    }
+    let mut setup = false;
+    match (Reason::read(reason), shared) {
+        (Reason::Shared(key), Some(text)) => {
+            if text.trim().is_empty() {
+                return Err(refuse(format!(
+                    "give the text of `@{}` with --shared",
+                    key.0
+                )));
+            }
+            match spec.file.reasons.get(&key) {
+                Some(held) if held == text => {}
+                Some(_) => {
+                    return Err(refuse(format!(
+                        "the spec holds another text for `@{}`; leave out --shared to use it",
+                        key.0
+                    )));
+                }
+                None => {
+                    spec.file.reasons.insert(key, text.to_owned());
+                    setup = true;
+                }
+            }
+        }
+        (Reason::Text(_), Some(_)) => {
+            return Err(refuse(
+                "--shared gives the text of a shared reason; name it as `CLASS:@key`".to_owned(),
+            ));
+        }
+        (_, None) => {}
+    }
+    let req = spec
+        .requirements
+        .get_mut(r)
+        .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+    let mut found = false;
+    for e in req.enforcers.iter_mut().filter(|e| e.class() == class) {
+        *e = Enforcer::of(class, reason.to_owned());
+        found = true;
+    }
+    if !found {
+        return Err(refuse(format!(
+            "{id} lists no {class} enforcer; add one with `spottor anchor {id} --enforcer {class}:SELECTOR --why REASON`"
+        )));
+    }
+    Ok(setup)
 }
 
 /// Record on the item that the change from revision `before` to its revision now was wording only.

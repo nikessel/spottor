@@ -16,13 +16,21 @@
       },
       {
         "item": "CLI-R018",
-        "revision": "bfb25ede37a2"
+        "revision": "78a34fc92060"
       }
     ],
     "as_of": {
-      "revision": "e27f58d20d80",
+      "revision": "83d6f088ced4",
       "code": "a64f594bf554"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "e27f58d20d80",
+        "to": "83d6f088ced4"
+      }
+    ]
   },
   "writes": [
     {
@@ -110,6 +118,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an anchor names code that already has a record, spottor SHALL keep the mode of that record unless the write declares another.",
@@ -124,7 +158,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

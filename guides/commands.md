@@ -21,8 +21,11 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Amend to reword or add to an item; the change of meaning shows in its revision, and the items
   that cite it come back for review.
 - A rewording that changes the meaning is a new decision or a new requirement, not an amendment.
-- Give `--wording-only` with `--text` when the meaning stays: the citing items still come back, marked
-  as rephrased, so their review is short.
+- Give `--wording-only` with `--text` or `--why` when the meaning stays: the citing items still come
+  back, marked as rephrased, so their review is short.
+- `--why CLASS:REASON` rewords why no stronger class can enforce a requirement. A reason many
+  requirements share is written once: `--why test:@key --shared TEXT` adds it to the spec as `key`,
+  and other requirements name it with `--why test:@key`.
 
 ## context
 

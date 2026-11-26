@@ -15,15 +15,21 @@
       },
       {
         "item": "AUTO-R022",
-        "revision": "5c4980f0e3cf"
+        "revision": "0c8faacfd0b2"
       }
     ],
     "as_of": {
-      "revision": "64be324ee091",
+      "revision": "fe5d8c2c1761",
       "code": "09ebcc05855c"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "64be324ee091",
+        "to": "fe5d8c2c1761"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -122,6 +128,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF an item was written above a ceiling that was lowered later, THEN spottor SHALL report it for review.",
@@ -136,7 +168,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

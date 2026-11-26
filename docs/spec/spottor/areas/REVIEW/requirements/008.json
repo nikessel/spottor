@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "review": {
+    "rephrases": [
+      {
+        "from": "6646e6c1a48e",
+        "to": "5ad58d72a6c8"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -96,6 +104,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE an act of an item is deferred, spottor SHALL hold back the warnings about that act.",
@@ -110,7 +131,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

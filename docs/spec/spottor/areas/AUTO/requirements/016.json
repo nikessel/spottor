@@ -15,15 +15,21 @@
       },
       {
         "item": "AUTO-R017",
-        "revision": "6cf4ca35c804"
+        "revision": "b29327bf6662"
       }
     ],
     "as_of": {
-      "revision": "8b02a0d6aef2",
+      "revision": "1c0ac563a80f",
       "code": "d89bfe14ffdf"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "8b02a0d6aef2",
+        "to": "1c0ac563a80f"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -109,6 +115,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write names a spec other than the current spec, THEN spottor SHALL refuse it where the configuration says so.",
@@ -123,7 +155,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

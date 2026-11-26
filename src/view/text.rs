@@ -142,16 +142,6 @@ pub fn event(e: &Event, label: Label<'_>) -> String {
     }
 }
 
-/// An enforcer with its reason.
-pub fn enforcer(e: &Enforcer) -> String {
-    match e {
-        Enforcer::Construction => "construction".to_owned(),
-        Enforcer::Analysis { why_not_stronger } => format!("analysis ({why_not_stronger})"),
-        Enforcer::Test { why_not_stronger } => format!("test ({why_not_stronger})"),
-        Enforcer::Inspection { why_not_stronger } => format!("inspection ({why_not_stronger})"),
-    }
-}
-
 /// The class of an enforcer, in a word.
 pub fn enforcer_class(e: &Enforcer) -> &'static str {
     match e {

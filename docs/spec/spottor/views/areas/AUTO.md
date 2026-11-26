@@ -23,8 +23,8 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 > spottor SHALL record the mode in each write.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -63,7 +63,7 @@ The acts are `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -96,7 +96,7 @@ The **author** is a person, named by `--author` or else by git's `user.name`, or
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -185,7 +185,7 @@ This spec's setup has a ceiling of `autonomous` and no risk binding, so no write
 > spottor SHALL hold each write to the strictest ceiling that reaches it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -221,7 +221,7 @@ With this, a requirement of risk `high` in an area of risk `low` gets the ceilin
 > spottor SHALL refuse the first item of a spec until its setup holds a default mode.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -273,7 +273,7 @@ It leaves out code records: a code mode above a lowered ceiling is refused only 
 > spottor SHALL list the decisions that an agent took for a human, the least sure first.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -306,7 +306,7 @@ AUTO-D012 low for nikessel, area risk low: Risk is nested
 > spottor SHALL total the items of each mode with the share that changed later.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -479,7 +479,7 @@ The **current spec** is named in `.git/spottor/current-spec`, local to each clon
 > spottor SHALL total the active time of each spec from the activity log.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -507,7 +507,7 @@ The statement says "of each spec", while the code and its test give each human's
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -539,7 +539,7 @@ A check-in leaves a trail, so its time and author go into the activity log, and 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -567,7 +567,7 @@ Only `autonomous` is above `recommend`; an `unknown` mode does not count. The co
 > spottor SHALL record the code mode of each anchored piece of code once, however many requirements anchor it.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -600,7 +600,7 @@ A record named by no requirement is an error (C012), and so is a requirement tha
 > WHEN an anchor names code that already has a record, spottor SHALL keep the mode of that record unless the write declares another.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -629,7 +629,7 @@ From a bug met on 2026-11-26 (commit ea89c8c): anchoring code without a code mod
 > IF the code mode of a piece of code is above the ceiling of a requirement that anchors it, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -656,7 +656,7 @@ It is checked at the anchoring write only: a ceiling lowered later is not checke
 > spottor SHALL count the anchored code of each mode in the totals of modes.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -681,7 +681,7 @@ The `code` column of `spottor stats modes` counts the records of `code.json` by 
 > spottor SHALL take the default mode of a write of context from the entry for context in the setup.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -715,7 +715,7 @@ The default is the area's entry for context, else the spec's, else `autonomous`.
 > IF a write of context records a mode above the ceiling for context, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -866,7 +866,7 @@ nikessel raised F46 on 2026-11-25, after asking how long the spec would take: ti
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `timeout`
@@ -950,7 +950,7 @@ F46 (2026-11-25) called tracking best effort: people forget, and then get a wors
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `activity log`, `period`, `spec`
@@ -1043,7 +1043,7 @@ F46 (2026-11-25) asked for the log to be in git, but designed so that it does no
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1104,7 +1104,7 @@ F46 (2026-11-25) asked that tracking be configurable, off or on, and called it b
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `current spec`, `git`, `spec`
@@ -1247,7 +1247,7 @@ Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with thr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rung`
@@ -1337,7 +1337,7 @@ Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with fou
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `kind`, `rung`, `setup`, `spec`
@@ -1418,7 +1418,7 @@ F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `grade`
@@ -1488,7 +1488,7 @@ F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `criticality`, `spec`
@@ -1577,7 +1577,7 @@ F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the typ
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `amend`, `rung`
@@ -1660,7 +1660,7 @@ F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `code`, `mode`
@@ -1779,7 +1779,7 @@ On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec to
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `ceiling`, `context`, `kind`, `setup`
 
@@ -2020,7 +2020,7 @@ Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with thr
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 

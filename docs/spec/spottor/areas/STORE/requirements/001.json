@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "review": {
+    "rephrases": [
+      {
+        "from": "db05aaa258ae",
+        "to": "f32af8e9cec8"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -44,6 +52,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL write each spec file through a temporary file that it renames over the old one.",
@@ -58,7 +79,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

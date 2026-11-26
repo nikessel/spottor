@@ -21,7 +21,7 @@
       },
       {
         "item": "AUTO-R006",
-        "revision": "1cc3474d68f4"
+        "revision": "03e1f50345d6"
       },
       {
         "item": "MODEL-D021",
@@ -135,6 +135,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

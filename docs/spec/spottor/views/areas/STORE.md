@@ -24,7 +24,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
@@ -39,7 +39,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
@@ -54,7 +54,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
@@ -69,7 +69,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
@@ -84,7 +84,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -99,7 +99,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -113,8 +113,8 @@ How a spec is held in files, read, written, locked and configured.
 > IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
@@ -128,8 +128,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL read each key of its configuration from the nearest configuration file that sets it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -143,8 +143,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL check each spec inside the directory where it runs.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -158,8 +158,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL keep its write lock in the git directory.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -173,8 +173,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL hold each item in a file of its own.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -189,7 +189,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
@@ -204,7 +204,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -218,8 +218,8 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
@@ -233,8 +233,8 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -248,8 +248,8 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN no spec is at or below the directory where spottor runs, and the repository holds one spec, spottor SHALL use that spec.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout

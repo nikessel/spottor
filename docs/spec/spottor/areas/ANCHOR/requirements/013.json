@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "review": {
+    "rephrases": [
+      {
+        "from": "005b8dddd16a",
+        "to": "32d029a35d7f"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -96,6 +104,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL report the share of built requirements among the active requirements.",
@@ -110,7 +131,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -19,13 +19,21 @@
       },
       {
         "item": "AUTO-R002",
-        "revision": "99cf211bc309"
+        "revision": "32b47b4e0918"
       }
     ],
     "as_of": {
-      "revision": "932424526009",
+      "revision": "3304057ab6f0",
       "code": "fc691f4042b0"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "932424526009",
+        "to": "3304057ab6f0"
+      }
+    ]
   },
   "writes": [
     {
@@ -131,6 +139,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an agent writes for a human, spottor SHALL record that human in the write.",
@@ -145,7 +179,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

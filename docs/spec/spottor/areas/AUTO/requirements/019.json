@@ -16,7 +16,7 @@
       },
       {
         "item": "AUTO-R018",
-        "revision": "55f8b93b9abd"
+        "revision": "1b8629d73aef"
       },
       {
         "item": "NEED-005",
@@ -24,11 +24,17 @@
       }
     ],
     "as_of": {
-      "revision": "bd6ba3a98cbc",
+      "revision": "a67f88effa4c",
       "code": "1f733e7b6172"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "bd6ba3a98cbc",
+        "to": "a67f88effa4c"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -153,6 +159,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.",
@@ -167,7 +199,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -6,6 +6,12 @@
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "7ddd7c1fdf12",
+        "to": "ac8da3efdd42"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -106,6 +112,19 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a statement holds a modal word, THEN spottor SHALL report an error.",
@@ -120,7 +139,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

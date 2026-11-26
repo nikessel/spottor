@@ -117,7 +117,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -132,7 +132,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -146,7 +146,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -175,8 +175,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > WHEN an item retires, spottor SHALL move it to the file of retired items of its kind.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -206,7 +206,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -221,7 +221,7 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-006](../needs.md#need-006) Decisions come before the content that carries them out
@@ -234,8 +234,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 > IF a non-goal names no guard, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-011](../needs.md#need-011) A builder adds nothing unwanted
@@ -267,8 +267,8 @@ A context holds levels, references, reviews and what it explains.
 > spottor SHALL keep the revision of an item when only its context changes.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -301,8 +301,8 @@ The question and the options come first, then the choice and the rejected option
 > IF an item lacks a part of the context that its kind needs, THEN spottor SHALL report a diagnostic at the configured level.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -316,8 +316,8 @@ The question and the options come first, then the choice and the rejected option
 > IF a level of a context holds more words than its configured maximum, or fewer than its minimum, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -331,8 +331,8 @@ The question and the options come first, then the choice and the rejected option
 > spottor SHALL leave code blocks out of the word count of a level.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -350,8 +350,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 > IF a reference names an item that does not exist, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -365,8 +365,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 > IF a quote no longer appears in the report it names, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -380,8 +380,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 > spottor SHALL write the context of an item on command.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -395,8 +395,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 > spottor SHALL write the options of an item on command.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -414,8 +414,8 @@ Decisions and questions hold options.
 > IF an option of a decision is neither chosen nor rejected, THEN spottor SHALL report a diagnostic.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it

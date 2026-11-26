@@ -130,7 +130,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -145,7 +145,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -160,7 +160,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -175,7 +175,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -205,7 +205,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -219,8 +219,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN an author reviews an item, spottor SHALL record the current revision of each item that it cites.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -235,7 +235,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -250,7 +250,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -265,7 +265,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -280,7 +280,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -294,8 +294,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN a review is recorded, spottor SHALL add an entry for it to the context of the item.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -313,8 +313,8 @@ The entry holds the person, the date, the outcome (agreed or changed) and a note
 > IF an agent records a review for a person it does not act for, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -328,8 +328,8 @@ The entry holds the person, the date, the outcome (agreed or changed) and a note
 > spottor SHALL show, for each item, when a human last saw it.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -347,8 +347,8 @@ Never, when no human has.
 > spottor SHALL show whether an agent changed an item at autonomous after a human last saw it.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -362,8 +362,8 @@ Never, when no human has.
 > WHEN an item is rephrased, its anchored code changes, or an item its context references changes, spottor SHALL report its context as due.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -377,8 +377,8 @@ Never, when no human has.
 > WHEN a context is written or marked reviewed, spottor SHALL record what it now explains.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step

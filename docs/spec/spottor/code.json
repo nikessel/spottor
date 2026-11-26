@@ -1,10 +1,10 @@
 {
   "docs/format.md": {
-    "hash": "457dd5db5d3202435054ea09bb232c9976c37854",
+    "hash": "7fd24a482a7ffbf4d1c22af315e7c09d0a763a7c",
     "mode": "autonomous"
   },
   "guides/": {
-    "hash": "9532c9215cf21e5e9a98b96a3011080ac1aa00e3",
+    "hash": "96146d400fbea0da7d36d0654116c6057a747872",
     "mode": "autonomous"
   },
   "guides/context.md": {
@@ -20,7 +20,7 @@
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
-    "hash": "6f91c96159be0d7d68cd7893b4e794b71f0a83fe",
+    "hash": "289fa7a5b32bfcc1554e4bf78f6f95d0fc5cfdcc",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::check_anchor": {
@@ -32,7 +32,7 @@
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::reasons": {
-    "hash": "6659e29b94ebc7b7f691f89a654cbd59c0fed594",
+    "hash": "616b9ba86457bbbd6e1e532805fd05868c8f6d48",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::records": {
@@ -320,7 +320,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/amend.rs::amend": {
-    "hash": "5d45b6941508585fa3789cda461175705f168073",
+    "hash": "49a70bef4e0166e4953e019c9f27f08e6fb67e45",
     "mode": "autonomous"
   },
   "src/cli/commands/amend.rs::main_text": {
@@ -329,6 +329,10 @@
   },
   "src/cli/commands/amend.rs::mark_rephrase": {
     "hash": "e3fc022e3f42f86a3f7d40f99dd74b050e67e951",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/amend.rs::reword_reason": {
+    "hash": "1c437651a9a0fc909b6f4cefc24f403530083d67",
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::check_enforcer": {
@@ -1431,6 +1435,10 @@
     "hash": "0af96df87b7154755f1fac1b53108520396c84af",
     "mode": "autonomous"
   },
+  "src/view/pages.rs::requirement": {
+    "hash": "294db87985788df719c83df47d067904e01a2dbc",
+    "mode": "autonomous"
+  },
   "src/view/pages.rs::trace": {
     "hash": "cb3c0c38382deae3898cd82b57ab9894acb1b09e",
     "mode": "autonomous"
@@ -1555,8 +1563,16 @@
     "hash": "381fa9109e860a3ac2454dc4cb4a0e0f7b881ad7",
     "mode": "autonomous"
   },
+  "tests/anchor.rs::a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds": {
+    "hash": "5034b990ff9762245eb2ae5ca65ebe6d00723fae",
+    "mode": "autonomous"
+  },
   "tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error": {
     "hash": "2d5799795212b60326fd316812162598f0ae2452",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names": {
+    "hash": "c7979590f18e5922b9bcce2a501376f4f011279b",
     "mode": "autonomous"
   },
   "tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning": {
@@ -2461,6 +2477,10 @@
   },
   "tests/view.rs::a_write_keeps_the_views_in_step": {
     "hash": "5335b1b915fccd50f0eca891d9695876426087f4",
+    "mode": "autonomous"
+  },
+  "tests/view.rs::an_enforcer_naming_a_shared_reason_shows_its_text": {
+    "hash": "2f2de4e86299de21e837aa3ba45c6a907ecc9026",
     "mode": "autonomous"
   },
   "tests/view.rs::an_old_id_leads_to_the_item_it_moved_to": {

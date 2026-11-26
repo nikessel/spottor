@@ -194,13 +194,19 @@ impl Serialize for Reason {
     }
 }
 
+impl Reason {
+    /// Read a reason as written: `@key` names a shared reason, anything else is the text itself.
+    pub fn read(s: &str) -> Reason {
+        match s.strip_prefix('@') {
+            Some(k) => Reason::Shared(ReasonKey(k.to_owned())),
+            None => Reason::Text(s.to_owned()),
+        }
+    }
+}
+
 impl<'de> Deserialize<'de> for Reason {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let s = String::deserialize(d)?;
-        Ok(match s.strip_prefix('@') {
-            Some(k) => Reason::Shared(ReasonKey(k.to_owned())),
-            None => Reason::Text(s),
-        })
+        Ok(Reason::read(&String::deserialize(d)?))
     }
 }
 
@@ -401,6 +407,17 @@ pub struct SpecFile {
     /// Writes to the setup.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub writes: Vec<WriteRecord>,
+}
+
+impl SpecFile {
+    /// The text of a reason: as written, or the shared reason its key names; `None` when the spec
+    /// holds no shared reason of that key.
+    pub fn reason_text<'a>(&'a self, r: &'a Reason) -> Option<&'a str> {
+        match r {
+            Reason::Text(t) => Some(t),
+            Reason::Shared(k) => self.reasons.get(k).map(String::as_str),
+        }
+    }
 }
 
 /// `areas/CODE/area.json`.

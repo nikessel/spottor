@@ -21,11 +21,11 @@
       },
       {
         "item": "AUTO-R020",
-        "revision": "747b293181fb"
+        "revision": "58c5425b6a68"
       },
       {
         "item": "AUTO-R023",
-        "revision": "8cf226dcaf72"
+        "revision": "3badc73a8e9b"
       }
     ],
     "as_of": {
@@ -36,6 +36,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

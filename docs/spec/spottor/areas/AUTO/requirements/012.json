@@ -20,9 +20,17 @@
       }
     ],
     "as_of": {
-      "revision": "1c2e1de83457",
+      "revision": "d38e2863272b",
       "code": "47ca0e5aa5d6"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "1c2e1de83457",
+        "to": "d38e2863272b"
+      }
+    ]
   },
   "writes": [
     {
@@ -89,6 +97,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a human toggles activity on, spottor SHALL start a period in the activity log.",
@@ -103,7 +137,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

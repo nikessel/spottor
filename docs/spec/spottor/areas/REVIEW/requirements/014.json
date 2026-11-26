@@ -6,6 +6,12 @@
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "54e19acd8fab",
+        "to": "7c538c82d0e0"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -91,6 +97,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a cited item changed only in its wording, THEN spottor SHALL mark its due citations as rephrased.",
@@ -105,7 +124,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

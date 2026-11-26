@@ -15,13 +15,21 @@
       },
       {
         "item": "AUTO-R024",
-        "revision": "8b6d07acb2ea"
+        "revision": "8c997a256baf"
       }
     ],
     "as_of": {
-      "revision": "8ad35e9df8b0",
+      "revision": "1ee662e53dd7",
       "code": "c62679c0cf3e"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "8ad35e9df8b0",
+        "to": "1ee662e53dd7"
+      }
+    ]
   },
   "writes": [
     {
@@ -94,6 +102,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write of context records a mode above the ceiling for context, THEN spottor SHALL refuse the write.",
@@ -108,7 +142,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -15,13 +15,21 @@
       },
       {
         "item": "AUTO-R016",
-        "revision": "8b02a0d6aef2"
+        "revision": "1c0ac563a80f"
       }
     ],
     "as_of": {
-      "revision": "d55126b8bbc0",
+      "revision": "f6e2b1ed3ca1",
       "code": "2adde6d972aa"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "d55126b8bbc0",
+        "to": "f6e2b1ed3ca1"
+      }
+    ]
   },
   "writes": [
     {
@@ -114,6 +122,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHILE no human is active, spottor SHALL refuse a write at a mode other than autonomous where the configuration enforces activity.",
@@ -128,7 +162,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

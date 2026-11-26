@@ -23,11 +23,17 @@
       }
     ],
     "as_of": {
-      "revision": "6cf4ca35c804",
+      "revision": "b29327bf6662",
       "code": "04a826db0abb"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "6cf4ca35c804",
+        "to": "b29327bf6662"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -128,6 +134,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL total the active time of each spec from the activity log.",
@@ -142,7 +174,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

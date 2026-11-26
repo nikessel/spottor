@@ -12,9 +12,12 @@ use fixtures::{Fixture, code, n, today};
 use spottor::model::dictionary::{Term, TermKind, TermStatus};
 use spottor::model::history::Mode;
 use spottor::model::id::{AreaId, ItemId};
-use spottor::model::kinds::{CodeRecord, ContentHash, EnforcerAnchor, EnforcerClass, Selector};
+use spottor::model::kinds::{
+    CodeRecord, ContentHash, Enforcer, EnforcerAnchor, EnforcerClass, Selector,
+};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::{ParentId, TermName};
+use spottor::model::setup::ReasonKey;
 use spottor::model::spec::{Fate, Tombstone};
 use spottor::view::Views;
 
@@ -196,6 +199,24 @@ fn the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area() {
     assert!(
         dict.contains("`anchor` | noun | A pointer from an item to content."),
         "{dict}"
+    );
+}
+
+#[test]
+fn an_enforcer_naming_a_shared_reason_shows_its_text() {
+    let mut f = sample();
+    let id = AreaId::new(code("CORE"), n(1));
+    f.spec.file.reasons.insert(
+        ReasonKey("runs".into()),
+        "It shows only when it runs.".into(),
+    );
+    f.spec.requirements.get_mut(&id).unwrap().enforcers = vec![Enforcer::Test {
+        why_not_stronger: "@runs".into(),
+    }];
+    let page = view(&f, "views/areas/CORE.md");
+    assert!(
+        page.contains("**Enforced by:** test (It shows only when it runs.)"),
+        "{page}"
     );
 }
 

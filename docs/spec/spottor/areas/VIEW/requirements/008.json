@@ -6,6 +6,12 @@
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "14e03a5b1a82",
+        "to": "316b5f1d504b"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -130,6 +136,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a warm check runs on a spec of five hundred items, spottor SHALL finish within one second.",
@@ -144,7 +163,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

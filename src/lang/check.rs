@@ -69,12 +69,17 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
         ItemRef::Report(_) => {}
         ItemRef::Requirement(r) => {
             out.push(("statement", TextKind::Requirement, &r.statement));
+            // A shared reason (`@key`) is linted once, where `spec.json` holds its text.
             out.extend(r.enforcers.iter().filter_map(|e| match e {
                 Enforcer::Construction => None,
                 Enforcer::Analysis { why_not_stronger }
                 | Enforcer::Test { why_not_stronger }
                 | Enforcer::Inspection { why_not_stronger } => {
-                    Some(("enforcers", TextKind::Prose, why_not_stronger.as_str()))
+                    (!why_not_stronger.starts_with('@')).then_some((
+                        "enforcers",
+                        TextKind::Prose,
+                        why_not_stronger.as_str(),
+                    ))
                 }
             }));
         }

@@ -24,9 +24,17 @@
       }
     ],
     "as_of": {
-      "revision": "1cc3474d68f4",
+      "revision": "03e1f50345d6",
       "code": "b210d429366d"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "1cc3474d68f4",
+        "to": "03e1f50345d6"
+      }
+    ]
   },
   "writes": [
     {
@@ -134,6 +142,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each write to the strictest ceiling that reaches it.",
@@ -148,7 +182,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -12,7 +12,7 @@
     "refs": [
       {
         "item": "AUTO-R014",
-        "revision": "9c48b0904369"
+        "revision": "2af766f01897"
       },
       {
         "item": "AUTO-D003",
@@ -31,6 +31,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "AUTO-R006",
-        "revision": "1cc3474d68f4"
+        "revision": "03e1f50345d6"
       },
       {
         "item": "AUTO-D012",
@@ -25,7 +25,7 @@
       },
       {
         "item": "AUTO-R008",
-        "revision": "64be324ee091"
+        "revision": "fe5d8c2c1761"
       },
       {
         "item": "CLI-D003",
@@ -40,6 +40,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

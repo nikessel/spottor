@@ -20,9 +20,17 @@
       }
     ],
     "as_of": {
-      "revision": "719c8e5de94a",
+      "revision": "88936229f9ff",
       "code": "81e184cbdbba"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "719c8e5de94a",
+        "to": "88936229f9ff"
+      }
+    ]
   },
   "writes": [
     {
@@ -132,6 +140,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL list the decisions that an agent took for a human, the least sure first.",
@@ -146,7 +180,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -14,6 +14,7 @@ use crate::model::id::{ItemId, RequirementId};
 use crate::model::kinds::{ContentHash, EnforcerClass, Requirement, Role, Selector};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::point::Act;
+use crate::model::setup::Reason;
 use crate::parse::{ParseFailure, PartKind};
 use crate::store::layout::CODE_JSON;
 
@@ -25,7 +26,7 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             continue;
         }
         let subject = Subject::Item(ItemId::Requirement(id.clone()));
-        reasons(req, &subject, &mut out);
+        reasons(spec, req, &subject, &mut out);
         if matches!(req.core.status, Lifecycle::Active { .. })
             && req.anchors.is_empty()
             && !build_deferred(spec, id, ctx.today)
@@ -138,9 +139,31 @@ fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found,
 }
 
 /// A weaker enforcer gives a reason: each enforcer of the requirement, and each enforcer anchor's
-/// class (an anchor of a class the requirement does not list has given none).
-fn reasons(req: &Requirement, subject: &Subject, out: &mut Vec<Diagnostic>) {
+/// class (an anchor of a class the requirement does not list has given none). A reason that names
+/// a shared reason the spec does not hold gives none either.
+fn reasons(spec: &Spec, req: &Requirement, subject: &Subject, out: &mut Vec<Diagnostic>) {
     for e in &req.enforcers {
+        if let Some(Reason::Shared(key)) = e.reason()
+            && !spec.file.reasons.contains_key(&key)
+        {
+            out.push(
+                Diagnostic::new(
+                    Code::EnforcerWithoutReason,
+                    subject.clone(),
+                    format!(
+                        "the {} enforcer names the shared reason `@{}`, which `spec.json` does not hold",
+                        e.class(),
+                        key.0
+                    ),
+                )
+                .help(format!(
+                    "add `{}` to `reasons` in `spec.json` (`spottor amend ID --why {}:@{} --shared TEXT`), or write the reason out",
+                    key.0,
+                    e.class(),
+                    key.0
+                )),
+            );
+        }
         if e.why_not_stronger().is_some_and(|w| w.trim().is_empty()) {
             out.push(
                 Diagnostic::new(

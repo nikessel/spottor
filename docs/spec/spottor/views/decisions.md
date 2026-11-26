@@ -16,6 +16,7 @@
 | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it. | `which` | active | nikessel (high/likely) |
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
 | [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
+| [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | A weaker enforcer gives its reason written out, or names a shared reason of the spec by its key. | `shared` | active | nikessel (medium) |
 
 ## [AUTO](areas/AUTO.md) Automation
 

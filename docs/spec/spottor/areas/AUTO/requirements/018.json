@@ -16,7 +16,7 @@
       },
       {
         "item": "AUTO-R019",
-        "revision": "bd6ba3a98cbc"
+        "revision": "a67f88effa4c"
       },
       {
         "item": "NEED-005",
@@ -24,9 +24,17 @@
       }
     ],
     "as_of": {
-      "revision": "55f8b93b9abd",
+      "revision": "1b8629d73aef",
       "code": "f6d05977b360"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "55f8b93b9abd",
+        "to": "1b8629d73aef"
+      }
+    ]
   },
   "writes": [
     {
@@ -119,6 +127,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record each check-in in the activity log.",
@@ -133,7 +167,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

@@ -19,11 +19,17 @@
       }
     ],
     "as_of": {
-      "revision": "5c9e22e161a3",
+      "revision": "2862834fe2e9",
       "code": "c7473e75ed03"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "5c9e22e161a3",
+        "to": "2862834fe2e9"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -163,6 +169,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL refuse the first item of a spec until its setup holds a default mode.",
@@ -177,7 +209,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

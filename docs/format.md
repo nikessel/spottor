@@ -169,7 +169,9 @@ reviewed).
 
 At least one parent; the first holds no `reason`, each later one must, not empty (`M005`). A parent is a
 need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|"test"|"inspection":
-{"why_not_stronger": TEXT}}`. An anchor names code by its selector alone; an enforcer anchor also
+{"why_not_stronger": TEXT}}`; TEXT may be `@key`, naming a shared reason in `spec.json`'s `reasons`
+(`C005` when the spec holds no such key). The revision hashes the reason as written, so a new text
+for a shared reason moves no requirement's revision. An anchor names code by its selector alone; an enforcer anchor also
 holds its class. The hash and the code mode are on the code's record in `code.json`. See
 [Anchors](#anchors-selectors-and-hashes).
 

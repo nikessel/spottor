@@ -19,8 +19,10 @@ enforced, and is anchored to the content that implements and enforces it.
 - Cite the decisions, assumptions and reports it rests on. A one-way requirement rests on an
   accepted decision (`M012 one-way-without-decision`).
 - Name the strongest enforcer that can hold it: construction, then analysis, then test, then
-  inspection. A weaker class says why a stronger one cannot hold this requirement in particular,
-  not why it cannot hold requirements in general.
+  inspection. A weaker class says why a stronger one cannot hold this requirement in particular.
+  A reason that holds for many requirements alike is written once, as a shared reason in
+  `spec.json`, and named `@key` (`amend ID --why test:@key --shared TEXT` adds it); a reason
+  written out then marks a requirement whose case is its own.
 - Set risk relative to the area, and lock-in by how hard it is to undo: `cheap`, `costly` or
   `one_way`.
 - Say how, not why: the why belongs in its parent need or in its context.

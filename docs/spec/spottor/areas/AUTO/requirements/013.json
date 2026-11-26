@@ -15,13 +15,21 @@
       },
       {
         "item": "AUTO-R012",
-        "revision": "1c2e1de83457"
+        "revision": "d38e2863272b"
       }
     ],
     "as_of": {
-      "revision": "ea8dd3aeeaed",
+      "revision": "f028f1c95c21",
       "code": "9a2f6d6dbcce"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ea8dd3aeeaed",
+        "to": "f028f1c95c21"
+      }
+    ]
   },
   "writes": [
     {
@@ -101,6 +109,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a period passes the timeout of the configuration, spottor SHALL end it as timed out.",
@@ -115,7 +149,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

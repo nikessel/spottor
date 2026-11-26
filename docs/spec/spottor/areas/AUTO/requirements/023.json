@@ -15,13 +15,21 @@
       },
       {
         "item": "AUTO-R010",
-        "revision": "8a6364cb66c9"
+        "revision": "e4f0571014e6"
       }
     ],
     "as_of": {
-      "revision": "8cf226dcaf72",
+      "revision": "3badc73a8e9b",
       "code": "7a987bfd3a42"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "8cf226dcaf72",
+        "to": "3badc73a8e9b"
+      }
+    ]
   },
   "writes": [
     {
@@ -109,6 +117,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL count the anchored code of each mode in the totals of modes.",
@@ -123,7 +157,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

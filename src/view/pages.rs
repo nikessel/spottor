@@ -965,7 +965,13 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Reverse) {
     let enforcers: Vec<String> = r
         .enforcers
         .iter()
-        .map(|e| inline(&text::enforcer(e)))
+        .map(|e| {
+            let class = text::enforcer_class(e);
+            inline(&match e.reason() {
+                Some(r) => format!("{class} ({})", reason(p.spec, &r)),
+                None => class.to_owned(),
+            })
+        })
         .collect();
     p.line(format!("- **Enforced by:** {}", enforcers.join("; ")));
     let first = p.label(&ItemId::from(r.parents.first.parent.clone()));

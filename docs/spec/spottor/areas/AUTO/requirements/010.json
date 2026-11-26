@@ -16,7 +16,7 @@
       },
       {
         "item": "AUTO-R023",
-        "revision": "8cf226dcaf72"
+        "revision": "3badc73a8e9b"
       },
       {
         "item": "NEED-003",
@@ -24,9 +24,17 @@
       }
     ],
     "as_of": {
-      "revision": "8a6364cb66c9",
+      "revision": "e4f0571014e6",
       "code": "b2455b426325"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "8a6364cb66c9",
+        "to": "e4f0571014e6"
+      }
+    ]
   },
   "writes": [
     {
@@ -108,6 +116,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL total the items of each mode with the share that changed later.",
@@ -122,7 +156,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],

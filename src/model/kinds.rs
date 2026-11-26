@@ -295,7 +295,8 @@ impl Item for Report {
     }
 }
 
-/// How a requirement is enforced, strongest first. Each weaker class says why a stronger cannot.
+/// How a requirement is enforced, strongest first. Each weaker class says why a stronger cannot,
+/// in a sentence or as `@key`, naming a shared reason of the spec.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Enforcer {
@@ -393,6 +394,13 @@ impl Enforcer {
             | Enforcer::Test { why_not_stronger }
             | Enforcer::Inspection { why_not_stronger } => Some(why_not_stronger),
         }
+    }
+
+    /// The reason, read as written: a sentence, or a shared reason by its key (`None` for
+    /// construction).
+    pub fn reason(&self) -> Option<crate::model::setup::Reason> {
+        self.why_not_stronger()
+            .map(crate::model::setup::Reason::read)
     }
 
     /// An enforcer of a class, with the reason a weaker class gives.

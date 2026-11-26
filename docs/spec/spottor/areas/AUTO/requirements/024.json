@@ -16,7 +16,7 @@
       },
       {
         "item": "AUTO-R025",
-        "revision": "8ad35e9df8b0"
+        "revision": "1ee662e53dd7"
       },
       {
         "item": "NEED-002",
@@ -24,9 +24,17 @@
       }
     ],
     "as_of": {
-      "revision": "8b6d07acb2ea",
+      "revision": "8c997a256baf",
       "code": "b0192233484d"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "8b6d07acb2ea",
+        "to": "8c997a256baf"
+      }
+    ]
   },
   "writes": [
     {
@@ -99,6 +107,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL take the default mode of a write of context from the entry for context in the setup.",
@@ -113,7 +147,7 @@
   "enforcers": [
     {
       "test": {
-        "why_not_stronger": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
