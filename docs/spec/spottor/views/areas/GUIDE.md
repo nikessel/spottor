@@ -83,8 +83,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print in the method guide the way to disagree that the configuration sets.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built

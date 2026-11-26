@@ -24,7 +24,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -62,8 +62,8 @@ The acts are `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `
 > spottor SHALL record the author in each write.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -95,8 +95,8 @@ The **author** is a person, named by `--author` or else by git's `user.name`, or
 > WHEN an agent writes for a human, spottor SHALL record that human in the write.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -506,8 +506,8 @@ The statement says "of each spec", while the code and its test give each human's
 > spottor SHALL record each check-in in the activity log.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -538,8 +538,8 @@ A check-in leaves a trail, so its time and author go into the activity log, and 
 > WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -769,8 +769,8 @@ Its enforcer is construction: `context` is a value of the act type, so the act c
 > The human toggles whether the human is active, and the tool logs each period.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `tool`
@@ -865,8 +865,8 @@ nikessel raised F46 on 2026-11-25, after asking how long the spec would take: ti
 > A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `timeout`
@@ -949,8 +949,8 @@ F46 (2026-11-25) called tracking best effort: people forget, and then get a wors
 > The activity log is one file in the spec, one line for each period, merged by union.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `activity log`, `period`, `spec`
@@ -1042,8 +1042,8 @@ F46 (2026-11-25) asked for the log to be in git, but designed so that it does no
 > While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1103,8 +1103,8 @@ F46 (2026-11-25) asked that tracking be configurable, off or on, and called it b
 > A file in the git directory names the current spec, and a write to another spec is refused or switches it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `current spec`, `git`, `spec`
@@ -1165,11 +1165,9 @@ Session 2, batch 11, question 2 (2026-11-25) asked whether active is one state o
 
 ### <a id="auto-d006"></a>AUTO-D006 Where the rules of autonomy sit in the spec
 
-> Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `mode`
@@ -1234,18 +1232,22 @@ Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with thr
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.
+
 - **Chosen:** `area`. Because: It is one subject with its own words, and a user with no agent can ignore it as a whole.
 - **Rejected:** `model`. Because: Every area would cite the item model for it.
 - **Rejected:** `split`. Because: It puts one subject in two areas, and the item model grows by the ceilings and risk.
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d007"></a>AUTO-D007 Which rungs a mode is made of
 
-> The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rung`
@@ -1319,19 +1321,23 @@ Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with fou
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.
+
 - **Chosen:** `ladder`. Because: It carried two sessions without strain, and a study of cost needs few stable rungs.
 - **Rejected:** `axes`. Because: More to learn, and no case yet needs it.
 - **Rejected:** `delegated`. Because: Who asked belongs to the author of the write, not to the rung.
 - **Rejected:** `fewer`. Because: It loses how much the human took part, which a comparison of modes is about.
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d010"></a>AUTO-D010 What the autonomy setup holds
 
-> The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `kind`, `rung`, `setup`, `spec`
@@ -1398,17 +1404,21 @@ F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: 
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.
+
 - **Chosen:** `default-ceiling`. Because: A default says how the agent acts, and a ceiling refuses what goes past it.
 - **Rejected:** `ceiling`. Because: It does not say how the agent acts.
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d011"></a>AUTO-D011 How a decision taken for a human is recorded
 
-> A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `grade`
@@ -1464,17 +1474,21 @@ F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and t
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason.
+
 - **Chosen:** `field`. Because: An assumption for each decision would have one citer each, and the field is listed the same way.
 - **Rejected:** `assumption`. Because: It doubles the items, each with one citer.
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d012"></a>AUTO-D012 What risk changes
 
-> A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `criticality`, `spec`
@@ -1547,19 +1561,23 @@ F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the typ
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.
+
 - **Chosen:** `binding`. Because: An error costs more in some parts, and the ceiling is where the tool can act on it.
 - **Rejected:** `criticality`. Because: A change of criticality could lower a ceiling to a rung nobody chose, where a spec can set its own binding.
 - **Rejected:** `flat`. Because: Risk would mean the same in every spec, where the risk of an area is meant to be read within its spec.
 - **Rejected:** `strict`. Because: A check is either right or wrong, at any risk.
 - **Taken on behalf of:** nikessel (low, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d013"></a>AUTO-D013 Whether spottor compares modes by their later cost
 
-> A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human.
-
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** never
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `amend`, `rung`
@@ -1624,19 +1642,25 @@ F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that
     ```
 
 
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human.
+
 - **Chosen:** `report`. Because: Only a record of each write lets the modes be compared by what they cost, and a report makes that comparison one command.
 - **Rejected:** `export`. Because: Each comparison would still need a script of its own.
 - **Rejected:** `fuller`. Because: Change to code needs a read of the history, and time per rung a guess, and both can follow when a study asks for them.
 - **Rejected:** `none`. Because: The comparison would need a script for each question.
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
+</details>
+
 ### <a id="auto-d015"></a>AUTO-D015 Where the mode of code is recorded
 
 > The code mode is a property of the anchored code, held once for each piece of code.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `code`, `mode`
@@ -1754,8 +1778,8 @@ On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec to
 > The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `ceiling`, `context`, `kind`, `setup`
 

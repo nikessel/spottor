@@ -123,15 +123,13 @@
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": {
-        "recommend": "agent_first"
-      },
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
           "acting_for": "nikessel",
-          "delegation": "kept"
+          "delegation": "delegated"
         }
       }
     }
