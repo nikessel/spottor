@@ -32,7 +32,7 @@
 | [CLI-D013](areas/CLI.md#cli-d013) Hooks are documented, not installed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D009](areas/LANG.md#lang-d009) English only | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -47,6 +47,8 @@
 | [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [VIEW-D003](areas/VIEW.md#view-d003) The views are committed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. |
+| [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25). |
 | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -57,9 +59,8 @@
 | [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D017](areas/CLI.md#cli-d017) One crate | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [LANG-D006](areas/LANG.md#lang-d006) One act for each response | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -75,7 +76,7 @@
 | [VIEW-D002](areas/VIEW.md#view-d002) Markdown only | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D004](areas/VIEW.md#view-d004) The views | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
+| [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 
 ### Coming back, earliest first
@@ -123,11 +124,12 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | grade comes back | [EV-004](needs.md#ev-004) Research: one parent or several |
 | 2027-01-25 | grade comes back | [EV-005](needs.md#ev-005) Research: measuring time, focus and churn |
 | 2027-01-25 | grade comes back | [EV-006](needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement |
@@ -215,7 +217,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
-| decision | 0 | 137 | 0 | 4 | 141 |
+| decision | 0 | 138 | 0 | 5 | 143 |
 | question | 8 | 0 | 0 | 0 | 8 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
@@ -226,7 +228,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 20, decisions: 11)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
-- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 6)
+- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 7)

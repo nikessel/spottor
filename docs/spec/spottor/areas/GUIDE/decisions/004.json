@@ -1,12 +1,28 @@
 {
-  "title": "When spottor pays off",
+  "title": "Where spottor says when it pays off",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04."
+    "summary": "spottor costs time on every change and pays off only on some projects (F30). This decides where that is said, and so who hears it: a person deciding whether to adopt spottor, an agent asked to set it up on a demo, or a reader of the spec.",
+    "overview": "F30 says what the bet is. spottor pays off where the code must be explained, its reasons and decisions with it, and where the software will be used and maintained. It does not pay off for a demo that must work fast, or for an experiment where nobody knows yet what is wanted. Small projects are not excluded: there it is mostly a way to understand the code.\n\nThree readers could need it:\n- a person choosing whether to adopt spottor, before it is installed;\n- an agent asked to set spottor up on a project that looks like a demo;\n- a reader of the spec, among its needs and non-goals.\n\nF16's test for a **non-goal** (an item naming what the product leaves out): it names something a builder would likely add unasked.\n\nIt touches the README, the method guide (GUIDE-D007), and the non-goals (NEED-011).",
+    "detail": "**Scenario.** A user asks an agent to set spottor up on a weekend prototype.\n- If the agent's guide says what to do, it can say once that spottor may not pay off for an experiment, and then do as asked.\n- If only the README says it, the agent has nothing that tells it to speak, and a user who never read the README learns it after paying the cost.\n- A person who reads the README before installing decides with the facts; no agent is involved yet.\n\n**Hard cases.**\n- **Telling a demo from an early product.** The agent can only judge by how the project looks, and may be wrong either way.\n- **Nagging.** A warning repeated on every command, or a refusal, takes the choice from the user.\n- **Spec or prose.** A non-goal or a need sits in the spec with grounds and comes back for review; a README or a guide does not. Yet a non-goal guards against work a builder would do, and who uses the tool is not such work.\n\n**Comparable.** toulmin 0.6.0 ended its method guide with a short section on when not to use it: throwaway code, where running it shows whether it is right.",
+    "record": "Session 1 (2026-11-23): nikessel's first answers named where it pays (a project whose scale, or whose author's wish to understand it, warrants the overhead) and where it does not: \"very low risk, personal, or small projects\".\n\nBatch 2, question 5 (2026-11-23) asked whether the audience is a non-goal, with three options: a non-goal, guide prose only, or a need phrased positively. Batch 3, question 4 (2026-11-23) asked who should not use spottor, with four: a non-goal item, README advice, guide advice the agent reads at `init`, or both of the last two. nikessel's answer became F30: small projects are not excluded, using spottor is a bet, and it is not for demos or experiments. Batch 4, question 5 (2026-11-24) asked again where the advice lives; nikessel asked for more detail first. Draft SG-GUID-04 (2026-11-25).",
+    "refs": [
+      {
+        "item": "NEED-011",
+        "revision": "123d632420a7"
+      },
+      {
+        "item": "GUIDE-D007",
+        "revision": "4618c35e67d2"
+      }
+    ],
+    "as_of": {
+      "revision": "63c63ca1052d"
+    }
   },
   "writes": [
     {
@@ -34,23 +50,111 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Where should spottor say for which projects it pays off, and to whom?",
   "options": {
+    "guide": {
+      "summary": "Only a line in the guide the agent reads, so the agent tells the user when a project looks like a demo.",
+      "gain": "It reaches the user at the moment of setup, through the agent; one text to keep.",
+      "cost": "A person who decides before any agent runs never sees it; it depends on the agent's judgment of the project.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "guides/method.md: On a demo or an experiment, say once that spottor may not pay off yet."
+        }
+      ]
+    },
+    "need": {
+      "summary": "A need phrased positively, naming the projects spottor serves, with a project's scale and risk as its grounds, and no non-goal.",
+      "gain": "It states who spottor is for as part of the spec's reasons; requirements can refine it, and its grounds can be graded and reviewed.",
+      "cost": "It tells neither the person deciding nor the agent at setup; a need asks something of the product, and an audience asks nothing of it."
+    },
+    "non-goal": {
+      "summary": "A non-goal item in the spec: spottor is not for demos or experiments.",
+      "gain": "It sits in the spec with grounds and a review point, shows in the views, and comes back when its grounds change.",
+      "cost": "It guards against no work a builder would do, so it fails F16's test; a reader of the spec has already adopted spottor, and a person deciding never reads it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new non-goal --title \"Not for demos\" --guard \"a builder adds ...\""
+        }
+      ]
+    },
     "none": {
-      "summary": "Say nothing."
+      "summary": "Say nothing, and leave each user to judge whether spottor fits.",
+      "gain": "Nothing to write or keep in step; no advice that is wrong for a given project; no agent second-guessing what the user asked for.",
+      "cost": "A user learns it late, after paying the cost on a demo; the bet that F30 describes is never stated to anyone."
     },
     "readme": {
-      "summary": "A section of the readme."
+      "summary": "A README section for a person deciding whether to adopt spottor, and a line in the method guide: on what looks like a demo, the agent says once that spottor may not pay off yet, then does as asked.",
+      "gain": "Each reader hears it where they are: the person before adopting, the agent when it starts on a demo; the agent never refuses and does not repeat itself.",
+      "cost": "Two texts to keep in step; the agent must judge what looks like a demo; nothing checks that it speaks, or that it speaks only once.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "README.md: ## When spottor pays off     guides/method.md: ## When spottor pays off"
+        },
+        {
+          "level": "detail",
+          "lang": "markdown",
+          "text": "## When spottor pays off\n\n... On a demo or an experiment it may not pay off yet: say so once, then do what the user asks."
+        }
+      ]
     }
   },
   "ruling": "The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.",
   "chosen": {
     "key": "readme",
-    "because": "A user deciding to adopt it needs to know."
+    "because": "A user deciding to adopt it needs to know before the cost. The line for the agent reaches a user who never reads the first page of the repository."
   },
   "rejected": {
-    "none": "A user would learn it late."
+    "guide": "A person who decides whether to adopt spottor before any agent runs would not see it.",
+    "need": "It says who spottor serves, but reaches neither the person deciding nor the agent at setup.",
+    "non-goal": "Who uses a tool is not something a builder would build, so it fails the test of a non-goal.",
+    "none": "A user would learn it late, after the cost."
   },
   "lock_in": "cheap",
   "grounds": {

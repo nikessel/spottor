@@ -71,12 +71,14 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [GUIDE-D001](areas/GUIDE.md#guide-d001) The guides are governed content | The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out. | `files` | active | nikessel (medium) |
-| [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide | The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together. | `principles` | active | nikessel (high/likely) |
-| [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind | Each kind has a guide that says what it is and the rules for writing one, read before writing one. | `per-kind` | active | nikessel (high/likely) |
-| [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off | The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks. | `readme` | active | nikessel (very_high/very_likely) |
-| [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance | How many questions to ask at once is guidance with things to weigh, which the human overrides. | `guidance` | active | nikessel (high/likely) |
-| [GUIDE-D006](areas/GUIDE.md#guide-d006) A guide on writing context | spottor prints a guide on writing context, and the method guide points to it. | `guide` | active |  |
+| [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept | The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out. | `files` | active | nikessel (medium) |
+| [GUIDE-D002](areas/GUIDE.md#guide-d002) The method guide (retired) | The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together. | `principles` | retired | nikessel (high/likely) |
+| [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given | Each kind has a guide that says what it is and the rules for writing one, read before writing one. | `per-kind` | active | nikessel (high/likely) |
+| [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off | The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks. | `readme` | active | nikessel (very_high/very_likely) |
+| [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set | How many questions to ask at once is guidance with things to weigh, which the human overrides. | `guidance` | active | nikessel (high/likely) |
+| [GUIDE-D006](areas/GUIDE.md#guide-d006) Where the rules for writing context are given | spottor prints a guide on writing context, and the method guide points to it. | `guide` | active |  |
+| [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | The method guide gives principles, not lists of cases. | `principles` | active | nikessel (high) |
+| [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | The method guide holds the rules of how an agent and a human work together. | `guide` | active | nikessel (high) |
 
 ## [LANG](areas/LANG.md) Controlled language
 

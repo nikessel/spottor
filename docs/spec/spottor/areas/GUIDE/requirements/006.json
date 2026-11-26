@@ -5,6 +5,29 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The rules for writing context hold for every kind, so they are one guide, `spottor guide context`, which the method guide points to.",
+    "overview": "It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording a person's reviews, and keeping context current.\n\nThe test checks that the guide prints with its main sections, and that the method guide names it; whether its text matches the decisions on context (MODEL-D023 and those after it, REVIEW-D019 to REVIEW-D022) is checked by reading.",
+    "record": "Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.",
+    "refs": [
+      {
+        "item": "GUIDE-D006",
+        "revision": "39e9e77a9ef9"
+      },
+      {
+        "item": "MODEL-D023",
+        "revision": "c746c387c94f"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      }
+    ],
+    "as_of": {
+      "revision": "e7c32d234e37",
+      "code": "48c6822a2322"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +98,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

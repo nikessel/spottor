@@ -1,12 +1,36 @@
 {
-  "title": "A guide for each kind",
+  "title": "How the rules for each kind of item are given",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-03."
+    "summary": "An agent writes items of many kinds, each with rules of its own. This decides whether those rules come as one guide for every kind or as a guide per kind, read before writing one. It sets how much the agent reads before each write, and where it finds the rule that a check holds it to.",
+    "overview": "The **kinds** of item are need, non-goal, group, dimension, report, requirement, decision, question, assumption and spike (MODEL-D001); an area has rules too. Each has its own: a need serves a group, a decision rejects every option but one, a requirement names its enforcer. `spottor check` reports a broken rule with a code, such as `M005 parent-without-reason`.\n\nNEED-016 asks that the agent writes each item right the first time, so the rules have to reach it before it writes, not through a refused write after.\n\nIt touches the help of each command that writes (GUIDE-R004), which can end with the rules, the method guide (GUIDE-D007), and the list of kinds.",
+    "detail": "**Scenario.** An agent is about to write its first decision.\n- With a guide per kind, `spottor guide decision` prints about twenty lines: what a decision is and the rules for writing one, each rule with the check that holds it. `spottor new decision --help` can end with the same rules.\n- With one guide, it prints every kind, about ten times as long; the agent reads all of it, or looks for its section.\n\n**Hard cases.**\n- **Rules shared by many kinds**, such as the controlled language or context. In guides per kind they repeat, or live in another guide the agent must also read.\n- **A new kind** needs a guide of its own, or a section in the one guide.\n- **Long output** costs an agent's context; a short guide read just before the write is more likely to be read whole.\n\n**Comparable.** toulmin 0.6.0 printed a guide per kind and ended the help of each command that created an item with that kind's rules.",
+    "record": "Draft SG-GUID-03 (2026-11-25) set it out, with each rule that a check enforces naming the check's code. In the report of that day (EV-006), it was among the proposals that follow from a ruling already made, which the agent writes unless a title reads wrong. No session batch asked it. In session 1 (2026-11-23), the agent's review of toulmin 0.6.0's needs proposed keeping and widening the old need that the rules are shown before writing.",
+    "refs": [
+      {
+        "item": "NEED-016",
+        "revision": "a43d7986195c"
+      },
+      {
+        "item": "MODEL-D001",
+        "revision": "e01ac96036bd"
+      },
+      {
+        "item": "GUIDE-R004",
+        "revision": "43ea2fc79c16"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "fa8f10bcd0ae"
+    }
   },
   "review": {
     "notes": [
@@ -55,20 +79,78 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Should each kind of item have a guide of its own, or should one guide hold the rules of every kind?",
   "options": {
     "one": {
-      "summary": "One guide for every kind."
+      "summary": "One guide that holds the rules of every kind, a section for each.",
+      "gain": "One place to read and to keep; rules shared by kinds are said once; the whole set reads end to end.",
+      "cost": "Long, and most of it is about other kinds; the agent reads it all or searches it; the help of a command cannot end with one kind's part without cutting it out.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide items         # every kind, one section each"
+        }
+      ]
     },
     "per-kind": {
-      "summary": "A guide for each kind."
+      "summary": "One guide per kind: what the kind is and the rules for writing one, each rule naming the check that holds it.",
+      "gain": "The agent reads only what applies, just before it writes; the help of the command that writes the kind can end with the same rules.",
+      "cost": "Rules shared by many kinds repeat or live in a further guide; one more file to keep for each kind.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide decision      # What it is; Rules for writing one"
+        }
+      ]
     }
   },
   "ruling": "Each kind has a guide that says what it is and the rules for writing one, read before writing one.",
   "chosen": {
     "key": "per-kind",
-    "because": "An agent then writes each item right the first time."
+    "because": "An agent then reads the rules of a kind just before it writes one, and writes it right the first time."
   },
   "rejected": {
     "one": "It is long, and most of it is about other kinds."

@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An agent reads the guides before any spec or repository exists, such as before `init`, so they print anywhere (F2).",
+    "overview": "It covers every topic of `spottor guide`. The method guide still reads a `spottor.toml` for the way to disagree (GUIDE-R005): with no repository, the directory where it runs stands in for the root, so a configuration there is read, and an invalid `[guide] disagree` makes `spottor guide` exit 2. The other guides read nothing at run time.",
+    "record": "F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, though its text is static.",
+    "refs": [
+      {
+        "item": "GUIDE-D001",
+        "revision": "3be7dac0ffc0"
+      },
+      {
+        "item": "GUIDE-R005",
+        "revision": "c3ca26477066"
+      }
+    ],
+    "as_of": {
+      "revision": "52349d3fedf2",
+      "code": "de203682d0fd"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +75,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

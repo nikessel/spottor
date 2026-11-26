@@ -5,6 +5,36 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "The method guide is what an agent reads before it works on a spec with a human: the principles of a spec, and how the two work together.",
+    "overview": "`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), and when spottor pays off (GUIDE-D004). It points to the guide on context.\n\nThe test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.",
+    "refs": [
+      {
+        "item": "GUIDE-D007",
+        "revision": "4618c35e67d2"
+      },
+      {
+        "item": "GUIDE-D008",
+        "revision": "16dd48931b8c"
+      },
+      {
+        "item": "GUIDE-D004",
+        "revision": "63c63ca1052d"
+      },
+      {
+        "item": "AUTO-D020",
+        "revision": "7d870cd5a1da"
+      },
+      {
+        "item": "GUIDE-R006",
+        "revision": "e7c32d234e37"
+      }
+    ],
+    "as_of": {
+      "revision": "3c0be01d462a",
+      "code": "1fb718b4caef"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -93,6 +123,58 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print the method guide.",
@@ -128,11 +210,14 @@
       "CLI-D013": {
         "revision": "5efe62f2e1f3"
       },
-      "GUIDE-D002": {
-        "revision": "3a1f82289c77"
-      },
       "GUIDE-D005": {
         "revision": "29f983745c1e"
+      },
+      "GUIDE-D007": {
+        "revision": "4618c35e67d2"
+      },
+      "GUIDE-D008": {
+        "revision": "16dd48931b8c"
       },
       "REVIEW-D007": {
         "revision": "e92aff455e9f"
