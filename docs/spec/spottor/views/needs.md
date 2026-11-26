@@ -10,7 +10,7 @@
 
 - **Status:** active since 2026-11-25
 - **Last write:** 2026-11-25 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Needs:** [NEED-001](needs.md#need-001) A developer can explain the product and defend it; [NEED-002](needs.md#need-002) The human decides how far the agent goes; [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote; [NEED-004](needs.md#need-004) Care matches what is at stake; [NEED-005](needs.md#need-005) The human keeps knowing what was built; [NEED-006](needs.md#need-006) Decisions come before the content that carries them out; [NEED-007](needs.md#need-007) A reader can tell built from planned; [NEED-008](needs.md#need-008) A reader knows how far to trust each item; [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds; [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [NEED-011](needs.md#need-011) A builder adds nothing unwanted; [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed; [NEED-014](needs.md#need-014) Whoever changes content finds the spec about it; [NEED-015](needs.md#need-015) Any content can be specified, not only code; [NEED-016](needs.md#need-016) Items are written right the first time; [NEED-017](needs.md#need-017) Each statement reads one way; [NEED-018](needs.md#need-018) A citation stays correct; [NEED-019](needs.md#need-019) The spec holds what matters now, without losing what came before; [NEED-020](needs.md#need-020) A check never passes on a misread file; [NEED-021](needs.md#need-021) A spec is usable without the tool; [NEED-022](needs.md#need-022) It fits any repository's layout; [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks; [NEED-025](needs.md#need-025) It is fast enough to run on every edit; [NEED-026](needs.md#need-026) It stays fast on a very large repository; [NEED-027](needs.md#need-027) It does not flood its caller; [NEED-028](needs.md#need-028) Existing content can be specified; [NEED-029](needs.md#need-029) A person reads the whole spec; [NEED-030](needs.md#need-030) A run cut short never breaks a spec; [NEED-031](needs.md#need-031) Time is measured, not estimated
+- **Needs:** [NEED-001](needs.md#need-001) A developer can explain the product and defend it; [NEED-002](needs.md#need-002) The human decides how far the agent goes; [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote; [NEED-004](needs.md#need-004) Care matches what is at stake; [NEED-005](needs.md#need-005) The human keeps knowing what was built; [NEED-006](needs.md#need-006) Decisions come before the content that carries them out; [NEED-007](needs.md#need-007) A reader can tell built from planned; [NEED-008](needs.md#need-008) A reader knows how far to trust each item; [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds; [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [NEED-011](needs.md#need-011) A builder adds nothing unwanted; [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed; [NEED-014](needs.md#need-014) Whoever changes content finds the spec about it; [NEED-015](needs.md#need-015) Any content can be specified, not only code; [NEED-016](needs.md#need-016) Items are written right the first time; [NEED-017](needs.md#need-017) Each statement reads one way; [NEED-018](needs.md#need-018) A citation stays correct; [NEED-019](needs.md#need-019) The spec holds what matters now, without losing what came before; [NEED-020](needs.md#need-020) A check never passes on a misread file; [NEED-021](needs.md#need-021) A spec is usable without the tool; [NEED-022](needs.md#need-022) It fits any repository's layout; [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks; [NEED-025](needs.md#need-025) It is fast enough to run on every edit; [NEED-026](needs.md#need-026) It stays fast on a very large repository; [NEED-027](needs.md#need-027) It does not flood its caller; [NEED-028](needs.md#need-028) Existing content can be specified; [NEED-029](needs.md#need-029) A person reads the whole spec; [NEED-030](needs.md#need-030) A run cut short never breaks a spec; [NEED-031](needs.md#need-031) Time is measured, not estimated; [NEED-032](needs.md#need-032) The documented defaults are the tool's defaults
 
 ### <a id="group-002"></a>GROUP-002 Open source users
 
@@ -28,7 +28,7 @@
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral
+- **Refined by:** [GUIDE-R006](areas/GUIDE.md#guide-r006) A guide on context; [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected; [MODEL-R017](areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R019](areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](areas/MODEL.md#model-r020) A missing part of a context; [MODEL-R021](areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](areas/MODEL.md#model-r022) What a level counts; [MODEL-R025](areas/MODEL.md#model-r025) Context on command; [MODEL-R026](areas/MODEL.md#model-r026) Options on command; [MODEL-R027](areas/MODEL.md#model-r027) Every option chosen or rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral; [VIEW-R010](areas/VIEW.md#view-r010) The choice after the options; [VIEW-R011](areas/VIEW.md#view-r011) A decision shown blind
 
 For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through.
 
@@ -40,7 +40,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling
+- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context
 
 ### <a id="need-003"></a>NEED-003 Later, one can tell what the agent wrote
 
@@ -49,7 +49,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost; [AUTO-R011](areas/AUTO.md#auto-r011) The code mode
+- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost; [AUTO-R011](areas/AUTO.md#auto-r011) The code mode; [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes; [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act
 
 ### <a id="need-004"></a>NEED-004 Care matches what is at stake
 
@@ -67,7 +67,7 @@ For developers of complex systems who use AI well but have started to lose overs
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-24 created at options:human_first by nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R003](areas/GUIDE.md#guide-r003) The method guide; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree
+- **Refined by:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R003](areas/GUIDE.md#guide-r003) The method guide; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-R018](areas/REVIEW.md#review-r018) A review joins the context; [REVIEW-R019](areas/REVIEW.md#review-r019) A review only for the person acted for; [REVIEW-R020](areas/REVIEW.md#review-r020) When a human last saw it; [REVIEW-R021](areas/REVIEW.md#review-r021) Changed since a human saw it
 
 ### <a id="need-006"></a>NEED-006 Decisions come before the content that carries them out
 
@@ -141,7 +141,7 @@ Content outside the repository, such as a web page, could be hashed too, but tha
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-24 created at options:human_first by nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R003](areas/ANCHOR.md#anchor-r003) Drift is reported; [ANCHOR-R004](areas/ANCHOR.md#anchor-r004) No change, no drift; [ANCHOR-R006](areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](areas/ANCHOR.md#anchor-r007) Fix records the new place; [ANCHOR-R012](areas/ANCHOR.md#anchor-r012) The diff of a drift; [PARSE-R004](areas/PARSE.md#parse-r004) A formatter run is never drift; [PARSE-R005](areas/PARSE.md#parse-r005) Comments never drift
+- **Refined by:** [ANCHOR-R003](areas/ANCHOR.md#anchor-r003) Drift is reported; [ANCHOR-R004](areas/ANCHOR.md#anchor-r004) No change, no drift; [ANCHOR-R006](areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](areas/ANCHOR.md#anchor-r007) Fix records the new place; [ANCHOR-R012](areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-R016](areas/ANCHOR.md#anchor-r016) Code with no record; [ANCHOR-R017](areas/ANCHOR.md#anchor-r017) A record no requirement names; [PARSE-R004](areas/PARSE.md#parse-r004) A formatter run is never drift; [PARSE-R005](areas/PARSE.md#parse-r005) Comments never drift; [REVIEW-R022](areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](areas/REVIEW.md#review-r023) What a context explains
 
 Both halves are one aim: reports match what actually changed. A report that fires when nothing changed gets acknowledged unread, and then a real change slips through.
 
@@ -205,7 +205,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [CLI-R009](areas/CLI.md#cli-r009) Move to another area; [CLI-R010](areas/CLI.md#cli-r010) Mentions follow a new id; [CLI-R011](areas/CLI.md#cli-r011) An old id still leads to its item; [CLI-R012](areas/CLI.md#cli-r012) A collision takes the next id; [CLI-R013](areas/CLI.md#cli-r013) Amend keeps the id; [CLI-R014](areas/CLI.md#cli-r014) The main branch is found; [LANG-R009](areas/LANG.md#lang-r009) A new definition brings users back; [MODEL-R007](areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](areas/MODEL.md#model-r008) No id held twice; [MODEL-R009](areas/MODEL.md#model-r009) No broken link; [REVIEW-R001](areas/REVIEW.md#review-r001) A changed citation is due; [REVIEW-R013](areas/REVIEW.md#review-r013) A review records the revisions; [REVIEW-R014](areas/REVIEW.md#review-r014) A rephrase is marked
+- **Refined by:** [CLI-R009](areas/CLI.md#cli-r009) Move to another area; [CLI-R010](areas/CLI.md#cli-r010) Mentions follow a new id; [CLI-R011](areas/CLI.md#cli-r011) An old id still leads to its item; [CLI-R012](areas/CLI.md#cli-r012) A collision takes the next id; [CLI-R013](areas/CLI.md#cli-r013) Amend keeps the id; [CLI-R014](areas/CLI.md#cli-r014) The main branch is found; [LANG-R009](areas/LANG.md#lang-r009) A new definition brings users back; [MODEL-R007](areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](areas/MODEL.md#model-r008) No id held twice; [MODEL-R009](areas/MODEL.md#model-r009) No broken link; [MODEL-R018](areas/MODEL.md#model-r018) A change of context keeps the revision; [MODEL-R023](areas/MODEL.md#model-r023) A reference to no item; [MODEL-R024](areas/MODEL.md#model-r024) A lost quote; [REVIEW-R001](areas/REVIEW.md#review-r001) A changed citation is due; [REVIEW-R013](areas/REVIEW.md#review-r013) A review records the revisions; [REVIEW-R014](areas/REVIEW.md#review-r014) A rephrase is marked
 
 ### <a id="need-019"></a>NEED-019 The spec holds what matters now, without losing what came before
 
@@ -241,7 +241,7 @@ Code comes first, but an item may govern a document too, such as a privacy polic
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-24 created at options:human_first by nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git; [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-R009](areas/STORE.md#store-r009) Each spec below the run; [STORE-R010](areas/STORE.md#store-r010) The lock is in the git directory
+- **Refined by:** [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git; [CLI-R019](areas/CLI.md#cli-r019) A typed path from where spottor runs; [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-R009](areas/STORE.md#store-r009) Each spec below the run; [STORE-R010](areas/STORE.md#store-r010) The lock is in the git directory; [STORE-R015](areas/STORE.md#store-r015) The spec around the run; [STORE-R016](areas/STORE.md#store-r016) The only spec
 
 ### <a id="need-023"></a>NEED-023 An upgrade never silently breaks a spec
 
@@ -299,7 +299,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-24 created at options:human_first by nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit
+- **Refined by:** [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit; [VIEW-R012](areas/VIEW.md#view-r012) Shown to a level
 
 ### <a id="need-028"></a>NEED-028 Existing content can be specified
 
@@ -317,7 +317,7 @@ Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an antic
 - **Status:** active since 2026-11-24
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time
+- **Refined by:** [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views
 
 ### <a id="need-030"></a>NEED-030 A run cut short never breaks a spec
 
@@ -343,6 +343,18 @@ nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middl
 Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent.
 
 It rests on the report EV-005 (research-02-time.md).
+
+
+### <a id="need-032"></a>NEED-032 The documented defaults are the tool's defaults
+
+> spottor SHALL let a user read, in one file, the default it uses for every option.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
+- **Refined by:** [STORE-R017](areas/STORE.md#store-r017) An example configuration
+
+nikessel, 2026-11-26: an example configuration lists every option at its default, and a test keeps it equal to the code, so the documented defaults never drift from the ones the tool uses. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
 
 ## Non-goals

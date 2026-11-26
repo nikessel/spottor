@@ -143,11 +143,11 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL check each spec inside the directory where it runs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
-- **Cites:** [STORE-D004](../areas/STORE.md#store-d004) A run covers the specs below it
+- **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
 - **Terms:** `spec`, `spottor`
 - **Implemented in:** `src/store/repo.rs::<Repo>::find_specs`
 - **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start`
@@ -228,6 +228,51 @@ How a spec is held in files, read, written, locked and configured.
 - **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields`, test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written`
 - **Code mode:** autonomous
 
+### <a id="store-r015"></a>STORE-R015 The spec around the run
+
+> WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="store-r016"></a>STORE-R016 The only spec
+
+> WHEN no spec is at or below the directory where spottor runs, and the repository holds one spec, spottor SHALL use that spec.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="store-r017"></a>STORE-R017 An example configuration
+
+> spottor SHALL ship an example configuration that sets every option to the value it takes when not set.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (A file of text is compared with the defaults in the code, which only a run can do.)
+- **Refines:** [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults
+- **Cites:** [STORE-D011](../areas/STORE.md#store-d011) An example configuration lists every option at its default
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="store-d001"></a>STORE-D001 JSON, one file for each item
@@ -273,21 +318,6 @@ Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35.
 - **Terms:** `spec`
 
 Ruled by nikessel (F17, F29). Draft F29.
-
-
-### <a id="store-d004"></a>STORE-D004 A run covers the specs below it
-
-> A repository may hold several specs, and a run covers each spec at or below the directory where it runs.
-
-- **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `below`: The specs at or below the directory. Because: It is how cargo treats a workspace, and an author expects the same.
-- **Rejected:** `one`: One spec for each repository. Because: A repository can hold several products.
-- **Lock-in:** cheap
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `spec`
-
-Ruled by nikessel in batch 11. Draft batch-11.
 
 
 ### <a id="store-d005"></a>STORE-D005 The layout of a spec
@@ -367,3 +397,37 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STO
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 Ruled in part by nikessel (F19). Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-06.
+
+
+### <a id="store-d010"></a>STORE-D010 A run finds the spec around it
+
+> A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `around`: The spec around the place, then those below, then the only one. Because: spottor then works from any directory, as Cargo does, while the root stays the root of git.
+- **Rejected:** `below`: Only the specs at or below the place where it runs, as before. Because: A run inside a spec or in the source finds no spec.
+- **Lock-in:** cheap
+- **Terms:** `spec`
+
+Supersedes STORE-D004 (a run covers the specs below it). nikessel, 2026-11-26: spottor works wherever it is invoked, as Cargo does; the root stays the git root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="store-d011"></a>STORE-D011 An example configuration lists every option at its default
+
+> The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `example`: An example file, held to the code by a test both ways. Because: A user reads every default in one file, and the test fails when the file and the code differ.
+- **Rejected:** `docs`: The defaults written in the format document only, as now. Because: Nothing holds them to the code, so they drift.
+- **Rejected:** `printed`: A command prints the defaults from the code. Because: There is no file to read without the tool, and the comment on each option would live in the code.
+- **Lock-in:** cheap
+- **Terms:** `code`, `spottor`, `test`
+
+The file is `spottor.example.toml`. This repository's own `spottor.toml` stays as it is, since it sets values that differ from the defaults. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+## Retired
+
+- <a id="store-d004"></a>STORE-D004 A run covers the specs below it: retired 2026-11-26 (superseded by [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it)

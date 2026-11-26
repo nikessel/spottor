@@ -8,7 +8,6 @@
 
 | decision | for | grade | why |
 |---|---|---|---|
-| [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
@@ -92,7 +91,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) The rungs |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested |
@@ -165,6 +163,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-029](needs.md#need-029) A person reads the whole spec |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-030](needs.md#need-030) A run cut short never breaks a spec |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-031](needs.md#need-031) Time is measured, not estimated |
+| 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-032](needs.md#need-032) The documented defaults are the tool's defaults |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs |
@@ -198,30 +197,30 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 | kind | proposed | active | later | retired | total |
 |---|---|---|---|---|---|
-| need | 0 | 31 | 0 | 0 | 31 |
+| need | 1 | 31 | 0 | 0 | 32 |
 | non-goal | 0 | 2 | 0 | 0 | 2 |
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 138 | 0 | 0 | 138 |
-| decision | 0 | 117 | 0 | 0 | 117 |
+| requirement | 35 | 138 | 0 | 0 | 173 |
+| decision | 0 | 134 | 0 | 2 | 136 |
 | question | 2 | 0 | 0 | 0 | 2 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
-| term | | | | | 76 |
+| term | | | | | 82 |
 
 ## Areas
 
-- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 15, decisions: 9)
-- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 19, decisions: 14)
-- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 18, decisions: 18)
-- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 5, decisions: 5)
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 17, decisions: 10)
+- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 26, decisions: 15)
+- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
+- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 6)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
-- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 16, decisions: 22)
+- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 28)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 7)
-- [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 17, decisions: 18)
-- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 14, decisions: 9)
-- [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 9, decisions: 6)
+- [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 23, decisions: 22)
+- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 17, decisions: 10)
+- [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 13, decisions: 8)
 
 ## Views
 

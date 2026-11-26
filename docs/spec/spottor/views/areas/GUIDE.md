@@ -93,6 +93,21 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets`
 - **Code mode:** autonomous
 
+### <a id="guide-r006"></a>GUIDE-R006 A guide on context
+
+> spottor SHALL print a guide on writing context.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) A guide on writing context
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="guide-d001"></a>GUIDE-D001 The guides are governed content
@@ -171,3 +186,18 @@ F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draf
 - **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
 
 F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05.
+
+
+### <a id="guide-d006"></a>GUIDE-D006 A guide on writing context
+
+> spottor prints a guide on writing context, and the method guide points to it.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `guide`: A guide of its own. Because: The principles hold for every kind, so one guide says them once.
+- **Rejected:** `docs`: A document in the repository that spottor does not print. Because: An agent in another repository would not find it.
+- **Rejected:** `kinds`: A part of the guide of each kind. Because: The same principles would be repeated in every guide of a kind.
+- **Lock-in:** cheap
+- **Terms:** `context`, `spottor`
+
+It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording the reviews a person gives, and keeping context current. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).

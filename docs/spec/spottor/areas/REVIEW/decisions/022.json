@@ -1,0 +1,70 @@
+{
+  "title": "A context is checked again when what it explains changes",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "ruling": "A context records the revision, the anchored code and the references it explains, and is due when one of them changes.",
+  "chosen": {
+    "key": "pinned",
+    "summary": "A pin of each, and a warning when one changes.",
+    "because": "Check finds a context that may no longer hold, the same way it finds a changed citation."
+  },
+  "rejected": {
+    "age": {
+      "summary": "A context is due again after a fixed time.",
+      "because": "It brings back contexts that still hold, and misses a change made the day after."
+    },
+    "guide": {
+      "summary": "The guide asks the agent to keep context current, with no check.",
+      "because": "Nothing finds a context that was missed."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "code": "f61ccb9bc58e",
+      "context": "12064106e223",
+      "due": "94e0121abe21",
+      "reference": "7ddb9ba4c29a",
+      "revision": "67ef9658aeda"
+    }
+  },
+  "context": [
+    "nikessel, round 1: a change to the code or a rephrased item triggers another look at the context, to revise it and remove what no longer applies. The triggers were proposed by the agent and stood in rounds 2 and 3. A context write, or `spottor context ID --reviewed`, clears it. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  ]
+}

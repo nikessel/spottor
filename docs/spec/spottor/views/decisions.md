@@ -15,6 +15,7 @@
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | A spec id written in a content file is an error, and the way from a file to its items is a command. | `ban` | active | nikessel (medium) |
 | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it. | `which` | active | nikessel (high/likely) |
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
+| [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
 
 ## [AUTO](areas/AUTO.md) Automation
 
@@ -28,12 +29,14 @@
 | [AUTO-D006](areas/AUTO.md#auto-d006) Automation is an area | Automation is an area of its own, and the item model holds only the place for the mode and the author of each write. | `area` | active | nikessel (medium) |
 | [AUTO-D007](areas/AUTO.md#auto-d007) The rungs | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | active | nikessel (medium) |
 | [AUTO-D008](areas/AUTO.md#auto-d008) Each write records its mode and author | Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice. | `each-write` | active | nikessel (medium) |
-| [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement | The code of a requirement carries one mode, declared when it is built. | `requirement` | active | nikessel (low) |
+| [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired) | The code of a requirement carries one mode, declared when it is built. | `requirement` | retired | nikessel (low) |
 | [AUTO-D010](areas/AUTO.md#auto-d010) The autonomy setup | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
 | [AUTO-D011](areas/AUTO.md#auto-d011) The choices of the agent, graded | A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason. | `field` | active | nikessel (medium) |
 | [AUTO-D012](areas/AUTO.md#auto-d012) Risk is nested | A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings. | `binding` | active | nikessel (low) |
 | [AUTO-D013](areas/AUTO.md#auto-d013) Autonomy against its later cost | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | active | nikessel (medium) |
 | [AUTO-D014](areas/AUTO.md#auto-d014) Disagreement and check-ins | Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes. | `setting` | active | nikessel (low) |
+| [AUTO-D015](areas/AUTO.md#auto-d015) Code carries its mode for each piece of code | The code mode is a property of the anchored code, held once for each piece of code. | `code` | active |  |
+| [AUTO-D016](areas/AUTO.md#auto-d016) Writing context has its own autonomy | The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous. | `own` | active |  |
 
 ## [CLI](areas/CLI.md) Command line
 
@@ -57,6 +60,7 @@
 | [CLI-D016](areas/CLI.md#cli-d016) One gate at a time | Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit. | `one` | active | nikessel (high/likely) |
 | [CLI-D017](areas/CLI.md#cli-d017) One crate | The product is one package with a library and a thin binary, with one module for each area. | `one` | active | nikessel (high/likely) |
 | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git. | `fixtures` | active | nikessel (high/likely) |
+| [CLI-D019](areas/CLI.md#cli-d019) Typed paths are read from where spottor runs | A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository. | `here` | active |  |
 
 ## [GUIDE](areas/GUIDE.md) Guidance
 
@@ -67,6 +71,7 @@
 | [GUIDE-D003](areas/GUIDE.md#guide-d003) A guide for each kind | Each kind has a guide that says what it is and the rules for writing one, read before writing one. | `per-kind` | active | nikessel (high/likely) |
 | [GUIDE-D004](areas/GUIDE.md#guide-d004) When spottor pays off | The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks. | `readme` | active | nikessel (very_high/very_likely) |
 | [GUIDE-D005](areas/GUIDE.md#guide-d005) How much to ask at once is guidance | How many questions to ask at once is guidance with things to weigh, which the human overrides. | `guidance` | active | nikessel (high/likely) |
+| [GUIDE-D006](areas/GUIDE.md#guide-d006) A guide on writing context | spottor prints a guide on writing context, and the method guide points to it. | `guide` | active |  |
 
 ## [LANG](areas/LANG.md) Controlled language
 
@@ -108,6 +113,12 @@
 | [MODEL-D020](areas/MODEL.md#model-d020) Findings | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | active |  |
 | [MODEL-D021](areas/MODEL.md#model-d021) Low risk for now | The item model and review stay at low risk until users show uses of spottor where a bug costs more. | `low` | active |  |
 | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool. | `two` | active | nikessel (very_high/very_likely) |
+| [MODEL-D023](areas/MODEL.md#model-d023) Every item carries its context | Every item holds a context of levels, references and reviews, kept outside its meaning. | `core` | active |  |
+| [MODEL-D024](areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer | A decision holds its question and its options apart from its choice, and a question holds options of the same shape. | `apart` | active |  |
+| [MODEL-D025](areas/MODEL.md#model-d025) Context is written in levels of detail | A context is written in four levels, summary, overview, detail and record, each adding to the one before. | `levels` | active |  |
+| [MODEL-D026](areas/MODEL.md#model-d026) The configuration bounds each level for each kind | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
+| [MODEL-D027](areas/MODEL.md#model-d027) A shape sits at a level | An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels. | `levelled` | active |  |
+| [MODEL-D028](areas/MODEL.md#model-d028) A reference may quote a report | A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report. | `quote` | active |  |
 
 ## [PARSE](areas/PARSE.md) Parsers
 
@@ -143,6 +154,10 @@
 | [REVIEW-D016](areas/REVIEW.md#review-d016) A deferred act holds back its warnings | While an act of an item is deferred, the warnings about that act are held back, and every other check holds. | `hold-back` | active | nikessel (medium) |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | A deferral records its point, a reason of one sentence, and the mode and author of its write. | `full` | active | nikessel (high/likely) |
 | [REVIEW-D018](areas/REVIEW.md#review-d018) Due items and the gate | A check reports each due item as a warning, and the configuration sets whether it fails a gate. | `warn` | active | nikessel (high/likely) |
+| [REVIEW-D019](areas/REVIEW.md#review-d019) A person's review is recorded in the context | An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context. | `entry` | active |  |
+| [REVIEW-D020](areas/REVIEW.md#review-d020) The agent records the reviews a person gives | The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees. | `agent` | active |  |
+| [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item | A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it. | `recorded` | active |  |
+| [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes | A context records the revision, the anchored code and the references it explains, and is due when one of them changes. | `pinned` | active |  |
 
 ## [STORE](areas/STORE.md) Storage
 
@@ -151,12 +166,14 @@
 | [STORE-D001](areas/STORE.md#store-d001) JSON, one file for each item | Each item is a JSON file of its own, in canonical form. | `json` | active |  |
 | [STORE-D002](areas/STORE.md#store-d002) Writes as git does them | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
 | [STORE-D003](areas/STORE.md#store-d003) A version record and migrations | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | active |  |
-| [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | active |  |
+| [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it (retired) | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | retired |  |
 | [STORE-D005](areas/STORE.md#store-d005) The layout of a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
 | [STORE-D006](areas/STORE.md#store-d006) The lock and the index live in the git directory | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
 | [STORE-D007](areas/STORE.md#store-d007) A cache keyed by content hash | Each parsed file is cached by its content hash, so a run parses again only what changed. | `hash` | active | nikessel (high/likely) |
 | [STORE-D008](areas/STORE.md#store-d008) Hand edits are allowed and checked | A spec file may be edited by hand, and the check reports what a hand edit got wrong. | `allowed` | active | nikessel (medium) |
 | [STORE-D009](areas/STORE.md#store-d009) The configuration and its keys | The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key. | `cascade` | active | nikessel (medium) |
+| [STORE-D010](areas/STORE.md#store-d010) A run finds the spec around it | A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository. | `around` | active |  |
+| [STORE-D011](areas/STORE.md#store-d011) An example configuration lists every option at its default | The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test. | `example` | active |  |
 
 ## [VIEW](areas/VIEW.md) Views
 
@@ -168,3 +185,5 @@
 | [VIEW-D004](areas/VIEW.md#view-d004) The views | The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title. | `pages` | active | nikessel (high/likely) |
 | [VIEW-D005](areas/VIEW.md#view-d005) The same input gives the same output | The same spec and content give the same views and diagnostics, and the only outside input is the date. | `deterministic` | active | nikessel (high/likely) |
 | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | The product depends on a short list of crates, with no async runtime, no network crate and no code in another language. | `budget` | active | nikessel (medium) |
+| [VIEW-D007](areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision | A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them. | `follow` | active |  |
+| [VIEW-D008](areas/VIEW.md#view-d008) spottor shows the depth it is asked for | The views print every level, and show prints up to the level asked for, so the reader chooses the depth. | `asked` | active |  |

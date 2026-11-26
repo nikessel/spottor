@@ -256,6 +256,186 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Enforced in:** test: `tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning`
 - **Code mode:** autonomous
 
+### <a id="model-r017"></a>MODEL-R017 Each item holds a context
+
+> spottor SHALL hold a context for each item.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** construction
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+A context holds levels, references, reviews and what it explains.
+
+
+### <a id="model-r018"></a>MODEL-R018 A change of context keeps the revision
+
+> spottor SHALL keep the revision of an item when only its context changes.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
+- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
+- **Terms:** `context`, `revision`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r019"></a>MODEL-R019 The choice apart from the options
+
+> spottor SHALL keep the options of a decision apart from its choice.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** construction
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The question and the options come first, then the choice and the rejected options by key.
+
+
+### <a id="model-r020"></a>MODEL-R020 A missing part of a context
+
+> IF an item lacks a part of the context that its kind needs, THEN spottor SHALL report a diagnostic at the configured level.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
+- **Terms:** `context`, `diagnostic`, `kind`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r021"></a>MODEL-R021 The length of a level
+
+> IF a level of a context holds more words than its configured maximum, or fewer than its minimum, THEN spottor SHALL report a warning.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D025](../areas/MODEL.md#model-d025) Context is written in levels of detail; [MODEL-D026](../areas/MODEL.md#model-d026) The configuration bounds each level for each kind
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r022"></a>MODEL-R022 What a level counts
+
+> spottor SHALL leave code blocks out of the word count of a level.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D026](../areas/MODEL.md#model-d026) The configuration bounds each level for each kind
+- **Terms:** `code`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+References and quotes are held apart from the levels, so they do not count either.
+
+
+### <a id="model-r023"></a>MODEL-R023 A reference to no item
+
+> IF a reference names an item that does not exist, THEN spottor SHALL report an error.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
+- **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) A reference may quote a report
+- **Terms:** `reference`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r024"></a>MODEL-R024 A lost quote
+
+> IF a quote no longer appears in the report it names, THEN spottor SHALL report an error.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
+- **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) A reference may quote a report
+- **Terms:** `quote`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r025"></a>MODEL-R025 Context on command
+
+> spottor SHALL write the context of an item on command.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="model-r026"></a>MODEL-R026 Options on command
+
+> spottor SHALL write the options of an item on command.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+Decisions and questions hold options.
+
+
+### <a id="model-r027"></a>MODEL-R027 Every option chosen or rejected
+
+> IF an option of a decision is neither chosen nor rejected, THEN spottor SHALL report a diagnostic.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
+- **Terms:** `diagnostic`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+Supersedes MODEL-R014 (a decision names what it rejected) once it is built.
+
+
 ## Decisions
 
 ### <a id="model-d001"></a>MODEL-D001 The kinds of item
@@ -589,6 +769,94 @@ Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be 
 - **Taken on behalf of:** nikessel (very_high/very_likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47).
 
 Follows MODEL-D015 and batch 5. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-MODL-01.
+
+
+### <a id="model-d023"></a>MODEL-D023 Every item carries its context
+
+> Every item holds a context of levels, references and reviews, kept outside its meaning.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `core`: A context in the core of every kind. Because: Every kind is read later by a developer who was not there, and a context outside the meaning changes no revision.
+- **Rejected:** `beside`: A markdown file next to each item. Because: Check would not read it, so it would go stale unseen, as the briefs outside the spec did.
+- **Rejected:** `decisions`: A context on decisions only. Because: Requirements, needs and the other kinds are also written without the human, and need the same account.
+- **Lock-in:** costly
+- **Terms:** `context`, `reference`, `review`
+
+nikessel read the blind brief of AUTO-D009 (code carries its mode) on 2026-11-26 and found the spec itself too thin to review: a one-line context and one rejected option. The context replaces the rationale of every kind and the context list of a decision. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="model-d024"></a>MODEL-D024 A decision keeps its question and options apart from its answer
+
+> A decision holds its question and its options apart from its choice, and a question holds options of the same shape.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `apart`: The question and the options, then the choice and the rejected options by key. Because: The question and the options can then be shown before the answer, and a question and a decision share one shape.
+- **Rejected:** `inline`: Each summary inside the choice and the rejected options, as before. Because: The options could not be shown without the answer beside them.
+- **Lock-in:** costly
+
+Follows from showing a decision blind first (VIEW, what is shown first). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="model-d025"></a>MODEL-D025 Context is written in levels of detail
+
+> A context is written in four levels, summary, overview, detail and record, each adding to the one before.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `levels`: Four named levels, each adding to the last. Because: A reader can stop at any level, and the depth shown can follow how long ago a human last saw the item.
+- **Rejected:** `free`: One text with no limit. Because: The reader cannot tell what to skip, and nothing signals an item that does too much.
+- **Rejected:** `single`: One background text, with a limit that grows with the rung. Because: How much is shown would follow how the item was written, not what the reader knows.
+- **Lock-in:** costly
+- **Terms:** `context`
+
+The idea of levels is nikessel's (round 1); the names and sizes were proposed by the agent and agreed in round 2. The writer judges how deep an item goes: a small item may stop at its summary. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="model-d026"></a>MODEL-D026 The configuration bounds each level for each kind
+
+> The configuration bounds the words each level adds for each kind, with no minimum by default.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `level-kind`: A minimum and a maximum of words for each level and kind. Because: A requirement needs less than a decision, and a project can set the bounds it wants.
+- **Rejected:** `level`: Bounds for each level, the same for every kind. Because: A requirement would get room it does not need, so the bound would not signal one that does too much.
+- **Rejected:** `rung`: One bound for each rung. Because: The length would follow how the item was written, while every item is written in full.
+- **Lock-in:** cheap
+- **Terms:** `kind`
+
+Defaults: a maximum of 60, 200, 400 and 600 words added for decisions and questions, and half that for every other kind (round 3, question 3). References, quotes and code blocks do not count. This repository sets no minimum. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="model-d027"></a>MODEL-D027 A shape sits at a level
+
+> An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `levelled`: Each shape names its level. Because: A short shape helps in the summary, and a long one belongs with the detail.
+- **Rejected:** `detail`: Shapes show from the detail level only. Because: A one-line shape that would make the summary clear would be hidden.
+- **Rejected:** `single`: One shape for each option, always shown. Because: A long shape would crowd the options, and a short one cannot show everything.
+- **Lock-in:** costly
+- **Terms:** `code`, `context`
+
+A shape is code, pseudo code, JSON, TOML or a command: anything a markdown code block holds; diagrams later. nikessel, round 2: the shape belongs to a level the model chooses, not to a fixed one. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="model-d028"></a>MODEL-D028 A reference may quote a report
+
+> A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `quote`: Copied text, checked against the report. Because: The reader sees the one sentence that matters, and check finds it when the report no longer says it.
+- **Rejected:** `id`: The id alone, as before. Because: The reader has to read the whole report to find the part that matters.
+- **Rejected:** `section`: A selector into the markdown of the report, such as a heading. Because: It points at a section, not at the sentence, and the reader has to open the report.
+- **Lock-in:** costly
+- **Terms:** `pin`, `reference`
+
+nikessel, round 1: a reference can pull out the one sentence of a report that matters, read inline. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
 
 ## Questions

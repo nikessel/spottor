@@ -243,6 +243,36 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Enforced in:** test: `tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning`
 - **Code mode:** autonomous
 
+### <a id="anchor-r016"></a>ANCHOR-R016 Code with no record
+
+> IF a requirement names code that has no record, THEN spottor SHALL report an error.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
+- **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector
+- **Terms:** `code`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="anchor-r017"></a>ANCHOR-R017 A record no requirement names
+
+> IF no requirement names a code record, THEN spottor SHALL report an error.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
+- **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector
+- **Terms:** `code record`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="anchor-d001"></a>ANCHOR-D001 What an anchor selects
@@ -383,3 +413,17 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-09.
+
+
+### <a id="anchor-d010"></a>ANCHOR-D010 Code records are kept in one file, keyed by selector
+
+> The code records of a spec are kept in one file, keyed by selector.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `file`: One file, keyed by selector. Because: Requirement files stay readable, no ids are renumbered on a merge, and a fix rewrites one key and the requirements that name it.
+- **Rejected:** `ids`: A file for each record, named by an id that requirements cite. Because: Requirements would name code by an id a reader has to look up, and the ids would collide across branches.
+- **Lock-in:** costly
+- **Terms:** `code record`, `selector`, `spec`
+
+The file is `code.json` at the root of the spec. A record holds the hash and the mode of its code, and no history of its own: git has that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).

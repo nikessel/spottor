@@ -288,6 +288,21 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 - **Enforced in:** test: `tests/anchor.rs::content_that_existed_before_the_item_can_be_anchored`
 - **Code mode:** autonomous
 
+### <a id="cli-r019"></a>CLI-R019 A typed path from where spottor runs
+
+> spottor SHALL read a selector typed on the command line relative to the directory where it runs.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
+- **Cites:** [CLI-D019](../areas/CLI.md#cli-d019) Typed paths are read from where spottor runs
+- **Terms:** `selector`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="cli-d001"></a>CLI-D001 Ids that collide across branches
@@ -572,3 +587,17 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-
 - **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VERI.
+
+
+### <a id="cli-d019"></a>CLI-D019 Typed paths are read from where spottor runs
+
+> A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `here`: From the current directory, as Cargo does. Because: A path typed in a subdirectory then means what the shell means by it.
+- **Rejected:** `root`: From the root of the repository, as before. Because: A path the shell completed in a subdirectory would name the wrong file.
+- **Lock-in:** cheap
+- **Terms:** `spottor`
+
+Selectors of a lint stay at the root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).

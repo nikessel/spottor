@@ -153,6 +153,72 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Enforced in:** test: `tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second`
 - **Code mode:** autonomous
 
+### <a id="view-r010"></a>VIEW-R010 The choice after the options
+
+> WHILE no human has seen a decision, spottor SHALL fold its answer after its options.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The answer is the choice, its reasons and the reviews; the context, the question and the options come first.
+
+
+### <a id="view-r011"></a>VIEW-R011 A decision shown blind
+
+> WHEN asked to show a decision blind, spottor SHALL leave out its choice.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
+- **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="view-r012"></a>VIEW-R012 Shown to a level
+
+> WHEN asked to show an item to a level, spottor SHALL print its context up to that level.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
+- **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The shapes of its options show up to that level too.
+
+
+### <a id="view-r013"></a>VIEW-R013 Every level in the views
+
+> spottor SHALL print every level of the context of an item in its view.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
+- **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
+- **Terms:** `context`, `spottor`, `view`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="view-d001"></a>VIEW-D001 Speed targets
@@ -248,3 +314,34 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06.
+
+
+### <a id="view-d007"></a>VIEW-D007 What is shown first follows whether a human has seen the decision
+
+> A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `follow`: Blind first until a human has seen it. Because: The reader weighs the options before the choice where nobody checked it, and reads the answer first where someone did.
+- **Rejected:** `answer`: Always the answer first. Because: A choice nobody checked would steer the reader before they weigh the options.
+- **Rejected:** `blind`: Always blind first. Because: A decision the reader took part in would hide an answer they already know.
+- **Lock-in:** cheap
+- **Terms:** `context`, `review`
+
+nikessel, 2026-11-26, after the blind brief of AUTO-D009 (code carries its mode). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="view-d008"></a>VIEW-D008 spottor shows the depth it is asked for
+
+> The views print every level, and show prints up to the level asked for, so the reader chooses the depth.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `asked`: Full views, and a level on show. Because: The views stay the same for the same spec, and the agent picks the depth by the guide.
+- **Rejected:** `dated`: spottor picks the depth from the date. Because: The views would change with the date, against VIEW-D005.
+- **Rejected:** `summary`: The summary only, the rest on request. Because: A reader of the committed views would never see the rest.
+- **Lock-in:** cheap
+- **Grounds:** [VIEW-D005](../areas/VIEW.md#view-d005) The same input gives the same output
+- **Terms:** `view`
+
+The depth by how long ago a human last saw the item (7, 30 and 90 days) lives in the viewer and in the guide, not in spottor's output, which holds no date. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).

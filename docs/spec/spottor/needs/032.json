@@ -1,0 +1,43 @@
+{
+  "title": "The documented defaults are the tool's defaults",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "rationale": [
+    "nikessel, 2026-11-26: an example configuration lists every option at its default, and a test keeps it equal to the code, so the documented defaults never drift from the ones the tool uses. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL let a user read, in one file, the default it uses for every option.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "df221598b2e8",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spottor": "582a21b00904"
+  }
+}

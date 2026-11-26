@@ -1,0 +1,63 @@
+{
+  "title": "Code records are kept in one file, keyed by selector",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "ruling": "The code records of a spec are kept in one file, keyed by selector.",
+  "chosen": {
+    "key": "file",
+    "summary": "One file, keyed by selector.",
+    "because": "Requirement files stay readable, no ids are renumbered on a merge, and a fix rewrites one key and the requirements that name it."
+  },
+  "rejected": {
+    "ids": {
+      "summary": "A file for each record, named by an id that requirements cite.",
+      "because": "Requirements would name code by an id a reader has to look up, and the ids would collide across branches."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "terms": {
+      "code record": "1371422e877e",
+      "selector": "d68ce6501eab",
+      "spec": "ccc01e7f959b"
+    }
+  },
+  "context": [
+    "The file is `code.json` at the root of the spec. A record holds the hash and the mode of its code, and no history of its own: git has that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  ]
+}

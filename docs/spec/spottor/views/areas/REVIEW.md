@@ -285,6 +285,105 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Enforced in:** test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it`
 - **Code mode:** autonomous
 
+### <a id="review-r018"></a>REVIEW-R018 A review joins the context
+
+> WHEN a review is recorded, spottor SHALL add an entry for it to the context of the item.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
+- **Cites:** [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context
+- **Terms:** `context`, `review`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The entry holds the person, the date, the outcome (agreed or changed) and a note.
+
+
+### <a id="review-r019"></a>REVIEW-R019 A review only for the person acted for
+
+> IF an agent records a review for a person it does not act for, THEN spottor SHALL refuse the write.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
+- **Cites:** [REVIEW-D020](../areas/REVIEW.md#review-d020) The agent records the reviews a person gives
+- **Terms:** `review`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="review-r020"></a>REVIEW-R020 When a human last saw it
+
+> spottor SHALL show, for each item, when a human last saw it.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
+- **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+Never, when no human has.
+
+
+### <a id="review-r021"></a>REVIEW-R021 Changed since a human saw it
+
+> spottor SHALL show whether an agent changed an item at autonomous after a human last saw it.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
+- **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
+- **Terms:** `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="review-r022"></a>REVIEW-R022 A due context
+
+> WHEN an item is rephrased, its anchored code changes, or an item its context references changes, spottor SHALL report its context as due.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
+- **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
+- **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="review-r023"></a>REVIEW-R023 What a context explains
+
+> WHEN a context is written or marked reviewed, spottor SHALL record what it now explains.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
+- **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The revision of the item, a hash over its anchored code, and the revision of each item it references.
+
+
 ## Decisions
 
 ### <a id="review-d001"></a>REVIEW-D001 What can be deferred
@@ -568,6 +667,66 @@ Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-
 - **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-13.
+
+
+### <a id="review-d019"></a>REVIEW-D019 A person's review is recorded in the context
+
+> An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `entry`: A review entry in the context, with the record of the agent's choice kept. Because: Keeping the record lets the confidence of the agent be compared later with what the person found.
+- **Rejected:** `clear`: Remove the record of the agent's choice when a person reviews it. Because: How sure the agent was would be lost.
+- **Rejected:** `status`: A new state in the lifecycle. Because: A review says who saw the item, not where it stands, so one lifecycle stays.
+- **Lock-in:** costly
+- **Terms:** `context`, `review`
+
+The record of the agent's choice is `on_behalf`. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="review-d020"></a>REVIEW-D020 The agent records the reviews a person gives
+
+> The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `agent`: The agent records the review for the person it acts for. Because: Feedback is given in the viewer and in conversation, where the person runs no command.
+- **Rejected:** `person`: Only a command run by the person counts. Because: Most feedback would go unrecorded, since the person rarely runs spottor.
+- **Rejected:** `viewer`: The viewer records it when the person opens the item. Because: Opening is not reviewing, and the viewer keeps no state.
+- **Lock-in:** cheap
+- **Terms:** `review`
+
+nikessel, round 2: it is the agent's job to mark an item reviewed when nikessel gives feedback on it; a later change by the agent is reviewed only once nikessel agrees to it. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="review-d021"></a>REVIEW-D021 When a human last saw an item
+
+> A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `recorded`: Recorded events only. Because: Each one is in the spec, so every reader gets the same answer without state in a viewer.
+- **Rejected:** `opened`: The viewer also records each time a person opens an item. Because: It needs state in the viewer, and opening is not reading.
+- **Rejected:** `rung`: No date, only whether a human ever took part. Because: An item seen a year ago would show like one seen today.
+- **Lock-in:** cheap
+- **Terms:** `review`
+
+Never counts as the longest time ago. A later write by an agent at autonomous keeps the date and marks the item changed since (round 3, question 4). The viewer picks its default depth from this date: summary within 7 days, overview within 30, detail within 90, everything after that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="review-d022"></a>REVIEW-D022 A context is checked again when what it explains changes
+
+> A context records the revision, the anchored code and the references it explains, and is due when one of them changes.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `pinned`: A pin of each, and a warning when one changes. Because: Check finds a context that may no longer hold, the same way it finds a changed citation.
+- **Rejected:** `age`: A context is due again after a fixed time. Because: It brings back contexts that still hold, and misses a change made the day after.
+- **Rejected:** `guide`: The guide asks the agent to keep context current, with no check. Because: Nothing finds a context that was missed.
+- **Lock-in:** costly
+- **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `revision`
+
+nikessel, round 1: a change to the code or a rephrased item triggers another look at the context, to revise it and remove what no longer applies. The triggers were proposed by the agent and stood in rounds 2 and 3. A context write, or `spottor context ID --reviewed`, clears it. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
 
 ## Questions

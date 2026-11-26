@@ -141,6 +141,15 @@
     "definition": "Any file in the repository outside the directories of the specs.",
     "status": "approved"
   },
+  "code record": {
+    "kind": {
+      "noun": {
+        "plural": "code records"
+      }
+    },
+    "definition": "The hash and the mode of a piece of anchored code, held once however many requirements name it.",
+    "status": "approved"
+  },
   "concurrent run": {
     "kind": {
       "noun": {
@@ -180,6 +189,15 @@
       }
     },
     "definition": "A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.",
+    "status": "approved"
+  },
+  "context": {
+    "kind": {
+      "noun": {
+        "plural": "contexts"
+      }
+    },
+    "definition": "The account an item carries of why it exists, what was weighed and what it touches, kept outside its meaning so that a change to it changes no revision.",
     "status": "approved"
   },
   "converter": {
@@ -488,6 +506,33 @@
     "definition": "The Rust crate for graphs that the code uses to hold items and their links.",
     "status": "approved"
   },
+  "pin": {
+    "kind": {
+      "noun": {
+        "plural": "pins"
+      }
+    },
+    "definition": "What a link holds of its target: its revision, and its grade when it has one.",
+    "status": "approved"
+  },
+  "quote": {
+    "kind": {
+      "noun": {
+        "plural": "quotes"
+      }
+    },
+    "definition": "A sentence copied from a report into a reference, which the tool checks the report still holds.",
+    "status": "approved"
+  },
+  "reference": {
+    "kind": {
+      "noun": {
+        "plural": "references"
+      }
+    },
+    "definition": "A link from a context to an item that explains part of it, holding a pin of that item.",
+    "status": "approved"
+  },
   "rest": {
     "kind": {
       "verb": {
@@ -525,6 +570,15 @@
       }
     },
     "definition": "One step of the ladder of modes, from facts only to autonomous, that says how much the agent decided.",
+    "status": "approved"
+  },
+  "selector": {
+    "kind": {
+      "noun": {
+        "plural": "selectors"
+      }
+    },
+    "definition": "The path of a file, with an optional part of it such as a function or a heading, that an anchor names.",
     "status": "approved"
   },
   "setup": {

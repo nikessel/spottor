@@ -177,7 +177,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
-- **Cites:** [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement
+- **Cites:** [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired)
 - **Terms:** `code`, `mode`, `spottor`
 - **Implemented in:** `src/auto/code_mode.rs::record_code_mode`, `src/auto/code_mode.rs::CodeModeArg`
 - **Enforced in:** test: `tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling`, test: `tests/anchor.rs::anchoring_an_implementation_records_the_code_mode`
@@ -302,6 +302,117 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 - **Implemented in:** `src/auto/mod.rs::<TxState>::checked`, `src/auto/activity.rs::since_checkin`, `src/auto/config.rs::ActivitySection`
 - **Enforced in:** test: `tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend`
 - **Code mode:** autonomous
+
+### <a id="auto-r020"></a>AUTO-R020 The mode of each piece of code
+
+> spottor SHALL record the code mode of each anchored piece of code once, however many requirements anchor it.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Code carries its mode for each piece of code
+- **Terms:** `anchor`, `code`, `mode`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+Supersedes AUTO-R011 (the code mode) once it is built.
+
+
+### <a id="auto-r021"></a>AUTO-R021 Linking keeps the code mode
+
+> WHEN an anchor names code that already has a record, spottor SHALL keep the mode of that record unless the write declares another.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Code carries its mode for each piece of code
+- **Terms:** `anchor`, `code`, `mode`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+The bug met on 2026-11-26 (ea89c8c): anchoring code without a code mode overwrote it.
+
+
+### <a id="auto-r022"></a>AUTO-R022 The code mode under every ceiling
+
+> IF the code mode of a piece of code is above the ceiling of a requirement that anchors it, THEN spottor SHALL refuse the write.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Code carries its mode for each piece of code
+- **Terms:** `anchor`, `ceiling`, `code`, `mode`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="auto-r023"></a>AUTO-R023 Code in the totals of modes
+
+> spottor SHALL count the anchored code of each mode in the totals of modes.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Code carries its mode for each piece of code
+- **Terms:** `anchor`, `code`, `mode`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="auto-r024"></a>AUTO-R024 The default mode of context
+
+> spottor SHALL take the default mode of a write of context from the entry for context in the setup.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Writing context has its own autonomy
+- **Terms:** `context`, `mode`, `setup`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="auto-r025"></a>AUTO-R025 The ceiling of context
+
+> IF a write of context records a mode above the ceiling for context, THEN spottor SHALL refuse the write.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Writing context has its own autonomy
+- **Terms:** `ceiling`, `context`, `mode`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="auto-r026"></a>AUTO-R026 A write of context is its own act
+
+> spottor SHALL record a write of context with an act of its own.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** construction
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Writing context has its own autonomy
+- **Terms:** `context`, `spottor`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
 
 ## Decisions
 
@@ -429,22 +540,6 @@ Session 8, batch 1, question 1. The agent is less sure that nikessel wants no ru
 Session 8, batch 1, questions 2 and 3. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-02.
 
 
-### <a id="auto-d009"></a>AUTO-D009 Code carries its mode for each requirement
-
-> The code of a requirement carries one mode, declared when it is built.
-
-- **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `requirement`: One mode for each built requirement. Because: It is simple to build and to read, and a trailer on each commit was a costly design with low confidence.
-- **Rejected:** `commit`: A trailer on each commit, read by blame. Because: It is costly to build, and the confidence in it was low.
-- **Lock-in:** costly
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `code`, `mode`
-- **Taken on behalf of:** nikessel (low, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47).
-
-Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, as the coordinator advised. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02.
-
-
 ### <a id="auto-d010"></a>AUTO-D010 The autonomy setup
 
 > The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.
@@ -523,3 +618,41 @@ Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUT
 - **Taken on behalf of:** nikessel (low, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47).
 
 Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-07.
+
+
+### <a id="auto-d015"></a>AUTO-D015 Code carries its mode for each piece of code
+
+> The code mode is a property of the anchored code, held once for each piece of code.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `code`: One record for each piece of code, holding its hash and mode, which requirements name. Because: Two requirements can anchor the same code, so only a record of the code itself gives one answer, kept in the spec without walking history.
+- **Rejected:** `commit`: A trailer on each commit, read through blame. Because: Reading it walks history, and a trailer grows with each requirement linked to the same code.
+- **Rejected:** `link`: One mode on each anchor, with a check that keeps the copies equal. Because: It stores one fact once for each requirement, and the mode belongs to the code, not to the link.
+- **Rejected:** `notes`: Line ranges in git notes, written by the harness of the agent. Because: It lives outside the spec, is not pushed by default, and gives agent or human rather than a rung.
+- **Rejected:** `requirement`: One mode on each requirement, as before. Because: Shared code would carry as many modes as requirements, and linking existing code would overwrite how it was written.
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `anchor`, `code`, `mode`
+
+Supersedes AUTO-D009 (code carries its mode for each requirement), which the agent took for nikessel on 2026-11-25 with low confidence. The options were put again on 2026-11-26 with the agent's suggestion, link; nikessel chose code. 56 of the 543 anchored selectors are named by more than one requirement. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+### <a id="auto-d016"></a>AUTO-D016 Writing context has its own autonomy
+
+> The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous.
+
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `own`: An entry of its own in the setup. Because: Context explains an item rather than deciding it, so the agent can write it in full where the item itself waits for the human.
+- **Rejected:** `fixed`: Always autonomous, with no setting. Because: A project that wants the human to write the context could not say so.
+- **Rejected:** `kind`: Context follows the mode of the kind of its item. Because: Where the human decides each item, the agent could not write the account of it alone.
+- **Lock-in:** cheap
+- **Terms:** `ceiling`, `context`, `kind`, `setup`
+
+nikessel, round 1: writing context defaults to autonomous even where writing the items does not. A write of context records its own act, `context`, so it does not count as a change to the content of the item. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+
+## Retired
+
+- <a id="auto-d009"></a>AUTO-D009 Code carries its mode for each requirement: retired 2026-11-26 (superseded by [AUTO-D015](../areas/AUTO.md#auto-d015) Code carries its mode for each piece of code)
