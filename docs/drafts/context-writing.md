@@ -31,10 +31,15 @@ Once agreed, parts 1 and 2 become the guide `guides/context.md`, and part 3 beco
    viewer shows `summary` within 7 days, `overview` within 30, `detail` within 90, and everything
    after that or if never. The agent uses the same thresholds when it brings an item up, by asking
    `spottor show ID --level LEVEL` for the depth it needs.
-5. **Reference, don't repeat.** When a report, another item or a finding already explains
-   something, put its id in `refs` and say in one sentence what it shows. When one sentence of a
-   report is what matters, quote it in the reference; it is shown inline, and `check` makes sure
-   the report still says it.
+5. **Reference, don't repeat.** Never repeat what the spec already holds in a better form: the
+   item's own fields (title, statement, ruling, enforcers and why a stronger one wasn't possible,
+   `on_behalf`, the writes with their dates, modes and authors, the links), another item, a report
+   or a finding. Point to it instead: put its id in `refs` and say in one sentence what it shows.
+   The one exception is a quote: when one sentence of a report is what matters, quote it in the
+   reference; it is shown inline, and `check` makes sure the report still says it.
+
+   (nikessel, 2026-11-26, on the AUTO pilot: "anything that is available in a better format should
+   not be repeated", quotes from reports excepted.)
 6. **For a decision, the context and the options are the blind part.** The levels, the question
    and the options are shown before the answer when no human has seen the decision. They must not
    reveal or hint at the choice:
@@ -42,7 +47,10 @@ Once agreed, parts 1 and 2 become the guide `guides/context.md`, and part 3 beco
    - no "currently", "today" or "the code does";
    - the `record` tells the history up to the question. How it was answered, and who suggested
      what, goes into `chosen.because`, `rejected` and the review entries, which sit behind the
-     reveal.
+     reveal;
+   - the title is shown with the blind part, so a decision's title names what is decided, not the
+     answer: "Where the mode of code is recorded", not "A record per piece of code holds its
+     mode". The ruling states the answer.
 
    Other kinds have no hidden answer, so their context may explain directly.
 7. **Show the shape.** Where an option or an item changes data, a file, a command or code, show
@@ -65,8 +73,10 @@ Once agreed, parts 1 and 2 become the guide `guides/context.md`, and part 3 beco
 11. **Plain English and the house style.** Short sentences, active voice, lists where they help.
     No undefined jargon, no marketing words, no emoji. Inline code for commands, files and fields.
     Never copy text from toulmin 0.6.0 or its spec; describe it in your own words.
-12. **Honest about the record.** Say who decided and how sure they were where it matters. Say what
-    is unverified ("not run", "from memory") rather than implying it was checked.
+12. **Honest about the record.** Who decided, when, at which mode and how sure the agent was are
+    in the writes and `on_behalf`; don't restate them. Say what those fields cannot hold, where it
+    matters: who suggested which option, what a human said. Say what is unverified ("not run",
+    "from memory") rather than implying it was checked.
 
 ## 2. What each level holds, by kind
 
@@ -82,15 +92,19 @@ maximum per level (part 3).
     before that bears on it, quoted briefly with the batch and question number.
 
   Besides the levels, the question, and 2 to 5 options, each with a summary, a gain, a cost and
-  shapes where they apply. `chosen.because` says why; each rejected option gets a reason of one or
-  two sentences.
+  shapes where they apply. Every option that was weighed in the sources (a session batch, a draft,
+  a report) is an option of the decision, so the options are the record of what was weighed. A
+  decision that needs more than five, or whose options answer only part of its question, asks
+  two questions and is split. `chosen.because` says why; each rejected option gets a reason of
+  one or two sentences, specific to that option.
 - **Question:** like a decision, with no answer yet. The options must be complete enough for
   nikessel to pick one.
 - **Requirement:**
   - `summary`: why this statement;
-  - `overview`: what it covers and what it leaves out; how it is checked (the enforcer, and why a
-    stronger one wasn't possible); the decision it rests on (in `refs` and a clause, not
-    restated);
+  - `overview`: what it covers and what it leaves out; how it is checked, only where something
+    is particular to this requirement and not already in its enforcer fields (a gap in what the
+    enforcer proves, a second way it is held); the decision it rests on, only where a clause adds
+    to the link (why this decision, or which part of it);
   - `detail`: edge cases, and the shape of what it reads or writes;
   - `record`: where it came from.
 - **Need:**
@@ -692,3 +706,44 @@ Written by the agent for nikessel through spottor. A change of chosen key can't 
   selector, code record ("level" stays a plain word: lint levels and risk levels use it), and 74
   plain words.
 - Several statements were narrowed to one act each (L005); the detail moved to the rationale.
+
+## Answers on the AUTO pilot (nikessel, 2026-11-26)
+
+nikessel read the pilot (code/spottor f73a333) and answered the six questions:
+
+1. **Depth:** keep it as it is.
+2. **Who decided, in `because`:** remove it. Keep only what no field holds (AUTO-D015: "the agent
+   put the link first"). Never repeat what is elsewhere in a better format, quotes from reports
+   excepted. Principles 5 and 12 now say so.
+3. **Options weighed but missing:** C, both. Every option weighed in the sources becomes an option
+   with its own reason for rejection, and AUTO-D008 and AUTO-D014 are split, since each answered
+   two questions. Part 2 now says so.
+4. **Requirement overviews:** B, only what is particular to the requirement: no generic "checked by
+   tests" paragraph, no bare "it rests on X". Part 2 now says so.
+5. **Decision titles:** name what is decided, not the answer, since the title is shown blind.
+   Principle 6 now says so.
+6. **Words the ruling lint rejects:** B. `binding` became a term (the risk binding); `warn`,
+   `batch` and `ruled` became plain words.
+
+### Applied (code/spottor 1592b69)
+
+- **Splits:** AUTO-D008 into AUTO-D017 (what carries a mode) and AUTO-D018 (who is recorded beside
+  a mode); AUTO-D014 into AUTO-D019 (how the way to disagree is kept) and AUTO-D020 (how check-ins
+  are kept). Citers relinked: AUTO-R001 to D017, AUTO-R002 and R003 to D018, AUTO-R018 and R019 to
+  D020, GUIDE-R005 to D019. AUTO-D008 and D014 are retired ("split into ...").
+- **Mode of the new decisions:** `autonomous`, delegated, for nikessel, keeping the originals'
+  `on_behalf`, grades and review date. The rulings were the agent's choices for nikessel; only the
+  split was nikessel's. The relinks, retirements and title amendments were written at
+  `recommend:agent_first` for nikessel.
+- **Added options:** AUTO-D001 (input, telemetry), D002 (limit, flag), D003 (per period, a ref,
+  later), D006 (split), D007 (fewer), D012 (flat, by criticality), D013 (export, fuller), D016 (per
+  kind).
+- **Titles:** every AUTO decision has a neutral title (AUTO-D015: "Where the mode of code is
+  recorded").
+- **Requirements:** the generic paragraphs are gone; what stays is particular (AUTO-R007 also held
+  by construction, R026's weak enforcer, why R014 rests on AUTO-D003).
+- The guides on context, decisions, requirements and commands say the same; the term `binding`
+  and a few plain words are added. `spottor check`: 0 errors, the warnings all from before.
+
+Open: 151 of 167 requirement enforcers share one generic `why_not_stronger`; asked of nikessel
+separately.
