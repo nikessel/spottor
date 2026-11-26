@@ -1,7 +1,6 @@
 # Writing context: principles, the new items, samples, and how the work is split
 
-Status: **proposal for nikessel's agreement, round 3, 2026-11-26.** Nothing here is written to the
-spec yet. Parts 1 to 4 are rewritten to the design agreed in rounds 1 and 2 (the two sections at
+Status: **agreed by nikessel in round 3, 2026-11-26** (see the end). Being written to the spec. Parts 1 to 4 are rewritten to the design agreed in rounds 1 and 2 (the two sections at
 the end). It applies the rulings in `options/decision-context-batch-1.md` and the plan
 `/root/.claude/plans/cheerful-whistling-firefly.md`, whose format section the rounds replace.
 Once agreed, parts 1 and 2 become the guide `guides/context.md`, and part 3 becomes spec items.
@@ -295,7 +294,8 @@ samples.
   - `opened`: the viewer also records each time a person opens an item;
   - `rung`: no date, only whether a human ever took part.
 
-  Chosen `recorded`.
+  Chosen `recorded`. A content write by an agent at `autonomous` after it keeps the date and marks
+  the item as changed since a human last saw it (round 3, question 4).
 - **REVIEW-Dd "A context is checked again when what it explains changes"**
   (`recommend:agent_first`; question 5 below). Ruling: `as_of` pins the item's revision and its
   anchored code, and each reference pins its target; a change to any of them makes the context
@@ -312,6 +312,7 @@ samples.
   - IF an agent records a review for a person it does not act for, THEN spottor SHALL refuse the
     write.
   - spottor SHALL show, for each item, the date a human last saw it, or that no human has.
+  - spottor SHALL show whether an agent changed an item at `autonomous` after a human last saw it.
   - WHEN an item is rephrased, its anchored code changes, or an item its context references
     changes, spottor SHALL report its context as due.
   - WHEN a context is written or marked reviewed, spottor SHALL record the revisions and the code
@@ -656,3 +657,18 @@ The agent proposed, nikessel agreed (the chat after 0d7c030):
 
 Next: rewrite part 3 (the spec items) and redo the AUTO-D009 sample in levels, and ask nikessel for
 a yes on that list alone.
+
+## Answers, round 3 (nikessel, 2026-11-26)
+
+"Yes. That looks fine. I agree with everything." So:
+
+1. The item list in part 3 is agreed.
+2. The AUTO-D009 sample is agreed as the model for depth and shape.
+3. Defaults for kinds other than decisions and questions: **A**, half (30, 100, 200, 300).
+4. A change by the agent at `autonomous` after a human last saw an item: **A**, the date stays,
+   the item is marked changed since, and the viewer shows it from `overview` at least. Part 3 now
+   carries this in REVIEW-Dc and its requirements.
+5. The re-review triggers stand, and spottor's own output stays free of dates; the 7, 30 and 90
+   day depths live in the viewer and the guide.
+
+Next: Phase 0, the items of part 3 written through spottor.
