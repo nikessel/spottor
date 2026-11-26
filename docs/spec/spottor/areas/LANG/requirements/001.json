@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A word that no list holds has no fixed meaning to look up, so the check refuses it rather than let a statement read two ways (NEED-017).",
+    "overview": "It covers every text read word by word: statements, rulings and the reasons of a decision, a dimension's meaning, an assumption's signpost, a spike's aim, and definitions. Titles, context and options are prose and are not held to it.\n\nA word is known when it is a term of the spec's dictionary or of the item's area, in any of its forms; a built-in word; the product or a declared system; or a plain word of the vocabulary.",
+    "detail": "Not words: item ids, numbers, and spans in backticks or double quotes. A word with an inner hyphen is known when each part is; a possessive `'s`, and a capital at the start of a sentence, are read past. A letter outside ASCII ends a word.\n\nWhen the vocabulary file does not read, L014 reports it, and unknown words are held back until it does; every other check runs.",
+    "refs": [
+      {
+        "item": "NEED-017",
+        "revision": "3cb0deae007c"
+      },
+      {
+        "item": "LANG-D002",
+        "revision": "bf118e35a889"
+      }
+    ],
+    "as_of": {
+      "revision": "6c6be6409725",
+      "code": "2b9eae4a6b6d"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -114,6 +133,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

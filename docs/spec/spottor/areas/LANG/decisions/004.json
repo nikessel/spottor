@@ -1,12 +1,33 @@
 {
-  "title": "The subject of a requirement",
+  "title": "Which subjects a requirement may name",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Session 1 ruled that the subject is the name of the product or a system. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-04."
+    "summary": "The **subject** of a requirement is the noun phrase before `SHALL`: who does the act. The question is which subjects spottor accepts, how a spec names them, and whether spottor checks them. It decides whether a reader can tell which part answers for a behaviour, and whether two names for one part go unseen.",
+    "overview": "In \"spottor SHALL hold each item in a file of its own\", the subject is spottor, the **product**. A larger spec may name a part instead: \"the index SHALL ...\". Such a named part is a **system**.\n\nSession 1 settled the form (see the record): the product by its proper name with no \"the\", or a system, subsystem or area, as fits the requirement. What is left is how subjects are declared and checked.\n\nIt touches:\n- the shape of a need's statement, whose subject is also read (LANG-D005);\n- the dictionary, where a system may be a term;\n- every requirement of this spec: all 171 name spottor, so they stay valid under every option.",
+    "detail": "**Scenario.** One author writes \"the cache SHALL drop an entry whose file changed\", another \"the parse cache SHALL ...\" about the same part. With no check, a reader thinks there are two parts. The other way round, a rule too strict forces \"spottor SHALL\" onto a statement about one part, and a spec at component level reads less precisely.\n\n**Research** (EV-002, for session 1):\n- EARS wants one explicit system name in each statement, not a vague \"the system\".\n- The INCOSE guide to writing requirements (rule R3) makes the subject the entity at the requirement's level: system, subsystem or component. A requirement at the wrong level moves.\n- Ivy Hooks calls a system spec full of subsystem subjects the \"subject trap\".\n- GEARS (2025, for specs that drive AI coding) accepts any noun.\n\n**toulmin 0.6.0** accepted only `the <system>`, a dictionary term of kind system. Its spec said \"the tool\" everywhere, and `toulmin SHALL` was refused.\n\n**Hard cases.**\n- A part that several areas talk about.\n- A requirement that refines another requirement, one level down: the product or the part?\n- Renaming a part rewrites every statement that names it.",
+    "record": "F13 (nikessel, 2026-11-23): \"the\" should not be forced, so `toulmin SHALL ...` is possible; one system or one per area is perhaps a setting per project.\n\nSession 1, batch 1, question 4 (2026-11-23) offered systems: one, \"the tool\"; several by role; one per deliverable; or systems with human roles as terms. nikessel first asked \"what promotes the most understanding?\" and wanted research (EV-002). Batch 2 put it again along four axes: how many entities (one, one per level, per area, any declared); the form; fixed or a setting; and whether the tool checks only that the subject is declared, or also that it fits the level.\n\nAnswered on 2026-11-24: a requirement's subject is \"either the product, by its proper name with no 'the', or a system, subsystem or area, as fits the requirement\". How spottor declares and checks subjects was left to the session on language. Batch 9, question 1 (2026-11-24) kept 0.6.0's \"The tool SHALL\" as a stopgap, since 0.6.0 refused \"spottor SHALL\".\n\nDraft SG-LANG-04 of the draft spec (EV-006, 2026-11-25) put the question, and its index listed it for nikessel's closer look. The blind brief RV-LANG-D004 (2026-11-26) put it with four options.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "37b4b425e7cf",
+        "quote": "GEARS, a 2025 offshoot aimed at specs for AI coding, generalises the slot to any noun: system, component, service, agent, function or artifact."
+      },
+      {
+        "item": "LANG-D005",
+        "revision": "b98475879de9"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "98d7d5fbe8b4"
+    }
   },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
@@ -58,14 +79,101 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which subjects may a requirement name, and does spottor check them?",
   "options": {
     "declared": {
-      "summary": "Declared subjects, checked."
+      "summary": "`spec.json` names the product, and each system is declared, there or as a term of kind system; any requirement may name any of them, and any other subject is an error that lists them.",
+      "gain": "A second name for a part is caught, and a spec with one product needs no setup beyond its name.",
+      "cost": "Nothing checks that the subject fits the level, so a requirement under a need may name \"the index\"; declaring a part is one more step, and renaming one rewrites its statements.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"subjects\": {\"product\": \"spottor\", \"systems\": [\"index\"]}"
+        },
+        {
+          "level": "detail",
+          "lang": "text",
+          "text": "spottor SHALL ...        accepted: the product, by its name alone\nthe index SHALL ...      accepted: a declared system\nthe cache SHALL ...      error: not a declared subject; name one of: spottor, the index"
+        }
+      ]
     },
     "free": {
-      "summary": "Any noun as the subject."
+      "summary": "Any noun phrase may be the subject, as GEARS allows; only the usual check of words applies.",
+      "gain": "No setup: an author writes \"the parser SHALL\" the moment it helps.",
+      "cost": "Synonyms and near duplicates go unseen, and a reader cannot list the parts the spec talks about.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "the parse cache SHALL ...   -> accepted, if each word is known"
+        }
+      ]
+    },
+    "per-area": {
+      "summary": "Each area lists its subjects, and a check applies INCOSE's rule R3: a requirement under a need names the product, one under a requirement a part from its area's list.",
+      "gain": "The strictest reading, and it catches the subject trap.",
+      "cost": "The most setup and rules to learn; a part that several areas use is declared in each; a spec with one subject gains nothing from it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "area.json: \"subjects\": [\"index\", \"cache\"]"
+        }
+      ]
+    },
+    "product": {
+      "summary": "Every requirement names the product, as in `spottor SHALL`; there are no systems to declare.",
+      "gain": "Nothing to set up, one reading everywhere, and the one explicit name EARS asks for.",
+      "cost": "A requirement about one part cannot name it, so a large product reads as one block; it narrows the session 1 answer, which allowed a system.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"subjects\": {\"product\": \"spottor\"}"
+        }
+      ]
     }
   },
   "ruling": "A spec declares its subjects, the product by its name and each system as a term, and each requirement names one of them.",
@@ -74,7 +182,9 @@
     "because": "A reader then knows which part does the act."
   },
   "rejected": {
-    "free": "Two names for one part could then go unseen."
+    "free": "Two names for one part could then go unseen.",
+    "per-area": "It asks the most of an author, and a spec with one subject, such as this one, would get nothing from it.",
+    "product": "It allows less than the answer of session 1, which lets a requirement name a system as its subject."
   },
   "lock_in": "costly",
   "grounds": {

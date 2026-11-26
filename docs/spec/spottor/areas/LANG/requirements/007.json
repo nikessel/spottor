@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A vague word such as \"fast\" or \"appropriate\" says less than it seems, so a statement holding one is hard to judge as met.",
+    "overview": "The list is built in: adequate, appropriate, efficient, fast, flexible, robust, simple, user-friendly and some twenty more. They are warnings, not errors, since a measure beside the word can make it precise. They are read in the statements of requirements, needs, non-goals and assumptions; not in rulings or prose.",
+    "as_of": {
+      "revision": "c5d9b56bc30b",
+      "code": "14749aa381f0"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -101,6 +109,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

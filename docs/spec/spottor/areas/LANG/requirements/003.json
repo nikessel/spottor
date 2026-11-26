@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A requirement in one fixed pattern says when it applies, who acts and what is done, so every requirement reads the same way.",
+    "overview": "The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <subject> SHALL [NOT] <response>.` One sentence, one `SHALL`, the clauses in that order, each at most once and closed by a comma. A need's statement is held to the same pattern (LANG-D005). The error says what is wrong: no `SHALL`, a clause out of order, or a clause after `SHALL`.",
+    "refs": [
+      {
+        "item": "LANG-D005",
+        "revision": "b98475879de9"
+      }
+    ],
+    "as_of": {
+      "revision": "307d930b0f6d",
+      "code": "9894adac4496"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -69,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

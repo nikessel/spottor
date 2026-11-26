@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A subject the spec has not declared may be a second name for a part, so a reader could take one part for two.",
+    "overview": "The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no \"the\"; and each system, listed in `subjects.systems` or defined as a term of kind system, written as \"the <system>\". \"the spottor\" is refused with a hint to drop \"the\". The error lists what is declared. This spec declares no systems. A need that names a system gets L012, a warning that asks for the product.",
+    "refs": [
+      {
+        "item": "LANG-D004",
+        "revision": "98d7d5fbe8b4"
+      }
+    ],
+    "as_of": {
+      "revision": "5eac3ec52e2a",
+      "code": "d404674b1b3a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +89,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

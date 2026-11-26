@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An upper-case `MUST` or `SHOULD` outside a statement reads as an obligation that no requirement holds, so it is reported.",
+    "overview": "The normative keywords: `SHALL`, `MUST`, `SHOULD`, `MAY`, `REQUIRED`, `RECOMMENDED` and `OPTIONAL`, in upper case. Every text but a requirement's or a need's statement is read for them: rulings, the statements of non-goals and assumptions, definitions, titles, context and options. Lower case is plain English and passes.\n\nFive texts are never read: a non-goal's guards, the reason of a later parent, a named event's `how_you_will_know`, the criticality's cost and the spec's title. An open question of the review pass.",
+    "as_of": {
+      "revision": "4605043cf56e",
+      "code": "001d14b1cc1b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -71,6 +79,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

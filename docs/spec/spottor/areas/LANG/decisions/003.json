@@ -1,12 +1,44 @@
 {
-  "title": "A spec can define a built-in term again",
+  "title": "Whether a spec can give a built-in term its own meaning",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Raised as F48. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-03."
+    "summary": "spottor builds in a few terms, such as the kinds of item, so every spec can use them without a dictionary entry. The question is whether a spec that means something else by one of them can define it again, so that its statements are read by its own meaning (NEED-017).",
+    "overview": "A **built-in term** is one spottor defines for every spec: the kinds of item (need, requirement, decision, ...) and the two words of a grade, `confidence` and `likelihood`. A spec's own **dictionary** defines the rest.\n\nThe case (F48): 0.6.0 defined `likelihood` for every spec as a plain scale of how probable an assumption is. This spec means the IPCC likelihood, given only at high confidence or above (MODEL-D011). `term add likelihood` was refused, so MODEL-R001 cited a definition that said something else, and the generated dictionary showed the built-in one.\n\nIt touches the record of the terms each item uses (LANG-D008), and LANG-R012.",
+    "detail": "**Scenario.** A medical spec means by \"report\" a filing to a regulator, not spottor's kind of item. With the built-ins fixed, it writes around its own word (\"filing\"), or its statements are read by spottor's meaning. With a definition of its own, they read its way.\n\n**Hard cases.**\n- A redefined term no longer means what a reader of another spec expects; the generated dictionary has to show which definition holds.\n- When a release of spottor changes a built-in definition, a spec that defined the term again keeps its own; one that did not reads the change.\n- An area that defines the word again, under a spec that also did.\n\n**The other way out**, which F48 names too: keep the built-ins so few and generic that no spec needs another meaning.",
+    "record": "F48 was raised by the agent on 2026-11-25 while writing the MODEL decisions with 0.6.0, when `term add likelihood` was refused. Until it was settled, the IPCC meaning was carried in the definitions of `grade` and `confidence` and in MODEL-D011. F48 named two ways out: a spec defines a core term again, recorded as its own, or the core terms are few and generic enough that none needs it.\n\nDraft SG-LANG-03 of the draft spec (EV-006, 2026-11-25) put the question.",
+    "refs": [
+      {
+        "item": "NEED-017",
+        "revision": "3cb0deae007c"
+      },
+      {
+        "item": "MODEL-D011",
+        "revision": "e6821f559f18"
+      },
+      {
+        "item": "MODEL-R001",
+        "revision": "b3ba8e2982d3"
+      },
+      {
+        "item": "LANG-D008",
+        "revision": "d2177001ec18"
+      },
+      {
+        "item": "LANG-R012",
+        "revision": "2c2ed4fc1f4f"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "d9abdaddd24f"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +87,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Can a spec give a built-in term a definition of its own?",
   "options": {
     "never": {
-      "summary": "Built-in terms are fixed."
+      "summary": "Built-in terms are fixed, and kept so few and generic that no spec needs another meaning.",
+      "gain": "Every spec reads a built-in term the same way, so a reader moving between specs is never misled; no rule is needed for which definition wins.",
+      "cost": "A spec whose domain uses one of the words writes around it, or cites a definition that says something else, as MODEL-R001 did under 0.6.0.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor term add likelihood ...   -> refused: a built-in term"
+        }
+      ]
     },
     "override": {
-      "summary": "A recorded definition of its own."
+      "summary": "A spec, or an area, defines a built-in term again in its own dictionary; its texts read that definition and record it.",
+      "gain": "A spec says what it means by its own words, and the definition shows in its dictionary like any other term.",
+      "cost": "One word means different things in different specs; a reader who knows spottor's meaning can misread a spec that changed it; a later change of the built-in no longer reaches that spec.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "dictionary.json: {\"likelihood\": {\"kind\": {\"noun\": {}}, \"definition\": \"The IPCC likelihood ...\", \"status\": \"approved\"}}"
+        }
+      ]
     }
   },
   "ruling": "A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning.",
@@ -71,7 +161,7 @@
     "because": "A spec that means another thing by a built-in word is otherwise misread."
   },
   "rejected": {
-    "never": "The spec of spottor already needs another meaning of likelihood."
+    "never": "The spec of spottor already needed another meaning of a built-in term, the likelihood of a grade."
   },
   "lock_in": "cheap",
   "grounds": {

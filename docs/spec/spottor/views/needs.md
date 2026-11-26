@@ -481,7 +481,7 @@ The controlled language holds it. A word in no dictionary and no vocabulary is a
 
 Session 1 (2026-11-23), N18 of the needs draft, from toulmin 0.6.0's need 008 (one meaning per word), reshaped: the need is that a reader reads each statement one way, and how far the language is checked was left to the session on language. F38 (session 2, 2026-11-24 and 25) gave the hard case: in nikessel's project db2, "commit" meant two things in two parts.
 
-- **Refers to:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-D001](areas/LANG.md#lang-d001) An area reads its own words and the words of the spec
+- **Refers to:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-D001](areas/LANG.md#lang-d001) Which terms the texts of an area read
 
 ### <a id="need-018"></a>NEED-018 A citation stays correct
 
@@ -1049,7 +1049,7 @@ What requirement standards and tools say about the subject of a requirement, and
 
 It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in practice, and lists the axes the question spans: one subject or one per level or area, the form of the subject, a fixed rule or a setting, and what is checked. The decision on the subject of a requirement rests on it (LANG-D004).
 
-- **Refers to:** [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement
+- **Refers to:** [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name
 
 ### <a id="ev-003"></a>EV-003 Briefing 2: the item model
 

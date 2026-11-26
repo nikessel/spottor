@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An author, usually an agent, can test a sentence before writing it, rather than learn of an error from a refused write.",
+    "overview": "`spottor lint-text TEXT` reads the text as a requirement's statement by default, or `--as need|ruling|statement|definition|prose`, in the spec's scope or an area's (`--area`). It reads the dictionaries and the vocabulary, writes nothing, and exits 1 on an error.",
+    "as_of": {
+      "revision": "4617c0346fbf",
+      "code": "ba349f081fe9"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -88,6 +96,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

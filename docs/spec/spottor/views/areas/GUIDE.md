@@ -78,7 +78,7 @@ The anchor is the whole `guides/` directory, so a change to any guide, the metho
 
 The need guide tells authors not to write a need as "The tool SHALL ...", while check L012 asks for "spottor SHALL let &lt;a user&gt; &lt;act&gt;". The two disagree; the review brief on LANG-D005 notes that one of them must change.
 
-- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D005](../areas/LANG.md#lang-d005) Needs keep the shape of a requirement
+- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
 
 ### <a id="guide-r003"></a>GUIDE-R003 The method guide
 

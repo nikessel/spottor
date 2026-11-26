@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A spec whose domain gives a built-in word another meaning would otherwise be read by spottor's meaning, not its own (F48).",
+    "overview": "The built-in terms are the ten kinds of item, `confidence` and `likelihood`. A term of the same name in the spec's dictionary, or an area's, wins in the texts that read it. This spec defines `confidence` again, as the IPCC measure.\n\nItems do not record built-in terms, so once a spec defines one again, each item using it warns (L013) until its next write or review.",
+    "refs": [
+      {
+        "item": "LANG-D003",
+        "revision": "d9abdaddd24f"
+      }
+    ],
+    "as_of": {
+      "revision": "2c2ed4fc1f4f",
+      "code": "57302b5dfd94"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +89,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

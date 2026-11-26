@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A statement means what its terms mean, so a new definition can change an item whose text did not change; the item comes back to be read against it.",
+    "overview": "Each requirement, decision, need and non-goal records the revision of each term its statement or ruling uses, on every write and review. A term whose revision has changed is L009 and makes the item due. Built-in terms are not recorded.\n\nAssumptions, questions, spikes, dimensions and groups record no terms, so they never come due for one: an open question of the review pass.",
+    "detail": "A revision is a hash of the term's kind and definition, so `term define` and `term inflect` change it, and `term deprecate` does not. A term used but not recorded is L013, cleared by the next write or review. A recorded term that no dictionary the item reads defines any more makes it due as well.\n\n```json\n\"cites\": {\"terms\": {\"author\": \"a87df090d4a3\", \"spec\": \"ccc01e7f959b\"}}\n```\n\nA decision keeps them in `grounds.terms`, a need or a non-goal in `terms`.",
+    "refs": [
+      {
+        "item": "LANG-D008",
+        "revision": "d2177001ec18"
+      },
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      }
+    ],
+    "as_of": {
+      "revision": "0d1987f108a2",
+      "code": "e83cf76408fb"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -101,6 +120,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

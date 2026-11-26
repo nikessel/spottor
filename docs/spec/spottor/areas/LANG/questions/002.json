@@ -1,0 +1,85 @@
+{
+  "title": "Which texts of a spec the language check reads",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "LANG-R013 and LANG-R008 hold every text to the check for normative keywords and deprecated terms, but five texts are never read: a non-goal's guards, the reason of a later parent, a named event's `how_you_will_know`, the cost of the spec's criticality, and the spec's title.",
+    "overview": "spottor reads each text at one of five strictnesses: a requirement's or a need's statement (everything); a ruling (every word, the length of each sentence); another statement, such as a non-goal's (a ruling's checks, and no modal or vague word); a definition (every word); and prose (only deprecated terms and normative keywords such as `MUST`).\n\nThe texts left out:\n- a **guard**: a sentence of a non-goal naming what a builder would likely add unasked, which the non-goal blocks;\n- the **reason** that each parent of a requirement after the first holds;\n- `how_you_will_know` of a **named event**, an event fired by hand;\n- the `cost` sentence of the spec's **criticality**;\n- the spec's `title`.\n\nA deprecated term or a `MUST` in any of them goes unreported.\n\n**Suggested:** by-role. Each is read like the text it resembles, and this spec's own texts already pass that reading.\n\n**Why you:** it sets how much of what you write the language binds, against narrowing two requirements.",
+    "detail": "**Where it is.** `item_texts` and `setup_texts` in `src/lang/check.rs` list the texts read; none of the five is listed. Review notes, the reasons given for going ahead on weak grounds, and the notes of context reviews are not read either. They record what someone said, so every option leaves them as they are.\n\n**In this spec.** The two guards, the criticality's cost and the title `spottor` pass even when read as rulings, and the spec has no later parent and no named event. So no option adds an error here.\n\n**By role**, the reading each would get:\n\n| text | read as |\n|---|---|\n| guard | statement, like its non-goal's |\n| reason of a later parent | ruling, like a decision's reason |\n| criticality `cost` | ruling |\n| `how_you_will_know` | prose |\n| spec `title` | prose, like every title |\n\n**Effort.** Reading them is a few lines in `item_texts` and `setup_texts` and a test per text. `reword` changes two statements and no code.",
+    "record": "Found by the fidelity review of the build (finding 44, 2026-11-25, rated low). Listed in `least-confident.md` under spec rewordings, since reading the texts then reported errors in this spec's own text, and the other way is a rewording. No brief was written. Checked against the code at code/spottor 22e5f7f: the five texts are still not read, and this spec's texts in them no longer give an error at any strictness.",
+    "refs": [
+      {
+        "item": "LANG-R013",
+        "revision": "4605043cf56e"
+      },
+      {
+        "item": "LANG-R008",
+        "revision": "9330cf21e38b"
+      },
+      {
+        "item": "MODEL-R016",
+        "revision": "ea90ad4fc43e"
+      }
+    ],
+    "as_of": {
+      "revision": "7fe066ad156c"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Which of the five fields that the check never reads should it read, and as which kind of text?",
+  "options": {
+    "by-role": {
+      "summary": "Read each like the text it resembles: a guard as a statement, a later parent's reason and the criticality's cost as rulings, `how_you_will_know` and the title as prose.",
+      "gain": "The sentences that steer a builder or explain a link get the word check a decision's reasons get; every text is read at least as prose.",
+      "cost": "Three strictnesses to choose and test; a spec whose guards use words outside its lists gets errors at its next check, and a write that adds one is refused.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "(\"guards\", TextKind::Statement, g)   (\"parents\", TextKind::Ruling, reason)   (\"title\", TextKind::Prose, title)"
+        }
+      ]
+    },
+    "prose": {
+      "summary": "Read all five as prose: only deprecated terms and normative keywords are reported in them.",
+      "gain": "LANG-R013 and LANG-R008 hold as written, with one line of code per text and no error added to any spec.",
+      "cost": "A guard or a reason still takes any word at any length, though a reader takes it as part of the rule it explains.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "out.extend(n.guards.iter().map(|g| (\"guards\", TextKind::Prose, g.as_str())));"
+        }
+      ]
+    },
+    "reword": {
+      "summary": "Leave the five unread, and reword LANG-R013 and LANG-R008 to name the texts they cover.",
+      "gain": "No code change, and the statements match what spottor does; free text such as a guard stays free.",
+      "cost": "A deprecated term or a `MUST` in a guard or a reason goes unreported; the texts covered are listed in two statements, which have to follow every further field.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "LANG-R013: IF a title, a context, an option or a ruling holds a normative keyword, THEN spottor SHALL report a warning."
+        }
+      ]
+    }
+  }
+}

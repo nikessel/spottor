@@ -1,12 +1,36 @@
 {
-  "title": "A changed term brings its users back",
+  "title": "What a new definition of a term does to the items that use it",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-08."
+    "summary": "A statement means what its terms mean, so a new definition can change what an item says without a word of it changing. The question is whether spottor notices, and how: by recording which definition each item was read against, by telling whoever changes the term, or not at all.",
+    "overview": "A term's **revision** is a short hash of its kind and its definition. An item is **due** when something it rests on has changed: it comes back until someone reviews it, that is, reads it again and records that it still holds. REVIEW-D004 does this for the items an item cites.\n\nThe case: this spec defines `author` as the person who writes the items of a spec and edits them later. Define it as \"a person or an agent\", and every item that names an author claims something else.\n\nIt touches NEED-018 (a citation keeps leading to what it meant), the commands `term define` and `term deprecate`, and the format of each kind of item that would record terms.",
+    "detail": "**Hard cases.**\n- A definition reworded with the same meaning brings its users back for nothing.\n- A hand edit of `dictionary.json`, or a merge that changes a definition, runs no command.\n- Deprecating a term for another changes no meaning; its uses can be reported where they stand.\n- Built-in terms change with a release of spottor, not in the spec.\n- Which kinds record: a kind whose text uses terms but holds no record cannot come back.\n\n**What 0.6.0 did.** It recorded the terms that requirements used, and no other kind's (review brief RV-FMT-01).",
+    "record": "Draft SG-LANG-08 of the draft spec (EV-006, 2026-11-25) put it, as REVIEW-D004 applied to terms. No session asked it. F43 (nikessel, 2026-11-25) asks that defaults lean strict: \"a few false positives over one missed review\".",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      },
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "LANG-R009",
+        "revision": "0d1987f108a2"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "d2177001ec18"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +79,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What happens to the items that use a term when the term gets a new definition?",
   "options": {
     "due": {
-      "summary": "A new definition makes its users due."
+      "summary": "Each item records the revision of each term it uses, on every write and review; a new definition makes those items due.",
+      "gain": "A changed meaning brings back exactly the items that read it, however the definition changed: by a command, a hand edit or a merge.",
+      "cost": "A field on every kind that records terms, kept up to date on each write; a reworded definition with the same meaning brings every user back.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"terms\": {\"author\": \"a87df090d4a3\", \"spec\": \"ccc01e7f959b\"}"
+        }
+      ]
+    },
+    "notice": {
+      "summary": "No record: `term define` and `term deprecate` list, in their output, the items whose text uses the term.",
+      "gain": "No field in the format; whoever changes the term sees what to read again, at the moment it matters.",
+      "cost": "Nothing is kept, so the list is gone once the output scrolls past; a hand edit or a merge prints nothing, and the items never show as due.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "term `author` defined again; these items use it: NEED-003, MODEL-A001, GROUP-001, ..."
+        }
+      ]
     },
     "silent": {
-      "summary": "Terms change freely."
+      "summary": "Terms change freely; nothing records which definition an item was read against.",
+      "gain": "Nothing to record or keep, and a dictionary can be tidied without bringing anything back.",
+      "cost": "A statement can change its meaning with nobody seeing it, and a citation (NEED-018) can lead to something it did not mean.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor term define author --definition \"...\"   -> nothing else changes"
+        }
+      ]
     }
   },
   "ruling": "Each item records the revision of each term it uses, and a new definition makes those items due.",
@@ -71,6 +165,7 @@
     "because": "A statement means what its terms mean, so a new definition can change it."
   },
   "rejected": {
+    "notice": "Nothing is kept, so a hand edit or a merge that changes a definition goes unseen.",
     "silent": "A statement could then change its meaning unseen."
   },
   "lock_in": "cheap",

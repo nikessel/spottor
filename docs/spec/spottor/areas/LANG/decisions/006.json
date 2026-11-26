@@ -1,12 +1,36 @@
 {
-  "title": "One act for each response",
+  "title": "How a response that joins two acts is reported",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-06."
+    "summary": "A requirement's **response** is what follows `SHALL`. One that joins two acts with \"and\" or \"or\" holds two claims, and a failing test does not say which broke. The question is how firmly spottor holds a response to one act.",
+    "overview": "It applies to the statements of requirements, and of needs where they take a requirement's shape (LANG-D005). An **allow** is an entry on an item that names a diagnostic code and the reason it does not apply there.\n\nThe hard part: \"and\" and \"or\" do not always join acts. \"Each file and directory\", or \"read or written\", can name one aim. A check that reads words, not meaning, cannot tell these apart.\n\nA **warning** is reported and passes unless the configuration makes warnings fail; an **error** fails the check, and spottor refuses a write that adds one.\n\nIt touches LANG-R005, the allows on items, and NEED-017 (each statement reads one way).",
+    "detail": "**Scenario.** \"spottor SHALL refuse the write and name the errors it adds.\" One act or two? Split, it is two requirements, each with its own test. Kept, a test that fails on the second half shows as a failure of the whole.\n\n**What 0.6.0 did.** It warned on a joined response, and an item could carry an allow with its reason. Under it, 17 of this spec's needs carried such an allow.",
+    "record": "Draft SG-LANG-06 of the draft spec (EV-006, 2026-11-25) put it, as a rule of 0.6.0. No session asked it.",
+    "refs": [
+      {
+        "item": "LANG-R005",
+        "revision": "cc3d02bb5f3e"
+      },
+      {
+        "item": "LANG-D005",
+        "revision": "b98475879de9"
+      },
+      {
+        "item": "NEED-017",
+        "revision": "3cb0deae007c"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "6aefcf76114b"
+    }
   },
   "writes": [
     {
@@ -34,20 +58,78 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How should spottor report a response that joins two acts?",
   "options": {
     "error": {
-      "summary": "An error."
+      "summary": "A joined response is an error, and a write that adds one is refused.",
+      "gain": "No requirement holds two claims: each act gets its own statement and its own test.",
+      "cost": "A single aim that needs two words joined has to be split or reworded, with no way to record why.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: the response joins acts with \"and\""
+        }
+      ]
     },
     "warn": {
-      "summary": "A warning, with an allow for a real reason."
+      "summary": "A joined response is a warning, unless an allow on the item gives the reason.",
+      "gain": "The author is told, and can keep a joined aim with its reason on record.",
+      "cost": "A warning can be ignored where warnings pass, and an allow with a weak reason silences it for good.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"allow\": {\"L005\": \"The joined words name parts of one aim.\"}"
+        }
+      ]
     }
   },
   "ruling": "A response that joins acts is a warning, unless an allow on the item gives the reason.",
   "chosen": {
     "key": "warn",
-    "because": "Two acts in one requirement hide which one fails."
+    "because": "Two acts in one requirement hide which one fails, so a joined response is reported, and an allow keeps a joined aim with its reason."
   },
   "rejected": {
     "error": "Some single aims need two words joined."

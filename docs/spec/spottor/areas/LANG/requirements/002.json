@@ -5,6 +5,14 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A long statement tends to carry more than one claim, so a statement has a maximum length, set per spec (25 words in this one).",
+    "overview": "Every token but punctuation counts, ids, numbers and code spans included. A requirement's or a need's statement is counted whole. A ruling, and the statement of a non-goal or an assumption, are held to the limit sentence by sentence. Prose has no limit. The limit is `settings.word_limit` in `spec.json`.",
+    "as_of": {
+      "revision": "d449cce8f625",
+      "code": "7d4e74feeac3"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

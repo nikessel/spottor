@@ -5,6 +5,21 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Only `SHALL` says how strongly a statement holds: \"should\" or \"can\" would turn a demand into a wish.",
+    "overview": "The modal words: may, must, should, would, could, can, cannot, might, will, shall and ought, and `MUST`, `SHOULD` and `MAY` in upper case. They are errors in the statements of requirements and needs, and of non-goals and assumptions. In rulings and prose a modal in lower case is plain English; one in upper case is a warning (LANG-R013).",
+    "detail": "In a non-goal's or an assumption's statement, `MUST` in upper case is reported as L011, a warning, while \"must\" in lower case is L006, an error.",
+    "refs": [
+      {
+        "item": "LANG-R013",
+        "revision": "4605043cf56e"
+      }
+    ],
+    "as_of": {
+      "revision": "ac8da3efdd42",
+      "code": "a9351984508b"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -116,6 +131,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

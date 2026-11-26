@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A deprecated term still reads, but its meaning has moved to another term, so each use is reported with the term to write instead.",
+    "overview": "It reads every text the check reads, prose included. `spottor term deprecate` marks a term with its replacement, which has to be defined where the dictionary is read (L015). Deprecating changes no revision, so the items that use the term do not come due (LANG-R009); they warn until reworded.\n\nFive texts are never read: a non-goal's guards, the reason of a later parent, a named event's `how_you_will_know`, the criticality's cost and the spec's title. An open question of the review pass.",
+    "refs": [
+      {
+        "item": "LANG-R009",
+        "revision": "0d1987f108a2"
+      }
+    ],
+    "as_of": {
+      "revision": "9330cf21e38b",
+      "code": "aefbb5f970b4"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -90,6 +104,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -11,7 +11,7 @@
 | [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
-| [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
+| [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -33,9 +33,9 @@
 | [CLI-D014](areas/CLI.md#cli-d014) Adopting existing code comes later | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D015](areas/CLI.md#cli-d015) spottor reads its own spec first | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [LANG-D009](areas/LANG.md#lang-d009) English only | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
 | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
 | [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -62,10 +62,10 @@
 | [CLI-D018](areas/CLI.md#cli-d018) How each kind of requirement is shown to hold | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [LANG-D006](areas/LANG.md#lang-d006) One act for each response | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D002](areas/LANG.md#lang-d002) Which words a statement may use | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D006](areas/LANG.md#lang-d006) How a response that joins two acts is reported | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [LANG-D008](areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [PARSE-D005](areas/PARSE.md#parse-d005) What reads Rust files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [PARSE-D008](areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
 | [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
@@ -132,14 +132,14 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D005](areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) A dictionary and a vocabulary |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D005](areas/LANG.md#lang-d005) Needs keep the shape of a requirement |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D006](areas/LANG.md#lang-d006) One act for each response |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D009](areas/LANG.md#lang-d009) English only |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) Which words a statement may use |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D006](areas/LANG.md#lang-d006) How a response that joins two acts is reported |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D008](areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-001](needs.md#need-001) A developer can explain the product and defend it |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-002](needs.md#need-002) The human decides how far the agent goes |
@@ -208,6 +208,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [AUTO-Q004](areas/AUTO.md#auto-q004) Which overlapping periods are reported, and on what decision
 - [AUTO-Q005](areas/AUTO.md#auto-q005) Whose active time is totalled
 - [AUTO-Q006](areas/AUTO.md#auto-q006) How the risk binding and the rest of the setup are changed
+- [LANG-Q001](areas/LANG.md#lang-q001) Which kinds of item record the terms they use
+- [LANG-Q002](areas/LANG.md#lang-q002) Which texts of a spec the language check reads
+- [LANG-Q003](areas/LANG.md#lang-q003) How a term of another area made of several words is caught
 - [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
 - [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
@@ -224,7 +227,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 140 | 0 | 7 | 147 |
-| question | 10 | 0 | 0 | 0 | 10 |
+| question | 13 | 0 | 0 | 0 | 13 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
