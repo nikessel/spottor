@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item."
-  ],
+  "context": {
+    "overview": "Grounds are weak when a grade that the item rests on is below the level that the configuration sets. The wait is an event on which that grade comes to the level, and its backstop is the review point of the cited item."
+  },
   "review": {
     "notes": [
       {

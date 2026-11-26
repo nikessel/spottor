@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-09."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "english": {
+      "summary": "English only, with no non-goal."
+    },
+    "non-goal": {
+      "summary": "A non-goal against other languages."
+    }
+  },
   "ruling": "The tool checks statements in English only, and the spec holds no non-goal for it.",
   "chosen": {
     "key": "english",
-    "summary": "English only, with no non-goal.",
     "because": "A builder is unlikely to add other languages, so a non-goal says nothing."
   },
   "rejected": {
-    "non-goal": {
-      "summary": "A non-goal against other languages.",
-      "because": "A non-goal is for what a builder would add unasked."
-    }
+    "non-goal": "A non-goal is for what a builder would add unasked."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "tool": "4ae1e08bbe56"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-09."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

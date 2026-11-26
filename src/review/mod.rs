@@ -9,6 +9,7 @@
 pub mod change;
 pub mod checks;
 pub mod config;
+pub mod context;
 pub mod deferral;
 pub mod due;
 pub mod points;

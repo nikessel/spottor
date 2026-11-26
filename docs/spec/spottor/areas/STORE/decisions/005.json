@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -57,17 +60,21 @@
       }
     }
   ],
+  "options": {
+    "by-kind": {
+      "summary": "A directory for each kind and each area."
+    },
+    "flat": {
+      "summary": "One directory for every item."
+    }
+  },
   "ruling": "A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.",
   "chosen": {
     "key": "by-kind",
-    "summary": "A directory for each kind and each area.",
     "because": "A reader gets to an item from its id alone."
   },
   "rejected": {
-    "flat": {
-      "summary": "One directory for every item.",
-      "because": "A large spec would then be hard to browse."
-    }
+    "flat": "A large spec would then be hard to browse."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -85,9 +92,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

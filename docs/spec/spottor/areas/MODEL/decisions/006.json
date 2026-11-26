@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, round 4, on the research report. Coverage counts distinct items."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One parent for each requirement."
+    },
+    "several": {
+      "summary": "Several parents, in a graph with no cycle."
+    }
+  },
   "ruling": "A requirement can refine more than one need, non-goal or requirement, and the parent links form a graph with no cycle.",
   "chosen": {
     "key": "several",
-    "summary": "Several parents, in a graph with no cycle.",
     "because": "The standards now say one or more, every tool in the report allows it, and a reason and a review meet the costs."
   },
   "rejected": {
-    "one": {
-      "summary": "One parent for each requirement.",
-      "because": "A requirement that serves two parts is then split, or hides one of them."
-    }
+    "one": "A requirement that serves two parts is then split, or hides one of them."
   },
   "lock_in": "costly",
   "grounds": {
@@ -83,8 +90,5 @@
     "terms": {
       "parent": "cca11c49e353"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, round 4, on the research report. Coverage counts distinct items."
-  ]
+  }
 }

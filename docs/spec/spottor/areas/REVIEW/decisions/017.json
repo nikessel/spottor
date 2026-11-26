@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-12."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "full": {
+      "summary": "The point, a reason, the mode and the author."
+    },
+    "point": {
+      "summary": "The point only."
+    }
+  },
   "ruling": "A deferral records its point, a reason of one sentence, and the mode and author of its write.",
   "chosen": {
     "key": "full",
-    "summary": "The point, a reason, the mode and the author.",
     "because": "A deferral is a choice, and the agent takes many of them."
   },
   "rejected": {
-    "point": {
-      "summary": "The point only.",
-      "because": "Nobody could later tell why it waits."
-    }
+    "point": "Nobody could later tell why it waits."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "mode": "fbf90a8b4ad7"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-12."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

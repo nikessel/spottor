@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "daemon": {
+      "summary": "A daemon that holds the spec."
+    },
+    "hash": {
+      "summary": "A cache keyed by content hash."
+    }
+  },
   "ruling": "Each parsed file is cached by its content hash, so a run parses again only what changed.",
   "chosen": {
     "key": "hash",
-    "summary": "A cache keyed by content hash.",
     "because": "It is the main way to keep each run short without a daemon."
   },
   "rejected": {
-    "daemon": {
-      "summary": "A daemon that holds the spec.",
-      "because": "A process that outlives the run adds state that can go wrong."
-    }
+    "daemon": "A process that outlives the run adds state that can go wrong."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "content": "89683d3d6729"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

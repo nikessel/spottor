@@ -172,15 +172,18 @@ pub struct Written {
     pub notes: Vec<String>,
 }
 
-/// Levelled errors of a spec: load diagnostics plus the registry, at deny level. A due item is
-/// left out even where the configuration makes it an error: a change makes its citers due by
-/// design, and the review that follows clears them.
+/// Levelled errors of a spec: load diagnostics plus the registry, at deny level. A due item or a
+/// due context is left out even where the configuration makes it an error: a change makes its
+/// citers due by design, and the review that follows clears them.
 fn errors(diags: Vec<Diagnostic>, config: &Config) -> Vec<Leveled> {
     config
         .lints
         .apply(diags)
         .into_iter()
-        .filter(|l| l.level == Level::Deny && l.diagnostic.code != Code::DueForReview)
+        .filter(|l| {
+            l.level == Level::Deny
+                && !matches!(l.diagnostic.code, Code::DueForReview | Code::ContextDue)
+        })
         .collect()
 }
 

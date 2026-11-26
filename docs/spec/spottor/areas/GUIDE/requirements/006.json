@@ -1,7 +1,7 @@
 {
   "title": "A guide on context",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
@@ -11,6 +11,36 @@
       "act": "created",
       "mode": {
         "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
       },
       "author": {
         "agent": {
@@ -38,6 +68,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "guides/context.md",
+        "hash": "bed0bdd8565ba04d2ce7db741e00eaee668bb64d"
+      },
+      {
+        "selector": "src/guide/mod.rs::Topic",
+        "hash": "84c17a638b66be1d14be7dea341bfa9a62a45e32"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::there_is_a_guide_on_writing_context",
+        "hash": "4089646321a6f25972d2be3dbca98e0888c02268"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "GUIDE-D006": {
@@ -49,7 +98,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

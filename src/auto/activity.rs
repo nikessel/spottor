@@ -186,9 +186,12 @@ pub fn overlaps(log: &ActivityLog, timeout: Timeout) -> Vec<(Period, Period)> {
     out
 }
 
-/// Every write in the spec above recommend: items, areas and the setup.
+/// Every write in the spec above recommend: items, areas and the setup. A write of context is left
+/// out: it explains an item rather than deciding it.
 pub fn writes_above_recommend(spec: &Spec) -> u64 {
-    let above = |w: &crate::model::history::WriteRecord| w.mode.rung() > Some(Rung::Recommend);
+    let above = |w: &crate::model::history::WriteRecord| {
+        w.mode.rung() > Some(Rung::Recommend) && w.act != crate::model::history::WriteAct::Context
+    };
     let items = spec
         .items()
         .flat_map(|(_, i): (_, ItemRef<'_>)| i.core().writes.iter())

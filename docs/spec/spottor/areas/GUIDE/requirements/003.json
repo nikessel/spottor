@@ -57,6 +57,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print the method guide.",
@@ -83,7 +98,7 @@
       },
       {
         "selector": "guides/method.md",
-        "hash": "ead8e6777c8e9d87878e44e3380f5efb05b0e66d"
+        "hash": "eac6083d25b79e1d83ef37f4ddb3ee2d7193bac6"
       }
     ],
     "enforcer": [

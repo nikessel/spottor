@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-03."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "marked": {
+      "summary": "Bring citations back, marked as rephrased."
+    },
+    "silent": {
+      "summary": "Bring nothing back on a rephrase."
+    }
+  },
   "ruling": "A new revision brings back each citing item, and the due item says when only the wording changed.",
   "chosen": {
     "key": "marked",
-    "summary": "Bring citations back, marked as rephrased.",
     "because": "The tool is unable to tell a rephrase from a new meaning, and the mark makes the review short."
   },
   "rejected": {
-    "silent": {
-      "summary": "Bring nothing back on a rephrase.",
-      "because": "A rephrase that changes the meaning would then pass unseen."
-    }
+    "silent": "A rephrase that changes the meaning would then pass unseen."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "revision": "67ef9658aeda"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

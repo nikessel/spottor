@@ -9,9 +9,12 @@ use jiff::civil::Date;
 use super::super::env::Run;
 use super::super::{CliError, Env};
 use super::apply::{current, current_of};
+use super::context::{ContextEdit, ContextFile, write_context};
+use super::options::{OptionsFile, write_options};
 use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
+use crate::model::context::{ChoiceOption, ContextLevel};
 use crate::model::history::{Author, Delegation, Mode, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
@@ -19,8 +22,7 @@ use crate::model::id::{
 };
 use crate::model::kinds::{
     Assumption, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer, Group, LockIn, Need,
-    NonGoal, OnBehalf, OptionKey, Question, QuestionOption, Rejected, Report, Requirement, Risk,
-    Spike, Verdict,
+    NonGoal, OnBehalf, OptionKey, Question, Report, Requirement, Risk, Spike, Verdict,
 };
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin};
 use crate::model::point::{Event, EventName, Point};
@@ -71,9 +73,9 @@ pub struct NonGoalArgs {
     /// A guard: a sentence naming what a builder would likely add unasked, which this blocks.
     #[arg(long)]
     pub guard: Vec<crate::model::text::NonEmptyText>,
-    /// A paragraph of rationale.
-    #[arg(long)]
-    pub rationale: Vec<String>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// Whether a dimension changes how well the product works, or is a part failing.
@@ -100,6 +102,9 @@ pub struct DimensionArgs {
     /// A degree, mildest first (repeat for each).
     #[arg(long = "degree", required = true)]
     pub degrees: Vec<String>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new question`.
@@ -117,6 +122,12 @@ pub struct QuestionArgs {
     /// An option: `KEY::SUMMARY`.
     #[arg(long = "option", value_name = "KEY::SUMMARY")]
     pub options: Vec<String>,
+    /// The options from a TOML file, as `spottor options --file` reads it.
+    #[arg(long, value_name = "PATH")]
+    pub options_file: Option<std::path::PathBuf>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new assumption`.
@@ -138,6 +149,9 @@ pub struct AssumptionArgs {
     /// What would show it wrong.
     #[arg(long)]
     pub signpost: String,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new spike`.
@@ -155,6 +169,9 @@ pub struct SpikeArgs {
     /// When it ends: a date `YYYY-MM-DD`, or `event:NAME` for a named event of the spec.
     #[arg(long, value_name = "POINT")]
     pub ends: String,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new report`.
@@ -173,6 +190,9 @@ pub struct ReportArgs {
     /// the configuration's for the confidence).
     #[arg(long, value_name = "GRADE")]
     pub grade: GradeText,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new need`.
@@ -187,9 +207,9 @@ pub struct NeedArgs {
     /// A group served, with the link's grade: `GROUP-NNN=high/likely@2027-01-25`.
     #[arg(long, value_name = "GROUP=GRADE")]
     pub serves: Vec<String>,
-    /// A paragraph of rationale.
-    #[arg(long)]
-    pub rationale: Vec<String>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new group`.
@@ -201,6 +221,9 @@ pub struct GroupArgs {
     /// Who the group is.
     #[arg(long)]
     pub description: String,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new area`.
@@ -252,6 +275,9 @@ pub struct RequirementArgs {
     /// A decision, assumption or report it rests on.
     #[arg(long, value_name = "ID")]
     pub cites: Vec<ItemId>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 /// `new decision`.
@@ -266,27 +292,30 @@ pub struct DecisionArgs {
     /// The ruling, one sentence.
     #[arg(long)]
     pub ruling: String,
+    /// The question it answers, in plain words.
+    #[arg(long, value_name = "TEXT")]
+    pub question: Option<String>,
     /// The chosen option's key.
     #[arg(long, value_name = "KEY")]
     pub chosen: String,
     /// What the chosen option is.
     #[arg(long)]
-    pub summary: String,
+    pub summary: Option<String>,
     /// Why it was chosen.
     #[arg(long)]
-    pub because: String,
+    pub because: Option<String>,
     /// A rejected option: `KEY::SUMMARY::BECAUSE`.
     #[arg(long, value_name = "KEY::SUMMARY::BECAUSE")]
     pub rejected: Vec<String>,
+    /// The question and the options from a TOML file, as `spottor options --file` reads it.
+    #[arg(long, value_name = "PATH")]
+    pub options_file: Option<std::path::PathBuf>,
     /// How hard it is to undo.
     #[arg(long, value_enum)]
     pub lock_in: LockIn,
     /// A decision, assumption or report it rests on.
     #[arg(long, value_name = "ID")]
     pub cites: Vec<ItemId>,
-    /// A paragraph of context.
-    #[arg(long)]
-    pub context: Vec<String>,
     /// The question it answers.
     #[arg(long, value_name = "ID")]
     pub answers: Option<QuestionId>,
@@ -300,6 +329,9 @@ pub struct DecisionArgs {
     /// One sentence on why.
     #[arg(long, value_name = "TEXT", requires = "on_behalf_of")]
     pub on_behalf_why: Option<String>,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
 }
 
 fn usage(msg: String) -> ChangeError {
@@ -434,6 +466,70 @@ fn enforcer(text: &str) -> Result<Enforcer, ChangeError> {
     }
 }
 
+/// The context a new item starts with: its summary, or the whole context from a file.
+#[derive(Debug, Clone, Default, clap::Args)]
+pub struct NewContextArgs {
+    /// The context's summary: what the item is and why it exists, in two or three sentences.
+    #[arg(long = "context", value_name = "TEXT")]
+    pub context_summary: Option<String>,
+    /// The whole context from a TOML file, as `spottor context --file` reads it.
+    #[arg(long, value_name = "PATH", conflicts_with = "context_summary")]
+    pub context_file: Option<std::path::PathBuf>,
+}
+
+impl NewContextArgs {
+    fn edit(&self) -> Result<Option<ContextEdit>, CliError> {
+        if let Some(p) = &self.context_file {
+            return Ok(Some(ContextFile::read(p)?.into_edit()));
+        }
+        Ok(self.context_summary.as_ref().map(|s| ContextEdit {
+            levels: vec![(ContextLevel::Summary, s.clone())],
+            ..ContextEdit::default()
+        }))
+    }
+}
+
+impl NewCommand {
+    /// The context the new item starts with, read before the write.
+    fn context(&self) -> Result<Option<ContextEdit>, CliError> {
+        match self {
+            NewCommand::Need(a) => a.context.edit(),
+            NewCommand::Group(a) => a.context.edit(),
+            NewCommand::Area(_) => Ok(None),
+            NewCommand::Requirement(a) => a.context.edit(),
+            NewCommand::Decision(a) => a.context.edit(),
+            NewCommand::NonGoal(a) => a.context.edit(),
+            NewCommand::Dimension(a) => a.context.edit(),
+            NewCommand::Question(a) => a.context.edit(),
+            NewCommand::Assumption(a) => a.context.edit(),
+            NewCommand::Spike(a) => a.context.edit(),
+            NewCommand::Report(a) => a.context.edit(),
+        }
+    }
+
+    /// The options file of a new decision or question, read before the write.
+    fn options(&self) -> Result<Option<OptionsFile>, CliError> {
+        let path = match self {
+            NewCommand::Decision(a) => a.options_file.as_ref(),
+            NewCommand::Question(a) => a.options_file.as_ref(),
+            _ => None,
+        };
+        path.map(|p| OptionsFile::read(p)).transpose()
+    }
+}
+
+/// The write of a new item, with the context it starts with.
+fn made(
+    spec: &mut Spec,
+    id: ItemId,
+    context: Option<ContextEdit>,
+) -> Result<Vec<Touch>, ChangeError> {
+    if let Some(edit) = context {
+        write_context(spec, &id, edit)?;
+    }
+    Ok(vec![Touch::Item(id, WriteAct::Created)])
+}
+
 /// Run `new <kind>`.
 pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let repo = env.repo()?;
@@ -442,6 +538,8 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let registry = Registry::standard();
     let writer = env.writer(&repo)?;
     let today = env.today;
+    let context = cmd.context()?;
+    let options_file = cmd.options()?;
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     let mut created: Option<String> = None;
     let changed = match cmd {
@@ -464,19 +562,17 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 let revision = pin(spec, &ItemId::Group(group))?.revision;
                 serves.insert(group, GroupLink { revision, grade });
             }
-            let mut core = Core::proposed(a.title.clone(), today);
-            core.rationale = a.rationale.clone();
             spec.needs.insert(
                 id,
                 Need {
-                    core,
+                    core: Core::proposed(a.title.clone(), today),
                     statement: a.statement.clone(),
                     serves,
                     terms: BTreeMap::new(),
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Group(a) => tx.apply(&writer, |spec| {
             let id: GroupId = SpecId::new(spec.next_number(crate::model::ItemKind::Group, None)?);
@@ -488,7 +584,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Area(a) => tx.apply(&writer, |spec| {
             if spec.areas.contains_key(&a.code) {
@@ -560,10 +656,15 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             };
             spec.requirements.insert(id.clone(), req);
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Decision(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
+            let chosen = OptionKey(a.chosen.clone());
+            let mut options = BTreeMap::new();
+            if let Some(summary) = &a.summary {
+                options.insert(chosen.clone(), ChoiceOption::summary(summary.clone()));
+            }
             let mut rejected = BTreeMap::new();
             for r in &a.rejected {
                 let parts: Vec<&str> = r.splitn(3, "::").collect();
@@ -572,13 +673,8 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                         "`{r}`: write a rejected option as KEY::SUMMARY::BECAUSE"
                     )));
                 };
-                rejected.insert(
-                    OptionKey(key.to_owned()),
-                    Rejected {
-                        summary: summary.to_owned(),
-                        because: because.to_owned(),
-                    },
-                );
+                options.insert(OptionKey(key.to_owned()), ChoiceOption::summary(summary));
+                rejected.insert(OptionKey(key.to_owned()), because.to_owned());
             }
             let answers = a
                 .answers
@@ -621,23 +717,26 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             );
             let d = Decision {
                 core: Core::proposed(a.title.clone(), today),
+                question: a.question.clone().unwrap_or_default(),
+                options,
                 ruling: a.ruling.clone(),
                 chosen: Chosen {
-                    key: OptionKey(a.chosen.clone()),
-                    summary: a.summary.clone(),
-                    because: a.because.clone(),
+                    key: chosen,
+                    because: a.because.clone().unwrap_or_default(),
                 },
                 rejected,
                 lock_in: a.lock_in,
                 grounds: citations(spec, &a.cites)?,
-                context: a.context.clone(),
                 // Set below, on both sides.
                 answers: None,
                 on_behalf,
             };
             spec.decisions.insert(id.clone(), d);
             created = Some(id.to_string());
-            let mut touched = vec![Touch::Item(id.clone().into(), WriteAct::Created)];
+            if let Some(file) = &options_file {
+                write_options(spec, &id.clone().into(), file)?;
+            }
+            let mut touched = made(spec, id.clone().into(), context)?;
             if let Some(q) = &answers {
                 // The question holds the answer too.
                 super::link::answer(spec, &id, q)?;
@@ -647,19 +746,17 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         })?,
         NewCommand::NonGoal(a) => tx.apply(&writer, |spec| {
             let id: NonGoalId = SpecId::new(spec.next_number(ItemKind::NonGoal, None)?);
-            let mut core = Core::proposed(a.title.clone(), today);
-            core.rationale = a.rationale.clone();
             spec.non_goals.insert(
                 id,
                 NonGoal {
-                    core,
+                    core: Core::proposed(a.title.clone(), today),
                     statement: a.statement.clone(),
                     guards: a.guard.clone(),
                     terms: BTreeMap::new(),
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Dimension(a) => tx.apply(&writer, |spec| {
             let id: DimensionId = SpecId::new(spec.next_number(ItemKind::Dimension, None)?);
@@ -676,7 +773,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Question(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
@@ -685,12 +782,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 let (key, summary) = o
                     .split_once("::")
                     .ok_or_else(|| usage(format!("`{o}`: write an option as KEY::SUMMARY")))?;
-                options.insert(
-                    OptionKey(key.to_owned()),
-                    QuestionOption {
-                        summary: summary.to_owned(),
-                    },
-                );
+                options.insert(OptionKey(key.to_owned()), ChoiceOption::summary(summary));
             }
             let id: QuestionId = AreaId::new(
                 a.area.clone(),
@@ -706,7 +798,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            if let Some(file) = &options_file {
+                write_options(spec, &id.clone().into(), file)?;
+            }
+            made(spec, id.into(), context)
         })?,
         NewCommand::Assumption(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
@@ -728,7 +823,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Spike(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
@@ -747,7 +842,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
             );
             created = Some(id.to_string());
-            Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+            made(spec, id.into(), context)
         })?,
         NewCommand::Report(a) => {
             let reports_dir = match &a.area {
@@ -779,7 +874,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     },
                 );
                 created = Some(id.to_string());
-                Ok(vec![Touch::Item(id.into(), WriteAct::Created)])
+                made(spec, id.into(), context)
             })?
         }
     };

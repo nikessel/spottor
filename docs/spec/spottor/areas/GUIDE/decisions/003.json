@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-03."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One guide for every kind."
+    },
+    "per-kind": {
+      "summary": "A guide for each kind."
+    }
+  },
   "ruling": "Each kind has a guide that says what it is and the rules for writing one, read before writing one.",
   "chosen": {
     "key": "per-kind",
-    "summary": "A guide for each kind.",
     "because": "An agent then writes each item right the first time."
   },
   "rejected": {
-    "one": {
-      "summary": "One guide for every kind.",
-      "because": "It is long, and most of it is about other kinds."
-    }
+    "one": "It is long, and most of it is about other kinds."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -80,9 +87,6 @@
       "kind": "7df5cf60a4d5"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

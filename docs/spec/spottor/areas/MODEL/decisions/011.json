@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batches 4 and 5. That the IPCC measures model this well is itself a claim, to rest on a report."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -31,21 +34,25 @@
       }
     }
   ],
+  "options": {
+    "ipcc-both": {
+      "summary": "Both IPCC measures, as types reused wherever something is graded."
+    },
+    "old-words": {
+      "summary": "The four likelihood words of the old tool."
+    },
+    "one-word": {
+      "summary": "One scale of single words."
+    }
+  },
   "ruling": "A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide.",
   "chosen": {
     "key": "ipcc-both",
-    "summary": "Both IPCC measures, as types reused wherever something is graded.",
     "because": "Confidence and likelihood say different things, and the IPCC scale was chosen for reasons that research can back."
   },
   "rejected": {
-    "old-words": {
-      "summary": "The four likelihood words of the old tool.",
-      "because": "They had bands of their own and no measure of confidence."
-    },
-    "one-word": {
-      "summary": "One scale of single words.",
-      "because": "One word is unable to say both how sure the evidence is and how likely the statement is."
-    }
+    "old-words": "They had bands of their own and no measure of confidence.",
+    "one-word": "One word is unable to say both how sure the evidence is and how likely the statement is."
   },
   "lock_in": "costly",
   "grounds": {
@@ -62,8 +69,5 @@
       "grade": "b68966bb5767",
       "measure": "3f16b7d76158"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batches 4 and 5. That the IPCC measures model this well is itself a claim, to rest on a report."
-  ]
+  }
 }

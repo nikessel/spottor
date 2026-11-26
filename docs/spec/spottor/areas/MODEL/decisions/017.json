@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 4."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "init-area": {
+      "summary": "Make an area when a spec is made."
+    },
+    "refuse": {
+      "summary": "Refuse the first requirement until an area exists."
+    }
+  },
   "ruling": "The first requirement is refused until the spec has an area, and the refusal says how to add one.",
   "chosen": {
     "key": "refuse",
-    "summary": "Refuse the first requirement until an area exists.",
     "because": "A spec starts with work for the whole spec, and before the needs are known it is hard to tell what an area is."
   },
   "rejected": {
-    "init-area": {
-      "summary": "Make an area when a spec is made.",
-      "because": "It forces a guess at the areas before the needs show where the parts lie."
-    }
+    "init-area": "It forces a guess at the areas before the needs show where the parts lie."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -77,8 +84,5 @@
     "terms": {
       "spec": "ccc01e7f959b"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 4."
-  ]
+  }
 }

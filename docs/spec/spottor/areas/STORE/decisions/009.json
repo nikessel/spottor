@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled in part by nikessel (F19). Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-06."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "cascade": {
+      "summary": "A cascade of TOML files."
+    },
+    "one": {
+      "summary": "One file at the root."
+    }
+  },
   "ruling": "The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key.",
   "chosen": {
     "key": "cascade",
-    "summary": "A cascade of TOML files.",
     "because": "A part of a repository can then differ, as in cargo."
   },
   "rejected": {
-    "one": {
-      "summary": "One file at the root.",
-      "because": "A large repository has parts with other needs."
-    }
+    "one": "A large repository has parts with other needs."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "Ruled in part by nikessel (F19). Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

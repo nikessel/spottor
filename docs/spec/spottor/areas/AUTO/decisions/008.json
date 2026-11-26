@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Session 8, batch 1, questions 2 and 3. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-02."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -57,17 +60,21 @@
       }
     }
   ],
+  "options": {
+    "each-write": {
+      "summary": "Mode and author on each write."
+    },
+    "item": {
+      "summary": "One mode for each item."
+    }
+  },
   "ruling": "Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice.",
   "chosen": {
     "key": "each-write",
-    "summary": "Mode and author on each write.",
     "because": "The cost of each mode can only be compared when each version holds the mode it was written at."
   },
   "rejected": {
-    "item": {
-      "summary": "One mode for each item.",
-      "because": "Acts such as a review hold choices of their own."
-    }
+    "item": "Acts such as a review hold choices of their own."
   },
   "lock_in": "costly",
   "grounds": {
@@ -84,9 +91,6 @@
       "mode": "fbf90a8b4ad7"
     }
   },
-  "context": [
-    "Session 8, batch 1, questions 2 and 3. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

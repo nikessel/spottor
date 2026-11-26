@@ -24,6 +24,26 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Give `--wording-only` with `--text` when the meaning stays: the citing items still come back, marked
   as rephrased, so their review is short.
 
+## context
+
+- Write an item's context in levels: `summary` (what it is and why it exists, in two or three
+  sentences), `overview`, `detail`, `record`. Each level reads on from the one before; stop where
+  the item needs no more. `spottor guide context` says what each level holds.
+- Reference, don't repeat: give `--ref ID` for an item that explains something already, and
+  `--quote ID=TEXT` when one sentence of a report is what matters; `check` holds the quote to it.
+- When the context is due and still right, mark it current with `--reviewed` instead of rewriting
+  it.
+- A context is no part of the item's meaning: writing it changes no revision and brings nothing
+  back for review.
+
+## options
+
+- Argue every option of a decision or a question at its best, at a similar length, each with its
+  real gain and its real cost, and a shape where it changes data, a file, a command or code.
+- The question and the options are shown before the answer while no human has seen a decision:
+  they must not reveal or hint at the choice. Why an option was chosen or rejected goes in
+  `because`.
+
 ## link
 
 - A link pins the revision of its target as it is now: link only what you have read.
@@ -32,7 +52,7 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## unlink
 
-- Unlink what the item no longer rests on, and say why in the rationale when the reason is not
+- Unlink what the item no longer rests on, and say why in the context when the reason is not
   obvious.
 
 ## status
@@ -46,6 +66,9 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Review an item when it comes back: read what it rests on, then record the revisions it now rests
   on and its next review point.
 - A review that only re-pins without reading is not a review.
+- When the person you act for gives feedback on an item, record it for them with `--outcome agreed`
+  or `--outcome changed` and a note of what was said; it joins the item's context. Record a review
+  only for that person.
 
 ## defer
 

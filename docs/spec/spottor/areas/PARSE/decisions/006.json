@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "attribute": {
+      "summary": "The attribute and the manifest."
+    },
+    "doctests": {
+      "summary": "Doctests count too."
+    }
+  },
   "ruling": "A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies.",
   "chosen": {
     "key": "attribute",
-    "summary": "The attribute and the manifest.",
     "because": "Both can be read from the files alone."
   },
   "rejected": {
-    "doctests": {
-      "summary": "Doctests count too.",
-      "because": "A doctest is an example, not a test of the requirement."
-    }
+    "doctests": "A doctest is an example, not a test of the requirement."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "test": "9f230da938a1"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

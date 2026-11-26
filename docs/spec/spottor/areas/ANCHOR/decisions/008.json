@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-08."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "none": {
+      "summary": "No command."
+    },
+    "which": {
+      "summary": "A command from a file to its items."
+    }
+  },
   "ruling": "A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it.",
   "chosen": {
     "key": "which",
-    "summary": "A command from a file to its items.",
     "because": "A person who changes content then sees the spec about it."
   },
   "rejected": {
-    "none": {
-      "summary": "No command.",
-      "because": "The way from code to the spec would need a search."
-    }
+    "none": "The way from code to the spec would need a search."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "govern": "396801383ff8"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-08."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

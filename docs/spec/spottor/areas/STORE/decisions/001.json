@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-STOR-01."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "json": {
+      "summary": "JSON, one file for each item."
+    },
+    "markdown": {
+      "summary": "Markdown with a block of fields."
+    },
+    "toml": {
+      "summary": "TOML for each item."
+    }
+  },
   "ruling": "Each item is a JSON file of its own, in canonical form.",
   "chosen": {
     "key": "json",
-    "summary": "JSON, one file for each item.",
     "because": "Any program reads it, and one item to a file keeps merges small."
   },
   "rejected": {
-    "markdown": {
-      "summary": "Markdown with a block of fields.",
-      "because": "Two formats in one file, and a hand edit can break either."
-    },
-    "toml": {
-      "summary": "TOML for each item.",
-      "because": "Nested types are awkward in it."
-    }
+    "markdown": "Two formats in one file, and a hand edit can break either.",
+    "toml": "Nested types are awkward in it."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -66,8 +73,5 @@
     "terms": {
       "canonical form": "78c36d172aba"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-STOR-01."
-  ]
+  }
 }

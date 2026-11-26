@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "Applies from the first release on crates.io. Before it, the non-goal on compatibility on disk holds."
-  ],
+  "context": {
+    "overview": "Applies from the first release on crates.io. Before it, the non-goal on compatibility on disk holds."
+  },
   "allow": {
     "L005": "@one-aim"
   },

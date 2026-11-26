@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-13."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "error": {
+      "summary": "Due items fail every check."
+    },
+    "warn": {
+      "summary": "Due items are warnings by default."
+    }
+  },
   "ruling": "A check reports each due item as a warning, and the configuration sets whether it fails a gate.",
   "chosen": {
     "key": "warn",
-    "summary": "Due items are warnings by default.",
     "because": "An agent on its own then goes on until a human reviews."
   },
   "rejected": {
-    "error": {
-      "summary": "Due items fail every check.",
-      "because": "An agent on its own would then be blocked."
-    }
+    "error": "An agent on its own would then be blocked."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "due": "94e0121abe21"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-13."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

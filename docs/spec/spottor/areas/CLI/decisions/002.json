@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02."
+  },
   "review": {
     "notes": [
       {
@@ -58,21 +61,25 @@
       }
     }
   ],
+  "options": {
+    "converter": {
+      "summary": "A converter used once."
+    },
+    "hand": {
+      "summary": "By hand."
+    },
+    "import": {
+      "summary": "An import command."
+    }
+  },
   "ruling": "A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.",
   "chosen": {
     "key": "converter",
-    "summary": "A converter used once.",
     "because": "Moving by hand loses dates and links, and an import command is a promise of compatibility."
   },
   "rejected": {
-    "hand": {
-      "summary": "By hand.",
-      "because": "Slow, and dates and links get lost."
-    },
-    "import": {
-      "summary": "An import command.",
-      "because": "A promise against the first non-goal."
-    }
+    "hand": "Slow, and dates and links get lost.",
+    "import": "A promise against the first non-goal."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -90,8 +97,5 @@
       "spottor": "582a21b00904",
       "toulmin": "e88df6541ffc"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02."
-  ]
+  }
 }

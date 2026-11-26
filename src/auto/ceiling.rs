@@ -2,7 +2,7 @@
 //! the area and of the item through the spec's risk binding.
 
 use crate::model::Spec;
-use crate::model::history::{Mode, Rung};
+use crate::model::history::{Mode, Rung, WriteAct};
 use crate::model::id::ItemId;
 use crate::model::kinds::Risk;
 use crate::model::setup::Resolved;
@@ -51,8 +51,19 @@ fn item_risk(spec: &Spec, id: &ItemId) -> Option<Risk> {
     }
 }
 
-/// The limits of a write to what `touch` names.
+/// The limits of a write to what `touch` names. A write of context is held to the setup's entry for
+/// context alone.
 pub fn limits(spec: &Spec, touch: &Touch) -> Limits {
+    if let Touch::Item(id, WriteAct::Context) = touch {
+        let area = id.area().and_then(|a| spec.areas.get(a));
+        return Limits {
+            resolved: spec
+                .file
+                .autonomy
+                .resolve_context(area.map(|e| &e.area.autonomy)),
+            source: CeilingSource::Setup,
+        };
+    }
     let (kind, area, item) = match touch {
         Touch::Item(id, _) => (Some(id.kind()), id.area(), Some(id)),
         Touch::Area(code, _) => (None, Some(code), None),

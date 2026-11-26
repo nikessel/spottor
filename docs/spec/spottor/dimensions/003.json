@@ -5,10 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "As git does when it meets a corrupt object, the tool stops and names the file. A malformed spec file, such as one with merge conflict markers, is reported and never loaded in part. A content file that does not parse is reported where an anchor names a part of it; an anchor on a whole file or a directory needs no parse.",
-    "The bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
-  ],
+  "context": {
+    "overview": "As git does when it meets a corrupt object, the tool stops and names the file. A malformed spec file, such as one with merge conflict markers, is reported and never loaded in part. A content file that does not parse is reported where an anchor names a part of it; an anchor on a whole file or a directory needs no parse.\n\nThe bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
+  },
   "writes": [
     {
       "date": "2026-11-24",

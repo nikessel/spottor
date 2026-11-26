@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 7. Graded: an assumption, an active report, and the link from a need to a user group. When the agent decides for the human, it rests the decision on its own graded claim that the human would have chosen so (F47)."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "all": {
+      "summary": "A grade on every item."
+    },
+    "world": {
+      "summary": "Grade claims about the world, and nothing else."
+    }
+  },
   "ruling": "A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not.",
   "chosen": {
     "key": "world",
-    "summary": "Grade claims about the world, and nothing else.",
     "because": "A choice rests on its grounds, so its grade is theirs, and a grade is never forced where it has no use."
   },
   "rejected": {
-    "all": {
-      "summary": "A grade on every item.",
-      "because": "A grade on a choice or a plan repeats the grades of its grounds, or says nothing."
-    }
+    "all": "A grade on a choice or a plan repeats the grades of its grounds, or says nothing."
   },
   "lock_in": "costly",
   "grounds": {
@@ -79,8 +86,5 @@
       "spec": "ccc01e7f959b",
       "statement": "c52391ab87fb"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 7. Graded: an assumption, an active report, and the link from a need to a user group. When the agent decides for the human, it rests the decision on its own graded claim that the human would have chosen so (F47)."
-  ]
+  }
 }

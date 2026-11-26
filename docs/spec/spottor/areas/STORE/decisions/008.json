@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-05."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "allowed": {
+      "summary": "Allow hand edits, and check them."
+    },
+    "refuse": {
+      "summary": "Refuse every file not written by the tool."
+    }
+  },
   "ruling": "A spec file may be edited by hand, and the check reports what a hand edit got wrong.",
   "chosen": {
     "key": "allowed",
-    "summary": "Allow hand edits, and check them.",
     "because": "A merge is a hand edit, and refusing them helps nobody."
   },
   "rejected": {
-    "refuse": {
-      "summary": "Refuse every file not written by the tool.",
-      "because": "Each merge would then be refused."
-    }
+    "refuse": "Each merge would then be refused."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "spec file": "fc2de8caafd1"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

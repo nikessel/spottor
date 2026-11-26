@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at."
-  ],
+  "context": {
+    "overview": "A grade falls when its confidence falls, when its likelihood falls, or when its likelihood is taken away. Each link records the grade it was reviewed at."
+  },
   "review": {
     "notes": [
       {

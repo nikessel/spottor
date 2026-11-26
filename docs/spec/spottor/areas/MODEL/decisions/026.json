@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Defaults: a maximum of 60, 200, 400 and 600 words added for decisions and questions, and half that for every other kind (round 3, question 3). References, quotes and code blocks do not count. This repository sets no minimum. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,29 +40,30 @@
       }
     }
   ],
+  "options": {
+    "level": {
+      "summary": "Bounds for each level, the same for every kind."
+    },
+    "level-kind": {
+      "summary": "A minimum and a maximum of words for each level and kind."
+    },
+    "rung": {
+      "summary": "One bound for each rung."
+    }
+  },
   "ruling": "The configuration bounds the words each level adds for each kind, with no minimum by default.",
   "chosen": {
     "key": "level-kind",
-    "summary": "A minimum and a maximum of words for each level and kind.",
     "because": "A requirement needs less than a decision, and a project can set the bounds it wants."
   },
   "rejected": {
-    "level": {
-      "summary": "Bounds for each level, the same for every kind.",
-      "because": "A requirement would get room it does not need, so the bound would not signal one that does too much."
-    },
-    "rung": {
-      "summary": "One bound for each rung.",
-      "because": "The length would follow how the item was written, while every item is written in full."
-    }
+    "level": "A requirement would get room it does not need, so the bound would not signal one that does too much.",
+    "rung": "The length would follow how the item was written, while every item is written in full."
   },
   "lock_in": "cheap",
   "grounds": {
     "terms": {
       "kind": "7df5cf60a4d5"
     }
-  },
-  "context": [
-    "Defaults: a maximum of 60, 200, 400 and 600 words added for decisions and questions, and half that for every other kind (round 3, question 3). References, quotes and code blocks do not count. This repository sets no minimum. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

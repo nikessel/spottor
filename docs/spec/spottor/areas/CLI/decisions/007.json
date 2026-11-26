@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F22. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-05."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "both": {
+      "summary": "Text, JSON lines, and a file for long output."
+    },
+    "text": {
+      "summary": "Text only."
+    }
+  },
   "ruling": "Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file.",
   "chosen": {
     "key": "both",
-    "summary": "Text, JSON lines, and a file for long output.",
     "because": "An agent then gets no more than it can use."
   },
   "rejected": {
-    "text": {
-      "summary": "Text only.",
-      "because": "A program would parse prose."
-    }
+    "text": "A program would parse prose."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "diagnostic": "238b7188ef61"
     }
   },
-  "context": [
-    "F22. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
-  ],
+  "context": {
+    "overview": "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
+  },
   "writes": [
     {
       "date": "2026-11-25",

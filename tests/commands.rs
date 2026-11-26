@@ -93,9 +93,38 @@ fn allow_lang(dir: &Path) {
     fs::write(path, config).unwrap();
 }
 
+/// The question and options of the decision of `spec_in`, each option argued.
+const DECISION_OPTIONS: &str = r#"question = "Which format holds the spec?"
+
+[options.json]
+summary = "JSON."
+gain = "Any program reads it."
+cost = "No comments."
+because = "Any program reads it."
+
+[options.toml]
+summary = "TOML."
+gain = "People write it by hand."
+cost = "Enums are awkward."
+because = "Awkward enums."
+"#;
+
+/// The options of a question, each argued.
+const QUESTION_OPTIONS: &str = r#"[options.json]
+summary = "JSON files."
+gain = "Any program reads them."
+cost = "No comments."
+
+[options.toml]
+summary = "TOML files."
+gain = "People write them by hand."
+cost = "Enums are awkward."
+"#;
+
 /// A spec with areas SHIP and CORE (CORE may depend on SHIP), a group, a need, a decision and a
 /// requirement that refines the need and cites the decision.
 fn spec_in(dir: &Path) {
+    fs::write(dir.join("decision.toml"), DECISION_OPTIONS).unwrap();
     ok(
         dir,
         &[
@@ -145,6 +174,8 @@ fn spec_in(dir: &Path) {
         &[
             "new",
             "group",
+            "--context",
+            "It is here for the test.",
             "--title",
             "Author",
             "--description",
@@ -156,6 +187,8 @@ fn spec_in(dir: &Path) {
         &[
             "new",
             "need",
+            "--context",
+            "It is here for the test.",
             "--title",
             "N",
             "--statement",
@@ -169,6 +202,8 @@ fn spec_in(dir: &Path) {
         &[
             "new",
             "decision",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
@@ -177,12 +212,8 @@ fn spec_in(dir: &Path) {
             "Use JSON.",
             "--chosen",
             "json",
-            "--summary",
-            "JSON.",
-            "--because",
-            "Any program reads it.",
-            "--rejected",
-            "toml::TOML.::Awkward enums.",
+            "--options-file",
+            "decision.toml",
             "--lock-in",
             "costly",
         ],
@@ -195,6 +226,8 @@ fn requirement(dir: &Path, area: &str, extra: &[&str]) -> String {
     let mut args = vec![
         "new",
         "requirement",
+        "--context",
+        "It is here for the test.",
         "--area",
         area,
         "--title",
@@ -233,11 +266,14 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
     let d = git_repo();
     let dir = d.path();
     spec_in(dir);
+    fs::write(dir.join("question.toml"), QUESTION_OPTIONS).unwrap();
     ok(
         dir,
         &[
             "new",
             "wont",
+            "--context",
+            "It is here for the test.",
             "--title",
             "No server",
             "--statement",
@@ -251,6 +287,8 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         &[
             "new",
             "dimension",
+            "--context",
+            "It is here for the test.",
             "--title",
             "Disk",
             "--kind",
@@ -268,14 +306,16 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         &[
             "new",
             "question",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
             "Q",
             "--question",
             "Which format?",
-            "--option",
-            "json::JSON files.",
+            "--options-file",
+            "question.toml",
         ],
     );
     ok(
@@ -283,6 +323,8 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         &[
             "new",
             "assumption",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
@@ -300,6 +342,8 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         &[
             "new",
             "spike",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
@@ -321,6 +365,8 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         &[
             "new",
             "report",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
@@ -360,6 +406,8 @@ fn a_flag_of_another_kind_is_refused_before_the_command_runs() {
         &[
             "new",
             "question",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",
@@ -386,7 +434,14 @@ fn amend_rewords_an_item_and_keeps_its_id() {
             "CORE-R001",
             "--text",
             "The tool SHALL do it at once.",
-            "--rationale",
+        ],
+    );
+    ok(
+        dir,
+        &[
+            "context",
+            "CORE-R001",
+            "--overview",
             "Waiting costs the author.",
         ],
     );
@@ -905,6 +960,8 @@ fn a_non_goal_that_names_no_guard_is_a_warning() {
         &[
             "new",
             "non-goal",
+            "--context",
+            "It is here for the test.",
             "--title",
             "No server",
             "--statement",

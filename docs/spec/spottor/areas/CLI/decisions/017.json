@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-03."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One package."
+    },
+    "workspace": {
+      "summary": "A workspace of crates."
+    }
+  },
   "ruling": "The product is one package with a library and a thin binary, with one module for each area.",
   "chosen": {
     "key": "one",
-    "summary": "One package.",
     "because": "No second crate is needed yet."
   },
   "rejected": {
-    "workspace": {
-      "summary": "A workspace of crates.",
-      "because": "Nothing needs a second crate yet."
-    }
+    "workspace": "Nothing needs a second crate yet."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

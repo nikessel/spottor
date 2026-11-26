@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middle of a write. The bar is what git does; the dimension on runs cut short (DIM-001) says how, and where it does less."
-  ],
+  "context": {
+    "overview": "nikessel, 2026-11-24: the tool must survive a crash or a power loss in the middle of a write. The bar is what git does; the dimension on runs cut short (DIM-001) says how, and where it does less."
+  },
   "allow": {
     "L005": "@one-aim"
   },

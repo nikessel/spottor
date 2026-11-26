@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batches 3 to 5. For now there are two groups: the author, using spottor to design software, and anyone using it as an open source tool."
+  },
   "review": {
     "notes": [
       {
@@ -52,21 +55,25 @@
       }
     }
   ],
+  "options": {
+    "link-grade": {
+      "summary": "Grade each link from a need to a group."
+    },
+    "need-grade": {
+      "summary": "The grade on the need."
+    },
+    "one-base": {
+      "summary": "One set of users named for the whole spec."
+    }
+  },
   "ruling": "A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade.",
   "chosen": {
     "key": "link-grade",
-    "summary": "Grade each link from a need to a group.",
     "because": "One need can be sure for one group and not for another, which one grade on the need is unable to hold."
   },
   "rejected": {
-    "need-grade": {
-      "summary": "The grade on the need.",
-      "because": "It holds one grade where each group needs its own."
-    },
-    "one-base": {
-      "summary": "One set of users named for the whole spec.",
-      "because": "It is unable to give one need two grades for two groups."
-    }
+    "need-grade": "It holds one grade where each group needs its own.",
+    "one-base": "It is unable to give one need two grades for two groups."
   },
   "lock_in": "costly",
   "grounds": {
@@ -82,8 +89,5 @@
       "grade": "b68966bb5767",
       "kind": "7df5cf60a4d5"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batches 3 to 5. For now there are two groups: the author, using spottor to design software, and anyone using it as an open source tool."
-  ]
+  }
 }

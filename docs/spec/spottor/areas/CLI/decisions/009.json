@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-03."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "amend": {
+      "summary": "amend."
+    },
+    "rephrase": {
+      "summary": "rephrase."
+    }
+  },
   "ruling": "The command that rewords an item or adds to it, with no change to what it is for, is called amend.",
   "chosen": {
     "key": "amend",
-    "summary": "amend.",
     "because": "It also covers adding a rationale or a link, which is not rewording."
   },
   "rejected": {
-    "rephrase": {
-      "summary": "rephrase.",
-      "because": "It names only a part of what the command does."
-    }
+    "rephrase": "It names only a part of what the command does."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "amend": "994cfd8220c8"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

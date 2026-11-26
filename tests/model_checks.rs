@@ -4,13 +4,16 @@
 mod fixtures;
 
 use fixtures::{Fixture, code, codes};
-use spottor::diag::{Code, Subject};
+use spottor::diag::{Code, Level, Subject};
+use spottor::model::context::ContextRef;
 use spottor::model::id::{ItemId, NeedId, RequirementId, SpikeId};
-use spottor::model::kinds::{Answer, Core, LockIn, Spike};
+use spottor::model::kinds::{Answer, Core, LockIn, OptionKey, Spike};
 use spottor::model::lifecycle::{Lifecycle, RetireCause};
 use spottor::model::link::ParentId;
 use spottor::model::point::Point;
+use spottor::model::revision::Revision;
 use spottor::model::spec::{Fate, Tombstone};
+use spottor::store::Config;
 
 fn base() -> (Fixture, NeedId) {
     let mut f = Fixture::new();
@@ -361,7 +364,7 @@ fn a_need_without_a_group_is_a_warning() {
 }
 
 #[test]
-fn a_decision_without_a_rejected_option_is_a_warning() {
+fn a_decision_without_a_reason_to_reject_an_option_lacks_context() {
     let (mut f, _) = base();
     let d = f.decision("CORE", 1);
     f.save();
@@ -369,8 +372,13 @@ fn a_decision_without_a_rejected_option_is_a_warning() {
     f.spec.decisions.get_mut(&d).unwrap().rejected.clear();
     f.save();
     let found = f.check();
-    assert_eq!(codes(&found), vec![Code::DecisionWithoutRejected]);
+    assert_eq!(codes(&found), vec![Code::MissingContext]);
     assert_eq!(found[0].subject, Subject::Item(ItemId::Decision(d)));
+    assert!(
+        found[0]
+            .message
+            .contains("why option `otherwise` was rejected")
+    );
 }
 
 #[test]
@@ -507,4 +515,146 @@ fn weak_grounds_on_a_missing_item_are_a_broken_link() {
         broken(&f),
         ["NEED-901 names NEED-909, which does not exist"]
     );
+}
+
+#[test]
+fn an_item_without_a_summary_lacks_context_at_the_configured_level() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = " ".into();
+    f.save();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::MissingContext]);
+    assert_eq!(found[0].subject, Subject::Item(ItemId::Requirement(r)));
+    assert!(found[0].message.contains("a summary"), "{}", found[0].message);
+    let level = |f: &Fixture| {
+        Config::load(&f.repo(), &f.spec_dir())
+            .unwrap()
+            .lints
+            .level(Code::MissingContext)
+    };
+    assert_eq!(level(&f), Level::Warn);
+    std::fs::write(
+        f.root().join("spottor.toml"),
+        "[lints]\nmissing-context = \"deny\"\n",
+    )
+    .unwrap();
+    assert_eq!(level(&f), Level::Deny);
+}
+
+#[test]
+fn a_decision_option_neither_chosen_nor_rejected_lacks_context() {
+    let (mut f, _) = base();
+    let d = f.decision("CORE", 1);
+    f.spec
+        .decisions
+        .get_mut(&d)
+        .unwrap()
+        .options
+        .insert(OptionKey("third".into()), fixtures::option("A third way."));
+    f.save();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::MissingContext]);
+    assert!(
+        found[0].message.contains("why option `third` was rejected"),
+        "{}",
+        found[0].message
+    );
+}
+
+#[test]
+fn a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    // A requirement takes half the built-in 60 words of a summary.
+    let words = |n: usize| vec!["word"; n].join(" ");
+    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = words(30);
+    f.save();
+    assert_eq!(codes(&f.check()), vec![]);
+    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = words(31);
+    f.save();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::ContextLength]);
+    assert!(found[0].message.contains("31 words, more than its maximum of 30"));
+    std::fs::write(
+        f.root().join("spottor.toml"),
+        "[context.kinds.requirement]\nsummary = { min = 40, max = 50 }\n",
+    )
+    .unwrap();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::ContextLength]);
+    assert!(found[0].message.contains("31 words, fewer than its minimum of 40"));
+}
+
+#[test]
+fn code_blocks_do_not_count_toward_a_level() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    let block = format!("```toml\n{}\n```", vec!["key = 1"; 40].join("\n"));
+    f.spec.requirements.get_mut(&r).unwrap().core.context.summary =
+        format!("A short summary.\n\n{block}\n\n- a list item");
+    f.save();
+    assert_eq!(codes(&f.check()), vec![]);
+}
+
+#[test]
+fn a_reference_to_no_item_is_an_error() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .refs
+        .push(ContextRef {
+            item: "CORE-D009".parse().unwrap(),
+            revision: Revision::of(&serde_json::json!("x")),
+            quote: None,
+        });
+    f.save();
+    let found = f.check();
+    assert_eq!(codes(&found), vec![Code::ContextRefUnknown]);
+    assert_eq!(Code::ContextRefUnknown.default_level(), Level::Deny);
+    assert!(found[0].message.contains("CORE-D009"));
+}
+
+const REPORT: &str = r#"{
+  "title": "A report",
+  "status": {"proposed": {"since": "2026-11-25"}},
+  "context": {"summary": "What was measured."},
+  "file": "finding.md",
+  "grade": {"confidence": "medium", "review": {"date": "2027-01-01"}},
+  "content": "000000000000"
+}"#;
+
+#[test]
+fn a_quote_the_report_no_longer_holds_is_an_error() {
+    let (mut f, need) = base();
+    let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .refs
+        .push(ContextRef {
+            item: "EV-001".parse().unwrap(),
+            revision: Revision::of(&serde_json::json!("x")),
+            quote: Some("The check took 40 ms\non a warm cache.".into()),
+        });
+    f.save();
+    f.write_raw("reports/001.json", REPORT);
+    f.write_raw(
+        "reports/finding.md",
+        "# Finding\n\nThe check took 40   ms on a warm\ncache. It was slower cold.\n",
+    );
+    let quoted = |f: &Fixture| codes(&f.check()).contains(&Code::QuoteNotFound);
+    assert!(!quoted(&f));
+    f.write_raw("reports/finding.md", "# Finding\n\nThe check took 90 ms.\n");
+    let found = f.check();
+    assert!(quoted(&f), "{found:?}");
+    assert_eq!(Code::QuoteNotFound.default_level(), Level::Deny);
 }

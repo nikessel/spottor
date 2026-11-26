@@ -87,11 +87,11 @@ mod tests {
     #[test]
     fn an_allow_reads_by_id_or_name_and_writes_by_id() {
         let a: Allows =
-            serde_json::from_str(r#"{"need-without-group": "@one-user", "M011": "Only one way."}"#)
+            serde_json::from_str(r#"{"need-without-group": "@one-user", "M013": "Only one way."}"#)
                 .unwrap();
         assert_eq!(a.reason(Code::NeedWithoutGroup), Some("@one-user"));
         let text = serde_json::to_string(&a).unwrap();
-        assert_eq!(text, r#"{"M009":"@one-user","M011":"Only one way."}"#);
+        assert_eq!(text, r#"{"M009":"@one-user","M013":"Only one way."}"#);
     }
 
     #[test]

@@ -22,10 +22,11 @@ pub type Text<'s> = (&'static str, TextKind, &'s str);
 fn core_texts(core: &Core) -> Vec<Text<'_>> {
     let mut out = vec![("title", TextKind::Prose, core.title.as_str())];
     out.extend(
-        core.rationale
-            .iter()
-            .map(|r| ("rationale", TextKind::Prose, r.as_str())),
+        core.context
+            .levels(crate::model::context::ContextLevel::Record)
+            .map(|(_, t)| ("context", TextKind::Prose, t)),
     );
+
     out.extend(
         core.deferrals
             .iter()
@@ -37,6 +38,17 @@ fn core_texts(core: &Core) -> Vec<Text<'_>> {
             .map(|(_, r)| ("allow", TextKind::Prose, r)),
     );
     out
+}
+
+/// The texts of options: what each is, gains and costs (its shapes are code, and are not read).
+fn option_texts<'s>(options: &'s crate::model::kinds::Options, out: &mut Vec<Text<'s>>) {
+    for o in options.values() {
+        for t in [&o.summary, &o.gain, &o.cost] {
+            if !t.is_empty() {
+                out.push(("options", TextKind::Prose, t.as_str()));
+            }
+        }
+    }
 }
 
 /// Every text an item holds, with its field and strictness.
@@ -67,17 +79,16 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
             }));
         }
         ItemRef::Decision(d) => {
-            out.push(("ruling", TextKind::Ruling, &d.ruling));
-            out.push(("chosen", TextKind::Ruling, &d.chosen.summary));
-            out.push(("chosen", TextKind::Ruling, &d.chosen.because));
-            for r in d.rejected.values() {
-                out.push(("rejected", TextKind::Ruling, &r.summary));
-                out.push(("rejected", TextKind::Ruling, &r.because));
+            if !d.question.is_empty() {
+                out.push(("question", TextKind::Ruling, &d.question));
             }
+            option_texts(&d.options, &mut out);
+            out.push(("ruling", TextKind::Ruling, &d.ruling));
+            out.push(("chosen", TextKind::Ruling, &d.chosen.because));
             out.extend(
-                d.context
-                    .iter()
-                    .map(|c| ("context", TextKind::Prose, c.as_str())),
+                d.rejected
+                    .values()
+                    .map(|r| ("rejected", TextKind::Ruling, r.as_str())),
             );
             if let Some(b) = &d.on_behalf {
                 out.push(("on_behalf", TextKind::Prose, &b.why));
@@ -85,11 +96,7 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
         }
         ItemRef::Question(q) => {
             out.push(("question", TextKind::Ruling, &q.question));
-            out.extend(
-                q.options
-                    .values()
-                    .map(|o| ("options", TextKind::Prose, o.summary.as_str())),
-            );
+            option_texts(&q.options, &mut out);
             if let Some(crate::model::kinds::Answer::Text(t)) = &q.answer {
                 out.push(("answer", TextKind::Prose, t));
             }

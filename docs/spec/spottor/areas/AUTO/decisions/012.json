@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "The agent is least sure whether the criticality of the spec should change anything by itself. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "binding": {
+      "summary": "Nested risk that sets the ceiling."
+    },
+    "strict": {
+      "summary": "Risk also sets how strict the checks are."
+    }
+  },
   "ruling": "A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings.",
   "chosen": {
     "key": "binding",
-    "summary": "Nested risk that sets the ceiling.",
     "because": "An error costs more in some parts, and the ceiling is where the tool can act on it."
   },
   "rejected": {
-    "strict": {
-      "summary": "Risk also sets how strict the checks are.",
-      "because": "A check is either right or wrong, at any risk."
-    }
+    "strict": "A check is either right or wrong, at any risk."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "The agent is least sure whether the criticality of the spec should change anything by itself. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

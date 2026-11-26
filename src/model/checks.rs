@@ -21,13 +21,13 @@ pub fn register(r: &mut Registry) {
     r.register("area-dependencies", area_dependencies);
     r.register("citations-across-areas", citations_across_areas);
     r.register("needs-serve-groups", needs_serve_groups);
-    r.register("decisions-reject-something", decisions_reject_something);
     r.register(
         "one-way-requirements-rest-on-decisions",
         one_way_rest_on_decisions,
     );
     r.register("non-goals-name-guards", non_goals_name_guards);
     r.register("answers-held-on-both-sides", answers_held_on_both_sides);
+    super::context_checks::register(r);
 }
 
 fn at(ctx: &Ctx<'_>, id: &ItemId) -> std::path::PathBuf {
@@ -212,20 +212,6 @@ fn needs_serve_groups(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             )
             .at(at(ctx, &item))
             .help("link it to the groups it serves, each link with a grade")
-        })
-        .collect()
-}
-
-/// A decision names at least one option it rejected.
-fn decisions_reject_something(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
-    spec.decisions
-        .iter()
-        .filter(|(_, d)| d.rejected.is_empty() && !d.core.status.is_retired())
-        .map(|(id, _)| {
-            let item = ItemId::Decision(id.clone());
-            Diagnostic::new(Code::DecisionWithoutRejected, Subject::Item(item.clone()), format!("{item} names no rejected option"))
-                .at(at(ctx, &item))
-                .help("add the options it rejected, each with why: a reader needs them to defend the choice")
         })
         .collect()
 }

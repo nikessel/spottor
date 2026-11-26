@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25 (batch 12, question 1). Draft SG-GRND-07."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One thing: a deferral moves the item to later."
+    },
+    "only-deferral": {
+      "summary": "No later state."
+    },
+    "two": {
+      "summary": "Two things: a state, and a wait on one act."
+    }
+  },
   "ruling": "Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state.",
   "chosen": {
     "key": "two",
-    "summary": "Two things: a state, and a wait on one act.",
     "because": "Not wanted now and wanted but not done yet are different claims, and the second keeps an accepted item in force."
   },
   "rejected": {
-    "one": {
-      "summary": "One thing: a deferral moves the item to later.",
-      "because": "An accepted requirement whose build waits would leave force."
-    },
-    "only-deferral": {
-      "summary": "No later state.",
-      "because": "An item not wanted now would read as a proposal."
-    }
+    "one": "An accepted requirement whose build waits would leave force.",
+    "only-deferral": "An item not wanted now would read as a proposal."
   },
   "lock_in": "costly",
   "grounds": {
@@ -66,8 +73,5 @@
     "terms": {
       "deferral": "cc0435d8e814"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25 (batch 12, question 1). Draft SG-GRND-07."
-  ]
+  }
 }

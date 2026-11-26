@@ -8,8 +8,9 @@ use super::config::ReviewSection;
 use super::due::{Cited, Current, current, pinned};
 use super::points::{Clock, PointText, act_word};
 use crate::model::Spec;
-use crate::model::history::WriteAct;
+use crate::model::history::{Author, WriteAct};
 use crate::model::id::{AreaCode, ItemId};
+use crate::model::context::{ContextReview, ReviewOutcome};
 use crate::model::kinds::Core;
 use crate::model::link::{Citations, Pin};
 use crate::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
@@ -31,6 +32,33 @@ pub struct ReviewRequest {
     pub grade: Option<GradeText>,
     /// Re-pin only this link.
     pub only: Option<Cited>,
+    /// A person's review, which joins the item's context; the note goes with it.
+    pub person: Option<PersonReview>,
+}
+
+/// A person's review of an item: who gave it and what it came to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PersonReview {
+    /// The person.
+    pub by: String,
+    /// What it came to.
+    pub outcome: ReviewOutcome,
+}
+
+/// The person a review is recorded for: an agent records it only for the person it acts for, and a
+/// person only for themselves. With no name given, that person.
+pub fn review_by(author: &Author, by: Option<&str>) -> Result<String, ChangeError> {
+    let (own, whose) = match author {
+        Author::Agent { acting_for, .. } => (acting_for, "the person you act for"),
+        Author::Person { name } => (name, "yourself"),
+    };
+    match by {
+        None => Ok(own.clone()),
+        Some(b) if b == own => Ok(own.clone()),
+        Some(b) => Err(refused(format!(
+            "a review is recorded only for {whose} ({own}), not for {b}"
+        ))),
+    }
 }
 
 fn refused(msg: impl Into<String>) -> ChangeError {
@@ -75,9 +103,14 @@ fn review_area(
     req: &ReviewRequest,
     today: Date,
 ) -> Result<Vec<Touch>, ChangeError> {
-    if req.note.is_some() || req.next.is_some() || req.grade.is_some() || req.only.is_some() {
+    if req.note.is_some()
+        || req.next.is_some()
+        || req.grade.is_some()
+        || req.only.is_some()
+        || req.person.is_some()
+    {
         return Err(refused(format!(
-            "area {code} holds no grade, link or note; review its items, or defer the area again"
+            "area {code} holds no grade, link, note or context; review its items, or defer the area again"
         )));
     }
     let keep = {
@@ -148,14 +181,23 @@ fn review_item(
         .core_mut(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     core.deferrals = keep;
-    if let Some(note) = &req.note {
-        if note.trim().is_empty() {
-            return Err(refused("the note is empty; say what the review found"));
-        }
-        core.review.notes.push(ReviewNote {
+    if let Some(note) = &req.note
+        && note.trim().is_empty()
+    {
+        return Err(refused("the note is empty; say what the review found"));
+    }
+    match (&req.person, &req.note) {
+        (Some(p), note) => core.context.reviews.push(ContextReview {
+            date: today,
+            by: p.by.clone(),
+            outcome: p.outcome,
+            note: note.clone().unwrap_or_default(),
+        }),
+        (None, Some(note)) => core.review.notes.push(ReviewNote {
             date: today,
             note: note.clone(),
-        });
+        }),
+        (None, None) => {}
     }
     Ok(vec![Touch::Item(id.clone(), WriteAct::Reviewed)])
 }

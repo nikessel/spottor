@@ -44,6 +44,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the mode in each write.",
@@ -82,7 +97,7 @@
       {
         "class": "test",
         "selector": "tests/transaction.rs::a_write_records_date_act_mode_and_author",
-        "hash": "10ed13bcbca334f44dfdc314f348d48f80848f79"
+        "hash": "570e57c11c2045508a4d6e34b85c4dea43b18c34"
       }
     ]
   },

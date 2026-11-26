@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "nikessel, round 2: it is the agent's job to mark an item reviewed when nikessel gives feedback on it; a later change by the agent is reviewed only once nikessel agrees to it. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,29 +40,30 @@
       }
     }
   ],
+  "options": {
+    "agent": {
+      "summary": "The agent records the review for the person it acts for."
+    },
+    "person": {
+      "summary": "Only a command run by the person counts."
+    },
+    "viewer": {
+      "summary": "The viewer records it when the person opens the item."
+    }
+  },
   "ruling": "The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees.",
   "chosen": {
     "key": "agent",
-    "summary": "The agent records the review for the person it acts for.",
     "because": "Feedback is given in the viewer and in conversation, where the person runs no command."
   },
   "rejected": {
-    "person": {
-      "summary": "Only a command run by the person counts.",
-      "because": "Most feedback would go unrecorded, since the person rarely runs spottor."
-    },
-    "viewer": {
-      "summary": "The viewer records it when the person opens the item.",
-      "because": "Opening is not reviewing, and the viewer keeps no state."
-    }
+    "person": "Most feedback would go unrecorded, since the person rarely runs spottor.",
+    "viewer": "Opening is not reviewing, and the viewer keeps no state."
   },
   "lock_in": "cheap",
   "grounds": {
     "terms": {
       "review": "c2a1ec96b178"
     }
-  },
-  "context": [
-    "nikessel, round 2: it is the agent's job to mark an item reviewed when nikessel gives feedback on it; a later change by the agent is reviewed only once nikessel agrees to it. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

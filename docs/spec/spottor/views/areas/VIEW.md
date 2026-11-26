@@ -23,6 +23,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a markdown view of each area.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,6 +39,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a markdown index of each spec with its counts.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -53,6 +55,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > IF a committed view differs from the view that spottor writes for the same spec, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -68,6 +71,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL show each id in a view with the title of its item.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -83,6 +87,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write the same views from the same spec.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -98,6 +103,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a view of the dictionary of each spec.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -113,6 +119,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > spottor SHALL write a table of each requirement with its anchors.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -128,6 +135,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs on a spec of five hundred items, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -143,6 +151,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 > WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
@@ -157,67 +166,73 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 
 > WHILE no human has seen a decision, spottor SHALL fold its answer after its options.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
 - **Terms:** `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/view/pages.rs::decision`
+- **Enforced in:** test: `tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options`
+- **Code mode:** autonomous
+
+**Overview.**
 
 The answer is the choice, its reasons and the reviews; the context, the question and the options come first.
-
 
 ### <a id="view-r011"></a>VIEW-R011 A decision shown blind
 
 > WHEN asked to show a decision blind, spottor SHALL leave out its choice.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
 - **Terms:** `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/view/show.rs::show`, `src/view/show.rs::cut`
+- **Enforced in:** test: `tests/context.rs::a_decision_shown_blind_leaves_out_its_choice`
+- **Code mode:** autonomous
 
 ### <a id="view-r012"></a>VIEW-R012 Shown to a level
 
 > WHEN asked to show an item to a level, spottor SHALL print its context up to that level.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 amended at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
 - **Terms:** `context`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/view/show.rs::context_to`, `src/view/show.rs::options_to`
+- **Enforced in:** test: `tests/context.rs::an_item_is_shown_to_the_level_asked_for`
+- **Code mode:** autonomous
+
+**Overview.**
 
 The shapes of its options show up to that level too.
-
 
 ### <a id="view-r013"></a>VIEW-R013 Every level in the views
 
 > spottor SHALL print every level of the context of an item in its view.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
 - **Terms:** `context`, `spottor`, `view`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::context`
+- **Enforced in:** test: `tests/context.rs::the_views_print_every_level_of_a_context`
+- **Code mode:** autonomous
 
 ## Decisions
 
@@ -226,122 +241,193 @@ The shapes of its options show up to that level too.
 > A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `loose`: One second warm, ten cold. Because: The agent is the main user and waits a little for a call.
-- **Rejected:** `tight`: A tenth of a second warm. Because: It costs more caching than the agent needs.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. The agent set the same bar for a very large repository and for writes. Draft SG-VIEW-04.
 
+- **Option** `loose`: One second warm, ten cold.
+- **Option** `tight`: A tenth of a second warm.
+
+- **Chosen:** `loose`. Because: The agent is the main user and waits a little for a call.
+- **Rejected:** `tight`. Because: It costs more caching than the agent needs.
 
 ### <a id="view-d002"></a>VIEW-D002 Markdown only
 
-> The tool writes markdown views and nothing else, and a viewer in a browser is outside it.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `markdown`: Markdown only. Because: The old pages, server and lenses took a fifth of its requirements and needed a second runtime.
-- **Rejected:** `html`: Pages and a server as before. Because: They cost much and few used them.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`, `view`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-01.
 
+- **Option** `html`: Pages and a server as before.
+- **Option** `markdown`: Markdown only.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The tool writes markdown views and nothing else, and a viewer in a browser is outside it.
+
+- **Chosen:** `markdown`. Because: The old pages, server and lenses took a fifth of its requirements and needed a second runtime.
+- **Rejected:** `html`. Because: They cost much and few used them.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="view-d003"></a>VIEW-D003 The views are committed
 
-> The views are committed beside the spec, and a check reports a view that is out of step.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `committed`: Committed views. Because: The spec then reads on GitHub without the tool.
-- **Rejected:** `on-demand`: Views written on demand and never committed. Because: A reader would need the tool.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `view`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-02.
 
+- **Option** `committed`: Committed views.
+- **Option** `on-demand`: Views written on demand and never committed.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The views are committed beside the spec, and a check reports a view that is out of step.
+
+- **Chosen:** `committed`. Because: The spec then reads on GitHub without the tool.
+- **Rejected:** `on-demand`. Because: A reader would need the tool.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="view-d004"></a>VIEW-D004 The views
 
-> The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `pages`: These pages. Because: A reader can then read the spec end to end.
-- **Rejected:** `one`: One long page. Because: A large spec would be hard to read.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `id`, `view`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-03.
 
+- **Option** `one`: One long page.
+- **Option** `pages`: These pages.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The views are an index, a page for each area, the needs, the decisions, the dictionary and a trace table, each id with its title.
+
+- **Chosen:** `pages`. Because: A reader can then read the spec end to end.
+- **Rejected:** `one`. Because: A large spec would be hard to read.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="view-d005"></a>VIEW-D005 The same input gives the same output
 
-> The same spec and content give the same views and diagnostics, and the only outside input is the date.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `deterministic`: Output that depends on nothing else. Because: A committed view is then only changed by a change to the spec.
-- **Rejected:** `free`: Output in any order. Because: Views would change with no change to the spec.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `diagnostic`, `spec`, `view`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-05.
 
+- **Option** `deterministic`: Output that depends on nothing else.
+- **Option** `free`: Output in any order.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The same spec and content give the same views and diagnostics, and the only outside input is the date.
+
+- **Chosen:** `deterministic`. Because: A committed view is then only changed by a change to the spec.
+- **Rejected:** `free`. Because: Views would change with no change to the spec.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="view-d006"></a>VIEW-D006 The dependency budget
 
-> The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `budget`: A short list of crates. Because: Each crate is code that the author does not know.
-- **Rejected:** `free`: Any crate. Because: The build would grow and slow down.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `code`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06.
 
+- **Option** `budget`: A short list of crates.
+- **Option** `free`: Any crate.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.
+
+- **Chosen:** `budget`. Because: Each crate is code that the author does not know.
+- **Rejected:** `free`. Because: The build would grow and slow down.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="view-d007"></a>VIEW-D007 What is shown first follows whether a human has seen the decision
 
 > A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `follow`: Blind first until a human has seen it. Because: The reader weighs the options before the choice where nobody checked it, and reads the answer first where someone did.
-- **Rejected:** `answer`: Always the answer first. Because: A choice nobody checked would steer the reader before they weigh the options.
-- **Rejected:** `blind`: Always blind first. Because: A decision the reader took part in would hide an answer they already know.
 - **Lock-in:** cheap
 - **Terms:** `context`, `review`
 
+**Overview.**
+
 nikessel, 2026-11-26, after the blind brief of AUTO-D009 (code carries its mode). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
+- **Option** `answer`: Always the answer first.
+- **Option** `blind`: Always blind first.
+- **Option** `follow`: Blind first until a human has seen it.
+
+- **Chosen:** `follow`. Because: The reader weighs the options before the choice where nobody checked it, and reads the answer first where someone did.
+- **Rejected:** `answer`. Because: A choice nobody checked would steer the reader before they weigh the options.
+- **Rejected:** `blind`. Because: A decision the reader took part in would hide an answer they already know.
 
 ### <a id="view-d008"></a>VIEW-D008 spottor shows the depth it is asked for
 
 > The views print every level, and show prints up to the level asked for, so the reader chooses the depth.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `asked`: Full views, and a level on show. Because: The views stay the same for the same spec, and the agent picks the depth by the guide.
-- **Rejected:** `dated`: spottor picks the depth from the date. Because: The views would change with the date, against VIEW-D005.
-- **Rejected:** `summary`: The summary only, the rest on request. Because: A reader of the committed views would never see the rest.
 - **Lock-in:** cheap
 - **Grounds:** [VIEW-D005](../areas/VIEW.md#view-d005) The same input gives the same output
 - **Terms:** `view`
 
+**Overview.**
+
 The depth by how long ago a human last saw the item (7, 30 and 90 days) lives in the viewer and in the guide, not in spottor's output, which holds no date. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+- **Option** `asked`: Full views, and a level on show.
+- **Option** `dated`: spottor picks the depth from the date.
+- **Option** `summary`: The summary only, the rest on request.
+
+- **Chosen:** `asked`. Because: The views stay the same for the same spec, and the agent picks the depth by the guide.
+- **Rejected:** `dated`. Because: The views would change with the date, against VIEW-D005.
+- **Rejected:** `summary`. Because: A reader of the committed views would never see the rest.

@@ -23,6 +23,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL write each spec file through a temporary file that it renames over the old one.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,6 +39,7 @@ How a spec is held in files, read, written, locked and configured.
 > WHILE another run holds the write lock, spottor SHALL refuse a write with a message that names the lock.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -53,6 +55,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF the write lock outlives its run, THEN spottor SHALL report how to remove it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -68,6 +71,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF a spec file is malformed, THEN spottor SHALL report it without loading any part of it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -83,6 +87,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF a spec file is not in canonical form, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -98,6 +103,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL let an author rewrite each spec file into canonical form.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -113,6 +119,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -128,7 +135,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL read each key of its configuration from the nearest configuration file that sets it.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -143,6 +151,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL check each spec inside the directory where it runs.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -158,7 +167,8 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL keep its write lock in the git directory.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -173,6 +183,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL hold each item in a file of its own.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -188,6 +199,7 @@ How a spec is held in files, read, written, locked and configured.
 > IF its index is unreadable, THEN spottor SHALL build the index again from the content.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -203,6 +215,7 @@ How a spec is held in files, read, written, locked and configured.
 > spottor SHALL parse each file again only when its content hash changed.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -218,6 +231,7 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -233,6 +247,7 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.
 
 - **Status:** proposed since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -248,6 +263,7 @@ How a spec is held in files, read, written, locked and configured.
 > WHEN no spec is at or below the directory where spottor runs, and the repository holds one spec, spottor SHALL use that spec.
 
 - **Status:** proposed since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -262,16 +278,17 @@ How a spec is held in files, read, written, locked and configured.
 
 > spottor SHALL ship an example configuration that sets every option to the value it takes when not set.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A file of text is compared with the defaults in the code, which only a run can do.)
 - **Refines:** [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults
 - **Cites:** [STORE-D011](../areas/STORE.md#store-d011) An example configuration lists every option at its default
 - **Terms:** `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `spottor.example.toml`
+- **Enforced in:** test: `tests/store.rs::the_example_configuration_sets_every_option_to_its_default`
+- **Code mode:** autonomous
 
 ## Decisions
 
@@ -280,153 +297,235 @@ How a spec is held in files, read, written, locked and configured.
 > Each item is a JSON file of its own, in canonical form.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `json`: JSON, one file for each item. Because: Any program reads it, and one item to a file keeps merges small.
-- **Rejected:** `markdown`: Markdown with a block of fields. Because: Two formats in one file, and a hand edit can break either.
-- **Rejected:** `toml`: TOML for each item. Because: Nested types are awkward in it.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `canonical form`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Draft SG-STOR-01.
 
+- **Option** `json`: JSON, one file for each item.
+- **Option** `markdown`: Markdown with a block of fields.
+- **Option** `toml`: TOML for each item.
+
+- **Chosen:** `json`. Because: Any program reads it, and one item to a file keeps merges small.
+- **Rejected:** `markdown`. Because: Two formats in one file, and a hand edit can break either.
+- **Rejected:** `toml`. Because: Nested types are awkward in it.
 
 ### <a id="store-d002"></a>STORE-D002 Writes as git does them
 
 > Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `git`: As git does. Because: A reader then sees the old file or the new one, never part of one.
-- **Rejected:** `journal`: A journal for whole commands. Because: Runs are cheap to repeat, and git shows the rest.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
+**Overview.**
+
 Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35.
 
+- **Option** `git`: As git does.
+- **Option** `journal`: A journal for whole commands.
+
+- **Chosen:** `git`. Because: A reader then sees the old file or the new one, never part of one.
+- **Rejected:** `journal`. Because: Runs are cheap to repeat, and git shows the rest.
 
 ### <a id="store-d003"></a>STORE-D003 A version record and migrations
 
 > A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `record`: A version record with migrations by fix. Because: An upgrade then never breaks a spec unseen.
-- **Rejected:** `none`: No version record. Because: A newer format would then be misread.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
 
+**Overview.**
+
 Ruled by nikessel (F17, F29). Draft F29.
 
+- **Option** `none`: No version record.
+- **Option** `record`: A version record with migrations by fix.
+
+- **Chosen:** `record`. Because: An upgrade then never breaks a spec unseen.
+- **Rejected:** `none`. Because: A newer format would then be misread.
 
 ### <a id="store-d005"></a>STORE-D005 The layout of a spec
 
-> A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `by-kind`: A directory for each kind and each area. Because: A reader gets to an item from its id alone.
-- **Rejected:** `flat`: One directory for every item. Because: A large spec would then be hard to browse.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `kind`, `spec`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-02.
 
+- **Option** `by-kind`: A directory for each kind and each area.
+- **Option** `flat`: One directory for every item.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
+
+- **Chosen:** `by-kind`. Because: A reader gets to an item from its id alone.
+- **Rejected:** `flat`. Because: A large spec would then be hard to browse.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="store-d006"></a>STORE-D006 The lock and the index live in the git directory
 
-> The write lock, the index and the caches live in a directory of their own inside the git directory.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `git-dir`: Inside the git directory. Because: They then never show as changes in the working tree.
-- **Rejected:** `tree`: In the working tree, ignored. Because: Each repository would need an ignore rule.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `live`, `write lock`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-03.
 
+- **Option** `git-dir`: Inside the git directory.
+- **Option** `tree`: In the working tree, ignored.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The write lock, the index and the caches live in a directory of their own inside the git directory.
+
+- **Chosen:** `git-dir`. Because: They then never show as changes in the working tree.
+- **Rejected:** `tree`. Because: Each repository would need an ignore rule.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="store-d007"></a>STORE-D007 A cache keyed by content hash
 
-> Each parsed file is cached by its content hash, so a run parses again only what changed.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `hash`: A cache keyed by content hash. Because: It is the main way to keep each run short without a daemon.
-- **Rejected:** `daemon`: A daemon that holds the spec. Because: A process that outlives the run adds state that can go wrong.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04.
 
+- **Option** `daemon`: A daemon that holds the spec.
+- **Option** `hash`: A cache keyed by content hash.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each parsed file is cached by its content hash, so a run parses again only what changed.
+
+- **Chosen:** `hash`. Because: It is the main way to keep each run short without a daemon.
+- **Rejected:** `daemon`. Because: A process that outlives the run adds state that can go wrong.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="store-d008"></a>STORE-D008 Hand edits are allowed and checked
 
-> A spec file may be edited by hand, and the check reports what a hand edit got wrong.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `allowed`: Allow hand edits, and check them. Because: A merge is a hand edit, and refusing them helps nobody.
-- **Rejected:** `refuse`: Refuse every file not written by the tool. Because: Each merge would then be refused.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec file`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-05.
 
+- **Option** `allowed`: Allow hand edits, and check them.
+- **Option** `refuse`: Refuse every file not written by the tool.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A spec file may be edited by hand, and the check reports what a hand edit got wrong.
+
+- **Chosen:** `allowed`. Because: A merge is a hand edit, and refusing them helps nobody.
+- **Rejected:** `refuse`. Because: Each merge would then be refused.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="store-d009"></a>STORE-D009 The configuration and its keys
 
-> The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `cascade`: A cascade of TOML files. Because: A part of a repository can then differ, as in cargo.
-- **Rejected:** `one`: One file at the root. Because: A large repository has parts with other needs.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Ruled in part by nikessel (F19). Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-STOR-06.
 
+- **Option** `cascade`: A cascade of TOML files.
+- **Option** `one`: One file at the root.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key.
+
+- **Chosen:** `cascade`. Because: A part of a repository can then differ, as in cargo.
+- **Rejected:** `one`. Because: A large repository has parts with other needs.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="store-d010"></a>STORE-D010 A run finds the spec around it
 
 > A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `around`: The spec around the place, then those below, then the only one. Because: spottor then works from any directory, as Cargo does, while the root stays the root of git.
-- **Rejected:** `below`: Only the specs at or below the place where it runs, as before. Because: A run inside a spec or in the source finds no spec.
 - **Lock-in:** cheap
 - **Terms:** `spec`
 
+**Overview.**
+
 Supersedes STORE-D004 (a run covers the specs below it). nikessel, 2026-11-26: spottor works wherever it is invoked, as Cargo does; the root stays the git root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
+- **Option** `around`: The spec around the place, then those below, then the only one.
+- **Option** `below`: Only the specs at or below the place where it runs, as before.
+
+- **Chosen:** `around`. Because: spottor then works from any directory, as Cargo does, while the root stays the root of git.
+- **Rejected:** `below`. Because: A run inside a spec or in the source finds no spec.
 
 ### <a id="store-d011"></a>STORE-D011 An example configuration lists every option at its default
 
 > The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `example`: An example file, held to the code by a test both ways. Because: A user reads every default in one file, and the test fails when the file and the code differ.
-- **Rejected:** `docs`: The defaults written in the format document only, as now. Because: Nothing holds them to the code, so they drift.
-- **Rejected:** `printed`: A command prints the defaults from the code. Because: There is no file to read without the tool, and the comment on each option would live in the code.
 - **Lock-in:** cheap
 - **Terms:** `code`, `spottor`, `test`
 
+**Overview.**
+
 The file is `spottor.example.toml`. This repository's own `spottor.toml` stays as it is, since it sets values that differ from the defaults. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
 
+- **Option** `docs`: The defaults written in the format document only, as now.
+- **Option** `example`: An example file, held to the code by a test both ways.
+- **Option** `printed`: A command prints the defaults from the code.
+
+- **Chosen:** `example`. Because: A user reads every default in one file, and the test fails when the file and the code differ.
+- **Rejected:** `docs`. Because: Nothing holds them to the code, so they drift.
+- **Rejected:** `printed`. Because: There is no file to read without the tool, and the comment on each option would live in the code.
 
 ## Retired
 

@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "Raised by nikessel at the check-in of session 2, batch 8: the rule that a requirement belongs to an area stands for now, and nikessel is not highly sure of it."
-  ],
+  "context": {
+    "overview": "Raised by nikessel at the check-in of session 2, batch 8: the rule that a requirement belongs to an area stands for now, and nikessel is not highly sure of it."
+  },
   "writes": [
     {
       "date": "2026-11-25",

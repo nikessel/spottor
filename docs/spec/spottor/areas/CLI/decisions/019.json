@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Selectors of a lint stay at the root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,25 +40,26 @@
       }
     }
   ],
+  "options": {
+    "here": {
+      "summary": "From the current directory, as Cargo does."
+    },
+    "root": {
+      "summary": "From the root of the repository, as before."
+    }
+  },
   "ruling": "A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository.",
   "chosen": {
     "key": "here",
-    "summary": "From the current directory, as Cargo does.",
     "because": "A path typed in a subdirectory then means what the shell means by it."
   },
   "rejected": {
-    "root": {
-      "summary": "From the root of the repository, as before.",
-      "because": "A path the shell completed in a subdirectory would name the wrong file."
-    }
+    "root": "A path the shell completed in a subdirectory would name the wrong file."
   },
   "lock_in": "cheap",
   "grounds": {
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "context": [
-    "Selectors of a lint stay at the root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

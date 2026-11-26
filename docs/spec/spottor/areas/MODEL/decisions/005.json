@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, round 1."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -31,17 +34,21 @@
       }
     }
   ],
+  "options": {
+    "fixed": {
+      "summary": "A fixed list of causes only."
+    },
+    "typed-text": {
+      "summary": "A typed cause with free text as the fallback."
+    }
+  },
   "ruling": "A retired item records why, as one of a typed list of causes, or as free text where none fits.",
   "chosen": {
     "key": "typed-text",
-    "summary": "A typed cause with free text as the fallback.",
     "because": "The common causes can be counted, and an uncommon one is still kept."
   },
   "rejected": {
-    "fixed": {
-      "summary": "A fixed list of causes only.",
-      "because": "An uncommon cause is then forced into a wrong one."
-    }
+    "fixed": "An uncommon cause is then forced into a wrong one."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -53,8 +60,5 @@
         }
       }
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, round 1."
-  ]
+  }
 }

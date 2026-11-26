@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. The agent set the same bar for a very large repository and for writes. Draft SG-VIEW-04."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "loose": {
+      "summary": "One second warm, ten cold."
+    },
+    "tight": {
+      "summary": "A tenth of a second warm."
+    }
+  },
   "ruling": "A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold.",
   "chosen": {
     "key": "loose",
-    "summary": "One second warm, ten cold.",
     "because": "The agent is the main user and waits a little for a call."
   },
   "rejected": {
-    "tight": {
-      "summary": "A tenth of a second warm.",
-      "because": "It costs more caching than the agent needs."
-    }
+    "tight": "It costs more caching than the agent needs."
   },
   "lock_in": "costly",
   "grounds": {
@@ -83,8 +90,5 @@
     "terms": {
       "spec": "ccc01e7f959b"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. The agent set the same bar for a very large repository and for writes. Draft SG-VIEW-04."
-  ]
+  }
 }

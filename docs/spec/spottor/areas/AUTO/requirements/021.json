@@ -5,9 +5,9 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "The bug met on 2026-11-26 (ea89c8c): anchoring code without a code mode overwrote it."
-  ],
+  "context": {
+    "overview": "The bug met on 2026-11-26 (ea89c8c): anchoring code without a code mode overwrote it."
+  },
   "writes": [
     {
       "date": "2026-11-26",

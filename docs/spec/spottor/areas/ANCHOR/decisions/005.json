@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "classes": {
+      "summary": "Classes of enforcer, the strongest first."
+    },
+    "tests": {
+      "summary": "Tests only."
+    }
+  },
   "ruling": "A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection.",
   "chosen": {
     "key": "classes",
-    "summary": "Classes of enforcer, the strongest first.",
     "because": "A reader then knows how sure each requirement is to hold."
   },
   "rejected": {
-    "tests": {
-      "summary": "Tests only.",
-      "because": "A type that makes a fault impossible is stronger than a test."
-    }
+    "tests": "A type that makes a fault impossible is stronger than a test."
   },
   "lock_in": "costly",
   "grounds": {
@@ -81,9 +88,6 @@
       "construction": "92e1f64c7435"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-06."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "baseline": {
+      "summary": "A count of lines as the old tool had."
+    },
+    "config": {
+      "summary": "A list in the configuration."
+    }
+  },
   "ruling": "The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason.",
   "chosen": {
     "key": "config",
-    "summary": "A list in the configuration.",
     "because": "A new file that nobody governs then shows at once."
   },
   "rejected": {
-    "baseline": {
-      "summary": "A count of lines as the old tool had.",
-      "because": "A count hides which file is new."
-    }
+    "baseline": "A count hides which file is new."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

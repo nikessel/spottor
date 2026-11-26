@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "The idea of levels is nikessel's (round 1); the names and sizes were proposed by the agent and agreed in round 2. The writer judges how deep an item goes: a small item may stop at its summary. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,29 +40,30 @@
       }
     }
   ],
+  "options": {
+    "free": {
+      "summary": "One text with no limit."
+    },
+    "levels": {
+      "summary": "Four named levels, each adding to the last."
+    },
+    "single": {
+      "summary": "One background text, with a limit that grows with the rung."
+    }
+  },
   "ruling": "A context is written in four levels, summary, overview, detail and record, each adding to the one before.",
   "chosen": {
     "key": "levels",
-    "summary": "Four named levels, each adding to the last.",
     "because": "A reader can stop at any level, and the depth shown can follow how long ago a human last saw the item."
   },
   "rejected": {
-    "free": {
-      "summary": "One text with no limit.",
-      "because": "The reader cannot tell what to skip, and nothing signals an item that does too much."
-    },
-    "single": {
-      "summary": "One background text, with a limit that grows with the rung.",
-      "because": "How much is shown would follow how the item was written, not what the reader knows."
-    }
+    "free": "The reader cannot tell what to skip, and nothing signals an item that does too much.",
+    "single": "How much is shown would follow how the item was written, not what the reader knows."
   },
   "lock_in": "costly",
   "grounds": {
     "terms": {
       "context": "12064106e223"
     }
-  },
-  "context": [
-    "The idea of levels is nikessel's (round 1); the names and sizes were proposed by the agent and agreed in round 2. The writer judges how deep an item goes: a small item may stop at its summary. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "nikessel, 2026-11-26, after the blind brief of AUTO-D009 (code carries its mode). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "answer": {
+      "summary": "Always the answer first."
+    },
+    "blind": {
+      "summary": "Always blind first."
+    },
+    "follow": {
+      "summary": "Blind first until a human has seen it."
+    }
+  },
   "ruling": "A decision no human has seen shows its context, question and options first, with its choice, reasons and reviews folded after them.",
   "chosen": {
     "key": "follow",
-    "summary": "Blind first until a human has seen it.",
     "because": "The reader weighs the options before the choice where nobody checked it, and reads the answer first where someone did."
   },
   "rejected": {
-    "answer": {
-      "summary": "Always the answer first.",
-      "because": "A choice nobody checked would steer the reader before they weigh the options."
-    },
-    "blind": {
-      "summary": "Always blind first.",
-      "because": "A decision the reader took part in would hide an answer they already know."
-    }
+    "answer": "A choice nobody checked would steer the reader before they weigh the options.",
+    "blind": "A decision the reader took part in would hide an answer they already know."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,8 +66,5 @@
       "context": "12064106e223",
       "review": "c2a1ec96b178"
     }
-  },
-  "context": [
-    "nikessel, 2026-11-26, after the blind brief of AUTO-D009 (code carries its mode). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

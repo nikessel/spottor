@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2 (F38). Draft SG-LANG-02."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "inherit": {
+      "summary": "Terms flow with dependencies."
+    },
+    "own": {
+      "summary": "Own terms and spec terms only."
+    }
+  },
   "ruling": "An area reads its own terms and the terms of the spec, and a dependency on another area brings in none of its terms.",
   "chosen": {
     "key": "own",
-    "summary": "Own terms and spec terms only.",
     "because": "A term means one thing where it is read, and a word that means two things is then qualified."
   },
   "rejected": {
-    "inherit": {
-      "summary": "Terms flow with dependencies.",
-      "because": "A word could then mean two things in one area."
-    }
+    "inherit": "A word could then mean two things in one area."
   },
   "lock_in": "costly",
   "grounds": {
@@ -84,8 +91,5 @@
       "spec": "ccc01e7f959b",
       "term": "0c8d54d63571"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2 (F38). Draft SG-LANG-02."
-  ]
+  }
 }

@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "F44 in the findings. Deferred by nikessel on 2026-11-25, with no research, to a review on 2027-01-25, or sooner if the churn itself becomes the reminder. 0.6.0 has no date on a question, so the date is held here and in the findings."
-  ],
+  "context": {
+    "overview": "F44 in the findings. Deferred by nikessel on 2026-11-25, with no research, to a review on 2027-01-25, or sooner if the churn itself becomes the reminder. 0.6.0 has no date on a question, so the date is held here and in the findings."
+  },
   "deferrals": [
     {
       "act": "decide",

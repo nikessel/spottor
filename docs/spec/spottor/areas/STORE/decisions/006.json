@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-03."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "git-dir": {
+      "summary": "Inside the git directory."
+    },
+    "tree": {
+      "summary": "In the working tree, ignored."
+    }
+  },
   "ruling": "The write lock, the index and the caches live in a directory of their own inside the git directory.",
   "chosen": {
     "key": "git-dir",
-    "summary": "Inside the git directory.",
     "because": "They then never show as changes in the working tree."
   },
   "rejected": {
-    "tree": {
-      "summary": "In the working tree, ignored.",
-      "because": "Each repository would need an ignore rule."
-    }
+    "tree": "Each repository would need an ignore rule."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -61,9 +68,6 @@
       "write lock": "13a6cec3b7ce"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

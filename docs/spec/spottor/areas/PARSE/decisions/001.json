@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Extensions are the keys, by the agent. Draft SG-RUST-06."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "map": {
+      "summary": "A map of file types to parsers."
+    },
+    "rust-only": {
+      "summary": "Rust only."
+    },
+    "tree-sitter": {
+      "summary": "Grammars loaded at run time."
+    }
+  },
   "ruling": "The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in.",
   "chosen": {
     "key": "map",
-    "summary": "A map of file types to parsers.",
     "because": "The product then reads any language, and reads Rust well."
   },
   "rejected": {
-    "rust-only": {
-      "summary": "Rust only.",
-      "because": "A spec could then not govern code in other languages."
-    },
-    "tree-sitter": {
-      "summary": "Grammars loaded at run time.",
-      "because": "It needs a dependency written in another language."
-    }
+    "rust-only": "A spec could then not govern code in other languages.",
+    "tree-sitter": "It needs a dependency written in another language."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -66,8 +73,5 @@
     "terms": {
       "parser": "ccc5ee768bcc"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Extensions are the keys, by the agent. Draft SG-RUST-06."
-  ]
+  }
 }

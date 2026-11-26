@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 2. The topic of views and footprint counts it in the budget of dependencies."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "own": {
+      "summary": "Write the graph code by hand."
+    },
+    "petgraph": {
+      "summary": "Use petgraph."
+    }
+  },
   "ruling": "The code holds the graph of items and links with the petgraph crate.",
   "chosen": {
     "key": "petgraph",
-    "summary": "Use petgraph.",
     "because": "It holds a graph and walks it, so the code does not write that again."
   },
   "rejected": {
-    "own": {
-      "summary": "Write the graph code by hand.",
-      "because": "The walks and the checks for a cycle are already written there, with tests."
-    }
+    "own": "The walks and the checks for a cycle are already written there, with tests."
   },
   "lock_in": "costly",
   "grounds": {
@@ -78,8 +85,5 @@
       "code": "f61ccb9bc58e",
       "petgraph": "3a6c59292851"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 2. The topic of views and footprint counts it in the budget of dependencies."
-  ]
+  }
 }

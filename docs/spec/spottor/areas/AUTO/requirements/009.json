@@ -57,6 +57,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL list the decisions that an agent took for a human, the least sure first.",
@@ -87,7 +102,7 @@
       },
       {
         "selector": "src/cli/commands/new.rs::run",
-        "hash": "a1ea4303518c52bae116b31397a26345084e6fee"
+        "hash": "2b3de148292d35cc4f9e44cbd43063d6c778fc0d"
       }
     ],
     "enforcer": [

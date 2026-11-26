@@ -23,7 +23,7 @@ reference; this page says how they look on disk.
   is the highest ever given (live, retired, tombstoned, moved to, unreadable) plus one; it is never
   stored.
 - **Revisions** are the first 12 hex digits of a blake3 hash over the compact JSON of an item's
-  meaning-bearing fields (sorted keys). Title, rationale, history and layout are not part of it.
+  meaning-bearing fields (sorted keys). Title, context, history and layout are not part of it.
   Per kind: need, non-goal `statement`; group `description`; dimension `kind`, `meaning`,
   `degrees`; report `content`, grade; requirement `statement`, `enforcers`; decision `ruling`,
   chosen key; question `question`, `answer`; assumption `statement`, grade, `verdict`; spike `aim`.
@@ -62,7 +62,10 @@ in `.retired/<kind>.json`. Any other file in these directories is reported (`S00
 ```json
 "title": "No cycle of parents",
 "status": {"proposed": {"since": "2026-11-25"}},
-"rationale": ["Why, in prose."],
+"context": {"summary": "What it is and why it exists.", "overview": "…", "detail": "…", "record": "…",
+            "refs": [{"item": "EV-006", "revision": "3fa7119e2203", "quote": "A sentence of the report."}],
+            "reviews": [{"date": "2026-11-26", "by": "nikessel", "outcome": "agreed", "note": "…"}],
+            "as_of": {"revision": "50041340fae2", "code": "0123456789ab"}},
 "deferrals": [{"act": "build", "until": {"date": "2027-01-25"}, "reason": "One sentence."}],
 "review": {"rephrases": [{"from": "0123456789ab", "to": "ba9876543210"}],
            "notes": [{"date": "2026-11-25", "note": "The new ruling still holds."}],
@@ -82,8 +85,19 @@ in `.retired/<kind>.json`. Any other file in these directories is reported (`S00
   "rephrased"); `notes` are the notes of `spottor review`; `weak_grounds` holds, per cited
   assumption or report graded below `[review] weak_below`, why the item goes ahead without
   waiting for it (`R003 weak-grounds` otherwise).
+- `context` (left out when empty; every key optional): four levels of markdown, each adding to the
+  one before: `summary`, `overview`, `detail`, `record`. A missing summary is
+  `M015 missing-context`; a level longer than `[context]` allows is `M016 context-length` (fenced
+  code and tokens with no letter or digit are not counted). `refs` are the items it refers to, each
+  pinned at its revision when the context was written; an unknown item is `M017
+  context-ref-unknown`, and a `quote` (of a report only) that its markdown no longer holds, spaces
+  squeezed, is `M018 quote-not-found`. `reviews` are the reviews a person gave (`spottor review
+  --outcome`), outcome `agreed` or `changed`. `as_of` is what the context explained when last
+  written or checked: the item's revision and, for a requirement with anchors, a hash over the
+  reviewed hashes of its anchors; when either, or the revision of a ref, changed since, the context
+  is `R005 context-due`. None of it is part of the revision.
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
-  `moved`, `setup`.
+  `moved`, `setup`, `context` (a write of the context or of the options alone).
 - **Mode:** `"facts_only"`, `{"options": "agent_first"|"human_first"}`,
   `{"recommend": "agent_first"|"human_first"}`, `"autonomous"`, `{"unknown": "why"}`.
   A **rung** (a ceiling) is `facts_only`, `options`, `recommend` or `autonomous`.
@@ -153,12 +167,18 @@ need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|
 anchor also holds its class: `{"class": "test", "selector": "tests/a.rs::it_works", "hash": "…"}`.
 See [Anchors](#anchors-selectors-and-hashes).
 
-**Decision**: core, `ruling`, `chosen` `{"key", "summary", "because"}`, `rejected`
-`{KEY: {"summary", "because"}}`, `lock_in`, `grounds` (citations), `context` (list),
-`answers` (a question id, optional), `on_behalf` (optional):
-`{"of": "nikessel", "grade": GRADE, "why": "One sentence."}`.
+**Decision**: core, `question` (in plain words), `options` (OPTIONS), `ruling`, `chosen`
+`{"key", "because"}`, `rejected` `{KEY: "why"}`, `lock_in`, `grounds` (citations), `answers` (a
+question id, optional), `on_behalf` (optional):
+`{"of": "nikessel", "grade": GRADE, "why": "One sentence."}`. `M015 missing-context` holds that the
+question is asked, that there are at least two options each with a summary, a gain and a cost, that
+`chosen` and every key of `rejected` name an option, and that every other option is rejected with a
+reason. Only `ruling` and `chosen.key` are part of the revision.
 
-**Question**: core, `question`, `options` `{KEY: {"summary"}}`, `answer` (optional):
+OPTIONS: `{KEY: {"summary", "gain", "cost", "shapes": [{"level": LEVEL, "lang": "toml", "text": "…"}]}}`;
+a shape is shown from its context level on.
+
+**Question**: core, `question`, `options` (OPTIONS), `answer` (optional):
 `{"decision": ID}` or `{"text": "..."}`. A decision's `answers` and its question's `answer` name
 each other; `link` and `new decision --answers` write both, and one without the other is an error
 (`M014 one-sided-answer`).
@@ -205,7 +225,8 @@ left (the id was provisional and is the main branch's item's).
   "events": {"second-user": {"how_you_will_know": "A second user opens an issue.",
                              "backstop": "2027-06-01", "fired": "2027-02-01"}},
   "autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous",
-               "kinds": {"decision": {"ceiling": "recommend"}}},
+               "kinds": {"decision": {"ceiling": "recommend"}},
+               "context": {"default": "autonomous", "ceiling": "autonomous"}},
   "risk_binding": {"high": "recommend", "critical": "options"},
   "criticality": {"level": "low", "cost": "A bug costs rework, not data."},
   "writes": [ … ]
@@ -216,7 +237,9 @@ left (the id was provisional and is the main branch's item's).
 with `S003 newer-format`. A newer minor only adds fields: the build reads the spec, skipping the
 fields it does not know, and refuses to write it (and `fmt` leaves it as it is). Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
-`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`.
+`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy.context` (and the same
+in an area) sets the default and the ceiling of a write of context, apart from the kinds and the
+risk binding: the area's entry, else the spec's, else `autonomous`.
 
 ## `areas/CODE/area.json`
 
@@ -306,7 +329,16 @@ overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `
 `anchor`, `parse`, `auto`, `view`, `strict`, `pedantic`), `[output]` (`limit`, default 200
 lines), `[govern]` and `[parsers]` (below), `[activity]`, `[compare]` for the areas that read them,
 `[guide]` (`disagree = "direct" | "guided"`, default `direct`: the way to disagree the method guide
-prints) and `[review]`:
+prints), `[context]` (below) and `[review]`. `spottor.example.toml` at the root of spottor's
+repository sets every option to its default, held to the code by a test.
+
+```toml
+[context]                        # the words each level adds, for decisions and questions
+summary = { max = 60 }           # built in: 60, 200, 400, 600; a level also takes `min`
+[context.kinds.requirement]      # the same for one kind, over [context]; every kind other than
+summary = { max = 30 }           # a decision or a question takes half of [context] by default
+```
+
 
 ```toml
 [review]

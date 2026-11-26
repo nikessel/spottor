@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 2. The command that adds an extra parent takes the reason with it, and a file without one does not load. The rendered spec lists each requirement with several parents and their reasons."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "optional": {
+      "summary": "An optional reason on every link."
+    },
+    "typed": {
+      "summary": "A reason required by the type of each later link."
+    }
+  },
   "ruling": "The first parent link needs no reason, and each later parent link holds its own reason, in its type.",
   "chosen": {
     "key": "typed",
-    "summary": "A reason required by the type of each later link.",
     "because": "An extra parent without a reason is then impossible to write."
   },
   "rejected": {
-    "optional": {
-      "summary": "An optional reason on every link.",
-      "because": "An extra parent can then be written with no reason."
-    }
+    "optional": "An extra parent can then be written with no reason."
   },
   "lock_in": "costly",
   "grounds": {
@@ -77,8 +84,5 @@
     "terms": {
       "parent": "cca11c49e353"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 2. The command that adds an extra parent takes the reason with it, and a file without one does not load. The rendered spec lists each requirement with several parents and their reasons."
-  ]
+  }
 }

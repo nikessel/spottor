@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, rounds 1 to 3, and batch 3 (reports) and 5 (findings). How a dimension works is left to the topic of conditions and dimensions."
+  },
   "review": {
     "notes": [
       {
@@ -52,21 +55,25 @@
       }
     }
   ],
+  "options": {
+    "fold-questions": {
+      "summary": "Fold questions into decisions."
+    },
+    "measurement": {
+      "summary": "Keep measurement as a kind."
+    },
+    "twelve": {
+      "summary": "The twelve kinds, with no kind for a measurement."
+    }
+  },
   "ruling": "The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area.",
   "chosen": {
     "key": "twelve",
-    "summary": "The twelve kinds, with no kind for a measurement.",
     "because": "Each kind holds something the others do not hold, and a bare number is rarely useful without the report that gives it context."
   },
   "rejected": {
-    "fold-questions": {
-      "summary": "Fold questions into decisions.",
-      "because": "A question is open and a decision is a choice, and keeping them apart keeps each one simple to read."
-    },
-    "measurement": {
-      "summary": "Keep measurement as a kind.",
-      "because": "A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context."
-    }
+    "fold-questions": "A question is open and a decision is a choice, and keeping them apart keeps each one simple to read.",
+    "measurement": "A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context."
   },
   "lock_in": "costly",
   "grounds": {
@@ -81,8 +88,5 @@
     "terms": {
       "kind": "7df5cf60a4d5"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, rounds 1 to 3, and batch 3 (reports) and 5 (findings). How a dimension works is left to the topic of conditions and dimensions."
-  ]
+  }
 }

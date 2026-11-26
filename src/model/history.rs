@@ -191,6 +191,9 @@ pub enum WriteAct {
     Moved,
     /// The setup (spec or area settings) changed.
     Setup,
+    /// Its context or its options were written, or its context marked current: no change to
+    /// what the item says.
+    Context,
 }
 
 /// One write to an item.

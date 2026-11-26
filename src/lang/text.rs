@@ -22,7 +22,7 @@ pub enum TextKind {
     Statement,
     /// A term's definition: every word.
     Definition,
-    /// Prose (titles, rationale, context): only deprecated terms and normative keywords.
+    /// Prose (titles, context, options): only deprecated terms and normative keywords.
     Prose,
 }
 
@@ -127,7 +127,7 @@ impl<'a> Scan<'_, 'a, '_> {
                     self.add(
                         Code::ModalWord,
                         format!("`{}` is a modal word; a statement says what is obliged with SHALL alone", k.text()),
-                        "write SHALL or SHALL NOT, and put a preference in the rationale",
+                        "write SHALL or SHALL NOT, and put a preference in the context",
                     );
                 }
             } else {

@@ -154,6 +154,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.",
@@ -196,7 +211,7 @@
       },
       {
         "selector": "src/review/change.rs::review_item",
-        "hash": "fdcb346f378847daf46b21584bf175948de3f587"
+        "hash": "e2a2fc3492721a700d4b8406988a4be7b30fc7a5"
       },
       {
         "selector": "src/review/due.rs::pinned",

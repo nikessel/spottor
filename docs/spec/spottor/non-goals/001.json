@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "Before the first release, only this repository holds spec files, and they can be written again by each new build."
-  ],
+  "context": {
+    "overview": "Before the first release, only this repository holds spec files, and they can be written again by each new build."
+  },
   "review": {
     "notes": [
       {

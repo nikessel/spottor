@@ -17,6 +17,7 @@ pub fn register(r: &mut Registry) {
     r.register("chains-end-in-backstops", chains_end_in_backstops);
     r.register("weak-grounds", weak_grounds);
     r.register("deferral-reasons", deferral_reasons);
+    r.register("context-due", super::context::context_due);
 }
 
 fn item_path(ctx: &Ctx<'_>, id: &ItemId) -> PathBuf {

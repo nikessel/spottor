@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "config": {
+      "summary": "A default point for each kind and confidence."
+    },
+    "fixed": {
+      "summary": "One wait for every item."
+    }
+  },
   "ruling": "The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence.",
   "chosen": {
     "key": "config",
-    "summary": "A default point for each kind and confidence.",
     "because": "A lower confidence asks for a sooner review, and an author forgets to set one."
   },
   "rejected": {
-    "fixed": {
-      "summary": "One wait for every item.",
-      "because": "A sure report and a guess would then come back at the same time."
-    }
+    "fixed": "A sure report and a guess would then come back at the same time."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -83,9 +90,6 @@
       "review": "c2a1ec96b178"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

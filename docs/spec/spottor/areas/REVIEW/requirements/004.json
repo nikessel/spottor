@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "The point is a date or an event, and a chain of events ends in a backstop."
-  ],
+  "context": {
+    "overview": "The point is a date or an event, and a chain of events ends in a backstop."
+  },
   "writes": [
     {
       "date": "2026-11-25",

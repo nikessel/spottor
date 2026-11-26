@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel (F28, F31). The filters of git are not applied yet. Draft SG-CONT-02."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "git": {
+      "summary": "The hashes of git."
+    },
+    "own": {
+      "summary": "A hash of our own."
+    }
+  },
   "ruling": "Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file.",
   "chosen": {
     "key": "git",
-    "summary": "The hashes of git.",
     "because": "Any program that reads git can then check a hash, with no tool of its own."
   },
   "rejected": {
-    "own": {
-      "summary": "A hash of our own.",
-      "because": "Nothing else could check it."
-    }
+    "own": "Nothing else could check it."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -65,8 +72,5 @@
       "git": "339d6d987d32",
       "spec file": "fc2de8caafd1"
     }
-  },
-  "context": [
-    "Ruled by nikessel (F28, F31). The filters of git are not applied yet. Draft SG-CONT-02."
-  ]
+  }
 }

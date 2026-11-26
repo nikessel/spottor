@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "none": {
+      "summary": "Say nothing."
+    },
+    "readme": {
+      "summary": "A section of the readme."
+    }
+  },
   "ruling": "The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.",
   "chosen": {
     "key": "readme",
-    "summary": "A section of the readme.",
     "because": "A user deciding to adopt it needs to know."
   },
   "rejected": {
-    "none": {
-      "summary": "Say nothing.",
-      "because": "A user would learn it late."
-    }
+    "none": "A user would learn it late."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "spottor": "582a21b00904"
     }
   },
-  "context": [
-    "F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

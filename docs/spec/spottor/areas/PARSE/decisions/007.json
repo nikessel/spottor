@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "From the spike of the parser protocol. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-RUST-06."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -36,17 +39,21 @@
       }
     }
   ],
+  "options": {
+    "daemon": {
+      "summary": "A daemon."
+    },
+    "once": {
+      "summary": "Once for each run, allowed first, stopped on failures."
+    }
+  },
   "ruling": "A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row.",
   "chosen": {
     "key": "once",
-    "summary": "Once for each run, allowed first, stopped on failures.",
     "because": "The spike showed that a process for each file costs five times as much."
   },
   "rejected": {
-    "daemon": {
-      "summary": "A daemon.",
-      "because": "No parser yet shows the need."
-    }
+    "daemon": "No parser yet shows the need."
   },
   "lock_in": "costly",
   "grounds": {
@@ -62,9 +69,6 @@
       "custom parser": "8bdb64bea5dc"
     }
   },
-  "context": [
-    "From the spike of the parser protocol. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-RUST-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

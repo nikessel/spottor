@@ -78,6 +78,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN an author reviews an item, spottor SHALL record the current revision of each item that it cites.",
@@ -108,7 +123,7 @@
       },
       {
         "selector": "src/cli/commands/review.rs::run",
-        "hash": "dc222fcec4e56f3297ef7161fab53be592963bc7"
+        "hash": "779944ee3e783a2cb429361dc86fc89c1ba00869"
       }
     ],
     "enforcer": [

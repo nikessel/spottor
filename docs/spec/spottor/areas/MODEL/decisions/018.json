@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 4."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "declared": {
+      "summary": "Check every link against the areas an area can depend on."
+    },
+    "free": {
+      "summary": "Allow any link across areas."
+    }
+  },
   "ruling": "An item can cite an item of another area only when its own area can depend on that area.",
   "chosen": {
     "key": "declared",
-    "summary": "Check every link against the areas an area can depend on.",
     "because": "The dependencies of an area are then what its links show."
   },
   "rejected": {
-    "free": {
-      "summary": "Allow any link across areas.",
-      "because": "The areas an area can depend on then say nothing."
-    }
+    "free": "The areas an area can depend on then say nothing."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -77,8 +84,5 @@
     "terms": {
       "cite": "365950c154d5"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 4."
-  ]
+  }
 }

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-01."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "keep": {
+      "summary": "Keep measurements and waivers."
+    },
+    "no-waivers": {
+      "summary": "Reports, assumptions and decisions; no measurements, no waivers."
+    }
+  },
   "ruling": "An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers.",
   "chosen": {
     "key": "no-waivers",
-    "summary": "Reports, assumptions and decisions; no measurements, no waivers.",
     "because": "No item of the old spec used measurements or waivers, and a deferral of a build says what a waiver said."
   },
   "rejected": {
-    "keep": {
-      "summary": "Keep measurements and waivers.",
-      "because": "Each adds a kind to learn and to check, with no item that needs it."
-    }
+    "keep": "Each adds a kind to learn and to check, with no item that needs it."
   },
   "lock_in": "costly",
   "grounds": {
@@ -81,9 +88,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-01."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

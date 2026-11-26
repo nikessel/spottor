@@ -23,6 +23,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL let an author anchor an item to any part of a content file.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,6 +39,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL hash each anchored file with the blob hash of git.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -53,6 +55,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -68,6 +71,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF the content of each anchor matches its reviewed hash, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -83,6 +87,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL end the section of a heading anchor before the next heading of its level.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -98,6 +103,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF the block of a range anchor is found once at another place, THEN spottor SHALL report the anchor as moved.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -113,6 +119,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -128,6 +135,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -143,6 +151,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF a content file holds a spec id, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -158,6 +167,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL list the items that govern a given file.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -173,6 +183,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF no item governs a given file, THEN spottor SHALL list the items that govern the files beside it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -188,6 +199,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > WHEN an anchor has drift, spottor SHALL show the diff from the reviewed content where git holds it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -203,6 +215,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL report the share of built requirements among the active requirements.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -218,6 +231,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF an enforcer weaker than construction gives no reason, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -233,6 +247,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF an active requirement has no anchor and no deferral of its build, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -248,6 +263,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF a requirement names code that has no record, THEN spottor SHALL report an error.
 
 - **Status:** proposed since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -263,6 +279,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > IF no requirement names a code record, THEN spottor SHALL report an error.
 
 - **Status:** proposed since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -280,150 +297,235 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `four`: Directories, files, ranges and named parts. Because: A report then names the anchor that changed.
-- **Rejected:** `symbols`: Named parts only. Because: A document or a whole directory could then not be governed.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
 
+**Overview.**
+
 Ruled by nikessel (F28). Draft SG-CONT-01.
 
+- **Option** `four`: Directories, files, ranges and named parts.
+- **Option** `symbols`: Named parts only.
+
+- **Chosen:** `four`. Because: A report then names the anchor that changed.
+- **Rejected:** `symbols`. Because: A document or a whole directory could then not be governed.
 
 ### <a id="anchor-d002"></a>ANCHOR-D002 The hashes of git
 
 > Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `git`: The hashes of git. Because: Any program that reads git can then check a hash, with no tool of its own.
-- **Rejected:** `own`: A hash of our own. Because: Nothing else could check it.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `blob`, `content`, `git`, `spec file`
 
+**Overview.**
+
 Ruled by nikessel (F28, F31). The filters of git are not applied yet. Draft SG-CONT-02.
 
+- **Option** `git`: The hashes of git.
+- **Option** `own`: A hash of our own.
+
+- **Chosen:** `git`. Because: Any program that reads git can then check a hash, with no tool of its own.
+- **Rejected:** `own`. Because: Nothing else could check it.
 
 ### <a id="anchor-d003"></a>ANCHOR-D003 A range that moves is found again
 
 > When a range does not match, its block is searched for in the file, and a block found once is reported as moved.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `search`: Search the file for the block. Because: An edit above a range moves it, and that is not drift.
-- **Rejected:** `drift`: Report each moved range as drift. Because: An edit above a range would then make noise.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+
+**Overview.**
 
 Ruled by nikessel (F31). Draft SG-CONT-04.
 
+- **Option** `drift`: Report each moved range as drift.
+- **Option** `search`: Search the file for the block.
+
+- **Chosen:** `search`. Because: An edit above a range moves it, and that is not drift.
+- **Rejected:** `drift`. Because: An edit above a range would then make noise.
 
 ### <a id="anchor-d004"></a>ANCHOR-D004 A heading anchors its section
 
-> A heading anchor selects the heading and the text up to the next heading of the same or a higher level.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `section`: The section under the heading. Because: A document is read by sections, as code is read by functions.
-- **Rejected:** `line`: The heading line only. Because: A change to the section would then not drift.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-03.
 
+- **Option** `line`: The heading line only.
+- **Option** `section`: The section under the heading.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A heading anchor selects the heading and the text up to the next heading of the same or a higher level.
+
+- **Chosen:** `section`. Because: A document is read by sections, as code is read by functions.
+- **Rejected:** `line`. Because: A change to the section would then not drift.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d005"></a>ANCHOR-D005 Implementation and enforcers
 
-> A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `classes`: Classes of enforcer, the strongest first. Because: A reader then knows how sure each requirement is to hold.
-- **Rejected:** `tests`: Tests only. Because: A type that makes a fault impossible is stronger than a test.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `construction`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-05.
 
+- **Option** `classes`: Classes of enforcer, the strongest first.
+- **Option** `tests`: Tests only.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection.
+
+- **Chosen:** `classes`. Because: A reader then knows how sure each requirement is to hold.
+- **Rejected:** `tests`. Because: A type that makes a fault impossible is stronger than a test.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d006"></a>ANCHOR-D006 Governed directories in the configuration
 
-> The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `config`: A list in the configuration. Because: A new file that nobody governs then shows at once.
-- **Rejected:** `baseline`: A count of lines as the old tool had. Because: A count hides which file is new.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `govern`, `spec`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-06.
 
+- **Option** `baseline`: A count of lines as the old tool had.
+- **Option** `config`: A list in the configuration.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason.
+
+- **Chosen:** `config`. Because: A new file that nobody governs then shows at once.
+- **Rejected:** `baseline`. Because: A count hides which file is new.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d007"></a>ANCHOR-D007 No spec ids in content
 
-> A spec id written in a content file is an error, and the way from a file to its items is a command.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `ban`: Refuse spec ids in content. Because: Links run from the spec to the content, and an id in code goes stale unseen.
-- **Rejected:** `allow`: Allow ids in comments. Because: A comment that names a requirement goes stale without a check.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `id`, `spec`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-07.
 
+- **Option** `allow`: Allow ids in comments.
+- **Option** `ban`: Refuse spec ids in content.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A spec id written in a content file is an error, and the way from a file to its items is a command.
+
+- **Chosen:** `ban`. Because: Links run from the spec to the content, and an id in code goes stale unseen.
+- **Rejected:** `allow`. Because: A comment that names a requirement goes stale without a check.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d008"></a>ANCHOR-D008 From a file to its items
 
-> A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `which`: A command from a file to its items. Because: A person who changes content then sees the spec about it.
-- **Rejected:** `none`: No command. Because: The way from code to the spec would need a search.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `govern`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-08.
 
+- **Option** `none`: No command.
+- **Option** `which`: A command from a file to its items.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it.
+
+- **Chosen:** `which`. Because: A person who changes content then sees the spec about it.
+- **Rejected:** `none`. Because: The way from code to the spec would need a search.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d009"></a>ANCHOR-D009 A drift report shows what changed
 
-> Where git holds the reviewed content, the drift report shows the diff from it to the current content.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `diff`: Show the diff. Because: A reviewer needs to see what changed, and the hash is already the key in git.
-- **Rejected:** `hash`: Show only that the hash moved. Because: The reviewer then has to search for the change alone.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `drift`, `git`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-09.
 
+- **Option** `diff`: Show the diff.
+- **Option** `hash`: Show only that the hash moved.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Where git holds the reviewed content, the drift report shows the diff from it to the current content.
+
+- **Chosen:** `diff`. Because: A reviewer needs to see what changed, and the hash is already the key in git.
+- **Rejected:** `hash`. Because: The reviewer then has to search for the change alone.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="anchor-d010"></a>ANCHOR-D010 Code records are kept in one file, keyed by selector
 
 > The code records of a spec are kept in one file, keyed by selector.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `file`: One file, keyed by selector. Because: Requirement files stay readable, no ids are renumbered on a merge, and a fix rewrites one key and the requirements that name it.
-- **Rejected:** `ids`: A file for each record, named by an id that requirements cite. Because: Requirements would name code by an id a reader has to look up, and the ids would collide across branches.
 - **Lock-in:** costly
 - **Terms:** `code record`, `selector`, `spec`
 
+**Overview.**
+
 The file is `code.json` at the root of the spec. A record holds the hash and the mode of its code, and no history of its own: git has that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+- **Option** `file`: One file, keyed by selector.
+- **Option** `ids`: A file for each record, named by an id that requirements cite.
+
+- **Chosen:** `file`. Because: Requirement files stay readable, no ids are renumbered on a merge, and a fix rewrites one key and the requirements that name it.
+- **Rejected:** `ids`. Because: Requirements would name code by an id a reader has to look up, and the ids would collide across branches.

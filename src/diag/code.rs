@@ -141,14 +141,21 @@ codes! {
     NeedWithoutGroup = ("M009", "need-without-group", Warn, Free, [Model]);
     /// An area that may depend on an area that does not exist, or on itself.
     UnknownAreaDependency = ("M010", "unknown-area-dependency", Deny, Free, [Model]);
-    /// A decision with no rejected option.
-    DecisionWithoutRejected = ("M011", "decision-without-rejected-option", Warn, Free, [Model]);
     /// A one-way requirement that cites no accepted decision.
     OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
     /// A non-goal that names no guard.
     NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
     /// A decision's answer to a question that only one of the two holds.
     OneSidedAnswer = ("M014", "one-sided-answer", Deny, Free, [Model]);
+    /// An item that lacks a part of the context its kind needs (for a decision: the question, the
+    /// options with gain and cost, every option chosen or rejected).
+    MissingContext = ("M015", "missing-context", Warn, Free, [Model]);
+    /// A level of a context with more words than its maximum, or fewer than its minimum.
+    ContextLength = ("M016", "context-length", Warn, Free, [Model]);
+    /// A reference of a context that names no item.
+    ContextRefUnknown = ("M017", "context-ref-unknown", Deny, Free, [Model]);
+    /// A quote of a reference that no longer appears in the report it names.
+    QuoteNotFound = ("M018", "quote-not-found", Deny, Free, [Model]);
     /// An item last written above the ceiling in force now (a ceiling lowered later), not reviewed since.
     AboveCeiling = ("A001", "above-ceiling", Warn, Free, [Auto]);
     /// Two periods of one human in the activity log overlap.
@@ -193,6 +200,9 @@ codes! {
     WeakGrounds = ("R003", "weak-grounds", Warn, Free, [Review]);
     /// A deferral whose reason is empty or longer than one sentence.
     DeferralReason = ("R004", "deferral-reason", Warn, Free, [Review]);
+    /// A context whose item was rephrased, whose anchored code changed, or whose references
+    /// changed since it was last written or checked.
+    ContextDue = ("R005", "context-due", Warn, Free, [Review]);
     /// Anchored content that changed since it was reviewed.
     AnchorDrift = ("C001", "anchor-drift", Warn, Free, [Anchor]);
     /// Anchored content found once at another place.

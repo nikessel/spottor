@@ -1,13 +1,13 @@
 {
   "title": "Each item holds a context",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "A context holds levels, references, reviews and what it explains."
-  ],
+  "context": {
+    "overview": "A context holds levels, references, reviews and what it explains."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -38,6 +38,36 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a context for each item.",
@@ -52,6 +82,21 @@
   "enforcers": [
     "construction"
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/model/context.rs::Context",
+        "hash": "14f1a14d07a0482374bb53dfe2a3d789c7374a09"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/kinds.rs::Core",
+        "hash": "a7e6dc76ddd90871d2720ff2ffe3ba7412dda0f6"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "MODEL-D023": {
@@ -63,7 +108,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

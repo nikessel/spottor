@@ -5,9 +5,9 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "Supersedes AUTO-R011 (the code mode) once it is built."
-  ],
+  "context": {
+    "overview": "Supersedes AUTO-R011 (the code mode) once it is built."
+  },
   "writes": [
     {
       "date": "2026-11-26",

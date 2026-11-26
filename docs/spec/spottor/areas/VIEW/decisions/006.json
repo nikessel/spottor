@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -57,17 +60,21 @@
       }
     }
   ],
+  "options": {
+    "budget": {
+      "summary": "A short list of crates."
+    },
+    "free": {
+      "summary": "Any crate."
+    }
+  },
   "ruling": "The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.",
   "chosen": {
     "key": "budget",
-    "summary": "A short list of crates.",
     "because": "Each crate is code that the author does not know."
   },
   "rejected": {
-    "free": {
-      "summary": "Any crate.",
-      "because": "The build would grow and slow down."
-    }
+    "free": "The build would grow and slow down."
   },
   "lock_in": "costly",
   "grounds": {
@@ -83,9 +90,6 @@
       "code": "f61ccb9bc58e"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Follows from showing a decision blind first (VIEW, what is shown first). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,20 +40,21 @@
       }
     }
   ],
+  "options": {
+    "apart": {
+      "summary": "The question and the options, then the choice and the rejected options by key."
+    },
+    "inline": {
+      "summary": "Each summary inside the choice and the rejected options, as before."
+    }
+  },
   "ruling": "A decision holds its question and its options apart from its choice, and a question holds options of the same shape.",
   "chosen": {
     "key": "apart",
-    "summary": "The question and the options, then the choice and the rejected options by key.",
     "because": "The question and the options can then be shown before the answer, and a question and a decision share one shape."
   },
   "rejected": {
-    "inline": {
-      "summary": "Each summary inside the choice and the rejected options, as before.",
-      "because": "The options could not be shown without the answer beside them."
-    }
+    "inline": "The options could not be shown without the answer beside them."
   },
-  "lock_in": "costly",
-  "context": [
-    "Follows from showing a decision blind first (VIEW, what is shown first). Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  "lock_in": "costly"
 }

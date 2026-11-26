@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-04."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "record": {
+      "summary": "A new id, with the old one recorded."
+    },
+    "rewrite": {
+      "summary": "Rewrite mentions, with no record."
+    }
+  },
   "ruling": "Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.",
   "chosen": {
     "key": "record",
-    "summary": "A new id, with the old one recorded.",
     "because": "A citation made before the move still leads to the item."
   },
   "rejected": {
-    "rewrite": {
-      "summary": "Rewrite mentions, with no record.",
-      "because": "A link from outside the spec would break."
-    }
+    "rewrite": "A link from outside the spec would break."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -80,9 +87,6 @@
       "id": "381722304d3d"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

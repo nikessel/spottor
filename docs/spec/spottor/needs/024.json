@@ -5,10 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "Deferred until nikessel's type schema crate, which tells compatible from breaking format changes, is open source. Until then a binary older than the version that last wrote the spec refuses it.",
-    "Written as proposed, not anticipated: toulmin 0.6.0 puts the assumption an anticipated need rests on in an area, and this spec has no areas yet."
-  ],
+  "context": {
+    "overview": "Deferred until nikessel's type schema crate, which tells compatible from breaking format changes, is open source. Until then a binary older than the version that last wrote the spec refuses it.\n\nWritten as proposed, not anticipated: toulmin 0.6.0 puts the assumption an anticipated need rests on in an area, and this spec has no areas yet."
+  },
   "review": {
     "notes": [
       {

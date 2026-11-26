@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-06."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "three": {
+      "summary": "Three exit codes."
+    },
+    "two": {
+      "summary": "Two exit codes."
+    }
+  },
   "ruling": "A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run.",
   "chosen": {
     "key": "three",
-    "summary": "Three exit codes.",
     "because": "A hook then tells a failed check from a broken run."
   },
   "rejected": {
-    "two": {
-      "summary": "Two exit codes.",
-      "because": "A hook could not tell the two apart."
-    }
+    "two": "A hook could not tell the two apart."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

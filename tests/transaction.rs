@@ -152,10 +152,7 @@ fn a_write_records_date_act_mode_and_author() {
     let r: ItemId = "CORE-R001".parse().unwrap();
     let rr = r.clone();
     tx.apply(&writer(None), move |spec| {
-        spec.core_mut(&rr)
-            .unwrap()
-            .rationale
-            .push("Because.".into());
+        spec.core_mut(&rr).unwrap().context.overview = "Because.".into();
         Ok(vec![Touch::Item(rr, WriteAct::Amended)])
     })
     .unwrap()

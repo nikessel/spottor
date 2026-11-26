@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Never counts as the longest time ago. A later write by an agent at autonomous keeps the date and marks the item changed since (round 3, question 4). The viewer picks its default depth from this date: summary within 7 days, overview within 30, detail within 90, everything after that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,29 +40,30 @@
       }
     }
   ],
+  "options": {
+    "opened": {
+      "summary": "The viewer also records each time a person opens an item."
+    },
+    "recorded": {
+      "summary": "Recorded events only."
+    },
+    "rung": {
+      "summary": "No date, only whether a human ever took part."
+    }
+  },
   "ruling": "A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.",
   "chosen": {
     "key": "recorded",
-    "summary": "Recorded events only.",
     "because": "Each one is in the spec, so every reader gets the same answer without state in a viewer."
   },
   "rejected": {
-    "opened": {
-      "summary": "The viewer also records each time a person opens an item.",
-      "because": "It needs state in the viewer, and opening is not reading."
-    },
-    "rung": {
-      "summary": "No date, only whether a human ever took part.",
-      "because": "An item seen a year ago would show like one seen today."
-    }
+    "opened": "It needs state in the viewer, and opening is not reading.",
+    "rung": "An item seen a year ago would show like one seen today."
   },
   "lock_in": "cheap",
   "grounds": {
     "terms": {
       "review": "c2a1ec96b178"
     }
-  },
-  "context": [
-    "Never counts as the longest time ago. A later write by an agent at autonomous keeps the date and marks the item changed since (round 3, question 4). The viewer picks its default depth from this date: summary within 7 days, overview within 30, detail within 90, everything after that. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

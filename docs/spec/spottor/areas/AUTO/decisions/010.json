@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Session 8, batch 1, question 5. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-03."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "ceiling": {
+      "summary": "A ceiling only."
+    },
+    "default-ceiling": {
+      "summary": "A default and a ceiling, by spec, area and kind."
+    }
+  },
   "ruling": "The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds.",
   "chosen": {
     "key": "default-ceiling",
-    "summary": "A default and a ceiling, by spec, area and kind.",
     "because": "A default says how the agent acts, and a ceiling refuses what goes past it."
   },
   "rejected": {
-    "ceiling": {
-      "summary": "A ceiling only.",
-      "because": "It does not say how the agent acts."
-    }
+    "ceiling": "It does not say how the agent acts."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -84,9 +91,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "Session 8, batch 1, question 5. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

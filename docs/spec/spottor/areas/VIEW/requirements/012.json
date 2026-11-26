@@ -1,13 +1,13 @@
 {
   "title": "Shown to a level",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "The shapes of its options show up to that level too."
-  ],
+  "context": {
+    "overview": "The shapes of its options show up to that level too."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -38,6 +38,36 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN asked to show an item to a level, spottor SHALL print its context up to that level.",
@@ -56,6 +86,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/view/show.rs::context_to",
+        "hash": "85d2108f40435581e4ce0f803d586855539a5386"
+      },
+      {
+        "selector": "src/view/show.rs::options_to",
+        "hash": "c2707eba2cfa8ba1e360def67b756af3019b7946"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/context.rs::an_item_is_shown_to_the_level_asked_for",
+        "hash": "16cd2a5515cd2d6ead6576056b6a327497aa9809"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "VIEW-D008": {
@@ -67,7 +116,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

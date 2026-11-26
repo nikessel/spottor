@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-RUST-07."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "filter": {
+      "summary": "A formatter as a filter."
+    },
+    "none": {
+      "summary": "No formatter."
+    }
+  },
   "ruling": "The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes.",
   "chosen": {
     "key": "none",
-    "summary": "No formatter.",
     "because": "A check then runs no tool of the user and writes no file."
   },
   "rejected": {
-    "filter": {
-      "summary": "A formatter as a filter.",
-      "because": "It runs a process for each file that changed."
-    }
+    "filter": "It runs a process for each file that changed."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -62,8 +69,5 @@
     "terms": {
       "tool": "4ae1e08bbe56"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-RUST-07."
-  ]
+  }
 }

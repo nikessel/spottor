@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 6. Which events exist is for the topic of grounds and staleness."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -31,17 +34,21 @@
       }
     }
   ],
+  "options": {
+    "generic": {
+      "summary": "One kind of event for every wait."
+    },
+    "per-use": {
+      "summary": "A kind of event for each use."
+    }
+  },
   "ruling": "An event is one concept, reused wherever something waits.",
   "chosen": {
     "key": "generic",
-    "summary": "One kind of event for every wait.",
     "because": "Waits on a report, on a grade or on an area being built then work the same way."
   },
   "rejected": {
-    "per-use": {
-      "summary": "A kind of event for each use.",
-      "because": "Each wait then has its own rules."
-    }
+    "per-use": "Each wait then has its own rules."
   },
   "lock_in": "costly",
   "grounds": {
@@ -56,8 +63,5 @@
     "terms": {
       "event": "aed024976234"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 6. Which events exist is for the topic of grounds and staleness."
-  ]
+  }
 }

@@ -22,9 +22,6 @@ pub struct AmendArgs {
     /// ruling, a question, or a spike's aim.
     #[arg(long, group = "change")]
     pub text: Option<String>,
-    /// A paragraph of rationale to add.
-    #[arg(long, group = "change")]
-    pub rationale: Vec<String>,
     /// A guard to add to a non-goal.
     #[arg(long, group = "change")]
     pub guard: Vec<crate::model::text::NonEmptyText>,
@@ -53,7 +50,6 @@ fn amend(spec: &mut Spec, a: &AmendArgs) -> Result<Done, ChangeError> {
     if let Some(t) = &a.title {
         core.title = t.clone();
     }
-    core.rationale.extend(a.rationale.iter().cloned());
     if let Some(text) = &a.text {
         *main_text(spec, id)? = text.clone();
     }

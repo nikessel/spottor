@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, round 2."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "leaf-only": {
+      "summary": "Only a requirement with no child is specific."
+    },
+    "precise": {
+      "summary": "Every level is precise."
+    }
+  },
   "ruling": "A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one.",
   "chosen": {
     "key": "precise",
-    "summary": "Every level is precise.",
     "because": "A vague parent is impossible to verify, and a wide part can be put as precisely as a narrow one."
   },
   "rejected": {
-    "leaf-only": {
-      "summary": "Only a requirement with no child is specific.",
-      "because": "A parent is then a heading, not a requirement."
-    }
+    "leaf-only": "A parent is then a heading, not a requirement."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -77,8 +84,5 @@
     "terms": {
       "parent": "cca11c49e353"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, round 2."
-  ]
+  }
 }

@@ -5,9 +5,9 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "nikessel, 2026-11-26: an example configuration lists every option at its default, and a test keeps it equal to the code, so the documented defaults never drift from the ones the tool uses. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ],
+  "context": {
+    "overview": "nikessel, 2026-11-26: an example configuration lists every option at its default, and a test keeps it equal to the code, so the documented defaults never drift from the ones the tool uses. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",

@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "At high confidence or above, a likelihood is optional. Below it, the evidence allows none."
-  ],
+  "context": {
+    "overview": "At high confidence or above, a likelihood is optional. Below it, the evidence allows none."
+  },
   "writes": [
     {
       "date": "2026-11-25",

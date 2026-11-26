@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GUID-01."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "files": {
+      "summary": "Markdown files built in and anchored."
+    },
+    "strings": {
+      "summary": "Strings in the code."
+    }
+  },
   "ruling": "The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.",
   "chosen": {
     "key": "files",
-    "summary": "Markdown files built in and anchored.",
     "because": "spottor then governs its own documents as it governs those of a user."
   },
   "rejected": {
-    "strings": {
-      "summary": "Strings in the code.",
-      "because": "They could not be anchored by section."
-    }
+    "strings": "They could not be anchored by section."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -80,9 +87,6 @@
       "anchor": "b7ac93b5cfea"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GUID-01."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

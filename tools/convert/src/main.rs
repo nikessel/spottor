@@ -22,6 +22,7 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 
 use spottor::model::Spec;
+use spottor::model::context::{ChoiceOption, Context};
 use spottor::model::dictionary::{Dictionary, Term, TermKind, TermStatus, Vocabulary};
 use spottor::model::grade::{Assessment, Confidence, Grade, Likelihood};
 use spottor::model::history::{Author, Delegation, Mode, Order, Rung, WriteAct, WriteRecord};
@@ -31,7 +32,7 @@ use spottor::model::id::{
 };
 use spottor::model::kinds::{
     Assumption, Chosen, Core, Decision, Dimension, Enforcer, Group, LockIn, Need, NonGoal,
-    OnBehalf, OptionKey, Question, Rejected, Report, Requirement, Risk, Verdict,
+    OnBehalf, OptionKey, Question, Report, Requirement, Risk, Verdict,
 };
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::{Citations, FirstParent, GroupLink, ParentId, Parents, Pin, TermName};
@@ -387,7 +388,11 @@ fn core(
     Core {
         title,
         status,
-        rationale,
+        // The old rationale reads as an overview; the summary is written by hand afterwards.
+        context: Context {
+            overview: rationale.join("\n\n"),
+            ..Context::default()
+        },
         deferrals: Vec::new(),
         allow: Default::default(),
         review: Default::default(),
@@ -904,6 +909,7 @@ impl Converter {
                     default: None,
                     ceiling,
                     kinds: BTreeMap::new(),
+                    context: Default::default(),
                 },
                 conditions,
                 deferrals: Vec::new(),
@@ -1074,35 +1080,32 @@ impl Converter {
             let origin = self.origin(&ids, &path)?;
             let created = self.created(&ids, &path)?;
             let status = self.ctx.write(origin, on.on, WriteAct::Status);
+            let mut options = BTreeMap::from([(
+                OptionKey(old.chosen.key.clone()),
+                ChoiceOption::summary(old.chosen.summary),
+            )]);
+            let mut rejected = BTreeMap::new();
+            for (k, r) in old.rejected {
+                options.insert(OptionKey(k.clone()), ChoiceOption::summary(r.summary));
+                rejected.insert(OptionKey(k), r.because);
+            }
             let d = Decision {
                 core: core(
                     old.title,
                     Lifecycle::Active { since: on.on },
-                    Vec::new(),
+                    old.context,
                     vec![created, status],
                 ),
+                question: String::new(),
+                options,
                 ruling: old.ruling,
                 chosen: Chosen {
                     key: OptionKey(old.chosen.key),
-                    summary: old.chosen.summary,
                     because: old.chosen.because,
                 },
-                rejected: old
-                    .rejected
-                    .into_iter()
-                    .map(|(k, r)| {
-                        (
-                            OptionKey(k),
-                            Rejected {
-                                summary: r.summary,
-                                because: r.because,
-                            },
-                        )
-                    })
-                    .collect(),
+                rejected,
                 lock_in: from_value::<LockIn>("lock-in", json!(old.lock_in))?,
                 grounds,
-                context: old.context,
                 answers: None,
                 on_behalf,
             };
@@ -1639,6 +1642,7 @@ fn run() -> Result<(), Error> {
                 default: Mode::Autonomous,
                 ceiling: Rung::Autonomous,
                 kinds: BTreeMap::new(),
+                context: Default::default(),
             },
             risk_binding: BTreeMap::new(),
             criticality: None,

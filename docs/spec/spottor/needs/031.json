@@ -5,10 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent.",
-    "It rests on the report EV-005 (research-02-time.md)."
-  ],
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25 (F46): an estimate is judged from the record, by neither the human nor the agent.\n\nIt rests on the report EV-005 (research-02-time.md)."
+  },
   "review": {
     "notes": [
       {

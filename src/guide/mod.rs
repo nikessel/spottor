@@ -45,6 +45,8 @@ pub enum Topic {
     Finding,
     /// The rules of each command that writes.
     Commands,
+    /// Writing the context of an item: its levels, its references and its reviews.
+    Context,
 }
 
 impl Topic {
@@ -81,6 +83,7 @@ impl Topic {
             Topic::Area => include_str!("../../guides/area.md"),
             Topic::Finding => include_str!("../../guides/finding.md"),
             Topic::Commands => include_str!("../../guides/commands.md"),
+            Topic::Context => include_str!("../../guides/context.md"),
         }
     }
 }

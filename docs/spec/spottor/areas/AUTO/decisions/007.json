@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Session 8, batch 1, question 1. The agent is less sure that nikessel wants no rung for delegation. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-01."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -36,21 +39,25 @@
       }
     }
   ],
+  "options": {
+    "axes": {
+      "summary": "Two measures in place of a ladder."
+    },
+    "delegated": {
+      "summary": "A rung for a choice the human hands over."
+    },
+    "ladder": {
+      "summary": "The ladder of the old tool, with a new meaning of facts only."
+    }
+  },
   "ruling": "The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.",
   "chosen": {
     "key": "ladder",
-    "summary": "The ladder of the old tool, with a new meaning of facts only.",
     "because": "It carried two sessions without strain, and a study of cost needs few stable rungs."
   },
   "rejected": {
-    "axes": {
-      "summary": "Two measures in place of a ladder.",
-      "because": "More to learn, and no case yet needs it."
-    },
-    "delegated": {
-      "summary": "A rung for a choice the human hands over.",
-      "because": "Who asked belongs to the author of the write."
-    }
+    "axes": "More to learn, and no case yet needs it.",
+    "delegated": "Who asked belongs to the author of the write."
   },
   "lock_in": "costly",
   "grounds": {
@@ -66,9 +73,6 @@
       "rung": "173051792c4a"
     }
   },
-  "context": [
-    "Session 8, batch 1, question 1. The agent is less sure that nikessel wants no rung for delegation. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-01."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

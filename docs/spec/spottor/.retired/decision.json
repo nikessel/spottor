@@ -10,6 +10,9 @@
           }
         }
       },
+      "context": {
+        "overview": "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, as the coordinator advised. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
+      },
       "allow": {
         "R003": "The agent took it for nikessel with low confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
       },
@@ -77,17 +80,21 @@
           }
         }
       ],
+      "options": {
+        "commit": {
+          "summary": "A trailer on each commit, read by blame."
+        },
+        "requirement": {
+          "summary": "One mode for each built requirement."
+        }
+      },
       "ruling": "The code of a requirement carries one mode, declared when it is built.",
       "chosen": {
         "key": "requirement",
-        "summary": "One mode for each built requirement.",
         "because": "It is simple to build and to read, and a trailer on each commit was a costly design with low confidence."
       },
       "rejected": {
-        "commit": {
-          "summary": "A trailer on each commit, read by blame.",
-          "because": "It is costly to build, and the confidence in it was low."
-        }
+        "commit": "It is costly to build, and the confidence in it was low."
       },
       "lock_in": "costly",
       "grounds": {
@@ -104,9 +111,6 @@
           "mode": "fbf90a8b4ad7"
         }
       },
-      "context": [
-        "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, as the coordinator advised. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
-      ],
       "on_behalf": {
         "of": "nikessel",
         "grade": {
@@ -127,6 +131,9 @@
             "superseded_by": "STORE-D010"
           }
         }
+      },
+      "context": {
+        "overview": "Ruled by nikessel in batch 11. Draft batch-11."
       },
       "review": {
         "notes": [
@@ -196,17 +203,21 @@
           }
         }
       ],
+      "options": {
+        "below": {
+          "summary": "The specs at or below the directory."
+        },
+        "one": {
+          "summary": "One spec for each repository."
+        }
+      },
       "ruling": "A repository may hold several specs, and a run covers each spec at or below the directory where it runs.",
       "chosen": {
         "key": "below",
-        "summary": "The specs at or below the directory.",
         "because": "It is how cargo treats a workspace, and an author expects the same."
       },
       "rejected": {
-        "one": {
-          "summary": "One spec for each repository.",
-          "because": "A repository can hold several products."
-        }
+        "one": "A repository can hold several products."
       },
       "lock_in": "cheap",
       "grounds": {
@@ -221,10 +232,7 @@
         "terms": {
           "spec": "ccc01e7f959b"
         }
-      },
-      "context": [
-        "Ruled by nikessel in batch 11. Draft batch-11."
-      ]
+      }
     }
   },
   "tombstones": {}

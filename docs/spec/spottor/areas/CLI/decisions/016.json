@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-BOOT-03."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One gate at a time."
+    },
+    "two": {
+      "summary": "Both gates at once."
+    }
+  },
   "ruling": "Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit.",
   "chosen": {
     "key": "one",
-    "summary": "One gate at a time.",
     "because": "Two gates that disagree would block each other."
   },
   "rejected": {
-    "two": {
-      "summary": "Both gates at once.",
-      "because": "They would disagree on each new rule."
-    }
+    "two": "They would disagree on each new rule."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -60,9 +67,6 @@
       "toulmin": "e88df6541ffc"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-BOOT-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

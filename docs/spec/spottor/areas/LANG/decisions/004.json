@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Session 1 ruled that the subject is the name of the product or a system. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-04."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -57,17 +60,21 @@
       }
     }
   ],
+  "options": {
+    "declared": {
+      "summary": "Declared subjects, checked."
+    },
+    "free": {
+      "summary": "Any noun as the subject."
+    }
+  },
   "ruling": "A spec declares its subjects, the product by its name and each system as a term, and each requirement names one of them.",
   "chosen": {
     "key": "declared",
-    "summary": "Declared subjects, checked.",
     "because": "A reader then knows which part does the act."
   },
   "rejected": {
-    "free": {
-      "summary": "Any noun as the subject.",
-      "because": "Two names for one part could then go unseen."
-    }
+    "free": "Two names for one part could then go unseen."
   },
   "lock_in": "costly",
   "grounds": {
@@ -90,9 +97,6 @@
       "term": "0c8d54d63571"
     }
   },
-  "context": [
-    "Session 1 ruled that the subject is the name of the product or a system. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

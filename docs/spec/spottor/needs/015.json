@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "Code comes first, but an item may govern a document too, such as a privacy policy kept in the repository."
-  ],
+  "context": {
+    "overview": "Code comes first, but an item may govern a document too, such as a privacy policy kept in the repository."
+  },
   "allow": {
     "L005": "@one-aim"
   },

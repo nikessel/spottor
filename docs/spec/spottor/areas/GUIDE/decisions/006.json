@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording the reviews a person gives, and keeping context current. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "docs": {
+      "summary": "A document in the repository that spottor does not print."
+    },
+    "guide": {
+      "summary": "A guide of its own."
+    },
+    "kinds": {
+      "summary": "A part of the guide of each kind."
+    }
+  },
   "ruling": "spottor prints a guide on writing context, and the method guide points to it.",
   "chosen": {
     "key": "guide",
-    "summary": "A guide of its own.",
     "because": "The principles hold for every kind, so one guide says them once."
   },
   "rejected": {
-    "docs": {
-      "summary": "A document in the repository that spottor does not print.",
-      "because": "An agent in another repository would not find it."
-    },
-    "kinds": {
-      "summary": "A part of the guide of each kind.",
-      "because": "The same principles would be repeated in every guide of a kind."
-    }
+    "docs": "An agent in another repository would not find it.",
+    "kinds": "The same principles would be repeated in every guide of a kind."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,8 +66,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "context": [
-    "It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording the reviews a person gives, and keeping context current. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

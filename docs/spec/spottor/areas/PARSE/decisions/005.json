@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-04."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "syn": {
+      "summary": "syn, once for each file."
+    },
+    "tree-sitter": {
+      "summary": "tree-sitter."
+    }
+  },
   "ruling": "The built-in Rust parser reads each file with syn, once for each run, cached by content hash.",
   "chosen": {
     "key": "syn",
-    "summary": "syn, once for each file.",
     "because": "syn is pure Rust and reads the full language."
   },
   "rejected": {
-    "tree-sitter": {
-      "summary": "tree-sitter.",
-      "because": "It needs a dependency written in another language."
-    }
+    "tree-sitter": "It needs a dependency written in another language."
   },
   "lock_in": "costly",
   "grounds": {
@@ -60,9 +67,6 @@
       "parser": "ccc5ee768bcc"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

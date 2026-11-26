@@ -1,7 +1,7 @@
 {
   "title": "A change of context keeps the revision",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
@@ -11,6 +11,36 @@
       "act": "created",
       "mode": {
         "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
       },
       "author": {
         "agent": {
@@ -38,6 +68,30 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/cli/commands/context.rs::write_context",
+        "hash": "2d82fe4c3a16b77bee1e91b6958e070fba177f72"
+      },
+      {
+        "selector": "src/cli/commands/options.rs::write_options",
+        "hash": "8eeef99c6f8409769ad4c992e8ae2dcf4e8afa53"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act",
+        "hash": "eb1cbbabef8b4a962c874834c6a23964daad90ca"
+      },
+      {
+        "class": "test",
+        "selector": "tests/context.rs::options_are_written_on_command",
+        "hash": "ab123b1bcf4ce8cd146c53ea3b902cff362c2ab1"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "MODEL-D023": {
@@ -50,7 +104,5 @@
       "spottor": "582a21b00904"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

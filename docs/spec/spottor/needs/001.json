@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through."
-  ],
+  "context": {
+    "overview": "For developers of complex systems who use AI well but have started to lose oversight: they understand less of what is built and why, and take the recommended option without thinking it through."
+  },
   "allow": {
     "L005": "@one-aim"
   },

@@ -91,6 +91,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "IF a statement holds a modal word, THEN spottor SHALL report an error.",
@@ -113,7 +128,7 @@
     "implementation": [
       {
         "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::keywords",
-        "hash": "1b06d9bd8407d83203c8501835fca3ac5787d6d6"
+        "hash": "3fdabbbba62d62b2c1b51011b06e2b249d068916"
       },
       {
         "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::word",

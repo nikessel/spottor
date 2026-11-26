@@ -23,6 +23,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,6 +39,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for a dry run, spottor SHALL show the diff of each file without a write.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -53,6 +55,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL set the level of each diagnostic from the lint levels of the configuration.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -68,6 +71,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF the output of a command is longer than the limit of the configuration, THEN spottor SHALL write it to a file.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -83,6 +87,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE an author asks for JSON, spottor SHALL print one JSON object for each diagnostic.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -98,6 +103,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a check reports a diagnostic at the deny level, THEN spottor SHALL exit with the status one.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -113,6 +119,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a command is unable to run, THEN spottor SHALL exit with the status two.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -128,6 +135,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHERE a check names a base commit, spottor SHALL report only the errors that are new against the base commit.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -143,6 +151,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author move an item to another area under a new id.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -158,6 +167,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > WHEN an item gets a new id, spottor SHALL rewrite each mention of its old id.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -173,6 +183,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL lead from an old id to the item that holds it now.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -188,6 +199,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a merged branch gives a held id to another item, THEN spottor SHALL give the item of the branch the next free id.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -203,7 +215,8 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author amend an item with no change to its id.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -218,6 +231,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL take the main branch from origin HEAD, then main, then master.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -233,6 +247,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL check a spec in a directory with no git repository.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -248,6 +263,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > IF a command needs history and git is absent, THEN spottor SHALL say that it needs git.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -263,7 +279,8 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL refuse a flag that the kind of the new item does not have, before the command runs.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -278,6 +295,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL let an author anchor a new item to content that existed before the item.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -293,6 +311,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > spottor SHALL read a selector typed on the command line relative to the directory where it runs.
 
 - **Status:** proposed since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -310,294 +329,474 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 > The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `main`: The main branch wins. Because: An id on the main branch is then never changed by a merge.
-- **Rejected:** `first`: The first item to be written wins. Because: Branches do not record when an item was written.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`, `main branch`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Draft SG-IDEN-02.
 
+- **Option** `first`: The first item to be written wins.
+- **Option** `main`: The main branch wins.
+
+- **Chosen:** `main`. Because: An id on the main branch is then never changed by a merge.
+- **Rejected:** `first`. Because: Branches do not record when an item was written.
 
 ### <a id="cli-d002"></a>CLI-D002 A converter moves the spec
 
 > A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `converter`: A converter used once. Because: Moving by hand loses dates and links, and an import command is a promise of compatibility.
-- **Rejected:** `hand`: By hand. Because: Slow, and dates and links get lost.
-- **Rejected:** `import`: An import command. Because: A promise against the first non-goal.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `converter`, `spec`, `spottor`, `toulmin`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02.
 
+- **Option** `converter`: A converter used once.
+- **Option** `hand`: By hand.
+- **Option** `import`: An import command.
+
+- **Chosen:** `converter`. Because: Moving by hand loses dates and links, and an import command is a promise of compatibility.
+- **Rejected:** `hand`. Because: Slow, and dates and links get lost.
+- **Rejected:** `import`. Because: A promise against the first non-goal.
 
 ### <a id="cli-d003"></a>CLI-D003 About twenty commands
 
-> The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `twenty`: About twenty commands. Because: Forty commands were hard to learn, and many did one thing twice.
-- **Rejected:** `forty`: The forty of the old tool. Because: Many did one thing twice.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `tool`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-01.
 
+- **Option** `forty`: The forty of the old tool.
+- **Option** `twenty`: About twenty commands.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author.
+
+- **Chosen:** `twenty`. Because: Forty commands were hard to learn, and many did one thing twice.
+- **Rejected:** `forty`. Because: Many did one thing twice.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d004"></a>CLI-D004 A write that adds an error is refused
 
-> Each write is checked before it is written, and one that adds an error writes nothing.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `refuse`: Refuse the write. Because: An agent then never leaves the spec worse than it found it.
-- **Rejected:** `warn`: Write it and report. Because: Errors would pile up.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-02.
 
+- **Option** `refuse`: Refuse the write.
+- **Option** `warn`: Write it and report.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each write is checked before it is written, and one that adds an error writes nothing.
+
+- **Chosen:** `refuse`. Because: An agent then never leaves the spec worse than it found it.
+- **Rejected:** `warn`. Because: Errors would pile up.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d005"></a>CLI-D005 A subcommand for each kind
 
-> Each kind has its own subcommand of new, with only the flags that kind has.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `per-kind`: A subcommand for each kind. Because: A flag the kind lacks is then refused before the command runs.
-- **Rejected:** `one`: One command with every flag. Because: The old edit command refused flags at run time.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `kind`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-03.
 
+- **Option** `one`: One command with every flag.
+- **Option** `per-kind`: A subcommand for each kind.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each kind has its own subcommand of new, with only the flags that kind has.
+
+- **Chosen:** `per-kind`. Because: A flag the kind lacks is then refused before the command runs.
+- **Rejected:** `one`. Because: The old edit command refused flags at run time.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d006"></a>CLI-D006 Lint levels in the configuration
 
-> Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `levels`: Levels in the configuration. Because: A project then sets how strict it is, as with cargo.
-- **Rejected:** `fixed`: Fixed levels. Because: One level is unable to fit every project.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `code`, `diagnostic`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F42. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-04.
 
+- **Option** `fixed`: Fixed levels.
+- **Option** `levels`: Levels in the configuration.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group.
+
+- **Chosen:** `levels`. Because: A project then sets how strict it is, as with cargo.
+- **Rejected:** `fixed`. Because: One level is unable to fit every project.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d007"></a>CLI-D007 Output for people and for agents
 
-> Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `both`: Text, JSON lines, and a file for long output. Because: An agent then gets no more than it can use.
-- **Rejected:** `text`: Text only. Because: A program would parse prose.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `diagnostic`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F22. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-05.
 
+- **Option** `both`: Text, JSON lines, and a file for long output.
+- **Option** `text`: Text only.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Diagnostics print as rustc prints them, as JSON lines on request, and long output goes to a file.
+
+- **Chosen:** `both`. Because: An agent then gets no more than it can use.
+- **Rejected:** `text`. Because: A program would parse prose.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d008"></a>CLI-D008 Exit codes
 
-> A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `three`: Three exit codes. Because: A hook then tells a failed check from a broken run.
-- **Rejected:** `two`: Two exit codes. Because: A hook could not tell the two apart.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-06.
 
+- **Option** `three`: Three exit codes.
+- **Option** `two`: Two exit codes.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run.
+
+- **Chosen:** `three`. Because: A hook then tells a failed check from a broken run.
+- **Rejected:** `two`. Because: A hook could not tell the two apart.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d009"></a>CLI-D009 The command that rewords is amend
 
-> The command that rewords an item or adds to it, with no change to what it is for, is called amend.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `amend`: amend. Because: It also covers adding a rationale or a link, which is not rewording.
-- **Rejected:** `rephrase`: rephrase. Because: It names only a part of what the command does.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `amend`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-03.
 
+- **Option** `amend`: amend.
+- **Option** `rephrase`: rephrase.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The command that rewords an item or adds to it, with no change to what it is for, is called amend.
+
+- **Chosen:** `amend`. Because: It also covers adding a rationale or a link, which is not rewording.
+- **Rejected:** `rephrase`. Because: It names only a part of what the command does.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d010"></a>CLI-D010 Move and renumber
 
-> Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `record`: A new id, with the old one recorded. Because: A citation made before the move still leads to the item.
-- **Rejected:** `rewrite`: Rewrite mentions, with no record. Because: A link from outside the spec would break.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-04.
 
+- **Option** `record`: A new id, with the old one recorded.
+- **Option** `rewrite`: Rewrite mentions, with no record.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.
+
+- **Chosen:** `record`. Because: A citation made before the move still leads to the item.
+- **Rejected:** `rewrite`. Because: A link from outside the spec would break.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d011"></a>CLI-D011 Comparing against a base commit
 
-> A check against a base commit reports only the errors that are new, matched by their code and their item.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `new`: Report only new errors. Because: An author then sees what the change broke.
-- **Rejected:** `all`: Report every error. Because: Old errors would hide the new ones.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `base commit`, `code`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-05.
 
+- **Option** `all`: Report every error.
+- **Option** `new`: Report only new errors.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A check against a base commit reports only the errors that are new, matched by their code and their item.
+
+- **Chosen:** `new`. Because: An author then sees what the change broke.
+- **Rejected:** `all`. Because: Old errors would hide the new ones.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d012"></a>CLI-D012 git for history, not for checking
 
-> The tool checks a spec with no git, and asks for git only for history.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `history`: git only for history. Because: A spec can then be checked anywhere.
-- **Rejected:** `always`: git always. Because: A spec could not be checked in an archive.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `spec`, `tool`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-06.
 
+- **Option** `always`: git always.
+- **Option** `history`: git only for history.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The tool checks a spec with no git, and asks for git only for history.
+
+- **Chosen:** `history`. Because: A spec can then be checked anywhere.
+- **Rejected:** `always`. Because: A spec could not be checked in an archive.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d013"></a>CLI-D013 Hooks are documented, not installed
 
-> The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `documented`: Documented hooks. Because: A tool that writes hooks unasked surprises a user.
-- **Rejected:** `install`: Install hooks at init. Because: It changes the setup of a repository unasked.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-08.
 
+- **Option** `documented`: Documented hooks.
+- **Option** `install`: Install hooks at init.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The tool installs no hook unless the user agrees, and the guide shows a hook and a step for CI.
+
+- **Chosen:** `documented`. Because: A tool that writes hooks unasked surprises a user.
+- **Rejected:** `install`. Because: It changes the setup of a repository unasked.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d014"></a>CLI-D014 Adopting existing code comes later
 
-> A spec for content that exists is written like any other spec, with no flow of its own in the first release.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `later`: Later, when a user brings existing code. Because: No user of spottor brings existing code yet.
-- **Rejected:** `now`: The flow of the old tool now. Because: It costs four commands with no user.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `spec`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-09.
 
+- **Option** `later`: Later, when a user brings existing code.
+- **Option** `now`: The flow of the old tool now.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A spec for content that exists is written like any other spec, with no flow of its own in the first release.
+
+- **Chosen:** `later`. Because: No user of spottor brings existing code yet.
+- **Rejected:** `now`. Because: It costs four commands with no user.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d015"></a>CLI-D015 spottor reads its own spec first
 
-> The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `self-first`: Its own spec first. Because: The work then moves to spottor soon, and its faults show early.
-- **Rejected:** `last`: Move the spec at the end. Because: Faults would show late.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `spottor`, `toulmin`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01.
 
+- **Option** `last`: Move the spec at the end.
+- **Option** `self-first`: Its own spec first.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.
+
+- **Chosen:** `self-first`. Because: The work then moves to spottor soon, and its faults show early.
+- **Rejected:** `last`. Because: Faults would show late.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d016"></a>CLI-D016 One gate at a time
 
-> Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `one`: One gate at a time. Because: Two gates that disagree would block each other.
-- **Rejected:** `two`: Both gates at once. Because: They would disagree on each new rule.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`, `toulmin`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-BOOT-03.
 
+- **Option** `one`: One gate at a time.
+- **Option** `two`: Both gates at once.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit.
+
+- **Chosen:** `one`. Because: Two gates that disagree would block each other.
+- **Rejected:** `two`. Because: They would disagree on each new rule.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d017"></a>CLI-D017 One crate
 
-> The product is one package with a library and a thin binary, with one module for each area.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `one`: One package. Because: No second crate is needed yet.
-- **Rejected:** `workspace`: A workspace of crates. Because: Nothing needs a second crate yet.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-AREA-03.
 
+- **Option** `one`: One package.
+- **Option** `workspace`: A workspace of crates.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The product is one package with a library and a thin binary, with one module for each area.
+
+- **Chosen:** `one`. Because: No second crate is needed yet.
+- **Rejected:** `workspace`. Because: Nothing needs a second crate yet.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d018"></a>CLI-D018 How each kind of requirement is shown to hold
 
-> Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `fixtures`: Fixtures, faults and the hashes of git. Because: Each proves a claim that a reader of the code alone is unable to check.
-- **Rejected:** `manual`: Manual checks. Because: They are not repeated.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `diagnostic`, `git`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VERI.
 
+- **Option** `fixtures`: Fixtures, faults and the hashes of git.
+- **Option** `manual`: Manual checks.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git.
+
+- **Chosen:** `fixtures`. Because: Each proves a claim that a reader of the code alone is unable to check.
+- **Rejected:** `manual`. Because: They are not repeated.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="cli-d019"></a>CLI-D019 Typed paths are read from where spottor runs
 
 > A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `here`: From the current directory, as Cargo does. Because: A path typed in a subdirectory then means what the shell means by it.
-- **Rejected:** `root`: From the root of the repository, as before. Because: A path the shell completed in a subdirectory would name the wrong file.
 - **Lock-in:** cheap
 - **Terms:** `spottor`
 
+**Overview.**
+
 Selectors of a lint stay at the root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+- **Option** `here`: From the current directory, as Cargo does.
+- **Option** `root`: From the root of the repository, as before.
+
+- **Chosen:** `here`. Because: A path typed in a subdirectory then means what the shell means by it.
+- **Rejected:** `root`. Because: A path the shell completed in a subdirectory would name the wrong file.

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-06."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "error": {
+      "summary": "An error."
+    },
+    "warn": {
+      "summary": "A warning, with an allow for a real reason."
+    }
+  },
   "ruling": "A response that joins acts is a warning, unless an allow on the item gives the reason.",
   "chosen": {
     "key": "warn",
-    "summary": "A warning, with an allow for a real reason.",
     "because": "Two acts in one requirement hide which one fails."
   },
   "rejected": {
-    "error": {
-      "summary": "An error.",
-      "because": "Some single aims need two words joined."
-    }
+    "error": "Some single aims need two words joined."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

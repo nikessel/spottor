@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F9, F15, F16, F25, F30, F32. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-02."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "cases": {
+      "summary": "A list of cases."
+    },
+    "principles": {
+      "summary": "Principles."
+    }
+  },
   "ruling": "The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together.",
   "chosen": {
     "key": "principles",
-    "summary": "Principles.",
     "because": "A list of cases misses the next case."
   },
   "rejected": {
-    "cases": {
-      "summary": "A list of cases.",
-      "because": "It misses the next case."
-    }
+    "cases": "It misses the next case."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "F9, F15, F16, F25, F30, F32. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

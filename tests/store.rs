@@ -156,3 +156,147 @@ fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
         Some("1.9".into())
     );
 }
+
+/// The names of the fields a section takes, from the error of reading a key it does not know.
+fn fields_of<T: serde::de::DeserializeOwned>() -> Vec<String> {
+    let mut probe = toml::Table::new();
+    probe.insert("\u{1}".into(), toml::Value::Integer(0));
+    let err = toml::Value::Table(probe)
+        .try_into::<T>()
+        .err()
+        .expect("a section refuses a key it does not know");
+    let message = err.to_string();
+    let expected = message
+        .split_once("expected")
+        .expect("the error names the known fields")
+        .1;
+    expected
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .map(str::to_owned)
+        .collect()
+}
+
+/// The example read with its commented-out options, to see that it names every option.
+fn every_option_named(text: &str) -> toml::Table {
+    let open: String = text
+        .lines()
+        .map(|l| match l.strip_prefix("# ") {
+            Some(rest) if rest.split_once(" = ").is_some_and(|(k, _)| !k.contains(' ')) => rest,
+            _ => l,
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    toml::from_str(&open).expect("the example parses with its options uncommented")
+}
+
+#[test]
+fn the_example_configuration_sets_every_option_to_its_default() {
+    use spottor::anchor::govern::GovernSection;
+    use spottor::auto::config::ActivitySection;
+    use spottor::guide::{GuideSection, disagree_of};
+    use spottor::model::ItemKind;
+    use spottor::model::context::ContextLevel;
+    use spottor::model::context_config::ContextSection;
+    use spottor::model::grade::Confidence;
+    use spottor::parse::ParserMap;
+    use spottor::review::config::ReviewSection;
+    use spottor::store::config::{OutputSection, SpecSection};
+    use spottor::store::{Config, Repo};
+
+    let text = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("spottor.example.toml"),
+    )
+    .unwrap();
+    let load = |config: Option<&str>| {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(dir.path().join(".git")).unwrap();
+        if let Some(c) = config {
+            std::fs::write(dir.path().join("spottor.toml"), c).unwrap();
+        }
+        let repo = Repo::discover(dir.path()).unwrap();
+        let config = Config::load(&repo, &repo.root).unwrap();
+        (dir, config)
+    };
+    let (_a, example) = load(Some(&text));
+    let (_b, none) = load(None);
+
+    // The example, read as the configuration, does what no configuration does.
+    assert_eq!(example.spec, none.spec);
+    assert_eq!(example.output, none.output);
+    for code in Code::ALL {
+        assert_eq!(example.lints.level(*code), none.lints.level(*code), "{code}");
+    }
+    assert!(example.lints.floor_warnings().is_empty());
+    let confidences = [
+        Confidence::VeryLow,
+        Confidence::Low,
+        Confidence::Medium,
+        Confidence::High,
+        Confidence::VeryHigh,
+    ];
+    assert_eq!(example.review.weak_below, none.review.weak_below);
+    for kind in ItemKind::ALL {
+        for c in confidences {
+            assert_eq!(example.review.wait(kind, c), none.review.wait(kind, c));
+        }
+        for level in ContextLevel::ALL {
+            assert_eq!(
+                example.context.bounds(kind, level),
+                none.context.bounds(kind, level),
+                "{kind} {level}"
+            );
+        }
+    }
+    assert_eq!(
+        GovernSection::from_config(&example).unwrap(),
+        GovernSection::from_config(&none).unwrap()
+    );
+    assert_eq!(
+        ParserMap::from_config(&example).unwrap(),
+        ParserMap::from_config(&none).unwrap()
+    );
+    assert_eq!(
+        ActivitySection::of(&example).unwrap(),
+        ActivitySection::of(&none).unwrap()
+    );
+    assert_eq!(
+        disagree_of(&example).unwrap().0,
+        disagree_of(&none).unwrap().0
+    );
+
+    // And it names every option the code reads.
+    let named = every_option_named(&text);
+    let section = |name: &str| named[name].as_table().unwrap().clone();
+    for (name, fields) in [
+        ("spec", fields_of::<SpecSection>()),
+        ("output", fields_of::<OutputSection>()),
+        ("govern", fields_of::<GovernSection>()),
+        ("activity", fields_of::<ActivitySection>()),
+        ("review", fields_of::<ReviewSection>()),
+        ("guide", fields_of::<GuideSection>()),
+        ("context", fields_of::<ContextSection>()),
+    ] {
+        assert!(!fields.is_empty(), "[{name}]");
+        for f in fields {
+            assert!(section(name).contains_key(&f), "[{name}] {f}");
+        }
+    }
+    for code in Code::ALL {
+        assert!(section("lints").contains_key(code.name()), "{code}");
+    }
+    let points = section("review")["points"].as_table().unwrap().clone();
+    for c in confidences {
+        let key = serde_json::to_value(c).unwrap();
+        assert!(points.contains_key(key.as_str().unwrap()), "{key}");
+    }
+    let kinds = section("context")["kinds"].as_table().unwrap().clone();
+    for kind in ItemKind::ALL {
+        let key = serde_json::to_value(kind).unwrap();
+        let levels = kinds[key.as_str().unwrap()].as_table().unwrap();
+        for level in ContextLevel::ALL {
+            assert!(levels.contains_key(level.as_str()), "{kind} {level}");
+        }
+    }
+}

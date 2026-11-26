@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in batch 11. Draft SG-ACTV-05."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "file": {
+      "summary": "A file in the git directory."
+    },
+    "none": {
+      "summary": "No such file."
+    }
+  },
   "ruling": "A file in the git directory names the current spec, and a write to another spec is refused or switches it.",
   "chosen": {
     "key": "file",
-    "summary": "A file in the git directory.",
     "because": "Active time then belongs to one spec."
   },
   "rejected": {
-    "none": {
-      "summary": "No such file.",
-      "because": "Time could not be split between specs."
-    }
+    "none": "Time could not be split between specs."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -85,8 +92,5 @@
       "git": "339d6d987d32",
       "spec": "ccc01e7f959b"
     }
-  },
-  "context": [
-    "Ruled by nikessel in batch 11. Draft SG-ACTV-05."
-  ]
+  }
 }

@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Supersedes STORE-D004 (a run covers the specs below it). nikessel, 2026-11-26: spottor works wherever it is invoked, as Cargo does; the root stays the git root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,25 +40,26 @@
       }
     }
   ],
+  "options": {
+    "around": {
+      "summary": "The spec around the place, then those below, then the only one."
+    },
+    "below": {
+      "summary": "Only the specs at or below the place where it runs, as before."
+    }
+  },
   "ruling": "A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository.",
   "chosen": {
     "key": "around",
-    "summary": "The spec around the place, then those below, then the only one.",
     "because": "spottor then works from any directory, as Cargo does, while the root stays the root of git."
   },
   "rejected": {
-    "below": {
-      "summary": "Only the specs at or below the place where it runs, as before.",
-      "because": "A run inside a spec or in the source finds no spec."
-    }
+    "below": "A run inside a spec or in the source finds no spec."
   },
   "lock_in": "cheap",
   "grounds": {
     "terms": {
       "spec": "ccc01e7f959b"
     }
-  },
-  "context": [
-    "Supersedes STORE-D004 (a run covers the specs below it). nikessel, 2026-11-26: spottor works wherever it is invoked, as Cargo does; the root stays the git root. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

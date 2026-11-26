@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, round 1. Wanted later, not now, is one of the states."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One lifecycle, with no two states that mean the same."
+    },
+    "per-kind": {
+      "summary": "A lifecycle for each kind."
+    }
+  },
   "ruling": "Every kind shares one lifecycle, and a state that only one kind has is held as data beside it.",
   "chosen": {
     "key": "one",
-    "summary": "One lifecycle, with no two states that mean the same.",
     "because": "A reader learns the states once, and no state is another word for a state of another kind."
   },
   "rejected": {
-    "per-kind": {
-      "summary": "A lifecycle for each kind.",
-      "because": "The kinds then name one state with different words."
-    }
+    "per-kind": "The kinds then name one state with different words."
   },
   "lock_in": "costly",
   "grounds": {
@@ -78,8 +85,5 @@
       "kind": "7df5cf60a4d5",
       "lifecycle": "967c06ea3f2b"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, round 1. Wanted later, not now, is one of the states."
-  ]
+  }
 }

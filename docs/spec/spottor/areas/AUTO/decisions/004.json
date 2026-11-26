@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-04."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "enforce": {
+      "summary": "Refuse, or give a warning, by configuration."
+    },
+    "never": {
+      "summary": "Never enforce."
+    }
+  },
   "ruling": "While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning.",
   "chosen": {
     "key": "enforce",
-    "summary": "Refuse, or give a warning, by configuration.",
     "because": "A write that claims a human took part then shows that one did."
   },
   "rejected": {
-    "never": {
-      "summary": "Never enforce.",
-      "because": "The record would then rest on memory alone."
-    }
+    "never": "The record would then rest on memory alone."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -62,8 +69,5 @@
     "terms": {
       "mode": "fbf90a8b4ad7"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-04."
-  ]
+  }
 }

@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use super::text::{self, code, inline};
+use crate::model::context::ContextLevel;
 use crate::model::dictionary::{Dictionary, TermKind, TermStatus};
 use crate::model::grade::Grade;
 use crate::model::id::{AreaCode, ItemId, RequirementId};
@@ -12,13 +13,14 @@ use crate::model::kinds::{
     Anchor, Assumption, Core, Decision, Dimension, Group, Need, NonGoal, Question, Report,
     Requirement, Spike,
 };
-use crate::model::kinds::{Answer, EnforcerAnchor};
+use crate::model::kinds::{Answer, EnforcerAnchor, Options};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::Citations;
 use crate::model::point::{Deferral, Point};
 use crate::model::setup::Condition;
 use crate::model::spec::{AreaEntry, Fate};
 use crate::model::{ItemKind, ItemRef, Spec};
+use crate::review::context::seen;
 
 /// The note at the top of every view.
 pub const NOTE: &str = "<!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->";
@@ -205,6 +207,16 @@ impl<'a> Page<'a> {
     fn core_facts(&mut self, core: &Core) {
         let status = self.status(&core.status);
         self.line(format!("- **Status:** {status}"));
+        let seen = seen(core);
+        let since = if seen.changed_since {
+            "; an agent changed it alone since"
+        } else {
+            ""
+        };
+        match seen.last {
+            Some(d) => self.line(format!("- **Last seen by a human:** {d}{since}")),
+            None => self.line("- **Last seen by a human:** never"),
+        }
         for d in &core.deferrals {
             let d = deferral(self, d);
             self.line(format!("- **Deferred:** {d}"));
@@ -220,14 +232,87 @@ impl<'a> Page<'a> {
         }
     }
 
-    fn rationale(&mut self, core: &Core) {
-        if core.rationale.is_empty() {
+    /// Every level of an item's context, shallowest first, and the items it refers to.
+    fn context(&mut self, core: &Core) {
+        let c = &core.context;
+        for (level, text) in c.levels(ContextLevel::Record) {
+            self.blank();
+            self.line(format!("**{}.**", text::capitalized(level.as_str())));
+            self.blank();
+            for l in text::block(text, "") {
+                self.line(l);
+            }
+        }
+        if !c.refs.is_empty() {
+            self.gap();
+            let refs = self.ids(c.refs.iter().map(|r| r.item.clone()));
+            self.line(format!("- **Refers to:** {refs}"));
+            for r in c.refs.iter().filter(|r| r.quote.is_some()) {
+                let l = self.label(&r.item);
+                let q = r.quote.as_deref().unwrap_or_default();
+                self.line(format!("- **Quotes** {l}: \"{}\"", inline(q)));
+            }
+        }
+    }
+
+    /// A blank line, unless the page already ends with one.
+    fn gap(&mut self) {
+        if !self.out.ends_with("\n\n") {
+            self.blank();
+        }
+    }
+
+    /// The reviews a person gave an item.
+    fn reviews(&mut self, core: &Core) {
+        if !core.context.reviews.is_empty() {
+            self.gap();
+        }
+        for r in &core.context.reviews {
+            let note = if r.note.is_empty() {
+                String::new()
+            } else {
+                format!(": {}", inline(&r.note))
+            };
+            self.line(format!(
+                "- **Reviewed:** {} by {}, {}{note}",
+                r.date,
+                inline(&r.by),
+                r.outcome.as_str()
+            ));
+        }
+    }
+
+    /// A decision's or question's options, each with what it gains and costs and how it looks.
+    fn options(&mut self, question: &str, options: &Options) {
+        if !question.is_empty() {
+            self.blank();
+            self.line(format!("**Question.** {}", inline(question)));
+        }
+        if options.is_empty() {
             return;
         }
         self.blank();
-        for p in &core.rationale {
-            self.line(inline(p));
-            self.blank();
+        for (k, o) in options {
+            self.line(format!(
+                "- **Option** {}: {}",
+                code(&k.0),
+                inline(&o.summary)
+            ));
+            if !o.gain.is_empty() {
+                self.line(format!("  - **Gains:** {}", inline(&o.gain)));
+            }
+            if !o.cost.is_empty() {
+                self.line(format!("  - **Costs:** {}", inline(&o.cost)));
+            }
+            for shape in &o.shapes {
+                self.line(format!("  - **Shape** ({}):", shape.level));
+                self.blank();
+                let fenced = format!("```{}\n{}\n```", shape.lang, shape.text.trim_end());
+                for l in text::block(&fenced, "    ") {
+                    self.line(l);
+                }
+                self.blank();
+            }
         }
     }
 
@@ -634,7 +719,8 @@ fn group(p: &mut Page<'_>, id: &ItemId, g: &Group, rev: &Reverse) {
     if let Some(needs) = rev.linked_from.get(id) {
         p.line(format!("- **Needs:** {}", p.ids(needs.iter().cloned())));
     }
-    p.rationale(&g.core);
+    p.context(&g.core);
+    p.reviews(&g.core);
     p.blank();
 }
 
@@ -648,7 +734,8 @@ fn need(p: &mut Page<'_>, id: &ItemId, n: &Need, rev: &Reverse) {
         p.line(format!("- **Serves:** {l} ({g})"));
     }
     p.refined(id, rev);
-    p.rationale(&n.core);
+    p.context(&n.core);
+    p.reviews(&n.core);
     p.blank();
 }
 
@@ -657,7 +744,8 @@ fn non_goal(p: &mut Page<'_>, id: &ItemId, n: &NonGoal, rev: &Reverse) {
     p.quote(&n.statement);
     p.core_facts(&n.core);
     p.refined(id, rev);
-    p.rationale(&n.core);
+    p.context(&n.core);
+    p.reviews(&n.core);
     p.blank();
 }
 
@@ -673,7 +761,8 @@ fn dimension(p: &mut Page<'_>, id: &ItemId, d: &Dimension) {
             degrees.join("; ")
         ));
     }
-    p.rationale(&d.core);
+    p.context(&d.core);
+    p.reviews(&d.core);
     p.blank();
 }
 
@@ -686,7 +775,8 @@ fn report(p: &mut Page<'_>, id: &ItemId, r: &Report, dir: &str) {
     let g = grade(p, &r.grade);
     p.line(format!("- **Grade:** {g}"));
     p.line(format!("- **Content reviewed at:** `{}`", r.content));
-    p.rationale(&r.core);
+    p.context(&r.core);
+    p.reviews(&r.core);
     p.blank();
 }
 
@@ -874,33 +964,47 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Reverse) {
         "- **Code mode:** {}",
         inline(&r.code_mode.to_string())
     ));
-    p.rationale(&r.core);
+    p.context(&r.core);
+    p.reviews(&r.core);
     p.blank();
 }
 
+/// A decision. While no human has seen it, its context, question and options come first and its
+/// choice, reasons and reviews are folded after them, so a reader weighs the options before the
+/// answer.
 fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     p.item_heading("###", id, &d.core);
-    p.quote(&d.ruling);
-    p.core_facts(&d.core);
-    p.line(format!(
-        "- **Chosen:** {}: {} Because: {}",
-        code(&d.chosen.key.0),
-        inline(&d.chosen.summary),
-        inline(&d.chosen.because)
-    ));
-    for (k, r) in &d.rejected {
-        p.line(format!(
-            "- **Rejected:** {}: {} Because: {}",
-            code(&k.0),
-            inline(&r.summary),
-            inline(&r.because)
-        ));
+    let unseen = seen(&d.core).last.is_none();
+    if !unseen {
+        p.quote(&d.ruling);
     }
+    p.core_facts(&d.core);
     p.line(format!("- **Lock-in:** {}", text::lock_in(d.lock_in)));
     p.citations("Grounds", &d.grounds);
     if let Some(q) = &d.answers {
         let l = p.label(&ItemId::Question(q.clone()));
         p.line(format!("- **Answers:** {l}"));
+    }
+    p.context(&d.core);
+    p.options(&d.question, &d.options);
+    p.blank();
+    if unseen {
+        p.line("<details><summary>The choice, which no human has seen yet</summary>");
+        p.blank();
+        p.quote(&d.ruling);
+    }
+    let because = if d.chosen.because.is_empty() {
+        String::new()
+    } else {
+        format!(" Because: {}", inline(&d.chosen.because))
+    };
+    p.line(format!("- **Chosen:** {}.{because}", code(&d.chosen.key.0)));
+    for (k, r) in &d.rejected {
+        p.line(format!(
+            "- **Rejected:** {}. Because: {}",
+            code(&k.0),
+            inline(r)
+        ));
     }
     if let Some(ob) = &d.on_behalf {
         p.line(format!(
@@ -910,14 +1014,11 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
             inline(&ob.why)
         ));
     }
-    if !d.context.is_empty() {
+    p.reviews(&d.core);
+    if unseen {
         p.blank();
-        for c in &d.context {
-            p.line(inline(c));
-            p.blank();
-        }
+        p.line("</details>");
     }
-    p.rationale(&d.core);
     p.blank();
 }
 
@@ -925,13 +1026,9 @@ fn question(p: &mut Page<'_>, id: &ItemId, q: &Question) {
     p.item_heading("###", id, &q.core);
     p.quote(&q.question);
     p.core_facts(&q.core);
-    for (k, o) in &q.options {
-        p.line(format!(
-            "- **Option** {}: {}",
-            code(&k.0),
-            inline(&o.summary)
-        ));
-    }
+    p.context(&q.core);
+    p.options("", &q.options);
+    p.blank();
     match &q.answer {
         Some(Answer::Decision(d)) => {
             let l = p.label(&ItemId::Decision(d.clone()));
@@ -940,7 +1037,7 @@ fn question(p: &mut Page<'_>, id: &ItemId, q: &Question) {
         Some(Answer::Text(t)) => p.line(format!("- **Answer:** {}", inline(t))),
         None => p.line("- **Answer:** open"),
     }
-    p.rationale(&q.core);
+    p.reviews(&q.core);
     p.blank();
 }
 
@@ -955,7 +1052,8 @@ fn assumption(p: &mut Page<'_>, id: &ItemId, a: &Assumption, rev: &Reverse) {
     if let Some(citers) = rev.linked_from.get(id) {
         p.line(format!("- **Cited by:** {}", p.ids(citers.iter().cloned())));
     }
-    p.rationale(&a.core);
+    p.context(&a.core);
+    p.reviews(&a.core);
     p.blank();
 }
 
@@ -969,7 +1067,8 @@ fn spike(p: &mut Page<'_>, id: &ItemId, s: &Spike) {
         let l = p.label(&ItemId::Report(r.clone()));
         p.line(format!("- **Report:** {l}"));
     }
-    p.rationale(&s.core);
+    p.context(&s.core);
+    p.reviews(&s.core);
     p.blank();
 }
 

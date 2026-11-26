@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batches 4 to 6 (F40)."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "few": {
+      "summary": "Only some kinds can be deferred."
+    },
+    "most": {
+      "summary": "Defer most things, never without a way back."
+    }
+  },
   "ruling": "Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event.",
   "chosen": {
     "key": "most",
-    "summary": "Defer most things, never without a way back.",
     "because": "Not all work can be done at once, and nothing deferred is to be forgotten."
   },
   "rejected": {
-    "few": {
-      "summary": "Only some kinds can be deferred.",
-      "because": "The work that gets deferred is of every kind, from parts of a model to design decisions."
-    }
+    "few": "The work that gets deferred is of every kind, from parts of a model to design decisions."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -80,8 +87,5 @@
       "deferral": "cc0435d8e814",
       "event": "aed024976234"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batches 4 to 6 (F40)."
-  ]
+  }
 }

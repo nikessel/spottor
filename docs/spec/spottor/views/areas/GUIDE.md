@@ -23,6 +23,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print each guide without a repository.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,7 +39,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print a guide for each kind of item.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -53,7 +55,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print the method guide.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -68,7 +71,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL end the help of each command that writes with the rules for what it writes.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -83,6 +87,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 > spottor SHALL print in the method guide the way to disagree that the configuration sets.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 linked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -97,107 +102,166 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 > spottor SHALL print a guide on writing context.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) A guide on writing context
 - **Terms:** `context`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `guides/context.md`, `src/guide/mod.rs::Topic`
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_on_writing_context`
+- **Code mode:** autonomous
 
 ## Decisions
 
 ### <a id="guide-d001"></a>GUIDE-D001 The guides are governed content
 
-> The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `files`: Markdown files built in and anchored. Because: spottor then governs its own documents as it governs those of a user.
-- **Rejected:** `strings`: Strings in the code. Because: They could not be anchored by section.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GUID-01.
 
+- **Option** `files`: Markdown files built in and anchored.
+- **Option** `strings`: Strings in the code.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.
+
+- **Chosen:** `files`. Because: spottor then governs its own documents as it governs those of a user.
+- **Rejected:** `strings`. Because: They could not be anchored by section.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="guide-d002"></a>GUIDE-D002 The method guide
 
-> The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `principles`: Principles. Because: A list of cases misses the next case.
-- **Rejected:** `cases`: A list of cases. Because: It misses the next case.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F9, F15, F16, F25, F30, F32. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-02.
 
+- **Option** `cases`: A list of cases.
+- **Option** `principles`: Principles.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The method guide gives principles, not lists of cases, and holds the rules of how an agent and a human work together.
+
+- **Chosen:** `principles`. Because: A list of cases misses the next case.
+- **Rejected:** `cases`. Because: It misses the next case.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="guide-d003"></a>GUIDE-D003 A guide for each kind
 
-> Each kind has a guide that says what it is and the rules for writing one, read before writing one.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `per-kind`: A guide for each kind. Because: An agent then writes each item right the first time.
-- **Rejected:** `one`: One guide for every kind. Because: It is long, and most of it is about other kinds.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `kind`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-03.
 
+- **Option** `one`: One guide for every kind.
+- **Option** `per-kind`: A guide for each kind.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> Each kind has a guide that says what it is and the rules for writing one, read before writing one.
+
+- **Chosen:** `per-kind`. Because: An agent then writes each item right the first time.
+- **Rejected:** `one`. Because: It is long, and most of it is about other kinds.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="guide-d004"></a>GUIDE-D004 When spottor pays off
 
-> The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `readme`: A section of the readme. Because: A user deciding to adopt it needs to know.
-- **Rejected:** `none`: Say nothing. Because: A user would learn it late.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`
-- **Taken on behalf of:** nikessel (very_high/very_likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F30. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-GUID-04.
 
+- **Option** `none`: Say nothing.
+- **Option** `readme`: A section of the readme.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The readme says when spottor pays off, and on a demo the agent says once that it may not, then does what the user asks.
+
+- **Chosen:** `readme`. Because: A user deciding to adopt it needs to know.
+- **Rejected:** `none`. Because: A user would learn it late.
+- **Taken on behalf of:** nikessel (very_high/very_likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="guide-d005"></a>GUIDE-D005 How much to ask at once is guidance
 
-> How many questions to ask at once is guidance with things to weigh, which the human overrides.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `guidance`: Guidance only. Because: It depends on the person and the day.
-- **Rejected:** `setting`: A setting. Because: No one number fits a person on each day.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05.
 
+- **Option** `guidance`: Guidance only.
+- **Option** `setting`: A setting.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> How many questions to ask at once is guidance with things to weigh, which the human overrides.
+
+- **Chosen:** `guidance`. Because: It depends on the person and the day.
+- **Rejected:** `setting`. Because: No one number fits a person on each day.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="guide-d006"></a>GUIDE-D006 A guide on writing context
 
 > spottor prints a guide on writing context, and the method guide points to it.
 
 - **Status:** active since 2026-11-26
+- **Last seen by a human:** 2026-11-26
 - **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `guide`: A guide of its own. Because: The principles hold for every kind, so one guide says them once.
-- **Rejected:** `docs`: A document in the repository that spottor does not print. Because: An agent in another repository would not find it.
-- **Rejected:** `kinds`: A part of the guide of each kind. Because: The same principles would be repeated in every guide of a kind.
 - **Lock-in:** cheap
 - **Terms:** `context`, `spottor`
 
+**Overview.**
+
 It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording the reviews a person gives, and keeping context current. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26).
+
+- **Option** `docs`: A document in the repository that spottor does not print.
+- **Option** `guide`: A guide of its own.
+- **Option** `kinds`: A part of the guide of each kind.
+
+- **Chosen:** `guide`. Because: The principles hold for every kind, so one guide says them once.
+- **Rejected:** `docs`. Because: An agent in another repository would not find it.
+- **Rejected:** `kinds`. Because: The same principles would be repeated in every guide of a kind.

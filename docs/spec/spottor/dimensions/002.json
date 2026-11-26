@@ -5,11 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "As git does: a run that writes takes a lock file first, and when another run holds it, refuses at once and names the lock, without waiting. A lock left by a crashed run is reported with how to remove it, as git reports its index lock. A run that only reads takes no lock.",
-    "Corner cut: a run that only reads while another writes several files can see some new and some old, and its report can be wrong once. Running it again gives the right report; locking reads would slow every check to guard a rare case.",
-    "The bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
-  ],
+  "context": {
+    "overview": "As git does: a run that writes takes a lock file first, and when another run holds it, refuses at once and names the lock, without waiting. A lock left by a crashed run is reported with how to remove it, as git reports its index lock. A run that only reads takes no lock.\n\nCorner cut: a run that only reads while another writes several files can see some new and some old, and its report can be wrong once. Running it again gives the right report; locking reads would slow every check to guard a rare case.\n\nThe bar for each dimension is what git does, unless that is far out of scope. spottor is not a database and runs no service: a failed run is seen by the agent or the human, who runs it again. Where spottor does less than git, the rationale says so and why."
+  },
   "writes": [
     {
       "date": "2026-11-24",

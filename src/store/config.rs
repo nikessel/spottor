@@ -15,8 +15,9 @@ use crate::diag::{LevelError, Levels};
 pub const CONFIG_FILE: &str = "spottor.toml";
 
 /// The sections spottor knows; any other is an error, so a typo is not silently ignored.
-pub const SECTIONS: [&str; 9] = [
+pub const SECTIONS: [&str; 10] = [
     "spec", "lints", "output", "govern", "activity", "compare", "review", "parsers", "guide",
+    "context",
 ];
 
 /// Why the configuration cannot be used.
@@ -52,7 +53,7 @@ pub enum ConfigError {
     #[error("both spottor.toml and .config/spottor.toml exist at {}; keep one", .0.display())]
     TwoRootFiles(PathBuf),
     /// An unknown section.
-    #[error("{} has a section `[{section}]` spottor does not know (known: spec, lints, output, govern, activity, compare, review, parsers, guide)", path.display())]
+    #[error("{} has a section `[{section}]` spottor does not know (known: spec, lints, output, govern, activity, compare, review, parsers, guide, context)", path.display())]
     UnknownSection {
         /// The file.
         path: PathBuf,
@@ -119,6 +120,8 @@ pub struct Config {
     pub root: PathBuf,
     /// `[review]`.
     pub review: crate::review::config::ReviewSection,
+    /// `[context]`.
+    pub context: crate::model::context_config::ContextSection,
 }
 
 impl Config {
@@ -179,6 +182,7 @@ impl Config {
         config.review = config
             .section("review")?
             .unwrap_or_else(crate::review::config::ReviewSection::default);
+        config.context = config.section("context")?.unwrap_or_default();
         let lints: BTreeMap<String, String> =
             config.section("lints")?.unwrap_or_else(BTreeMap::new);
         config.lints = Levels::from_table(&lints)?;

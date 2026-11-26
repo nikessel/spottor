@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in batch 11. Draft SG-ACTV-02."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "none": {
+      "summary": "No timeout."
+    },
+    "timeout": {
+      "summary": "A timeout that may be turned off."
+    }
+  },
   "ruling": "A period ends after a timeout that the configuration sets, thirty minutes by default, and records how it ended.",
   "chosen": {
     "key": "timeout",
-    "summary": "A timeout that may be turned off.",
     "because": "People forget to toggle off."
   },
   "rejected": {
-    "none": {
-      "summary": "No timeout.",
-      "because": "A forgotten period would then run for days."
-    }
+    "none": "A forgotten period would then run for days."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -63,8 +70,5 @@
       "period": "ef9f32416f5b",
       "timeout": "e66ef4fca2ef"
     }
-  },
-  "context": [
-    "Ruled by nikessel in batch 11. Draft SG-ACTV-02."
-  ]
+  }
 }

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-10."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "due": {
+      "summary": "The item is due until someone acts."
+    },
+    "once": {
+      "summary": "Report it once."
+    }
+  },
   "ruling": "When a deferral reaches its point, its item is due until someone acts on it or defers it again.",
   "chosen": {
     "key": "due",
-    "summary": "The item is due until someone acts.",
     "because": "Due is how the spec already brings work back, and a report shown once is soon missed."
   },
   "rejected": {
-    "once": {
-      "summary": "Report it once.",
-      "because": "A missed report then loses the wait."
-    }
+    "once": "A missed report then loses the wait."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -61,9 +68,6 @@
       "due": "94e0121abe21"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-10."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

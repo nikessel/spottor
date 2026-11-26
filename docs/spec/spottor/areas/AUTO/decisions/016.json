@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "nikessel, round 1: writing context defaults to autonomous even where writing the items does not. A write of context records its own act, `context`, so it does not count as a change to the content of the item. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "fixed": {
+      "summary": "Always autonomous, with no setting."
+    },
+    "kind": {
+      "summary": "Context follows the mode of the kind of its item."
+    },
+    "own": {
+      "summary": "An entry of its own in the setup."
+    }
+  },
   "ruling": "The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous.",
   "chosen": {
     "key": "own",
-    "summary": "An entry of its own in the setup.",
     "because": "Context explains an item rather than deciding it, so the agent can write it in full where the item itself waits for the human."
   },
   "rejected": {
-    "fixed": {
-      "summary": "Always autonomous, with no setting.",
-      "because": "A project that wants the human to write the context could not say so."
-    },
-    "kind": {
-      "summary": "Context follows the mode of the kind of its item.",
-      "because": "Where the human decides each item, the agent could not write the account of it alone."
-    }
+    "fixed": "A project that wants the human to write the context could not say so.",
+    "kind": "Where the human decides each item, the agent could not write the account of it alone."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -61,8 +68,5 @@
       "kind": "7df5cf60a4d5",
       "setup": "33f039f29daf"
     }
-  },
-  "context": [
-    "nikessel, round 1: writing context defaults to autonomous even where writing the items does not. A write of context records its own act, `context`, so it does not count as a change to the content of the item. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

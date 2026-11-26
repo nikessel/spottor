@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Session 8, batch 1, question 6. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AREA-02."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "area": {
+      "summary": "An area of its own."
+    },
+    "model": {
+      "summary": "All of it in the item model."
+    }
+  },
   "ruling": "Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.",
   "chosen": {
     "key": "area",
-    "summary": "An area of its own.",
     "because": "It is one subject with its own words, and a user with no agent can turn it off as a whole."
   },
   "rejected": {
-    "model": {
-      "summary": "All of it in the item model.",
-      "because": "Every area would cite the item model for it."
-    }
+    "model": "Every area would cite the item model for it."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "mode": "fbf90a8b4ad7"
     }
   },
-  "context": [
-    "Session 8, batch 1, question 6. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AREA-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

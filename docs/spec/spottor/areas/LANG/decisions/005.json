@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "The agent is least sure of this one among the language items. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-LANG-05."
+  },
   "allow": {
     "R003": "The agent took it for nikessel with low confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
   },
@@ -36,17 +39,21 @@
       }
     }
   ],
+  "options": {
+    "group": {
+      "summary": "Write a need with its user group as the subject."
+    },
+    "keep": {
+      "summary": "Keep the shape of a requirement for needs."
+    }
+  },
   "ruling": "Needs keep the shape of a requirement, with the product as the subject that lets a user act.",
   "chosen": {
     "key": "keep",
-    "summary": "Keep the shape of a requirement for needs.",
     "because": "No ruling asked for a change, and a new shape rewrites the thirty needs."
   },
   "rejected": {
-    "group": {
-      "summary": "Write a need with its user group as the subject.",
-      "because": "It rewrites each need, which nikessel has not asked for."
-    }
+    "group": "It rewrites each need, which nikessel has not asked for."
   },
   "lock_in": "costly",
   "grounds": {
@@ -59,9 +66,6 @@
       }
     }
   },
-  "context": [
-    "The agent is least sure of this one among the language items. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-LANG-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

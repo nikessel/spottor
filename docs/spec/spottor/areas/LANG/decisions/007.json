@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-07."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "checked": {
+      "summary": "Limits on length, modal words and vague words."
+    },
+    "loose": {
+      "summary": "No limits."
+    }
+  },
   "ruling": "A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning.",
   "chosen": {
     "key": "checked",
-    "summary": "Limits on length, modal words and vague words.",
     "because": "Each makes a statement harder to read one way."
   },
   "rejected": {
-    "loose": {
-      "summary": "No limits.",
-      "because": "Long statements in the old spec held two claims."
-    }
+    "loose": "Long statements in the old spec held two claims."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "statement": "c52391ab87fb"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-07."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

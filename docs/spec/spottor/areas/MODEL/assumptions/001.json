@@ -5,9 +5,9 @@
       "since": "2026-11-25"
     }
   },
-  "rationale": [
-    "spottor has no code and no release yet. Its author uses it for its own spec and for personal tools."
-  ],
+  "context": {
+    "overview": "spottor has no code and no release yet. Its author uses it for its own spec and for personal tools."
+  },
   "writes": [
     {
       "date": "2026-11-25",

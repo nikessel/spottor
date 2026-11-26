@@ -1,7 +1,7 @@
 {
   "title": "Every level in the views",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
@@ -11,6 +11,36 @@
       "act": "created",
       "mode": {
         "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
       },
       "author": {
         "agent": {
@@ -38,6 +68,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/view/pages.rs::<Page<'a>>::context",
+        "hash": "2a5f4dc676c89897c7255584ebbd5df0ae3c1196"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/context.rs::the_views_print_every_level_of_a_context",
+        "hash": "0bf4fcdbb1b6a3885c6e238ac0c1fa3dbb881099"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "VIEW-D008": {
@@ -50,7 +95,5 @@
       "view": "b7ff42c75f24"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

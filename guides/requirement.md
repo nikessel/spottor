@@ -22,4 +22,4 @@ enforced, and is anchored to the content that implements and enforces it.
   inspection. A weaker class says why a stronger one cannot.
 - Set risk relative to the area, and lock-in by how hard it is to undo: `cheap`, `costly` or
   `one_way`.
-- Say how, not why: the why belongs in its parent need or in the rationale.
+- Say how, not why: the why belongs in its parent need or in its context.

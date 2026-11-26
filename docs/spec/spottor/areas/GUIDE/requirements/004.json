@@ -70,6 +70,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the help of each command that writes with the rules for what it writes.",
@@ -96,7 +111,7 @@
       },
       {
         "selector": "src/guide/help.rs::help_of",
-        "hash": "a7bd1d492457901f1816ad03a7e231824dd4870f"
+        "hash": "88acba0e452506df300101f4159341edd026ac96"
       }
     ],
     "enforcer": [

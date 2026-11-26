@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 1, round 3. Fixing the cascade of compiler errors is cheap when an agent does it. It would strain at around thirty kinds, not at twelve. Whether the shared fields are grouped inside each type is a question for the code."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "one-record": {
+      "summary": "One record shared by every kind, with optional fields."
+    },
+    "own-type": {
+      "summary": "A type for each kind and each link."
+    }
+  },
   "ruling": "Each kind of item, and each kind of link, has its own type in the code.",
   "chosen": {
     "key": "own-type",
-    "summary": "A type for each kind and each link.",
     "because": "The type then holds which kind needs which field, so the code has no way to build a wrong state."
   },
   "rejected": {
-    "one-record": {
-      "summary": "One record shared by every kind, with optional fields.",
-      "because": "A field left out on purpose and a field missing then look the same, and checks at run time do what the compiler does now."
-    }
+    "one-record": "A field left out on purpose and a field missing then look the same, and checks at run time do what the compiler does now."
   },
   "lock_in": "costly",
   "grounds": {
@@ -78,8 +85,5 @@
       "code": "f61ccb9bc58e",
       "kind": "7df5cf60a4d5"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, round 3. Fixing the cascade of compiler errors is cheap when an agent does it. It would strain at around thirty kinds, not at twelve. Whether the shared fields are grouped inside each type is a question for the code."
-  ]
+  }
 }

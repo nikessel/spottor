@@ -90,6 +90,7 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
             default: default.clone(),
             ceiling,
             kinds: BTreeMap::new(),
+            context: Default::default(),
         },
         risk_binding: BTreeMap::new(),
         criticality: None,

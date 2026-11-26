@@ -70,6 +70,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each write to the strictest ceiling that reaches it.",
@@ -92,7 +107,7 @@
     "implementation": [
       {
         "selector": "src/auto/ceiling.rs::limits",
-        "hash": "9619a5381a9300073df71fd6a28fd39bb73c9d0d"
+        "hash": "0f48bf7d4257a85bf9c0244581df51782c8b8879"
       }
     ],
     "enforcer": [
@@ -104,7 +119,7 @@
       {
         "class": "test",
         "selector": "src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold",
-        "hash": "94fff51a288fbeb5d8c95e4bde3dddc163f8224a"
+        "hash": "62b998ae74d17be80f66e28b3915896772db0ced"
       }
     ]
   },

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-03."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "one": {
+      "summary": "One command with every flag."
+    },
+    "per-kind": {
+      "summary": "A subcommand for each kind."
+    }
+  },
   "ruling": "Each kind has its own subcommand of new, with only the flags that kind has.",
   "chosen": {
     "key": "per-kind",
-    "summary": "A subcommand for each kind.",
     "because": "A flag the kind lacks is then refused before the command runs."
   },
   "rejected": {
-    "one": {
-      "summary": "One command with every flag.",
-      "because": "The old edit command refused flags at run time."
-    }
+    "one": "The old edit command refused flags at run time."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -80,9 +87,6 @@
       "kind": "7df5cf60a4d5"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

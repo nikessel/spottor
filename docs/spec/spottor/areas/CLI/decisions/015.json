@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "last": {
+      "summary": "Move the spec at the end."
+    },
+    "self-first": {
+      "summary": "Its own spec first."
+    }
+  },
   "ruling": "The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.",
   "chosen": {
     "key": "self-first",
-    "summary": "Its own spec first.",
     "because": "The work then moves to spottor soon, and its faults show early."
   },
   "rejected": {
-    "last": {
-      "summary": "Move the spec at the end.",
-      "because": "Faults would show late."
-    }
+    "last": "Faults would show late."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "toulmin": "e88df6541ffc"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

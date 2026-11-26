@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use jiff::civil::Date;
 use spottor::diag::{Ctx, Diagnostic, Registry};
 use spottor::model::Spec;
+use spottor::model::context::ChoiceOption;
 use spottor::model::grade::Grade;
 use spottor::model::history::{Mode, Order, Rung};
 use spottor::model::id::{
@@ -15,8 +16,8 @@ use spottor::model::id::{
     SpecId,
 };
 use spottor::model::kinds::{
-    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Question, Rejected,
-    Requirement, Risk,
+    Chosen, Core, Decision, Enforcer, Group, Item, LockIn, Need, OptionKey, Question, Requirement,
+    Risk,
 };
 use spottor::model::link::{
     Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin,
@@ -27,6 +28,22 @@ use spottor::model::setup::{
 use spottor::model::spec::AreaEntry;
 use spottor::store::load::{Loaded, Outcome, load};
 use spottor::store::{Config, Repo, render};
+
+/// A proposed item's core, with the summary of context `check` asks for.
+pub fn core(title: String) -> Core {
+    let mut c = Core::proposed(title, today());
+    c.context.summary = "The fixture holds it so a test can.".into();
+    c
+}
+
+/// An option argued as `check` asks: what it is, gains and costs.
+pub fn option(summary: &str) -> ChoiceOption {
+    ChoiceOption {
+        gain: "It gains.".into(),
+        cost: "It costs.".into(),
+        ..ChoiceOption::summary(summary)
+    }
+}
 
 /// The date every fixture uses.
 pub fn today() -> Date {
@@ -65,6 +82,7 @@ pub fn spec_file() -> SpecFile {
             default: Mode::Options(Order::HumanFirst),
             ceiling: Rung::Autonomous,
             kinds: BTreeMap::new(),
+            context: Default::default(),
         },
         risk_binding: BTreeMap::new(),
         criticality: None,
@@ -122,7 +140,7 @@ impl Fixture {
         self.spec.groups.insert(
             id,
             Group {
-                core: Core::proposed(format!("group {i}"), today()),
+                core: core(format!("group {i}")),
                 description: "Users.".into(),
             },
         );
@@ -148,7 +166,7 @@ impl Fixture {
         self.spec.needs.insert(
             id,
             Need {
-                core: Core::proposed(format!("need {i}"), today()),
+                core: core(format!("need {i}")),
                 statement: "fixture SHALL do it.".into(),
                 serves,
                 terms: BTreeMap::new(),
@@ -187,7 +205,7 @@ impl Fixture {
             })
             .collect();
         let req = Requirement {
-            core: Core::proposed(format!("requirement {i}"), today()),
+            core: core(format!("requirement {i}")),
             statement: "fixture SHALL do it.".into(),
             parents: Parents { first, later },
             risk: Risk::Low,
@@ -204,23 +222,20 @@ impl Fixture {
     pub fn decision(&mut self, area: &str, i: u32) -> DecisionId {
         let id = AreaId::new(code(area), n(i));
         let d = Decision {
-            core: Core::proposed(format!("decision {i}"), today()),
+            core: core(format!("decision {i}")),
+            question: "Do we do it?".into(),
+            options: BTreeMap::from([
+                (OptionKey("so".into()), option("So.")),
+                (OptionKey("otherwise".into()), option("Otherwise.")),
+            ]),
             ruling: "We do it so.".into(),
             chosen: Chosen {
                 key: OptionKey("so".into()),
-                summary: "So.".into(),
                 because: "It does.".into(),
             },
-            rejected: BTreeMap::from([(
-                OptionKey("otherwise".into()),
-                Rejected {
-                    summary: "Otherwise.".into(),
-                    because: "It does not.".into(),
-                },
-            )]),
+            rejected: BTreeMap::from([(OptionKey("otherwise".into()), "It does not.".into())]),
             lock_in: LockIn::Cheap,
             grounds: Citations::default(),
-            context: Vec::new(),
             answers: None,
             on_behalf: None,
         };
@@ -231,9 +246,12 @@ impl Fixture {
     pub fn question(&mut self, area: &str, i: u32) -> QuestionId {
         let id = AreaId::new(code(area), n(i));
         let q = Question {
-            core: Core::proposed(format!("question {i}"), today()),
+            core: core(format!("question {i}")),
             question: "Which way?".into(),
-            options: BTreeMap::new(),
+            options: BTreeMap::from([
+                (OptionKey("this".into()), option("This way.")),
+                (OptionKey("that".into()), option("That way.")),
+            ]),
             answer: None,
         };
         self.spec.questions.insert(id.clone(), q);

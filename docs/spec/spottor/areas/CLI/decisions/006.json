@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F42. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-04."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "fixed": {
+      "summary": "Fixed levels."
+    },
+    "levels": {
+      "summary": "Levels in the configuration."
+    }
+  },
   "ruling": "Each diagnostic has a code, a name and a default level, and the configuration sets the level by code, name or group.",
   "chosen": {
     "key": "levels",
-    "summary": "Levels in the configuration.",
     "because": "A project then sets how strict it is, as with cargo."
   },
   "rejected": {
-    "fixed": {
-      "summary": "Fixed levels.",
-      "because": "One level is unable to fit every project."
-    }
+    "fixed": "One level is unable to fit every project."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "diagnostic": "238b7188ef61"
     }
   },
-  "context": [
-    "F42. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-04."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

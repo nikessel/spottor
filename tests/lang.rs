@@ -294,10 +294,21 @@ fn a_term_only_another_area_defines_is_an_error() {
 fn a_normative_keyword_in_prose_is_a_warning() {
     let (mut f, need) = base();
     let r = requirement(&mut f, need, "fixture SHALL do it.");
-    f.spec.requirements.get_mut(&r).unwrap().core.rationale =
-        vec!["It MUST be so, and nothing else is checked here: zork.".into()];
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = "It MUST be so, and nothing else is checked here: zork.".into();
     assert_eq!(lang_codes(&f), vec![Code::NormativeInProse]);
-    f.spec.requirements.get_mut(&r).unwrap().core.rationale = vec!["It must be so.".into()];
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = "It must be so.".into();
     assert_eq!(lang_codes(&f), vec![]);
 }
 
@@ -373,7 +384,13 @@ fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
         .insert(TermName("book".into()), noun("books", "Where it is."));
     let r = requirement(&mut f, need, "fixture SHALL do the ledgers.");
     spottor::lang::record_terms(&mut f.spec, &ItemId::Requirement(r.clone()));
-    f.spec.requirements.get_mut(&r).unwrap().core.rationale = vec!["The ledger is it.".into()];
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = "The ledger is it.".into();
     assert_eq!(lang_codes(&f), vec![]);
     f.spec
         .dictionary
@@ -492,6 +509,8 @@ fn repo() -> tempfile::TempDir {
         &[
             "new",
             "group",
+            "--context",
+            "It is here for the test.",
             "--title",
             "Author",
             "--description",
@@ -503,6 +522,8 @@ fn repo() -> tempfile::TempDir {
         &[
             "new",
             "need",
+            "--context",
+            "It is here for the test.",
             "--title",
             "N",
             "--statement",
@@ -520,6 +541,8 @@ fn new_requirement(dir: &Path, statement: &str) -> Output {
         &[
             "new",
             "requirement",
+            "--context",
+            "It is here for the test.",
             "--area",
             "CORE",
             "--title",

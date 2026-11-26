@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25, with the spike of the parser protocol. Draft SG-RUST-03."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "bytes": {
+      "summary": "Any change to the bytes."
+    },
+    "tokens": {
+      "summary": "The tokens, without what rustfmt changes."
+    }
+  },
   "ruling": "A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift.",
   "chosen": {
     "key": "tokens",
-    "summary": "The tokens, without what rustfmt changes.",
     "because": "Drift then means that the code does something else."
   },
   "rejected": {
-    "bytes": {
-      "summary": "Any change to the bytes.",
-      "because": "A formatter run would then drift every anchor."
-    }
+    "bytes": "A formatter run would then drift every anchor."
   },
   "lock_in": "costly",
   "grounds": {
@@ -84,8 +91,5 @@
       "drift": "26a260be7b4d",
       "lint level": "66df0f49ab25"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25, with the spike of the parser protocol. Draft SG-RUST-03."
-  ]
+  }
 }

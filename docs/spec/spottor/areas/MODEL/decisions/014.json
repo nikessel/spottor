@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 7."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "ungraded": {
+      "summary": "A state of not graded yet."
+    },
+    "very-low": {
+      "summary": "Very low confidence, not a missing grade."
+    }
+  },
   "ruling": "A graded kind is always graded, and knowing nothing is very low confidence.",
   "chosen": {
     "key": "very-low",
-    "summary": "Very low confidence, not a missing grade.",
     "because": "Very low confidence is an honest grade, and a missing one says nothing."
   },
   "rejected": {
-    "ungraded": {
-      "summary": "A state of not graded yet.",
-      "because": "It leaves a claim that the spec rests on with no grade at all."
-    }
+    "ungraded": "It leaves a claim that the spec rests on with no grade at all."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -78,8 +85,5 @@
       "confidence": "33341afa196b",
       "kind": "7df5cf60a4d5"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 7."
-  ]
+  }
 }

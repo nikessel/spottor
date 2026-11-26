@@ -14,7 +14,7 @@ use spottor::diag::{Code, Ctx, Diagnostic, Level, Registry, Subject};
 use spottor::model::dictionary::{Term, TermKind, TermStatus};
 use spottor::model::grade::Grade;
 use spottor::model::id::{AreaId, AssumptionId, DecisionId, ItemId, RequirementId};
-use spottor::model::kinds::{Assumption, Core, Verdict};
+use spottor::model::kinds::{Assumption, Verdict};
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
 use spottor::review::deferral::{Holder, deferred};
@@ -38,7 +38,7 @@ fn assumption(fx: &mut Fixture, i: u32, grade: &str) -> AssumptionId {
     fx.spec.assumptions.insert(
         id.clone(),
         Assumption {
-            core: Core::proposed(format!("assumption {i}"), today()),
+            core: fixtures::core(format!("assumption {i}")),
             statement: "Users run it daily.".into(),
             grade: grade.parse::<Grade>().unwrap(),
             signpost: "A user says otherwise.".into(),
@@ -1126,4 +1126,56 @@ fn a_write_that_makes_citers_due_is_not_refused_when_due_items_are_errors() {
         "{}",
         text(&o)
     );
+}
+
+#[test]
+fn a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes() {
+    use spottor::model::context::{ContextRef, as_of_now};
+    let (mut fx, ids) = base();
+    let req = ItemId::Requirement(ids.req.clone());
+    let dec = ItemId::Decision(ids.dec.clone());
+    fx.spec.requirements.get_mut(&ids.req).unwrap().anchors = serde_json::from_value(
+        serde_json::json!({"implementation": [{"selector": "src/a.rs", "hash": "0123456789ab"}]}),
+    )
+    .unwrap();
+    // Write the context against what the item, its code and the decision it refers to are now.
+    let write_context = |fx: &mut Fixture| {
+        let revision = fx.spec.item(&dec).unwrap().revision();
+        let as_of = as_of_now(fx.spec.item(&req).unwrap());
+        let c = &mut fx.spec.requirements.get_mut(&ids.req).unwrap().core.context;
+        c.refs = vec![ContextRef {
+            item: dec.clone(),
+            revision,
+            quote: None,
+        }];
+        c.as_of = Some(as_of);
+    };
+    let due = |fx: &Fixture| -> Vec<String> {
+        with(&check_on(fx, today()), Code::ContextDue)
+            .into_iter()
+            .filter(|d| d.subject == Subject::Item(req.clone()))
+            .map(|d| d.message.clone())
+            .collect()
+    };
+    write_context(&mut fx);
+    assert_eq!(due(&fx), Vec::<String>::new());
+
+    fx.spec.requirements.get_mut(&ids.req).unwrap().statement = "The tool SHALL do it twice.".into();
+    let found = due(&fx);
+    assert_eq!(found.len(), 1);
+    assert!(found[0].contains("rephrased"), "{found:?}");
+    write_context(&mut fx);
+    assert_eq!(due(&fx), Vec::<String>::new());
+
+    fx.spec.requirements.get_mut(&ids.req).unwrap().anchors.implementation[0].hash =
+        serde_json::from_value(serde_json::json!("ba9876543210")).unwrap();
+    let found = due(&fx);
+    assert!(found[0].contains("anchored code changed"), "{found:?}");
+    write_context(&mut fx);
+    assert_eq!(due(&fx), Vec::<String>::new());
+
+    fx.spec.decisions.get_mut(&ids.dec).unwrap().ruling = "Use TOML.".into();
+    let found = due(&fx);
+    assert!(found[0].contains(&format!("{dec} changed")), "{found:?}");
+    assert_eq!(Code::ContextDue.default_level(), Level::Warn);
 }

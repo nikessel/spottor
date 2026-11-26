@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Raised as F48. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-03."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "never": {
+      "summary": "Built-in terms are fixed."
+    },
+    "override": {
+      "summary": "A recorded definition of its own."
+    }
+  },
   "ruling": "A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning.",
   "chosen": {
     "key": "override",
-    "summary": "A recorded definition of its own.",
     "because": "A spec that means another thing by a built-in word is otherwise misread."
   },
   "rejected": {
-    "never": {
-      "summary": "Built-in terms are fixed.",
-      "because": "The spec of spottor already needs another meaning of likelihood."
-    }
+    "never": "The spec of spottor already needs another meaning of likelihood."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "term": "0c8d54d63571"
     }
   },
-  "context": [
-    "Raised as F48. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-LANG-03."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

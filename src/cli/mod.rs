@@ -73,6 +73,10 @@ pub enum Command {
     Status(status::StatusArgs),
     /// Record that an item was checked again.
     Review(review::ReviewArgs),
+    /// Write the context of an item, or mark it current.
+    Context(context::ContextArgs),
+    /// Write the options of a decision or a question.
+    Options(options::OptionsArgs),
     /// Defer an act of an item or area to a point.
     Defer(defer::DeferArgs),
     /// Fire a named event.
@@ -172,6 +176,8 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Unlink(a) => link::run_unlink(&env, a),
         Command::Status(a) => status::run(&env, a),
         Command::Review(a) => review::run(&env, a),
+        Command::Context(a) => context::run(&env, a),
+        Command::Options(a) => options::run(&env, a),
         Command::Defer(a) => defer::run(&env, a),
         Command::Fire(a) => fire::run(&env, a),
         Command::Move(a) => move_item::run(&env, a),

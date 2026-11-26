@@ -104,6 +104,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide for each kind of item.",
@@ -126,11 +141,11 @@
     "implementation": [
       {
         "selector": "src/guide/mod.rs::<Topic>::text",
-        "hash": "70d62f590367c6e6c98507e06c05436807d00ee6"
+        "hash": "16a7c52c062081b0e6fd438f442123327a23883b"
       },
       {
         "selector": "guides/",
-        "hash": "2ca80af55623b0ae954ca0520425e4a7abf871b6"
+        "hash": "a9d95aee37b414c24d690a3aabc549c87197610d"
       }
     ],
     "enforcer": [

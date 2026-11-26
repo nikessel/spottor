@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-01."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "infer": {
+      "summary": "Take activity from messages."
+    },
+    "toggle": {
+      "summary": "A toggle that the human binds to a key."
+    }
+  },
   "ruling": "The human toggles whether the human is active, and the tool logs each period.",
   "chosen": {
     "key": "toggle",
-    "summary": "A toggle that the human binds to a key.",
     "because": "Reading leaves no trace that a tool can see."
   },
   "rejected": {
-    "infer": {
-      "summary": "Take activity from messages.",
-      "because": "A message is not a sign of activity."
-    }
+    "infer": "A message is not a sign of activity."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -63,8 +70,5 @@
       "period": "ef9f32416f5b",
       "tool": "4ae1e08bbe56"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25 (F46). Draft SG-ACTV-01."
-  ]
+  }
 }

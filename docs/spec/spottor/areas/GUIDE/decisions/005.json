@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "guidance": {
+      "summary": "Guidance only."
+    },
+    "setting": {
+      "summary": "A setting."
+    }
+  },
   "ruling": "How many questions to ask at once is guidance with things to weigh, which the human overrides.",
   "chosen": {
     "key": "guidance",
-    "summary": "Guidance only.",
     "because": "It depends on the person and the day."
   },
   "rejected": {
-    "setting": {
-      "summary": "A setting.",
-      "because": "No one number fits a person on each day."
-    }
+    "setting": "No one number fits a person on each day."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "F7. Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GUID-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

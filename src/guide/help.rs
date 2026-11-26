@@ -50,7 +50,7 @@ pub fn help_of(path: &[&str]) -> Help {
         [
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
             | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "checkin"
-            | "anchor" | "check"),
+            | "anchor" | "check" | "context" | "options"),
         ] => command_rules(name),
         // Each subcommand of `term` and `word` keeps the rules of its command.
         [name @ ("term" | "word"), _] => command_rules(name),

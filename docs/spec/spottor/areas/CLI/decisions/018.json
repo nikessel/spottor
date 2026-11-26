@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VERI."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "fixtures": {
+      "summary": "Fixtures, faults and the hashes of git."
+    },
+    "manual": {
+      "summary": "Manual checks."
+    }
+  },
   "ruling": "Each diagnostic has a fixture that triggers it, writes are tested by injected faults, and hashes are compared with those of git.",
   "chosen": {
     "key": "fixtures",
-    "summary": "Fixtures, faults and the hashes of git.",
     "because": "Each proves a claim that a reader of the code alone is unable to check."
   },
   "rejected": {
-    "manual": {
-      "summary": "Manual checks.",
-      "because": "They are not repeated."
-    }
+    "manual": "They are not repeated."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -60,9 +67,6 @@
       "git": "339d6d987d32"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VERI."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

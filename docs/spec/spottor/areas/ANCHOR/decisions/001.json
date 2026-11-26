@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel (F28). Draft SG-CONT-01."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "four": {
+      "summary": "Directories, files, ranges and named parts."
+    },
+    "symbols": {
+      "summary": "Named parts only."
+    }
+  },
   "ruling": "An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree.",
   "chosen": {
     "key": "four",
-    "summary": "Directories, files, ranges and named parts.",
     "because": "A report then names the anchor that changed."
   },
   "rejected": {
-    "symbols": {
-      "summary": "Named parts only.",
-      "because": "A document or a whole directory could then not be governed."
-    }
+    "symbols": "A document or a whole directory could then not be governed."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -83,8 +90,5 @@
     "terms": {
       "anchor": "b7ac93b5cfea"
     }
-  },
-  "context": [
-    "Ruled by nikessel (F28). Draft SG-CONT-01."
-  ]
+  }
 }

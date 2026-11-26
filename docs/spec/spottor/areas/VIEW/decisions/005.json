@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "deterministic": {
+      "summary": "Output that depends on nothing else."
+    },
+    "free": {
+      "summary": "Output in any order."
+    }
+  },
   "ruling": "The same spec and content give the same views and diagnostics, and the only outside input is the date.",
   "chosen": {
     "key": "deterministic",
-    "summary": "Output that depends on nothing else.",
     "because": "A committed view is then only changed by a change to the spec."
   },
   "rejected": {
-    "free": {
-      "summary": "Output in any order.",
-      "because": "Views would change with no change to the spec."
-    }
+    "free": "Views would change with no change to the spec."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -83,9 +90,6 @@
       "view": "b7ff42c75f24"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-VIEW-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

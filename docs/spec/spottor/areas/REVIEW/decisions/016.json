@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-11."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,21 +36,25 @@
       }
     }
   ],
+  "options": {
+    "hide": {
+      "summary": "Hide the item until it comes back."
+    },
+    "hold-back": {
+      "summary": "Hold back the warnings about the act that waits."
+    },
+    "nothing": {
+      "summary": "Keep every warning."
+    }
+  },
   "ruling": "While an act of an item is deferred, the warnings about that act are held back, and every other check holds.",
   "chosen": {
     "key": "hold-back",
-    "summary": "Hold back the warnings about the act that waits.",
     "because": "Each such warning says what the deferral already records."
   },
   "rejected": {
-    "hide": {
-      "summary": "Hide the item until it comes back.",
-      "because": "Work that is still wanted would then be out of sight."
-    },
-    "nothing": {
-      "summary": "Keep every warning.",
-      "because": "Warnings about planned work hide the ones that matter."
-    }
+    "hide": "Work that is still wanted would then be out of sight.",
+    "nothing": "Warnings about planned work hide the ones that matter."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -63,9 +70,6 @@
       "defer": "7533b6f3e388"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-11."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

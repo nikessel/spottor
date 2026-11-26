@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-06."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "always": {
+      "summary": "git always."
+    },
+    "history": {
+      "summary": "git only for history."
+    }
+  },
   "ruling": "The tool checks a spec with no git, and asks for git only for history.",
   "chosen": {
     "key": "history",
-    "summary": "git only for history.",
     "because": "A spec can then be checked anywhere."
   },
   "rejected": {
-    "always": {
-      "summary": "git always.",
-      "because": "A spec could not be checked in an archive."
-    }
+    "always": "A spec could not be checked in an archive."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -82,9 +89,6 @@
       "tool": "4ae1e08bbe56"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-06."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

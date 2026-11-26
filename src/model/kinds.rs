@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Value, json};
 
 use super::allow::Allows;
+use super::context::{ChoiceOption, Context};
 use super::grade::{Assessment, Grade};
 use super::history::{Mode, WriteRecord};
 use super::id::{GroupId, ItemId, QuestionId, ReportId};
@@ -17,16 +18,16 @@ use super::point::{Deferral, Point};
 use super::reviewlog::ReviewLog;
 use super::revision::Revision;
 
-/// The parts every kind holds: title, lifecycle, rationale, deferrals and the write history.
+/// The parts every kind holds: title, lifecycle, context, deferrals and the write history.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Core {
     /// A short title (not part of the revision).
     pub title: String,
     /// The lifecycle state.
     pub status: Lifecycle,
-    /// Why, in prose (not part of the revision).
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub rationale: Vec<String>,
+    /// What the item is and why, in levels of detail (not part of the revision).
+    #[serde(default, skip_serializing_if = "Context::is_empty")]
+    pub context: Context,
     /// Acts of this item put off to a point.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub deferrals: Vec<Deferral>,
@@ -47,7 +48,7 @@ impl Core {
         Core {
             title,
             status: Lifecycle::Proposed { since: today },
-            rationale: Vec::new(),
+            context: Context::default(),
             deferrals: Vec::new(),
             allow: Allows::default(),
             review: ReviewLog::default(),
@@ -589,23 +590,21 @@ impl Item for Requirement {
 #[serde(transparent)]
 pub struct OptionKey(pub String);
 
+impl fmt::Display for OptionKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// The options of a decision or a question, by key.
+pub type Options = BTreeMap<OptionKey, ChoiceOption>;
+
 /// The chosen option of a decision.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Chosen {
-    /// Its key.
+    /// Its key, among the options.
     pub key: OptionKey,
-    /// What it is.
-    pub summary: String,
     /// Why it was chosen.
-    pub because: String,
-}
-
-/// A rejected option of a decision.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Rejected {
-    /// What it is.
-    pub summary: String,
-    /// Why it was rejected.
     pub because: String,
 }
 
@@ -620,27 +619,31 @@ pub struct OnBehalf {
     pub why: String,
 }
 
-/// A decision.
+/// A decision. The question and the options are kept apart from the answer (the ruling, the
+/// choice and the reasons), so they can be read before it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Decision {
     /// Shared parts.
     #[serde(flatten)]
     pub core: Core,
+    /// The question it answers, in plain words.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub question: String,
+    /// The options weighed, by key.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub options: Options,
     /// The ruling, one sentence.
     pub ruling: String,
     /// The chosen option.
     pub chosen: Chosen,
-    /// The rejected options, each with why.
+    /// Why each other option was rejected, by key.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub rejected: BTreeMap<OptionKey, Rejected>,
+    pub rejected: BTreeMap<OptionKey, String>,
     /// How hard it is to undo.
     pub lock_in: LockIn,
     /// What it rests on.
     #[serde(default, skip_serializing_if = "Citations::is_empty")]
     pub grounds: Citations,
-    /// Context, in prose.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub context: Vec<String>,
     /// The question it answers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answers: Option<QuestionId>,
@@ -668,13 +671,6 @@ impl Item for Decision {
     }
 }
 
-/// An option of a question.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct QuestionOption {
-    /// What it is, with what it costs.
-    pub summary: String,
-}
-
 /// A question's answer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -695,7 +691,7 @@ pub struct Question {
     pub question: String,
     /// Its options.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub options: BTreeMap<OptionKey, QuestionOption>,
+    pub options: Options,
     /// The answer, once given.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer: Option<Answer>,

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-07."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "setting": {
+      "summary": "A setting and recorded check-ins."
+    },
+    "warning": {
+      "summary": "A warning when a check-in is due."
+    }
+  },
   "ruling": "Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes.",
   "chosen": {
     "key": "setting",
-    "summary": "A setting and recorded check-ins.",
     "because": "A check-in leaves a trail worth keeping, and the way of disagreeing is a way to work."
   },
   "rejected": {
-    "warning": {
-      "summary": "A warning when a check-in is due.",
-      "because": "A warning blocks a push under a strict gate."
-    }
+    "warning": "A warning blocks a push under a strict gate."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,9 +66,6 @@
       "check-in": "cd6e75d8716c"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-07."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

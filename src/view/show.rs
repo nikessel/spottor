@@ -1,12 +1,15 @@
 //! `show`: one item with its links both ways, its revision, its writes and what comes back when.
 
+use std::collections::BTreeMap;
+
 use jiff::civil::Date;
 use serde::Serialize;
 
 use super::text;
+use crate::model::context::{Context, ContextLevel};
 use crate::model::history::WriteRecord;
 use crate::model::id::ItemId;
-use crate::model::kinds::Answer;
+use crate::model::kinds::{Answer, Chosen, OptionKey, Options};
 use crate::model::point::{Event, Point};
 use crate::model::revision::Revision;
 use crate::model::spec::Fate;
@@ -175,6 +178,35 @@ pub struct Watch {
     pub when: When,
 }
 
+/// How much of an item `show` prints: its context up to a level, and a decision with or without
+/// its choice.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Depth {
+    /// The deepest level of context printed.
+    pub level: ContextLevel,
+    /// Leave out the choice of a decision: its ruling, the chosen option, the reasons and the
+    /// reviews.
+    pub blind: bool,
+}
+
+impl Default for Depth {
+    fn default() -> Depth {
+        Depth {
+            level: ContextLevel::Record,
+            blind: false,
+        }
+    }
+}
+
+/// The choice of a decision: the option taken and why each other one was not.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Choice {
+    /// The chosen option and why.
+    pub chosen: Chosen,
+    /// Why each other option was rejected.
+    pub rejected: BTreeMap<OptionKey, String>,
+}
+
 /// Everything `show` prints of one item.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Shown {
@@ -191,8 +223,27 @@ pub struct Shown {
     pub status: String,
     /// The revision now.
     pub revision: Revision,
-    /// The statement, ruling, question, aim, description or meaning.
+    /// The statement, ruling, question, aim, description or meaning; empty for a decision shown
+    /// blind.
     pub text: String,
+    /// When a human last saw it; `None` when no human has.
+    pub last_seen: Option<Date>,
+    /// Whether an agent changed it alone after a human last saw it.
+    pub changed_since: bool,
+    /// The context, up to the level asked for (without the reviews, when blind).
+    pub context: Context,
+    /// The question of a decision or question item.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub question: String,
+    /// Its options, with the shapes up to the level asked for.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub options: Options,
+    /// The choice of a decision, unless shown blind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub choice: Option<Choice>,
+    /// Whether the choice was left out.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub blind: bool,
     /// The links from it.
     pub links: Vec<LinkOut>,
     /// The links to it.
@@ -385,8 +436,61 @@ fn watches(spec: &Spec, item: ItemRef<'_>, today: Date) -> Vec<Watch> {
         .collect()
 }
 
-/// Gather what `show` prints of the item `id` names (following moves), as of `today`.
-pub fn show(spec: &Spec, id: &ItemId, today: Date) -> Result<Shown, ShowError> {
+/// The context to a level, without the reviews when blind.
+fn context_to(context: &Context, depth: Depth) -> Context {
+    let mut c = context.clone();
+    for level in ContextLevel::ALL.into_iter().filter(|l| *l > depth.level) {
+        c.level_mut(level).clear();
+    }
+    if depth.blind {
+        c.reviews.clear();
+    }
+    c
+}
+
+/// Options with the shapes up to a level.
+fn options_to(options: &Options, level: ContextLevel) -> Options {
+    let mut o = options.clone();
+    for option in o.values_mut() {
+        option.shapes.retain(|s| s.level <= level);
+    }
+    o
+}
+
+/// The item as stored, cut to the depth asked for.
+fn cut(
+    mut v: serde_json::Value,
+    context: &Context,
+    options: &Options,
+    blind: bool,
+) -> serde_json::Value {
+    let Some(map) = v.as_object_mut() else {
+        return v;
+    };
+    match serde_json::to_value(context) {
+        Ok(c) if !context.is_empty() => {
+            map.insert("context".into(), c);
+        }
+        _ => {
+            map.remove("context");
+        }
+    }
+    if map.contains_key("options")
+        && let Ok(o) = serde_json::to_value(options)
+    {
+        map.insert("options".into(), o);
+    }
+    if blind {
+        for key in ["ruling", "chosen", "rejected", "on_behalf"] {
+            map.remove(key);
+        }
+    }
+    v
+}
+
+/// Gather what `show` prints of the item `id` names (following moves), as of `today`, to the
+/// depth asked for.
+pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown, ShowError> {
     let (id, item, moved_from) = find(spec, id)?;
     let links = out_links(item)
         .into_iter()
@@ -411,23 +515,102 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date) -> Result<Shown, ShowError> {
         }
     }
     let core = item.core();
+    // Only a decision has a choice to leave out.
+    let blind = depth.blind && matches!(item, ItemRef::Decision(_));
+    let depth = Depth { blind, ..depth };
+    let (question, options, choice) = match item {
+        ItemRef::Decision(d) => (
+            d.question.clone(),
+            options_to(&d.options, depth.level),
+            (!blind).then(|| Choice {
+                chosen: d.chosen.clone(),
+                rejected: d.rejected.clone(),
+            }),
+        ),
+        ItemRef::Question(q) => (
+            q.question.clone(),
+            options_to(&q.options, depth.level),
+            None,
+        ),
+        _ => (String::new(), Options::new(), None),
+    };
+    let context = context_to(&core.context, depth);
+    let seen = crate::review::context::seen(core);
     Ok(Shown {
         kind: id.kind(),
         title: core.title.clone(),
         status: text::status(&core.status, &titled(spec)),
         revision: item.revision(),
-        text: body(item).to_owned(),
+        text: if blind {
+            String::new()
+        } else {
+            body(item).to_owned()
+        },
+        last_seen: seen.last,
+        changed_since: seen.changed_since,
+        item: cut(json(&id, item)?, &context, &options, blind),
+        context,
+        question,
+        options,
+        choice,
+        blind,
         links,
         linked_from,
         watches: watches(spec, item, today),
         writes: core.writes.clone(),
-        item: json(&id, item)?,
         id,
         moved_from,
     })
 }
 
+/// Print a text indented under its heading, line by line.
+fn under(line: &mut impl FnMut(String), heading: String, text: &str, indent: &str) {
+    line(heading);
+    for l in text.trim_end().lines() {
+        if l.is_empty() {
+            line(String::new());
+        } else {
+            line(format!("{indent}{l}"));
+        }
+    }
+}
+
 impl Shown {
+    /// The context, the question and the options, for a terminal.
+    fn context_text(&self, line: &mut impl FnMut(String)) {
+        for (level, t) in self.context.levels(ContextLevel::Record) {
+            under(line, format!("{}:", text::capitalized(level.as_str())), t, "  ");
+        }
+        if !self.context.refs.is_empty() {
+            let ids: Vec<String> = self.context.refs.iter().map(|r| r.item.to_string()).collect();
+            line(format!("Refers to: {}", ids.join(", ")));
+        }
+        for r in self.context.refs.iter() {
+            if let Some(q) = &r.quote {
+                line(format!("Quotes {}: \"{q}\"", r.item));
+            }
+        }
+        if !self.question.is_empty() {
+            line(format!("Question: {}", self.question));
+        }
+        if !self.options.is_empty() {
+            line("Options:".into());
+        }
+        for (k, o) in &self.options {
+            line(format!("  {k}: {}", o.summary));
+            if !o.gain.is_empty() {
+                line(format!("    gains: {}", o.gain));
+            }
+            if !o.cost.is_empty() {
+                line(format!("    costs: {}", o.cost));
+            }
+            for shape in &o.shapes {
+                let heading = format!("    shape ({}, {}):", shape.level, shape.lang);
+                under(line, heading, &shape.text, "      ");
+            }
+        }
+    }
+
     /// The item for a terminal.
     pub fn to_text(&self) -> String {
         let mut s = String::new();
@@ -444,9 +627,49 @@ impl Shown {
             let old: Vec<String> = self.moved_from.iter().map(ToString::to_string).collect();
             line(format!("  moved from {}", old.join(", ")));
         }
+        match (self.last_seen, self.changed_since) {
+            (Some(d), true) => line(format!(
+                "  last seen by a human {d}; an agent changed it alone since"
+            )),
+            (Some(d), false) => line(format!("  last seen by a human {d}")),
+            (None, _) => line("  never seen by a human".into()),
+        }
+        // A decision no human has seen puts its answer after its options.
+        let fold = self.kind == ItemKind::Decision && self.last_seen.is_none();
+        if !fold && !self.text.is_empty() {
+            line(String::new());
+            line(format!("  {}", self.text));
+        }
         line(String::new());
-        line(format!("  {}", self.text));
-        line(String::new());
+        self.context_text(&mut line);
+        if self.blind {
+            line("Choice: left out (shown blind)".into());
+        } else if fold {
+            line("The choice, which no human has seen yet:".into());
+            line(format!("  {}", self.text));
+        }
+        if let Some(c) = &self.choice {
+            line(format!("Chosen: {}. Because: {}", c.chosen.key, c.chosen.because));
+            for (k, why) in &c.rejected {
+                line(format!("Rejected: {k}. Because: {why}"));
+            }
+        }
+        if !self.context.reviews.is_empty() {
+            line("Reviews:".into());
+        }
+        for r in &self.context.reviews {
+            let note = if r.note.is_empty() {
+                String::new()
+            } else {
+                format!(": {}", r.note)
+            };
+            line(format!(
+                "  {} by {}, {}{note}",
+                r.date,
+                r.by,
+                r.outcome.as_str()
+            ));
+        }
         line("Links:".into());
         if self.links.is_empty() {
             line("  none".into());

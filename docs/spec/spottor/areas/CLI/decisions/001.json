@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-IDEN-02."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "first": {
+      "summary": "The first item to be written wins."
+    },
+    "main": {
+      "summary": "The main branch wins."
+    }
+  },
   "ruling": "The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.",
   "chosen": {
     "key": "main",
-    "summary": "The main branch wins.",
     "because": "An id on the main branch is then never changed by a merge."
   },
   "rejected": {
-    "first": {
-      "summary": "The first item to be written wins.",
-      "because": "Branches do not record when an item was written."
-    }
+    "first": "Branches do not record when an item was written."
   },
   "lock_in": "one_way",
   "grounds": {
@@ -84,8 +91,5 @@
       "id": "381722304d3d",
       "main branch": "c045abee802c"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-IDEN-02."
-  ]
+  }
 }

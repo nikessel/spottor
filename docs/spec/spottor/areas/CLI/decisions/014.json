@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-09."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "later": {
+      "summary": "Later, when a user brings existing code."
+    },
+    "now": {
+      "summary": "The flow of the old tool now."
+    }
+  },
   "ruling": "A spec for content that exists is written like any other spec, with no flow of its own in the first release.",
   "chosen": {
     "key": "later",
-    "summary": "Later, when a user brings existing code.",
     "because": "No user of spottor brings existing code yet."
   },
   "rejected": {
-    "now": {
-      "summary": "The flow of the old tool now.",
-      "because": "It costs four commands with no user."
-    }
+    "now": "It costs four commands with no user."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "spec": "ccc01e7f959b"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CLI-09."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

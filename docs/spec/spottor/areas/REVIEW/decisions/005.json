@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 7."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "below-high": {
+      "summary": "Only grades below high."
+    },
+    "every": {
+      "summary": "A backstop for every grade."
+    }
+  },
   "ruling": "Every grade comes back for review at a point, and the chain of that point ends at a date.",
   "chosen": {
     "key": "every",
-    "summary": "A backstop for every grade.",
     "because": "A sure report grows old too, and a review also asks whether an item is still of use, which keeps the spec small."
   },
   "rejected": {
-    "below-high": {
-      "summary": "Only grades below high.",
-      "because": "A high grade that turned wrong then goes unseen."
-    }
+    "below-high": "A high grade that turned wrong then goes unseen."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -78,8 +85,5 @@
       "grade": "b68966bb5767",
       "review": "c2a1ec96b178"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 7."
-  ]
+  }
 }

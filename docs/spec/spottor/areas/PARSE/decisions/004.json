@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel on 2026-11-25. Draft SG-RUST-02."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "none": {
+      "summary": "A parser says which parts are tests, and nothing more."
+    },
+    "tree": {
+      "summary": "The module tree, as the old tool built it."
+    }
+  },
   "ruling": "The tool has no logic of its own for which files hold tests or which features a test needs.",
   "chosen": {
     "key": "none",
-    "summary": "A parser says which parts are tests, and nothing more.",
     "because": "Nothing else in the spec needs more."
   },
   "rejected": {
-    "tree": {
-      "summary": "The module tree, as the old tool built it.",
-      "because": "It rebuilt the logic of the compiler."
-    }
+    "tree": "It rebuilt the logic of the compiler."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -84,8 +91,5 @@
       "test": "9f230da938a1",
       "tool": "4ae1e08bbe56"
     }
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-RUST-02."
-  ]
+  }
 }

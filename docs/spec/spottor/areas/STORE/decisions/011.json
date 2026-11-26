@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "The file is `spottor.example.toml`. This repository's own `spottor.toml` stays as it is, since it sets values that differ from the defaults. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -37,21 +40,25 @@
       }
     }
   ],
+  "options": {
+    "docs": {
+      "summary": "The defaults written in the format document only, as now."
+    },
+    "example": {
+      "summary": "An example file, held to the code by a test both ways."
+    },
+    "printed": {
+      "summary": "A command prints the defaults from the code."
+    }
+  },
   "ruling": "The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test.",
   "chosen": {
     "key": "example",
-    "summary": "An example file, held to the code by a test both ways.",
     "because": "A user reads every default in one file, and the test fails when the file and the code differ."
   },
   "rejected": {
-    "docs": {
-      "summary": "The defaults written in the format document only, as now.",
-      "because": "Nothing holds them to the code, so they drift."
-    },
-    "printed": {
-      "summary": "A command prints the defaults from the code.",
-      "because": "There is no file to read without the tool, and the comment on each option would live in the code."
-    }
+    "docs": "Nothing holds them to the code, so they drift.",
+    "printed": "There is no file to read without the tool, and the comment on each option would live in the code."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -60,8 +67,5 @@
       "spottor": "582a21b00904",
       "test": "9f230da938a1"
     }
-  },
-  "context": [
-    "The file is `spottor.example.toml`. This repository's own `spottor.toml` stays as it is, since it sets values that differ from the defaults. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
-  ]
+  }
 }

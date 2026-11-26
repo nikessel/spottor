@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in session 2, batch 2."
+  },
   "review": {
     "notes": [
       {
@@ -52,17 +55,21 @@
       }
     }
   ],
+  "options": {
+    "citing": {
+      "summary": "The citing item holds its links."
+    },
+    "own-files": {
+      "summary": "Links in files of their own."
+    }
+  },
   "ruling": "Each link is held in the file of the item that cites, with the revision of its target.",
   "chosen": {
     "key": "citing",
-    "summary": "The citing item holds its links.",
     "because": "Each link belongs to one item, and two items that cite one target hold two links."
   },
   "rejected": {
-    "own-files": {
-      "summary": "Links in files of their own.",
-      "because": "No link is shared by several items, so a file of its own holds nothing more."
-    }
+    "own-files": "No link is shared by several items, so a file of its own holds nothing more."
   },
   "lock_in": "costly",
   "grounds": {
@@ -78,8 +85,5 @@
       "cite": "365950c154d5",
       "revision": "67ef9658aeda"
     }
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 2."
-  ]
+  }
 }

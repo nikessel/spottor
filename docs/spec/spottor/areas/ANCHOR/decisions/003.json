@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel (F31). Draft SG-CONT-04."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "drift": {
+      "summary": "Report each moved range as drift."
+    },
+    "search": {
+      "summary": "Search the file for the block."
+    }
+  },
   "ruling": "When a range does not match, its block is searched for in the file, and a block found once is reported as moved.",
   "chosen": {
     "key": "search",
-    "summary": "Search the file for the block.",
     "because": "An edit above a range moves it, and that is not drift."
   },
   "rejected": {
-    "drift": {
-      "summary": "Report each moved range as drift.",
-      "because": "An edit above a range would then make noise."
-    }
+    "drift": "An edit above a range would then make noise."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -59,8 +66,5 @@
         }
       }
     }
-  },
-  "context": [
-    "Ruled by nikessel (F31). Draft SG-CONT-04."
-  ]
+  }
 }

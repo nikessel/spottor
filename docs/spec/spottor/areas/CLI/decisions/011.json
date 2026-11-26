@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-05."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "all": {
+      "summary": "Report every error."
+    },
+    "new": {
+      "summary": "Report only new errors."
+    }
+  },
   "ruling": "A check against a base commit reports only the errors that are new, matched by their code and their item.",
   "chosen": {
     "key": "new",
-    "summary": "Report only new errors.",
     "because": "An author then sees what the change broke."
   },
   "rejected": {
-    "all": {
-      "summary": "Report every error.",
-      "because": "Old errors would hide the new ones."
-    }
+    "all": "Old errors would hide the new ones."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "code": "f61ccb9bc58e"
     }
   },
-  "context": [
-    "F20. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-IDEN-05."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

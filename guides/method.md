@@ -4,7 +4,7 @@ spottor keeps a spec in a controlled language beside the code, checks it, and an
 requirement to the content that carries it out. This guide is for the agent and the human who
 write that spec together. It gives principles, not lists of cases: where a case is not covered,
 reason from the principle. `spottor guide <kind>` gives the rules for each kind of item; read it
-before writing one.
+before writing one. `spottor guide context` says how to write the context every item holds.
 
 ## Principles of a spec
 

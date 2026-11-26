@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-08."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "all": {
+      "summary": "Items, areas and due reviews."
+    },
+    "items": {
+      "summary": "Items only."
+    }
+  },
   "ruling": "Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded.",
   "chosen": {
     "key": "all",
-    "summary": "Items, areas and due reviews.",
     "because": "A whole area often waits on another, and a review put off again and again then shows."
   },
   "rejected": {
-    "items": {
-      "summary": "Items only.",
-      "because": "The wait of an area would then be written into each of its items."
-    }
+    "items": "The wait of an area would then be written into each of its items."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -83,9 +90,6 @@
       "review": "c2a1ec96b178"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-08."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

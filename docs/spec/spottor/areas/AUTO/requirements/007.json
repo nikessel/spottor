@@ -104,6 +104,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL refuse the first item of a spec until its setup holds a default mode.",
@@ -130,7 +145,7 @@
       },
       {
         "selector": "src/cli/commands/init.rs::run",
-        "hash": "4b74e97660d66f1867c323693c3e1a19f1c5ff3b"
+        "hash": "8b2989469597608293d7801615d562f39f1c9e6f"
       }
     ],
     "enforcer": [

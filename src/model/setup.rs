@@ -257,6 +257,13 @@ pub struct Overrides {
     pub ceiling: Option<Rung>,
 }
 
+impl Overrides {
+    /// Whether it overrides nothing.
+    pub fn is_empty(&self) -> bool {
+        self.default.is_none() && self.ceiling.is_none()
+    }
+}
+
 /// The spec's autonomy setup: a default mode and a ceiling, each overridable per kind.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AutonomySetup {
@@ -267,6 +274,10 @@ pub struct AutonomySetup {
     /// Per-kind overrides.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub kinds: BTreeMap<ItemKind, Overrides>,
+    /// The default and the ceiling of writes of context, apart from those of the kind (both
+    /// `autonomous` when unset).
+    #[serde(default, skip_serializing_if = "Overrides::is_empty")]
+    pub context: Overrides,
 }
 
 /// An area's own autonomy setup, layered over the spec's.
@@ -281,11 +292,17 @@ pub struct AreaAutonomy {
     /// Per-kind overrides in the area.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub kinds: BTreeMap<ItemKind, Overrides>,
+    /// The default and the ceiling of writes of context in the area, over the spec's.
+    #[serde(default, skip_serializing_if = "Overrides::is_empty")]
+    pub context: Overrides,
 }
 
 impl AreaAutonomy {
     fn is_empty(&self) -> bool {
-        self.default.is_none() && self.ceiling.is_none() && self.kinds.is_empty()
+        self.default.is_none()
+            && self.ceiling.is_none()
+            && self.kinds.is_empty()
+            && self.context.is_empty()
     }
 }
 
@@ -323,6 +340,23 @@ impl AutonomySetup {
         for c in layers.into_iter().flatten().filter_map(|o| o.ceiling) {
             ceiling = ceiling.min(c);
         }
+        Resolved { default, ceiling }
+    }
+
+    /// Resolve for a write of context, in an area or spec-wide: the area's entry for context, else
+    /// the spec's, else `autonomous`; the strictest ceiling of the two entries holds. The kind's
+    /// setup and the risk binding do not reach it: context explains an item rather than deciding it.
+    pub fn resolve_context(&self, area: Option<&AreaAutonomy>) -> Resolved {
+        let area = area.map(|a| &a.context);
+        let default = area
+            .and_then(|a| a.default.clone())
+            .or_else(|| self.context.default.clone())
+            .unwrap_or(Mode::Autonomous);
+        let ceiling = [self.context.ceiling, area.and_then(|a| a.ceiling)]
+            .into_iter()
+            .flatten()
+            .min()
+            .unwrap_or(Rung::Autonomous);
         Resolved { default, ceiling }
     }
 }
@@ -406,6 +440,7 @@ mod tests {
             default: Mode::Autonomous,
             ceiling: Rung::Autonomous,
             kinds: BTreeMap::new(),
+            context: Default::default(),
         };
         spec.kinds.insert(
             ItemKind::Decision,
@@ -418,6 +453,7 @@ mod tests {
             default: Some(Mode::Options(Order::HumanFirst)),
             ceiling: Some(Rung::Autonomous),
             kinds: BTreeMap::new(),
+            context: Default::default(),
         };
         let r = spec.resolve(Some(ItemKind::Decision), Some(&area));
         assert_eq!(r.ceiling, Rung::Recommend);

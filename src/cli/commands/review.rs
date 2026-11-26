@@ -7,9 +7,10 @@ use super::super::{CliError, Env};
 use super::apply::{current, current_target};
 use crate::diag::Registry;
 use crate::model::Spec;
+use crate::model::context::ReviewOutcome;
 use crate::model::link::TermName;
 use crate::model::point::{Event, Point};
-use crate::review::change::{self, ReviewRequest};
+use crate::review::change::{self, PersonReview, ReviewRequest};
 use crate::review::due::Cited;
 use crate::review::text::{GradeText, parse_point, parse_target};
 use crate::store::Config;
@@ -32,6 +33,12 @@ pub struct ReviewArgs {
     /// Re-pin only this link: an item id or a term.
     #[arg(long, value_name = "LINK")]
     pub only: Option<String>,
+    /// A person's review: what it came to. It joins the item's context, with the note.
+    #[arg(long, value_enum)]
+    pub outcome: Option<ReviewOutcome>,
+    /// The person who gave the review: an agent records it only for the person it acts for.
+    #[arg(long, value_name = "PERSON", requires = "outcome")]
+    pub by: Option<String>,
     /// Declare the named event the point waits on.
     #[command(flatten)]
     pub declare: DeclareArgs,
@@ -117,11 +124,17 @@ pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
         .map(parse_point)
         .transpose()
         .map_err(usage)?;
+    // Who wrote decides whom the review may be recorded for; the transaction refuses the rest.
+    let author = match args.outcome {
+        Some(_) => Some(env.writer(&env.repo()?)?.author),
+        None => None,
+    };
     let req = ReviewRequest {
         note: args.note,
         next,
         grade: args.grade,
         only: args.only.as_deref().map(parse_link),
+        person: None,
     };
     let declared_point = req
         .next
@@ -133,6 +146,10 @@ pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
         // An old id, of the target or of the one link, leads to the item that holds it now.
         let target = current_target(spec, &target)?;
         let mut req = req;
+        if let (Some(outcome), Some(author)) = (args.outcome, &author) {
+            let by = change::review_by(author, args.by.as_deref())?;
+            req.person = Some(PersonReview { by, outcome });
+        }
         if let Some(Cited::Item(id)) = &req.only {
             req.only = Some(Cited::Item(current(spec, id)?));
         }

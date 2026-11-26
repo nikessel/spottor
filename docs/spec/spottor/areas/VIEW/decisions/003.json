@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-02."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "committed": {
+      "summary": "Committed views."
+    },
+    "on-demand": {
+      "summary": "Views written on demand and never committed."
+    }
+  },
   "ruling": "The views are committed beside the spec, and a check reports a view that is out of step.",
   "chosen": {
     "key": "committed",
-    "summary": "Committed views.",
     "because": "The spec then reads on GitHub without the tool."
   },
   "rejected": {
-    "on-demand": {
-      "summary": "Views written on demand and never committed.",
-      "because": "A reader would need the tool."
-    }
+    "on-demand": "A reader would need the tool."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -81,9 +88,6 @@
       "view": "b7ff42c75f24"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

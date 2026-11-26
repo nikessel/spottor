@@ -23,6 +23,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL read each content file with the parser that the configuration maps to its extension.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -38,6 +39,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL read each content file with no mapped parser as bytes.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -53,6 +55,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL locate a named part of a Rust file by its path within the file.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -68,6 +71,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a change to a Rust symbol only changes what rustfmt changes, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -83,6 +87,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a change to a Rust symbol only changes its comments, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -98,6 +103,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a Rust file does not parse, THEN spottor SHALL report its anchors as unreadable.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -113,6 +119,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL count a function as a test only when an attribute whose last segment is test marks it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -128,6 +135,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a lint enforcer names a lint that the manifest does not deny, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -143,6 +151,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL start each custom parser at most once in each run.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -158,6 +167,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF the user has not allowed a custom parser, THEN spottor SHALL refuse to run it.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -173,6 +183,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > IF a custom parser fails on several files in a row, THEN spottor SHALL stop it for the run.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -188,6 +199,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL speak to a custom parser in lines of JSON over its standard streams.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
@@ -205,105 +217,161 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `map`: A map of file types to parsers. Because: The product then reads any language, and reads Rust well.
-- **Rejected:** `rust-only`: Rust only. Because: A spec could then not govern code in other languages.
-- **Rejected:** `tree-sitter`: Grammars loaded at run time. Because: It needs a dependency written in another language.
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `parser`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Extensions are the keys, by the agent. Draft SG-RUST-06.
 
+- **Option** `map`: A map of file types to parsers.
+- **Option** `rust-only`: Rust only.
+- **Option** `tree-sitter`: Grammars loaded at run time.
+
+- **Chosen:** `map`. Because: The product then reads any language, and reads Rust well.
+- **Rejected:** `rust-only`. Because: A spec could then not govern code in other languages.
+- **Rejected:** `tree-sitter`. Because: It needs a dependency written in another language.
 
 ### <a id="parse-d002"></a>PARSE-D002 Rust drift is in its tokens
 
 > A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `tokens`: The tokens, without what rustfmt changes. Because: Drift then means that the code does something else.
-- **Rejected:** `bytes`: Any change to the bytes. Because: A formatter run would then drift every anchor.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `drift`, `lint level`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25, with the spike of the parser protocol. Draft SG-RUST-03.
 
+- **Option** `bytes`: Any change to the bytes.
+- **Option** `tokens`: The tokens, without what rustfmt changes.
+
+- **Chosen:** `tokens`. Because: Drift then means that the code does something else.
+- **Rejected:** `bytes`. Because: A formatter run would then drift every anchor.
 
 ### <a id="parse-d003"></a>PARSE-D003 No formatter run by the tool
 
 > The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
-- **Chosen:** `none`: No formatter. Because: A check then runs no tool of the user and writes no file.
-- **Rejected:** `filter`: A formatter as a filter. Because: It runs a process for each file that changed.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Draft SG-RUST-07.
 
+- **Option** `filter`: A formatter as a filter.
+- **Option** `none`: No formatter.
+
+- **Chosen:** `none`. Because: A check then runs no tool of the user and writes no file.
+- **Rejected:** `filter`. Because: It runs a process for each file that changed.
 
 ### <a id="parse-d004"></a>PARSE-D004 No logic for test files or features
 
 > The tool has no logic of its own for which files hold tests or which features a test needs.
 
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** 2026-11-25
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `none`: A parser says which parts are tests, and nothing more. Because: Nothing else in the spec needs more.
-- **Rejected:** `tree`: The module tree, as the old tool built it. Because: It rebuilt the logic of the compiler.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `test`, `tool`
 
+**Overview.**
+
 Ruled by nikessel on 2026-11-25. Draft SG-RUST-02.
 
+- **Option** `none`: A parser says which parts are tests, and nothing more.
+- **Option** `tree`: The module tree, as the old tool built it.
+
+- **Chosen:** `none`. Because: Nothing else in the spec needs more.
+- **Rejected:** `tree`. Because: It rebuilt the logic of the compiler.
 
 ### <a id="parse-d005"></a>PARSE-D005 syn reads Rust
 
-> The built-in Rust parser reads each file with syn, once for each run, cached by content hash.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `syn`: syn, once for each file. Because: syn is pure Rust and reads the full language.
-- **Rejected:** `tree-sitter`: tree-sitter. Because: It needs a dependency written in another language.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `parser`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-04.
 
+- **Option** `syn`: syn, once for each file.
+- **Option** `tree-sitter`: tree-sitter.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> The built-in Rust parser reads each file with syn, once for each run, cached by content hash.
+
+- **Chosen:** `syn`. Because: syn is pure Rust and reads the full language.
+- **Rejected:** `tree-sitter`. Because: It needs a dependency written in another language.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="parse-d006"></a>PARSE-D006 What counts as a test and a lint
 
-> A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `attribute`: The attribute and the manifest. Because: Both can be read from the files alone.
-- **Rejected:** `doctests`: Doctests count too. Because: A doctest is an example, not a test of the requirement.
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `enforcer`, `manifest`, `test`
-- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+**Overview.**
 
 Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-05.
 
+- **Option** `attribute`: The attribute and the manifest.
+- **Option** `doctests`: Doctests count too.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies.
+
+- **Chosen:** `attribute`. Because: Both can be read from the files alone.
+- **Rejected:** `doctests`. Because: A doctest is an example, not a test of the requirement.
+- **Taken on behalf of:** nikessel (high/likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47).
+
+</details>
 
 ### <a id="parse-d007"></a>PARSE-D007 How a custom parser runs
 
-> A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row.
-
 - **Status:** active since 2026-11-25
+- **Last seen by a human:** never
 - **Last write:** 2026-11-25 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `once`: Once for each run, allowed first, stopped on failures. Because: The spike showed that a process for each file costs five times as much.
-- **Rejected:** `daemon`: A daemon. Because: No parser yet shows the need.
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `custom parser`
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+**Overview.**
 
 From the spike of the parser protocol. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-RUST-06.
+
+- **Option** `daemon`: A daemon.
+- **Option** `once`: Once for each run, allowed first, stopped on failures.
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row.
+
+- **Chosen:** `once`. Because: The spike showed that a process for each file costs five times as much.
+- **Rejected:** `daemon`. Because: No parser yet shows the need.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
+
+</details>

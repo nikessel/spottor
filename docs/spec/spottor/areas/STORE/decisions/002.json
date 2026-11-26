@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -37,17 +40,21 @@
       }
     }
   ],
+  "options": {
+    "git": {
+      "summary": "As git does."
+    },
+    "journal": {
+      "summary": "A journal for whole commands."
+    }
+  },
   "ruling": "Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer.",
   "chosen": {
     "key": "git",
-    "summary": "As git does.",
     "because": "A reader then sees the old file or the new one, never part of one."
   },
   "rejected": {
-    "journal": {
-      "summary": "A journal for whole commands.",
-      "because": "Runs are cheap to repeat, and git shows the rest."
-    }
+    "journal": "Runs are cheap to repeat, and git shows the rest."
   },
   "lock_in": "costly",
   "grounds": {
@@ -59,8 +66,5 @@
         }
       }
     }
-  },
-  "context": [
-    "Ruled by nikessel (F35, DIM-001, DIM-002). Draft F35."
-  ]
+  }
 }

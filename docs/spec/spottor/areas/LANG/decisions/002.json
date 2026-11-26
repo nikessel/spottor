@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-01."
+  },
   "review": {
     "notes": [
       {
@@ -54,17 +57,21 @@
       }
     }
   ],
+  "options": {
+    "both": {
+      "summary": "A dictionary of terms and a vocabulary of plain words."
+    },
+    "free": {
+      "summary": "Any English word."
+    }
+  },
   "ruling": "Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository.",
   "chosen": {
     "key": "both",
-    "summary": "A dictionary of terms and a vocabulary of plain words.",
     "because": "It did well in the old tool, and it keeps the meaning of each domain word in one place."
   },
   "rejected": {
-    "free": {
-      "summary": "Any English word.",
-      "because": "A word that means two things would then go unseen."
-    }
+    "free": "A word that means two things would then go unseen."
   },
   "lock_in": "costly",
   "grounds": {
@@ -83,9 +90,6 @@
       "vocabulary": "520363bb9c8b"
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-01."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -11,5 +11,5 @@ to say how the product keeps out of it.
 - Write only what a builder would likely do unasked. A list of everything the product does not do
   is noise.
 - State it as "<subject> SHALL NOT ...", and give the inference a builder would draw in the
-  rationale: why it seems wanted, and why it is not.
+  context: why it seems wanted, and why it is not.
 - One thing per non-goal.

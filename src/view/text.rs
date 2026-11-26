@@ -55,6 +55,7 @@ pub fn write_act(a: WriteAct) -> &'static str {
         WriteAct::Deferred => "deferred",
         WriteAct::Moved => "moved",
         WriteAct::Setup => "setup",
+        WriteAct::Context => "context",
     }
 }
 
@@ -220,6 +221,53 @@ pub fn inline(s: &str) -> String {
             other => out.push(other),
         }
         i += 1;
+    }
+    out
+}
+
+/// A word with its first letter in upper case.
+pub fn capitalized(s: &str) -> String {
+    let mut c = s.chars();
+    c.next()
+        .map(|f| f.to_uppercase().chain(c).collect())
+        .unwrap_or_default()
+}
+
+/// Markdown text of many lines made safe for a page: each line outside a fenced code block as
+/// `inline` makes it, so lists and paragraphs keep their lines; the lines of a fenced block as
+/// written, indented by `indent`, with every line.
+pub fn block(s: &str, indent: &str) -> Vec<String> {
+    let mut fence: Option<&str> = None;
+    let mut out = Vec::new();
+    for line in s.trim().lines() {
+        let t = line.trim_start();
+        let run = t.len() - t.trim_start_matches(['`', '~']).len();
+        let marker = &t[..run];
+        let opens = run >= 3
+            && marker
+                .chars()
+                .all(|c| c == marker.chars().next().unwrap_or('`'));
+        let text = match fence {
+            Some(f) => {
+                if opens && marker.starts_with(f) && t[run..].trim().is_empty() {
+                    fence = None;
+                }
+                line.to_owned()
+            }
+            None if opens => {
+                fence = Some(marker);
+                line.to_owned()
+            }
+            None => inline(line),
+        };
+        if text.is_empty() {
+            out.push(String::new());
+        } else {
+            out.push(format!("{indent}{text}"));
+        }
+    }
+    if let Some(f) = fence {
+        out.push(format!("{indent}{f}"));
     }
     out
 }

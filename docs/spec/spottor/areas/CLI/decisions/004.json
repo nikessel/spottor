@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-02."
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -33,17 +36,21 @@
       }
     }
   ],
+  "options": {
+    "refuse": {
+      "summary": "Refuse the write."
+    },
+    "warn": {
+      "summary": "Write it and report."
+    }
+  },
   "ruling": "Each write is checked before it is written, and one that adds an error writes nothing.",
   "chosen": {
     "key": "refuse",
-    "summary": "Refuse the write.",
     "because": "An agent then never leaves the spec worse than it found it."
   },
   "rejected": {
-    "warn": {
-      "summary": "Write it and report.",
-      "because": "Errors would pile up."
-    }
+    "warn": "Errors would pile up."
   },
   "lock_in": "cheap",
   "grounds": {
@@ -56,9 +63,6 @@
       }
     }
   },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CLI-02."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

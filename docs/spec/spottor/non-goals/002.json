@@ -5,9 +5,9 @@
       "since": "2026-11-24"
     }
   },
-  "rationale": [
-    "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted."
-  ],
+  "context": {
+    "overview": "A result from the network can fail or vary for reasons outside the repository, so a check that rests on it can not be trusted."
+  },
   "review": {
     "notes": [
       {

@@ -5,6 +5,9 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "overview": "Ruled by nikessel in batch 11. Draft SG-ACTV-03."
+  },
   "review": {
     "notes": [
       {
@@ -58,17 +61,21 @@
       }
     }
   ],
+  "options": {
+    "one-file": {
+      "summary": "One file, merged by union."
+    },
+    "per-day": {
+      "summary": "A file for each day."
+    }
+  },
   "ruling": "The activity log is one file in the spec, one line for each period, merged by union.",
   "chosen": {
     "key": "one-file",
-    "summary": "One file, merged by union.",
     "because": "It is the simplest layout, and another can follow when it proves a problem."
   },
   "rejected": {
-    "per-day": {
-      "summary": "A file for each day.",
-      "because": "More files with no problem yet to solve."
-    }
+    "per-day": "More files with no problem yet to solve."
   },
   "lock_in": "costly",
   "grounds": {
@@ -85,8 +92,5 @@
       "period": "ef9f32416f5b",
       "spec": "ccc01e7f959b"
     }
-  },
-  "context": [
-    "Ruled by nikessel in batch 11. Draft SG-ACTV-03."
-  ]
+  }
 }
