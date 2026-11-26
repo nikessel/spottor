@@ -1236,3 +1236,35 @@ fn an_edited_report_is_due_and_its_review_makes_each_citer_due() {
     assert!(!out.contains("markdown changed"), "{out}");
     assert!(out.contains("CORE-E001 has a new revision"), "{out}");
 }
+
+#[test]
+fn an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    // Wording only needs new wording.
+    let o = spottor(
+        dir,
+        &["amend", "CORE-D001", "--wording-only", "--title", "D2"],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    ok(
+        dir,
+        &[
+            "amend",
+            "CORE-D001",
+            "--text",
+            "Use JSON files.",
+            "--wording-only",
+        ],
+    );
+    let (_, out) = check(dir, &[]);
+    assert!(
+        out.contains("CORE-D001 was rephrased (wording only)"),
+        "{out}"
+    );
+    // An amendment not so marked is a new meaning.
+    ok(dir, &["amend", "CORE-D001", "--text", "Use JSON lines."]);
+    let (_, out) = check(dir, &[]);
+    assert!(out.contains("CORE-D001 has a new revision"), "{out}");
+}

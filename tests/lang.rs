@@ -740,3 +740,36 @@ fn word_adds_and_removes_plain_words_and_refuses_a_removal_still_in_use() {
     let o = spottor(d.path(), &["word", "add", "two words"]);
     assert_eq!(o.status.code(), Some(2));
 }
+
+#[test]
+fn a_new_definition_makes_a_need_using_the_term_due() {
+    use spottor::review::due::{Cause, Cited, Dueable, due};
+    let (mut f, need) = base();
+    f.spec
+        .dictionary
+        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    f.spec.needs.get_mut(&need).unwrap().statement = "Each user keeps a ledger.".into();
+    let id = ItemId::Need(need);
+    spottor::lang::record_terms(&mut f.spec, &id);
+    let today: jiff::civil::Date = "2026-11-26".parse().unwrap();
+    let due_now = |f: &Fixture| -> Vec<Vec<Cause>> {
+        due(&f.spec, today)
+            .into_iter()
+            .filter(|d| d.what == Dueable::Item(id.clone()))
+            .map(|d| d.causes)
+            .collect()
+    };
+    assert_eq!(due_now(&f), Vec::<Vec<Cause>>::new());
+    f.spec
+        .dictionary
+        .get_mut(&TermName("ledger".into()))
+        .unwrap()
+        .definition = "Where it was.".into();
+    assert_eq!(
+        due_now(&f),
+        vec![vec![Cause::Changed {
+            target: Cited::Term(TermName("ledger".into())),
+            rephrased: false,
+        }]]
+    );
+}

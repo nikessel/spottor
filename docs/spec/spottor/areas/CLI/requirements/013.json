@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author amend an item with no change to its id.",
@@ -87,7 +100,7 @@
     "implementation": [
       {
         "selector": "src/cli/commands/amend.rs::amend",
-        "hash": "e27a1d763f082f7751cb917ad034bbfe8c25b1f3"
+        "hash": "0cfb85ad6dc7b0e29982095f589c8ff8d34369e3"
       },
       {
         "selector": "src/cli/commands/amend.rs::main_text",

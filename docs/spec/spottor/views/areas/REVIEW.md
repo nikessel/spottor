@@ -23,14 +23,14 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 > WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause`, `src/review/due.rs::causes`, `src/review/due.rs::due`, `src/review/checks.rs::due_items`, `src/store/load.rs::report_markdown`, `src/review/change.rs::review_item`
-- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due`, test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due`
+- **Implemented in:** `src/review/due.rs::link_cause`, `src/review/due.rs::causes`, `src/review/due.rs::due`, `src/review/checks.rs::due_items`, `src/store/load.rs::report_markdown`, `src/review/change.rs::review_item`, `src/review/due.rs::pinned`
+- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due`, test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due`, test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due`
 - **Code mode:** autonomous
 
 ### <a id="review-r002"></a>REVIEW-R002 A fallen grade is due
@@ -230,14 +230,14 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > IF a cited item changed only in its wording, THEN spottor SHALL mark its due citations as rephrased.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D011](../areas/REVIEW.md#review-d011) A rephrase brings citations back
 - **Terms:** `citation`, `cite`, `due`, `spottor`
-- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased`, `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase`, `src/review/due.rs::current`
-- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation`, test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now`, test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase`
+- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased`, `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase`, `src/review/due.rs::current`, `src/cli/commands/amend.rs::mark_rephrase`
+- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation`, test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now`, test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase`, test: `tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased`
 - **Code mode:** autonomous
 
 ### <a id="review-r015"></a>REVIEW-R015 A default review point

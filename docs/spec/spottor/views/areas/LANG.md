@@ -143,14 +143,14 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 > WHEN a term gets a new definition, spottor SHALL make each item that uses it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [LANG-D008](../areas/LANG.md#lang-d008) A changed term brings its users back
 - **Terms:** `due`, `review`, `spottor`, `term`
 - **Implemented in:** `src/lang/terms.rs::record_terms`, `src/lang/terms.rs::stale_terms`, `src/lang/check.rs::term_records`, `src/write/mod.rs::<Transaction<'a,Opened>>::apply`, `src/review/due.rs::current`
-- **Enforced in:** test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`
+- **Enforced in:** test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due`
 - **Code mode:** autonomous
 
 ### <a id="lang-r010"></a>LANG-R010 Terms of another area

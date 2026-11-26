@@ -128,6 +128,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.",
@@ -171,6 +197,10 @@
       {
         "selector": "src/review/change.rs::review_item",
         "hash": "fdcb346f378847daf46b21584bf175948de3f587"
+      },
+      {
+        "selector": "src/review/due.rs::pinned",
+        "hash": "e46b64d945f6a72bbc315ef211c44f7dfe1a0fdb"
       }
     ],
     "enforcer": [
@@ -193,6 +223,11 @@
         "class": "test",
         "selector": "tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due",
         "hash": "123895728efa2e2f52e0b75f618e1ffcc0afe39a"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due",
+        "hash": "bc177667796f2540bab441d4da79231347b64347"
       }
     ]
   },

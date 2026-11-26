@@ -21,6 +21,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Amend to reword or add to an item; the change of meaning shows in its revision, and the items
   that cite it come back for review.
 - A rewording that changes the meaning is a new decision or a new requirement, not an amendment.
+- Give `--wording-only` with `--text` when the meaning stays: the citing items still come back, marked
+  as rephrased, so their review is short.
 
 ## link
 

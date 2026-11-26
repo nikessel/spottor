@@ -65,6 +65,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a cited item changed only in its wording, THEN spottor SHALL mark its due citations as rephrased.",
@@ -96,6 +122,10 @@
       {
         "selector": "src/review/due.rs::current",
         "hash": "58e0d9e34a8665d870cd9c24767366defb5dd27f"
+      },
+      {
+        "selector": "src/cli/commands/amend.rs::mark_rephrase",
+        "hash": "e3fc022e3f42f86a3f7d40f99dd74b050e67e951"
       }
     ],
     "enforcer": [
@@ -113,6 +143,11 @@
         "class": "test",
         "selector": "src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase",
         "hash": "e047ef7ee59bc9938775c8e21db65cec520c7545"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased",
+        "hash": "6a2f0c336b2e07c272fe0c132031c974fd794659"
       }
     ]
   },

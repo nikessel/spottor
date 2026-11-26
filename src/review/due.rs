@@ -13,6 +13,7 @@ use super::points::{Came, Clock, act_word, grade_points};
 use crate::model::Spec;
 use crate::model::grade::Assessment;
 use crate::model::id::{AreaCode, ItemId};
+use crate::model::kinds::TermPins;
 use crate::model::link::{Citations, Pin, TermName};
 use crate::model::point::{Act, Deferral};
 use crate::model::revision::Revision;
@@ -55,24 +56,32 @@ fn from_pins<'a>(out: &mut Vec<Pinned>, pins: impl Iterator<Item = (ItemId, &'a 
     }));
 }
 
-fn from_citations(out: &mut Vec<Pinned>, c: &Citations) {
-    from_pins(out, c.items());
-    out.extend(c.terms.iter().map(|(t, r)| Pinned {
+fn from_terms(out: &mut Vec<Pinned>, terms: &TermPins) {
+    out.extend(terms.iter().map(|(t, r)| Pinned {
         target: Cited::Term(t.clone()),
         revision: r.clone(),
         grade: None,
     }));
 }
 
+fn from_citations(out: &mut Vec<Pinned>, c: &Citations) {
+    from_pins(out, c.items());
+    from_terms(out, &c.terms);
+}
+
 /// Every link an item holds with a pinned revision: parents, citations, terms and group links.
 pub fn pinned(item: ItemRef<'_>) -> Vec<Pinned> {
     let mut out = Vec::new();
     match item {
-        ItemRef::Need(n) => out.extend(n.serves.iter().map(|(g, l)| Pinned {
-            target: Cited::Item(ItemId::Group(*g)),
-            revision: l.revision.clone(),
-            grade: None,
-        })),
+        ItemRef::Need(n) => {
+            out.extend(n.serves.iter().map(|(g, l)| Pinned {
+                target: Cited::Item(ItemId::Group(*g)),
+                revision: l.revision.clone(),
+                grade: None,
+            }));
+            from_terms(&mut out, &n.terms);
+        }
+        ItemRef::NonGoal(n) => from_terms(&mut out, &n.terms),
         ItemRef::Requirement(r) => {
             from_pins(
                 &mut out,
