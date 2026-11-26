@@ -292,16 +292,16 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 
 > spottor SHALL read a selector typed on the command line relative to the directory where it runs.
 
-- **Status:** proposed since 2026-11-26
+- **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D019](../areas/CLI.md#cli-d019) Typed paths are read from where spottor runs
 - **Terms:** `selector`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
+- **Implemented in:** `src/anchor/selector.rs::rebase` (autonomous), `src/cli/commands/anchor.rs::typed` (autonomous), `src/cli/env.rs::<Env>::here` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_selector_typed_in_a_subdirectory_is_read_from_there` (autonomous), test: `src/anchor/selector.rs::tests::a_typed_selector_is_read_from_where_it_was_typed` (autonomous)
 
 ## Decisions
 

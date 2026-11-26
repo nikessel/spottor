@@ -54,7 +54,9 @@ pub struct Env {
 impl Env {
     /// Resolve from the parsed command line.
     pub fn from_cli(cli: &Cli) -> Result<Env, CliError> {
+        // Canonical, as the root is: a symlinked directory then still lies inside the root.
         let cwd = std::env::current_dir()?;
+        let cwd = std::fs::canonicalize(&cwd).unwrap_or(cwd);
         let today = match cli.date {
             Some(d) => d,
             None => jiff::Timestamp::now()
@@ -99,7 +101,8 @@ impl Env {
         }
     }
 
-    /// The specs a run covers: `--spec`, else those at or below where it runs.
+    /// The specs a run covers: `--spec`; else, with `--repo`, each spec in the repository; else the
+    /// spec around where it runs, else those below it, else the one spec of the repository.
     pub fn specs(&self, repo: &Repo) -> Result<Vec<PathBuf>, CliError> {
         if let Some(s) = &self.spec {
             let abs = if s.is_absolute() {
@@ -112,26 +115,54 @@ impl Env {
                 .map_err(|e| CliError::Usage(format!("--spec {}: {e}", s.display())))?;
             return Ok(vec![abs]);
         }
-        let under = if self.repo.is_some() {
-            repo.root.clone()
-        } else {
-            self.cwd.clone()
-        };
-        Ok(repo.find_specs(&under)?)
+        if self.repo.is_some() {
+            return Ok(repo.find_specs(&repo.root)?);
+        }
+        if let Some(dir) = repo.spec_around(&self.cwd) {
+            return Ok(vec![dir]);
+        }
+        let below = repo.find_specs(&self.cwd)?;
+        if !below.is_empty() {
+            return Ok(below);
+        }
+        let all = repo.find_specs(&repo.root)?;
+        Ok(if all.len() == 1 { all } else { Vec::new() })
+    }
+
+    /// The specs a run covers, at least one.
+    pub fn some_specs(&self, repo: &Repo) -> Result<Vec<PathBuf>, CliError> {
+        let specs = self.specs(repo)?;
+        if !specs.is_empty() {
+            return Ok(specs);
+        }
+        match repo.find_specs(&repo.root)?.len() {
+            0 => Err(CliError::Usage(
+                "no spec in this repository; create one with `spottor init`".into(),
+            )),
+            n => Err(CliError::Usage(format!(
+                "no spec around or below this directory, and the repository holds {n}; name one with --spec DIR"
+            ))),
+        }
     }
 
     /// The one spec a write goes to.
     pub fn one_spec(&self, repo: &Repo) -> Result<PathBuf, CliError> {
-        let mut specs = self.specs(repo)?;
+        let mut specs = self.some_specs(repo)?;
         match specs.len() {
             1 => Ok(specs.remove(0)),
-            0 => Err(CliError::Usage(
-                "no spec at or below this directory; create one with `spottor init`".into(),
-            )),
             n => Err(CliError::Usage(format!(
-                "{n} specs at or below this directory; name one with --spec DIR"
+                "{n} specs below this directory; name one with --spec DIR"
             ))),
         }
+    }
+
+    /// Where the run is, relative to the root (`""` at the root, or when it runs outside it): the
+    /// directory a typed selector is read from.
+    pub fn here(&self, repo: &Repo) -> String {
+        self.cwd
+            .strip_prefix(&repo.root)
+            .map(|p| p.to_string_lossy().replace('\\', "/"))
+            .unwrap_or_default()
     }
 
     /// The configuration for a spec directory.

@@ -1,4 +1,4 @@
-//! `check`: load every spec at or below where it runs, run the registry, print, set the exit code.
+//! `check`: load the specs a run covers, run the registry, print, set the exit code.
 //! With `--base REV`, only what is new against that commit is reported.
 
 use std::collections::BTreeSet;
@@ -39,12 +39,7 @@ struct Base {
 pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let registry = Registry::standard();
-    let specs = env.specs(&repo)?;
-    if specs.is_empty() {
-        return Err(CliError::Usage(
-            "no spec at or below this directory; create one with `spottor init`".into(),
-        ));
-    }
+    let specs = env.some_specs(&repo)?;
     let base = match &args.base {
         Some(rev) => {
             let git = Git::of(&repo, "check --base")?;

@@ -1,13 +1,15 @@
-//! Storage: canonical form, malformed files, the version record.
+//! Storage: canonical form, malformed files, the version record, the spec a run uses.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
 
 mod fixtures;
+mod support;
 
 use fixtures::{Fixture, codes};
 use spottor::diag::Code;
 use spottor::model::link::ParentId;
 use spottor::store::load::Outcome;
 use spottor::store::render;
+use support::{Lab, text};
 
 fn populated() -> Fixture {
     let mut f = Fixture::new();
@@ -309,4 +311,40 @@ fn the_example_configuration_sets_every_option_to_its_default() {
             assert!(levels.contains_key(level.as_str()), "{kind} {level}");
         }
     }
+}
+
+#[test]
+fn a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two() {
+    let lab = Lab::new();
+    lab.write("other/spec/spec.json", "{}");
+    let id = lab.req.to_string();
+    let o = lab.run(&["show", &id]);
+    assert!(!o.status.success());
+    assert!(text(&o).contains("2 specs below"), "{}", text(&o));
+    for dir in ["spec", "spec/areas"] {
+        let o = lab.run_in(dir, &["show", &id]);
+        assert!(o.status.success(), "in {dir}: {}", text(&o));
+        assert!(text(&o).starts_with(&id), "{}", text(&o));
+    }
+}
+
+#[test]
+fn a_run_with_no_spec_around_or_below_uses_the_only_spec() {
+    let lab = Lab::new();
+    lab.write("src/lib.rs", "pub fn f() {}\n");
+    let id = lab.req.to_string();
+    let from_root = lab.run(&["check"]);
+    let from_src = lab.run_in("src", &["check"]);
+    assert_eq!(text(&from_src), text(&from_root));
+    assert_eq!(from_src.status.code(), from_root.status.code());
+    let o = lab.run_in("src", &["show", &id]);
+    assert!(o.status.success(), "{}", text(&o));
+    lab.write("other/spec/spec.json", "{}");
+    let o = lab.run_in("src", &["show", &id]);
+    assert!(!o.status.success());
+    assert!(
+        text(&o).contains("no spec around or below this directory, and the repository holds 2"),
+        "{}",
+        text(&o)
+    );
 }

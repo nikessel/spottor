@@ -1,5 +1,5 @@
 //! The repository: its root, its git directory (the linked worktree's own, where there is one),
-//! and the specs at or below a directory.
+//! and the specs around or below a directory.
 
 use std::fs;
 use std::io;
@@ -108,6 +108,14 @@ impl Repo {
         path.strip_prefix(&self.root).unwrap_or(path)
     }
 
+    /// The spec whose directory holds `dir` (or is `dir`), looking no higher than the root.
+    pub fn spec_around(&self, dir: &Path) -> Option<PathBuf> {
+        dir.ancestors()
+            .take_while(|d| d.starts_with(&self.root))
+            .find(|d| d.join(SPEC_FILE).is_file())
+            .map(Path::to_owned)
+    }
+
     /// The specs at or below `under`: each directory holding `spec.json`, not looking inside a spec.
     pub fn find_specs(&self, under: &Path) -> Result<Vec<PathBuf>, RepoError> {
         let mut found = Vec::new();
@@ -158,6 +166,23 @@ mod tests {
             rel(repo.find_specs(&repo.root.join("b")).unwrap()),
             vec![PathBuf::from("b/c/spec2")]
         );
+    }
+
+    #[test]
+    fn the_spec_around_a_directory_is_found_no_higher_than_the_root() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join(SPEC_FILE), "{}").unwrap();
+        let root = dir.path().join("repo");
+        fs::create_dir_all(root.join(".git")).unwrap();
+        fs::create_dir_all(root.join("s/areas/X")).unwrap();
+        fs::create_dir_all(root.join("src")).unwrap();
+        fs::write(root.join("s").join(SPEC_FILE), "{}").unwrap();
+        let repo = Repo::discover(&root).unwrap();
+        let around = |d: &str| repo.spec_around(&repo.root.join(d));
+        assert_eq!(around("s/areas/X"), Some(repo.root.join("s")));
+        assert_eq!(around("s"), Some(repo.root.join("s")));
+        // The spec above the root is not the repository's.
+        assert_eq!(around("src"), None);
     }
 
     #[test]

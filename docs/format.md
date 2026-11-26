@@ -56,6 +56,11 @@ reference; this page says how they look on disk.
 A live item is in its own file, named by its number. A retired item (status `retired`) lives only
 in `.retired/<kind>.json`. Any other file in these directories is reported (`S005 stray-file`).
 
+A repository may hold several specs. A run uses the spec `--spec DIR` names; else, with `--repo`,
+every spec in the repository; else the spec whose directory holds the directory where it runs,
+else each spec below that directory, else the repository's only spec. The root is the repository's
+wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`.
+
 ## Shared shapes
 
 **Core** (flattened at the top of every item file):
@@ -421,7 +426,11 @@ has a record keeps its hash and its mode unless `--code-mode` is given. A mode a
 of any live requirement that names the code is refused. `--remove` drops the record once no
 requirement names the code. A record holds no history; git has it.
 
-A selector names content relative to the repository root (`/` separators, no `.` or `..`):
+A selector names content relative to the repository root (`/` separators, no `.` or `..`). On
+the command line a selector is read from the directory where spottor runs, its `.` and `..`
+resolved by their text alone (`../lib.rs::f` typed in `src/cli` is stored as `src/lib.rs::f`); one
+that leads outside the root is refused, and `lint:NAME` names a lint of the root manifest wherever
+it is typed:
 
 | selector | selects | hash |
 |---|---|---|

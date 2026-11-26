@@ -1,10 +1,10 @@
 {
   "docs/format.md": {
-    "hash": "d0485c3015f4e8f3ddc761374d0fe444826717d0",
+    "hash": "457dd5db5d3202435054ea09bb232c9976c37854",
     "mode": "autonomous"
   },
   "guides/": {
-    "hash": "97512ee5e2d6c772f7b910bb0bf0f2fc92d8a004",
+    "hash": "18c6ff7e834023711ee062dfc589ad80a918bd7d",
     "mode": "autonomous"
   },
   "guides/context.md": {
@@ -151,12 +151,20 @@
     "hash": "2941afa0372b811e7864143153b56aa9757b09d5",
     "mode": "autonomous"
   },
+  "src/anchor/selector.rs::rebase": {
+    "hash": "140e71262fa25ea471b946890029be4ffae3ee33",
+    "mode": "autonomous"
+  },
   "src/anchor/selector.rs::slugify": {
     "hash": "8a05562df2018e687e06d29846d9db38455f7d71",
     "mode": "autonomous"
   },
   "src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it": {
     "hash": "c9153d7f429cb2c3777bddbc3e094b93d4401fbd",
+    "mode": "autonomous"
+  },
+  "src/anchor/selector.rs::tests::a_typed_selector_is_read_from_where_it_was_typed": {
+    "hash": "8c9014eea00ed311d4c67ac1981d4f035388b793",
     "mode": "autonomous"
   },
   "src/anchor/selector.rs::tests::bad_selectors_are_refused": {
@@ -336,7 +344,11 @@
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::run": {
-    "hash": "45ed0e911a445dc13f49f4fc6fb423681d1b9f35",
+    "hash": "6a75b446257fac6e517ae68db1c7406737772772",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/anchor.rs::typed": {
+    "hash": "d7d01f7902c6e6fdb040e22832060c22227b4e96",
     "mode": "autonomous"
   },
   "src/cli/commands/apply.rs::current": {
@@ -360,7 +372,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/check.rs::run": {
-    "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1",
+    "hash": "f9417e7068335ea2435598b3b3c6c009963190d1",
     "mode": "autonomous"
   },
   "src/cli/commands/checkin.rs::run": {
@@ -469,6 +481,18 @@
   },
   "src/cli/commands/which.rs::run": {
     "hash": "6932aeed879ad9aab1bb95d63790ddf3c3f23570",
+    "mode": "autonomous"
+  },
+  "src/cli/env.rs::<Env>::here": {
+    "hash": "085af1f6552bb0529c3540919ffba2229436e68f",
+    "mode": "autonomous"
+  },
+  "src/cli/env.rs::<Env>::some_specs": {
+    "hash": "b178d1a3f8cb43946204d94185fd5286ae0e4483",
+    "mode": "autonomous"
+  },
+  "src/cli/env.rs::<Env>::specs": {
+    "hash": "8910e0f04e031b3ee85c3253c3098f47c78116f6",
     "mode": "autonomous"
   },
   "src/cli/env.rs::<Env>::writer": {
@@ -1347,6 +1371,10 @@
     "hash": "d2bba3265da068010a0eadb54b8c4bb269567f90",
     "mode": "autonomous"
   },
+  "src/store/repo.rs::<Repo>::spec_around": {
+    "hash": "c00826368fc3999c256ef06accc8b7667abfbebf",
+    "mode": "autonomous"
+  },
   "src/store/repo.rs::<Repo>::state_dir": {
     "hash": "5d1ee75ce407752464878ae78b0e0712f0fd6c1a",
     "mode": "autonomous"
@@ -1357,6 +1385,10 @@
   },
   "src/store/repo.rs::tests::specs_are_found_at_or_below_the_start": {
     "hash": "70c5151dad84ebb60b50972c638ff200e13effd6",
+    "mode": "autonomous"
+  },
+  "src/store/repo.rs::tests::the_spec_around_a_directory_is_found_no_higher_than_the_root": {
+    "hash": "e4b4f645c0af1a35307de21950e534ed76dfb5f8",
     "mode": "autonomous"
   },
   "src/store/save.rs::RetiredFile": {
@@ -1505,6 +1537,10 @@
   },
   "tests/anchor.rs::a_record_no_requirement_names_is_an_error": {
     "hash": "cb437f3bf3140d7095e9b03446c173db7aa880a7",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::a_selector_typed_in_a_subdirectory_is_read_from_there": {
+    "hash": "2cb410282ed8a8f4f5024f90adfd1f5912858fd3",
     "mode": "autonomous"
   },
   "tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error": {
@@ -2353,6 +2389,14 @@
   },
   "tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically": {
     "hash": "2869887b5dd237d849b8b6e527e4329f14babe6a",
+    "mode": "autonomous"
+  },
+  "tests/store.rs::a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two": {
+    "hash": "62873dac1c7738a03d1cdc0842eac3d1cd96a8f3",
+    "mode": "autonomous"
+  },
+  "tests/store.rs::a_run_with_no_spec_around_or_below_uses_the_only_spec": {
+    "hash": "ace8ae29a67d470a1276eae04f0b615a425cbc7c",
     "mode": "autonomous"
   },
   "tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message": {

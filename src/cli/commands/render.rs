@@ -1,4 +1,4 @@
-//! `render`: write the markdown views of every spec at or below where it runs.
+//! `render`: write the markdown views of the specs a run covers.
 
 use std::collections::BTreeMap;
 
@@ -28,12 +28,7 @@ pub fn run(env: &Env, args: RenderArgs) -> Result<u8, CliError> {
     } else {
         None
     };
-    let specs = env.specs(&repo)?;
-    if specs.is_empty() {
-        return Err(CliError::Usage(
-            "no spec at or below this directory; create one with `spottor init`".into(),
-        ));
-    }
+    let specs = env.some_specs(&repo)?;
     let mut out_of_step = 0usize;
     let mut unreadable = false;
     for dir in specs {

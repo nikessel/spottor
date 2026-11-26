@@ -202,7 +202,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 3 | 168 | 0 | 2 | 173 |
+| requirement | 0 | 171 | 0 | 2 | 173 |
 | decision | 0 | 134 | 0 | 2 | 136 |
 | question | 2 | 0 | 0 | 0 | 2 |
 | assumption | 0 | 1 | 0 | 0 | 1 |

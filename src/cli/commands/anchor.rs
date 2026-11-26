@@ -9,7 +9,7 @@ use super::super::{CliError, Env};
 use super::apply::current_of;
 use crate::anchor::drift::{Status, status};
 use crate::anchor::resolve::{Resolver, Selected, Selection};
-use crate::anchor::selector::Target;
+use crate::anchor::selector::{SelectorError, Target, rebase};
 use crate::anchor::{AnchorError, resolver};
 use crate::auto::code_mode::{CodeModeArg, Recorded, hold_to_ceilings, record_code};
 use crate::diag::Registry;
@@ -27,8 +27,9 @@ use crate::write::{ChangeError, Touch, Transaction};
 pub struct AnchorArgs {
     /// The requirement.
     pub id: String,
-    /// Anchor what implements it. A selector: `DIR/`, `FILE`, `FILE:FIRST-LAST`, `FILE#heading`,
-    /// `FILE::path::to::part` (a Rust symbol: `src/a.rs::Type::method`, `src/a.rs::<Type as Trait>::f`).
+    /// Anchor what implements it. A selector, its path read from the current directory: `DIR/`,
+    /// `FILE`, `FILE:FIRST-LAST`, `FILE#heading`, `FILE::path::to::part` (a Rust symbol:
+    /// `src/a.rs::Type::method`, `src/a.rs::<Type as Trait>::f`).
     #[arg(long = "impl", value_name = "SELECTOR")]
     pub implementation: Vec<String>,
     /// Anchor what enforces it: `CLASS:SELECTOR`, CLASS one of construction, analysis, test,
@@ -48,14 +49,18 @@ pub struct AnchorArgs {
     pub code: CodeModeArg,
 }
 
-/// A selector as a user writes it, in canonical form.
-pub fn user_target(res: &Resolver<'_>, written: &str) -> Result<Target, AnchorError> {
-    let written = written.strip_prefix("./").unwrap_or(written);
-    let text = match written.strip_prefix("lint:") {
-        Some(lint) => format!("Cargo.toml::lints::{lint}"),
-        None => written.to_owned(),
-    };
-    let t = match Target::parse(&text)? {
+/// A selector as a user writes it, relative to the root: `lint:NAME` names a lint of the root
+/// manifest, and a path is read from `here`, where the run is (relative to the root).
+fn typed(here: &str, written: &str) -> Result<String, SelectorError> {
+    match written.strip_prefix("lint:") {
+        Some(lint) => Ok(format!("Cargo.toml::lints::{lint}")),
+        None => rebase(written, here),
+    }
+}
+
+/// A selector as a user writes it in `here`, in canonical form.
+pub fn user_target(res: &Resolver<'_>, here: &str, written: &str) -> Result<Target, AnchorError> {
+    let t = match Target::parse(&typed(here, written)?)? {
         Target::File(p) if !res.wt.is_file(p.as_str())? && res.wt.is_dir(p.as_str())? => {
             Target::Dir(p)
         }
@@ -158,11 +163,12 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     let registry = Registry::standard();
     let writer = env.writer(&repo)?;
     let res = resolver(&repo, &config)?;
+    let here = env.here(&repo);
 
     // Resolve every new selector before the write, so a bad one stops it.
     let mut new_impl = Vec::new();
     for s in &args.implementation {
-        let t = user_target(&res, s)?;
+        let t = user_target(&res, &here, s)?;
         let now = res.select(&t).map_err(AnchorError::from)?;
         new_impl.push((t, now));
     }
@@ -176,25 +182,26 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
                     "`{s}` is not CLASS:SELECTOR (classes: construction, analysis, test, inspection)"
                 ))
             })?;
-        let t = user_target(&res, sel)?;
+        let t = user_target(&res, &here, sel)?;
         let now = res.select(&t).map_err(AnchorError::from)?;
         check_enforcer(class, &t, &now).map_err(|e| AnchorError::Refused(e.to_string()))?;
         new_enf.push((class, t, now));
     }
-    // A selector to remove matches as written, as parsed, or as `--impl` would have stored it;
-    // the last needs the content, so content that is gone still matches the first two.
+    // A selector to remove matches as written (read from where the run is), as parsed, or as
+    // `--impl` would have stored it; the last needs the content, so content that is gone still
+    // matches the first two.
     let mut removed = Vec::new();
     for s in &args.remove {
-        let written = s.strip_prefix("./").unwrap_or(s);
-        let mut forms = vec![written.to_owned()];
-        if let Ok(t) = Target::parse(written) {
+        let written = typed(&here, s).map_err(AnchorError::from)?;
+        let mut forms = vec![written.clone()];
+        if let Ok(t) = Target::parse(&written) {
             forms.push(t.to_string());
         }
-        if let Ok(t) = user_target(&res, written) {
+        if let Ok(t) = user_target(&res, &here, s) {
             forms.push(t.to_string());
         }
         forms.dedup();
-        removed.push((written.to_owned(), forms));
+        removed.push((written, forms));
     }
 
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;

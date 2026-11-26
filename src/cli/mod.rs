@@ -26,7 +26,7 @@ pub struct Cli {
     /// Run in this repository instead of the one around the current directory.
     #[arg(long, global = true, value_name = "DIR")]
     pub repo: Option<PathBuf>,
-    /// The spec to write to, when more than one is at or below the current directory.
+    /// The spec to use, when the current directory is in none and more than one is below it.
     #[arg(long, global = true, value_name = "DIR")]
     pub spec: Option<PathBuf>,
     /// Today's date (YYYY-MM-DD), the only outside input; defaults to the UTC date now.
@@ -87,7 +87,7 @@ pub enum Command {
     Term(term::TermArgs),
     /// Edit the plain vocabulary.
     Word(word::WordArgs),
-    /// Check every spec at or below the current directory.
+    /// Check the spec around the current directory, else every spec below it, else the only one.
     Check(check::CheckArgs),
     /// Show items, with their links both ways.
     Show(show::ShowArgs),

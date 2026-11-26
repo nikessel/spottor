@@ -232,31 +232,31 @@ How a spec is held in files, read, written, locked and configured.
 
 > WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.
 
-- **Status:** proposed since 2026-11-26
+- **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
+- **Implemented in:** `src/store/repo.rs::<Repo>::spec_around` (autonomous), `src/cli/env.rs::<Env>::specs` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two` (autonomous), test: `src/store/repo.rs::tests::the_spec_around_a_directory_is_found_no_higher_than_the_root` (autonomous)
 
 ### <a id="store-r016"></a>STORE-R016 The only spec
 
 > WHEN no spec is at or below the directory where spottor runs, and the repository holds one spec, spottor SHALL use that spec.
 
-- **Status:** proposed since 2026-11-26
+- **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
+- **Implemented in:** `src/cli/env.rs::<Env>::specs` (autonomous), `src/cli/env.rs::<Env>::some_specs` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_run_with_no_spec_around_or_below_uses_the_only_spec` (autonomous)
 
 ### <a id="store-r017"></a>STORE-R017 An example configuration
 

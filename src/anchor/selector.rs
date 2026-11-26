@@ -106,6 +106,9 @@ pub enum SelectorError {
     /// An empty heading.
     #[error("`{0}` names no heading after `#`")]
     BadHeading(String),
+    /// A typed path that leads out of the repository.
+    #[error("`{0}` leads outside the repository root")]
+    LeavesRoot(String),
 }
 
 /// Split a part path at `::` outside angle brackets (`<Foo as fmt::Display>::fmt`).
@@ -140,6 +143,45 @@ fn parse_lines(s: &str) -> Option<(usize, usize)> {
     }
     let (first, last) = (a.parse().ok()?, b.parse().ok()?);
     (first >= 1 && first <= last).then_some((first, last))
+}
+
+/// Split a selector into its path and the rest, in the order [`Target::parse`] reads them.
+fn split_path(s: &str) -> (&str, &str) {
+    let at = if let Some(i) = s.find("::") {
+        i
+    } else if let Some(i) = s.rfind('#') {
+        i
+    } else if let Some(i) = s.rfind(':') {
+        i
+    } else if s.ends_with('/') {
+        s.len() - 1
+    } else {
+        s.len()
+    };
+    s.split_at(at)
+}
+
+/// A selector typed in `base`, a directory relative to the root (`""` at the root), written
+/// relative to the root: its path joined to `base`, with `.` and `..` resolved by their text alone,
+/// so that it can name content that is gone.
+pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
+    let (path, rest) = split_path(s);
+    if path.starts_with('/') {
+        return Err(SelectorError::BadPath(path.to_owned()));
+    }
+    let mut parts: Vec<&str> = base.split('/').filter(|c| !c.is_empty()).collect();
+    for c in path.split('/') {
+        match c {
+            "" | "." => {}
+            ".." => {
+                if parts.pop().is_none() {
+                    return Err(SelectorError::LeavesRoot(s.to_owned()));
+                }
+            }
+            c => parts.push(c),
+        }
+    }
+    Ok(format!("{}{rest}", parts.join("/")))
 }
 
 impl Target {
@@ -256,6 +298,26 @@ mod tests {
         ] {
             assert!(Target::parse(s).is_err(), "{s}");
         }
+    }
+
+    #[test]
+    fn a_typed_selector_is_read_from_where_it_was_typed() {
+        for (typed, base, root) in [
+            ("a.rs::f", "src", "src/a.rs::f"),
+            ("../x.rs::T::f", "src/cli", "src/x.rs::T::f"),
+            ("./b/c.md#the-lock", "docs", "docs/b/c.md#the-lock"),
+            ("a.rs:3-9", "src", "src/a.rs:3-9"),
+            ("../store/", "src/cli", "src/store/"),
+            ("../../README.md", "src/cli", "README.md"),
+            ("src/a.rs", "", "src/a.rs"),
+        ] {
+            assert_eq!(rebase(typed, base).unwrap(), root, "{typed} in {base}");
+        }
+        assert_eq!(
+            rebase("../../x.rs", "src"),
+            Err(SelectorError::LeavesRoot("../../x.rs".into()))
+        );
+        assert!(rebase("/abs.rs", "src").is_err());
     }
 
     #[test]

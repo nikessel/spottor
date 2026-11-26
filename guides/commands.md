@@ -130,3 +130,5 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
   The mode belongs to the code, once for all the requirements that name it: anchoring code that
   already has a record keeps its mode, so declare one only when you know how that code was
   written. Alone, `--code-mode` sets the mode of all the code the requirement names.
+- Type a selector as the shell sees it: a path is read from the directory where spottor runs, so
+  a path the shell completed names the same file.

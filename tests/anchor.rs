@@ -750,3 +750,41 @@ fn an_unreadable_parse_cache_entry_is_built_again() {
     // The entry was written again: the next check reads it.
     assert_eq!(lab.content_diags(), vec![]);
 }
+
+#[test]
+fn a_selector_typed_in_a_subdirectory_is_read_from_there() {
+    let lab = lab_with_content();
+    let id = lab.req.to_string();
+    let o = lab.run_in(
+        "src/util",
+        &[
+            "anchor",
+            &id,
+            "--impl",
+            "../lib.rs::pick",
+            "--impl",
+            "./more.rs",
+        ],
+    );
+    assert!(o.status.success(), "{}", text(&o));
+    let sels: Vec<String> = lab
+        .requirement()
+        .anchors
+        .implementation
+        .iter()
+        .map(|a| a.0.clone())
+        .collect();
+    assert_eq!(sels, ["src/lib.rs::pick", "src/util/more.rs"]);
+    // Removing reads the path by its text alone, so content that is gone is still named.
+    fs::remove_file(lab.root().join("src/util/more.rs")).unwrap();
+    let o = lab.run_in("src/util", &["anchor", &id, "--remove", "more.rs"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.requirement().anchors.implementation.len(), 1);
+    let o = lab.run_in("src", &["anchor", &id, "--impl", "../../x.rs"]);
+    assert!(!o.status.success());
+    assert!(
+        text(&o).contains("leads outside the repository root"),
+        "{}",
+        text(&o)
+    );
+}

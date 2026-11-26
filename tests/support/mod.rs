@@ -80,10 +80,21 @@ impl Lab {
     }
 
     pub fn run_env(&self, args: &[&str], env: &[(&str, &str)]) -> Output {
+        self.run_at(&self.root(), args, env)
+    }
+
+    /// Run the binary in a directory of the repository (created if missing).
+    pub fn run_in(&self, dir: &str, args: &[&str]) -> Output {
+        let at = self.root().join(dir);
+        fs::create_dir_all(&at).expect("mkdir");
+        self.run_at(&at, args, &[])
+    }
+
+    fn run_at(&self, at: &Path, args: &[&str], env: &[(&str, &str)]) -> Output {
         let mut c = Command::new(env!("CARGO_BIN_EXE_spottor"));
         c.args(args)
             .args(["--date", "2026-11-25", "--author", "tester"])
-            .current_dir(self.root())
+            .current_dir(at)
             .env_remove("SPOTTOR_AGENT")
             .env("NO_COLOR", "1")
             .env("XDG_CONFIG_HOME", self.home.path());
