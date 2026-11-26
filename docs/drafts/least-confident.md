@@ -84,7 +84,112 @@ check; the first was a question, which the coordinator answered.
   ids_allowed` exempts `tests/**`, `guides/**` and `docs/format.md` from ANCHOR-D007 (a spec id
   in a content file is an error): tests build specs of their own whose ids match by chance, and
   the guides and the format document show ids as examples.
-- **Seven requirements are enforced by construction alone**, not also by their tests: MODEL-R002,
-  MODEL-R006, MODEL-R010, MODEL-R012, REVIEW-R003, REVIEW-R004, REVIEW-R011. The tests that
-  exercise these types exist but are not anchored as enforcers, so a change to them does not
-  show as drift on these requirements.
+- **One requirement is enforced by construction alone**, not also by a test: MODEL-R010 (each
+  item is in one state of the one lifecycle, held by the `Lifecycle` type). The review pass gave tests to
+  the six others first listed here (MODEL-R002, MODEL-R006, MODEL-R012, REVIEW-R003, REVIEW-R004,
+  REVIEW-R011): MODEL-R002, MODEL-R012 and REVIEW-R011 held text that could be empty, which a
+  `String` does not refuse, so they were not construction in fact until a non-empty text type
+  replaced it.
+- **`amend --wording-only`** is the lead's choice of how an author marks a change as wording only
+  (REVIEW-R014 had no way to mark one but a hand edit). CLI-D009 keeps one command for rewording,
+  so it is a flag of `amend`, not a command `rephrase`; the tool trusts the mark, as REVIEW-D011
+  rules, and the citing items still come back.
+
+## Found by the review pass
+
+After the build, four reviewers that did not write the code read all of it, each for one concern:
+invalid states the types allow, error handling, tests that prove what the code does when it runs,
+and fidelity to this spec (each of the 138 requirements against the code, mostly by running the
+binary). Each fix came with a test that failed on the old code and is anchored as an enforcer of
+the requirement it proves.
+
+| Review | Findings | Fixed | Listed below |
+|---|---|---|---|
+| Error handling | 16 | 15 | 1 |
+| Invalid states | 13 | 9 (one in part) | 4 |
+| Tests | 11 | 11 | 0 |
+| Spec fidelity | 46 | 29, and one in part | 16 |
+
+These are left for nikessel, because each needs a ruling, a change of the file format, or a
+rewording of the spec:
+
+**Rulings**
+
+- **Where `unknown` sits among the rungs** (AUTO-D007 lists it without placing it). The code now
+  ranks a write of unknown mode above every ceiling below autonomous, so it is refused where a
+  ceiling applies. The alternative: refuse unknown for new writes and keep it only for history.
+- **Whether a delegated decision's on-behalf grade is "the grade of an item"** (REVIEW-R002). A
+  fall in it brings no citer back now. Counting it means re-pinning the citers of the 67 delegated
+  decisions in this spec. The same question holds for the grade of a need's link to a group
+  (REVIEW-D004).
+- **Which files the spec-id scan reads** (ANCHOR-D007 says any content file; the code reads only
+  governed directories and anchored files). Reading every file reports the ids in this
+  repository's README and drafts unless `ids_allowed` names them.
+- **Whether every command's output is limited** (CLI-R004): only `check` and `lint-text` are now.
+- **What a test is in a custom language** (PARSE-R007, PARSE-D006): with a custom parser, test
+  enforcers are never checked, and a line-range test enforcer is accepted as it is.
+- **Whether `move` rewrites old ids in other items' prose** (CLI-R010, CLI-D010): it does not;
+  rewriting prose changes their wording.
+- **Which directories the spec walk skips** (STORE-R009): every dot directory and every `target`
+  directory at any depth, and nothing below a spec.
+- **The exit code of a refused write** (CLI-D008): `render` and `fmt` exit 1 on an unreadable
+  spec, and `fmt` exits 0 when there is no spec.
+- **Ids in prose in the views** (VIEW-R004): shown bare, not as links, because a prose id may not
+  resolve.
+- **Weak grounds** (REVIEW-R006, REVIEW-D006): no command takes the sentence on why (a hand edit
+  only), and the reach is fixed in the code though D006 says configuration.
+- **Unknown files in a spec directory** (STORE): a misspelled kind directory is never reported;
+  that needs a ruling on what else may live in a spec (a README, the views, a nearer
+  `spottor.toml`).
+- **When a missing enforcer is reported**: a requirement may list one enforcer class twice, and a
+  listed class with no anchor is not reported; a check fires on every requirement not yet built.
+- **Items named inside review points and deferral events** are not checked as links; an event that
+  names a missing item never fires, and only the backstop check bounds the wait.
+
+**Format changes**
+
+- **Five kinds record no terms** (LANG-R009): an assumption, question, spike, dimension or group
+  whose term is redefined does not come due. Needs and non-goals were fixed in the review.
+- **The vocabulary has no history** (AUTO-R001): `word add` and `word remove` record no mode,
+  author or ceiling, since the vocabulary file is shared by specs.
+- **An area has no lifecycle** (MODEL-R010, MODEL-D001 counts the area as a kind): either exempt
+  it in the decision or add one.
+- **Directory-anchor drift keeps only tree ids** (ANCHOR-R012): git may collect the objects, and
+  the diff is then lost.
+- **The Rust normal form** (PARSE-R004) misses rustfmt's removal of nested parentheses and the
+  merging of derives, so such an edit drifts an anchor; a new form re-hashes every Rust anchor.
+- **A requirement not yet built holds the mode `unknown: not built yet`**, a value with a meaning
+  of its own; removing its last implementation anchor keeps the old mode.
+- **Small load checks no requirement asks for**: an option key is free text, and a decision's
+  chosen key may equal a rejected one; a report's hash is not checked against its file; an empty
+  unknown mode, term names and reason keys load unchecked; a period may be renewed before it
+  starts.
+
+**Spec rewordings**
+
+- **Text that is never linted** (LANG-R013, LANG-R008): non-goal guards, the reasons of later
+  parents, `how_you_will_know`, the cost of a criticality and the spec title. Linting them reports
+  errors in this spec's own text.
+- **Another area's multi-word term passes** (LANG-R010), and the message names only its lone word.
+- **Statements that claim more than their decisions**: STORE-R011 (each item in a file of its
+  own), STORE-R012 (it names an index), ANCHOR-R001 (any item is anchorable; only requirements
+  are, and a file whose name holds `#` or `:` is not anchorable whole), AUTO-R014 and AUTO-R017
+  (overlap and active time per human).
+- **Behaviour no requirement states**: content that does not read is an error, never an absence
+  (suggested: "IF a content file does not read, THEN spottor SHALL report an error that names
+  it"); a decision and the question it answers hold one link from both sides, and a check (M014)
+  reports a hand edit that leaves one side; an unknown section of the configuration is an error;
+  `check --due` keeps every error. A report whose markdown does not read is neither due nor
+  re-hashed, and nothing says so.
+- **Decisions no code carries**: AUTO-R006 holds, but no command sets `risk_binding`; STORE-D003
+  says `check --fix` migrates the format, and nothing does.
+
+**Limits of fixes made in the review**
+
+- `check --base` checks the base spec with today's configuration. A custom parser is not allowed
+  at the base (trust is kept per repository root), so its anchors fail there, which can hide an
+  error of the same kind now.
+- An old id is followed by `review`, `defer`, `anchor` and the links of `new`, but not inside a
+  point (`--until X:word`, `--next`), and `review` and `defer` echo the id as it was typed.
+- A delegated decision written without `--on-behalf-*` is refused now; one already in a spec
+  without it is reported by no check.
