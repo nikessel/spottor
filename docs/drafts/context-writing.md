@@ -672,3 +672,23 @@ a yes on that list alone.
    day depths live in the viewer and the guide.
 
 Next: Phase 0, the items of part 3 written through spottor.
+
+## Written (Phase 0, 2026-11-26, code/spottor bb3b351)
+
+Written by the agent for nikessel through spottor. A change of chosen key can't be an amendment
+(the tool's rule: a change of meaning is a new item), so "amended" items became superseding ones:
+
+- **Decisions (active):** MODEL-D023 (context), D024 (apart), D025 (levels), D026 (bounds), D027
+  (shapes), D028 (quotes); REVIEW-D019 (entry), D020 (the agent records), D021 (last seen), D022
+  (due); AUTO-D015 (code mode on the code, supersedes AUTO-D009), AUTO-D016 (context autonomy);
+  ANCHOR-D010 (code.json); VIEW-D007 (blind first), D008 (depth asked for); STORE-D010 (spec
+  around the run, supersedes STORE-D004; STORE-R009 now cites it), STORE-D011 (example
+  configuration); CLI-D019 (typed paths); GUIDE-D006 (guide on context).
+- **Requirements (proposed until built):** MODEL-R017..R027 (R027 supersedes MODEL-R014 once
+  built), REVIEW-R018..R023, AUTO-R020..R026 (R020 supersedes AUTO-R011 once built; R025 is the
+  context ceiling, split from the default), ANCHOR-R016..R017, VIEW-R010..R013, STORE-R015..R017,
+  CLI-R019, GUIDE-R006.
+- **NEED-032** (the documented defaults are the tool's). Terms: context, pin, reference, quote,
+  selector, code record ("level" stays a plain word: lint levels and risk levels use it), and 74
+  plain words.
+- Several statements were narrowed to one act each (L005); the detail moved to the rationale.
