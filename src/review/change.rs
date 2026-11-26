@@ -136,6 +136,14 @@ fn review_item(
         repin(spec, id, target, now)?;
     }
     set_grades(spec, id, req, config, today, &came)?;
+    // A review records the report's markdown as it is now: a change to it is a new revision, so
+    // each item citing the report becomes due.
+    if let ItemId::Report(rid) = id
+        && let Some(now) = spec.report_markdown.get(rid).cloned()
+        && let Some(report) = spec.reports.get_mut(rid)
+    {
+        report.content = now;
+    }
     let core = spec
         .core_mut(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;

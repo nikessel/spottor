@@ -65,6 +65,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a deferral reaches its point, spottor SHALL make its item due for review.",
@@ -87,7 +100,7 @@
     "implementation": [
       {
         "selector": "src/review/due.rs::causes",
-        "hash": "dc09fd82292c577a0b858d2937b219924385d414"
+        "hash": "ae16d405e32039c632de5275c8eb9b707cebb502"
       }
     ],
     "enforcer": [

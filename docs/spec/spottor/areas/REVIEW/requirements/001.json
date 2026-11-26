@@ -76,6 +76,58 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.",
@@ -102,7 +154,7 @@
       },
       {
         "selector": "src/review/due.rs::causes",
-        "hash": "dc09fd82292c577a0b858d2937b219924385d414"
+        "hash": "ae16d405e32039c632de5275c8eb9b707cebb502"
       },
       {
         "selector": "src/review/due.rs::due",
@@ -111,6 +163,14 @@
       {
         "selector": "src/review/checks.rs::due_items",
         "hash": "633f30ff295dd0965d30876aae188e7ee8745d70"
+      },
+      {
+        "selector": "src/store/load.rs::report_markdown",
+        "hash": "2951dd8fab223181a9de512961d2bdeab35e7df5"
+      },
+      {
+        "selector": "src/review/change.rs::review_item",
+        "hash": "fdcb346f378847daf46b21584bf175948de3f587"
       }
     ],
     "enforcer": [
@@ -128,6 +188,11 @@
         "class": "test",
         "selector": "tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due",
         "hash": "570239d57193c278063d3296e3e4bbf92bc2bd1a"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due",
+        "hash": "123895728efa2e2f52e0b75f618e1ffcc0afe39a"
       }
     ]
   },

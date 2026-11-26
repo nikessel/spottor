@@ -153,6 +153,8 @@ pub enum Cause {
     ReviewPoint(Came),
     /// The point that ends a spike came.
     SpikeEnds(Came),
+    /// The markdown of a report differs from the content its last review recorded.
+    ReportEdited,
     /// A deferral came back.
     DeferralBack {
         /// The act it deferred.
@@ -179,6 +181,10 @@ impl fmt::Display for Cause {
             ),
             Cause::ReviewPoint(c) => write!(f, "its grade's review point came: {c}"),
             Cause::SpikeEnds(c) => write!(f, "the point that ends it came: {c}"),
+            Cause::ReportEdited => write!(
+                f,
+                "its markdown changed since its last review; a review records the change"
+            ),
             Cause::DeferralBack { act, came } => {
                 write!(f, "its deferred {} came back: {came}", act_word(*act))
             }
@@ -258,6 +264,14 @@ pub fn causes(spec: &Spec, today: Date, id: &ItemId, item: ItemRef<'_>) -> Vec<C
         && let Some(c) = clock.came(&s.ends)
     {
         out.push(Cause::SpikeEnds(c));
+    }
+    if let (ItemRef::Report(r), ItemId::Report(rid)) = (item, id)
+        && spec
+            .report_markdown
+            .get(rid)
+            .is_some_and(|now| now != &r.content)
+    {
+        out.push(Cause::ReportEdited);
     }
     out.extend(deferrals_back(&clock, &item.core().deferrals));
     out

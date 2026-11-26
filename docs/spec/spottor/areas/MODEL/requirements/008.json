@@ -91,6 +91,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF two items hold the same id, THEN spottor SHALL report an error.",
@@ -114,6 +140,10 @@
       {
         "selector": "src/store/load.rs::retired",
         "hash": "18368fc5c821827ff73918c8549a0d016ec3eda4"
+      },
+      {
+        "selector": "src/store/load.rs::retired_keys_twice",
+        "hash": "72834a2026713a66448782eaced0367654ef2ec7"
       }
     ],
     "enforcer": [
@@ -126,6 +156,11 @@
         "class": "test",
         "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live",
         "hash": "527a61e1986541d0a8ea3c0953b3ac58a52ee606"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept",
+        "hash": "8e9c264867c37d0dc2cc7aee133a582ee0b1efcd"
       }
     ]
   },

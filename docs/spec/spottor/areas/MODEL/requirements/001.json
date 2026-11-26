@@ -45,6 +45,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a grade gives a likelihood at a confidence below high, THEN spottor SHALL report an error.",
@@ -75,7 +88,7 @@
       },
       {
         "selector": "src/store/load.rs::<Reader<'_>>::raw_checks",
-        "hash": "ec60ac9bb97d26221bd5140809ed9cfb6674e898"
+        "hash": "ddb8edb8b4727cd3eb7451936fe156acb285cf30"
       }
     ],
     "enforcer": [

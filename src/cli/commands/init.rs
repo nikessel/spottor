@@ -109,7 +109,7 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         || repo.root.join(".config").join(CONFIG_FILE).is_file();
     if !has_config {
         let text = format!(
-            "# spottor configuration. Nearer spottor.toml files in subdirectories override key by key.\n\n[spec]\n# Ids are final only on this branch; ids made elsewhere are renumbered on merge.\nmain_branch = \"{main}\"\n"
+            "# spottor configuration. Nearer spottor.toml files in subdirectories override key by key.\n\n[spec]\n# Ids are final only on the main branch; ids made elsewhere are renumbered on merge.\n# Unset, it is found each time: origin/HEAD, then main, then master. Found now: {main}.\n# main_branch = \"{main}\"\n"
         );
         files.push((repo.root.join(CONFIG_FILE), text.into_bytes()));
     }
@@ -142,7 +142,8 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     Ok(0)
 }
 
-/// The main branch to propose: found locally (`origin/HEAD`, then `main`, then `master`), and
+/// The main branch to name in the configuration, commented out so that the lookup keeps running
+/// (a pinned `main` would read the local branch and never `origin/HEAD`): found locally (`origin/HEAD`, then `main`, then `master`), and
 /// `main` where there is no git, or a repository with no branch yet.
 fn main_branch(repo: &Repo) -> Result<String, CliError> {
     if repo.git_dir.is_none() {

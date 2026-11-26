@@ -102,6 +102,9 @@ pub struct Spec {
     /// Kinds whose retired file exists but could not be read: the numbers already given to them
     /// are unknown, so none is given out until the file reads.
     pub unreadable_retired: BTreeSet<ItemKind>,
+    /// The hash of each live report's markdown as it reads on disk, set on load (a report whose
+    /// markdown does not read has none). A review takes it as the report's content.
+    pub report_markdown: BTreeMap<ReportId, Revision>,
     /// The activity log (`activity.log`), written only by the activity commands.
     pub activity: Activity,
 }
@@ -223,6 +226,7 @@ impl Spec {
             tombstones: BTreeMap::new(),
             unreadable: BTreeSet::new(),
             unreadable_retired: BTreeSet::new(),
+            report_markdown: BTreeMap::new(),
             activity: Activity::default(),
         }
     }

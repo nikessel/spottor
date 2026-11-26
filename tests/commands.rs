@@ -11,6 +11,7 @@ use spottor::model::id::ItemId;
 use spottor::model::kinds::Answer;
 use spottor::model::spec::Resolution;
 use spottor::store::Repo;
+use spottor::store::config::Config;
 use spottor::store::load::{Outcome, load};
 
 fn spottor(dir: &Path, args: &[&str]) -> Output {
@@ -841,6 +842,23 @@ fn the_main_branch_is_found_from_origin_head_then_main_then_master() {
         (found.rev.as_str(), found.source),
         ("release", MainSource::Configured)
     );
+    // init names what it found but pins nothing, so the lookup keeps reading origin/HEAD.
+    ok(
+        dir,
+        &[
+            "init",
+            "spec",
+            "--title",
+            "Demo",
+            "--default-mode",
+            "options:human_first",
+            "--ceiling",
+            "recommend",
+        ],
+    );
+    let config = Config::load(&repo, &dir.join("spec")).unwrap();
+    assert_eq!(config.spec.main_branch, None);
+    assert!(read(dir, "spottor.toml").contains("Found now: trunk."));
 }
 
 #[test]
@@ -1124,4 +1142,63 @@ fn a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported() {
     ok(dir, &wont("The tool runs no server, as is appropriate."));
     let (_, out) = check(dir, &[]);
     assert!(out.contains("L007"), "{out}");
+}
+
+#[test]
+fn an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept() {
+    let d = git_repo();
+    let dir = d.path();
+    with_retired_file(dir);
+    let path = "spec/.retired/requirement.json";
+    let file: serde_json::Value = serde_json::from_str(&read(dir, path)).unwrap();
+    let first = file["items"]["CORE-R002"].to_string();
+    let mut second = file["items"]["CORE-R002"].clone();
+    second["title"] = serde_json::Value::from("Another copy");
+    let twice = format!("{{\"items\": {{\"CORE-R002\": {first}, \"CORE-R002\": {second}}}}}\n");
+    fs::write(dir.join(path), &twice).unwrap();
+    let (code, out) = check(dir, &[]);
+    assert_ne!(code, Some(0), "{out}");
+    assert!(out.contains("M002"), "{out}");
+    assert!(out.contains("written twice"), "{out}");
+    // A rewrite keeping only the last copy would lose the first without a word.
+    spottor(dir, &["fmt"]);
+    assert_eq!(read(dir, path), twice);
+}
+
+#[test]
+fn an_edited_report_is_due_and_its_review_makes_each_citer_due() {
+    let d = git_repo();
+    let dir = d.path();
+    spec_in(dir);
+    let md = dir.join("spec/areas/CORE/reports/timing.md");
+    fs::create_dir_all(md.parent().unwrap()).unwrap();
+    fs::write(&md, "# Timing\n\nFast.\n").unwrap();
+    ok(
+        dir,
+        &[
+            "new",
+            "report",
+            "--area",
+            "CORE",
+            "--title",
+            "Timing",
+            "--file",
+            "timing.md",
+            "--grade",
+            "medium@2027-01-25",
+        ],
+    );
+    requirement(dir, "CORE", &["--cites", "CORE-E001"]);
+    let (_, out) = check(dir, &["--due"]);
+    assert!(!out.contains("CORE-E001"), "{out}");
+
+    fs::write(&md, "# Timing\n\nSlow after all.\n").unwrap();
+    let (_, out) = check(dir, &["--due"]);
+    assert!(out.contains("markdown changed"), "{out}");
+    assert!(!out.contains("new revision"), "{out}");
+
+    ok(dir, &["review", "CORE-E001"]);
+    let (_, out) = check(dir, &["--due"]);
+    assert!(!out.contains("markdown changed"), "{out}");
+    assert!(out.contains("CORE-E001 has a new revision"), "{out}");
 }

@@ -109,6 +109,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a spec file is malformed, THEN spottor SHALL report it without loading any part of it.",
@@ -131,7 +144,7 @@
     "implementation": [
       {
         "selector": "src/store/load.rs::<Reader<'_>>::parse",
-        "hash": "7d14d717a09b2b36205ee55110bebf1a14116c2e"
+        "hash": "b07ec39ebac0a110ab3e7224e659019809ac204a"
       },
       {
         "selector": "src/store/load.rs::unknown_fields",

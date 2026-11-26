@@ -23,14 +23,14 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 > WHEN an item gets a new revision, spottor SHALL make each item that cites it due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause`, `src/review/due.rs::causes`, `src/review/due.rs::due`, `src/review/checks.rs::due_items`
-- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due`
+- **Implemented in:** `src/review/due.rs::link_cause`, `src/review/due.rs::causes`, `src/review/due.rs::due`, `src/review/checks.rs::due_items`, `src/store/load.rs::report_markdown`, `src/review/change.rs::review_item`
+- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due`, test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due`
 - **Code mode:** autonomous
 
 ### <a id="review-r002"></a>REVIEW-R002 A fallen grade is due
@@ -56,7 +56,7 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 > spottor SHALL hold a review point in each grade.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -125,7 +125,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 > WHEN a deferral reaches its point, spottor SHALL make its item due for review.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review

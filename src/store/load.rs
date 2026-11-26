@@ -6,8 +6,8 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use serde::Serialize;
-use serde::de::DeserializeOwned;
+use serde::de::{DeserializeOwned, IgnoredAny, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
 use super::layout::{self, AREA_JSON, AREAS_DIR, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON};
@@ -17,6 +17,7 @@ use crate::model::activity::{ACTIVITY_LOG, Activity, ActivityLog, LogError};
 use crate::model::grade::likelihoods_below_high;
 use crate::model::id::{AreaCode, AreaId, ItemId, Number, ReportId, SpecId};
 use crate::model::link::{group_links_without_grade, parents_without_reason};
+use crate::model::revision::Revision;
 use crate::model::setup::{Compatibility, FORMAT_VERSION, FormatVersion, SpecFile};
 use crate::model::spec::AreaEntry;
 use crate::model::{ItemKind, Spec};
@@ -160,7 +161,7 @@ impl Reader<'_> {
                 return Ok(None);
             }
         };
-        if self.raw_checks(rel, &raw, &subject, shape) {
+        if self.raw_checks(rel, bytes, &raw, &subject, shape) {
             // A fixed error as well: lowering the rule's own code must not let the file drop
             // out of the spec unseen.
             self.malformed(
@@ -192,9 +193,29 @@ impl Reader<'_> {
     }
 
     /// Checks on the raw JSON that name a rule more precisely than a parse error would.
-    fn raw_checks(&mut self, rel: &Path, raw: &Value, subject: &Subject, shape: Shape) -> bool {
+    fn raw_checks(
+        &mut self,
+        rel: &Path,
+        bytes: &[u8],
+        raw: &Value,
+        subject: &Subject,
+        shape: Shape,
+    ) -> bool {
         let at = self.shown(rel);
         let mut found = Vec::new();
+        if let Shape::Retired(_) = shape {
+            for (section, key) in retired_keys_twice(bytes) {
+                let s = ItemId::parse(&key).map_or_else(|_| subject.clone(), Subject::Item);
+                found.push(
+                    Diagnostic::new(
+                        Code::IdHeldTwice,
+                        s,
+                        format!("{key} is written twice under /{section}; a reader keeps only the last copy, so the file is not loaded"),
+                    )
+                    .help("keep one; an id names one item, and a retired id is never given again"),
+                );
+            }
+        }
         for ptr in likelihoods_below_high(raw) {
             found.push(
                 Diagnostic::new(
@@ -246,6 +267,57 @@ impl Reader<'_> {
             .extend(found.into_iter().map(|d| d.at(at.clone())));
         any
     }
+}
+
+/// Keys written more than once under `/items` or `/tombstones` of a retired file, with the
+/// section. A JSON object keeps the last of two equal keys, so the first copy is otherwise lost
+/// without a word.
+fn retired_keys_twice(bytes: &[u8]) -> Vec<(&'static str, String)> {
+    #[derive(Default)]
+    struct Keys(Vec<String>);
+    impl<'de> Deserialize<'de> for Keys {
+        fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+            struct V;
+            impl<'de> Visitor<'de> for V {
+                type Value = Keys;
+                fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                    f.write_str("an object")
+                }
+                fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Keys, A::Error> {
+                    let mut keys = Vec::new();
+                    while let Some(k) = map.next_key::<String>()? {
+                        map.next_value::<IgnoredAny>()?;
+                        keys.push(k);
+                    }
+                    Ok(Keys(keys))
+                }
+            }
+            d.deserialize_map(V)
+        }
+    }
+    #[derive(Deserialize)]
+    struct Raw {
+        #[serde(default)]
+        items: Keys,
+        #[serde(default)]
+        tombstones: Keys,
+    }
+    // A file of another shape fails the typed parse later, with its own message.
+    let Ok(raw) = serde_json::from_slice::<Raw>(bytes) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for (section, Keys(keys)) in [("items", raw.items), ("tombstones", raw.tombstones)] {
+        let mut seen = BTreeSet::new();
+        let mut twice = BTreeSet::new();
+        for k in keys {
+            if !seen.insert(k.clone()) {
+                twice.insert(k);
+            }
+        }
+        out.extend(twice.into_iter().map(|k| (section, k)));
+    }
+    out
 }
 
 /// Keys present in `raw` but not in `back` (the typed value written back), other than empty ones.
@@ -402,6 +474,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         &mut s.assumptions
     })?;
     retired(&mut r, &mut spec, ItemKind::Spike, |s| &mut s.spikes)?;
+    spec.report_markdown = report_markdown(dir, &spec);
 
     if newer_minor.is_none() {
         let canonical = canonical_diagnostics(&r, &spec)?;
@@ -414,6 +487,21 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         unloaded: r.unloaded,
         newer_minor,
     })))
+}
+
+/// The hash of each live report's markdown, beside its sidecar. A file that does not read has
+/// none: the report is then neither due for an edit nor re-hashed by a review.
+fn report_markdown(dir: &Path, spec: &Spec) -> BTreeMap<ReportId, Revision> {
+    spec.reports
+        .iter()
+        .filter(|(_, r)| !r.core.status.is_retired())
+        .filter_map(|(id, r)| {
+            let sidecar = layout::item_path(&ItemId::Report(id.clone()));
+            let path = dir.join(sidecar.parent()?).join(&r.file);
+            let bytes = fs::read(path).ok()?;
+            Some((id.clone(), Revision::of_bytes(&bytes)))
+        })
+        .collect()
 }
 
 /// The activity log: absent is empty; a line that does not read makes the whole log malformed.

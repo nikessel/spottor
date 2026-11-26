@@ -22,7 +22,7 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 > IF a grade gives a likelihood at a confidence below high, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The grade is read from a spec file at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -135,8 +135,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/store/load.rs::retired`
-- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`
+- **Implemented in:** `src/store/load.rs::retired`, `src/store/load.rs::retired_keys_twice`
+- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`, test: `tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept`
 - **Code mode:** autonomous
 
 ### <a id="model-r009"></a>MODEL-R009 No broken link
