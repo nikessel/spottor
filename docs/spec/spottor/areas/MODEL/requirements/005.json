@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An area's list of dependencies says all it relies on only if every citation keeps to it (MODEL-D018); otherwise a requirement could rest on another area's assumption unseen.",
+    "overview": "It covers every pinned link: parents, cited decisions, assumptions and reports. Spec-wide items (needs, non-goals, groups, spec-wide reports) can be cited from anywhere, and a spec-wide item may cite into any area. The dependency list is read directly, not through other areas: if VIEW depends on STORE and STORE on MODEL, VIEW may not cite MODEL without listing it. A dependency on an unknown area, or on itself, is reported apart.",
+    "refs": [
+      {
+        "item": "MODEL-D018",
+        "revision": "c60598f05dde"
+      }
+    ],
+    "as_of": {
+      "revision": "7a9d2d018a77",
+      "code": "3c6f7841c1e5"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -54,6 +68,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

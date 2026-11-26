@@ -57,7 +57,7 @@ F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, tho
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
-- **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item
+- **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds
 - **Terms:** `kind`, `spottor`
 - **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous), `guides/` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind` (autonomous), test: `tests/guide.rs::there_is_a_guide_for_a_finding` (autonomous)
@@ -78,7 +78,7 @@ The anchor is the whole `guides/` directory, so a change to any guide, the metho
 
 The need guide tells authors not to write a need as "The tool SHALL ...", while check L012 asks for "spottor SHALL let &lt;a user&gt; &lt;act&gt;". The two disagree; the review brief on LANG-D005 notes that one of them must change.
 
-- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
+- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
 
 ### <a id="guide-r003"></a>GUIDE-R003 The method guide
 
@@ -216,7 +216,7 @@ The test checks that the guide prints with its main sections, and that the metho
 
 Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.
 
-- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context; [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context
+- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context
 
 ## Decisions
 
@@ -341,7 +341,7 @@ It touches the help of each command that writes (GUIDE-R004), which can end with
 
 Draft SG-GUID-03 (2026-11-25) set it out, with each rule that a check enforces naming the check's code. In the report of that day (EV-006), it was among the proposals that follow from a ruling already made, which the agent writes unless a title reads wrong. No session batch asked it. In session 1 (2026-11-23), the agent's review of toulmin 0.6.0's needs proposed keeping and widening the old need that the rules are shown before writing.
 
-- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Should each kind of item have a guide of its own, or should one guide hold the rules of every kind?
 
@@ -593,7 +593,7 @@ An agent reads the method guide at the start and a kind's guide before writing a
 
 The design of context began on 2026-11-26, when nikessel found the spec of AUTO-D009 too thin to review. The plan for that work first put how to write context into the guides of decision and question. The draft `docs/drafts/context-writing.md` (2026-11-26) set out the principles and levels; in round 1 nikessel answered: "The principles go into the guide." Part 3 of the draft then listed this decision with three options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context; [MODEL-D025](../areas/MODEL.md#model-d025) Context is written in levels of detail; [REVIEW-D020](../areas/REVIEW.md#review-d020) The agent records the reviews a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
+- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [REVIEW-D020](../areas/REVIEW.md#review-d020) The agent records the reviews a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
 
 **Question.** Where should spottor give the rules for writing the context of an item?
 

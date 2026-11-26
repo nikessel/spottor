@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "One need can be certain for the author and weak for open-source users (MODEL-D015), so the grade sits on each link from a need to a group.",
+    "overview": "`spottor link NEED-001 GROUP-002` refuses a link without `--grade`. A file with an ungraded group link does not read, and a scan of the raw file names the link first.",
+    "refs": [
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      }
+    ],
+    "as_of": {
+      "revision": "7875bd8c5a19",
+      "code": "9f1c3bc9d681"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -59,6 +77,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

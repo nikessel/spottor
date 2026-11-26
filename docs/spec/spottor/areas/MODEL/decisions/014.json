@@ -1,12 +1,28 @@
 {
-  "title": "No state of not graded yet",
+  "title": "Whether a graded claim may be left ungraded",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 7."
+    "summary": "Where a kind carries a grade (MODEL-D013), an author may not know yet how sure to be. The question is whether a grade may be missing for a while, or whether \"nothing known\" is itself a grade.",
+    "overview": "A **graded kind** is one whose type holds a grade: an assumption, a written report, a need's link to a group. A new claim often has no evidence at first.\n\nTwo readings of that state:\n- **not graded yet**: the grade is missing, and something should report it until it is set;\n- **very low confidence**: the lowest grade on the IPCC scale, which says honestly that little is known.\n\nIt touches the grade types, the checks, and the rule that a fall in grade brings the citing items back for review.",
+    "detail": "**Shapes.**\n\n```json\n\"grade\": \"very_low\"     // a grade\n\"grade\": null           // not graded yet\n```\n\n**Hard cases.**\n- *A report named but not written.* It has nothing to grade until it exists; its proposed state already says so.\n- *A need for a group nobody has asked.* Very low says little is known; a missing grade says nothing at all, and an item that cites it cannot tell.\n- *Falls in grade.* With a missing state, it is unclear whether going from none to low is a rise.",
+    "record": "Session 2, batch 7 (2026-11-25) set out the agent's design of grades in the type system and asked four questions; question 3 asked whether there is a \"not graded yet\" state, and stated the agent's view with it.",
+    "refs": [
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      },
+      {
+        "item": "MODEL-D011",
+        "revision": "e6821f559f18"
+      }
+    ],
+    "as_of": {
+      "revision": "b1eabd530e39"
+    }
   },
   "review": {
     "notes": [
@@ -53,20 +69,78 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "May a graded claim be left without a grade?",
   "options": {
     "ungraded": {
-      "summary": "A state of not graded yet."
+      "summary": "A state of not graded yet, reported until an author sets a grade.",
+      "gain": "A claim can be written before it is judged, and the report shows which claims still need judging.",
+      "cost": "A claim the spec rests on can stand with no grade at all, and every reader of grades must handle the missing case.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "struct Assumption { grade: Option<Grade>, .. }"
+        }
+      ]
     },
     "very-low": {
-      "summary": "Very low confidence, not a missing grade."
+      "summary": "A graded kind is always graded; knowing nothing is very low confidence.",
+      "gain": "Every claim states how sure it is, and the type has no missing state to handle.",
+      "cost": "An author must pick a grade before knowing much, and very low by default can hide that nobody looked.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "struct Assumption { grade: Grade, .. }   // no Option"
+        }
+      ]
     }
   },
   "ruling": "A graded kind is always graded, and knowing nothing is very low confidence.",
   "chosen": {
     "key": "very-low",
-    "because": "Very low confidence is an honest grade, and a missing one says nothing."
+    "because": "Very low confidence is an honest grade, and a missing one says nothing. The agent put this option first."
   },
   "rejected": {
     "ungraded": "It leaves a claim that the spec rests on with no grade at all."

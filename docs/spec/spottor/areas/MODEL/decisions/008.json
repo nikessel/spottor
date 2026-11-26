@@ -1,12 +1,24 @@
 {
-  "title": "Specific at every level",
+  "title": "Whether a parent requirement may be broad",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 1, round 2."
+    "summary": "A requirement can be the parent of narrower requirements. The question is whether that parent must be as specific and verifiable as a leaf, or may be a broader statement that only its children make precise.",
+    "overview": "A **leaf** is a requirement with no child requirement; a **parent** requirement has children that refine it. A requirement is meant to be specific and verifiable.\n\nThe tension: a parent covers more ground than its children. If only leaves must be precise, a parent can be a heading in sentence form. If every level must be precise, a parent has to say something checkable about a larger part.\n\nIt touches the language checks, which flag vague words in statements, and the review of a parent when its children change.",
+    "detail": "**Example.** A broad parent: \"spottor keeps the spec consistent.\" A precise parent of the same breadth: \"IF a link names an item that does not exist, THEN spottor SHALL report an error.\" Its children then say which links and how the error reads.\n\n**Hard cases.**\n- *A heading with children that all hold.* Under leaf-only, the parent is met by its children; under precise, it must still hold on its own.\n- *A parent nobody can test.* It cannot be shown met except through its children.\n\n**Comparable tools.** Standards that name levels (system, component) often allow higher levels to be less detailed; 0.6.0 named two levels.",
+    "record": "Session 2, batch 1, question 4 (2026-11-24) asked what a parent is and what levels are for. In the first round nikessel asked how a broad parent requirement fits with requirements being specific and actionable: is only a leaf specific, or does the definition change? The agent gave the facts on how levels are used elsewhere.",
+    "refs": [
+      {
+        "item": "MODEL-D006",
+        "revision": "0daee6f0599a"
+      }
+    ],
+    "as_of": {
+      "revision": "6746ff45eefb"
+    }
   },
   "review": {
     "notes": [
@@ -53,14 +65,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Must a parent requirement be as specific as a requirement with no child?",
   "options": {
     "leaf-only": {
-      "summary": "Only a requirement with no child is specific."
+      "summary": "Only a requirement with no child must be specific; a parent may state a broad aim that its children make precise.",
+      "gain": "Parents are easy to write and read as an outline of the spec.",
+      "cost": "A parent cannot be verified by itself, and the language checks must treat parents and leaves differently.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor keeps the spec consistent.   (met through its children)"
+        }
+      ]
     },
     "precise": {
-      "summary": "Every level is precise."
+      "summary": "Every level is precise and verifiable; a parent covers a larger part, not a vaguer one.",
+      "gain": "Every requirement can be checked on its own, and a parent never hides vagueness behind its children.",
+      "cost": "Broad parents are harder to write, and a statement that only groups its children has no place.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF a link names an item that does not exist, THEN spottor SHALL report an error."
+        }
+      ]
     }
   },
   "ruling": "A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one.",

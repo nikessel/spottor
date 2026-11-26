@@ -1,12 +1,32 @@
 {
-  "title": "No requirement before an area",
+  "title": "How a spec gets its first area",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 4."
+    "summary": "A requirement always sits in an area, so a new spec has nowhere to put its first one. This decides how a spec gets its first area, and with it whether the author must guess the parts of the system before the needs are known.",
+    "overview": "A spec starts with `spottor init`, which asks for the autonomy setup (AUTO-R007). Requirements always belong to an area (MODEL-D016), and their ids carry its code, as in `STORE-R004`. Until an area exists, `new requirement` has no home.\n\nThe early work on a spec is spec-wide: groups of users, needs, research. Where the parts of the system lie often shows only once the needs are written.\n\nIt touches what `init` asks, the stability of ids (a change in meaning gets a new id, but an id itself never changes, F18), and what a new author meets first.",
+    "detail": "**Scenario.** An author runs `spottor init`, writes three needs, and then tries:\n\n```text\nspottor new requirement --statement \"spottor SHALL …\"\n```\n\n**Hard cases.**\n- The author knows the parts from the start, for a small tool, and wants to write requirements at once.\n- The parts are guessed early and turn out wrong. Moving a requirement to another area gives it a new id.\n- A small spec that never needs a second area.\n\n**This project.** Its areas were left to sessions 1 and 2, so that the needs could show where the parts lie; MODEL and REVIEW came first, the other areas later (draft SG-AREA-01).",
+    "record": "Session 2, batch 4, question 6 (2026-11-25), after batch 3 had settled that requirements always belong to an area. It offered three options: `init` asks for the first area; a default unnamed area whose ids carry no code until a second area exists; or nothing special, with the first requirement refused until an area exists.",
+    "refs": [
+      {
+        "item": "MODEL-D016",
+        "revision": "9c56b0141f93"
+      },
+      {
+        "item": "MODEL-R004",
+        "revision": "c5ab4b414c1c"
+      },
+      {
+        "item": "AUTO-R007",
+        "revision": "2862834fe2e9"
+      }
+    ],
+    "as_of": {
+      "revision": "12f55c87b715"
+    }
   },
   "review": {
     "notes": [
@@ -53,14 +73,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What happens when an author adds a requirement to a spec that has no area yet?",
   "options": {
+    "default-area": {
+      "summary": "A spec with no area holds its requirements in an unnamed one, and ids carry no area code until a second area exists.",
+      "gain": "Nothing to name and nothing refused; a small spec never needs to think about areas.",
+      "cost": "When a second area arrives, every id in the unnamed area changes, and so does every citation and mention of it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "R001, R002 … then, with a second area: CORE-R001, CORE-R002"
+        }
+      ]
+    },
     "init-area": {
-      "summary": "Make an area when a spec is made."
+      "summary": "`init` asks for the first area, named by the author, so a spec always has one.",
+      "gain": "One question at the start, then one rule for every spec, and the first requirement always has a home.",
+      "cost": "It forces a guess at the parts before the needs show them, and a wrong guess means moving items and changing ids later.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor init --default-mode … --ceiling … --area CORE \"The core\""
+        }
+      ]
     },
     "refuse": {
-      "summary": "Refuse the first requirement until an area exists."
+      "summary": "Nothing special: the first requirement is turned away while the spec has no area, with a message naming the command that adds one.",
+      "gain": "No guess is forced: spec-wide work comes first, and the area is made when its part is known. The message teaches the step.",
+      "cost": "The first thing a new author tries may be refused, and a small spec needs one more command.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: the spec has no area yet: add one first with `spottor new area CODE --name NAME --purpose TEXT --risk low`"
+        }
+      ]
     }
   },
   "ruling": "The first requirement is refused until the spec has an area, and the refusal says how to add one.",
@@ -69,6 +159,7 @@
     "because": "A spec starts with work for the whole spec, and before the needs are known it is hard to tell what an area is."
   },
   "rejected": {
+    "default-area": "Ids would change when a second area is added, while an id is meant never to change.",
     "init-area": "It forces a guess at the areas before the needs show where the parts lie."
   },
   "lock_in": "cheap",

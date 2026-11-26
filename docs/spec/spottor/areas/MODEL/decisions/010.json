@@ -1,12 +1,32 @@
 {
-  "title": "petgraph for the graph",
+  "title": "What code holds the graph of items and links",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 2. The topic of views and footprint counts it in the budget of dependencies."
+    "summary": "Items and their links form a graph that spottor walks: to find cycles, to list what a change reaches, to order output. The question is whether spottor writes that graph code itself or uses the petgraph crate.",
+    "overview": "The **graph** has items as nodes and links as edges. spottor needs a few walks over it: cycles among parent links (MODEL-R003), the reverse walk from a changed item to what cites it, filtered views by kind of link, and a stable order so that output is the same on every run.\n\nWhat is at stake: code to write and test by hand, against a dependency counted in the budget of crates (VIEW-D006). A spec holds hundreds to a few thousand items, so speed is no concern either way.",
+    "detail": "**petgraph** (0.8.3, September 2025; EV-003) is the common Rust graph crate. It needs `fixedbitset`, `hashbrown` and `indexmap`. It provides Tarjan's components, cycle detection, topological sort, walks, reversed and filtered views. `Graph` addresses nodes by index, so a map from item id to index sits beside it, kept private; output is stable if items are inserted in id order. `GraphMap` uses the node value as key but allows only one edge per pair of nodes and needs ids that are `Copy`.\n\n**0.6.0's own code**: two `BTreeMap`s, outgoing and incoming, chosen for sorted output, and its own Tarjan in about 75 lines plus tests.\n\n**Shapes.**\n\n```rust\nlet mut g = petgraph::Graph::<ItemId, LinkKind>::new();      // nodes in id order\nlet cycles = petgraph::algo::tarjan_scc(&g);                 // parent cycles\n```",
+    "record": "nikessel asked in session 2, batch 1, round 4 (2026-11-24) that petgraph be considered for holding the graph (F37). Session 2, batch 2, question 5 weighed it, given with the agent's view up front since it was mechanics, and left the final call to the dependency budget of session 12.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8f0db185580b"
+      },
+      {
+        "item": "MODEL-R003",
+        "revision": "b521cda6afd5"
+      },
+      {
+        "item": "VIEW-D006",
+        "revision": "d0a702bed380"
+      }
+    ],
+    "as_of": {
+      "revision": "d927c64e8101"
+    }
   },
   "review": {
     "notes": [
@@ -53,20 +73,78 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What code holds the graph of items and links?",
   "options": {
     "own": {
-      "summary": "Write the graph code by hand."
+      "summary": "Write the graph code by hand: maps of outgoing and incoming links and a cycle search, as 0.6.0 did.",
+      "gain": "No dependency, and the code fits spottor's ids and order exactly.",
+      "cost": "Each walk and the cycle search are written and tested by hand, about 75 lines plus tests for the cycles alone.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "struct Graph { out: BTreeMap<ItemId, Vec<Link>>, back: BTreeMap<ItemId, Vec<Link>> }"
+        }
+      ]
     },
     "petgraph": {
-      "summary": "Use petgraph."
+      "summary": "Use the petgraph crate, built from the items each time the spec is read.",
+      "gain": "Cycles, reverse walks, filtered views and ordering come written and tested.",
+      "cost": "Three small dependencies, and a map from item id to node index beside the graph.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[dependencies] petgraph = \"0.8\""
+        }
+      ]
     }
   },
   "ruling": "The code holds the graph of items and links with the petgraph crate.",
   "chosen": {
     "key": "petgraph",
-    "because": "It holds a graph and walks it, so the code does not write that again."
+    "because": "It holds a graph and walks it, so the code does not write that again. The agent put this option first."
   },
   "rejected": {
     "own": "The walks and the checks for a cycle are already written there, with tests."

@@ -834,7 +834,7 @@ SG-VIEW-06 in the draft spec of 2026-11-25 (EV-006) listed serde and serde_json,
 
 Earlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through "gix, low-level crates only", not the whole gix set. Session 2, batch 2, question 5 (2026-11-24) accepted petgraph, with the final call left to the dependency rule of plan session 12. The overnight run reached the topic first. The blind brief RV-VIEW-D006 laid out the four rules below.
 
-- **Refers to:** [WONT-002](../needs.md#wont-002) No network access; [VIEW-D002](../areas/VIEW.md#view-d002) In what form a person reads a spec; [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files; [MODEL-D010](../areas/MODEL.md#model-d010) petgraph for the graph; [VIEW-R009](../areas/VIEW.md#view-r009) One second on a repository of ten thousand files; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [WONT-002](../needs.md#wont-002) No network access; [VIEW-D002](../areas/VIEW.md#view-d002) In what form a person reads a spec; [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files; [MODEL-D010](../areas/MODEL.md#model-d010) What code holds the graph of items and links; [VIEW-R009](../areas/VIEW.md#view-r009) One second on a repository of ten thousand files; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** What rule governs which crates spottor depends on?
 
@@ -948,7 +948,7 @@ On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and asked that a decisi
 
 The design of context was then agreed in three rounds on the same day (`docs/drafts/context-writing.md`).
 
-- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be
+- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be
 
 **Question.** When a person reads a decision, is its answer shown before or after its question and options?
 
@@ -1032,7 +1032,7 @@ spottor show AUTO-D007 --level overview
 
 In decision context batch 1, question 4 (2026-11-26), nikessel said the interface "shows less context by default when the human was there from the start, more the more autonomous the work was; all of it stays viewable." In round 1 of the design of context the same day, nikessel set the viewer's default depth by one measure, the time since a human last looked, with never as the longest time. Round 2 agreed the 7, 30 and 90 day depths for the viewer. Round 3, question 5, asked where the rule applies: in spottor's own output, or in the viewer and the guide.
 
-- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) Context is written in levels of detail; [MODEL-D027](../areas/MODEL.md#model-d027) A shape sits at a level; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on; [VIEW-D003](../areas/VIEW.md#view-d003) Whether the rendered views are kept in git; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [NEED-027](../needs.md#need-027) It does not flood its caller
+- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D027](../areas/MODEL.md#model-d027) At which level a shape is shown; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on; [VIEW-D003](../areas/VIEW.md#view-d003) Whether the rendered views are kept in git; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [NEED-027](../needs.md#need-027) It does not flood its caller
 
 **Question.** How much of the context of an item does spottor print, and who picks the depth?
 

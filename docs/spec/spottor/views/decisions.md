@@ -100,34 +100,34 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [MODEL-D001](areas/MODEL.md#model-d001) The kinds of item | The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area. | `twelve` | active |  |
-| [MODEL-D002](areas/MODEL.md#model-d002) One type for each kind | Each kind of item, and each kind of link, has its own type in the code. | `own-type` | active |  |
-| [MODEL-D003](areas/MODEL.md#model-d003) One lifecycle | Every kind shares one lifecycle, and a state that only one kind has is held as data beside it. | `one` | active |  |
-| [MODEL-D004](areas/MODEL.md#model-d004) What is hidden | An item is hidden from the main files once a reader no longer needs to see it as the project moves on. | `reader-test` | active |  |
-| [MODEL-D005](areas/MODEL.md#model-d005) Why an item retired | A retired item records why, as one of a typed list of causes, or as free text where none fits. | `typed-text` | active |  |
-| [MODEL-D006](areas/MODEL.md#model-d006) Several parents | A requirement can refine more than one need, non-goal or requirement, and the parent links form a graph with no cycle. | `several` | active |  |
-| [MODEL-D007](areas/MODEL.md#model-d007) A reason for each extra parent | The first parent link needs no reason, and each later parent link holds its own reason, in its type. | `typed` | active |  |
-| [MODEL-D008](areas/MODEL.md#model-d008) Specific at every level | A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one. | `precise` | active |  |
-| [MODEL-D009](areas/MODEL.md#model-d009) Where a link is held | Each link is held in the file of the item that cites, with the revision of its target. | `citing` | active |  |
-| [MODEL-D010](areas/MODEL.md#model-d010) petgraph for the graph | The code holds the graph of items and links with the petgraph crate. | `petgraph` | active |  |
-| [MODEL-D011](areas/MODEL.md#model-d011) The IPCC measures | A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide. | `ipcc-both` | active |  |
-| [MODEL-D012](areas/MODEL.md#model-d012) A likelihood only at high confidence | A likelihood is given only at high confidence or above, and is left out where the evidence allows none. | `high` | active |  |
-| [MODEL-D013](areas/MODEL.md#model-d013) What carries a grade | A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not. | `world` | active |  |
-| [MODEL-D014](areas/MODEL.md#model-d014) No state of not graded yet | A graded kind is always graded, and knowing nothing is very low confidence. | `very-low` | active |  |
-| [MODEL-D015](areas/MODEL.md#model-d015) User groups | A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade. | `link-grade` | active |  |
-| [MODEL-D016](areas/MODEL.md#model-d016) What belongs to an area | Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either. | `by-kind` | active |  |
-| [MODEL-D017](areas/MODEL.md#model-d017) No requirement before an area | The first requirement is refused until the spec has an area, and the refusal says how to add one. | `refuse` | active |  |
-| [MODEL-D018](areas/MODEL.md#model-d018) Citing across areas | An item can cite an item of another area only when its own area can depend on that area. | `declared` | active |  |
-| [MODEL-D019](areas/MODEL.md#model-d019) Reports are items | A report is an item with an id and a status, active once written, and a review records each change to it. | `item` | active |  |
-| [MODEL-D020](areas/MODEL.md#model-d020) Findings | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | active |  |
-| [MODEL-D021](areas/MODEL.md#model-d021) Low risk for now | The item model and review stay at low risk until users show uses of spottor where a bug costs more. | `low` | active |  |
-| [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool. | `two` | active | nikessel (very_high/very_likely) |
-| [MODEL-D023](areas/MODEL.md#model-d023) Every item carries its context | Every item holds a context of levels, references and reviews, kept outside its meaning. | `core` | active |  |
-| [MODEL-D024](areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer | A decision holds its question and its options apart from its choice, and a question holds options of the same shape. | `apart` | active |  |
-| [MODEL-D025](areas/MODEL.md#model-d025) Context is written in levels of detail | A context is written in four levels, summary, overview, detail and record, each adding to the one before. | `levels` | active |  |
-| [MODEL-D026](areas/MODEL.md#model-d026) The configuration bounds each level for each kind | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
-| [MODEL-D027](areas/MODEL.md#model-d027) A shape sits at a level | An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels. | `levelled` | active |  |
-| [MODEL-D028](areas/MODEL.md#model-d028) A reference may quote a report | A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report. | `quote` | active |  |
+| [MODEL-D001](areas/MODEL.md#model-d001) Which kinds of item a spec holds | The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area. | `twelve` | active |  |
+| [MODEL-D002](areas/MODEL.md#model-d002) How the code represents each kind of item and link | Each kind of item, and each kind of link, has its own type in the code. | `own-type` | active |  |
+| [MODEL-D003](areas/MODEL.md#model-d003) Whether every kind shares a lifecycle | Every kind shares one lifecycle, and a state that only one kind has is held as data beside it. | `one` | active |  |
+| [MODEL-D004](areas/MODEL.md#model-d004) Which items leave the main files | An item is hidden from the main files once a reader no longer needs to see it as the project moves on. | `reader-test` | active |  |
+| [MODEL-D005](areas/MODEL.md#model-d005) How a retired item records why it retired | A retired item records why, as one of a typed list of causes, or as free text where none fits. | `typed-text` | active |  |
+| [MODEL-D006](areas/MODEL.md#model-d006) How many parents a requirement may refine | A requirement can refine more than one need, non-goal or requirement, and the parent links form a graph with no cycle. | `several` | active |  |
+| [MODEL-D007](areas/MODEL.md#model-d007) Which parent links carry a reason | The first parent link needs no reason, and each later parent link holds its own reason, in its type. | `typed` | active |  |
+| [MODEL-D008](areas/MODEL.md#model-d008) Whether a parent requirement may be broad | A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one. | `precise` | active |  |
+| [MODEL-D009](areas/MODEL.md#model-d009) Which file holds a link | Each link is held in the file of the item that cites, with the revision of its target. | `citing` | active |  |
+| [MODEL-D010](areas/MODEL.md#model-d010) What code holds the graph of items and links | The code holds the graph of items and links with the petgraph crate. | `petgraph` | active |  |
+| [MODEL-D011](areas/MODEL.md#model-d011) How a claim is graded | A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide. | `ipcc-both` | active |  |
+| [MODEL-D012](areas/MODEL.md#model-d012) At which confidence a likelihood may be given | A likelihood is given only at high confidence or above, and is left out where the evidence allows none. | `high` | active |  |
+| [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade | A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not. | `world` | active |  |
+| [MODEL-D014](areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded | A graded kind is always graded, and knowing nothing is very low confidence. | `very-low` | active |  |
+| [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users | A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade. | `link-grade` | active |  |
+| [MODEL-D016](areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec | Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either. | `by-kind` | active |  |
+| [MODEL-D017](areas/MODEL.md#model-d017) How a spec gets its first area | The first requirement is refused until the spec has an area, and the refusal says how to add one. | `refuse` | active |  |
+| [MODEL-D018](areas/MODEL.md#model-d018) Which links between areas are checked | An item can cite an item of another area only when its own area can depend on that area. | `declared` | active |  |
+| [MODEL-D019](areas/MODEL.md#model-d019) How the spec holds a report | A report is an item with an id and a status, active once written, and a review records each change to it. | `item` | active |  |
+| [MODEL-D020](areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | active |  |
+| [MODEL-D021](areas/MODEL.md#model-d021) The risk of the MODEL and REVIEW areas before spottor has users | The item model and review stay at low risk until users show uses of spottor where a bug costs more. | `low` | active |  |
+| [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names | The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool. | `two` | active | nikessel (very_high/very_likely) |
+| [MODEL-D023](areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept | Every item holds a context of levels, references and reviews, kept outside its meaning. | `core` | active |  |
+| [MODEL-D024](areas/MODEL.md#model-d024) How a decision holds its options against its answer | A decision holds its question and its options apart from its choice, and a question holds options of the same shape. | `apart` | active |  |
+| [MODEL-D025](areas/MODEL.md#model-d025) How the text of a context is divided | A context is written in four levels, summary, overview, detail and record, each adding to the one before. | `levels` | active |  |
+| [MODEL-D026](areas/MODEL.md#model-d026) How the length of a context is bounded | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
+| [MODEL-D027](areas/MODEL.md#model-d027) At which level a shape is shown | An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels. | `levelled` | active |  |
+| [MODEL-D028](areas/MODEL.md#model-d028) How a context points into a report | A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report. | `quote` | active |  |
 
 ## [PARSE](areas/PARSE.md) Parsers
 

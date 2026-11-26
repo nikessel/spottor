@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A reference that points nowhere misleads the reader, so `check` fails on it as on any broken citation.",
+    "overview": "A retired item still exists, so a reference to it passes. For an id that was renumbered or merged, the help names the item that holds it. `spottor context` refuses a reference to an item that does not exist, follows an old id to its holder, and keeps references already held, so that `check` reports them.",
+    "refs": [
+      {
+        "item": "MODEL-D028",
+        "revision": "7d49f9781648"
+      },
+      {
+        "item": "MODEL-R024",
+        "revision": "bb95dea7f3af"
+      }
+    ],
+    "as_of": {
+      "revision": "c0466d9f131f",
+      "code": "98be0615221f"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,12 +1,32 @@
 {
-  "title": "Why an item retired",
+  "title": "How a retired item records why it retired",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 1, round 1."
+    "summary": "Every retired item records why it left force. The question is the form of that cause: a fixed list, free text, or a list with free text where nothing fits. The form decides whether retirements can be counted and whether a rare cause can be stated as it is.",
+    "overview": "An item **retires** when it leaves force: superseded by another, deleted, an answered question, a finished spike, a refuted assumption. Each retirement records a **cause** (F10).\n\nCauses are read two ways:\n- **Counted.** F6 asks whether parts the agent wrote needed more correction than parts a human wrote. Totals of superseded or deleted items by mode need causes a program can tell apart.\n- **Read.** A reader who finds a retired item wants to know what happened to it, and some endings fit no name given in advance.\n\nIt touches the status command, which takes the cause, and the retired files where the cause is kept (MODEL-R011).",
+    "detail": "**Shapes.**\n\n```text\nspottor status MODEL-D001 retired --cause superseded-by:MODEL-D029\nspottor status MODEL-S001 retired --cause other:\"the crate it tested was dropped\"\n```\n\n**Hard cases.**\n- *A cause no list foresaw*, such as an item merged into another without a successor of its own. A fixed list forces it under the nearest name; free text holds it as it is.\n- *Free text that means a listed cause.* \"replaced by D029\" and \"superseded\" count as two causes unless someone maps them.\n- *A superseded item.* The cause names the successor, which is a link and has to resolve.\n\n**Comparable tools.** 0.6.0 recorded a typed cause per retired item. Nygard's decision records mark a record superseded and name the record that replaces it.",
+    "record": "F10 (2026-11-23) asked that every retirement record a reason, with retired items moved to hidden files. Session 2, batch 1, question 3 (2026-11-24) asked what retirement covers and what it records, with three options: every ending retires with a typed cause, only delete and supersede retire, and every ending retires with free text only.",
+    "refs": [
+      {
+        "item": "MODEL-R011",
+        "revision": "9d1ee4876973"
+      },
+      {
+        "item": "MODEL-R012",
+        "revision": "af8cc5c5c7be"
+      },
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      }
+    ],
+    "as_of": {
+      "revision": "85d35330c232"
+    }
   },
   "writes": [
     {
@@ -32,14 +52,84 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "In what form does a retired item record why it retired?",
   "options": {
     "fixed": {
-      "summary": "A fixed list of causes only."
+      "summary": "A fixed list of causes and nothing else.",
+      "gain": "Every cause can be counted and compared, and no author has to word one.",
+      "cost": "A cause the list did not foresee is forced under the nearest name, so the record is wrong in that case.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"retired\": {\"cause\": \"deleted\"}"
+        }
+      ]
+    },
+    "free-text": {
+      "summary": "Free text only: the reason says what happened, in the author's words.",
+      "gain": "Any ending is said as it is, with no list to keep up to date.",
+      "cost": "Causes cannot be totalled without reading each one, and a successor is named in prose, not as a link.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"retired\": {\"reason\": \"replaced by the new grading rule\"}"
+        }
+      ]
     },
     "typed-text": {
-      "summary": "A typed cause with free text as the fallback."
+      "summary": "A typed cause from a list (superseded by, deleted, answered, finished, refuted, abandoned), with free text as the cause where none fits.",
+      "gain": "The common causes can be counted, and a rare one is kept in its own words.",
+      "cost": "Two forms to read; free text that means a listed cause is counted apart from it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"retired\": {\"cause\": {\"other\": \"merged into MODEL-R004\"}}"
+        }
+      ]
     }
   },
   "ruling": "A retired item records why, as one of a typed list of causes, or as free text where none fits.",
@@ -48,7 +138,8 @@
     "because": "The common causes can be counted, and an uncommon one is still kept."
   },
   "rejected": {
-    "fixed": "An uncommon cause is then forced into a wrong one."
+    "fixed": "An uncommon cause is then forced into a wrong one. The agent put this option first.",
+    "free-text": "Free text cannot be counted, and the counts show whether parts the agent wrote needed more changes later."
   },
   "lock_in": "cheap",
   "grounds": {

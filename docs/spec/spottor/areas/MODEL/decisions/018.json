@@ -1,12 +1,37 @@
 {
-  "title": "Citing across areas",
+  "title": "Which links between areas are checked",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 4."
+    "summary": "Each area lists the areas it may depend on. This decides which links from an item in one area to an item in another that list governs, and so whether the list says everything an area relies on or only part of it.",
+    "overview": "To **cite** is to link from one item to another it rests on, pinned at the target's revision (MODEL-D009). An area's list of the areas it **may depend on** forms no loop, and sets the order the parts can be built in.\n\nLinks are of several kinds: a requirement refines or depends on another, and a decision or requirement rests on decisions, assumptions and reports. Any of these can point into another area.\n\nIt touches the check itself (MODEL-R005), spec-wide items, which belong to no area (MODEL-D016), and the words an area may read (F38).",
+    "detail": "**Scenario.** In a spec for a web shop, a requirement in UI rests on an assumption in DISK, \"a reader sees a whole file, because every write renames\". UI's list names only CORE. Under one rule the link is an error until UI declares that it depends on DISK; under another it passes, and UI's list never shows that it relies on DISK.\n\n```json\n\"areas/UI/area.json\": {\"may_depend_on\": [\"CORE\"]}\n```\n\n**Hard cases.**\n- A spec-wide item, such as a need or a report of the whole spec, is cited from many areas.\n- Declaring a dependency to make one link pass can open the way to a loop elsewhere, which is refused.\n\n**What 0.6.0 did** (EV-003): it checked only a requirement's link to a requirement it depends on, and let links to decisions, assumptions and reports cross freely.",
+    "record": "Session 2, batch 3, question 2 (2026-11-24) proposed, as part of one option, that an item in an area may be cited only from its own area and the areas that may depend on it. The answer to that batch left this rule open, so batch 4, question 4 (2026-11-25) asked it on its own, with three options: as 0.6.0, every link checked, or no rule.",
+    "refs": [
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      },
+      {
+        "item": "MODEL-D016",
+        "revision": "9c56b0141f93"
+      },
+      {
+        "item": "MODEL-R005",
+        "revision": "7a9d2d018a77"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8f0db185580b",
+        "quote": "Only a requirement's \"depends on\" link is checked against it."
+      }
+    ],
+    "as_of": {
+      "revision": "c60598f05dde"
+    }
   },
   "review": {
     "notes": [
@@ -53,14 +78,70 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which links from an item in one area to an item in another are held to the areas it may depend on?",
   "options": {
     "declared": {
-      "summary": "Check every link against the areas an area can depend on."
+      "summary": "Every link is checked: an item in an area may cite its own area, the areas it may depend on, and spec-wide items.",
+      "gain": "The list of dependencies says everything an area relies on, grounds included.",
+      "cost": "A new link into another area may need a new dependency first, so more errors to resolve while writing.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: UI-R004 cites DISK-A001, but UI may not depend on DISK"
+        }
+      ]
+    },
+    "depends-only": {
+      "summary": "Only a requirement's link to a requirement it depends on is checked against the list, as 0.6.0 did.",
+      "gain": "The build order between parts is checked, and grounds can be cited from anywhere without friction.",
+      "cost": "An area's decisions, assumptions and reports from other areas stay outside its list."
     },
     "free": {
-      "summary": "Allow any link across areas."
+      "summary": "Any link may cross areas: areas group items and hold words, and nothing between them is checked.",
+      "gain": "No friction while writing, and nothing to declare or keep in step.",
+      "cost": "The list of dependencies has nothing to check against, so it says nothing about what an area relies on."
     }
   },
   "ruling": "An item can cite an item of another area only when its own area can depend on that area.",
@@ -69,6 +150,7 @@
     "because": "The dependencies of an area are then what its links show."
   },
   "rejected": {
+    "depends-only": "Grounds in other areas would stay outside the list, so it would not say all an area relies on.",
     "free": "The areas an area can depend on then say nothing."
   },
   "lock_in": "cheap",

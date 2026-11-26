@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An id names one item, and citations, commits and people rely on that (NEED-018). Two branches that each add an item can still give one id twice.",
+    "overview": "Git reports the common case itself, since each live item is a file named by its id. This check covers what git cannot see: an id that is a live file on one side and a retired item or tombstone in a shared retired file on the other, and an id written twice in one retired file. The live item stays in the spec, and the retired file is left as it is, not rewritten, until the id is held once. The error cannot be lowered by configuration.",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      },
+      {
+        "item": "MODEL-R007",
+        "revision": "39333c136ecd"
+      }
+    ],
+    "as_of": {
+      "revision": "88ab5a1df155",
+      "code": "4fe585602296"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -127,6 +145,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

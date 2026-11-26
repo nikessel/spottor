@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A need is judged against the users it serves, and its confidence lives on its link to each group (MODEL-D015). A need with no group has no grade at all.",
+    "overview": "It is a warning, not an error, so a need can be written before its groups are settled. Retired needs are not checked.",
+    "refs": [
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "MODEL-D022",
+        "revision": "c743bf563b0d"
+      }
+    ],
+    "as_of": {
+      "revision": "7d0fa2ae1544",
+      "code": "caf37c66a703"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -56,6 +74,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

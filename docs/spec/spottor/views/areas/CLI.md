@@ -834,7 +834,7 @@ It touches `--help`, which an agent reads to learn what a kind takes, the guide 
 
 Draft SG-CLI-03 (2026-11-25), in the auto group of EV-006, following MODEL-D002 (one type for each kind). It named the strain of 0.6.0's `edit` as the reason to look at it.
 
-- **Refers to:** [MODEL-D002](../areas/MODEL.md#model-d002) One type for each kind; [CLI-D009](../areas/CLI.md#cli-d009) The name of the command that rewords an item; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [CLI-D009](../areas/CLI.md#cli-d009) The name of the command that rewords an item; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "The agent writes it unless a title reads wrong to you."
 
 **Question.** How does the command for new items take the fields that differ by kind?

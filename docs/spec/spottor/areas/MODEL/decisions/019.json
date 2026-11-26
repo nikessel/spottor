@@ -1,12 +1,37 @@
 {
-  "title": "Reports are items",
+  "title": "How the spec holds a report",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batches 3 and 4. A finished spike is hidden, since its report is what is cited."
+    "summary": "A **report** is the written result of research or an experiment, which needs and decisions cite as evidence. This decides whether a report is a plain file or an item with an id and a status, which sets how a missing, changed or withdrawn report shows.",
+    "overview": "A report is markdown: the method, what was found, the numbers. A **spike** is a planned experiment that ends in a report. Items cite a report with a grade of how far it supports them.\n\nEvidence changes over time:\n- a report is named before it is written, so an item can wait on it;\n- a report is rewritten, and what rests on it should come back for review (F36);\n- a report is withdrawn or replaced.\n\nIt touches the grounds of decisions and needs, the review of an item when what it rests on changes, the kinds of item (MODEL-D001), retirement (MODEL-D004, MODEL-D005), and the ids.",
+    "detail": "**Scenario.** A decision cites \"research on measuring time\", which is planned but not written. Later the research is written, then corrected a day after.\n- As a file: until written, the citation names a missing file. The correction changes its hash, and what cites it comes back.\n- As an item: until written, it is a proposed report. Written, it is active; the correction is reviewed and recorded, and what cites it comes back.\n\n**Hard cases.**\n- A report whose spike had a bug: is the report withdrawn, or graded lower?\n- A report that is written but nobody has checked yet.\n\n**What 0.6.0 did** (EV-003): a spike was an item, planned, running, then concluded or abandoned. A report was a markdown file in the evidence folder, cited by name, which weighed nothing until a review sealed it by its content hash.",
+    "record": "Session 2, batch 3, question 3 (2026-11-24) asked how evidence is held, with three options: as 0.6.0, a spike as an item and a report as a file checked by its hash; reports as items, a spike being a report not yet written; or reports only, with spikes dropped. Whether spikes stay is a matter of the kinds (MODEL-D001). Batch 4, question 5 (2026-11-25) then asked the states of reports and spikes in the one lifecycle, including a draft state for a report written but not reviewed.",
+    "refs": [
+      {
+        "item": "MODEL-D001",
+        "revision": "e01ac96036bd"
+      },
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "MODEL-D005",
+        "revision": "85d35330c232"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8f0db185580b",
+        "quote": "the evidence directory holds markdown reports that items cite but that have no status"
+      }
+    ],
+    "as_of": {
+      "revision": "1912ba710369"
+    }
   },
   "review": {
     "notes": [
@@ -53,14 +78,77 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does the spec hold a report that items cite as evidence?",
   "options": {
+    "draft": {
+      "summary": "Each report is an item, with a state of its own for a report written but not yet reviewed, which weighs nothing until reviewed.",
+      "gain": "A reader tells a checked report from an unchecked one at a glance.",
+      "cost": "One more state to learn and to move through, for a fact that the content hash and the review record already tell."
+    },
     "files": {
-      "summary": "Reports as plain files that items name."
+      "summary": "Reports are markdown files that items name, checked by a hash of their content.",
+      "gain": "No kind and no lifecycle for what is a document; the hash already notices any change to it.",
+      "cost": "A report not yet written shows only as a missing file, and withdrawing one leaves no record.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grounds\": {\"reports\": {\"evidence/time.md\": {\"hash\": \"f5a7…\"}}}"
+        }
+      ]
     },
     "item": {
-      "summary": "Reports as items, cited by the revision of their content."
+      "summary": "Each report is an item with an id and a status, active once written; a review records each new content hash.",
+      "gain": "A report named but not written shows in its status; it retires by the same rules as every kind, and is cited like any item.",
+      "cost": "A sidecar file and a lifecycle for each report, and every correction needs a review before it counts.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "reports/005.json: {\"title\": \"…\", \"status\": {\"active\": …}, \"file\": \"research-02-time.md\", \"content\": \"f5a7…\"}"
+        }
+      ]
     }
   },
   "ruling": "A report is an item with an id and a status, active once written, and a review records each change to it.",
@@ -69,6 +157,7 @@
     "because": "A report named but not written then shows in its status, and it retires by the same rules as the other kinds."
   },
   "rejected": {
+    "draft": "The content hash and a review already tell a written report from a reviewed one, so the state would add nothing.",
     "files": "A report not written yet then shows only as a missing file."
   },
   "lock_in": "costly",

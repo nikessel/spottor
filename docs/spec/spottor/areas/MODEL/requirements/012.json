@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Why an item left force is part of the record: for a reader who finds it, and for counting retirements by cause (MODEL-D005).",
+    "overview": "`spottor status ID retired` takes `--cause`: `superseded-by:ID` (another item in force, not itself), `deleted`, `answered` (a question that holds an answer), `finished` (a spike), `refuted` (an assumption), `abandoned`, or `other:TEXT`. The free text may not be blank, and a file with a blank one does not read. `abandoned` is meant for a spike but is taken for any kind.",
+    "refs": [
+      {
+        "item": "MODEL-D005",
+        "revision": "85d35330c232"
+      }
+    ],
+    "as_of": {
+      "revision": "af8cc5c5c7be",
+      "code": "109db65cd104"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -74,6 +88,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

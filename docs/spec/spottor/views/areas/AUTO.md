@@ -1451,7 +1451,7 @@ It touches the list of decisions taken for a human (AUTO-R009), the grounds of a
 
 F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and that the agent's decisions for the human rest on a graded claim, so the least sure can be found and reviewed first. Until the automation topic was settled, each such decision in 0.6.0 cited an assumption. Draft SG-AUTO-04 (2026-11-25) put the question; session 8 had planned it for a later batch.
 
-- **Refers to:** [MODEL-D011](../areas/MODEL.md#model-d011) The IPCC measures; [AUTO-R009](../areas/AUTO.md#auto-r009) The least sure choices first; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Refers to:** [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [AUTO-R009](../areas/AUTO.md#auto-r009) The least sure choices first; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 
 **Question.** How does a decision record that the agent took it for a human?
 
@@ -1520,7 +1520,7 @@ It touches the ceilings (AUTO-R006), the review dates of what the agent wrote, a
 
 F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the types for traceability. Session 2, batch 10 noted that a development tool's risk is relative to its use. Session 8 planned the question for a later batch (draft SG-AUTO-05, 2026-11-25).
 
-- **Refers to:** [NEED-004](../needs.md#need-004) Care matches what is at stake; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [MODEL-D021](../areas/MODEL.md#model-d021) Low risk for now
+- **Refers to:** [NEED-004](../needs.md#need-004) Care matches what is at stake; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [MODEL-D021](../areas/MODEL.md#model-d021) The risk of the MODEL and REVIEW areas before spottor has users
 
 **Question.** What should the risk of a spec, an area and an item change?
 
@@ -1810,7 +1810,7 @@ Whatever rule applies, writes of context show up in the cost report (AUTO-D013),
 
 It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
 
 **Question.** What mode and ceiling govern a write of context?
 

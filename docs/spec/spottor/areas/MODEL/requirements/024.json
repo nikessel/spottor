@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A quote shows the reader one sentence of a report. When the report no longer says it, the context rests on something gone, and `check` fails.",
+    "overview": "The quote must appear in the report's markdown once runs of whitespace are squeezed to one space, so line breaks do not matter, but markdown marks such as `**` do. A quote on an item that is not a report is an error too, as is a report whose markdown cannot be read. Retired items are not checked.",
+    "refs": [
+      {
+        "item": "MODEL-D028",
+        "revision": "7d49f9781648"
+      },
+      {
+        "item": "MODEL-R023",
+        "revision": "c0466d9f131f"
+      }
+    ],
+    "as_of": {
+      "revision": "bb95dea7f3af",
+      "code": "2b17cabb4a5e"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,12 +1,32 @@
 {
-  "title": "Low risk for now",
+  "title": "The risk of the MODEL and REVIEW areas before spottor has users",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batch 10, for the areas MODEL and REVIEW, to be reviewed on 2026-12-25. The risk of a tool for specs grows with how far its users depend on it and with the risk of the specs they write: high for the firmware of an aircraft, low for a personal app or this spec."
+    "summary": "Each area carries a **risk**: what a mistake in it costs. This decides the risk of MODEL (the item model) and REVIEW (what brings items back for review) while spottor has no users but its author, which weighs how much care their work gets.",
+    "overview": "Risk takes four words: `low` (cheap to find and undo), `medium` (some rework), `high` (costs users or data) and `critical` (costs users or data, and may not be found in time). A requirement may name its own risk over its area's.\n\nRisk is relative (F6): a part's risk is judged against the spec, and the spec's against its use. A development tool matters as much as the specs that rest on it.\n\nIt touches the autonomy setup, where a risk binding can cap how far the agent goes on risky items (AUTO-D012); the assumption that only the author uses spottor (MODEL-A001); and how the agent spends care on each area.",
+    "detail": "**The case for more care.** A bug in MODEL tends to show: a link that does not resolve, an item that does not load. A bug in REVIEW can be silent: an item stays in force on grounds that fell, and nothing says so.\n\n**The case for less.** Before the first release no one else's spec depends on spottor, and a non-goal rules out reading files written by earlier builds, so a mistake costs rework and no data.\n\n**Hard cases.**\n- The first outside user arrives. Whatever is set must come back for review then.\n- Setting by expected use: a database is judged by the data it will hold, before it holds any. Where spottor is going is less clear.",
+    "record": "Session 2, batch 10 (2026-11-25) set up the two areas before their first item: autonomy, risk and the three dimensions. Question 2 asked their risk, with three options: `medium` for both; `medium` for MODEL and `high` or `critical` for REVIEW, since a review that never fires is silent; or none until the code starts. F6 (session 0, 2026-11-23) had asked that risk nest: \"Even a low-risk part of an avionics spec weighs more than the highest-risk part of a browser app.\"",
+    "refs": [
+      {
+        "item": "MODEL-A001",
+        "revision": "8815d817aba5"
+      },
+      {
+        "item": "AUTO-D012",
+        "revision": "38795fe182cb"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      }
+    ],
+    "as_of": {
+      "revision": "807c99a70332"
+    }
   },
   "review": {
     "notes": [
@@ -53,17 +73,80 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What risk do the item model and the review areas carry before spottor has users?",
   "options": {
     "expected": {
-      "summary": "Set the risk by the uses that spottor is expected to have."
+      "summary": "Set each area's risk by the uses spottor is expected to have once it is released.",
+      "gain": "Care fits where the tool is going, as a database is built for the data it will hold, before it holds any.",
+      "cost": "The expected use is a guess, and may set a high risk for uses that never come."
     },
     "low": {
-      "summary": "Low risk for both areas, for now."
+      "summary": "`low` for both areas until users show uses where a bug costs more, with a date to look again.",
+      "gain": "The least care spent while the only user is the author, and a review date brings it back.",
+      "cost": "A silent bug in REVIEW gets the least care, and the risk must be raised by hand when users come.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "areas/MODEL/area.json: \"risk\": \"low\""
+        }
+      ]
     },
     "medium": {
-      "summary": "Medium risk for both areas."
+      "summary": "`medium` for both areas: before the first release, a mistake costs rework and no one's data.",
+      "gain": "Some extra care in the two areas every other area rests on, and the level the plan set out.",
+      "cost": "Care spent where a bug costs one person some rework."
+    },
+    "split": {
+      "summary": "`medium` for MODEL, and `high` or `critical` for REVIEW, since a review that never fires is silent.",
+      "gain": "Care goes where a failure hides, without raising the area whose bugs show.",
+      "cost": "Much more care for an area whose failure, before any user, costs its author rework."
+    },
+    "unset": {
+      "summary": "No risk for either area until their code starts.",
+      "gain": "No number picked before there are facts to judge it by.",
+      "cost": "The areas would hold items with no risk, while F6 asks that risk be tagged from the start."
     }
   },
   "ruling": "The item model and review stay at low risk until users show uses of spottor where a bug costs more.",
@@ -72,8 +155,10 @@
     "because": "With no users yet, a bug costs rework and no data, and the risk rises as users come."
   },
   "rejected": {
-    "expected": "Where spottor is going is not known yet, while a database has data to keep safe.",
-    "medium": "With no users yet, a bug costs rework and no data, and the risk rises as users come."
+    "expected": "Where spottor is going is not known yet, while a database has data to keep safe. This view came up in the answer, not among the options.",
+    "medium": "With no users yet, a bug costs rework and no data, which is what the low rung means, and the risk rises as users come.",
+    "split": "Before any user, an error in the review area that nobody sees still costs rework and no data. One requirement can still name a higher risk of its own.",
+    "unset": "Every area carries a risk, and a review date brings it back once users come."
   },
   "lock_in": "cheap",
   "grounds": {

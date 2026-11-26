@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "The first parent explains itself; each later parent must say why the requirement answers to it too (MODEL-D007), so that extra parents do not pile up without a purpose.",
+    "overview": "The reason is part of the later link's type and may not be blank, so a file with a later parent and no reason does not read; a scan of the raw file names the link first. The order of the links carries meaning: unlinking the first parent makes the next one first, and its reason is dropped. Unlinking the only parent is refused. Later-parent reasons are not linted against the vocabulary.",
+    "refs": [
+      {
+        "item": "MODEL-D007",
+        "revision": "cd8d0b90049f"
+      },
+      {
+        "item": "EV-004",
+        "revision": "9016730c3b58"
+      }
+    ],
+    "as_of": {
+      "revision": "ca82155c825f",
+      "code": "c115fb56ef83"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -106,6 +124,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

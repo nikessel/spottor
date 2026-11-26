@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A reader browses the main files, and a retired item there is clutter (MODEL-D004). Moving it out keeps them to what is in force; spottor still reads it.",
+    "overview": "Each kind has one retired file for the whole spec, `.retired/<kind>.json`, holding retired items and the tombstones of deleted ones. Links to a retired item still resolve. Items that the reader test hides while live, such as an answered question, leave only when they are retired with the matching cause.",
+    "detail": "```text\nspottor status MODEL-Q001 retired --cause answered\n  areas/MODEL/questions/001.json   removed\n  .retired/question.json           gains MODEL-Q001 with its cause and date\n```",
+    "refs": [
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "MODEL-R012",
+        "revision": "af8cc5c5c7be"
+      }
+    ],
+    "as_of": {
+      "revision": "9d1ee4876973",
+      "code": "959b8f42f3d1"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -90,6 +109,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,12 +1,36 @@
 {
-  "title": "The configuration bounds each level for each kind",
+  "title": "How the length of a context is bounded",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "Defaults: a maximum of 60, 200, 400 and 600 words added for decisions and questions, and half that for every other kind (round 3, question 3). References, quotes and code blocks do not count. This repository sets no minimum. Agreed in docs/drafts/context-writing.md on the branch spec/foundation, rounds 1 to 3 (nikessel, 2026-11-26)."
+    "summary": "A context grows if nothing stops it, and a long one is a sign that its item does too much. This decides what the configured bounds on its words attach to: each level, each kind of item, the rung, the risk, or one number.",
+    "overview": "A **rung** says how much the agent decided in a write, from `facts_only` to `autonomous`. A context is written in levels (MODEL-D025), each adding to the one before, and words are counted without code blocks (MODEL-R022). A bound gives a warning, not a refusal (MODEL-R021).\n\nKinds differ: a decision weighs up to five options and tells their history; a requirement states one thing. Items differ in how they were written, but every item is written in full, whoever took part.\n\nIt touches the `[context]` section of the configuration, the example configuration that lists every default (STORE-D011), and the guide.",
+    "detail": "**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.\n\n**Hard cases.**\n- A minimum makes small items pad their text; a default of none leaves it to the writer.\n- The numbers have to be set before there is content to tune them on.\n- A bound per rung gives an item decided with a human less room, though it is explained as fully.\n\n```toml\n[context]                      # words each level adds\nsummary = { max = 60 }\n[context.kinds.requirement]\nsummary = { max = 30, min = 5 }\n```",
+    "record": "The first batch on decision context, question 3 (2026-11-26), asked how spottor knows there is enough context, with four options: required parts, an error when missing; required parts with a minimum of words, a warning below it; both scaled by risk and lock-in; or no check, with thin decisions listed first in review. On question 4 nikessel added: \"Context must not grow without bound: a configured upper limit on its length.\" The first draft of the context design (commit f6c6373) proposed `[context] max_words` per rung (300, 400, 600 and 800), with three options: an upper bound per rung only, a minimum and a maximum, or one fixed limit.",
+    "refs": [
+      {
+        "item": "MODEL-D025",
+        "revision": "1a1ad056a131"
+      },
+      {
+        "item": "MODEL-R021",
+        "revision": "d7be58c09998"
+      },
+      {
+        "item": "MODEL-R022",
+        "revision": "3cd49c0ba0b6"
+      },
+      {
+        "item": "STORE-D011",
+        "revision": "abab1b7c4fc3"
+      }
+    ],
+    "as_of": {
+      "revision": "8fd64e3dfd86"
+    }
   },
   "writes": [
     {
@@ -38,17 +62,101 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does the configuration bound how long a context may be?",
   "options": {
+    "fixed": {
+      "summary": "One maximum of words for the whole context of any item.",
+      "gain": "One number to learn and set, the same everywhere.",
+      "cost": "No level signals on its own, and the one number fits neither a short requirement nor a long decision.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[context] max_words = 600"
+        }
+      ]
+    },
     "level": {
-      "summary": "Bounds for each level, the same for every kind."
+      "summary": "Bounds for each level, the same for every kind.",
+      "gain": "Four numbers, easy to learn and to set.",
+      "cost": "A requirement gets the room meant for a decision, so the bound misses a requirement that does too much.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[context] summary = { max = 60 }   overview = { max = 200 }"
+        }
+      ]
     },
     "level-kind": {
-      "summary": "A minimum and a maximum of words for each level and kind."
+      "summary": "A minimum and a maximum of words for each level and each kind, with built-in maximums and no minimum unless set.",
+      "gain": "A requirement warns at a fraction of a decision's length, each level signals on its own, and a project sets its own numbers.",
+      "cost": "Up to 80 numbers to set, defaults chosen before content existed, and one table per kind to learn.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[context] summary = { max = 60 }   [context.kinds.requirement] summary = { max = 30 }"
+        }
+      ]
+    },
+    "risk": {
+      "summary": "Bounds and required parts that grow with the item's risk and lock-in, raised to errors at the top.",
+      "gain": "More care is asked where a mistake costs more, and a cheap item is left alone.",
+      "cost": "What a reader needs follows what they know, not the risk, and each check's level comes to depend on two fields."
     },
     "rung": {
-      "summary": "One bound for each rung."
+      "summary": "One bound on the whole context for each rung: more words where the agent decided more alone.",
+      "gain": "The most explaining where there was the least oversight, in four numbers.",
+      "cost": "Length follows how the item was written, so an item decided with a human gets less room though it is explained in full.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[context] max_words = { facts_only = 300, options = 400, recommend = 600, autonomous = 800 }"
+        }
+      ]
     }
   },
   "ruling": "The configuration bounds the words each level adds for each kind, with no minimum by default.",
@@ -57,7 +165,9 @@
     "because": "A requirement needs less than a decision, and a project can set the bounds it wants."
   },
   "rejected": {
+    "fixed": "One number fits neither a short requirement nor a decision that weighs five options.",
     "level": "A requirement would get room it does not need, so the bound would not signal one that does too much.",
+    "risk": "What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.",
     "rung": "The length would follow how the item was written, while every item is written in full."
   },
   "lock_in": "cheap",

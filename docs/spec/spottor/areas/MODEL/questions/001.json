@@ -6,7 +6,35 @@
     }
   },
   "context": {
-    "overview": "Raised by nikessel at the check-in of session 2, batch 8: the rule that a requirement belongs to an area stands for now, and nikessel is not highly sure of it."
+    "summary": "Every requirement belongs to an area, and its id carries the area's code. Some requirements concern the whole tool rather than one part, such as how fast it runs. The question is whether such a requirement may belong to the spec itself, outside every area.",
+    "overview": "An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.\n\nspottor gives every requirement an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. Decisions and questions are also always in an area in the code, though MODEL-D016 lets them be either.\n\n**Suggested:** area-only. Each of the 171 requirements in this spec sits in an area, and a second id form for requirements is hard to take back once items cite it.\n\n**Why you:** you raised it and are unsure of your own rule (MODEL-D016); the answer changes the id grammar or confirms a ruling you made.",
+    "detail": "**Scenario.** VIEW-R009 says a warm check of a repository of ten thousand files finishes within one second. It refines NEED-026, about speed on a very large repository. Speed is a property of the whole tool: loading (STORE), anchors (ANCHOR), the language checks (LANG). It sits in VIEW. Under `area-only` it stays there, or moves to an area made for cross-cutting goals; under `spec-wide` it becomes `REQ-001`; under `shared-area` it moves to an area every other area may depend on.\n\n**Hard cases.**\n- *Words.* A spec-wide requirement can use only the spec's own terms, not an area's.\n- *Ceiling and risk.* An area sets them; a spec-wide requirement takes the spec's.\n- *Citations.* A spec-wide item may be cited from anywhere; a requirement that many areas rest on then bypasses the dependency lists.\n- *Code.* Anchors and the `built` event are per area; a spec-wide requirement needs a rule for when it counts as built.",
+    "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area. At the check-in after batch 8 (2026-11-25), nikessel added to the answer on the first requirement that they are not highly confident spec-wide requirements should be ruled out: the rule stands for now and may be revised. nikessel raised this question then.",
+    "refs": [
+      {
+        "item": "MODEL-D016",
+        "revision": "9c56b0141f93"
+      },
+      {
+        "item": "MODEL-D017",
+        "revision": "12f55c87b715"
+      },
+      {
+        "item": "MODEL-R004",
+        "revision": "c5ab4b414c1c"
+      },
+      {
+        "item": "MODEL-R005",
+        "revision": "7a9d2d018a77"
+      },
+      {
+        "item": "VIEW-R009",
+        "revision": "c05312fa9130"
+      }
+    ],
+    "as_of": {
+      "revision": "a08595a19474"
+    }
   },
   "writes": [
     {
@@ -20,7 +48,84 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
-  "question": "Whether a requirement can belong to the whole spec, outside every area."
+  "question": "Can a requirement belong to the whole spec, outside every area?",
+  "options": {
+    "area-only": {
+      "summary": "Every requirement belongs to an area. A requirement about the whole tool goes to the area that does most of the work, or to an area made for such goals.",
+      "gain": "One id form and one set of rules for words, ceilings and citations; nothing to change.",
+      "cost": "A requirement about the whole tool sits in one part, or in an area that exists only to hold it, which has no words or code of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "VIEW-R009   (stays in VIEW)"
+        }
+      ]
+    },
+    "shared-area": {
+      "summary": "Every requirement stays in an area, and an area may be marked shared: every other area may depend on it without listing it.",
+      "gain": "Requirements about the whole tool have a home with one id form, and no dependency list grows to name it.",
+      "cost": "A new setting on areas and a rule in the citation check; the shared area still needs a code, words and a ceiling.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "areas/CORE/area.json: {\"name\": \"Core\", \"shared\": true, ...}"
+        }
+      ]
+    },
+    "spec-wide": {
+      "summary": "A requirement may belong to the spec: it has an id with no area code, uses the spec's words and setup, and may be cited from any area.",
+      "gain": "A requirement about the whole tool says so in its id and sits with the needs it refines.",
+      "cost": "A second id form, rules for its words, ceiling and built state, and a path around the area dependency lists.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new requirement --spec-wide ...   ->   REQ-001"
+        }
+      ]
+    }
+  }
 }

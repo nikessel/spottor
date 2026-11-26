@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "A context holds levels, references, reviews and what it explains."
+    "summary": "Every kind of item, not only decisions, is read later by someone who was not there, so every kind holds a context beside what it says.",
+    "overview": "A context holds four levels of text, references pinned at a revision, the reviews of it, and `as_of`: the revisions of the item and its code it was last written or checked against. It sits in the core every kind shares, and replaced a `rationale` list on every kind and a `context` list on decisions. A decision's question and options are held on the decision itself (MODEL-R019). Every part may be empty; which parts a kind needs is MODEL-R020's.",
+    "detail": "```json\n\"context\": {\n  \"summary\": \"…\", \"overview\": \"…\", \"detail\": \"…\", \"record\": \"…\",\n  \"refs\": [{\"item\": \"EV-005\", \"revision\": \"80fdededa846\", \"quote\": \"…\"}],\n  \"reviews\": [ … ],\n  \"as_of\": {\"revision\": \"…\", \"code\": \"…\"}\n}\n```",
+    "refs": [
+      {
+        "item": "MODEL-D023",
+        "revision": "c746c387c94f"
+      },
+      {
+        "item": "MODEL-R019",
+        "revision": "29cf1a2f8fa9"
+      },
+      {
+        "item": "MODEL-R020",
+        "revision": "d5625e4940df"
+      }
+    ],
+    "as_of": {
+      "revision": "8e510fff199c",
+      "code": "371f8ced337f"
+    }
   },
   "writes": [
     {
@@ -66,6 +86,19 @@
           "model": "claude-opus-5-5",
           "acting_for": "nikessel",
           "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
         }
       }
     }

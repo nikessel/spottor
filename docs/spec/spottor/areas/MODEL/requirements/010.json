@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Every kind shares one lifecycle (MODEL-D003): proposed, active, later, or retired with a cause. One state per item is what views, events and checks read.",
+    "overview": "The lifecycle is a single field of the shared part of every item's type, so an item cannot be in two states or in none. It holds for the ten kinds stored as items. An area and a finding have no state: an area is a directory with its setup, and findings are lines in a file. MODEL-D001 counts both among the twelve kinds; the code does not give them a state.",
+    "refs": [
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "MODEL-D001",
+        "revision": "e01ac96036bd"
+      }
+    ],
+    "as_of": {
+      "revision": "f89a833c7ba9",
+      "code": "ecb2e8d1bd60"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -35,6 +53,19 @@
     {
       "date": "2026-11-25",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

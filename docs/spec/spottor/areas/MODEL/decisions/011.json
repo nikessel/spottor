@@ -1,12 +1,33 @@
 {
-  "title": "The IPCC measures",
+  "title": "How a claim is graded",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batches 4 and 5. That the IPCC measures model this well is itself a claim, to rest on a report."
+    "summary": "Some items state things about the world that the spec relies on, and those claims carry a **grade**: how sure the author is. The question is what scale or scales a grade uses. It sets what an author can say about a weak claim, and whether two grades can be compared.",
+    "overview": "A claim can be weak in two ways: the evidence for it may be thin, or the thing it states may be unlikely. The IPCC, which grades findings in climate reports, keeps two separate measures for this (EV-003):\n- **Confidence:** very low to very high, judged from the evidence and how far the sources agree. Not a probability.\n- **Likelihood:** a probability that an outcome holds, in ten words from exceptionally unlikely to virtually certain, with overlapping ranges.\n\n0.6.0 gave each assumption one of four likelihood words, with ranges of its own and no word below even odds; needs had no grade.\n\nThe case that sharpens it: a need held on the author's word alone, for users of an open-source tool. Little is known, but nobody believes users probably do not want it.",
+    "detail": "**Shapes.**\n\n```json\n\"grade\": \"low\"                              // confidence alone\n\"grade\": {\"high\": \"likely\"}                 // confidence with a likelihood\n\"likelihood\": \"about-as-likely-as-not\"      // 0.6.0's form\n```\n\n**Hard cases.**\n- *The author's need, for open-source users.* As a likelihood it reads \"unlikely\" or \"about as likely as not\", which claims a probability nobody has. As a confidence it reads \"low\": weakly evidenced.\n- *An assumption such as \"agents run commands in parallel\".* What it states is a probability; a confidence alone drops that.\n- *A spike whose test had a bug.* Its report may have found the right thing, with little confidence in its method.\n- *Comparing grades.* A need and an assumption it rests on can be compared only if they share a scale.\n\n**What it touches.** Which items carry a grade (MODEL-D013), the line below which no likelihood is given (MODEL-D012), and when a fall in grade brings citing items back.",
+    "record": "Session 2, batch 4, question 1 asked for one confidence scale for needs and assumptions, with four options: the four IPCC words of 0.6.0, one scale extended down, low/medium/high for needs, and a number. The briefing then gained the IPCC's two measures (EV-003). Batch 5, question 1 (2026-11-25) asked which measure a need carries: likelihood with four words, likelihood with all ten, confidence for needs and likelihood for assumptions, or confidence alone.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8f0db185580b",
+        "quote": "It is qualitative, and the guidance says it is not to be read as a probability."
+      },
+      {
+        "item": "MODEL-D012",
+        "revision": "04217d1138d1"
+      },
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      }
+    ],
+    "as_of": {
+      "revision": "e6821f559f18"
+    }
   },
   "writes": [
     {
@@ -32,27 +53,120 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What scale does a grade use?",
   "options": {
+    "confidence-only": {
+      "summary": "Confidence for every graded claim, and no likelihood anywhere.",
+      "gain": "One scale, judged from evidence and agreement, with no probability to invent.",
+      "cost": "A claim whose content is a probability, as many assumptions are, cannot state it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": \"medium\""
+        }
+      ]
+    },
     "ipcc-both": {
-      "summary": "Both IPCC measures, as types reused wherever something is graded."
+      "summary": "Both IPCC measures, confidence and likelihood, as types reused wherever something is graded, with their definitions written down and explained in the guide.",
+      "gain": "A weak claim and an unlikely one are told apart; one source defines both scales, and a reader can check the guidance.",
+      "cost": "Two scales to learn and to set on each grade; the rules that tie them together have to be written too.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "enum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Likelihood>) }"
+        }
+      ]
     },
     "old-words": {
-      "summary": "The four likelihood words of the old tool."
+      "summary": "The four likelihood words of 0.6.0, from about as likely as not to virtually certain, with their own ranges.",
+      "gain": "Known from 0.6.0, four words, and the converter keeps every grade as it is.",
+      "cost": "No word below even odds, no way to say the evidence is thin, and ranges that differ from the source's.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"likelihood\": \"likely\"     // 66 to 90 percent in 0.6.0"
+        }
+      ]
     },
     "one-word": {
-      "summary": "One scale of single words."
+      "summary": "One shared scale of single words for needs and assumptions, the likelihood words extended down to unlikely.",
+      "gain": "One scale learned once, and a need can be compared with the assumption it rests on.",
+      "cost": "A need held on one person's word is graded as a probability, so thin evidence reads as unlikely.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": \"unlikely\""
+        }
+      ]
+    },
+    "split": {
+      "summary": "As the IPCC uses them: a need carries a confidence; an assumption carries a likelihood, and a confidence too where that is below high.",
+      "gain": "Each kind gets the measure that fits its claim, and a need on thin evidence reads as low, not unlikely.",
+      "cost": "Which measure applies depends on the kind, and a need or a report that also states a probability has nowhere to put it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "need: \"confidence\": \"low\"      assumption: \"likelihood\": \"likely\""
+        }
+      ]
     }
   },
   "ruling": "A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide.",
   "chosen": {
     "key": "ipcc-both",
-    "because": "Confidence and likelihood say different things, and the IPCC scale was chosen for reasons that research can back."
+    "because": "Confidence and likelihood say different things, and the reasons for the IPCC scale can rest on research."
   },
   "rejected": {
+    "confidence-only": "It leaves out the likelihood that an assumption states.",
     "old-words": "They had bands of their own and no measure of confidence.",
-    "one-word": "One word is unable to say both how sure the evidence is and how likely the statement is."
+    "one-word": "One word cannot say both how sure the evidence is and how likely the claim is. The agent put this option first when the scale was asked.",
+    "split": "A need, a report or an assumption can each need both measures. The agent put this option first when the measures were asked."
   },
   "lock_in": "costly",
   "grounds": {

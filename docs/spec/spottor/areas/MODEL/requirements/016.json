@@ -5,6 +5,29 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A **non-goal** says what the product will not do. A builder working alone adds such things unasked, so each non-goal names the additions it blocks.",
+    "overview": "A **guard** is one sentence naming something a builder would likely add unasked, which the non-goal blocks. A non-goal holds a list `guards`, written with `--guard` (repeatable) on `new wont` and `amend`; guards are not part of its revision. An empty list is a warning rather than an error, so a non-goal can be written before its guards are known.",
+    "record": "Written by the agent on 2026-11-25 for NEED-011, which had no requirement. The statement used \"guard\" without defining it; the definition above was settled while building, and toulmin 0.6.0's single field for this became the first guard (`docs/drafts/least-confident.md`).",
+    "refs": [
+      {
+        "item": "NEED-011",
+        "revision": "123d632420a7"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      }
+    ],
+    "as_of": {
+      "revision": "ea90ad4fc43e",
+      "code": "c4fdb9dfcecf"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -84,6 +107,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

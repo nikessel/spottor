@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An id must never name two items over time, and a stored counter would conflict on every merge. So the next id is worked out from the ids given.",
+    "overview": "The next number is one past the highest given in the area, for the kind: live items, retired items, tombstones of deleted items, the ids that moved items took, and ids held by files that do not read. Spec-wide kinds (needs, non-goals, groups, reports) count across the spec. While the retired file of a kind does not read, no id of that kind is given, since the highest may be in it.",
+    "record": "From the agent's proposals on ids colliding across branches (SG-IDEN-02, 2026-11-25), written with the other MODEL requirements of SG-MODL-02.",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      },
+      {
+        "item": "MODEL-R008",
+        "revision": "88ab5a1df155"
+      }
+    ],
+    "as_of": {
+      "revision": "39333c136ecd",
+      "code": "e137bca5068c"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -101,6 +120,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

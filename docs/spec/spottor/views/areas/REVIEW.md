@@ -224,7 +224,7 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
-- **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Where a link is held; [REVIEW-D012](../areas/REVIEW.md#review-d012) One review command
+- **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D012](../areas/REVIEW.md#review-d012) One review command
 - **Terms:** `author`, `cite`, `review`, `revision`, `spottor`
 - **Implemented in:** `src/review/change.rs::review` (autonomous), `src/review/change.rs::repin` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
 - **Enforced in:** test: `tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note` (autonomous), test: `tests/review.rs::review_only_one_link_leaves_the_others_due` (autonomous)

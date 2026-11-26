@@ -186,7 +186,7 @@ In a non-goal's or an assumption's statement, `MUST` in upper case is reported a
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
-- **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held; [MODEL-D008](../areas/MODEL.md#model-d008) Specific at every level
+- **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held; [MODEL-D008](../areas/MODEL.md#model-d008) Whether a parent requirement may be broad
 - **Terms:** `spottor`, `statement`
 - **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (autonomous), `src/lang/builtin.rs::VAGUE_WORDS` (autonomous)
 - **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning` (autonomous), test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported` (autonomous)
@@ -588,7 +588,7 @@ F48 was raised by the agent on 2026-11-25 while writing the MODEL decisions with
 
 Draft SG-LANG-03 of the draft spec (EV-006, 2026-11-25) put the question.
 
-- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D011](../areas/MODEL.md#model-d011) The IPCC measures; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence; [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R012](../areas/LANG.md#lang-r012) A built-in term defined again; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence; [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R012](../areas/LANG.md#lang-r012) A built-in term defined again; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Can a spec give a built-in term a definition of its own?
 
@@ -940,7 +940,7 @@ It touches LANG-R002, R006, R007 and R013, the limit in the spec's settings, and
 
 Draft SG-LANG-07 of the draft spec (EV-006, 2026-11-25) put it, drawing on 0.6.0's rules. No session asked it.
 
-- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D008](../areas/MODEL.md#model-d008) Specific at every level; [LANG-R002](../areas/LANG.md#lang-r002) A limit on length; [LANG-R006](../areas/LANG.md#lang-r006) No modal word; [LANG-R007](../areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R013](../areas/LANG.md#lang-r013) Normative words in prose; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D008](../areas/MODEL.md#model-d008) Whether a parent requirement may be broad; [LANG-R002](../areas/LANG.md#lang-r002) A limit on length; [LANG-R006](../areas/LANG.md#lang-r006) No modal word; [LANG-R007](../areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R013](../areas/LANG.md#lang-r013) Normative words in prose; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Is a statement held to a length, with no modal word and no vague word?
 
@@ -1154,7 +1154,7 @@ Assumptions, questions, spikes, dimensions and groups have no such field. Their 
 
 Found by the fidelity review of the build (finding 17, 2026-11-25): a redefined term did not make every user due. The review fixed it for needs and non-goals, which gained a `terms` field in its batch F, and left the other five kinds, since a field on each is a format change. Written up as RV-FMT-01 in `docs/drafts/review/05-format.md` (2026-11-26). Checked against the code at code/spottor 22e5f7f: unchanged. toulmin 0.6.0 recorded the terms of requirements only.
 
-- **Refers to:** [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R009](../areas/LANG.md#lang-r009) A new definition brings users back; [GROUP-001](../needs.md#group-001) The author; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor; [MODEL-D021](../areas/MODEL.md#model-d021) Low risk for now
+- **Refers to:** [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R009](../areas/LANG.md#lang-r009) A new definition brings users back; [GROUP-001](../needs.md#group-001) The author; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor; [MODEL-D021](../areas/MODEL.md#model-d021) The risk of the MODEL and REVIEW areas before spottor has users
 
 - **Option** `every`: Assumptions, questions, spikes, dimensions and groups each get a `terms` map, filled from their statement, question, aim, meaning or description on each write and review.
   - **Gains:** LANG-D008 holds as written; one rule covers every kind, so no reader has to ask which kinds are covered.

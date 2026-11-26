@@ -1,12 +1,32 @@
 {
-  "title": "Findings",
+  "title": "How a finding is kept, and whether it has an id",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel in session 2, batches 5 and 6. Findings share a file, perhaps one for each area and one for the spec. A temporary id may be shown to find one."
+    "summary": "A **finding** is knowledge that comes up while working, before anyone knows whether it goes into the spec, gets researched, or is dropped. This decides how such a note is kept and named, so that it leaves a record without the weight of a full item.",
+    "overview": "F41 asked for a place for these notes: written down so a record exists, and removed without much fuss.\n\nThe kinds of item have ids, one shared lifecycle, and retire into hidden files that keep them (MODEL-D003, MODEL-D004, MODEL-D005). An id is never given out twice, since the next id follows the highest ever given (MODEL-R007).\n\nThe pull is two ways. A note is short-lived, and most are dropped. But people name things by id: a note that is mentioned in commits needs a name that keeps pointing at it.\n\nIt touches ids, storage (one file for many notes, or one each), and the guide.",
+    "detail": "**Scenario.** In a session, \"the ids of deleted notes\" comes up as an aside. It is written down. A week later it has become a question with options, and the note is done with.\n\n**Hard cases.**\n- A note that people cite for weeks. This project's list of old-tool notes is such a case: by 2026-11-25 its F-numbers were named in 22 commit messages.\n- A note with the highest id is deleted. Unless the highest id is recorded, the next note gets the same id.\n\n**This project.** 0.6.0 has no such kind, so the notes were kept in a markdown file among the drafts outside the spec, numbered by hand (F1, F2, …).\n\n```markdown\n- The ids of deleted notes: does a deleted note's id come back?\n```",
+    "record": "nikessel raised F41 in session 2, batch 4 (2026-11-25), and pointed to the list of F-numbers as an example. Batch 5, question 5 (2026-11-25) asked how to keep them, with three options: a kind in the one lifecycle, retired when taken up or dropped; a plain markdown file that `check` does not read; or the kind, with all of them in one file. Batch 6, question 5 (2026-11-25) then asked what deleting one would mean for its id: never given out twice, no ids, or ids given out again.",
+    "refs": [
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "MODEL-R007",
+        "revision": "39333c136ecd"
+      }
+    ],
+    "as_of": {
+      "revision": "747ce95d8696"
+    }
   },
   "review": {
     "notes": [
@@ -53,14 +73,87 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does the spec keep a finding, from when it is written down until it is done with?",
   "options": {
+    "file": {
+      "summary": "A plain markdown list in the spec, numbered by hand; `check` does not read it.",
+      "gain": "Nothing to learn or build, and any editor will do.",
+      "cost": "Ids, links and states are all kept by hand, and nothing checks them."
+    },
+    "kept-id": {
+      "summary": "A kind with an id, deleted when done with; spottor records the highest id given, so an id never comes back.",
+      "gain": "An id to cite in commits and chat that never points at the wrong note.",
+      "cost": "Ids and a counter for notes meant to be brief, and every deleted note still uses up a number."
+    },
     "no-id": {
-      "summary": "Findings with no id, deleted when done with."
+      "summary": "Sentences with no id, kept until done with and then deleted, with git as the record.",
+      "gain": "The lightest form: nothing to number, retire or keep in step.",
+      "cost": "Nothing stable to cite: a mention in a commit cannot point at one, beyond a number shown for the moment.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "one markdown file per area and one for the spec: a list, one sentence per note, no id"
+        }
+      ]
     },
     "retire": {
-      "summary": "Retire findings as the other kinds."
+      "summary": "A kind in the one lifecycle, with an id: written active, retired when taken up or dropped, then hidden.",
+      "gain": "Stable ids, links to what a note became, and a record kept in the retired file.",
+      "cost": "A passing note carries the weight of an item, and retired notes pile up in the record.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL-F007 active → retired {\"taken_up\": \"MODEL-Q002\"}"
+        }
+      ]
+    },
+    "reused-id": {
+      "summary": "A kind with an id, deleted when done with; ids are given out again, and git history tells the two apart.",
+      "gain": "Short ids and no counter to keep.",
+      "cost": "An old mention may name a different note than the one it meant."
     }
   },
   "ruling": "A finding is a kind with no id, kept until it is done with and then deleted, with git as the record.",
@@ -69,7 +162,10 @@
     "because": "A finding is temporary by nature, and one that is cited over weeks has become a question or a decision."
   },
   "rejected": {
-    "retire": "A finding is not part of the record as a need or a requirement is."
+    "file": "Ids, links and states would all be kept by hand, with nothing to check them.",
+    "kept-id": "Ids that never repeat are for what is kept for good, and a note is not kept.",
+    "retire": "A finding is not part of the record as a need or a requirement is.",
+    "reused-id": "An old mention would point at whichever note holds its id later."
   },
   "lock_in": "cheap",
   "grounds": {

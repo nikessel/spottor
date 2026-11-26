@@ -25,7 +25,7 @@ A **user group** is a set of people the product serves. A need links to each gro
 
 F39, raised by nikessel in session 2, batch 3 (2026-11-24). In batch 4 (2026-11-25) nikessel made user groups a kind, where the agent had suggested one statement of the user base for the whole spec. In batch 5 nikessel named two groups, with the grade on each link. The agent wrote both groups from draft SG-MODL-01.
 
-- **Refers to:** [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-D015](areas/MODEL.md#model-d015) User groups
+- **Refers to:** [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users
 
 ### <a id="group-002"></a>GROUP-002 Open source users
 
@@ -75,7 +75,7 @@ Most of what records the reasons rests on it: each item carries a context (MODEL
 
 Session 1, question 1 (2026-11-23), nikessel on who the tool is for: "developers of highly complex systems who have been using AI well but have started to lose oversight". It became N1 of the session 1 needs draft, from that answer and from F4, whose guided way of disagreeing is slower but leaves the human understanding more.
 
-- **Refers to:** [MODEL-D023](areas/MODEL.md#model-d023) Every item carries its context; [MODEL-D024](areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
+- **Refers to:** [MODEL-D023](areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D024](areas/MODEL.md#model-d024) How a decision holds its options against its answer
 
 ### <a id="need-002"></a>NEED-002 The human decides how far the agent goes
 
@@ -151,7 +151,7 @@ What rests on it: risk sets ceilings, and a write is held to the strictest ceili
 
 F6, from session 0 (2026-11-23), where nikessel asked that risk be tagged relative to area and spec. It became N4 of the needs draft.
 
-- **Refers to:** [AUTO-R006](areas/AUTO.md#auto-r006) The strictest ceiling; [MODEL-D021](areas/MODEL.md#model-d021) Low risk for now
+- **Refers to:** [AUTO-R006](areas/AUTO.md#auto-r006) The strictest ceiling; [MODEL-D021](areas/MODEL.md#model-d021) The risk of the MODEL and REVIEW areas before spottor has users
 
 ### <a id="need-005"></a>NEED-005 The human keeps knowing what was built
 
@@ -255,7 +255,7 @@ A need's grade sits on its link to each user group, since how sure one can be de
 
 Session 1 (2026-11-23), N8 of the needs draft, from toulmin 0.6.0's need 004 (show the grounds of each item). Session 2, batches 3 to 7 (2026-11-24 and 25), worked out the grades: F34 (evidence of a need comes from users) and F39 (confidence is judged against a stated user base).
 
-- **Refers to:** [MODEL-D011](areas/MODEL.md#model-d011) The IPCC measures; [MODEL-D013](areas/MODEL.md#model-d013) What carries a grade; [MODEL-D015](areas/MODEL.md#model-d015) User groups; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
+- **Refers to:** [MODEL-D011](areas/MODEL.md#model-d011) How a claim is graded; [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
 ### <a id="need-009"></a>NEED-009 A commitment is never on unstated weak grounds
 
@@ -1029,7 +1029,7 @@ What toulmin 0.6.0, the tool spottor replaces, says about its users, needs, non-
 
 It was read from 0.6.0's README, its guides and its own spec, and groups the 27 old needs and 17 non-goals, ending with the strains worth deciding on purpose. Session 1's questions on who the tool serves and which old needs to keep start from it, and so does the decision on user groups (MODEL-D022). The needs do not cite it: in batch 9 (2026-11-24) nikessel ruled that a briefing shows a question was asked, not that a need is real.
 
-- **Refers to:** [MODEL-D022](areas/MODEL.md#model-d022) The two user groups
+- **Refers to:** [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names
 
 ### <a id="ev-002"></a>EV-002 Briefing 1b: the subject of a requirement
 
@@ -1069,7 +1069,7 @@ How toulmin 0.6.0 models its items, beside comparable tools, gathered for sessio
 
 It was read from 0.6.0's guides, its help, its model types and its own spec, and from the public documents of comparable tools. It ends with the strains worth deciding on purpose. Most of the first decisions of the item model rest on it, from the kinds of item to what carries a grade (MODEL-D001, MODEL-D013).
 
-- **Refers to:** [MODEL-D001](areas/MODEL.md#model-d001) The kinds of item; [MODEL-D013](areas/MODEL.md#model-d013) What carries a grade; [EV-003](needs.md#ev-003) Briefing 2: the item model
+- **Refers to:** [MODEL-D001](areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade; [EV-003](needs.md#ev-003) Briefing 2: the item model
 - **Quotes** [EV-003](needs.md#ev-003) Briefing 2: the item model: "Each kind has its own words for the same few states: active, accepted, held, valid, concluded all mean "in force"."
 
 ### <a id="ev-004"></a>EV-004 Research: one parent or several
@@ -1090,7 +1090,7 @@ What standards, literature and tools say on whether a requirement has one parent
 
 It covers ISO/IEC/IEEE 29148, the INCOSE guides, NASA's handbook, forum practice around DOORS, SysML, Doorstop and others; items marked unverified come from a search summary or memory. The decisions to allow several parents and to hold a reason on each extra one rest on it (MODEL-D006, MODEL-D007).
 
-- **Refers to:** [MODEL-D006](areas/MODEL.md#model-d006) Several parents; [MODEL-D007](areas/MODEL.md#model-d007) A reason for each extra parent; [EV-004](needs.md#ev-004) Research: one parent or several
+- **Refers to:** [MODEL-D006](areas/MODEL.md#model-d006) How many parents a requirement may refine; [MODEL-D007](areas/MODEL.md#model-d007) Which parent links carry a reason; [EV-004](needs.md#ev-004) Research: one parent or several
 - **Quotes** [EV-004](needs.md#ev-004) Research: one parent or several: "Record why each multi-parent link exists; report all children with several parents for review (ArgonDigital)."
 
 ### <a id="ev-005"></a>EV-005 Research: measuring time, focus and churn

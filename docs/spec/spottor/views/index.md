@@ -80,7 +80,7 @@
 | [VIEW-D004](areas/VIEW.md#view-d004) Which pages the views are made of | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
-| [MODEL-D022](areas/MODEL.md#model-d022) The two user groups | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
+| [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 
 ### Coming back, earliest first
 
@@ -142,7 +142,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D008](areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [MODEL-D022](areas/MODEL.md#model-d022) The two user groups |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-001](needs.md#need-001) A developer can explain the product and defend it |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-002](needs.md#need-002) The human decides how far the agent goes |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote |
@@ -221,6 +221,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [LANG-Q002](areas/LANG.md#lang-q002) Which texts of a spec the language check reads
 - [LANG-Q003](areas/LANG.md#lang-q003) How a term of another area made of several words is caught
 - [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
+- [MODEL-Q002](areas/MODEL.md#model-q002) Whether an area has a lifecycle
+- [MODEL-Q003](areas/MODEL.md#model-q003) How spottor guards values that no requirement names
+- [MODEL-Q004](areas/MODEL.md#model-q004) Where the link between a decision and the question it answers is held
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
 - [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
 - [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
@@ -243,7 +246,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 141 | 0 | 8 | 149 |
-| question | 27 | 0 | 0 | 0 | 27 |
+| question | 30 | 0 | 0 | 0 | 30 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |

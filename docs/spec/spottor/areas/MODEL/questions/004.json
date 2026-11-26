@@ -1,0 +1,85 @@
+{
+  "title": "Where the link between a decision and the question it answers is held",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A decision that answers a question is linked to it from both sides: the decision holds `answers`, the question holds `answer`, and a check (M014) reports a hand edit that leaves one side. No requirement states this, and it departs from the rule that a link lives in the citing item (MODEL-D009).",
+    "overview": "MODEL-D009 holds each link in the file of the item that cites, with the reverse worked out on load. The answer link is the exception: spottor writes it into both files, and `link` and `unlink` write both or neither. The check M014 (an error) reports a decision whose `answers` the question does not hold back, or the reverse.\n\nWhy both sides: a question can retire as `answered` only while it holds an answer, and the `answered` event fires on that. A question may also be answered by text alone, with no decision.\n\nThe double record was added on 2026-11-25 after the types review found that `new decision --answers` wrote only the decision's side, so the question could not retire as answered and the event never fired.\n\n**Suggested:** decision. It keeps to MODEL-D009 and to the precedent of AUTO-D015, where copies kept equal by a check were turned down; this spec holds no answer link to migrate.\n\n**Why you:** both ways touch your own ruling: keeping both sides is an exception to MODEL-D009, and holding one is a format change.",
+    "detail": "**Shapes.**\n\n```json\n// decisions/029.json\n\"answers\": \"MODEL-Q001\"\n// questions/001.json\n\"answer\": {\"decision\": \"MODEL-D029\"}       // or {\"text\": \"...\"} with no decision\n```\n\n**What reads which side.** `status Q retired --cause answered` needs the question's `answer`. The review point that waits on a question being answered reads it too. The question's `answer` is part of its meaning, so a change brings its citers back; the decision's `answers` is not pinned and not part of its meaning.\n\n**Hard cases.**\n- *A hand edit or a merge* sets one side. Under `both`, M014 reports it; under one side, nothing can disagree.\n- *An answer by text.* Only the question can hold it, under every option.\n- *Reading the reverse.* With one side stored, the other is worked out on load, as for every other link.\n\n**In this spec.** No decision holds `answers` and no question holds `answer`; the eight questions are all open.",
+    "record": "Added in code on 2026-11-25 (commit e9948ed), from the types review, with tests for the command and for the check, and documented in `docs/format.md`. The review pass listed it in `least-confident.md` under behaviour no requirement states. In session 2, batch 2, question 3, storing a link at both ends was weighed for links in general. Checked against the code on 2026-11-26: it still holds.",
+    "refs": [
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      },
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "MODEL-R009",
+        "revision": "a451d30c20dc"
+      }
+    ],
+    "as_of": {
+      "revision": "0d8fa76c93ce"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Where is the link between a decision and the question it answers held?",
+  "options": {
+    "both": {
+      "summary": "Both sides hold the link, as spottor does: a requirement states it, as an exception to MODEL-D009, and M014 reports a one-sided edit.",
+      "gain": "Each side reads the link without loading the other; nothing to change but the spec.",
+      "cost": "Two copies that a hand edit or merge can split, a check to keep them equal, and an exception to one rule for links.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[M014]: MODEL-D029 answers MODEL-Q001, which does not hold the answer"
+        }
+      ]
+    },
+    "decision": {
+      "summary": "Only the decision holds the link, as every citing item does; the question's answered state is worked out on load, and `answer` keeps only an answer by text.",
+      "gain": "One copy, no check to keep two equal, and the answer link follows MODEL-D009 like every other.",
+      "cost": "A format change; retiring a question as answered and the `answered` event read the reverse link, and a change of answer no longer changes the question's meaning.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "decisions/029.json: \"answers\": \"MODEL-Q001\"     questions/001.json: no field"
+        }
+      ]
+    },
+    "question": {
+      "summary": "Only the question holds the link, beside an answer by text; the decision's `answers` is worked out on load.",
+      "gain": "One copy, in the item whose state depends on it; retiring as answered reads its own file.",
+      "cost": "A format change; the link points from the question to the decision, against the direction of every other link.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "questions/001.json: \"answer\": {\"decision\": \"MODEL-D029\"}     decisions/029.json: no field"
+        }
+      ]
+    }
+  }
+}

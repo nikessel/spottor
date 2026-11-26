@@ -1,12 +1,40 @@
 {
-  "title": "The two user groups",
+  "title": "Which groups of users this spec names",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Follows MODEL-D015 and batch 5. Decided by the agent for nikessel on 2026-11-25, confidence very-high; draft SG-MODL-01."
+    "summary": "Needs are graded against the users they serve (F39), so this spec has to name its users. This decides whether it names one group or two, and so whether a need can be sure for its author and unsure for everyone else.",
+    "overview": "A **user group** is an item naming a set of users; a need links to the groups it serves (MODEL-D015). Two uses of spottor were in view: its author, using it as an internal tool to design software, and anyone using it as an open source tool, with no one more specific in mind.\n\nThe author's word makes a need near certain for the author. For people the author has never asked, the same word is weak evidence.\n\nIt touches every need's links and grades, the assumption that only the author uses spottor (MODEL-A001), and the needs' review dates.",
+    "detail": "**Scenario.** NEED-031, time is measured: the author asked for it, so high confidence for the author. For open source users nothing is known, so low confidence and no likelihood (MODEL-D012).\n\n```json\n\"serves\": {\"GROUP-001\": {\"grade\": {\"confidence\": \"high\"}},\n           \"GROUP-002\": {\"grade\": {\"confidence\": \"low\"}}}\n```\n\n**Hard cases.**\n- A group as wide as \"anyone\" says little about whom to ask. It can be split later.\n- With two groups, each need needs two grades, and both come back for review.",
+    "record": "F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) asked whether the spec names one group or two, and where the grade sits; where the grade sits is MODEL-D015. Draft SG-MODL-01 (2026-11-25) listed the groups as items to write.",
+    "refs": [
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "MODEL-A001",
+        "revision": "8815d817aba5"
+      },
+      {
+        "item": "GROUP-001",
+        "revision": "df221598b2e8"
+      },
+      {
+        "item": "GROUP-002",
+        "revision": "0744a3d3e4a7"
+      },
+      {
+        "item": "EV-001",
+        "revision": "0856ebc1929a"
+      }
+    ],
+    "as_of": {
+      "revision": "c743bf563b0d"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +83,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "Which groups of users does this spec name, for its needs to be graded against?",
   "options": {
     "one": {
-      "summary": "One group for every user."
+      "summary": "One group for every user of spottor.",
+      "gain": "One grade per need, nothing to split, and a short list to review.",
+      "cost": "The author's certainty and the open source unknown merge into one grade, which is the problem F39 raised.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "GROUP-001 \"Anyone who uses spottor\""
+        }
+      ]
     },
     "two": {
-      "summary": "Two groups, the author and open source users."
+      "summary": "Two groups: the author, who designs software with spottor, and anyone who uses it as an open source tool.",
+      "gain": "Each need can be sure for the author and unsure for others, and the low grades show where research is due.",
+      "cost": "Two links per need to grade and review, and the second group is broad and names no one to ask.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "GROUP-001 \"The author\" · GROUP-002 \"Open source users\""
+        }
+      ]
     }
   },
   "ruling": "The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool.",

@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "Supersedes MODEL-R014 (a decision names what it rejected) once it is built."
+    "summary": "The options are the record of what was weighed, so each one says why it won or lost; an option with no reason records nothing.",
+    "overview": "It is part of the `missing-context` check (MODEL-R020). It also reports a rejected key that is not among the options, and a chosen key that is not. It replaced MODEL-R014, which warned only when a decision rejected nothing at all.",
+    "record": "Written on 2026-11-26 with the context design; MODEL-R014 was retired the same day and names this one as its successor.",
+    "refs": [
+      {
+        "item": "MODEL-D024",
+        "revision": "909dee992ba0"
+      },
+      {
+        "item": "MODEL-R014",
+        "revision": "fad9a1c8f4e3"
+      },
+      {
+        "item": "MODEL-R020",
+        "revision": "d5625e4940df"
+      }
+    ],
+    "as_of": {
+      "revision": "f4c11b52c7d4",
+      "code": "0d751fe44f18"
+    }
   },
   "review": {
     "rephrases": [
@@ -80,6 +100,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

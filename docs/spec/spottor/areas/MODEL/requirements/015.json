@@ -5,6 +5,29 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A one-way choice, such as a public format, cannot be taken back once released, so the requirement that carries it must cite a decision where the options were weighed.",
+    "overview": "**Lock-in** says what undoing a requirement costs: `cheap`, `costly` or `one_way` (public once released or cited). Only an active decision counts; a proposed one does not. The check does not ask whether the cited decision is about the same choice. In this spec, ANCHOR-R002 and PARSE-R012 are one-way.",
+    "record": "Written by the agent on 2026-11-25, because NEED-006 had no requirement of its own (`docs/drafts/least-confident.md`).",
+    "refs": [
+      {
+        "item": "NEED-006",
+        "revision": "ea3b3a8c1a08"
+      },
+      {
+        "item": "ANCHOR-R002",
+        "revision": "32deec66c401"
+      },
+      {
+        "item": "PARSE-R012",
+        "revision": "5ff04a6bce0a"
+      }
+    ],
+    "as_of": {
+      "revision": "3d3c27f6b0b1",
+      "code": "5c49c77732dd"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +98,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

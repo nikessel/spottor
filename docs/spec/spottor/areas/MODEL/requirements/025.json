@@ -5,6 +5,32 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Writing context through spottor pins each reference, records the write as its own act, and refuses what `check` would reject.",
+    "overview": "`spottor context ID` sets one level (`--summary`, `--overview`, `--detail`, `--record`), adds or removes a reference (`--ref`, `--quote ID=TEXT`, `--unref`), replaces the whole context from a TOML file (`--file`), or marks it current (`--reviewed`). Each write sets `as_of`. A retired item's context is kept as it was. The mode and ceiling of such a write are AUTO-D016's.",
+    "refs": [
+      {
+        "item": "MODEL-D023",
+        "revision": "c746c387c94f"
+      },
+      {
+        "item": "AUTO-D016",
+        "revision": "391131825214"
+      },
+      {
+        "item": "AUTO-R026",
+        "revision": "74d2b3c0be69"
+      },
+      {
+        "item": "MODEL-R023",
+        "revision": "c0466d9f131f"
+      }
+    ],
+    "as_of": {
+      "revision": "dfc9a6beab53",
+      "code": "64c9b392b8c3"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -77,6 +103,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

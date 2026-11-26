@@ -5,6 +5,28 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Every requirement belongs to an area (MODEL-D016), and a spec starts with work for the whole spec (MODEL-D017). The refusal points to the next step instead.",
+    "overview": "`spottor new requirement` refuses an area that does not exist, whether or not other areas do, and the message gives the command that makes one: `spottor new area CODE --name NAME --purpose TEXT --risk low`. A requirement whose area is missing after a hand edit is reported by `check` with the same help.",
+    "refs": [
+      {
+        "item": "MODEL-D016",
+        "revision": "9c56b0141f93"
+      },
+      {
+        "item": "MODEL-D017",
+        "revision": "12f55c87b715"
+      },
+      {
+        "item": "MODEL-Q001",
+        "revision": "aa9dcc2bb2ec"
+      }
+    ],
+    "as_of": {
+      "revision": "c5ab4b414c1c",
+      "code": "16ef1ed78ae8"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -67,6 +89,19 @@
     {
       "date": "2026-11-25",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
