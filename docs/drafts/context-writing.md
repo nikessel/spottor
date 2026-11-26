@@ -747,3 +747,184 @@ nikessel read the pilot (code/spottor f73a333) and answered the six questions:
 
 Open: 151 of 167 requirement enforcers share one generic `why_not_stronger`; asked of nikessel
 separately.
+
+## Context of every area (2026-11-26, autonomous)
+
+nikessel's go-ahead after the pilot: "You can start on the other areas. You can make decisions on
+your own, and then I will review it afterwards." So every call below was made by the agent, for
+nikessel, and is recorded so (`autonomous`, delegated). Nothing here waited for an answer.
+
+### What was done
+
+One agent per area (two each for MODEL and REVIEW, one for the spec-wide kinds) drafted the
+context of every item from a frozen copy of the spec. The coordinating agent checked each draft
+(words per level, option keys, blind words, the ruling lint), tried it on a scratch copy, applied
+it through spottor, and committed per area on code/spottor:
+
+| area | items | new decisions | new questions | commit |
+|---|---|---|---|---|
+| GUIDE | 12 | 2 (split of D002) | - | e7b6eab |
+| spec-wide (needs, groups, reports, ...) | 46 | - | - | 35a06de |
+| PARSE | 17 | 4 (splits of D006, D007) | Q001, Q002 | d0c397e |
+| LANG | 22 | - | Q001-Q003 | 0d6a5d4 |
+| STORE | 27 | - | Q001-Q006 | a490ca8 |
+| ANCHOR | 27 | - | Q001-Q004 | 62b1ebc |
+| VIEW | 21 | - | Q001 | a09ea89 |
+| CLI | 38 | 2 (split of D007) | Q001-Q004 | 69984c6, 6dc6309 |
+| MODEL | 55 | - | Q002-Q004 | 911116d |
+| REVIEW | 46 | - | Q002-Q006 | 6dc6309 |
+
+Before that: the shared reason for weaker enforcers (ANCHOR-D011, 4a732d7) and a correction of
+the mode of 28 AUTO writes (22e5f7f). After REVIEW, `spottor check` reports 0 errors and 0
+warnings: every item has its context.
+The viewer drew each context reference as a link, and 1,153 of them hung the whole-spec graph;
+it now counts them as mentions (dashed, behind the "mentions in prose" box).
+
+The 28 new questions hold the findings of the review pass (RV-RULE, RV-FMT) and a few found while
+writing. Each has its options, a **Suggested** and a **Why you**, and they are in the viewer's
+attention list:
+
+- ANCHOR-Q001 which files the scan for spec ids reads; Q002 when a listed enforcer class with no
+  anchor is reported; Q003 how the reviewed content behind a drift diff is kept (its Suggested,
+  `ref`, is the agent's own design); Q004 what ANCHOR-R001 promises an author can anchor.
+- CLI-Q001 which commands send long output to a file; Q002 what a move does to an old id in other
+  items' prose; Q003 the exit code when a command refuses or finds no spec; Q004 what a check
+  against a base commit reads the base with.
+- LANG-Q001 which kinds record the terms they use; Q002 which texts the language check reads; Q003
+  how a term of another area made of several words is caught.
+- MODEL-Q002 whether an area has a lifecycle; Q003 how spottor guards values no requirement names;
+  Q004 where the link between a decision and the question it answers is held.
+- PARSE-Q001 what a test enforcer is in a language read by a custom parser; Q002 the rustfmt
+  rewrites the fixed form of Rust does not undo.
+- REVIEW-Q002 whether a delegated decision's grade, or a need's grade, brings citing items back;
+  Q003 and Q004 the reason and the reach of the weak-grounds check; Q005 what reports a wait on an
+  item that does not exist; Q006 what spottor does when a report's markdown does not read.
+- STORE-Q001 which directories the walk for specs skips; Q002 what else may sit in a spec
+  directory; Q003 whether a retired item keeps a file; Q004 whether spottor keeps an index of
+  content hashes; Q005 when the migration of a spec's format is built; Q006 how spottor treats
+  configuration it does not know.
+- VIEW-Q001 how an id written inside prose is shown in the views.
+
+### Decisions the agent took, least sure first
+
+1. **A shared reason for weaker enforcers** (ANCHOR-D011, R018-R020). 151 of 167 requirements
+   gave the same `why_not_stronger`; they now name `@runtime-files`, held once in spec.json, as a
+   wording-only change. guides/requirement.md now allows a shared reason for the common case,
+   which softens its "in particular".
+2. **PARSE-D009's options** (where a lint must be denied to count). The split of PARSE-D006 left
+   this half with no options weighed in any source; `source` and `groups` are the agent's, with
+   reasons of its own.
+3. **ANCHOR-Q003 suggests `ref`**, one git ref to a commit holding every reviewed object: the
+   agent's design, not from a batch. Its cost says so.
+4. **The mode of 28 AUTO writes** (title amendments and relinks of the pilot) was corrected by hand
+   from `recommend:agent_first` to `autonomous`, delegated: the agent chose them, nikessel only
+   asked for the change.
+5. **Splits of the agent's own decisions:** GUIDE-D002 into D007 (form) and D008 (where working
+   rules are kept); PARSE-D006 into D008 and D009; PARSE-D007 into D010 (how long a parser lives)
+   and D011 (whether a user must allow it, lock-in cheap); CLI-D007 into D020 (text and JSON) and
+   D021 (long output, with a rejected `full`: print in full, as 0.6.0 did). Citers relinked, the
+   old ones retired.
+6. **CLI-Q004 sits in CLI**, not REVIEW: it is about `check --base` (CLI-R008, CLI-D011). The false
+   `P004` at the base (no custom parser is trusted in the base copy) is left as the question's
+   `as-is` option rather than fixed as a bug, since its fix (trust by the program's hash) is a
+   design.
+7. **Kept whole although they hold several rules:** LANG-D007 (length, modal and vague words: its
+   two options answer them together), VIEW-D005 (four answers to one question: what a run's output
+   may depend on), VIEW-D002 (carries the deferred views-as-activity question), CLI-D018, STORE-D006.
+8. **Added options from other sources:** LANG-D008 `notice` (from RV-FMT-01 option C); every option
+   weighed in a batch became an option with its reason, as the pilot ruled.
+9. MODEL-Q001 and REVIEW-Q001 were reworded into questions with `amend --text`; MODEL-R004's
+   context was marked current after that reword (it does not quote the question).
+
+### For nikessel to decide
+
+1. **Mode of the context-design decisions.** Phase 0 recorded some at `options:human_first`. Part 3
+   defined it as "the idea and the ruling are nikessel's, given before any options were shown",
+   and your round 3 yes covered those labels. But round 2 is headed "The agent proposed, nikessel
+   agreed", and four of them came from it: MODEL-D024 (options apart from the answer), MODEL-D027
+   (a shape sits at a level), REVIEW-D019 and REVIEW-D020 (the agent records your reviews).
+   MODEL-D023 (`core` among three) and VIEW-D007 (blind first) are unclear. The rest fit
+   (AUTO-D016, MODEL-D028, STORE-D010, STORE-D011, CLI-D019, GUIDE-D006: your ideas in round 1 or
+   F19). The agent did not change them: spottor has no command to change a write's mode, so it is
+   a hand edit of your own approvals.
+
+   **Question:** should the four be recorded as `recommend:agent_first`?
+   - A. Yes, the four; D023 and D007 stay. Cost: a hand edit of six writes' records.
+   - B. Yes, the four and D023 and D007. Cost: as A, and two that may have been yours.
+   - C. Leave all as they are. Cost: "last seen by a human" and F45 count four of the agent's
+     proposals as your own ideas.
+
+   **Suggested:** A. **Why you:** it is a record of what you did.
+
+2. **Your decisions that answer two questions.** The rule was to split only the agent's own; these
+   are yours, so they are listed, not split: ANCHOR-D001 (what an anchor selects; how anchors
+   combine), ANCHOR-D002 (which hash; where the reviewed hash is kept), STORE-D003 (how a spec
+   records its format; how it moves forward), PARSE-D001 (also chooses parsers by extension, with no
+   options), MODEL-D011, D015, D020, D023, D026, REVIEW-D001 (its target options belong to D014),
+   D003, D006, D019, D021, REVIEW-Q001 (three questions of batch 8), CLI-D001 (borderline).
+
+   **Question:** should the agent split them?
+   - A. Split all, each half keeping your ruling and mode; relink the citers. Cost: about 16 new
+     decisions to read.
+   - B. Split as you read them, one by one. Cost: they stay doubled until you do.
+   - C. Leave them. Cost: one title and one ruling cover two choices, and a later change to one
+     half brings back the citers of both.
+
+   **Suggested:** A. **Why you:** these are your decisions.
+
+3. **Rulings that claim more than the code holds.** In each, the ruling (yours or the agent's)
+   says something no code does. Either the ruling narrows or the code grows:
+   - GUIDE-D001: each guide section is anchored by its requirement; no section is.
+   - CLI-D018: fixtures per diagnostic, insta and proptest; none is built.
+   - MODEL-D016: decisions and questions can be spec-wide; the code makes them area-scoped.
+   - MODEL-D010: the graph is held with petgraph; it is used for parent cycles only.
+   - STORE-D006 and STORE-R012: an index; none exists (STORE-Q004).
+   - ANCHOR-D002: hashing with gix, SHA-256, git filters; it is SHA-1 via `sha1`, without filters.
+   - PARSE-D003: the guide recommends a formatter; no guide does.
+   - REVIEW-D015: a setting that makes a due item an error after a time; none exists.
+   - REVIEW-D004: a rise in grade is not a revision; in the code it is (a bug under the ruling).
+
+   **Question:** which way, as a default?
+   - A. Narrow each ruling to what is built, and keep the rest as a finding. Cost: some of your
+     choices recorded as less than you chose.
+   - B. Build what each ruling says. Cost: real work (gix, proptest, an index, a setting).
+   - C. Per item; the agent fixes REVIEW-D004 (a bug) and asks the rest one by one.
+
+   **Suggested:** C. **Why you:** each one either drops a choice of yours or adds work.
+
+### Findings, by area
+
+These were not acted on. Each is in the area's draft notes in more detail.
+
+- **Spec-wide:** NEED-024 and NEED-026 were planned as deferred but are active; VIEW-R009 (10,000
+  files) does not hold NEED-026's "very large repository"; GROUP-002 is served by no need; EV-005
+  is linked from nothing; the reasons `one-user` and `actor-unknown` are unused.
+- **GUIDE:** GUIDE-D004 has no requirement; guides/need.md says not to write "The tool SHALL", yet
+  every need says "spottor SHALL" and L012 asks for it.
+- **PARSE:** PARSE-R004 claims a formatter run is never drift, but five default rustfmt rewrites
+  still drift (PARSE-Q002); protocol v1 has no `lints` request, so a custom-parser language has no
+  lint enforcers; "lint level" names spottor's diagnostics, but D002 uses it for Rust's.
+- **LANG:** "both sides qualified" (F38) and "spec words by default" (batch 9) are built nowhere;
+  LANG-R013's "prose text" is wider in the code.
+- **STORE:** `.config/spottor.toml` is not read below the root (F19 allows it anywhere); `[compare]`
+  is accepted and read by nothing; an older format is read with no warning (STORE-Q005); content
+  that does not read is an error with no requirement.
+- **ANCHOR:** renames have no decision; ANCHOR-R005 (where a section ends) differs from the code; a
+  requirement with only an enforcer anchor is neither warned nor built; anchor re-reviews of
+  2026-11-26 were recorded `options:human_first`, so they count as your sightings.
+- **VIEW:** VIEW-R004 is not met for ids inside prose (VIEW-Q001: 127 ids in context prose, 13
+  retired); the 10,000-file test runs near its 1 s limit in debug.
+- **CLI:** CLI-R004's limit holds for `check` and `lint-text` only (CLI-Q001); a wait on an old id
+  never fires and `review`/`defer` echo the id as typed (bugs against CLI-R011); `check --due` needs
+  a requirement wording; `link --help` speaks of anchors it does not handle.
+- **MODEL:** no requirement cites MODEL-D027; MODEL-R022 leaves the rest of a level uncounted after
+  an unclosed fence; several requirement wordings are narrower or wider than the code (R007, R012,
+  R015, R018, R026).
+- **REVIEW:** unfired named events show nowhere (`unfired()` is never called); no diagnostic
+  carries the act decide or refine, so deferring them holds nothing back; requirement wordings
+  narrower than the code (R015, R017, R018, R021, R022, R023); a delegated decision without
+  `on_behalf` in a hand-edited spec is reported by nothing.
+- **Unsourced `because` texts**, kept but not traced: CLI-D006 `lists`, D009 `reword`/`revise`,
+  part of D013; REVIEW-D012 `two` ("authors mixed the two up"), REVIEW-D009 `named`.
+- **Words agents wrote around** (worth adding to the vocabulary): README, draft, doc, trust, budget,
+  probability, container, leaf, mistake, fill, traced, re-pin, focused, inform.
