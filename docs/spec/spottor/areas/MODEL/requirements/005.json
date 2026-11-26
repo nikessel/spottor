@@ -83,25 +83,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/checks.rs::citations_across_areas",
-        "hash": "2e2439da983c236b53ea30eac57f521e7376d281"
-      },
-      {
-        "selector": "src/model/checks.rs::area_dependencies",
-        "hash": "5a75f0832e12ba11a1f9387451a755851856c34b"
-      }
+      "src/model/checks.rs::citations_across_areas",
+      "src/model/checks.rs::area_dependencies"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error",
-        "hash": "b5a6abe692242db42a02550cf9697b8c5cae8399"
+        "selector": "tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error",
-        "hash": "c87d415367d677250a1153cec8f55078be834e99"
+        "selector": "tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error"
       }
     ]
   },
@@ -115,6 +107,5 @@
       "cite": "365950c154d5",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

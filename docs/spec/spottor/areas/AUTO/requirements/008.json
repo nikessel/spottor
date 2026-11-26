@@ -98,16 +98,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/checks.rs::above_ceiling",
-        "hash": "ca99ddb54e9f1ff630484ff67ff9cc05fb0aba43"
-      }
+      "src/auto/checks.rs::above_ceiling"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed",
-        "hash": "4c5bb5ecc09a7158cc21b173a62954f4e078379f"
+        "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed"
       }
     ]
   },
@@ -122,6 +118,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

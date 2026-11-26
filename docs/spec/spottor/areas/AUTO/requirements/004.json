@@ -64,25 +64,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/ceiling.rs::<Limits>::mode_of",
-        "hash": "df01b8a42af6838807442b49a502e3aa14777737"
-      },
-      {
-        "selector": "src/model/setup.rs::<AutonomySetup>::resolve",
-        "hash": "33aba3ed4353df3fad93f3e8a708a3608b575f7f"
-      }
+      "src/auto/ceiling.rs::<Limits>::mode_of",
+      "src/model/setup.rs::<AutonomySetup>::resolve"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup",
-        "hash": "85297732ed46fcf9fd9d88e557a8c9f887b869a9"
+        "selector": "tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup"
       },
       {
         "class": "test",
-        "selector": "tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind",
-        "hash": "8fc392bb458a12b7d1fc3ae248b94bda9db7073f"
+        "selector": "tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind"
       }
     ]
   },
@@ -100,6 +92,5 @@
       "setup": "33f039f29daf",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

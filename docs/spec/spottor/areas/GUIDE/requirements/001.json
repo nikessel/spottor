@@ -64,16 +64,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/guide.rs::run",
-        "hash": "608e11785a8206565f22d7b6f386ee3e96be9570"
-      }
+      "src/cli/commands/guide.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/guide.rs::guides_print_without_a_repository",
-        "hash": "f324d3df758c04cf2754d50599ec6a0eb355016c"
+        "selector": "tests/guide.rs::guides_print_without_a_repository"
       }
     ]
   },
@@ -86,6 +82,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -8,7 +8,7 @@ use std::process::{Command, Output};
 use crate::fixtures::{Fixture, today};
 use spottor::diag::{Code, Diagnostic};
 use spottor::model::id::RequirementId;
-use spottor::model::kinds::Requirement;
+use spottor::model::kinds::{CodeRecord, Requirement, Selector};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::ParentId;
 
@@ -101,6 +101,33 @@ impl Lab {
         t
     }
 
+    /// Add another active requirement under the same need, before any command has run.
+    pub fn another(&mut self, i: u32) -> RequirementId {
+        let need = self.fx.spec.requirements[&self.req]
+            .parents
+            .first
+            .parent
+            .clone();
+        let id = self.fx.requirement("ZZ", i, need, &[]);
+        self.fx
+            .spec
+            .requirements
+            .get_mut(&id)
+            .expect("req")
+            .core
+            .status = Lifecycle::Active { since: today() };
+        self.fx.save();
+        id
+    }
+
+    /// Run `anchor` on a requirement.
+    pub fn anchor_of(&self, id: &RequirementId, args: &[&str]) -> Output {
+        let id = id.to_string();
+        let mut all = vec!["anchor", id.as_str()];
+        all.extend_from_slice(args);
+        self.run(&all)
+    }
+
     /// Run `anchor` on the requirement.
     pub fn anchor(&self, args: &[&str]) -> Output {
         let id = self.req.to_string();
@@ -110,6 +137,16 @@ impl Lab {
     }
 
     /// The requirement as on disk.
+    /// The record of a piece of code, by selector.
+    pub fn record(&self, sel: &str) -> Option<CodeRecord> {
+        self.fx
+            .loaded()
+            .spec
+            .code
+            .get(&Selector(sel.to_owned()))
+            .cloned()
+    }
+
     pub fn requirement(&self) -> Requirement {
         self.fx
             .loaded()

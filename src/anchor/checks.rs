@@ -1,17 +1,21 @@
 //! The check of each requirement's anchors: drift, moves, lost content, unreadable files, test and
-//! lint enforcers, reasons of weaker enforcers, and active requirements neither built nor deferred.
+//! lint enforcers, reasons of weaker enforcers, active requirements neither built nor deferred,
+//! and code records missing or named by no requirement.
+
+use std::collections::BTreeMap;
 
 use super::drift::{Status, reviewed_diff, status};
-use super::resolve::{ResolveError, Selected};
+use super::resolve::{ResolveError, Resolver, Selected};
 use super::selector::Target;
 use super::{build_deferred, resolver};
 use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::Spec;
 use crate::model::id::{ItemId, RequirementId};
-use crate::model::kinds::{Anchor, EnforcerClass, Requirement, Role};
+use crate::model::kinds::{ContentHash, EnforcerClass, Requirement, Role, Selector};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::point::Act;
 use crate::parse::{ParseFailure, PartKind};
+use crate::store::layout::CODE_JSON;
 
 /// The anchor checks of a spec.
 pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
@@ -39,6 +43,7 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             );
         }
     }
+    records(spec, ctx, &mut out);
     if spec.requirements.values().all(|r| r.anchors.is_empty()) {
         return out;
     }
@@ -53,18 +58,83 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             return out;
         }
     };
+    // Each piece of code is resolved once, however many requirements name it.
+    let mut seen: BTreeMap<&Selector, Result<Found, String>> = BTreeMap::new();
     for (id, req) in &spec.requirements {
         if req.core.status.is_retired() {
             continue;
         }
-        for (role, anchor) in req.anchors.all() {
-            check_anchor(&res, id, role, anchor, &mut out);
+        for (role, sel) in req.anchors.all() {
+            let Some(record) = spec.code.get(sel) else {
+                continue;
+            };
+            let found = seen
+                .entry(sel)
+                .or_insert_with(|| look(&res, sel, &record.hash));
+            match found {
+                Ok(found) => check_anchor(&res, id, role, sel, &record.hash, found, &mut out),
+                Err(e) => out.push(Diagnostic::new(
+                    Code::BadSelector,
+                    Subject::Item(ItemId::Requirement(id.clone())),
+                    format!("{id}: {e}"),
+                )),
+            }
         }
     }
     for p in res.session.problems() {
         out.push(Diagnostic::new(Code::ParseCacheProblem, Subject::Spec, p));
     }
     out
+}
+
+/// Every selector a requirement names has a record, and every record is named by a requirement
+/// (live or retired: a retired requirement keeps its anchors).
+fn records(spec: &Spec, ctx: &Ctx<'_>, out: &mut Vec<Diagnostic>) {
+    for (id, req) in &spec.requirements {
+        for (_, sel) in req.anchors.all() {
+            if !spec.code.contains_key(sel) {
+                out.push(
+                    Diagnostic::new(
+                        Code::CodeRecordMissing,
+                        Subject::Item(ItemId::Requirement(id.clone())),
+                        format!("{id} names the code {sel}, which has no record in {CODE_JSON}"),
+                    )
+                    .help(format!(
+                        "record its content as reviewed with `spottor anchor {id} --review`"
+                    )),
+                );
+            }
+        }
+    }
+    let file = ctx.spec_dir.join(CODE_JSON);
+    for sel in spec.code.keys() {
+        if spec.naming(sel).next().is_none() {
+            out.push(
+                Diagnostic::new(
+                    Code::CodeRecordOrphan,
+                    Subject::File(file.clone()),
+                    format!(
+                        "no requirement names the code {sel}, which has a record in {CODE_JSON}"
+                    ),
+                )
+                .at(file.clone())
+                .help("anchor a requirement to it, or remove the record"),
+            );
+        }
+    }
+}
+
+/// A selector, parsed, and the state of its content against its record.
+struct Found {
+    t: Target,
+    status: Result<Status, String>,
+}
+
+/// Parse and resolve one selector; the error when it does not parse.
+fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found, String> {
+    let t = Target::parse(&sel.0).map_err(|e| e.to_string())?;
+    let status = status(res, &t, hash).map_err(|e| e.to_string());
+    Ok(Found { t, status })
 }
 
 /// A weaker enforcer gives a reason: each enforcer of the requirement, and each enforcer anchor's
@@ -94,7 +164,7 @@ fn reasons(req: &Requirement, subject: &Subject, out: &mut Vec<Diagnostic>) {
                     subject.clone(),
                     format!(
                         "the {} anchor {} is of a class the requirement does not list, so it gives no reason why a stronger class cannot enforce it",
-                        ea.class, ea.anchor.selector
+                        ea.class, ea.selector
                     ),
                 )
                 .help(format!(
@@ -107,28 +177,19 @@ fn reasons(req: &Requirement, subject: &Subject, out: &mut Vec<Diagnostic>) {
 }
 
 fn check_anchor(
-    res: &super::resolve::Resolver<'_>,
+    res: &Resolver<'_>,
     id: &RequirementId,
     role: Role,
-    anchor: &Anchor,
+    sel: &Selector,
+    hash: &ContentHash,
+    found: &Found,
     out: &mut Vec<Diagnostic>,
 ) {
     let subject = Subject::Item(ItemId::Requirement(id.clone()));
-    let sel = &anchor.selector;
-    let t = match Target::parse(&sel.0) {
-        Ok(t) => t,
-        Err(e) => {
-            out.push(Diagnostic::new(
-                Code::BadSelector,
-                subject,
-                format!("{id}: {e}"),
-            ));
-            return;
-        }
-    };
+    let t = &found.t;
     let at = t.path().as_str().to_owned();
     let d = |code, msg: String| Diagnostic::new(code, subject.clone(), msg).at(at.clone());
-    let st = match status(res, &t, &anchor.hash) {
+    let st = match &found.status {
         Ok(s) => s,
         Err(e) => {
             out.push(d(
@@ -139,14 +200,14 @@ fn check_anchor(
         }
     };
     match st {
-        Status::InStep(now) => enforcer_kind(id, role, &t, &now, &d, out),
+        Status::InStep(now) => enforcer_kind(id, role, t, now, &d, out),
         Status::Drifted { now, found_at } => {
             let mut diag = d(
                 Code::AnchorDrift,
                 format!("{id}: the content of the anchor {sel} changed since it was reviewed"),
             );
             let mut help = String::new();
-            if found_at > 1 {
+            if *found_at > 1 {
                 help.push_str(&format!(
                     "the reviewed block is found at {found_at} places, so its new place is not guessed; "
                 ));
@@ -154,14 +215,14 @@ fn check_anchor(
             help.push_str(&format!(
                 "review it, then record it with `spottor anchor {id} --review`"
             ));
-            match reviewed_diff(res, &t, &anchor.hash, &now) {
+            match reviewed_diff(res, t, hash, now) {
                 Ok(Some(diff)) => help.push_str(&format!("\n{diff}")),
                 Ok(None) => help.push_str(" (git does not hold the reviewed content to diff)"),
                 Err(e) => help.push_str(&format!(" (the diff could not be made: {e})")),
             }
             diag = diag.help(help);
             out.push(diag);
-            enforcer_kind(id, role, &t, &now, &d, out);
+            enforcer_kind(id, role, t, now, &d, out);
         }
         Status::Moved(to) => out.push(
             d(
@@ -188,7 +249,7 @@ fn check_anchor(
             }
         }
         Status::Unreadable(e) => {
-            let code = match &e {
+            let code = match e {
                 ResolveError::Unreadable {
                     failure: ParseFailure::NotAllowed { .. },
                     ..

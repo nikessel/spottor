@@ -64,30 +64,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/atomic.rs::write_atomic",
-        "hash": "ae821f7161136c88a80f49fc0d159f8a7a04c4be"
-      },
-      {
-        "selector": "src/store/atomic.rs::write_with",
-        "hash": "510b864695aea97a3baa050843fbc6d227065f93"
-      }
+      "src/store/atomic.rs::write_atomic",
+      "src/store/atomic.rs::write_with"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file",
-        "hash": "b90422bb17ac2fc23424f1f89990b5edc565f0b3"
+        "selector": "src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file"
       },
       {
         "class": "test",
-        "selector": "src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file",
-        "hash": "52f78097939b0bdc24c2cc19895cd7634bb0ad90"
+        "selector": "src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file"
       },
       {
         "class": "test",
-        "selector": "src/store/atomic.rs::tests::a_whole_write_replaces_the_file",
-        "hash": "56f3d429bd6bf4befc2ebee896bcd5a3cd8d2381"
+        "selector": "src/store/atomic.rs::tests::a_whole_write_replaces_the_file"
       }
     ]
   },
@@ -101,6 +92,5 @@
       "spec file": "fc2de8caafd1",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

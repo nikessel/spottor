@@ -111,58 +111,39 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/active.rs::save",
-        "hash": "c7ba5d511bb152aa0bf4bbd1ffb40a90baa2219e"
-      },
-      {
-        "selector": "src/cli/commands/apply.rs::transact",
-        "hash": "cabf01f39c0a0ae5702c513ebae1b369eee061b3"
-      },
-      {
-        "selector": "src/write/mod.rs::Access::DryRun",
-        "hash": "2171ab11c9584cc41031932ac95d7bd7717ac122"
-      },
-      {
-        "selector": "src/write/diff.rs::unified",
-        "hash": "505d43a82636af965883d3beabc90d8e6bc5f205"
-      }
+      "src/cli/commands/active.rs::save",
+      "src/cli/commands/apply.rs::transact",
+      "src/write/mod.rs::Access::DryRun",
+      "src/write/diff.rs::unified"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing",
-        "hash": "31f4c7902048b02f236fb1f06a55ec05c2cde5ce"
+        "selector": "tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing",
-        "hash": "ddeb686981b8953f9920811fb58cb4fbee414623"
+        "selector": "tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing",
-        "hash": "b87e2e87e81898323455cfa653dcb4e42668955e"
+        "selector": "tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing"
       },
       {
         "class": "test",
-        "selector": "src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added",
-        "hash": "198b07ceab24f285d119e5eb13cdcb3eeb9199be"
+        "selector": "src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added"
       },
       {
         "class": "test",
-        "selector": "src/write/diff.rs::tests::a_new_file_diffs_from_dev_null",
-        "hash": "8097bb25dde489d60ae19070cb0fdfef6317614b"
+        "selector": "src/write/diff.rs::tests::a_new_file_diffs_from_dev_null"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_dry_run_review_writes_nothing",
-        "hash": "db3d3ac724b827c7a20fbedfc2a7184bb353a323"
+        "selector": "tests/review.rs::a_dry_run_review_writes_nothing"
       },
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it",
-        "hash": "909a3bdcd07893df0f573a024a8ec95992830d0f"
+        "selector": "tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it"
       }
     ]
   },
@@ -176,6 +157,5 @@
       "author": "a87df090d4a3",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

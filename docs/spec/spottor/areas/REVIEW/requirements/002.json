@@ -125,35 +125,25 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/due.rs::link_cause",
-        "hash": "2b6a332a8ee5c494a52ef7fd4e526192d3d07f4b"
-      },
-      {
-        "selector": "src/model/grade.rs::<Assessment>::fell_from",
-        "hash": "4bd0ec13334b1ed1a0099611aab04ead6addcea2"
-      }
+      "src/review/due.rs::link_cause",
+      "src/model/grade.rs::<Assessment>::fell_from"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_fallen_grade_makes_the_citing_item_due",
-        "hash": "a2b7c5092bec7aa314ee0db5d8fab73aefcaf5db"
+        "selector": "tests/review.rs::a_fallen_grade_makes_the_citing_item_due"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall",
-        "hash": "c29dcbb6594f4cf8b49b872071adb37cb51a93de"
+        "selector": "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall"
       },
       {
         "class": "test",
-        "selector": "src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall",
-        "hash": "ab3fc1b28bb3e797acebcf49cdeb5a41b5e70f75"
+        "selector": "src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due",
-        "hash": "d6a1be488b16f07c6f6be83160c0f6f5b6560f6a"
+        "selector": "tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due"
       }
     ]
   },
@@ -170,6 +160,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

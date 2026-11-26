@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/mod.rs::<ParserMap>::for_path",
-        "hash": "a7fcfc3a725ce4545255f2cbcc0728c06a5f781a"
-      },
-      {
-        "selector": "src/parse/mod.rs::<Session<'a>>::parts",
-        "hash": "2d87780cbca90e27e3a3e05c4f97489c1ddd021d"
-      }
+      "src/parse/mod.rs::<ParserMap>::for_path",
+      "src/parse/mod.rs::<Session<'a>>::parts"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_file_with_no_parser_is_read_as_bytes",
-        "hash": "fe30aefa60e52915cf74010ab7114aa93dbee834"
+        "selector": "tests/parse.rs::a_file_with_no_parser_is_read_as_bytes"
       }
     ]
   },
@@ -95,6 +88,5 @@
       "parser": "ccc5ee768bcc",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

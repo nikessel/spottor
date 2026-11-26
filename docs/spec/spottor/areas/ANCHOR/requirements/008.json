@@ -103,48 +103,31 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/govern.rs::check",
-        "hash": "c9879c48135d8a8ac031a45b13cbb9864b1eccf1"
-      },
-      {
-        "selector": "src/anchor/govern.rs::scan",
-        "hash": "7e7ea5a02065e2c794f5565c3894d8ae9f1990df"
-      },
-      {
-        "selector": "src/anchor/govern.rs::<GovernSection>::from_config",
-        "hash": "b10cd7ea6a6960776d8994605f0edc60b32fe03a"
-      },
-      {
-        "selector": "src/anchor/govern.rs::pattern_matches",
-        "hash": "4b4f08c16dfaa71821817513e363f77be4fd15d8"
-      }
+      "src/anchor/govern.rs::check",
+      "src/anchor/govern.rs::scan",
+      "src/anchor/govern.rs::<GovernSection>::from_config",
+      "src/anchor/govern.rs::pattern_matches"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning",
-        "hash": "7f0ee9a90ea2c4af1dec4cfdfe53d542ce01e2cc"
+        "selector": "tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning"
       },
       {
         "class": "test",
-        "selector": "tests/anchor.rs::an_exclusion_without_a_reason_is_an_error",
-        "hash": "0072859e01e36a7c82ca4cf613b06f46e2048209"
+        "selector": "tests/anchor.rs::an_exclusion_without_a_reason_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error",
-        "hash": "16da218d40d7e07b1ce096a718e5eb063a9a4a10"
+        "selector": "tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error"
       },
       {
         "class": "test",
-        "selector": "src/anchor/govern.rs::tests::patterns_match_paths_and_globs",
-        "hash": "7cd9c1b76f76c18e021c5c22e271c41962c08a37"
+        "selector": "src/anchor/govern.rs::tests::patterns_match_paths_and_globs"
       },
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files",
-        "hash": "a114fc490ec9b958273b42517b32b990024f7961"
+        "selector": "tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files"
       }
     ]
   },
@@ -159,6 +142,5 @@
       "govern": "396801383ff8",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

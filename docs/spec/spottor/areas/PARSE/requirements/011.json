@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/custom.rs::parts",
-        "hash": "9a40bf3ee179e8d86249d55c6f79547343c7a420"
-      },
-      {
-        "selector": "src/parse/custom.rs::FAILURES_TO_STOP",
-        "hash": "9f1ca36331b894b1507b777ea13df0bfbf3669ec"
-      }
+      "src/parse/custom.rs::parts",
+      "src/parse/custom.rs::FAILURES_TO_STOP"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped",
-        "hash": "c8290079417a6bc1b3f20ceb0883fc77dec76c2a"
+        "selector": "tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped"
       }
     ]
   },
@@ -91,6 +84,5 @@
       "custom parser": "8bdb64bea5dc",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

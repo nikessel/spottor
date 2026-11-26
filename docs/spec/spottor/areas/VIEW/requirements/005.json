@@ -85,16 +85,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/view/mod.rs::<Views>::of",
-        "hash": "13593a5780955da119c5dc7aa121bf7198eea081"
-      }
+      "src/view/mod.rs::<Views>::of"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/view.rs::the_same_spec_gives_the_same_views",
-        "hash": "a74f890ec0e1bb9a6114f8b2768b69d54d43942f"
+        "selector": "tests/view.rs::the_same_spec_gives_the_same_views"
       }
     ]
   },
@@ -109,6 +105,5 @@
       "spottor": "582a21b00904",
       "view": "b7ff42c75f24"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

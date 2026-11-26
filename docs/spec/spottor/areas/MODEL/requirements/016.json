@@ -92,20 +92,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/kinds.rs::NonGoal::guards",
-        "hash": "f16c94173f9037638be479a51767a69a54bb36ac"
-      },
-      {
-        "selector": "src/model/checks.rs::non_goals_name_guards",
-        "hash": "ae4a9e1a785918d67b56e8f3d81e49b03d45fac9"
-      }
+      "src/model/kinds.rs::NonGoal::guards",
+      "src/model/checks.rs::non_goals_name_guards"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning",
-        "hash": "fc489b2868d1d784974dc1963249fcbbf010236b"
+        "selector": "tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning"
       }
     ]
   },
@@ -114,6 +107,5 @@
       "guard": "7ed553a4ee5d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

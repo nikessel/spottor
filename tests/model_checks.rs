@@ -521,12 +521,22 @@ fn weak_grounds_on_a_missing_item_are_a_broken_link() {
 fn an_item_without_a_summary_lacks_context_at_the_configured_level() {
     let (mut f, need) = base();
     let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
-    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = " ".into();
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = " ".into();
     f.save();
     let found = f.check();
     assert_eq!(codes(&found), vec![Code::MissingContext]);
     assert_eq!(found[0].subject, Subject::Item(ItemId::Requirement(r)));
-    assert!(found[0].message.contains("a summary"), "{}", found[0].message);
+    assert!(
+        found[0].message.contains("a summary"),
+        "{}",
+        found[0].message
+    );
     let level = |f: &Fixture| {
         Config::load(&f.repo(), &f.spec_dir())
             .unwrap()
@@ -568,14 +578,30 @@ fn a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning() {
     let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
     // A requirement takes half the built-in 60 words of a summary.
     let words = |n: usize| vec!["word"; n].join(" ");
-    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = words(30);
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = words(30);
     f.save();
     assert_eq!(codes(&f.check()), vec![]);
-    f.spec.requirements.get_mut(&r).unwrap().core.context.summary = words(31);
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = words(31);
     f.save();
     let found = f.check();
     assert_eq!(codes(&found), vec![Code::ContextLength]);
-    assert!(found[0].message.contains("31 words, more than its maximum of 30"));
+    assert!(
+        found[0]
+            .message
+            .contains("31 words, more than its maximum of 30")
+    );
     std::fs::write(
         f.root().join("spottor.toml"),
         "[context.kinds.requirement]\nsummary = { min = 40, max = 50 }\n",
@@ -583,7 +609,11 @@ fn a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning() {
     .unwrap();
     let found = f.check();
     assert_eq!(codes(&found), vec![Code::ContextLength]);
-    assert!(found[0].message.contains("31 words, fewer than its minimum of 40"));
+    assert!(
+        found[0]
+            .message
+            .contains("31 words, fewer than its minimum of 40")
+    );
 }
 
 #[test]
@@ -591,8 +621,13 @@ fn code_blocks_do_not_count_toward_a_level() {
     let (mut f, need) = base();
     let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
     let block = format!("```toml\n{}\n```", vec!["key = 1"; 40].join("\n"));
-    f.spec.requirements.get_mut(&r).unwrap().core.context.summary =
-        format!("A short summary.\n\n{block}\n\n- a list item");
+    f.spec
+        .requirements
+        .get_mut(&r)
+        .unwrap()
+        .core
+        .context
+        .summary = format!("A short summary.\n\n{block}\n\n- a list item");
     f.save();
     assert_eq!(codes(&f.check()), vec![]);
 }

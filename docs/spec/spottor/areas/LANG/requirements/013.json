@@ -79,20 +79,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::keywords",
-        "hash": "3fdabbbba62d62b2c1b51011b06e2b249d068916"
-      },
-      {
-        "selector": "src/lang/token.rs::<Keyword>::is_normative",
-        "hash": "20f695a27d4b68fb1c5c4b14be1cc82bf3268d52"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::keywords",
+      "src/lang/token.rs::<Keyword>::is_normative"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_normative_keyword_in_prose_is_a_warning",
-        "hash": "4b455d213bea704f7dd1c0e44be965b88ed8fe14"
+        "selector": "tests/lang.rs::a_normative_keyword_in_prose_is_a_warning"
       }
     ]
   },
@@ -105,6 +98,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 use super::canonical::{CanonicalError, to_canonical};
-use super::layout::{self, AREA_JSON, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON};
+use super::layout::{self, AREA_JSON, CODE_JSON, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON};
 use crate::model::id::ItemId;
 use crate::model::kinds::Item;
 use crate::model::spec::Tombstone;
@@ -40,6 +40,9 @@ pub fn render(spec: &Spec) -> Result<BTreeMap<PathBuf, Vec<u8>>, CanonicalError>
     );
     if let Some(f) = &spec.findings {
         put(PathBuf::from(FINDINGS_MD), f.clone());
+    }
+    if !spec.code.is_empty() {
+        put(PathBuf::from(CODE_JSON), to_canonical(&spec.code)?);
     }
     for (code, entry) in &spec.areas {
         let dir = layout::area_path(code);

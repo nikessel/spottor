@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/main.rs::main",
-        "hash": "5e6553af0f06235ffa613f08dc79e26a71d87314"
-      },
-      {
-        "selector": "src/cli/mod.rs::report_error",
-        "hash": "97488efbe6d4499f9b8eb73ebb02a60362cf2941"
-      }
+      "src/main.rs::main",
+      "src/cli/mod.rs::report_error"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::init_refuses_without_the_autonomy_setup",
-        "hash": "ad7613112cedc748392e4bd31aa53957d457815d"
+        "selector": "tests/cli.rs::init_refuses_without_the_autonomy_setup"
       }
     ]
   },
@@ -91,6 +84,5 @@
       "spottor": "582a21b00904",
       "status": "593009d5bc67"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

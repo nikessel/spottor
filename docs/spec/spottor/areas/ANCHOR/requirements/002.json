@@ -85,29 +85,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/hash.rs::blob_id",
-        "hash": "b29c40208b98efd02e293677e8bde43bb328e489"
-      },
-      {
-        "selector": "src/anchor/hash.rs::tree_id",
-        "hash": "f3e09277bafbc7df997436039f5f052f15c6c729"
-      },
-      {
-        "selector": "src/anchor/content.rs::<Worktree<'a>>::dir_tree",
-        "hash": "f0e8f04e6852d13c41e7b44783203817c679c195"
-      }
+      "src/anchor/hash.rs::blob_id",
+      "src/anchor/hash.rs::tree_id",
+      "src/anchor/content.rs::<Worktree<'a>>::dir_tree"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree",
-        "hash": "e9225b4ed9541fdbd1a48e4be640cf6b3dc418c2"
+        "selector": "tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree"
       },
       {
         "class": "test",
-        "selector": "src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids",
-        "hash": "dacb340d5977a49e35760080f8a812744dcb001c"
+        "selector": "src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids"
       }
     ]
   },
@@ -123,6 +112,5 @@
       "git": "339d6d987d32",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

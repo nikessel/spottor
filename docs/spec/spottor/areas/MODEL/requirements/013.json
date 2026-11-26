@@ -64,16 +64,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/checks.rs::needs_serve_groups",
-        "hash": "70c8b87c1e26e6a8a03815a4f0829de5b2cdd19d"
-      }
+      "src/model/checks.rs::needs_serve_groups"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_need_without_a_group_is_a_warning",
-        "hash": "7c63a9954e44566e11dd522b025be93dcfafd5d5"
+        "selector": "tests/model_checks.rs::a_need_without_a_group_is_a_warning"
       }
     ]
   },
@@ -89,6 +85,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -85,29 +85,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/rename.rs::rename",
-        "hash": "d749c78b9c580f58d00e69465201411882f26235"
-      },
-      {
-        "selector": "src/cli/rename.rs::rewrite",
-        "hash": "378190b7dfd67117982304b29399509a08c7079c"
-      },
-      {
-        "selector": "src/write/mod.rs::moved_with",
-        "hash": "724c4bce5bec9446f35e882712a58f5e800a254b"
-      }
+      "src/cli/rename.rs::rename",
+      "src/cli/rename.rs::rewrite",
+      "src/write/mod.rs::moved_with"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_move_rewrites_each_mention_of_the_old_id",
-        "hash": "0936e17991f304fe6997b395890a40b8dfea2224"
+        "selector": "tests/commands.rs::a_move_rewrites_each_mention_of_the_old_id"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new",
-        "hash": "9db9c01542383dc61a39d4f508b6a1c0a31f7e70"
+        "selector": "tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new"
       }
     ]
   },
@@ -121,6 +110,5 @@
       "id": "381722304d3d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

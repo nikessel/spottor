@@ -112,7 +112,15 @@ fn spec_in(dir: &Path) {
         p,
         DAY1,
         &[
-            "new", "area", "CORE", "--name", "Core", "--purpose", "The core.", "--risk", "low",
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "low",
         ],
     );
     ok(
@@ -268,7 +276,12 @@ fn marking_a_context_reviewed_records_what_it_explains_now() {
     let due = "the context of CORE-R001 is due for another look: CORE-D001 changed";
     let (_, out) = check(dir);
     assert!(out.contains(due), "{out}");
-    ok(dir, Who::Agent, DAY2, &["context", "CORE-R001", "--reviewed"]);
+    ok(
+        dir,
+        Who::Agent,
+        DAY2,
+        &["context", "CORE-R001", "--reviewed"],
+    );
     let now = shown(dir, "CORE-R001", &[]);
     assert_eq!(
         now["item"]["context"]["refs"][0]["revision"],
@@ -306,7 +319,10 @@ fn options_are_written_on_command() {
     assert_eq!(item["options"]["yaml"]["summary"], "YAML.");
     assert_eq!(item["rejected"]["yaml"], "Indentation is easy to break.");
     assert_eq!(item["chosen"]["key"], "json");
-    assert_eq!(after["writes"].as_array().unwrap().last().unwrap()["act"], "context");
+    assert_eq!(
+        after["writes"].as_array().unwrap().last().unwrap()["act"],
+        "context"
+    );
 }
 
 #[test]
@@ -318,7 +334,14 @@ fn a_persons_review_joins_the_context() {
         dir,
         Who::Person,
         DAY2,
-        &["review", "CORE-R001", "--outcome", "agreed", "--note", "Fine."],
+        &[
+            "review",
+            "CORE-R001",
+            "--outcome",
+            "agreed",
+            "--note",
+            "Fine.",
+        ],
     );
     ok(
         dir,
@@ -355,7 +378,14 @@ fn an_agent_records_a_review_only_for_the_person_it_acts_for() {
         dir,
         Who::Agent,
         DAY2,
-        &["review", "CORE-R001", "--outcome", "agreed", "--by", "someone"],
+        &[
+            "review",
+            "CORE-R001",
+            "--outcome",
+            "agreed",
+            "--by",
+            "someone",
+        ],
     );
     assert!(out.contains("only for the person you act for"), "{out}");
     assert_eq!(read(dir, "spec/areas/CORE/requirements/001.json"), before);
@@ -363,7 +393,14 @@ fn an_agent_records_a_review_only_for_the_person_it_acts_for() {
         dir,
         Who::Person,
         DAY2,
-        &["review", "CORE-R001", "--outcome", "agreed", "--by", "someone"],
+        &[
+            "review",
+            "CORE-R001",
+            "--outcome",
+            "agreed",
+            "--by",
+            "someone",
+        ],
     );
     assert!(out.contains("only for yourself"), "{out}");
 }
@@ -412,7 +449,10 @@ fn show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since
     assert_eq!(seen(dir), (Value::from(DAY3), Value::from(false)));
     ok(dir, Who::Person, DAY3, &["render"]);
     let view = read(dir, "spec/views/areas/CORE.md");
-    assert!(view.contains("- **Last seen by a human:** 2026-11-27\n"), "{view}");
+    assert!(
+        view.contains("- **Last seen by a human:** 2026-11-27\n"),
+        "{view}"
+    );
 }
 
 #[test]
@@ -464,7 +504,10 @@ fn a_write_of_context_takes_its_mode_from_the_setup_entry_for_context() {
     let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
     let last = writes.as_array().unwrap().last().unwrap().clone();
     assert_eq!(last["mode"], "autonomous");
-    context_setup(dir, serde_json::json!({"default": {"options": "agent_first"}}));
+    context_setup(
+        dir,
+        serde_json::json!({"default": {"options": "agent_first"}}),
+    );
     levels(dir, Who::Agent, DAY2, "CORE-R001");
     let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
     let last = writes.as_array().unwrap().last().unwrap().clone();
@@ -496,7 +539,12 @@ fn a_write_of_context_above_its_ceiling_is_refused() {
     );
     assert!(out.contains("ceiling"), "{out}");
     assert_eq!(read(dir, "spec/areas/CORE/requirements/001.json"), before);
-    ok(dir, Who::Agent, DAY2, &["context", "CORE-R001", "--summary", "New."]);
+    ok(
+        dir,
+        Who::Agent,
+        DAY2,
+        &["context", "CORE-R001", "--summary", "New."],
+    );
 }
 
 /// The byte offset of `needle` in `hay`, which must hold it.
@@ -513,7 +561,10 @@ fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
     ok(dir, Who::Person, DAY1, &["render"]);
     let view = read(dir, "spec/views/areas/CORE.md");
     // A person wrote CORE-D001: its answer comes first.
-    assert!(at(&view, "> Use JSON.") < at(&view, "**Question.**"), "{view}");
+    assert!(
+        at(&view, "> Use JSON.") < at(&view, "**Question.**"),
+        "{view}"
+    );
     ok(
         dir,
         Who::Agent,
@@ -542,7 +593,10 @@ fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
     ok(dir, Who::Person, DAY2, &["render"]);
     let view = read(dir, "spec/views/areas/CORE.md");
     let e = &view[at(&view, "CORE-D002 E")..];
-    let fold = at(e, "<details><summary>The choice, which no human has seen yet</summary>");
+    let fold = at(
+        e,
+        "<details><summary>The choice, which no human has seen yet</summary>",
+    );
     assert!(at(e, "**Question.**") < fold, "{e}");
     assert!(at(e, "**Option** `toml`") < fold, "{e}");
     assert!(fold < at(e, "Use TOML."), "{e}");
@@ -558,7 +612,14 @@ fn a_decision_shown_blind_leaves_out_its_choice() {
         dir,
         Who::Person,
         DAY2,
-        &["review", "CORE-D001", "--outcome", "agreed", "--note", "Fine."],
+        &[
+            "review",
+            "CORE-D001",
+            "--outcome",
+            "agreed",
+            "--note",
+            "Fine.",
+        ],
     );
     let out = ok(dir, Who::Person, DAY2, &["show", "CORE-D001", "--blind"]);
     assert!(out.contains("Which format holds the spec?"), "{out}");
@@ -589,13 +650,33 @@ fn an_item_is_shown_to_the_level_asked_for() {
     let dir = d.path();
     spec_in(dir);
     levels(dir, Who::Agent, DAY2, "CORE-D001");
-    let summary = ok(dir, Who::Person, DAY2, &["show", "CORE-D001", "--level", "summary"]);
+    let summary = ok(
+        dir,
+        Who::Person,
+        DAY2,
+        &["show", "CORE-D001", "--level", "summary"],
+    );
     assert!(summary.contains("Summary text."), "{summary}");
-    for deeper in ["Overview text.", "Detail text.", "Record text.", "kind = \"decision\""] {
+    for deeper in [
+        "Overview text.",
+        "Detail text.",
+        "Record text.",
+        "kind = \"decision\"",
+    ] {
         assert!(!summary.contains(deeper), "{deeper}: {summary}");
     }
-    let detail = ok(dir, Who::Person, DAY2, &["show", "CORE-D001", "--level", "detail"]);
-    for shown in ["Summary text.", "Overview text.", "Detail text.", "kind = \"decision\""] {
+    let detail = ok(
+        dir,
+        Who::Person,
+        DAY2,
+        &["show", "CORE-D001", "--level", "detail"],
+    );
+    for shown in [
+        "Summary text.",
+        "Overview text.",
+        "Detail text.",
+        "kind = \"decision\"",
+    ] {
         assert!(detail.contains(shown), "{shown}: {detail}");
     }
     assert!(!detail.contains("Record text."), "{detail}");

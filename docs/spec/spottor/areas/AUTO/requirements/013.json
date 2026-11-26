@@ -77,34 +77,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/activity.rs::as_of",
-        "hash": "9ff24265b67ab0d3646875cf4a5ff67fff4fea30"
-      },
-      {
-        "selector": "src/auto/activity.rs::end_timed_out",
-        "hash": "35eb69173c26365fb685ebaff116f5b3a8134b4e"
-      },
-      {
-        "selector": "src/auto/config.rs::Timeout",
-        "hash": "9aec402b4e71d5a134944be30c79d0db1596b10f"
-      }
+      "src/auto/activity.rs::as_of",
+      "src/auto/activity.rs::end_timed_out",
+      "src/auto/config.rs::Timeout"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto.rs::a_period_past_the_timeout_ends_as_timed_out",
-        "hash": "79d172ddb218ebbd7bec6c5e00d184bf03f505c9"
+        "selector": "tests/auto.rs::a_period_past_the_timeout_ends_as_timed_out"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_forgotten_period_ends_as_timed_out_at_the_next_toggle",
-        "hash": "81ec40831f9617a41c0eea0edce7333b61cd40a1"
+        "selector": "tests/auto_cli.rs::a_forgotten_period_ends_as_timed_out_at_the_next_toggle"
       },
       {
         "class": "test",
-        "selector": "src/auto/config.rs::tests::timeouts_read_in_minutes_or_hours_or_off",
-        "hash": "e2e8472877b7ddd8a69a37b5cc2811acf663c9e7"
+        "selector": "src/auto/config.rs::tests::timeouts_read_in_minutes_or_hours_or_off"
       }
     ]
   },
@@ -119,6 +107,5 @@
       "spottor": "582a21b00904",
       "timeout": "e66ef4fca2ef"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

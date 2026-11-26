@@ -70,25 +70,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/context_checks.rs::context_length",
-        "hash": "787ffb279093436bdc95026bb79557bcadc49fe9"
-      },
-      {
-        "selector": "src/model/context_config.rs::ContextSection",
-        "hash": "71d66ea54060ae4274ca97c75d0436c77704d31a"
-      }
+      "src/model/context_checks.rs::context_length",
+      "src/model/context_config.rs::ContextSection"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning",
-        "hash": "6341ecad4cd7ca179b29e99cb6d8ac51e93e4e03"
+        "selector": "tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning"
       },
       {
         "class": "test",
-        "selector": "src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says",
-        "hash": "03ca08c9a96eaa8b29352562d2aa5ea106c4d49f"
+        "selector": "src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says"
       }
     ]
   },
@@ -105,6 +97,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

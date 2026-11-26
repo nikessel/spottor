@@ -85,24 +85,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::count",
-        "hash": "fd69da5e98f11e3f165184fbe692daa7c649e425"
-      },
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::sentences",
-        "hash": "e9fda7c5eebdeea7f4ec05b5fe558072acb12377"
-      },
-      {
-        "selector": "src/lang/check.rs::limits",
-        "hash": "a8e43763d0d9bbcfb9425b8e4cd447dd9402ab15"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::count",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::sentences",
+      "src/lang/check.rs::limits"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_statement_over_the_word_limit_is_an_error",
-        "hash": "40b753c7dc1381bc184f0ebc5b44a582a82a5b0e"
+        "selector": "tests/lang.rs::a_statement_over_the_word_limit_is_an_error"
       }
     ]
   },
@@ -117,6 +107,5 @@
       "spottor": "582a21b00904",
       "statement": "c52391ab87fb"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

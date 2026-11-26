@@ -65,30 +65,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/points.rs::<Clock<'a>>::ending",
-        "hash": "cdba168439fad51d96112e7575d4a6fb0522dda9"
-      },
-      {
-        "selector": "src/review/checks.rs::chains_end_in_backstops",
-        "hash": "45ed7058556ee48b6888f5fe5790bb800f35699f"
-      }
+      "src/review/points.rs::<Clock<'a>>::ending",
+      "src/review/checks.rs::chains_end_in_backstops"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_chain_without_a_backstop_is_reported",
-        "hash": "f9f280d0959aa9e174b6b1dd2f1db08e2cd59e2a"
+        "selector": "tests/review.rs::a_chain_without_a_backstop_is_reported"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_cycle_of_events_is_reported_through_each_event",
-        "hash": "eb38b8787a5d31ef4a9459caedf2939f150abed7"
+        "selector": "tests/review.rs::a_cycle_of_events_is_reported_through_each_event"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on",
-        "hash": "98f72fa043041c0b9f9b1d9b9198439e72ed0ebf"
+        "selector": "tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on"
       }
     ]
   },
@@ -103,6 +94,5 @@
       "event": "aed024976234",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

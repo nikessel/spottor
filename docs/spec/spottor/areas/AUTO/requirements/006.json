@@ -105,21 +105,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/ceiling.rs::limits",
-        "hash": "0f48bf7d4257a85bf9c0244581df51782c8b8879"
-      }
+      "src/auto/ceiling.rs::limits"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling",
-        "hash": "63c42371f3854f3247956a1b5c3c7e5500a46a02"
+        "selector": "tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling"
       },
       {
         "class": "test",
-        "selector": "src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold",
-        "hash": "62b998ae74d17be80f66e28b3915896772db0ced"
+        "selector": "src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold"
       }
     ]
   },
@@ -133,6 +128,5 @@
       "ceiling": "7fec1e26ff70",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

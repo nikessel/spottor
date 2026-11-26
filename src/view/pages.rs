@@ -9,11 +9,11 @@ use crate::model::context::ContextLevel;
 use crate::model::dictionary::{Dictionary, TermKind, TermStatus};
 use crate::model::grade::Grade;
 use crate::model::id::{AreaCode, ItemId, RequirementId};
+use crate::model::kinds::{Answer, EnforcerAnchor, Options, Selector};
 use crate::model::kinds::{
-    Anchor, Assumption, Core, Decision, Dimension, Group, Need, NonGoal, Question, Report,
-    Requirement, Spike,
+    Assumption, Core, Decision, Dimension, Group, Need, NonGoal, Question, Report, Requirement,
+    Spike,
 };
-use crate::model::kinds::{Answer, EnforcerAnchor, Options};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::Citations;
 use crate::model::point::{Deferral, Point};
@@ -374,23 +374,50 @@ fn grade(p: &Page<'_>, g: &Grade) -> String {
     format!("{}, review {}", g.assessment, p.point(&g.review))
 }
 
-fn anchors(a: &[Anchor]) -> String {
+/// A selector, with the mode of its code when asked for and recorded.
+fn selector(spec: &Spec, s: &Selector, mode: bool) -> String {
+    match spec.code.get(s) {
+        Some(r) if mode => format!("{} ({})", code(&s.0), inline(&r.mode.to_string())),
+        _ => code(&s.0),
+    }
+}
+
+/// Implementation anchors: each selector, with the mode of its code when asked for.
+fn anchors(spec: &Spec, a: &[Selector], mode: bool) -> String {
     if a.is_empty() {
         return "none".to_owned();
     }
     a.iter()
-        .map(|x| code(&x.selector.0))
+        .map(|s| selector(spec, s, mode))
         .collect::<Vec<_>>()
         .join(", ")
 }
 
-/// Enforcer anchors in a cell: each selector with its class.
-fn enforcer_anchors(a: &[EnforcerAnchor]) -> String {
+/// Enforcer anchors: each selector with its class, and the mode of its code when asked for.
+fn enforcer_anchors(spec: &Spec, a: &[EnforcerAnchor], mode: bool) -> String {
     if a.is_empty() {
         return "none".to_owned();
     }
     a.iter()
-        .map(|x| format!("{}: {}", x.class, code(&x.anchor.selector.0)))
+        .map(|x| format!("{}: {}", x.class, selector(spec, &x.selector, mode)))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// The modes of the code a requirement names, each once.
+fn code_modes(spec: &Spec, r: &Requirement) -> String {
+    let modes: BTreeSet<String> = r
+        .anchors
+        .all()
+        .filter_map(|(_, s)| spec.code.get(s))
+        .map(|c| c.mode.to_string())
+        .collect();
+    if modes.is_empty() {
+        return "none".to_owned();
+    }
+    modes
+        .iter()
+        .map(|m| inline(m))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -954,15 +981,11 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Reverse) {
     p.citations("Cites", &r.cites);
     p.line(format!(
         "- **Implemented in:** {}",
-        anchors(&r.anchors.implementation)
+        anchors(p.spec, &r.anchors.implementation, true)
     ));
     p.line(format!(
         "- **Enforced in:** {}",
-        enforcer_anchors(&r.anchors.enforcer)
-    ));
-    p.line(format!(
-        "- **Code mode:** {}",
-        inline(&r.code_mode.to_string())
+        enforcer_anchors(p.spec, &r.anchors.enforcer, true)
     ));
     p.context(&r.core);
     p.reviews(&r.core);
@@ -1227,9 +1250,9 @@ fn trace(spec: &Spec) -> String {
             p.label(&iid),
             text::state(&r.core.status),
             classes.join(", "),
-            anchors(&r.anchors.implementation),
-            enforcer_anchors(&r.anchors.enforcer),
-            inline(&r.code_mode.to_string()),
+            anchors(spec, &r.anchors.implementation, false),
+            enforcer_anchors(spec, &r.anchors.enforcer, false),
+            code_modes(spec, r),
         );
         p.line(row);
     }

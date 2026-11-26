@@ -1,7 +1,7 @@
 //! Where each file of a spec lives, relative to the spec directory.
 //!
 //! ```text
-//! spec.json  dictionary.json  findings.md
+//! spec.json  dictionary.json  findings.md  code.json
 //! needs/NNN.json  non-goals/NNN.json  groups/NNN.json  dimensions/NNN.json  reports/NNN.json (+ .md)
 //! areas/CODE/area.json  dictionary.json  findings.md
 //! areas/CODE/{requirements,decisions,questions,assumptions,spikes,reports}/NNN.json
@@ -19,6 +19,8 @@ pub const SPEC_JSON: &str = "spec.json";
 pub const DICTIONARY_JSON: &str = "dictionary.json";
 /// `findings.md`.
 pub const FINDINGS_MD: &str = "findings.md";
+/// `code.json`: the records of anchored code, by selector.
+pub const CODE_JSON: &str = "code.json";
 /// `area.json`.
 pub const AREA_JSON: &str = "area.json";
 /// The areas directory.

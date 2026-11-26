@@ -78,39 +78,26 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/grade.rs::RawAssessment",
-        "hash": "46dc954d7e31f55d4d88b7f5546b4aef7b44d017"
-      },
-      {
-        "selector": "src/model/grade.rs::likelihoods_below_high",
-        "hash": "8be88fd4af8e2351cc18262dbcc7f42d16827b9a"
-      },
-      {
-        "selector": "src/store/load.rs::<Reader<'_>>::raw_checks",
-        "hash": "ddb8edb8b4727cd3eb7451936fe156acb285cf30"
-      }
+      "src/model/grade.rs::RawAssessment",
+      "src/model/grade.rs::likelihoods_below_high",
+      "src/store/load.rs::<Reader<'_>>::raw_checks"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read",
-        "hash": "8ff9acff4967b755bcbb64e33a10e8a4cda5236e"
+        "selector": "src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read"
       },
       {
         "class": "test",
-        "selector": "src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade",
-        "hash": "037a6aabd9bac40c94be33f3ea74e8855b0c88a4"
+        "selector": "src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded",
-        "hash": "8a1cef9f04598bd731e3478e92df094c333c04e0"
+        "selector": "tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error",
-        "hash": "0df1902f7e6bfd5335a366d3f064cdc9728ac732"
+        "selector": "tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error"
       }
     ]
   },
@@ -134,6 +121,5 @@
       "grade": "b68966bb5767",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

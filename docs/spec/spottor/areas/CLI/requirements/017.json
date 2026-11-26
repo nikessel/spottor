@@ -100,21 +100,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/new.rs::NewCommand",
-        "hash": "4af0ae773db9e79ac5dc017f3d93d310fc31e477"
-      }
+      "src/cli/commands/new.rs::NewCommand"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_flag_of_another_kind_is_refused_before_the_command_runs",
-        "hash": "fab352e2ea14a5db75e28d72f191a6e3817bf837"
+        "selector": "tests/commands.rs::a_flag_of_another_kind_is_refused_before_the_command_runs"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_flag_the_kind_does_not_have_is_refused_before_anything_runs",
-        "hash": "71400f9afe18524e477d58436b6a005c5c2ab978"
+        "selector": "tests/cli.rs::a_flag_the_kind_does_not_have_is_refused_before_anything_runs"
       }
     ]
   },
@@ -128,6 +123,5 @@
       "kind": "7df5cf60a4d5",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

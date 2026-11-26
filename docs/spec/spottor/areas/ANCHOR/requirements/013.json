@@ -116,24 +116,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/mod.rs::<BuiltShare>::of",
-        "hash": "7c4d2a0ea80b81549beedf8144a1a10c48004aa0"
-      },
-      {
-        "selector": "src/anchor/mod.rs::<BuiltShare>::summary",
-        "hash": "9c61007bbed205f9375f280dbdc9455294e6ed63"
-      },
-      {
-        "selector": "src/cli/commands/check.rs::run",
-        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
-      }
+      "src/anchor/mod.rs::<BuiltShare>::of",
+      "src/anchor/mod.rs::<BuiltShare>::summary",
+      "src/cli/commands/check.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::check_reports_the_share_of_built_requirements",
-        "hash": "a5d843f42a273221ef9275e4a00a675f62e16c43"
+        "selector": "tests/anchor.rs::check_reports_the_share_of_built_requirements"
       }
     ]
   },
@@ -146,6 +136,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

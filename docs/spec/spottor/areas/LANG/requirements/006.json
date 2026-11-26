@@ -126,29 +126,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::keywords",
-        "hash": "3fdabbbba62d62b2c1b51011b06e2b249d068916"
-      },
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
-        "hash": "be98118ab06e6170533d441283d32efb935e0d1c"
-      },
-      {
-        "selector": "src/lang/builtin.rs::MODAL_WORDS",
-        "hash": "796315d06c0aceee5974090639376531bed55484"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::keywords",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
+      "src/lang/builtin.rs::MODAL_WORDS"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_modal_word_in_a_statement_is_an_error",
-        "hash": "bf809dcf2a0e13c1267406d13ac127cacfdcc6a7"
+        "selector": "tests/lang.rs::a_modal_word_in_a_statement_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported",
-        "hash": "2dfd7a9f54d466e6441c40eb1e5bfe1b3dca0146"
+        "selector": "tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported"
       }
     ]
   },
@@ -162,6 +151,5 @@
       "spottor": "582a21b00904",
       "statement": "c52391ab87fb"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

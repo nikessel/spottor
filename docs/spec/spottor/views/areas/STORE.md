@@ -30,9 +30,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spec file`, `spottor`
-- **Implemented in:** `src/store/atomic.rs::write_atomic`, `src/store/atomic.rs::write_with`
-- **Enforced in:** test: `src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file`, test: `src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file`, test: `src/store/atomic.rs::tests::a_whole_write_replaces_the_file`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/atomic.rs::write_atomic` (autonomous), `src/store/atomic.rs::write_with` (autonomous)
+- **Enforced in:** test: `src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file` (autonomous), test: `src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file` (autonomous), test: `src/store/atomic.rs::tests::a_whole_write_replaces_the_file` (autonomous)
 
 ### <a id="store-r002"></a>STORE-R002 One writer at a time
 
@@ -46,9 +45,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire`
-- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock`, test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once`, test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (autonomous)
+- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock` (autonomous), test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once` (autonomous), test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale` (autonomous)
 
 ### <a id="store-r003"></a>STORE-R003 A stale lock is reported
 
@@ -62,9 +60,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) Writes as git does them
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire`
-- **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (autonomous)
+- **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it` (autonomous)
 
 ### <a id="store-r004"></a>STORE-R004 A malformed file is never loaded
 
@@ -78,9 +75,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
 - **Cites:** [STORE-D008](../areas/STORE.md#store-d008) Hand edits are allowed and checked
 - **Terms:** `spec file`, `spottor`
-- **Implemented in:** `src/store/load.rs::<Reader<'_>>::parse`, `src/store/load.rs::unknown_fields`
-- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads`, test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed`, test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed`, test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused`, test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`, test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/load.rs::<Reader<'_>>::parse` (autonomous), `src/store/load.rs::unknown_fields` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads` (autonomous), test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed` (autonomous), test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed` (autonomous), test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused` (autonomous), test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read` (autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (autonomous), test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it` (autonomous)
 
 ### <a id="store-r005"></a>STORE-R005 Canonical form is checked
 
@@ -94,9 +90,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D001](../areas/STORE.md#store-d001) JSON, one file for each item
 - **Terms:** `canonical form`, `spec file`, `spottor`
-- **Implemented in:** `src/store/load.rs::canonical_diagnostics`
-- **Enforced in:** test: `tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically`, test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/load.rs::canonical_diagnostics` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically` (autonomous), test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (autonomous)
 
 ### <a id="store-r006"></a>STORE-R006 Canonical form on request
 
@@ -110,25 +105,23 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D001](../areas/STORE.md#store-d001) JSON, one file for each item
 - **Terms:** `author`, `canonical form`, `spec file`, `spottor`
-- **Implemented in:** `src/cli/commands/fmt.rs::run`, `src/store/canonical.rs::to_canonical`
-- **Enforced in:** test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it`, test: `tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/fmt.rs::run` (autonomous), `src/store/canonical.rs::to_canonical` (autonomous)
+- **Enforced in:** test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (autonomous), test: `tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline` (autonomous)
 
 ### <a id="store-r007"></a>STORE-R007 A newer format is refused
 
 > IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
 - **Cites:** [STORE-D003](../areas/STORE.md#store-d003) A version record and migrations
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/load.rs::load`, `src/store/load.rs::written_version`
-- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/load.rs::load` (autonomous), `src/store/load.rs::written_version` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message` (autonomous)
 
 ### <a id="store-r008"></a>STORE-R008 The configuration cascades
 
@@ -142,9 +135,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D009](../areas/STORE.md#store-d009) The configuration and its keys
 - **Terms:** `spottor`
-- **Implemented in:** `src/store/config.rs::<Config>::load`, `src/store/config.rs::merge`
-- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key`, test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both`, test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/config.rs::<Config>::load` (autonomous), `src/store/config.rs::merge` (autonomous)
+- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key` (autonomous), test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both` (autonomous), test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec` (autonomous)
 
 ### <a id="store-r009"></a>STORE-R009 Each spec below the run
 
@@ -158,9 +150,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) A run finds the spec around it
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::<Repo>::find_specs`
-- **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/repo.rs::<Repo>::find_specs` (autonomous)
+- **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start` (autonomous)
 
 ### <a id="store-r010"></a>STORE-R010 The lock is in the git directory
 
@@ -174,25 +165,23 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
 - **Terms:** `git`, `spottor`, `write lock`
-- **Implemented in:** `src/store/repo.rs::<Repo>::state_dir`, `docs/format.md`, `src/store/repo.rs::<Repo>::lock_path`, `src/store/repo.rs::<Repo>::discover`
-- **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/repo.rs::<Repo>::state_dir` (autonomous), `docs/format.md` (autonomous), `src/store/repo.rs::<Repo>::lock_path` (autonomous), `src/store/repo.rs::<Repo>::discover` (autonomous)
+- **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir` (autonomous)
 
 ### <a id="store-r011"></a>STORE-R011 A file for each item
 
 > spottor SHALL hold each item in a file of its own.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D005](../areas/STORE.md#store-d005) The layout of a spec
 - **Terms:** `spottor`
-- **Implemented in:** `src/store/layout.rs::item_path`, `src/store/save.rs::render`
-- **Enforced in:** test: `src/store/layout.rs::tests::items_live_where_the_layout_says`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/layout.rs::item_path` (autonomous), `src/store/save.rs::render` (autonomous)
+- **Enforced in:** test: `src/store/layout.rs::tests::items_live_where_the_layout_says` (autonomous)
 
 ### <a id="store-r012"></a>STORE-R012 A broken index is built again
 
@@ -206,9 +195,8 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) The lock and the index live in the git directory
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::<Cache>::get`, `src/parse/mod.rs::<Session<'a>>::parts`
-- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again`, test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/cache.rs::<Cache>::get` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again` (autonomous), test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again` (autonomous)
 
 ### <a id="store-r013"></a>STORE-R013 A cache by content hash
 
@@ -222,25 +210,23 @@ How a spec is held in files, read, written, locked and configured.
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [STORE-D007](../areas/STORE.md#store-d007) A cache keyed by content hash
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::Cache`, `src/parse/mod.rs::<Session<'a>>::parts`
-- **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/cache.rs::Cache` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
+- **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed` (autonomous)
 
 ### <a id="store-r014"></a>STORE-R014 A newer format with the same first number is read
 
 > WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
 - **Cites:** [STORE-D003](../areas/STORE.md#store-d003) A version record and migrations
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility`, `src/store/load.rs::load`, `src/write/mod.rs::TxError::NewerFormat`
-- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields`, test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility` (autonomous), `src/store/load.rs::load` (autonomous), `src/write/mod.rs::TxError::NewerFormat` (autonomous)
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields` (autonomous), test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written` (autonomous)
 
 ### <a id="store-r015"></a>STORE-R015 The spec around the run
 
@@ -256,7 +242,6 @@ How a spec is held in files, read, written, locked and configured.
 - **Terms:** `spec`, `spottor`
 - **Implemented in:** none
 - **Enforced in:** none
-- **Code mode:** unknown:not built yet
 
 ### <a id="store-r016"></a>STORE-R016 The only spec
 
@@ -272,7 +257,6 @@ How a spec is held in files, read, written, locked and configured.
 - **Terms:** `spec`, `spottor`
 - **Implemented in:** none
 - **Enforced in:** none
-- **Code mode:** unknown:not built yet
 
 ### <a id="store-r017"></a>STORE-R017 An example configuration
 
@@ -280,15 +264,14 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A file of text is compared with the defaults in the code, which only a run can do.)
 - **Refines:** [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults
 - **Cites:** [STORE-D011](../areas/STORE.md#store-d011) An example configuration lists every option at its default
 - **Terms:** `spottor`
-- **Implemented in:** `spottor.example.toml`
-- **Enforced in:** test: `tests/store.rs::the_example_configuration_sets_every_option_to_its_default`
-- **Code mode:** autonomous
+- **Implemented in:** `spottor.example.toml` (autonomous)
+- **Enforced in:** test: `tests/store.rs::the_example_configuration_sets_every_option_to_its_default` (autonomous)
 
 ## Decisions
 

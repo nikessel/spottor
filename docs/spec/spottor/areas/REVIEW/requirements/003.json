@@ -110,25 +110,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/grade.rs::Grade",
-        "hash": "897740cb1a8f443f2c75d110a201f4ef867bc6c2"
-      },
-      {
-        "selector": "src/review/due.rs::causes",
-        "hash": "ae16d405e32039c632de5275c8eb9b707cebb502"
-      }
+      "src/model/grade.rs::Grade",
+      "src/review/due.rs::causes"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/grade.rs::Grade",
-        "hash": "897740cb1a8f443f2c75d110a201f4ef867bc6c2"
+        "selector": "src/model/grade.rs::Grade"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_grade_does_not_load_without_its_review_point",
-        "hash": "0ef1ca68b1cfdf5d796251f35da7d81b1e36b69b"
+        "selector": "tests/review.rs::a_grade_does_not_load_without_its_review_point"
       }
     ]
   },
@@ -143,6 +135,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

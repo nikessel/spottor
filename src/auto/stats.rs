@@ -105,6 +105,8 @@ impl ModeCost {
 pub struct Costs {
     /// Per mode (by its text).
     pub modes: BTreeMap<String, ModeCost>,
+    /// Pieces of anchored code written at each mode (by its text), from their records.
+    pub code: BTreeMap<String, u64>,
     /// Items with no creation write (made before writes were recorded).
     pub unrecorded: u64,
 }
@@ -122,9 +124,12 @@ fn cause_name(c: &RetireCause) -> &'static str {
 }
 
 /// Total the items of each mode (the mode of the write that created them) with how many were
-/// amended or retired later.
+/// amended or retired later, and the pieces of anchored code of each mode.
 pub fn costs(spec: &Spec) -> Costs {
     let mut c = Costs::default();
+    for record in spec.code.values() {
+        *c.code.entry(mode_key(&record.mode)).or_default() += 1;
+    }
     for (_, item) in spec.items() {
         let core = item.core();
         let Some(i) = core.writes.iter().position(|w| w.act == WriteAct::Created) else {

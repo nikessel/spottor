@@ -111,25 +111,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
-        "hash": "be98118ab06e6170533d441283d32efb935e0d1c"
-      },
-      {
-        "selector": "src/lang/builtin.rs::VAGUE_WORDS",
-        "hash": "21347c7a2f1d4c624653cf6d76b21aff0cbcdeeb"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
+      "src/lang/builtin.rs::VAGUE_WORDS"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_vague_word_in_a_statement_is_a_warning",
-        "hash": "aa62554f186684b13f453a0c01ab33d223313d93"
+        "selector": "tests/lang.rs::a_vague_word_in_a_statement_is_a_warning"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported",
-        "hash": "2dfd7a9f54d466e6441c40eb1e5bfe1b3dca0146"
+        "selector": "tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported"
       }
     ]
   },
@@ -146,6 +138,5 @@
       "spottor": "582a21b00904",
       "statement": "c52391ab87fb"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

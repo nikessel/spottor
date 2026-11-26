@@ -98,24 +98,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/move_item.rs::run",
-        "hash": "79d9bc7d78cdd215e81ce820d3d8d83bdfa79cfb"
-      },
-      {
-        "selector": "src/cli/commands/move_item.rs::new_id",
-        "hash": "875b2da0b81f6255560c8353334f8329ef4d9178"
-      },
-      {
-        "selector": "src/cli/rename.rs::rename",
-        "hash": "d749c78b9c580f58d00e69465201411882f26235"
-      }
+      "src/cli/commands/move_item.rs::run",
+      "src/cli/commands/move_item.rs::new_id",
+      "src/cli/rename.rs::rename"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::move_gives_the_item_the_next_id_of_the_other_area",
-        "hash": "a0aecfdb164b3f57420b411285c76c2d2fc7cb0c"
+        "selector": "tests/commands.rs::move_gives_the_item_the_next_id_of_the_other_area"
       }
     ]
   },
@@ -130,6 +120,5 @@
       "id": "381722304d3d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

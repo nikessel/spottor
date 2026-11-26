@@ -85,25 +85,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/drift.rs::status",
-        "hash": "51d3883f45c0f71521f1f6ec73012699038eead5"
-      },
-      {
-        "selector": "src/anchor/hash.rs::<ObjectId>::matches",
-        "hash": "37876b7c53e31eeda38ecc5d719755f854966f34"
-      }
+      "src/anchor/drift.rs::status",
+      "src/anchor/hash.rs::<ObjectId>::matches"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::unchanged_content_reports_no_drift",
-        "hash": "7cec00c748d08bc7c095445e5a83b29a8d01ce22"
+        "selector": "tests/anchor.rs::unchanged_content_reports_no_drift"
       },
       {
         "class": "test",
-        "selector": "src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id",
-        "hash": "dd6966ff4cce23d2422ff7e46fd5ca0e4f1adf08"
+        "selector": "src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id"
       }
     ]
   },
@@ -119,6 +111,5 @@
       "drift": "26a260be7b4d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

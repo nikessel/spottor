@@ -77,28 +77,15 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/trust.rs::is_allowed",
-        "hash": "9c1028b150957e073d5a995df2cf22761035a436"
-      },
-      {
-        "selector": "src/parse/trust.rs::allow",
-        "hash": "8c13bbda082a59027fe048d0dcf87a4820287a14"
-      },
-      {
-        "selector": "src/parse/custom.rs::ensure_allowed",
-        "hash": "adf5ac8817c4f566769aa1d29a9de9f5f6d88cd8"
-      },
-      {
-        "selector": "src/cli/commands/allow_parser.rs::run",
-        "hash": "5617bf440f81ea69195a43ce3eb917383828333a"
-      }
+      "src/parse/trust.rs::is_allowed",
+      "src/parse/trust.rs::allow",
+      "src/parse/custom.rs::ensure_allowed",
+      "src/cli/commands/allow_parser.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it",
-        "hash": "909a3bdcd07893df0f573a024a8ec95992830d0f"
+        "selector": "tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it"
       }
     ]
   },
@@ -112,6 +99,5 @@
       "custom parser": "8bdb64bea5dc",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

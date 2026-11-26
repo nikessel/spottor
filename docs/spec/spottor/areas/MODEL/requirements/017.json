@@ -84,16 +84,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/context.rs::Context",
-        "hash": "14f1a14d07a0482374bb53dfe2a3d789c7374a09"
-      }
+      "src/model/context.rs::Context"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/kinds.rs::Core",
-        "hash": "a7e6dc76ddd90871d2720ff2ffe3ba7412dda0f6"
+        "selector": "src/model/kinds.rs::Core"
       }
     ]
   },
@@ -107,6 +103,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -23,16 +23,15 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL let an author anchor an item to any part of a content file.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects
 - **Terms:** `anchor`, `author`, `content file`, `spottor`
-- **Implemented in:** `src/anchor/selector.rs::Target`, `src/anchor/resolve.rs::<Resolver<'a>>::select`, `src/cli/commands/anchor.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol`, test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error`, test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back`, test: `src/anchor/selector.rs::tests::bad_selectors_are_refused`, test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/selector.rs::Target` (autonomous), `src/anchor/resolve.rs::<Resolver<'a>>::select` (autonomous), `src/cli/commands/anchor.rs::run` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol` (autonomous), test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error` (autonomous), test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back` (autonomous), test: `src/anchor/selector.rs::tests::bad_selectors_are_refused` (autonomous), test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with` (autonomous)
 
 ### <a id="anchor-r002"></a>ANCHOR-R002 The blob hash of git
 
@@ -46,25 +45,23 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `blob`, `git`, `spottor`
-- **Implemented in:** `src/anchor/hash.rs::blob_id`, `src/anchor/hash.rs::tree_id`, `src/anchor/content.rs::<Worktree<'a>>::dir_tree`
-- **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree`, test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/hash.rs::blob_id` (autonomous), `src/anchor/hash.rs::tree_id` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids` (autonomous)
 
 ### <a id="anchor-r003"></a>ANCHOR-R003 Drift is reported
 
 > IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/checks.rs::check_anchor`
-- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/checks.rs::check_anchor` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed` (autonomous)
 
 ### <a id="anchor-r004"></a>ANCHOR-R004 No change, no drift
 
@@ -78,9 +75,8 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) The hashes of git
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::status`, `src/anchor/hash.rs::<ObjectId>::matches`
-- **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift`, test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/hash.rs::<ObjectId>::matches` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift` (autonomous), test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id` (autonomous)
 
 ### <a id="anchor-r005"></a>ANCHOR-R005 A heading selects its section
 
@@ -94,41 +90,38 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D004](../areas/ANCHOR.md#anchor-d004) A heading anchors its section
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/anchor/resolve.rs::sections`, `src/anchor/selector.rs::slugify`
-- **Enforced in:** test: `tests/anchor.rs::a_heading_section_ends_before_the_next_heading_of_its_level`, test: `src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/resolve.rs::sections` (autonomous), `src/anchor/selector.rs::slugify` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_heading_section_ends_before_the_next_heading_of_its_level` (autonomous), test: `src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it` (autonomous)
 
 ### <a id="anchor-r006"></a>ANCHOR-R006 A moved range is found
 
 > IF the block of a range anchor is found once at another place, THEN spottor SHALL report the anchor as moved.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) A range that moves is found again
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/anchor/resolve.rs::<Resolver<'a>>::relocate`, `src/anchor/content.rs::<Worktree<'a>>::renames`
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`, test: `tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess`, test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved`, test: `tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/resolve.rs::<Resolver<'a>>::relocate` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::renames` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (autonomous), test: `tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess` (autonomous), test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved` (autonomous), test: `tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost` (autonomous)
 
 ### <a id="anchor-r007"></a>ANCHOR-R007 Fix records the new place
 
 > WHEN an author runs a check with the fix flag, spottor SHALL record the new place of each moved anchor.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) A range that moves is found again
 - **Terms:** `anchor`, `author`, `spottor`
-- **Implemented in:** `src/cli/commands/anchor.rs::fix_moved`, `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place`, test: `tests/anchor.rs::fix_moves_the_anchors_of_one_spec_when_another_does_not_read`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/anchor.rs::fix_moved` (autonomous), `src/cli/commands/check.rs::run` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (autonomous), test: `tests/anchor.rs::fix_moves_the_anchors_of_one_spec_when_another_does_not_read` (autonomous)
 
 ### <a id="anchor-r008"></a>ANCHOR-R008 Ungoverned files are warnings
 
@@ -142,9 +135,8 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-013](../needs.md#need-013) Nothing goes unspecified unnoticed
 - **Cites:** [ANCHOR-D006](../areas/ANCHOR.md#anchor-d006) Governed directories in the configuration
 - **Terms:** `content file`, `govern`, `spottor`
-- **Implemented in:** `src/anchor/govern.rs::check`, `src/anchor/govern.rs::scan`, `src/anchor/govern.rs::<GovernSection>::from_config`, `src/anchor/govern.rs::pattern_matches`
-- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning`, test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error`, test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error`, test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs`, test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/govern.rs::check` (autonomous), `src/anchor/govern.rs::scan` (autonomous), `src/anchor/govern.rs::<GovernSection>::from_config` (autonomous), `src/anchor/govern.rs::pattern_matches` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning` (autonomous), test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error` (autonomous), test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error` (autonomous), test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs` (autonomous), test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files` (autonomous)
 
 ### <a id="anchor-r009"></a>ANCHOR-R009 No spec id in content
 
@@ -158,25 +150,23 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) No spec ids in content
 - **Terms:** `content file`, `id`, `spec`, `spottor`
-- **Implemented in:** `src/anchor/govern.rs::ids_in`, `src/anchor/govern.rs::given_ids`, `src/anchor/govern.rs::scan`
-- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error`, test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids`, test: `tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/govern.rs::ids_in` (autonomous), `src/anchor/govern.rs::given_ids` (autonomous), `src/anchor/govern.rs::scan` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error` (autonomous), test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids` (autonomous), test: `tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned` (autonomous)
 
 ### <a id="anchor-r010"></a>ANCHOR-R010 From a file to its items
 
 > spottor SHALL list the items that govern a given file.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D008](../areas/ANCHOR.md#anchor-d008) From a file to its items
 - **Terms:** `govern`, `spottor`
-- **Implemented in:** `src/anchor/which.rs::which`, `src/anchor/which.rs::governing`, `src/cli/commands/which.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_that_govern_a_file_or_a_line`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/which.rs::which` (autonomous), `src/anchor/which.rs::governing` (autonomous), `src/cli/commands/which.rs::run` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_that_govern_a_file_or_a_line` (autonomous)
 
 ### <a id="anchor-r011"></a>ANCHOR-R011 From a file to its neighbours
 
@@ -190,9 +180,8 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D008](../areas/ANCHOR.md#anchor-d008) From a file to its items
 - **Terms:** `govern`, `spottor`
-- **Implemented in:** `src/anchor/which.rs::which`
-- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/which.rs::which` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs` (autonomous)
 
 ### <a id="anchor-r012"></a>ANCHOR-R012 The diff of a drift
 
@@ -206,9 +195,8 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) A drift report shows what changed
 - **Terms:** `anchor`, `content`, `drift`, `git`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::reviewed_diff`, `src/anchor/content.rs::<Worktree<'a>>::held_blob`, `src/anchor/content.rs::<Worktree<'a>>::held_tree`, `src/anchor/content.rs::<Worktree<'a>>::store`
-- **Enforced in:** test: `tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/drift.rs::reviewed_diff` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_blob` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_tree` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::store` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content` (autonomous)
 
 ### <a id="anchor-r013"></a>ANCHOR-R013 Built against planned
 
@@ -222,73 +210,68 @@ Anchors from items to content, the hashes that show drift, governed directories,
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) Implementation and enforcers
 - **Terms:** `spottor`
-- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of`, `src/anchor/mod.rs::<BuiltShare>::summary`, `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/anchor.rs::check_reports_the_share_of_built_requirements`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (autonomous), `src/cli/commands/check.rs::run` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::check_reports_the_share_of_built_requirements` (autonomous)
 
 ### <a id="anchor-r014"></a>ANCHOR-R014 A weaker enforcer says why
 
 > IF an enforcer weaker than construction gives no reason, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) Implementation and enforcers
 - **Terms:** `construction`, `enforcer`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::reasons`, `src/cli/commands/anchor.rs::ensure_enforcer`
-- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error`, test: `tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/checks.rs::reasons` (autonomous), `src/cli/commands/anchor.rs::ensure_enforcer` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error` (autonomous), test: `tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error` (autonomous)
 
 ### <a id="anchor-r015"></a>ANCHOR-R015 An active requirement is built or deferred
 
 > IF an active requirement has no anchor and no deferral of its build, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) Implementation and enforcers
 - **Terms:** `anchor`, `deferral`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::anchors`, `src/anchor/mod.rs::build_deferred`
-- **Enforced in:** test: `tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning`
-- **Code mode:** autonomous
+- **Implemented in:** `src/anchor/checks.rs::anchors` (autonomous), `src/anchor/mod.rs::build_deferred` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning` (autonomous)
 
 ### <a id="anchor-r016"></a>ANCHOR-R016 Code with no record
 
 > IF a requirement names code that has no record, THEN spottor SHALL report an error.
 
-- **Status:** proposed since 2026-11-26
+- **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector
 - **Terms:** `code`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/anchor/checks.rs::records` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::code_with_no_record_is_an_error` (autonomous)
 
 ### <a id="anchor-r017"></a>ANCHOR-R017 A record no requirement names
 
 > IF no requirement names a code record, THEN spottor SHALL report an error.
 
-- **Status:** proposed since 2026-11-26
+- **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 created at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector
 - **Terms:** `code record`, `spottor`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/anchor/checks.rs::records` (autonomous), `src/cli/commands/anchor.rs::run` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_record_no_requirement_names_is_an_error` (autonomous), test: `tests/anchor.rs::a_record_is_dropped_once_no_requirement_names_it` (autonomous)
 
 ## Decisions
 

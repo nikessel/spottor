@@ -15,7 +15,7 @@ use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
 use crate::model::context::{ChoiceOption, ContextLevel};
-use crate::model::history::{Author, Delegation, Mode, WriteAct};
+use crate::model::history::{Author, Delegation, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
     QuestionId, ReportId, SpecId, SpikeId,
@@ -652,7 +652,6 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 enforcers,
                 anchors: Default::default(),
                 cites: citations(spec, &a.cites)?,
-                code_mode: Mode::Unknown("not built yet".into()),
             };
             spec.requirements.insert(id.clone(), req);
             created = Some(id.to_string());

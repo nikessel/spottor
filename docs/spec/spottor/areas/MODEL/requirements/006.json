@@ -89,30 +89,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/kinds.rs::Need::serves",
-        "hash": "9e8b14be430a3ff4fa2402263e46ee1664f70c61"
-      },
-      {
-        "selector": "src/model/link.rs::group_links_without_grade",
-        "hash": "18231793d959958817d02d654bea9520cb6b4c5e"
-      }
+      "src/model/kinds.rs::Need::serves",
+      "src/model/link.rs::group_links_without_grade"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/link.rs::GroupLink",
-        "hash": "3104666e1e6dc4f4a660526a9383bb6c9d87fce2"
+        "selector": "src/model/link.rs::GroupLink"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_need_links_a_group_only_with_a_grade",
-        "hash": "165144e67460d0e9f9e843cfbfb7ac25a3b6b7a0"
+        "selector": "tests/commands.rs::a_need_links_a_group_only_with_a_grade"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error",
-        "hash": "88f51ea7de0f2f1d4a6c416d80db56787fb48126"
+        "selector": "tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error"
       }
     ]
   },
@@ -126,6 +117,5 @@
       "grade": "b68966bb5767",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

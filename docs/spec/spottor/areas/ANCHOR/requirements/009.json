@@ -111,34 +111,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/govern.rs::ids_in",
-        "hash": "38aac895c9193e9b9b52d115d1c8ea7aec1a4872"
-      },
-      {
-        "selector": "src/anchor/govern.rs::given_ids",
-        "hash": "021122400bbf1fb8887f4dac9a9c49b248985f05"
-      },
-      {
-        "selector": "src/anchor/govern.rs::scan",
-        "hash": "7e7ea5a02065e2c794f5565c3894d8ae9f1990df"
-      }
+      "src/anchor/govern.rs::ids_in",
+      "src/anchor/govern.rs::given_ids",
+      "src/anchor/govern.rs::scan"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error",
-        "hash": "161f6552ada7713b3db4a938d2abf24579121a9c"
+        "selector": "tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error"
       },
       {
         "class": "test",
-        "selector": "src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids",
-        "hash": "e06074126f09da6650ee46772d24853eb9230711"
+        "selector": "src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids"
       },
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned",
-        "hash": "5753dc56054c0fca740ecd4f84d99051c035b4c7"
+        "selector": "tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned"
       }
     ]
   },
@@ -154,6 +142,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

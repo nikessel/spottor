@@ -64,16 +64,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/which.rs::which",
-        "hash": "213efbd46b17e69945e44c3cf5587cdb52e5f7c9"
-      }
+      "src/anchor/which.rs::which"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs",
-        "hash": "bd9e57128f8a192d446884cac8fb9c32f75f24bc"
+        "selector": "tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs"
       }
     ]
   },
@@ -87,6 +83,5 @@
       "govern": "396801383ff8",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

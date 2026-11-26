@@ -77,16 +77,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/lock.rs::<LockGuard>::acquire",
-        "hash": "225f095d21afc186102e9dbb5281b1dc7dc0c214"
-      }
+      "src/store/lock.rs::<LockGuard>::acquire"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it",
-        "hash": "4e876267f376f67137eec5642910930bf871eb24"
+        "selector": "src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it"
       }
     ]
   },
@@ -100,6 +96,5 @@
       "spottor": "582a21b00904",
       "write lock": "13a6cec3b7ce"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

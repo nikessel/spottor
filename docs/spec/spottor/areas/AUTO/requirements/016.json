@@ -85,33 +85,19 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/mod.rs::<TxState>::open",
-        "hash": "3572a5a97e4569777de1445b9f06b94ed3c32947"
-      },
-      {
-        "selector": "src/auto/mod.rs::<TxState>::committed",
-        "hash": "29dd0fe6b2187b3432443295c6d15ccfc80af3fe"
-      },
-      {
-        "selector": "src/auto/activity.rs::switch_to",
-        "hash": "51e7d51e756df93d73c19f10d2db5fdbc340bc3d"
-      },
-      {
-        "selector": "src/auto/activity.rs::current_spec",
-        "hash": "65b5ab3ca30241b3906acbc9288e7b207f63e61d"
-      }
+      "src/auto/mod.rs::<TxState>::open",
+      "src/auto/mod.rs::<TxState>::committed",
+      "src/auto/activity.rs::switch_to",
+      "src/auto/activity.rs::current_spec"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_to_another_spec_is_refused_where_configured",
-        "hash": "3259bc195bacd7640d97ae40318ee2835d658f1e"
+        "selector": "tests/auto_cli.rs::a_write_to_another_spec_is_refused_where_configured"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_to_another_spec_switches_to_it_by_default",
-        "hash": "baf324d152a77243ae46b60131abcb05d852fe97"
+        "selector": "tests/auto_cli.rs::a_write_to_another_spec_switches_to_it_by_default"
       }
     ]
   },
@@ -126,6 +112,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -579,10 +579,20 @@ impl Shown {
     /// The context, the question and the options, for a terminal.
     fn context_text(&self, line: &mut impl FnMut(String)) {
         for (level, t) in self.context.levels(ContextLevel::Record) {
-            under(line, format!("{}:", text::capitalized(level.as_str())), t, "  ");
+            under(
+                line,
+                format!("{}:", text::capitalized(level.as_str())),
+                t,
+                "  ",
+            );
         }
         if !self.context.refs.is_empty() {
-            let ids: Vec<String> = self.context.refs.iter().map(|r| r.item.to_string()).collect();
+            let ids: Vec<String> = self
+                .context
+                .refs
+                .iter()
+                .map(|r| r.item.to_string())
+                .collect();
             line(format!("Refers to: {}", ids.join(", ")));
         }
         for r in self.context.refs.iter() {
@@ -649,7 +659,10 @@ impl Shown {
             line(format!("  {}", self.text));
         }
         if let Some(c) = &self.choice {
-            line(format!("Chosen: {}. Because: {}", c.chosen.key, c.chosen.because));
+            line(format!(
+                "Chosen: {}. Because: {}",
+                c.chosen.key, c.chosen.because
+            ));
             for (k, why) in &c.rejected {
                 line(format!("Rejected: {k}. Because: {why}"));
             }

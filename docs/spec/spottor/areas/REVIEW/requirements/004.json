@@ -92,21 +92,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/point.rs::Deferral",
-        "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e"
-      }
+      "src/model/point.rs::Deferral"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/point.rs::Deferral",
-        "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e"
+        "selector": "src/model/point.rs::Deferral"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason",
-        "hash": "c79f59d6c4980b0d55b0e1fafcfe78e136dd9ec9"
+        "selector": "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason"
       }
     ]
   },
@@ -123,6 +118,5 @@
       "deferral": "cc0435d8e814",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

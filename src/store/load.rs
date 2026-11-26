@@ -10,7 +10,9 @@ use serde::de::{DeserializeOwned, IgnoredAny, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
-use super::layout::{self, AREA_JSON, AREAS_DIR, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON};
+use super::layout::{
+    self, AREA_JSON, AREAS_DIR, CODE_JSON, DICTIONARY_JSON, FINDINGS_MD, SPEC_JSON,
+};
 use super::save::{RetiredFile, render};
 use crate::diag::{Code, Diagnostic, Subject};
 use crate::model::activity::{ACTIVITY_LOG, Activity, ActivityLog, LogError};
@@ -400,6 +402,10 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         spec.dictionary = d;
     }
     spec.findings = r.text(Path::new(FINDINGS_MD), Subject::Spec)?;
+    let code_rel = Path::new(CODE_JSON);
+    if let Some(c) = r.json(code_rel, Subject::File(r.shown(code_rel)), Shape::Other)? {
+        spec.code = c;
+    }
     spec.activity = activity_log(&mut r)?;
 
     spec_kind(

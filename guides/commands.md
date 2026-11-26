@@ -127,3 +127,6 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - After reading a drifted anchor's diff and finding the requirement still met, record it with
   `--review`; if the requirement is no longer met, fix the code instead.
 - `--code-mode` names the mode the code was written at, when it differs from the mode of the write.
+  The mode belongs to the code, once for all the requirements that name it: anchoring code that
+  already has a record keeps its mode, so declare one only when you know how that code was
+  written. Alone, `--code-mode` sets the mode of all the code the requirement names.

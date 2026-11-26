@@ -88,20 +88,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/change.rs::review_item",
-        "hash": "e2a2fc3492721a700d4b8406988a4be7b30fc7a5"
-      },
-      {
-        "selector": "src/cli/commands/review.rs::run",
-        "hash": "779944ee3e783a2cb429361dc86fc89c1ba00869"
-      }
+      "src/review/change.rs::review_item",
+      "src/cli/commands/review.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::a_persons_review_joins_the_context",
-        "hash": "6524d6cf42825f35c88b52f119a2e8947f2053a6"
+        "selector": "tests/context.rs::a_persons_review_joins_the_context"
       }
     ]
   },
@@ -116,6 +109,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

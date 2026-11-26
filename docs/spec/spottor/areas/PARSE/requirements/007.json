@@ -85,29 +85,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/rust.rs::is_test",
-        "hash": "8ccc78c145dc1902cfd339b2a257845fb3efccc4"
-      },
-      {
-        "selector": "src/anchor/checks.rs::enforcer_kind",
-        "hash": "ae57b9e7a1d255296bc58fbe82f8eb2632fd4a46"
-      },
-      {
-        "selector": "src/cli/commands/anchor.rs::check_enforcer",
-        "hash": "2877d63ec1461baebe527332b3856ff4507f6f83"
-      }
+      "src/parse/rust.rs::is_test",
+      "src/anchor/checks.rs::enforcer_kind",
+      "src/cli/commands/anchor.rs::check_enforcer"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test",
-        "hash": "bbb6e38146443169374d2e3a773de5484fa0e31b"
+        "selector": "tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test"
       },
       {
         "class": "test",
-        "selector": "src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test",
-        "hash": "89abe3da42c878a65f67b207ee7964d6d3ae57ab"
+        "selector": "src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test"
       }
     ]
   },
@@ -124,6 +113,5 @@
       "spottor": "582a21b00904",
       "test": "9f230da938a1"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

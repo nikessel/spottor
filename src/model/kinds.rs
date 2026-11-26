@@ -458,31 +458,34 @@ impl<'de> Deserialize<'de> for ContentHash {
     }
 }
 
-/// An anchor: a selector and the hash of what it selected when reviewed.
+/// What a spec records of one piece of anchored code: the hash of its content as reviewed, and
+/// the mode it was written at. Requirements name it by its selector.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Anchor {
-    /// What it selects.
-    pub selector: Selector,
+pub struct CodeRecord {
     /// The reviewed hash.
     pub hash: ContentHash,
+    /// The mode the code was written at.
+    pub mode: Mode,
 }
+
+/// The code records of a spec, by selector (`code.json`).
+pub type CodeRecords = BTreeMap<Selector, CodeRecord>;
 
 /// An anchor of what enforces a requirement, with the class of enforcer it is.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EnforcerAnchor {
     /// The class: a test, a lint (analysis), a type (construction) or a checklist (inspection).
     pub class: EnforcerClass,
-    /// What it selects and its reviewed hash.
-    #[serde(flatten)]
-    pub anchor: Anchor,
+    /// The code record it names.
+    pub selector: Selector,
 }
 
-/// The anchors of a requirement: where it is implemented, and where it is enforced.
+/// The anchors of a requirement: the code records of what implements it, and of what enforces it.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Anchors {
     /// Implementation anchors.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub implementation: Vec<Anchor>,
+    pub implementation: Vec<Selector>,
     /// Enforcer anchors (tests, lints), each with its class.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub enforcer: Vec<EnforcerAnchor>,
@@ -495,27 +498,32 @@ impl Anchors {
     }
 
     /// Every anchor, with its role.
-    pub fn all(&self) -> impl Iterator<Item = (Role, &Anchor)> {
+    pub fn all(&self) -> impl Iterator<Item = (Role, &Selector)> {
         self.implementation
             .iter()
-            .map(|a| (Role::Implementation, a))
+            .map(|s| (Role::Implementation, s))
             .chain(
                 self.enforcer
                     .iter()
-                    .map(|e| (Role::Enforcer(e.class), &e.anchor)),
+                    .map(|e| (Role::Enforcer(e.class), &e.selector)),
             )
     }
 
     /// Every anchor, with its role, to change.
-    pub fn all_mut(&mut self) -> impl Iterator<Item = (Role, &mut Anchor)> {
+    pub fn all_mut(&mut self) -> impl Iterator<Item = (Role, &mut Selector)> {
         self.implementation
             .iter_mut()
-            .map(|a| (Role::Implementation, a))
+            .map(|s| (Role::Implementation, s))
             .chain(
                 self.enforcer
                     .iter_mut()
-                    .map(|e| (Role::Enforcer(e.class), &mut e.anchor)),
+                    .map(|e| (Role::Enforcer(e.class), &mut e.selector)),
             )
+    }
+
+    /// Whether an anchor names this selector, in any role.
+    pub fn names(&self, sel: &Selector) -> bool {
+        self.all().any(|(_, s)| s == sel)
     }
 }
 
@@ -559,8 +567,6 @@ pub struct Requirement {
     /// What it rests on.
     #[serde(default, skip_serializing_if = "Citations::is_empty")]
     pub cites: Citations,
-    /// The mode its code was written at.
-    pub code_mode: Mode,
 }
 
 impl Item for Requirement {

@@ -124,53 +124,35 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
-        "hash": "be98118ab06e6170533d441283d32efb935e0d1c"
-      },
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",
-        "hash": "2d09f526472d812fe344c56ae2409b274810fccb"
-      },
-      {
-        "selector": "src/lang/lexicon.rs::<Lexicon<'a>>::new",
-        "hash": "df195b38729e0343b2313d81bf0b9a86e09ed4a8"
-      },
-      {
-        "selector": "src/lang/check.rs::check",
-        "hash": "4295754d253e33432a4d748cdba8f07da2ae4a31"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",
+      "src/lang/lexicon.rs::<Lexicon<'a>>::new",
+      "src/lang/check.rs::check"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error",
-        "hash": "90a92ad5f758a9e58ecb58537c13020f13ffcbe3"
+        "selector": "tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words",
-        "hash": "41034165fc93927e7e73ea21a1730ef7c7b940c0"
+        "selector": "tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::an_unreadable_vocabulary_is_an_error",
-        "hash": "22c2ce3e444ed0258feaf5b695f409136ea6781e"
+        "selector": "tests/lang.rs::an_unreadable_vocabulary_is_an_error"
       },
       {
         "class": "test",
-        "selector": "src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words",
-        "hash": "449b279093c81891ef7426ee3738492be2e74063"
+        "selector": "src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words"
       },
       {
         "class": "test",
-        "selector": "src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word",
-        "hash": "8c1659f7babed9600400a5c3fd4a7558cc36dc6d"
+        "selector": "src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words",
-        "hash": "223e4d0911c42fa337f620dfcad331c81dc5275c"
+        "selector": "tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words"
       }
     ]
   },
@@ -189,6 +171,5 @@
       "statement": "c52391ab87fb",
       "vocabulary": "520363bb9c8b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

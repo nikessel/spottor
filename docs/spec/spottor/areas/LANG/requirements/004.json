@@ -85,20 +85,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::subject",
-        "hash": "eb2b213af33e11c0d4c23a02b35ae2fba140ce9d"
-      },
-      {
-        "selector": "src/lang/lexicon.rs::<Lexicon<'a>>::is_system",
-        "hash": "9a03d6014a19ede087c902bfe97cf7cd5493f79e"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::subject",
+      "src/lang/lexicon.rs::<Lexicon<'a>>::is_system"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error",
-        "hash": "cb5b14e7e21e70cc9e8ebcb279097d2e8381fcf0"
+        "selector": "tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error"
       }
     ]
   },
@@ -112,6 +105,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

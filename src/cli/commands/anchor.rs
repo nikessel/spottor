@@ -11,12 +11,12 @@ use crate::anchor::drift::{Status, status};
 use crate::anchor::resolve::{Resolver, Selected, Selection};
 use crate::anchor::selector::Target;
 use crate::anchor::{AnchorError, resolver};
-use crate::auto::code_mode::{CodeModeArg, record_code_mode};
+use crate::auto::code_mode::{CodeModeArg, Recorded, hold_to_ceilings, record_code};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
 use crate::model::id::{ItemId, RequirementId};
 use crate::model::kinds::{
-    Anchor, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Role, Selector,
+    ContentHash, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Role, Selector,
 };
 use crate::parse::PartKind;
 use crate::store::{Config, Repo};
@@ -201,6 +201,8 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     let mut kept: Vec<Selected> = Vec::new();
     let mut report: Vec<String> = Vec::new();
     let mut held = id.clone();
+    let declared = args.code.code_mode.as_ref();
+    let names_new = !new_impl.is_empty() || !new_enf.is_empty();
     let changed = tx.apply(&writer, |spec| {
         // An old id leads to the requirement that holds it now.
         let id = current_of(spec, &id)?;
@@ -210,15 +212,13 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             .get_mut(&id)
             .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
         let mut act = None;
-        let built = !new_impl.is_empty();
+        let mut dropped: Vec<Selector> = Vec::new();
         for (sel, forms) in &removed {
             let before = req.anchors.implementation.len() + req.anchors.enforcer.len();
-            req.anchors
-                .implementation
-                .retain(|a| !forms.contains(&a.selector.0));
-            req.anchors
-                .enforcer
-                .retain(|a| !forms.contains(&a.anchor.selector.0));
+            let gone = |s: &Selector| forms.contains(&s.0);
+            dropped.extend(req.anchors.all().map(|(_, s)| s).filter(|s| gone(s)).cloned());
+            req.anchors.implementation.retain(|s| !gone(s));
+            req.anchors.enforcer.retain(|a| !gone(&a.selector));
             if before == req.anchors.implementation.len() + req.anchors.enforcer.len() {
                 return Err(refused(format!("{id} has no anchor {sel}")));
             }
@@ -228,10 +228,12 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         // A selector may implement and enforce the same requirement (a type that enforces by
         // construction), but holds each role once.
         let taken = |req: &Requirement, sel: &str, implements: bool| {
-            req.anchors.all().any(|(role, a)| {
-                a.selector.0 == sel && (role == Role::Implementation) == implements
-            })
+            req.anchors
+                .all()
+                .any(|(role, s)| s.0 == sel && (role == Role::Implementation) == implements)
         };
+        // The code this write names, with its content now.
+        let mut named: Vec<(Selector, ContentHash)> = Vec::new();
         for (t, now) in new_impl {
             let sel = t.to_string();
             if taken(req, &sel, true) {
@@ -239,11 +241,9 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
             }
-            req.anchors.implementation.push(Anchor {
-                selector: Selector(sel.clone()),
-                hash: now.id.content_hash(),
-            });
+            req.anchors.implementation.push(Selector(sel.clone()));
             report.push(format!("implemented by {sel} ({})", &now.id.hex()[..12]));
+            named.push((Selector(sel), now.id.content_hash()));
             kept.push(now);
             act = Some(WriteAct::Linked);
         }
@@ -257,39 +257,76 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             ensure_enforcer(req, class, args.why.as_deref())?;
             req.anchors.enforcer.push(EnforcerAnchor {
                 class,
-                anchor: Anchor {
-                    selector: Selector(sel.clone()),
-                    hash: now.id.content_hash(),
-                },
+                selector: Selector(sel.clone()),
             });
             report.push(format!(
                 "enforced ({class}) by {sel} ({})",
                 &now.id.hex()[..12]
             ));
+            named.push((Selector(sel), now.id.content_hash()));
             kept.push(now);
             act = Some(WriteAct::Linked);
         }
+        let own: Vec<Selector> = req.anchors.all().map(|(_, s)| s.clone()).collect();
         if args.review {
-            for (_, a) in req.anchors.all_mut() {
-                let t = Target::parse(&a.selector.0)
-                    .map_err(|e| refused(format!("{}: {e}", a.selector)))?;
+            for sel in &own {
+                let t = Target::parse(&sel.0).map_err(|e| refused(format!("{sel}: {e}")))?;
                 let now = res
                     .select(&t)
-                    .map_err(|e| refused(format!("cannot review {}: {e}", a.selector)))?;
-                if !now.id.matches(&a.hash) {
-                    report.push(format!("reviewed {} ({})", a.selector, &now.id.hex()[..12]));
+                    .map_err(|e| refused(format!("cannot review {sel}: {e}")))?;
+                match spec.code.get_mut(sel) {
+                    Some(r) => {
+                        if !now.id.matches(&r.hash) {
+                            report.push(format!("reviewed {sel} ({})", &now.id.hex()[..12]));
+                        }
+                        r.hash = now.id.content_hash();
+                    }
+                    // Code named with no record gets one, as if newly anchored.
+                    None => named.push((sel.clone(), now.id.content_hash())),
                 }
-                a.hash = now.id.content_hash();
                 kept.push(now);
             }
             act = act.or(Some(WriteAct::Reviewed));
         }
-        // Anchoring an implementation builds the requirement: record the mode its code was written at.
-        if built || args.code.code_mode.is_some() {
-            let mode = record_code_mode(spec, &id, args.code.code_mode.clone(), &writer)?;
-            report.push(format!("code mode {mode}"));
+        // Code drops out of `code.json` once no requirement names it.
+        for sel in &dropped {
+            if spec.naming(sel).next().is_none() && spec.code.remove(sel).is_some() {
+                report.push(format!("dropped the record of {sel}"));
+            }
+        }
+        // A declared mode is for the code this write names, else for all the requirement's code.
+        if declared.is_some() && !names_new {
+            if own.is_empty() {
+                return Err(refused(format!(
+                    "{id} names no code; anchor it first, with --code-mode beside --impl or --enforcer"
+                )));
+            }
+            for sel in &own {
+                if let Some(r) = spec.code.get(sel)
+                    && !named.iter().any(|(s, _)| s == sel)
+                {
+                    named.push((sel.clone(), r.hash.clone()));
+                }
+            }
+        }
+        for (sel, hash) in &named {
+            let line = match record_code(spec, &id, sel, hash.clone(), declared, &writer) {
+                Recorded::New(m) => format!("code {sel}: mode {m}"),
+                Recorded::Kept(m) => {
+                    let drifted = spec.code.get(sel).is_some_and(|r| r.hash != *hash);
+                    let more = if drifted {
+                        "; it changed since its record was reviewed, so review it with --review"
+                    } else {
+                        ""
+                    };
+                    format!("code {sel}: keeps its mode {m}{more}")
+                }
+                Recorded::Changed { from, to } => format!("code {sel}: mode {from} -> {to}"),
+            };
+            report.push(line);
             act = act.or(Some(WriteAct::Linked));
         }
+        hold_to_ceilings(spec, named.iter().map(|(s, _)| s))?;
         Ok(match act {
             Some(a) => vec![Touch::Item(ItemId::Requirement(id.clone()), a)],
             None => Vec::new(),
@@ -312,8 +349,9 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     Ok(0)
 }
 
-/// `check --fix`: record the new place of each anchor whose content is found once elsewhere.
-/// Returns what moved, one line each.
+/// `check --fix`: record the new place of each piece of code whose content is found once
+/// elsewhere, in its record and in each live requirement that names it. Returns what moved, one
+/// line for each requirement.
 pub fn fix_moved(
     env: &Env,
     repo: &Repo,
@@ -323,39 +361,54 @@ pub fn fix_moved(
     let registry = Registry::standard();
     let res = resolver(repo, config)?;
     let tx = Transaction::open(repo, dir, config, &registry, env.run == Run::DryRun)?;
-    let mut moves: Vec<(RequirementId, String, String)> = Vec::new();
-    for (id, req) in &tx.spec().requirements {
-        if req.core.status.is_retired() {
+    let spec = tx.spec();
+    let mut moves: Vec<(Selector, Selector)> = Vec::new();
+    for (sel, record) in &spec.code {
+        let live = spec.naming(sel).any(|(_, r)| !r.core.status.is_retired());
+        let Ok(t) = Target::parse(&sel.0) else {
+            continue;
+        };
+        if !live {
             continue;
         }
-        for (_, a) in req.anchors.all() {
-            let Ok(t) = Target::parse(&a.selector.0) else {
-                continue;
-            };
-            if let Status::Moved(to) = status(&res, &t, &a.hash).map_err(AnchorError::from)? {
-                moves.push((id.clone(), a.selector.0.clone(), to.to_string()));
-            }
+        if let Status::Moved(to) = status(&res, &t, &record.hash).map_err(AnchorError::from)? {
+            moves.push((sel.clone(), Selector(to.to_string())));
         }
     }
     if moves.is_empty() {
         return Ok(Vec::new());
     }
+    let mut lines = Vec::new();
     let writer = env.writer(repo)?;
     let changed = tx.apply(&writer, |spec| {
+        lines.clear();
         let mut touched = Vec::new();
-        for (id, from, to) in &moves {
-            let req = spec
-                .requirements
-                .get_mut(id)
-                .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
-            for (_, a) in req.anchors.all_mut() {
-                if a.selector.0 == *from {
-                    a.selector = Selector(to.clone());
+        for (from, to) in &moves {
+            for (id, req) in spec.requirements.iter_mut() {
+                if req.core.status.is_retired() || !req.anchors.names(from) {
+                    continue;
+                }
+                for (_, s) in req.anchors.all_mut() {
+                    if s == from {
+                        *s = to.clone();
+                    }
+                }
+                lines.push(format!("{id}: the anchor {from} moved to {to}"));
+                let t = Touch::Item(ItemId::Requirement(id.clone()), WriteAct::Linked);
+                if !touched.contains(&t) {
+                    touched.push(t);
                 }
             }
-            let t = Touch::Item(ItemId::Requirement(id.clone()), WriteAct::Linked);
-            if !touched.contains(&t) {
-                touched.push(t);
+            // A retired requirement keeps the old selector, and so the record under it.
+            let still_named = spec.naming(from).next().is_some();
+            let record = if still_named {
+                spec.code.get(from).cloned()
+            } else {
+                spec.code.remove(from)
+            };
+            // Code already recorded at its new place keeps that record.
+            if let Some(r) = record {
+                spec.code.entry(to.clone()).or_insert(r);
             }
         }
         Ok(touched)
@@ -365,8 +418,5 @@ pub fn fix_moved(
     if env.run == Run::DryRun {
         print!("{}", written.diff);
     }
-    Ok(moves
-        .into_iter()
-        .map(|(id, from, to)| format!("{id}: the anchor {from} moved to {to}"))
-        .collect())
+    Ok(lines)
 }

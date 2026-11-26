@@ -111,47 +111,28 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/terms.rs::record_terms",
-        "hash": "5a67da7d7010ed77e261ea1ae76040d8d27c1f27"
-      },
-      {
-        "selector": "src/lang/terms.rs::stale_terms",
-        "hash": "05b29a9ca643c9dba4ddb394c16fcc5f5e5d9ff4"
-      },
-      {
-        "selector": "src/lang/check.rs::term_records",
-        "hash": "4c78eeee841e8888b6dd023c19d9e4b8a0a972ed"
-      },
-      {
-        "selector": "src/write/mod.rs::<Transaction<'a,Opened>>::apply",
-        "hash": "0ecc573c8582fc0bd86c64b47656d2015ef0d1ed"
-      },
-      {
-        "selector": "src/review/due.rs::current",
-        "hash": "58e0d9e34a8665d870cd9c24767366defb5dd27f"
-      }
+      "src/lang/terms.rs::record_terms",
+      "src/lang/terms.rs::stale_terms",
+      "src/lang/check.rs::term_records",
+      "src/write/mod.rs::<Transaction<'a,Opened>>::apply",
+      "src/review/due.rs::current"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due",
-        "hash": "3d0bb8c61b26b22aff5fd93f8797fa7eee95b3aa"
+        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due",
-        "hash": "238426e29cb7f616659fcd3da0891468839f398c"
+        "selector": "tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_changed_term_makes_each_item_using_it_due",
-        "hash": "77c4f0d20c36d8d0531fe7a40617b5c5842882cc"
+        "selector": "tests/review.rs::a_changed_term_makes_each_item_using_it_due"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due",
-        "hash": "bc177667796f2540bab441d4da79231347b64347"
+        "selector": "tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due"
       }
     ]
   },
@@ -167,6 +148,5 @@
       "spottor": "582a21b00904",
       "term": "0c8d54d63571"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

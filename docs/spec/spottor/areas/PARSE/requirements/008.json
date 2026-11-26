@@ -85,29 +85,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/cargo.rs::lint_level",
-        "hash": "2da874939ba1be585cfcca53e30d63563c1e5681"
-      },
-      {
-        "selector": "src/parse/cargo.rs::<LintLevel>::denies",
-        "hash": "05d90930f54e5f4a9cd00a5636b1326c9ca09422"
-      },
-      {
-        "selector": "src/anchor/checks.rs::enforcer_kind",
-        "hash": "ae57b9e7a1d255296bc58fbe82f8eb2632fd4a46"
-      }
+      "src/parse/cargo.rs::lint_level",
+      "src/parse/cargo.rs::<LintLevel>::denies",
+      "src/anchor/checks.rs::enforcer_kind"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error",
-        "hash": "a5d6f9dd37f9bab5a1da552bb3013dc7ad10a1f7"
+        "selector": "tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error"
       },
       {
         "class": "test",
-        "selector": "src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints",
-        "hash": "6b03cb25894583b4054f255fc92831567b0ac638"
+        "selector": "src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints"
       }
     ]
   },
@@ -122,6 +111,5 @@
       "manifest": "449d4cb43608",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

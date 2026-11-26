@@ -64,21 +64,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/load.rs::canonical_diagnostics",
-        "hash": "0669de1e09ffa869287ea858eeca80ad20d302c8"
-      }
+      "src/store/load.rs::canonical_diagnostics"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically",
-        "hash": "2869887b5dd237d849b8b6e527e4329f14babe6a"
+        "selector": "tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it",
-        "hash": "601d462a7a679de546a3091ea0229927643382a6"
+        "selector": "tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it"
       }
     ]
   },
@@ -93,6 +88,5 @@
       "spec file": "fc2de8caafd1",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

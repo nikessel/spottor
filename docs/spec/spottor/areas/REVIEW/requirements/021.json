@@ -70,21 +70,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/context.rs::seen",
-        "hash": "9ac0f7732f06e44f982b8b9ddf550d73dbcb9dc3"
-      }
+      "src/review/context.rs::seen"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since",
-        "hash": "247acb86aa47098a751bc9621bd136882bcac783"
+        "selector": "tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since"
       },
       {
         "class": "test",
-        "selector": "src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked",
-        "hash": "7434a90abf11c0d5602beb5519a195cc5862faf6"
+        "selector": "src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked"
       }
     ]
   },
@@ -97,6 +92,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

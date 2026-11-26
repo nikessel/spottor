@@ -90,26 +90,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/lock.rs::<LockGuard>::acquire",
-        "hash": "225f095d21afc186102e9dbb5281b1dc7dc0c214"
-      }
+      "src/store/lock.rs::<LockGuard>::acquire"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock",
-        "hash": "ccafcf1a1ec59cf0eada0a7bd0216f37391eab2c"
+        "selector": "src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once",
-        "hash": "f4593c9fea794abe655137bcf13d286f91bedc04"
+        "selector": "tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once"
       },
       {
         "class": "test",
-        "selector": "src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale",
-        "hash": "b10af984cdfb34b95506d6d63f5a109b63b68985"
+        "selector": "src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale"
       }
     ]
   },
@@ -123,6 +117,5 @@
       "spottor": "582a21b00904",
       "write lock": "13a6cec3b7ce"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

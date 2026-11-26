@@ -104,38 +104,23 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/status.rs::StatusArgs::cause",
-        "hash": "2310d08a4c4aa8b4449a17e8e6dcf30bf31fb4dd"
-      },
-      {
-        "selector": "src/cli/commands/status.rs::check_cause",
-        "hash": "d6397d9c16e3b34e4346db40ff754303fb302923"
-      },
-      {
-        "selector": "src/model/lifecycle.rs::Lifecycle::Retired",
-        "hash": "c687ea65e9f95edeff992e4ae9f7fe7aeba4684f"
-      },
-      {
-        "selector": "src/model/lifecycle.rs::RetireCause",
-        "hash": "8f5fd0c3dd0ac0357b07d3b4378e663a1572c5f3"
-      }
+      "src/cli/commands/status.rs::StatusArgs::cause",
+      "src/cli/commands/status.rs::check_cause",
+      "src/model/lifecycle.rs::Lifecycle::Retired",
+      "src/model/lifecycle.rs::RetireCause"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/lifecycle.rs::Lifecycle::Retired",
-        "hash": "c687ea65e9f95edeff992e4ae9f7fe7aeba4684f"
+        "selector": "src/model/lifecycle.rs::Lifecycle::Retired"
       },
       {
         "class": "construction",
-        "selector": "src/model/text.rs::NonEmptyText",
-        "hash": "8e76edd6927c16326bf6ac4f366409c07b89fa3e"
+        "selector": "src/model/text.rs::NonEmptyText"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load",
-        "hash": "342ee3d63d927f4384daf38f951641e26288f1ca"
+        "selector": "tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load"
       }
     ]
   },
@@ -148,6 +133,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

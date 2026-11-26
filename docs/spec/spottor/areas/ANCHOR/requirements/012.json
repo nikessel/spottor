@@ -98,28 +98,15 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/drift.rs::reviewed_diff",
-        "hash": "8bc61791b02a0a02d399e39604274abd46c1b4d2"
-      },
-      {
-        "selector": "src/anchor/content.rs::<Worktree<'a>>::held_blob",
-        "hash": "5bf3611cde366de7317f32830fb1df7030316d79"
-      },
-      {
-        "selector": "src/anchor/content.rs::<Worktree<'a>>::held_tree",
-        "hash": "a39e9ee168b32051ae878c05aec3ab72d5616f9a"
-      },
-      {
-        "selector": "src/anchor/content.rs::<Worktree<'a>>::store",
-        "hash": "a82e599a1477f3c4787f86cbf1ad682b2da1dc64"
-      }
+      "src/anchor/drift.rs::reviewed_diff",
+      "src/anchor/content.rs::<Worktree<'a>>::held_blob",
+      "src/anchor/content.rs::<Worktree<'a>>::held_tree",
+      "src/anchor/content.rs::<Worktree<'a>>::store"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content",
-        "hash": "28d5aa8540c6a8584a40de5fa521f9483059948e"
+        "selector": "tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content"
       }
     ]
   },
@@ -136,6 +123,5 @@
       "git": "339d6d987d32",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

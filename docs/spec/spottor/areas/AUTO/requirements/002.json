@@ -111,25 +111,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/write/mod.rs::record",
-        "hash": "f084fa4d4c69f9760a0a67b558ce7e9a0ae321d1"
-      },
-      {
-        "selector": "src/cli/env.rs::<Env>::writer",
-        "hash": "e776cd6a49f5a374fd1e46a25f66eff15d74415e"
-      }
+      "src/write/mod.rs::record",
+      "src/cli/env.rs::<Env>::writer"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author",
-        "hash": "79baa6e8e81ba9634e1529e6a77f00464f8f9e12"
+        "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person",
-        "hash": "25f4780720cd23a0891a9b12d48e4b1b8a9a5a5f"
+        "selector": "tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person"
       }
     ]
   },
@@ -146,6 +138,5 @@
       "author": "a87df090d4a3",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

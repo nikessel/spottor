@@ -68,7 +68,7 @@ pub fn due_reasons(spec: &Spec, item: ItemRef<'_>) -> Vec<String> {
     if as_of.revision != item.revision() {
         out.push("the item was rephrased".to_owned());
     }
-    if as_of.code != code_pin(item) {
+    if as_of.code != code_pin(spec, item) {
         out.push("its anchored code changed".to_owned());
     }
     for r in &context.refs {

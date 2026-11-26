@@ -142,50 +142,37 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/load.rs::<Reader<'_>>::parse",
-        "hash": "b07ec39ebac0a110ab3e7224e659019809ac204a"
-      },
-      {
-        "selector": "src/store/load.rs::unknown_fields",
-        "hash": "8b1a48eeec3125b289b1cb7dbae9e586c0ae428f"
-      }
+      "src/store/load.rs::<Reader<'_>>::parse",
+      "src/store/load.rs::unknown_fields"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads",
-        "hash": "867982d5dac05bd6c7b9ae80773319af98b4abd0"
+        "selector": "tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads"
       },
       {
         "class": "test",
-        "selector": "tests/store.rs::a_file_with_an_unknown_field_is_malformed",
-        "hash": "e61b9b0defa13a3be007672d9c728faaa0947628"
+        "selector": "tests/store.rs::a_file_with_an_unknown_field_is_malformed"
       },
       {
         "class": "test",
-        "selector": "tests/store.rs::a_file_of_the_wrong_shape_is_malformed",
-        "hash": "f09da583582f2e59e9f9de5c3f378cac9bdd4ade"
+        "selector": "tests/store.rs::a_file_of_the_wrong_shape_is_malformed"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused",
-        "hash": "a34179a24193c4b6090b351e7ae8d69b0354b0c7"
+        "selector": "tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read",
-        "hash": "4551eca193db9301098ae28b552076ac9d2ac64b"
+        "selector": "tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live",
-        "hash": "527a61e1986541d0a8ea3c0953b3ac58a52ee606"
+        "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it",
-        "hash": "c2f4fbc4bcd835b32d653088731621c6b614d730"
+        "selector": "tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it"
       }
     ]
   },
@@ -199,6 +186,5 @@
       "spec file": "fc2de8caafd1",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

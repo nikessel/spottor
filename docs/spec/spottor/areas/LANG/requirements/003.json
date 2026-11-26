@@ -77,30 +77,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/ears.rs::parse",
-        "hash": "6583d50b21f4d7a09dfc814ec4d186f4cd8c4d15"
-      },
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::statement",
-        "hash": "1260af049355c47d9c6dedb69cd2bb25ee08af87"
-      }
+      "src/lang/ears.rs::parse",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::statement"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error",
-        "hash": "d35a00b0d3cf3ef0a11581c9dce6d62b0557653e"
+        "selector": "tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error"
       },
       {
         "class": "test",
-        "selector": "src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject",
-        "hash": "6dcac0b5ccf09f8278d66a8fa546cf6a8e7e452b"
+        "selector": "src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject"
       },
       {
         "class": "test",
-        "selector": "src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why",
-        "hash": "9dd67008d01eb9278f846c999f4b7cfa3f094877"
+        "selector": "src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why"
       }
     ]
   },
@@ -113,6 +104,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

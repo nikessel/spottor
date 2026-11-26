@@ -104,38 +104,23 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/point.rs::Deferral",
-        "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e"
-      },
-      {
-        "selector": "src/review/change.rs::defer",
-        "hash": "8e90d19154a559fb5ed7100ef3d6306d65b4ef15"
-      },
-      {
-        "selector": "src/review/checks.rs::deferral_reasons",
-        "hash": "79534200020de6ba1e65f0c8fc4b9993f5037749"
-      },
-      {
-        "selector": "src/review/checks.rs::one_sentence",
-        "hash": "78608586b44e5490f4a1d00848e15c737f8b50d4"
-      }
+      "src/model/point.rs::Deferral",
+      "src/review/change.rs::defer",
+      "src/review/checks.rs::deferral_reasons",
+      "src/review/checks.rs::one_sentence"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/point.rs::Deferral",
-        "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e"
+        "selector": "src/model/point.rs::Deferral"
       },
       {
         "class": "construction",
-        "selector": "src/model/text.rs::NonEmptyText",
-        "hash": "8e76edd6927c16326bf6ac4f366409c07b89fa3e"
+        "selector": "src/model/text.rs::NonEmptyText"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason",
-        "hash": "c79f59d6c4980b0d55b0e1fafcfe78e136dd9ec9"
+        "selector": "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason"
       }
     ]
   },
@@ -149,6 +134,5 @@
       "deferral": "cc0435d8e814",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

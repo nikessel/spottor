@@ -142,26 +142,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/check.rs::run",
-        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
-      }
+      "src/cli/commands/check.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::deny_warnings_fails_on_a_warning",
-        "hash": "b3ba1834e18599a37ab9076bb7840c558fe26743"
+        "selector": "tests/cli.rs::deny_warnings_fails_on_a_warning"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file",
-        "hash": "9127e7855f2555688da4029a8fa407d33338357e"
+        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::the_configuration_decides_whether_due_items_fail_the_gate",
-        "hash": "00fe13ff7c9325a4a80a148865b8417c5a060ab8"
+        "selector": "tests/review.rs::the_configuration_decides_whether_due_items_fail_the_gate"
       }
     ]
   },
@@ -176,6 +170,5 @@
       "spottor": "582a21b00904",
       "status": "593009d5bc67"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

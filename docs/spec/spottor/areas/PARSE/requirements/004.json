@@ -85,29 +85,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/tokens.rs::normalize",
-        "hash": "1d30bf9254fb6792e4be41b040e54958b86ed395"
-      },
-      {
-        "selector": "src/parse/tokens.rs::render",
-        "hash": "79cf481dc5a3c42275dfcf212d356ba9ddb78f57"
-      },
-      {
-        "selector": "src/parse/tokens.rs::fixed_text",
-        "hash": "8d71b13ab1e8d7556c128a8f8998af14163055ae"
-      }
+      "src/parse/tokens.rs::normalize",
+      "src/parse/tokens.rs::render",
+      "src/parse/tokens.rs::fixed_text"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_formatter_run_is_never_drift",
-        "hash": "9e8fccff129f5a4e2699e1f4b0fe66444abe59a5"
+        "selector": "tests/parse.rs::a_formatter_run_is_never_drift"
       },
       {
         "class": "test",
-        "selector": "src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count",
-        "hash": "5e4cf3109eaf31d3b145326f70d575b0eba9f65a"
+        "selector": "src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count"
       }
     ]
   },
@@ -121,6 +110,5 @@
       "drift": "26a260be7b4d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

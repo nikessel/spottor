@@ -1134,14 +1134,16 @@ fn a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_c
     let (mut fx, ids) = base();
     let req = ItemId::Requirement(ids.req.clone());
     let dec = ItemId::Decision(ids.dec.clone());
-    fx.spec.requirements.get_mut(&ids.req).unwrap().anchors = serde_json::from_value(
-        serde_json::json!({"implementation": [{"selector": "src/a.rs", "hash": "0123456789ab"}]}),
+    fx.spec.requirements.get_mut(&ids.req).unwrap().anchors =
+        serde_json::from_value(serde_json::json!({"implementation": ["src/a.rs"]})).unwrap();
+    fx.spec.code = serde_json::from_value(
+        serde_json::json!({"src/a.rs": {"hash": "0123456789ab", "mode": "autonomous"}}),
     )
     .unwrap();
     // Write the context against what the item, its code and the decision it refers to are now.
     let write_context = |fx: &mut Fixture| {
         let revision = fx.spec.item(&dec).unwrap().revision();
-        let as_of = as_of_now(fx.spec.item(&req).unwrap());
+        let as_of = as_of_now(&fx.spec, fx.spec.item(&req).unwrap());
         let c = &mut fx.spec.requirements.get_mut(&ids.req).unwrap().core.context;
         c.refs = vec![ContextRef {
             item: dec.clone(),
@@ -1160,14 +1162,15 @@ fn a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_c
     write_context(&mut fx);
     assert_eq!(due(&fx), Vec::<String>::new());
 
-    fx.spec.requirements.get_mut(&ids.req).unwrap().statement = "The tool SHALL do it twice.".into();
+    fx.spec.requirements.get_mut(&ids.req).unwrap().statement =
+        "The tool SHALL do it twice.".into();
     let found = due(&fx);
     assert_eq!(found.len(), 1);
     assert!(found[0].contains("rephrased"), "{found:?}");
     write_context(&mut fx);
     assert_eq!(due(&fx), Vec::<String>::new());
 
-    fx.spec.requirements.get_mut(&ids.req).unwrap().anchors.implementation[0].hash =
+    fx.spec.code.values_mut().next().unwrap().hash =
         serde_json::from_value(serde_json::json!("ba9876543210")).unwrap();
     let found = due(&fx);
     assert!(found[0].contains("anchored code changed"), "{found:?}");

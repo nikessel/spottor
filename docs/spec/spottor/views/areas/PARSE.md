@@ -30,9 +30,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) A parser for each file type
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config`, `src/parse/mod.rs::<ParserMap>::for_path`
-- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to`, test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config` (autonomous), `src/parse/mod.rs::<ParserMap>::for_path` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to` (autonomous), test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again` (autonomous)
 
 ### <a id="parse-r002"></a>PARSE-R002 Bytes by default
 
@@ -46,25 +45,23 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) A parser for each file type; [PARSE-D003](../areas/PARSE.md#parse-d003) No formatter run by the tool
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path`, `src/parse/mod.rs::<Session<'a>>::parts`
-- **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes` (autonomous)
 
 ### <a id="parse-r003"></a>PARSE-R003 A Rust symbol by its path
 
 > spottor SHALL locate a named part of a Rust file by its path within the file.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D005](../areas/PARSE.md#parse-d005) syn reads Rust
 - **Terms:** `spottor`
-- **Implemented in:** `src/parse/rust.rs::parts`, `src/parse/rust.rs::merge_same_paths`, `src/anchor/resolve.rs::find_part`
-- **Enforced in:** test: `tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file`, test: `src/parse/rust.rs::tests::each_named_part_is_found_by_its_path`, test: `src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/rust.rs::parts` (autonomous), `src/parse/rust.rs::merge_same_paths` (autonomous), `src/anchor/resolve.rs::find_part` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file` (autonomous), test: `src/parse/rust.rs::tests::each_named_part_is_found_by_its_path` (autonomous), test: `src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part` (autonomous)
 
 ### <a id="parse-r004"></a>PARSE-R004 A formatter run is never drift
 
@@ -78,9 +75,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [PARSE-D002](../areas/PARSE.md#parse-d002) Rust drift is in its tokens
 - **Terms:** `drift`, `spottor`
-- **Implemented in:** `src/parse/tokens.rs::normalize`, `src/parse/tokens.rs::render`, `src/parse/tokens.rs::fixed_text`
-- **Enforced in:** test: `tests/parse.rs::a_formatter_run_is_never_drift`, test: `src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/tokens.rs::normalize` (autonomous), `src/parse/tokens.rs::render` (autonomous), `src/parse/tokens.rs::fixed_text` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_formatter_run_is_never_drift` (autonomous), test: `src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count` (autonomous)
 
 ### <a id="parse-r005"></a>PARSE-R005 Comments never drift
 
@@ -94,25 +90,23 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [PARSE-D002](../areas/PARSE.md#parse-d002) Rust drift is in its tokens
 - **Terms:** `drift`, `spottor`
-- **Implemented in:** `src/parse/tokens.rs::lex`, `src/parse/tokens.rs::fixed_text`
-- **Enforced in:** test: `tests/parse.rs::a_comment_change_is_never_drift`, test: `tests/parse.rs::a_lint_level_change_on_a_symbol_is_never_drift`, test: `src/parse/tokens.rs::tests::layout_comments_and_docs_do_not_count`, test: `src/parse/tokens.rs::tests::lint_levels_do_not_count_but_other_attributes_do`, test: `src/parse/tokens.rs::tests::a_change_of_meaning_counts`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/tokens.rs::lex` (autonomous), `src/parse/tokens.rs::fixed_text` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_comment_change_is_never_drift` (autonomous), test: `tests/parse.rs::a_lint_level_change_on_a_symbol_is_never_drift` (autonomous), test: `src/parse/tokens.rs::tests::layout_comments_and_docs_do_not_count` (autonomous), test: `src/parse/tokens.rs::tests::lint_levels_do_not_count_but_other_attributes_do` (autonomous), test: `src/parse/tokens.rs::tests::a_change_of_meaning_counts` (autonomous)
 
 ### <a id="parse-r006"></a>PARSE-R006 A file that does not parse
 
 > IF a Rust file does not parse, THEN spottor SHALL report its anchors as unreadable.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
 - **Cites:** [PARSE-D005](../areas/PARSE.md#parse-d005) syn reads Rust
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/parse/rust.rs::parts`, `src/anchor/checks.rs::check_anchor`
-- **Enforced in:** test: `tests/parse.rs::a_rust_file_that_does_not_parse_makes_its_anchors_unreadable`, test: `src/parse/rust.rs::tests::a_file_that_does_not_parse_is_an_error_with_its_line`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/rust.rs::parts` (autonomous), `src/anchor/checks.rs::check_anchor` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_rust_file_that_does_not_parse_makes_its_anchors_unreadable` (autonomous), test: `src/parse/rust.rs::tests::a_file_that_does_not_parse_is_an_error_with_its_line` (autonomous)
 
 ### <a id="parse-r007"></a>PARSE-R007 What counts as a test
 
@@ -126,9 +120,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [PARSE-D004](../areas/PARSE.md#parse-d004) No logic for test files or features; [PARSE-D006](../areas/PARSE.md#parse-d006) What counts as a test and a lint
 - **Terms:** `spottor`, `test`
-- **Implemented in:** `src/parse/rust.rs::is_test`, `src/anchor/checks.rs::enforcer_kind`, `src/cli/commands/anchor.rs::check_enforcer`
-- **Enforced in:** test: `tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test`, test: `src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/rust.rs::is_test` (autonomous), `src/anchor/checks.rs::enforcer_kind` (autonomous), `src/cli/commands/anchor.rs::check_enforcer` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test` (autonomous), test: `src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test` (autonomous)
 
 ### <a id="parse-r008"></a>PARSE-R008 A lint enforcer is denied
 
@@ -142,9 +135,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [PARSE-D006](../areas/PARSE.md#parse-d006) What counts as a test and a lint
 - **Terms:** `enforcer`, `manifest`, `spottor`
-- **Implemented in:** `src/parse/cargo.rs::lint_level`, `src/parse/cargo.rs::<LintLevel>::denies`, `src/anchor/checks.rs::enforcer_kind`
-- **Enforced in:** test: `tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error`, test: `src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/cargo.rs::lint_level` (autonomous), `src/parse/cargo.rs::<LintLevel>::denies` (autonomous), `src/anchor/checks.rs::enforcer_kind` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error` (autonomous), test: `src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints` (autonomous)
 
 ### <a id="parse-r009"></a>PARSE-R009 A custom parser runs once
 
@@ -158,9 +150,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [PARSE-D007](../areas/PARSE.md#parse-d007) How a custom parser runs
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::parts`, `src/parse/custom.rs::PARSERS`
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_started_at_most_once_in_a_run`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/custom.rs::parts` (autonomous), `src/parse/custom.rs::PARSERS` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_started_at_most_once_in_a_run` (autonomous)
 
 ### <a id="parse-r010"></a>PARSE-R010 A custom parser is allowed first
 
@@ -174,9 +165,8 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D007](../areas/PARSE.md#parse-d007) How a custom parser runs
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/trust.rs::is_allowed`, `src/parse/trust.rs::allow`, `src/parse/custom.rs::ensure_allowed`, `src/cli/commands/allow_parser.rs::run`
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/trust.rs::is_allowed` (autonomous), `src/parse/trust.rs::allow` (autonomous), `src/parse/custom.rs::ensure_allowed` (autonomous), `src/cli/commands/allow_parser.rs::run` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it` (autonomous)
 
 ### <a id="parse-r011"></a>PARSE-R011 A failing parser is stopped
 
@@ -190,25 +180,23 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [PARSE-D007](../areas/PARSE.md#parse-d007) How a custom parser runs
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::parts`, `src/parse/custom.rs::FAILURES_TO_STOP`
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/custom.rs::parts` (autonomous), `src/parse/custom.rs::FAILURES_TO_STOP` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped` (autonomous)
 
 ### <a id="parse-r012"></a>PARSE-R012 The protocol of a custom parser
 
 > spottor SHALL speak to a custom parser in lines of JSON over its standard streams.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D007](../areas/PARSE.md#parse-d007) How a custom parser runs
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::start`, `src/parse/custom.rs::ask`, `src/parse/custom.rs::send`, `src/parse/custom.rs::receive`
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json`
-- **Code mode:** autonomous
+- **Implemented in:** `src/parse/custom.rs::start` (autonomous), `src/parse/custom.rs::ask` (autonomous), `src/parse/custom.rs::send` (autonomous), `src/parse/custom.rs::receive` (autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json` (autonomous)
 
 ## Decisions
 

@@ -100,29 +100,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::entry",
-        "hash": "1f1b139b739592812fd45273d2896f126cb15172"
-      },
-      {
-        "selector": "src/lang/lexicon.rs::<TermRef<'_>>::replacement",
-        "hash": "af54ac75f545a3977de1cb982c29ea3babbd1018"
-      },
-      {
-        "selector": "src/cli/commands/term.rs::run",
-        "hash": "c05f291dbeb8ad75681db9ef535610b849a0d6ff"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::entry",
+      "src/lang/lexicon.rs::<TermRef<'_>>::replacement",
+      "src/cli/commands/term.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement",
-        "hash": "df72c8ce83e46833669bb6ba1a1593c3bb2a623c"
+        "selector": "tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement",
-        "hash": "8c374cfa728b2a8c903485257752ee9420490bf7"
+        "selector": "tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement"
       }
     ]
   },
@@ -136,6 +125,5 @@
       "spottor": "582a21b00904",
       "term": "0c8d54d63571"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

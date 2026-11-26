@@ -137,30 +137,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/load.rs::retired",
-        "hash": "18368fc5c821827ff73918c8549a0d016ec3eda4"
-      },
-      {
-        "selector": "src/store/load.rs::retired_keys_twice",
-        "hash": "72834a2026713a66448782eaced0367654ef2ec7"
-      }
+      "src/store/load.rs::retired",
+      "src/store/load.rs::retired_keys_twice"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::an_id_held_twice_is_an_error",
-        "hash": "9bab239d0aa3544cdd47a8395599b49ab252b7a5"
+        "selector": "tests/model_checks.rs::an_id_held_twice_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live",
-        "hash": "527a61e1986541d0a8ea3c0953b3ac58a52ee606"
+        "selector": "tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept",
-        "hash": "8e9c264867c37d0dc2cc7aee133a582ee0b1efcd"
+        "selector": "tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept"
       }
     ]
   },
@@ -169,6 +160,5 @@
       "id": "381722304d3d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

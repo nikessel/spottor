@@ -30,9 +30,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D001](../areas/GUIDE.md#guide-d001) The guides are governed content
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/guide.rs::run`
-- **Enforced in:** test: `tests/guide.rs::guides_print_without_a_repository`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/guide.rs::run` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::guides_print_without_a_repository` (autonomous)
 
 ### <a id="guide-r002"></a>GUIDE-R002 A guide for each kind
 
@@ -46,9 +45,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) A guide for each kind; [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/guide/mod.rs::<Topic>::text`, `guides/`
-- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind`, test: `tests/guide.rs::there_is_a_guide_for_a_finding`
-- **Code mode:** autonomous
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous), `guides/` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind` (autonomous), test: `tests/guide.rs::there_is_a_guide_for_a_finding` (autonomous)
 
 ### <a id="guide-r003"></a>GUIDE-R003 The method guide
 
@@ -62,9 +60,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Hooks are documented, not installed; [GUIDE-D002](../areas/GUIDE.md#guide-d002) The method guide; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How much to ask at once is guidance; [REVIEW-D007](../areas/REVIEW.md#review-d007) Code can start before the spec is settled
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::method`, `guides/method.md`
-- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work`
-- **Code mode:** autonomous
+- **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (autonomous)
 
 ### <a id="guide-r004"></a>GUIDE-R004 The rules at the end of help
 
@@ -78,9 +75,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) A guide for each kind
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/help.rs::with_rules`, `src/guide/help.rs::help_of`
-- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules`, test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement`, test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix`
-- **Code mode:** autonomous
+- **Implemented in:** `src/guide/help.rs::with_rules` (autonomous), `src/guide/help.rs::help_of` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules` (autonomous), test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement` (autonomous), test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix` (autonomous)
 
 ### <a id="guide-r005"></a>GUIDE-R005 The way to disagree
 
@@ -94,9 +90,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D014](../areas/AUTO.md#auto-d014) Disagreement and check-ins
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::disagree_of`, `src/guide/mod.rs::method`, `src/guide/mod.rs::GuideSection`
-- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets`
-- **Code mode:** autonomous
+- **Implemented in:** `src/guide/mod.rs::disagree_of` (autonomous), `src/guide/mod.rs::method` (autonomous), `src/guide/mod.rs::GuideSection` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets` (autonomous)
 
 ### <a id="guide-r006"></a>GUIDE-R006 A guide on context
 
@@ -110,9 +105,8 @@ The guides that the binary prints, and what they tell an agent or a person to do
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) A guide on writing context
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `guides/context.md`, `src/guide/mod.rs::Topic`
-- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_on_writing_context`
-- **Code mode:** autonomous
+- **Implemented in:** `guides/context.md` (autonomous), `src/guide/mod.rs::Topic` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_on_writing_context` (autonomous)
 
 ## Decisions
 

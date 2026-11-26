@@ -183,7 +183,13 @@ fn every_option_named(text: &str) -> toml::Table {
     let open: String = text
         .lines()
         .map(|l| match l.strip_prefix("# ") {
-            Some(rest) if rest.split_once(" = ").is_some_and(|(k, _)| !k.contains(' ')) => rest,
+            Some(rest)
+                if rest
+                    .split_once(" = ")
+                    .is_some_and(|(k, _)| !k.contains(' ')) =>
+            {
+                rest
+            }
             _ => l,
         })
         .collect::<Vec<_>>()
@@ -226,7 +232,11 @@ fn the_example_configuration_sets_every_option_to_its_default() {
     assert_eq!(example.spec, none.spec);
     assert_eq!(example.output, none.output);
     for code in Code::ALL {
-        assert_eq!(example.lints.level(*code), none.lints.level(*code), "{code}");
+        assert_eq!(
+            example.lints.level(*code),
+            none.lints.level(*code),
+            "{code}"
+        );
     }
     assert!(example.lints.floor_warnings().is_empty());
     let confidences = [

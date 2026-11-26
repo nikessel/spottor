@@ -88,20 +88,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/view/show.rs::context_to",
-        "hash": "85d2108f40435581e4ce0f803d586855539a5386"
-      },
-      {
-        "selector": "src/view/show.rs::options_to",
-        "hash": "c2707eba2cfa8ba1e360def67b756af3019b7946"
-      }
+      "src/view/show.rs::context_to",
+      "src/view/show.rs::options_to"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::an_item_is_shown_to_the_level_asked_for",
-        "hash": "16cd2a5515cd2d6ead6576056b6a327497aa9809"
+        "selector": "tests/context.rs::an_item_is_shown_to_the_level_asked_for"
       }
     ]
   },
@@ -115,6 +108,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -185,7 +185,7 @@ pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<
             quote,
         });
     }
-    let as_of = as_of_now(spec.item(id).ok_or_else(missing)?);
+    let as_of = as_of_now(spec, spec.item(id).ok_or_else(missing)?);
     let core = spec.core_mut(id).ok_or_else(missing)?;
     if core.status.is_retired() {
         return Err(refuse(format!(

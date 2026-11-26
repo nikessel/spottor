@@ -202,7 +202,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 9 | 163 | 0 | 1 | 173 |
+| requirement | 3 | 168 | 0 | 2 | 173 |
 | decision | 0 | 134 | 0 | 2 | 136 |
 | question | 2 | 0 | 0 | 0 | 2 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
@@ -212,7 +212,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 ## Areas
 
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 17, decisions: 10)
-- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 26, decisions: 15)
+- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 15)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 19)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 6)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)

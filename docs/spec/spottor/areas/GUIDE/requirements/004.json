@@ -105,30 +105,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/guide/help.rs::with_rules",
-        "hash": "ff04a6826761c998afbe72609fb8198af44b8949"
-      },
-      {
-        "selector": "src/guide/help.rs::help_of",
-        "hash": "88acba0e452506df300101f4159341edd026ac96"
-      }
+      "src/guide/help.rs::with_rules",
+      "src/guide/help.rs::help_of"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules",
-        "hash": "3e38584fb13a08928423ec4a09a9465a3686855c"
+        "selector": "tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules"
       },
       {
         "class": "test",
-        "selector": "tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement",
-        "hash": "b4c572671db5ff02b31dd6d6de12bf6ac700561a"
+        "selector": "tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement"
       },
       {
         "class": "test",
-        "selector": "tests/guide.rs::check_help_ends_with_the_rules_of_fix",
-        "hash": "8f6b371bc939ed28c06d1ed1075adb46a7497b87"
+        "selector": "tests/guide.rs::check_help_ends_with_the_rules_of_fix"
       }
     ]
   },
@@ -141,6 +132,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

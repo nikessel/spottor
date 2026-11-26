@@ -92,20 +92,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/guide/mod.rs::method",
-        "hash": "a01fb8eceda5570b212a551a9e6e3330ff6eb941"
-      },
-      {
-        "selector": "guides/method.md",
-        "hash": "eac6083d25b79e1d83ef37f4ddb3ee2d7193bac6"
-      }
+      "src/guide/mod.rs::method",
+      "guides/method.md"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work",
-        "hash": "3971e4c39ab3ec5650121a98744404ed93b86f56"
+        "selector": "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work"
       }
     ]
   },
@@ -127,6 +120,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

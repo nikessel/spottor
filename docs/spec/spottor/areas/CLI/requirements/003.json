@@ -116,49 +116,34 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/diag/levels.rs::Levels",
-        "hash": "eb71da3d1d47fa997ca8ab5fe830705bca5e0291"
-      },
-      {
-        "selector": "src/model/allow.rs::<Allows>::insert",
-        "hash": "3433b40e1dcc8a5dddec88b9a33f5b2ff0ae2458"
-      },
-      {
-        "selector": "src/diag/registry.rs::allowed",
-        "hash": "31c1dba2290076abf43df23cd842a6ed82527c2b"
-      }
+      "src/diag/levels.rs::Levels",
+      "src/model/allow.rs::<Allows>::insert",
+      "src/diag/registry.rs::allowed"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group",
-        "hash": "c0070b24ef45482c12a78bb39956bf4e0a0ce416"
+        "selector": "src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group"
       },
       {
         "class": "test",
-        "selector": "src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so",
-        "hash": "85751b9cdbf16a5cd87233e437e95af499af7e17"
+        "selector": "src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so"
       },
       {
         "class": "test",
-        "selector": "src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused",
-        "hash": "8018cb29732235fe7464f1216a288f1af60766b8"
+        "selector": "src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_lint_level_from_the_configuration_applies",
-        "hash": "f9dd38ca6f84ea834415db1009e42756e338e397"
+        "selector": "tests/cli.rs::a_lint_level_from_the_configuration_applies"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read",
-        "hash": "37f21ab292eace00e6e20affbf66775e8dbad8aa"
+        "selector": "tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read"
       },
       {
         "class": "test",
-        "selector": "src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed",
-        "hash": "b58cc160527cc660b245841aa5401d0190b16f21"
+        "selector": "src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed"
       }
     ]
   },
@@ -173,6 +158,5 @@
       "lint level": "66df0f49ab25",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

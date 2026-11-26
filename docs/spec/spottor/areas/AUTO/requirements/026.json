@@ -66,16 +66,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/history.rs::WriteAct",
-        "hash": "fc8a46ec7510c2de0563bb4c985ea3d14fdf292a"
-      }
+      "src/model/history.rs::WriteAct"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/history.rs::WriteAct",
-        "hash": "fc8a46ec7510c2de0563bb4c985ea3d14fdf292a"
+        "selector": "src/model/history.rs::WriteAct"
       }
     ]
   },
@@ -89,6 +85,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

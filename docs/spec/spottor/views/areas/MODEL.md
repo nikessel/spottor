@@ -29,9 +29,8 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D011](../areas/MODEL.md#model-d011) The IPCC measures; [MODEL-D012](../areas/MODEL.md#model-d012) A likelihood only at high confidence; [MODEL-D013](../areas/MODEL.md#model-d013) What carries a grade; [MODEL-D014](../areas/MODEL.md#model-d014) No state of not graded yet
 - **Terms:** `confidence`, `grade`, `spottor`
-- **Implemented in:** `src/model/grade.rs::RawAssessment`, `src/model/grade.rs::likelihoods_below_high`, `src/store/load.rs::<Reader<'_>>::raw_checks`
-- **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read`, test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade`, test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded`, test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/grade.rs::RawAssessment` (autonomous), `src/model/grade.rs::likelihoods_below_high` (autonomous), `src/store/load.rs::<Reader<'_>>::raw_checks` (autonomous)
+- **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read` (autonomous), test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade` (autonomous), test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded` (autonomous), test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error` (autonomous)
 
 **Overview.**
 
@@ -49,9 +48,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D007](../areas/MODEL.md#model-d007) A reason for each extra parent
 - **Terms:** `parent`, `spottor`
-- **Implemented in:** `src/model/link.rs::Parents`, `src/model/link.rs::parents_without_reason`
-- **Enforced in:** construction: `src/model/link.rs::Parents`, construction: `src/model/text.rs::NonEmptyText`, construction: `src/model/link.rs::LaterParent`, test: `tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error`, test: `tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/link.rs::Parents` (autonomous), `src/model/link.rs::parents_without_reason` (autonomous)
+- **Enforced in:** construction: `src/model/link.rs::Parents` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), construction: `src/model/link.rs::LaterParent` (autonomous), test: `tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error` (autonomous), test: `tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error` (autonomous)
 
 ### <a id="model-r003"></a>MODEL-R003 No cycle of parents
 
@@ -65,9 +63,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D006](../areas/MODEL.md#model-d006) Several parents; [MODEL-D010](../areas/MODEL.md#model-d010) petgraph for the graph
 - **Terms:** `parent`, `spottor`
-- **Implemented in:** `src/model/checks.rs::parent_cycles`
-- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item`, test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/checks.rs::parent_cycles` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item` (autonomous), test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle` (autonomous)
 
 ### <a id="model-r004"></a>MODEL-R004 No requirement before an area
 
@@ -81,9 +78,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D016](../areas/MODEL.md#model-d016) What belongs to an area; [MODEL-D017](../areas/MODEL.md#model-d017) No requirement before an area
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/new.rs::area_exists`, `src/model/checks.rs::requirements_in_areas`
-- **Enforced in:** test: `tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one`, test: `tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one`, test: `tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/new.rs::area_exists` (autonomous), `src/model/checks.rs::requirements_in_areas` (autonomous)
+- **Enforced in:** test: `tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one` (autonomous), test: `tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one` (autonomous), test: `tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error` (autonomous)
 
 ### <a id="model-r005"></a>MODEL-R005 Citations follow the area dependencies
 
@@ -97,9 +93,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D018](../areas/MODEL.md#model-d018) Citing across areas
 - **Terms:** `cite`, `spottor`
-- **Implemented in:** `src/model/checks.rs::citations_across_areas`, `src/model/checks.rs::area_dependencies`
-- **Enforced in:** test: `tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error`, test: `tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/checks.rs::citations_across_areas` (autonomous), `src/model/checks.rs::area_dependencies` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error` (autonomous), test: `tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error` (autonomous)
 
 ### <a id="model-r006"></a>MODEL-R006 A grade on each link from a need to a group
 
@@ -113,9 +108,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D015](../areas/MODEL.md#model-d015) User groups
 - **Terms:** `grade`, `spottor`
-- **Implemented in:** `src/model/kinds.rs::Need::serves`, `src/model/link.rs::group_links_without_grade`
-- **Enforced in:** construction: `src/model/link.rs::GroupLink`, test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade`, test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/kinds.rs::Need::serves` (autonomous), `src/model/link.rs::group_links_without_grade` (autonomous)
+- **Enforced in:** construction: `src/model/link.rs::GroupLink` (autonomous), test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade` (autonomous), test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error` (autonomous)
 
 ### <a id="model-r007"></a>MODEL-R007 The next id is computed
 
@@ -129,9 +123,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) Why an item retired
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::<Spec>::next_number`
-- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move`, test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids`, test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/spec.rs::<Spec>::next_number` (autonomous)
+- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move` (autonomous), test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids` (autonomous), test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read` (autonomous)
 
 ### <a id="model-r008"></a>MODEL-R008 No id held twice
 
@@ -144,9 +137,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/store/load.rs::retired`, `src/store/load.rs::retired_keys_twice`
-- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error`, test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live`, test: `tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept`
-- **Code mode:** autonomous
+- **Implemented in:** `src/store/load.rs::retired` (autonomous), `src/store/load.rs::retired_keys_twice` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error` (autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (autonomous), test: `tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept` (autonomous)
 
 ### <a id="model-r009"></a>MODEL-R009 No broken link
 
@@ -160,9 +152,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Where a link is held
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/checks.rs::broken_links`
-- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error`, test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken`, test: `tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link`, test: `tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link`, test: `tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link`, test: `tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link`, test: `tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/checks.rs::broken_links` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error` (autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (autonomous), test: `tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link` (autonomous)
 
 ### <a id="model-r010"></a>MODEL-R010 One lifecycle
 
@@ -176,25 +167,23 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D001](../areas/MODEL.md#model-d001) The kinds of item; [MODEL-D002](../areas/MODEL.md#model-d002) One type for each kind; [MODEL-D003](../areas/MODEL.md#model-d003) One lifecycle; [MODEL-D019](../areas/MODEL.md#model-d019) Reports are items; [MODEL-D020](../areas/MODEL.md#model-d020) Findings
 - **Terms:** `lifecycle`, `spottor`
-- **Implemented in:** `src/model/lifecycle.rs::Lifecycle`
-- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/lifecycle.rs::Lifecycle` (autonomous)
+- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle` (autonomous)
 
 ### <a id="model-r011"></a>MODEL-R011 Retired items leave the main files
 
 > WHEN an item retires, spottor SHALL move it to the file of retired items of its kind.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D004](../areas/MODEL.md#model-d004) What is hidden
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/cli/commands/status.rs::set`, `src/store/save.rs::render`, `src/store/save.rs::RetiredFile`, `src/store/layout.rs::retired_path`
-- **Enforced in:** test: `tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause`, test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/status.rs::set` (autonomous), `src/store/save.rs::render` (autonomous), `src/store/save.rs::RetiredFile` (autonomous), `src/store/layout.rs::retired_path` (autonomous)
+- **Enforced in:** test: `tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause` (autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (autonomous)
 
 ### <a id="model-r012"></a>MODEL-R012 A cause for each retired item
 
@@ -208,9 +197,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) Why an item retired
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/status.rs::StatusArgs::cause`, `src/cli/commands/status.rs::check_cause`, `src/model/lifecycle.rs::Lifecycle::Retired`, `src/model/lifecycle.rs::RetireCause`
-- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired`, construction: `src/model/text.rs::NonEmptyText`, test: `tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/status.rs::StatusArgs::cause` (autonomous), `src/cli/commands/status.rs::check_cause` (autonomous), `src/model/lifecycle.rs::Lifecycle::Retired` (autonomous), `src/model/lifecycle.rs::RetireCause` (autonomous)
+- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), test: `tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load` (autonomous)
 
 ### <a id="model-r013"></a>MODEL-R013 Each need serves a group
 
@@ -224,9 +212,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D015](../areas/MODEL.md#model-d015) User groups; [MODEL-D022](../areas/MODEL.md#model-d022) The two user groups
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/checks.rs::needs_serve_groups`
-- **Enforced in:** test: `tests/model_checks.rs::a_need_without_a_group_is_a_warning`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/checks.rs::needs_serve_groups` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_need_without_a_group_is_a_warning` (autonomous)
 
 ### <a id="model-r015"></a>MODEL-R015 A one-way requirement rests on a decision
 
@@ -239,9 +226,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-006](../needs.md#need-006) Decisions come before the content that carries them out
 - **Terms:** `cite`, `one-way`, `spottor`
-- **Implemented in:** `src/model/checks.rs::one_way_rest_on_decisions`
-- **Enforced in:** test: `tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/checks.rs::one_way_rest_on_decisions` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision` (autonomous)
 
 ### <a id="model-r016"></a>MODEL-R016 A non-goal names its guards
 
@@ -254,9 +240,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-011](../needs.md#need-011) A builder adds nothing unwanted
 - **Terms:** `guard`, `spottor`
-- **Implemented in:** `src/model/kinds.rs::NonGoal::guards`, `src/model/checks.rs::non_goals_name_guards`
-- **Enforced in:** test: `tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/kinds.rs::NonGoal::guards` (autonomous), `src/model/checks.rs::non_goals_name_guards` (autonomous)
+- **Enforced in:** test: `tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning` (autonomous)
 
 ### <a id="model-r017"></a>MODEL-R017 Each item holds a context
 
@@ -270,9 +255,8 @@ At high confidence or above, a likelihood is optional. Below it, the evidence al
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/model/context.rs::Context`
-- **Enforced in:** construction: `src/model/kinds.rs::Core`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context.rs::Context` (autonomous)
+- **Enforced in:** construction: `src/model/kinds.rs::Core` (autonomous)
 
 **Overview.**
 
@@ -284,15 +268,14 @@ A context holds levels, references, reviews and what it explains.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
 - **Terms:** `context`, `revision`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs::write_context`, `src/cli/commands/options.rs::write_options`
-- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act`, test: `tests/context.rs::options_are_written_on_command`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/context.rs::write_context` (autonomous), `src/cli/commands/options.rs::write_options` (autonomous)
+- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::options_are_written_on_command` (autonomous)
 
 ### <a id="model-r019"></a>MODEL-R019 The choice apart from the options
 
@@ -306,9 +289,8 @@ A context holds levels, references, reviews and what it explains.
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/kinds.rs::Decision`
-- **Enforced in:** construction: `src/model/kinds.rs::Decision`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/kinds.rs::Decision` (autonomous)
+- **Enforced in:** construction: `src/model/kinds.rs::Decision` (autonomous)
 
 **Overview.**
 
@@ -326,9 +308,8 @@ The question and the options come first, then the choice and the rejected option
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
 - **Terms:** `context`, `diagnostic`, `kind`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::missing_context`, `src/model/context_checks.rs::missing_parts`
-- **Enforced in:** test: `tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context_checks.rs::missing_context` (autonomous), `src/model/context_checks.rs::missing_parts` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level` (autonomous)
 
 ### <a id="model-r021"></a>MODEL-R021 The length of a level
 
@@ -342,9 +323,8 @@ The question and the options come first, then the choice and the rejected option
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D025](../areas/MODEL.md#model-d025) Context is written in levels of detail; [MODEL-D026](../areas/MODEL.md#model-d026) The configuration bounds each level for each kind
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_length`, `src/model/context_config.rs::ContextSection`
-- **Enforced in:** test: `tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning`, test: `src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context_checks.rs::context_length` (autonomous), `src/model/context_config.rs::ContextSection` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning` (autonomous), test: `src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says` (autonomous)
 
 ### <a id="model-r022"></a>MODEL-R022 What a level counts
 
@@ -358,9 +338,8 @@ The question and the options come first, then the choice and the rejected option
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D026](../areas/MODEL.md#model-d026) The configuration bounds each level for each kind
 - **Terms:** `code`, `spottor`
-- **Implemented in:** `src/model/context.rs::word_count`
-- **Enforced in:** test: `tests/model_checks.rs::code_blocks_do_not_count_toward_a_level`, test: `src/model/context.rs::tests::code_blocks_and_bare_symbols_are_not_words`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context.rs::word_count` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::code_blocks_do_not_count_toward_a_level` (autonomous), test: `src/model/context.rs::tests::code_blocks_and_bare_symbols_are_not_words` (autonomous)
 
 **Overview.**
 
@@ -378,9 +357,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) A reference may quote a report
 - **Terms:** `reference`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_refs`
-- **Enforced in:** test: `tests/model_checks.rs::a_reference_to_no_item_is_an_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context_checks.rs::context_refs` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_reference_to_no_item_is_an_error` (autonomous)
 
 ### <a id="model-r024"></a>MODEL-R024 A lost quote
 
@@ -394,9 +372,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) A reference may quote a report
 - **Terms:** `quote`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_refs`, `src/model/context_checks.rs::report_text`
-- **Enforced in:** test: `tests/model_checks.rs::a_quote_the_report_no_longer_holds_is_an_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context_checks.rs::context_refs` (autonomous), `src/model/context_checks.rs::report_text` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_quote_the_report_no_longer_holds_is_an_error` (autonomous)
 
 ### <a id="model-r025"></a>MODEL-R025 Context on command
 
@@ -404,15 +381,14 @@ References and quotes are held apart from the levels, so they do not count eithe
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Every item carries its context
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs`
-- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act`, test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/context.rs` (autonomous)
+- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (autonomous)
 
 ### <a id="model-r026"></a>MODEL-R026 Options on command
 
@@ -426,9 +402,8 @@ References and quotes are held apart from the levels, so they do not count eithe
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/options.rs`
-- **Enforced in:** test: `tests/context.rs::options_are_written_on_command`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/options.rs` (autonomous)
+- **Enforced in:** test: `tests/context.rs::options_are_written_on_command` (autonomous)
 
 **Overview.**
 
@@ -446,9 +421,8 @@ Decisions and questions hold options.
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) A decision keeps its question and options apart from its answer
 - **Terms:** `diagnostic`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::missing_parts`
-- **Enforced in:** test: `tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context`, test: `tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/context_checks.rs::missing_parts` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context` (autonomous), test: `tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context` (autonomous)
 
 **Overview.**
 

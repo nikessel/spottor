@@ -213,7 +213,6 @@ impl Fixture {
             enforcers: vec![Enforcer::Construction],
             anchors: Default::default(),
             cites: Citations::default(),
-            code_mode: Mode::Unknown("not built yet".into()),
         };
         self.spec.requirements.insert(id.clone(), req);
         id

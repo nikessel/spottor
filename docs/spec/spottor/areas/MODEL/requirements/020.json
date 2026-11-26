@@ -70,20 +70,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/context_checks.rs::missing_context",
-        "hash": "fb1b4f6141421f12a637bd59a3b6a74cbeed0d1b"
-      },
-      {
-        "selector": "src/model/context_checks.rs::missing_parts",
-        "hash": "3e8edcc00a7f927bdd568b0f735c417dca1733c3"
-      }
+      "src/model/context_checks.rs::missing_context",
+      "src/model/context_checks.rs::missing_parts"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level",
-        "hash": "81ac87bb65a821a64abee0eb1ba4717c47e54489"
+        "selector": "tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level"
       }
     ]
   },
@@ -99,6 +92,5 @@
       "kind": "7df5cf60a4d5",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

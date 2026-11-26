@@ -139,25 +139,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/setup.rs::SpecFile::autonomy",
-        "hash": "59103d4cf0d83e4782e19432e395d6ce9245cafa"
-      },
-      {
-        "selector": "src/cli/commands/init.rs::run",
-        "hash": "8b2989469597608293d7801615d562f39f1c9e6f"
-      }
+      "src/model/setup.rs::SpecFile::autonomy",
+      "src/cli/commands/init.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::no_item_is_created_before_the_setup_holds_a_default_mode",
-        "hash": "2b64b303b1e62a19d5d5fae2e9607baf93f24a17"
+        "selector": "tests/auto_cli.rs::no_item_is_created_before_the_setup_holds_a_default_mode"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::init_refuses_without_the_autonomy_setup",
-        "hash": "ad7613112cedc748392e4bd31aa53957d457815d"
+        "selector": "tests/cli.rs::init_refuses_without_the_autonomy_setup"
       }
     ]
   },
@@ -173,6 +165,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

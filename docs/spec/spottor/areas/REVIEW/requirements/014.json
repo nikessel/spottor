@@ -111,43 +111,27 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/reviewlog.rs::<ReviewLog>::rephrased",
-        "hash": "fb2173ccd42bfc02506d002fc05e8e4de250f8cc"
-      },
-      {
-        "selector": "src/model/reviewlog.rs::<ReviewLog>::mark_rephrase",
-        "hash": "27c357c01a819e67688f5e16d8721b6dc4107845"
-      },
-      {
-        "selector": "src/review/due.rs::current",
-        "hash": "58e0d9e34a8665d870cd9c24767366defb5dd27f"
-      },
-      {
-        "selector": "src/cli/commands/amend.rs::mark_rephrase",
-        "hash": "e3fc022e3f42f86a3f7d40f99dd74b050e67e951"
-      }
+      "src/model/reviewlog.rs::<ReviewLog>::rephrased",
+      "src/model/reviewlog.rs::<ReviewLog>::mark_rephrase",
+      "src/review/due.rs::current",
+      "src/cli/commands/amend.rs::mark_rephrase"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_rephrase_is_marked_on_the_due_citation",
-        "hash": "d169208b4958f029edcba90816014367ff5d62e3"
+        "selector": "tests/review.rs::a_rephrase_is_marked_on_the_due_citation"
       },
       {
         "class": "test",
-        "selector": "src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now",
-        "hash": "0e11544cdf0cff7a8a9d1ac0e84a0943fda75e0d"
+        "selector": "src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now"
       },
       {
         "class": "test",
-        "selector": "src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase",
-        "hash": "e047ef7ee59bc9938775c8e21db65cec520c7545"
+        "selector": "src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased",
-        "hash": "6a2f0c336b2e07c272fe0c132031c974fd794659"
+        "selector": "tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased"
       }
     ]
   },
@@ -163,6 +147,5 @@
       "due": "94e0121abe21",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

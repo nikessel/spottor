@@ -30,9 +30,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D002](../areas/VIEW.md#view-d002) Markdown only; [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::area`
-- **Enforced in:** test: `tests/view.rs::a_page_is_written_for_each_area`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::area` (autonomous)
+- **Enforced in:** test: `tests/view.rs::a_page_is_written_for_each_area` (autonomous)
 
 ### <a id="view-r002"></a>VIEW-R002 An index of each spec
 
@@ -46,9 +45,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/view/pages.rs::index`
-- **Enforced in:** test: `tests/view.rs::the_index_counts_each_kind_by_state`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::index` (autonomous)
+- **Enforced in:** test: `tests/view.rs::the_index_counts_each_kind_by_state` (autonomous)
 
 ### <a id="view-r003"></a>VIEW-R003 Views in step
 
@@ -62,9 +60,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [VIEW-D003](../areas/VIEW.md#view-d003) The views are committed
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/step.rs::in_step`, `src/cli/commands/check.rs::run`, `src/write/mod.rs::<Transaction<'a,Changed>>::check`
-- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error`, test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors`, test: `tests/view.rs::a_write_keeps_the_views_in_step`, test: `tests/view.rs::views_in_step_are_no_error`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/step.rs::in_step` (autonomous), `src/cli/commands/check.rs::run` (autonomous), `src/write/mod.rs::<Transaction<'a,Changed>>::check` (autonomous)
+- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error` (autonomous), test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors` (autonomous), test: `tests/view.rs::a_write_keeps_the_views_in_step` (autonomous), test: `tests/view.rs::views_in_step_are_no_error` (autonomous)
 
 ### <a id="view-r004"></a>VIEW-R004 An id with its title
 
@@ -78,9 +75,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `id`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::<Page<'a>>::label`
-- **Enforced in:** test: `tests/view.rs::each_id_in_a_view_is_shown_with_its_title`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::label` (autonomous)
+- **Enforced in:** test: `tests/view.rs::each_id_in_a_view_is_shown_with_its_title` (autonomous)
 
 ### <a id="view-r005"></a>VIEW-R005 The same views each time
 
@@ -94,9 +90,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D005](../areas/VIEW.md#view-d005) The same input gives the same output
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/mod.rs::<Views>::of`
-- **Enforced in:** test: `tests/view.rs::the_same_spec_gives_the_same_views`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/mod.rs::<Views>::of` (autonomous)
+- **Enforced in:** test: `tests/view.rs::the_same_spec_gives_the_same_views` (autonomous)
 
 ### <a id="view-r006"></a>VIEW-R006 A view of the dictionary
 
@@ -110,25 +105,23 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `dictionary`, `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::dictionary`
-- **Enforced in:** test: `tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::dictionary` (autonomous)
+- **Enforced in:** test: `tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area` (autonomous)
 
 ### <a id="view-r007"></a>VIEW-R007 A trace table
 
 > spottor SHALL write a table of each requirement with its anchors.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-25 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-26
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) The views
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/view/pages.rs::trace`
-- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors`, test: `tests/view.rs::the_trace_table_names_a_stale_link`, test: `src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::trace` (autonomous)
+- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors` (autonomous), test: `tests/view.rs::the_trace_table_names_a_stale_link` (autonomous), test: `src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none` (autonomous)
 
 ### <a id="view-r008"></a>VIEW-R008 A warm check within a second
 
@@ -142,9 +135,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [VIEW-D001](../areas/VIEW.md#view-d001) Speed targets
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous)
+- **Enforced in:** test: `tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second` (autonomous)
 
 ### <a id="view-r009"></a>VIEW-R009 One second on a repository of ten thousand files
 
@@ -158,9 +150,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
 - **Cites:** [VIEW-D001](../areas/VIEW.md#view-d001) Speed targets; [VIEW-D006](../areas/VIEW.md#view-d006) The dependency budget
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run`
-- **Enforced in:** test: `tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous)
+- **Enforced in:** test: `tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second` (autonomous)
 
 ### <a id="view-r010"></a>VIEW-R010 The choice after the options
 
@@ -174,9 +165,8 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
 - **Terms:** `spottor`
-- **Implemented in:** `src/view/pages.rs::decision`
-- **Enforced in:** test: `tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::decision` (autonomous)
+- **Enforced in:** test: `tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options` (autonomous)
 
 **Overview.**
 
@@ -194,9 +184,8 @@ The answer is the choice, its reasons and the reviews; the context, the question
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What is shown first follows whether a human has seen the decision
 - **Terms:** `spottor`
-- **Implemented in:** `src/view/show.rs::show`, `src/view/show.rs::cut`
-- **Enforced in:** test: `tests/context.rs::a_decision_shown_blind_leaves_out_its_choice`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/show.rs::show` (autonomous), `src/view/show.rs::cut` (autonomous)
+- **Enforced in:** test: `tests/context.rs::a_decision_shown_blind_leaves_out_its_choice` (autonomous)
 
 ### <a id="view-r012"></a>VIEW-R012 Shown to a level
 
@@ -210,9 +199,8 @@ The answer is the choice, its reasons and the reviews; the context, the question
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/view/show.rs::context_to`, `src/view/show.rs::options_to`
-- **Enforced in:** test: `tests/context.rs::an_item_is_shown_to_the_level_asked_for`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/show.rs::context_to` (autonomous), `src/view/show.rs::options_to` (autonomous)
+- **Enforced in:** test: `tests/context.rs::an_item_is_shown_to_the_level_asked_for` (autonomous)
 
 **Overview.**
 
@@ -230,9 +218,8 @@ The shapes of its options show up to that level too.
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) spottor shows the depth it is asked for
 - **Terms:** `context`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::<Page<'a>>::context`
-- **Enforced in:** test: `tests/context.rs::the_views_print_every_level_of_a_context`
-- **Code mode:** autonomous
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::context` (autonomous)
+- **Enforced in:** test: `tests/context.rs::the_views_print_every_level_of_a_context` (autonomous)
 
 ## Decisions
 

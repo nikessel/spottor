@@ -49,7 +49,7 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
             continue;
         }
         for (role, a) in req.anchors.all() {
-            let Ok(t) = Target::parse(&a.selector.0) else {
+            let Ok(t) = Target::parse(&a.0) else {
                 continue;
             };
             let covers = match &t {
@@ -72,7 +72,7 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
             out.push(Governing {
                 item: id.clone(),
                 role,
-                selector: a.selector.0.clone(),
+                selector: a.0.clone(),
                 lines,
                 title: req.core.title.clone(),
             });

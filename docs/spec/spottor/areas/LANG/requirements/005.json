@@ -92,34 +92,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::acts",
-        "hash": "1a6770794fc9d388a4f412a7e3e39d35d90365a5"
-      },
-      {
-        "selector": "src/model/allow.rs::Allows",
-        "hash": "094847839dde12885cb21f12c01f15cace6c113b"
-      },
-      {
-        "selector": "src/diag/registry.rs::<Registry>::run",
-        "hash": "083ec809614745098b6219dc78b2839c9b04f737"
-      }
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::acts",
+      "src/model/allow.rs::Allows",
+      "src/diag/registry.rs::<Registry>::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it",
-        "hash": "606d81c2483b61c8d6ba08c6e69852085529cad5"
+        "selector": "tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it"
       },
       {
         "class": "test",
-        "selector": "src/model/allow.rs::tests::an_allow_reads_by_id_or_name_and_writes_by_id",
-        "hash": "5d41ab29047e3f8a0749b5b32faa4d94debe2a89"
+        "selector": "src/model/allow.rs::tests::an_allow_reads_by_id_or_name_and_writes_by_id"
       },
       {
         "class": "test",
-        "selector": "src/model/allow.rs::tests::an_unknown_code_or_an_empty_reason_does_not_read",
-        "hash": "fde1eacc350277b2bc7849b0959f865217611588"
+        "selector": "src/model/allow.rs::tests::an_unknown_code_or_an_empty_reason_does_not_read"
       }
     ]
   },
@@ -132,6 +120,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

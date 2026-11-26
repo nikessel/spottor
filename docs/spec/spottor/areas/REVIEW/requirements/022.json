@@ -50,6 +50,21 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN an item is rephrased, its anchored code changes, or an item its context references changes, spottor SHALL report its context as due.",
@@ -70,24 +85,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/context.rs::due_reasons",
-        "hash": "1874b0d3dfcefbf81d88cb265f47c44eaf6f025d"
-      },
-      {
-        "selector": "src/review/context.rs::context_due",
-        "hash": "b9bc56ecbc134327d29f19d5cddfe611e42bed36"
-      },
-      {
-        "selector": "src/model/context.rs::code_pin",
-        "hash": "b06db7dde982ebc3aa981eabfa9ef3115ee9d30a"
-      }
+      "src/review/context.rs::due_reasons",
+      "src/review/context.rs::context_due",
+      "src/model/context.rs::code_pin"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes",
-        "hash": "601009041a2de2c735ccc23eaf37351bdc41a4f8"
+        "selector": "tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes"
       }
     ]
   },
@@ -105,6 +110,5 @@
       "reference": "7ddb9ba4c29a",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

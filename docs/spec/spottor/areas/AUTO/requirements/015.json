@@ -90,34 +90,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/mod.rs::<TxState>::applied",
-        "hash": "17255842dfa84e8306efc7ed19a0e0312db6683d"
-      },
-      {
-        "selector": "src/auto/config.rs::Enforce",
-        "hash": "41df46e6916344bade35218df3430f6017ae25bf"
-      },
-      {
-        "selector": "src/auto/activity.rs::active_humans",
-        "hash": "cb22ddcfbfe8535de8f74a697cd145d9ebd3a316"
-      }
+      "src/auto/mod.rs::<TxState>::applied",
+      "src/auto/config.rs::Enforce",
+      "src/auto/activity.rs::active_humans"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced",
-        "hash": "64e281674cab885518d596b7786f565feed27176"
+        "selector": "tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured",
-        "hash": "4bed9449ba58363ab51be8390d92bfaf8b8ff873"
+        "selector": "tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active",
-        "hash": "f4f155564b6ebbb88a80386fba8b4027e30c6f2e"
+        "selector": "tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active"
       }
     ]
   },
@@ -131,6 +119,5 @@
       "mode": "fbf90a8b4ad7",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

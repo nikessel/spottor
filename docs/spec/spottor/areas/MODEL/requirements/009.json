@@ -142,46 +142,36 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/checks.rs::broken_links",
-        "hash": "1428d723ca615d2222ebe7bae08f4f047ec3b702"
-      }
+      "src/model/checks.rs::broken_links"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_link_to_a_missing_item_is_an_error",
-        "hash": "d89d7e3916a6d4cfd20c83759ecd1395498e2183"
+        "selector": "tests/model_checks.rs::a_link_to_a_missing_item_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken",
-        "hash": "c44f57509ba577bafeed8d6a3c16ba226e25eb97"
+        "selector": "tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link",
-        "hash": "33812ecb37e036e1c39721bfc16a35348735176a"
+        "selector": "tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link",
-        "hash": "bf3d90614dd77e5f44ed042c47206ce34aa50e9e"
+        "selector": "tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link",
-        "hash": "58305d60c108b3fcb8f18242f28214f28d20e8fe"
+        "selector": "tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link",
-        "hash": "89bb25978ed4fdd7d1a781cfb7cadb2d0a6d90af"
+        "selector": "tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link",
-        "hash": "6d6b353f958a29f7cf2227c03996279e5b284364"
+        "selector": "tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link"
       }
     ]
   },
@@ -194,6 +184,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

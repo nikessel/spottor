@@ -113,20 +113,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/amend.rs::amend",
-        "hash": "5d45b6941508585fa3789cda461175705f168073"
-      },
-      {
-        "selector": "src/cli/commands/amend.rs::main_text",
-        "hash": "6c492262762d3a57bc6660a13f296774a098042a"
-      }
+      "src/cli/commands/amend.rs::amend",
+      "src/cli/commands/amend.rs::main_text"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::amend_rewords_an_item_and_keeps_its_id",
-        "hash": "4e7c11841d68bbbef788fed4b3481514a60a9c6f"
+        "selector": "tests/commands.rs::amend_rewords_an_item_and_keeps_its_id"
       }
     ]
   },
@@ -142,6 +135,5 @@
       "id": "381722304d3d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

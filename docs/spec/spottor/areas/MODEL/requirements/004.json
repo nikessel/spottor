@@ -96,30 +96,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/new.rs::area_exists",
-        "hash": "03a580fc1c6870501d0f75633c39e1b0925aa9c7"
-      },
-      {
-        "selector": "src/model/checks.rs::requirements_in_areas",
-        "hash": "9abb32c91f11cdc4352f4f1b4d3a6f46d511c3d2"
-      }
+      "src/cli/commands/new.rs::area_exists",
+      "src/model/checks.rs::requirements_in_areas"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one",
-        "hash": "1ba7e1d1254ffcf2fa9872af502fb679f18ff4ad"
+        "selector": "tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one",
-        "hash": "5348ebc3208c8d398fd81dc6019b2f221e6a9e71"
+        "selector": "tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error",
-        "hash": "9285cf5af7a36426c626faeaa4444ab935de1cb0"
+        "selector": "tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error"
       }
     ]
   },
@@ -136,6 +127,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

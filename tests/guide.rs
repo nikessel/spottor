@@ -58,7 +58,12 @@ fn there_is_a_guide_on_writing_context() {
     let d = tempfile::tempdir().unwrap();
     let out = stdout(&spottor(d.path(), &["guide", "context"]));
     assert_eq!(out, Topic::Context.text());
-    for part in ["## Principles", "## What each level holds, by kind", "`summary`", "`record`"] {
+    for part in [
+        "## Principles",
+        "## What each level holds, by kind",
+        "`summary`",
+        "`record`",
+    ] {
         assert!(out.contains(part), "{part}: {out}");
     }
     let method = stdout(&spottor(d.path(), &["guide", "method"]));

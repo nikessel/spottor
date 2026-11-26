@@ -124,20 +124,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/change.rs::defer",
-        "hash": "8e90d19154a559fb5ed7100ef3d6306d65b4ef15"
-      },
-      {
-        "selector": "src/cli/commands/defer.rs::run",
-        "hash": "2169b7184bf65f8e4351e40c0c91bf3bd562f921"
-      }
+      "src/review/change.rs::defer",
+      "src/cli/commands/defer.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it",
-        "hash": "17588c0cd9715ce6c3586cd9adb0b070e43365e6"
+        "selector": "tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it"
       }
     ]
   },
@@ -155,6 +148,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

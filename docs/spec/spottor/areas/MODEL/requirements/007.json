@@ -111,26 +111,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/spec.rs::<Spec>::next_number",
-        "hash": "45698c426c046a5e336653facd59ce3971bc71e8"
-      }
+      "src/model/spec.rs::<Spec>::next_number"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move",
-        "hash": "10d1840575d1b0072a2da04cab1f3bd2e578e369"
+        "selector": "tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids",
-        "hash": "b4264a7629bc6d70935deb1b2e073070adc221a1"
+        "selector": "tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read",
-        "hash": "3f800680bf7b14765535b577656c064d60c668c5"
+        "selector": "tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read"
       }
     ]
   },
@@ -144,6 +138,5 @@
       "id": "381722304d3d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

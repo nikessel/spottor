@@ -88,21 +88,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/context_checks.rs::missing_parts",
-        "hash": "3e8edcc00a7f927bdd568b0f735c417dca1733c3"
-      }
+      "src/model/context_checks.rs::missing_parts"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context",
-        "hash": "76bcbb79300294d5ebea9f2b5bb3c15721e78e23"
+        "selector": "tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context",
-        "hash": "c9d4f72ba9f67a8ead48e8ade7960e79a21491ef"
+        "selector": "tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context"
       }
     ]
   },
@@ -116,6 +111,5 @@
       "diagnostic": "238b7188ef61",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

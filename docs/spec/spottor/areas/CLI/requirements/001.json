@@ -116,35 +116,25 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/write/mod.rs::<Transaction<'a,Changed>>::check",
-        "hash": "1f717443f8cd7bdcc2653cf418141961239ecee3"
-      },
-      {
-        "selector": "src/cli/output.rs::print_refusal",
-        "hash": "379ff26ce638da50d5f69af3a9d04401e640ee6d"
-      }
+      "src/write/mod.rs::<Transaction<'a,Changed>>::check",
+      "src/cli/output.rs::print_refusal"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written",
-        "hash": "cd4569ef811d7c66226852fc7e903492f50a61a0"
+        "selector": "tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::an_error_already_there_does_not_block_another_write",
-        "hash": "aa6783f359219d0b6950910f7cf1141f95a05a13"
+        "selector": "tests/transaction.rs::an_error_already_there_does_not_block_another_write"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_write_that_adds_a_language_error_is_refused",
-        "hash": "4bba73787613332dc465ecbfc7605e3fe25f68f9"
+        "selector": "tests/lang.rs::a_write_that_adds_a_language_error_is_refused"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused",
-        "hash": "e3cc75f3a9dbd887fb860a45ca371e854db0308d"
+        "selector": "tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused"
       }
     ]
   },
@@ -157,6 +147,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

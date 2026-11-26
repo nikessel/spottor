@@ -85,16 +85,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/checks.rs::one_way_rest_on_decisions",
-        "hash": "cb83f2a18bf50a372db85dfc78ca63e45101897e"
-      }
+      "src/model/checks.rs::one_way_rest_on_decisions"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision",
-        "hash": "5f562eaac4d84bdf48f75d09ff61c9dd238dbd0a"
+        "selector": "tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision"
       }
     ]
   },
@@ -104,6 +100,5 @@
       "one-way": "17cb9725c627",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

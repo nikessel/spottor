@@ -113,29 +113,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/change.rs::review",
-        "hash": "6a02b6f19f4bcd9a61ff177a4add6f9bf20c142f"
-      },
-      {
-        "selector": "src/review/change.rs::repin",
-        "hash": "f6f219265b4bbc49d991fa3d78bb2f69a76f76fb"
-      },
-      {
-        "selector": "src/cli/commands/review.rs::run",
-        "hash": "779944ee3e783a2cb429361dc86fc89c1ba00869"
-      }
+      "src/review/change.rs::review",
+      "src/review/change.rs::repin",
+      "src/cli/commands/review.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note",
-        "hash": "15b74796ebcb38797172a3069c2e1db7ff2e6649"
+        "selector": "tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::review_only_one_link_leaves_the_others_due",
-        "hash": "4ba355af9aa83b9fcf260cd6ed7ee43a8d6360ce"
+        "selector": "tests/review.rs::review_only_one_link_leaves_the_others_due"
       }
     ]
   },
@@ -155,6 +144,5 @@
       "revision": "67ef9658aeda",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -14,8 +14,8 @@ use super::id::{
     QuestionId, ReportId, RequirementId, SpikeId,
 };
 use super::kinds::{
-    Assumption, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question, Report,
-    Requirement, Spike,
+    Assumption, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question,
+    Report, Requirement, Selector, Spike,
 };
 use super::lifecycle::{Lifecycle, RetireCause};
 use super::revision::Revision;
@@ -95,6 +95,8 @@ pub struct Spec {
     pub assumptions: BTreeMap<AssumptionId, Assumption>,
     /// Spikes.
     pub spikes: BTreeMap<SpikeId, Spike>,
+    /// The records of anchored code, by selector (`code.json`).
+    pub code: CodeRecords,
     /// Ids that no longer name an item.
     pub tombstones: BTreeMap<ItemId, Tombstone>,
     /// Ids whose file exists but could not be read; never given out again while it exists.
@@ -223,12 +225,23 @@ impl Spec {
             questions: BTreeMap::new(),
             assumptions: BTreeMap::new(),
             spikes: BTreeMap::new(),
+            code: BTreeMap::new(),
             tombstones: BTreeMap::new(),
             unreadable: BTreeSet::new(),
             unreadable_retired: BTreeSet::new(),
             report_markdown: BTreeMap::new(),
             activity: Activity::default(),
         }
+    }
+
+    /// The requirements, live or retired, whose anchors name a selector.
+    pub fn naming<'a>(
+        &'a self,
+        sel: &'a Selector,
+    ) -> impl Iterator<Item = (&'a RequirementId, &'a Requirement)> + 'a {
+        self.requirements
+            .iter()
+            .filter(move |(_, r)| r.anchors.names(sel))
     }
 
     /// The item with this id, live or retired.

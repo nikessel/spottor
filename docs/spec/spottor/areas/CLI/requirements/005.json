@@ -98,21 +98,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/diag/render.rs::render",
-        "hash": "b591269cd6b4d383e24bd086fd925661f3f88d09"
-      }
+      "src/diag/render.rs::render"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::json_output_is_one_object_per_line",
-        "hash": "90ea420e75699f33a95eaafd581c4f30a3a2c615"
+        "selector": "tests/cli.rs::json_output_is_one_object_per_line"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file",
-        "hash": "9127e7855f2555688da4029a8fa407d33338357e"
+        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file"
       }
     ]
   },
@@ -127,6 +122,5 @@
       "diagnostic": "238b7188ef61",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

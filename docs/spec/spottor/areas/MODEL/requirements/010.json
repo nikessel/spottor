@@ -60,16 +60,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/lifecycle.rs::Lifecycle",
-        "hash": "e6eaae27c202123bd411d0868cced61ae8bf22de"
-      }
+      "src/model/lifecycle.rs::Lifecycle"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/lifecycle.rs::Lifecycle",
-        "hash": "e6eaae27c202123bd411d0868cced61ae8bf22de"
+        "selector": "src/model/lifecycle.rs::Lifecycle"
       }
     ]
   },
@@ -95,6 +91,5 @@
       "lifecycle": "967c06ea3f2b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

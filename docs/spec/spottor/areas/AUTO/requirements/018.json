@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/activity.rs::checkin",
-        "hash": "93dfecaf180a9cfbd0c6e5de3d40662c85bcc333"
-      },
-      {
-        "selector": "src/cli/commands/checkin.rs::run",
-        "hash": "29acd95776954700765de0eec975d550528a0804"
-      }
+      "src/auto/activity.rs::checkin",
+      "src/cli/commands/checkin.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_checkin_is_recorded_in_the_log",
-        "hash": "ed0cd987897afb214f2dc423b64d1a2aa3bba0e5"
+        "selector": "tests/auto_cli.rs::a_checkin_is_recorded_in_the_log"
       }
     ]
   },
@@ -92,6 +85,5 @@
       "check-in": "cd6e75d8716c",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

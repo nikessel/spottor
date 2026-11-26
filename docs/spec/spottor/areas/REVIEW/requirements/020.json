@@ -103,34 +103,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/context.rs::seen",
-        "hash": "9ac0f7732f06e44f982b8b9ddf550d73dbcb9dc3"
-      },
-      {
-        "selector": "src/view/pages.rs::<Page<'a>>::core_facts",
-        "hash": "bec49f7ef4f906c88f68b940f3587cb27a00d85e"
-      },
-      {
-        "selector": "src/view/show.rs::<Shown>::to_text",
-        "hash": "9b9da6d8360979c6761a71057fac26a7ee8bfdf4"
-      }
+      "src/review/context.rs::seen",
+      "src/view/pages.rs::<Page<'a>>::core_facts",
+      "src/view/show.rs::<Shown>::to_text"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since",
-        "hash": "247acb86aa47098a751bc9621bd136882bcac783"
+        "selector": "tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since"
       },
       {
         "class": "test",
-        "selector": "tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen",
-        "hash": "fddc1a726ae25c2e638a3a3363b535908b0fc361"
+        "selector": "tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen"
       },
       {
         "class": "test",
-        "selector": "src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen",
-        "hash": "299a513306dd716708526cce6c98053d581edc9d"
+        "selector": "src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen"
       }
     ]
   },
@@ -143,6 +131,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

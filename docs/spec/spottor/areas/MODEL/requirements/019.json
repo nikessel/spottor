@@ -84,16 +84,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/kinds.rs::Decision",
-        "hash": "11726683920a05b4dcebc9d12e67de3ff0114b82"
-      }
+      "src/model/kinds.rs::Decision"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/kinds.rs::Decision",
-        "hash": "11726683920a05b4dcebc9d12e67de3ff0114b82"
+        "selector": "src/model/kinds.rs::Decision"
       }
     ]
   },
@@ -106,6 +102,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

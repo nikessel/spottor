@@ -44,6 +44,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each item in a file of its own.",
@@ -64,20 +79,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/layout.rs::item_path",
-        "hash": "57c2c9db0b330aabd4eabc1f0553dfad5dd8af7d"
-      },
-      {
-        "selector": "src/store/save.rs::render",
-        "hash": "c3140810a82a3033b274f0313e773f9e887a1576"
-      }
+      "src/store/layout.rs::item_path",
+      "src/store/save.rs::render"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/layout.rs::tests::items_live_where_the_layout_says",
-        "hash": "c4a80b4d96f8692621ca8d4eb0ad9fbb38cccf2c"
+        "selector": "src/store/layout.rs::tests::items_live_where_the_layout_says"
       }
     ]
   },
@@ -90,6 +98,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

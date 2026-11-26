@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use super::id::ItemId;
 use super::revision::Revision;
-use super::spec::ItemRef;
+use super::spec::{ItemRef, Spec};
 
 /// A level of detail, shallowest first. Each adds to the one before.
 #[derive(
@@ -221,13 +221,19 @@ impl ChoiceOption {
     }
 }
 
-/// A pin of an item's anchored code: a hash over the reviewed hashes of a requirement's anchors,
-/// in order, so it changes when a review records changed code. `None` for an item with no anchors.
-pub fn code_pin(item: ItemRef<'_>) -> Option<Revision> {
+/// A pin of an item's anchored code: a hash over the reviewed hashes of the code records a
+/// requirement names, in order, so it changes when a review records changed code. `None` for an
+/// item with no anchors.
+pub fn code_pin(spec: &Spec, item: ItemRef<'_>) -> Option<Revision> {
     let ItemRef::Requirement(r) = item else {
         return None;
     };
-    let mut hashes: Vec<&str> = r.anchors.all().map(|(_, a)| a.hash.as_str()).collect();
+    let mut hashes: Vec<&str> = r
+        .anchors
+        .all()
+        .filter_map(|(_, s)| spec.code.get(s))
+        .map(|c| c.hash.as_str())
+        .collect();
     if hashes.is_empty() {
         return None;
     }
@@ -236,10 +242,10 @@ pub fn code_pin(item: ItemRef<'_>) -> Option<Revision> {
 }
 
 /// What an item's context explains now: its revision and its anchored code.
-pub fn as_of_now(item: ItemRef<'_>) -> AsOf {
+pub fn as_of_now(spec: &Spec, item: ItemRef<'_>) -> AsOf {
     AsOf {
         revision: item.revision(),
-        code: code_pin(item),
+        code: code_pin(spec, item),
     }
 }
 

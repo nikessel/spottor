@@ -65,6 +65,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "WHEN an item retires, spottor SHALL move it to the file of retired items of its kind.",
@@ -85,33 +100,19 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/status.rs::set",
-        "hash": "01a467efdafb8ba845e751becbd7dcf4132e086f"
-      },
-      {
-        "selector": "src/store/save.rs::render",
-        "hash": "c3140810a82a3033b274f0313e773f9e887a1576"
-      },
-      {
-        "selector": "src/store/save.rs::RetiredFile",
-        "hash": "f07634d8a003288bcac099776df27c90a4db2469"
-      },
-      {
-        "selector": "src/store/layout.rs::retired_path",
-        "hash": "17fe77d25e9ad40266a1e419c7c893ba6674f6b8"
-      }
+      "src/cli/commands/status.rs::set",
+      "src/store/save.rs::render",
+      "src/store/save.rs::RetiredFile",
+      "src/store/layout.rs::retired_path"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause",
-        "hash": "a6cf7c6a324a00b733143ce2f31fafd776da0cf3"
+        "selector": "tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken",
-        "hash": "c44f57509ba577bafeed8d6a3c16ba226e25eb97"
+        "selector": "tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken"
       }
     ]
   },
@@ -125,6 +126,5 @@
       "kind": "7df5cf60a4d5",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

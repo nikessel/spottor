@@ -79,25 +79,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/write/mod.rs::record",
-        "hash": "f084fa4d4c69f9760a0a67b558ce7e9a0ae321d1"
-      },
-      {
-        "selector": "src/auto/ceiling.rs::<Limits>::mode_of",
-        "hash": "df01b8a42af6838807442b49a502e3aa14777737"
-      }
+      "src/write/mod.rs::record",
+      "src/auto/ceiling.rs::<Limits>::mode_of"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author",
-        "hash": "79baa6e8e81ba9634e1529e6a77f00464f8f9e12"
+        "selector": "tests/auto_cli.rs::a_write_records_its_mode_and_its_author"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_write_records_date_act_mode_and_author",
-        "hash": "570e57c11c2045508a4d6e34b85c4dea43b18c34"
+        "selector": "tests/transaction.rs::a_write_records_date_act_mode_and_author"
       }
     ]
   },
@@ -114,6 +106,5 @@
       "mode": "fbf90a8b4ad7",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

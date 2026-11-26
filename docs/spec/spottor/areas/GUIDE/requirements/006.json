@@ -70,20 +70,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "guides/context.md",
-        "hash": "bed0bdd8565ba04d2ce7db741e00eaee668bb64d"
-      },
-      {
-        "selector": "src/guide/mod.rs::Topic",
-        "hash": "84c17a638b66be1d14be7dea341bfa9a62a45e32"
-      }
+      "guides/context.md",
+      "src/guide/mod.rs::Topic"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/guide.rs::there_is_a_guide_on_writing_context",
-        "hash": "4089646321a6f25972d2be3dbca98e0888c02268"
+        "selector": "tests/guide.rs::there_is_a_guide_on_writing_context"
       }
     ]
   },
@@ -97,6 +90,5 @@
       "context": "12064106e223",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

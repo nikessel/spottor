@@ -64,25 +64,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/activity.rs::overlaps",
-        "hash": "5bba06c07f9fd51da30516c4e7e05e9a635d6e6c"
-      },
-      {
-        "selector": "src/auto/checks.rs::activity_log",
-        "hash": "451fa5b6ccc46da87ae6b31f1bd4488e0b8aa175"
-      }
+      "src/auto/activity.rs::overlaps",
+      "src/auto/checks.rs::activity_log"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto.rs::overlapping_periods_of_one_human_are_reported",
-        "hash": "9bc574dfb8bb362d7050a6bee7566cca8d0b509b"
+        "selector": "tests/auto.rs::overlapping_periods_of_one_human_are_reported"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level",
-        "hash": "4c33e794ec4fd8335ce702f1e773af87dd096587"
+        "selector": "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level"
       }
     ]
   },
@@ -97,6 +89,5 @@
       "period": "ef9f32416f5b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

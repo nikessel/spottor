@@ -91,6 +91,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL write a table of each requirement with its anchors.",
@@ -111,26 +126,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/view/pages.rs::trace",
-        "hash": "f43d6f4e1cd7d7a8d4393cf9b336e34929e5dac8"
-      }
+      "src/view/pages.rs::trace"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors",
-        "hash": "b63a28948b207d6a04eb56995e969fd3cd9a130f"
+        "selector": "tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors"
       },
       {
         "class": "test",
-        "selector": "tests/view.rs::the_trace_table_names_a_stale_link",
-        "hash": "449744015fd2007bc21a4ba5992bb6e87e173828"
+        "selector": "tests/view.rs::the_trace_table_names_a_stale_link"
       },
       {
         "class": "test",
-        "selector": "src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none",
-        "hash": "42a001f71da451e4981713dbdf54a055db1468bd"
+        "selector": "src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none"
       }
     ]
   },
@@ -144,6 +153,5 @@
       "anchor": "b7ac93b5cfea",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

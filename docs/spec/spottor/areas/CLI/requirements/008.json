@@ -142,38 +142,23 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/check.rs::run",
-        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
-      },
-      {
-        "selector": "src/cli/commands/check.rs::known_at",
-        "hash": "45b93e5f47186e363e45289d6e8e89e5eb01f9cb"
-      },
-      {
-        "selector": "src/cli/git.rs::<Git>::export",
-        "hash": "8d4f7b926556031a2cdeddd681ea1534603a7cdc"
-      },
-      {
-        "selector": "src/cli/git.rs::<Git>::snapshot",
-        "hash": "8bfee3a8b2c2fffc377a41d90c383690c972358c"
-      }
+      "src/cli/commands/check.rs::run",
+      "src/cli/commands/check.rs::known_at",
+      "src/cli/git.rs::<Git>::export",
+      "src/cli/git.rs::<Git>::snapshot"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new",
-        "hash": "9db9c01542383dc61a39d4f508b6a1c0a31f7e70"
+        "selector": "tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new"
       },
       {
         "class": "test",
-        "selector": "src/cli/git.rs::tests::batch_output_splits_into_each_blob",
-        "hash": "84b8eb5da2bd263d77d8f99a16b424ec84ebdd91"
+        "selector": "src/cli/git.rs::tests::batch_output_splits_into_each_blob"
       },
       {
         "class": "test",
-        "selector": "tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base",
-        "hash": "cbf15f051e5d165d818b4b799bea99a8418e79d3"
+        "selector": "tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base"
       }
     ]
   },
@@ -187,6 +172,5 @@
       "base commit": "ae939517ec45",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

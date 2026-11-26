@@ -104,6 +104,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.",
@@ -124,20 +139,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/anchor/drift.rs::status",
-        "hash": "51d3883f45c0f71521f1f6ec73012699038eead5"
-      },
-      {
-        "selector": "src/anchor/checks.rs::check_anchor",
-        "hash": "c033e4a6b574c4d30895cc5a2d8d3ecaf3c4f9d6"
-      }
+      "src/anchor/drift.rs::status",
+      "src/anchor/checks.rs::check_anchor"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed",
-        "hash": "1e30dc4b7779c9c63d25127d820514575b7288ba"
+        "selector": "tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed"
       }
     ]
   },
@@ -153,6 +161,5 @@
       "drift": "26a260be7b4d",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

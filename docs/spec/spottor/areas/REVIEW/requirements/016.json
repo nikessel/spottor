@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/deferral.rs::deferred",
-        "hash": "42a253b1914d3b90b1ca4453181b8ddc2d3f48ca"
-      },
-      {
-        "selector": "src/review/deferral.rs::area_deferred",
-        "hash": "0b8a28c6f2f17655c6ca269b9e0676a11b77ff4b"
-      }
+      "src/review/deferral.rs::deferred",
+      "src/review/deferral.rs::area_deferred"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_deferred_area_defers_each_of_its_items",
-        "hash": "61c6b523b1051f1e48be4b17c07ecba2e89eba04"
+        "selector": "tests/review.rs::a_deferred_area_defers_each_of_its_items"
       }
     ]
   },
@@ -91,6 +84,5 @@
       "defer": "7533b6f3e388",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

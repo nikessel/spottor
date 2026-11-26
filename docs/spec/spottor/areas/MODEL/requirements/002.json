@@ -136,40 +136,29 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/link.rs::Parents",
-        "hash": "9d163d13266ed410a43c679d22eb4cd3a7672ad4"
-      },
-      {
-        "selector": "src/model/link.rs::parents_without_reason",
-        "hash": "33430426848b98044f4b8094fb974e9d2192b170"
-      }
+      "src/model/link.rs::Parents",
+      "src/model/link.rs::parents_without_reason"
     ],
     "enforcer": [
       {
         "class": "construction",
-        "selector": "src/model/link.rs::Parents",
-        "hash": "9d163d13266ed410a43c679d22eb4cd3a7672ad4"
+        "selector": "src/model/link.rs::Parents"
       },
       {
         "class": "construction",
-        "selector": "src/model/text.rs::NonEmptyText",
-        "hash": "8e76edd6927c16326bf6ac4f366409c07b89fa3e"
+        "selector": "src/model/text.rs::NonEmptyText"
       },
       {
         "class": "construction",
-        "selector": "src/model/link.rs::LaterParent",
-        "hash": "1ecbd006b165e6e43db96ccc7ef7110c1bba1710"
+        "selector": "src/model/link.rs::LaterParent"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error",
-        "hash": "041fca9a4981864f474a21987ec83da4fa8f2b36"
+        "selector": "tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error",
-        "hash": "a37fac9e0766f0e1311ec3c922e6b7d15d64714e"
+        "selector": "tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error"
       }
     ]
   },
@@ -183,6 +172,5 @@
       "parent": "cca11c49e353",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

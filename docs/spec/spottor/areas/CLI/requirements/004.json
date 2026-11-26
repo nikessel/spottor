@@ -90,16 +90,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/output.rs::print_diagnostics",
-        "hash": "2e0da6ab6ba59ad50563a94892877ed07907ee44"
-      }
+      "src/cli/output.rs::print_diagnostics"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file",
-        "hash": "9127e7855f2555688da4029a8fa407d33338357e"
+        "selector": "tests/cli.rs::output_over_the_limit_goes_to_a_file"
       }
     ]
   },
@@ -112,6 +108,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

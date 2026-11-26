@@ -35,6 +35,7 @@ reference; this page says how they look on disk.
 <spec>/spec.json                 the setup (below); a directory holding it is a spec
 <spec>/dictionary.json           spec terms (always present, `{}` when empty)
 <spec>/findings.md               loose findings, no ids (optional)
+<spec>/code.json                 the records of anchored code, by selector (once any code is anchored)
 <spec>/needs/NNN.json            needs
 <spec>/non-goals/NNN.json        non-goals
 <spec>/groups/NNN.json           user groups
@@ -146,7 +147,7 @@ reviewed).
 
 **Requirement** (`areas/CODE/requirements/NNN.json`): core, `statement`, `parents`, `risk`
 (`low`|`medium`|`high`|`critical`), `lock_in` (`cheap`|`costly`|`one_way`), `enforcers`,
-`anchors`, `cites`, `code_mode` (a mode).
+`anchors`, `cites`.
 
 ```json
   "parents": [
@@ -156,16 +157,16 @@ reviewed).
   "risk": "low",
   "lock_in": "cheap",
   "enforcers": ["construction", {"test": {"why_not_stronger": "A cycle is a property of the graph."}}],
-  "anchors": {"implementation": [{"selector": "src/model/checks.rs", "hash": "…"}], "enforcer": []},
-  "cites": {"decisions": {"CORE-D006": {"revision": "3855c3798dc9"}}},
-  "code_mode": {"unknown": "not built yet"}
+  "anchors": {"implementation": ["src/model/checks.rs"],
+              "enforcer": [{"class": "test", "selector": "tests/model.rs::a_cycle"}]},
+  "cites": {"decisions": {"CORE-D006": {"revision": "3855c3798dc9"}}}
 ```
 
 At least one parent; the first holds no `reason`, each later one must, not empty (`M005`). A parent is a
 need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|"test"|"inspection":
-{"why_not_stronger": TEXT}}`. An anchor `hash` is 12 to 64 lower-case hex digits. An enforcer
-anchor also holds its class: `{"class": "test", "selector": "tests/a.rs::it_works", "hash": "…"}`.
-See [Anchors](#anchors-selectors-and-hashes).
+{"why_not_stronger": TEXT}}`. An anchor names code by its selector alone; an enforcer anchor also
+holds its class. The hash and the code mode are on the code's record in `code.json`. See
+[Anchors](#anchors-selectors-and-hashes).
 
 **Decision**: core, `question` (in plain words), `options` (OPTIONS), `ruling`, `chosen`
 `{"key", "because"}`, `rejected` `{KEY: "why"}`, `lock_in`, `grounds` (citations), `answers` (a
@@ -315,7 +316,7 @@ Markdown rendered from the spec by `spottor render`, never edited by hand: `inde
 what comes back, decisions taken on a human's behalf least sure first, open questions),
 `areas/CODE.md` (each area's items in full), `needs.md` (groups, needs, non-goals, dimensions,
 spec-wide reports), `decisions.md`, `dictionary.md` and `trace.md` (each requirement with its
-enforcers, anchors, code mode and stale links). They are a pure function of the spec, with no
+enforcers, anchors, the modes of its code and stale links). They are a pure function of the spec, with no
 date in them. A spec keeps views once `views/` exists: from then on every write through the
 transaction rewrites the views it changes, and `check` reports a view that differs, is missing,
 or names no part of the spec (`V001 view-out-of-step`, an error). A spec without `views/` gets
@@ -402,6 +403,24 @@ The main branch (whose ids are final) is `[spec] main_branch`, else found locall
 
 ## Anchors: selectors and hashes
 
+**Code records.** `code.json` holds one record for each piece of anchored code, keyed by its
+selector, however many requirements name it: the hash of its content as reviewed, and the mode it
+was written at.
+
+```json
+{
+  "src/auto/code_mode.rs::record_code": {"hash": "154d94c5d40e…", "mode": "autonomous"}
+}
+```
+
+A hash is 12 to 64 lower-case hex digits. A requirement that names a selector with no record is an
+error (`C011 code-record-missing`), and so is a record that no requirement names, live or retired
+(`C012 code-record-orphan`). `anchor` makes the record when it first names the code, with the mode
+`--code-mode` declares, else the mode of the write, else the setup's default; code that already
+has a record keeps its hash and its mode unless `--code-mode` is given. A mode above the ceiling
+of any live requirement that names the code is refused. `--remove` drops the record once no
+requirement names the code. A record holds no history; git has it.
+
 A selector names content relative to the repository root (`/` separators, no `.` or `..`):
 
 | selector | selects | hash |
@@ -430,8 +449,10 @@ A part's text is its tokens in a fixed layout, without comments, doc comments, l
 comment and a lint level are never drift. A test is a function with an attribute whose last path
 segment is `test`. A lint enforcer must be `deny` or `forbid` in `[lints]` or `[workspace.lints]`.
 
-**Drift.** An anchor whose content no longer matches its hash has drifted, until `spottor anchor
-ID --review` records the current hashes. The report shows the diff from the reviewed content when
+**Drift.** An anchor whose content no longer matches the hash of its record has drifted, until
+`spottor anchor ID --review` records the current hashes; a record is shared, so the review clears
+the drift for every requirement that names the code. `check --fix` moves the record to the new
+selector and rewrites every live requirement that names it. The report shows the diff from the reviewed content when
 git holds it (spottor stores the content of each anchor in git's object store when it anchors or
 reviews). A range, section or part found once elsewhere, or a file git saw renamed (staged or
 committed, unchanged), is reported as moved, and `check --fix` writes the new selector; found at

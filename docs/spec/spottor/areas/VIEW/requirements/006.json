@@ -85,16 +85,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/view/pages.rs::dictionary",
-        "hash": "99e42e170c67398ffd609c102e8908a5ece5e02e"
-      }
+      "src/view/pages.rs::dictionary"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area",
-        "hash": "28611203967609fc887bc99e433be51d33768078"
+        "selector": "tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area"
       }
     ]
   },
@@ -110,6 +106,5 @@
       "spottor": "582a21b00904",
       "view": "b7ff42c75f24"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

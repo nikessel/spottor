@@ -85,25 +85,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/repo.rs::<Repo>::discover",
-        "hash": "7ee373f5618d1ddca887b8b9a1b69ccf3eaa1d63"
-      },
-      {
-        "selector": "src/store/repo.rs::<Repo>::state_dir",
-        "hash": "5d1ee75ce407752464878ae78b0e0712f0fd6c1a"
-      }
+      "src/store/repo.rs::<Repo>::discover",
+      "src/store/repo.rs::<Repo>::state_dir"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_spec_outside_any_git_repository_is_checked",
-        "hash": "e54070531c9a0634e4a8fb33c8cbedcdeb01fb26"
+        "selector": "tests/cli.rs::a_spec_outside_any_git_repository_is_checked"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_command_that_needs_history_says_it_needs_git",
-        "hash": "35a2255d616df88073ab4886a54a0a1a1140371e"
+        "selector": "tests/commands.rs::a_command_that_needs_history_says_it_needs_git"
       }
     ]
   },
@@ -118,6 +110,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

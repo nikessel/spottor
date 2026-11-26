@@ -88,16 +88,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/options.rs",
-        "hash": "4491b2858f2995d83cab12b7234a7d7434f2138d"
-      }
+      "src/cli/commands/options.rs"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::options_are_written_on_command",
-        "hash": "ab123b1bcf4ce8cd146c53ea3b902cff362c2ab1"
+        "selector": "tests/context.rs::options_are_written_on_command"
       }
     ]
   },
@@ -110,6 +106,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

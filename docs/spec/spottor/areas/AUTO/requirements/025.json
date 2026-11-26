@@ -70,20 +70,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/model/setup.rs::<AutonomySetup>::resolve_context",
-        "hash": "88302bb9d01a3e27cba2d5fac311e06822b570ee"
-      },
-      {
-        "selector": "src/auto/ceiling.rs::limits",
-        "hash": "0f48bf7d4257a85bf9c0244581df51782c8b8879"
-      }
+      "src/model/setup.rs::<AutonomySetup>::resolve_context",
+      "src/auto/ceiling.rs::limits"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/context.rs::a_write_of_context_above_its_ceiling_is_refused",
-        "hash": "b456b0652b7bdf9de7b37aa3fcef20fd72993f12"
+        "selector": "tests/context.rs::a_write_of_context_above_its_ceiling_is_refused"
       }
     ]
   },
@@ -99,6 +92,5 @@
       "mode": "fbf90a8b4ad7",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

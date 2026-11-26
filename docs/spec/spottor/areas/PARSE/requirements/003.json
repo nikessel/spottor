@@ -44,6 +44,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL locate a named part of a Rust file by its path within the file.",
@@ -64,34 +79,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/rust.rs::parts",
-        "hash": "452b136ea8f05a7c3e8fb513d2267eabbdbda5b0"
-      },
-      {
-        "selector": "src/parse/rust.rs::merge_same_paths",
-        "hash": "2b4d9fb0a754ff5d985a06ed0915c049260807dc"
-      },
-      {
-        "selector": "src/anchor/resolve.rs::find_part",
-        "hash": "e1135dea232b9879102c21cf32cd14a34ec186dc"
-      }
+      "src/parse/rust.rs::parts",
+      "src/parse/rust.rs::merge_same_paths",
+      "src/anchor/resolve.rs::find_part"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file",
-        "hash": "047dec245461635fa95c4f1fbc6e32559025ae53"
+        "selector": "tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file"
       },
       {
         "class": "test",
-        "selector": "src/parse/rust.rs::tests::each_named_part_is_found_by_its_path",
-        "hash": "436a0ad3afe45b73ff9e0de6e92e1360e83ba67d"
+        "selector": "src/parse/rust.rs::tests::each_named_part_is_found_by_its_path"
       },
       {
         "class": "test",
-        "selector": "src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part",
-        "hash": "ed6c9ea9717d437709677230ace4af120345edae"
+        "selector": "src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part"
       }
     ]
   },
@@ -104,6 +107,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

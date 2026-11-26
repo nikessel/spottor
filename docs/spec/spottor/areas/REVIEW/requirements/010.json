@@ -64,20 +64,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/points.rs::<Clock<'a>>::bounds",
-        "hash": "d04ab8b58015aa426d1444d08b60171d84cccc96"
-      },
-      {
-        "selector": "src/review/points.rs::<Clock<'a>>::came",
-        "hash": "f60a1fe3347b8720d67d09bf7f9d7e46566d0069"
-      }
+      "src/review/points.rs::<Clock<'a>>::bounds",
+      "src/review/points.rs::<Clock<'a>>::came"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_backstop_fires_its_event_when_its_date_passes",
-        "hash": "8691d6dead3cc698e13eb531b553d5e83666efc4"
+        "selector": "tests/review.rs::a_backstop_fires_its_event_when_its_date_passes"
       }
     ]
   },
@@ -92,6 +85,5 @@
       "event": "aed024976234",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

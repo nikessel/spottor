@@ -1,8 +1,8 @@
 //! Governed content: anchors, hashing, drift and governed directories (area ANCHOR).
 //!
-//! A requirement anchors what implements it and what enforces it. Each anchor holds a selector
-//! (see [`selector`]) and the git hash of what it selected when reviewed; `check` reports an
-//! anchor whose content changed (drift, with the diff where git holds the reviewed content), moved
+//! A requirement anchors what implements it and what enforces it. Each anchor names a selector
+//! (see [`selector`]), whose record in `code.json` holds the git hash of what it selected when
+//! reviewed; `check` reports an anchor whose content changed (drift, with the diff where git holds the reviewed content), moved
 //! or is gone. The configuration's `[govern]` names the directories whose every file is governed or
 //! excluded with a reason; no content file holds a spec id; `which` leads from a file to its items.
 

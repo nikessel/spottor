@@ -10,8 +10,9 @@ use std::process::{Command, Output};
 
 use fixtures::{Fixture, code, n, today};
 use spottor::model::dictionary::{Term, TermKind, TermStatus};
+use spottor::model::history::Mode;
 use spottor::model::id::{AreaId, ItemId};
-use spottor::model::kinds::{Anchor, ContentHash, EnforcerAnchor, EnforcerClass, Selector};
+use spottor::model::kinds::{CodeRecord, ContentHash, EnforcerAnchor, EnforcerClass, Selector};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::spec::{Fate, Tombstone};
@@ -202,15 +203,23 @@ fn the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area() {
 fn the_trace_table_lists_each_requirement_with_its_anchors() {
     let mut f = sample();
     let id = AreaId::new(code("CORE"), n(1));
-    let anchor = |s: &str| Anchor {
-        selector: Selector(s.into()),
-        hash: ContentHash::parse("0123456789ab").unwrap(),
-    };
+    for (s, mode) in [
+        ("src/model/checks.rs", Mode::Autonomous),
+        ("tests/model.rs::a_cycle", Mode::FactsOnly),
+    ] {
+        let record = CodeRecord {
+            hash: ContentHash::parse("0123456789ab").unwrap(),
+            mode,
+        };
+        f.spec.code.insert(Selector(s.into()), record);
+    }
     let r = f.spec.requirements.get_mut(&id).unwrap();
-    r.anchors.implementation.push(anchor("src/model/checks.rs"));
+    r.anchors
+        .implementation
+        .push(Selector("src/model/checks.rs".into()));
     r.anchors.enforcer.push(EnforcerAnchor {
         class: EnforcerClass::Test,
-        anchor: anchor("tests/model.rs::a_cycle"),
+        selector: Selector("tests/model.rs::a_cycle".into()),
     });
     let trace = view(&f, "views/trace.md");
     let row = trace
@@ -219,6 +228,8 @@ fn the_trace_table_lists_each_requirement_with_its_anchors() {
         .expect("a row for CORE-R001");
     assert!(row.contains("`src/model/checks.rs`"), "{row}");
     assert!(row.contains("test: `tests/model.rs::a_cycle`"), "{row}");
+    // The modes of its code, each once.
+    assert!(row.contains("| autonomous, facts_only |"), "{row}");
     assert!(
         trace.lines().any(|l| l.starts_with("| [AUX-R001]")),
         "{trace}"

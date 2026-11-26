@@ -1,12 +1,14 @@
 //! `stats on-behalf|modes|active`: the decisions an agent took for a human (least sure first),
 //! what each mode later cost, and the active time of each human.
 
+use std::collections::BTreeSet;
+
 use serde::Serialize;
 
 use super::super::{CliError, Env, OutputFormat};
 use crate::auto::activity;
 use crate::auto::config::ActivitySection;
-use crate::auto::stats::{costs, hours_minutes, on_behalf};
+use crate::auto::stats::{ModeCost, costs, hours_minutes, on_behalf};
 use crate::model::Spec;
 use crate::store::load::{Outcome, load};
 
@@ -15,7 +17,8 @@ use crate::store::load::{Outcome, load};
 pub enum Report {
     /// The decisions an agent took for a human, least sure first.
     OnBehalf,
-    /// Items created at each mode, with how many were amended or retired later, and active time.
+    /// Items created at each mode, with how many were amended or retired later; the anchored code
+    /// of each mode; and active time.
     Modes,
     /// The active time of each human, from the activity log.
     Active,
@@ -86,17 +89,21 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
             if json {
                 json_line(&c)?;
             } else {
-                println!("mode                    items  amended  retired  changed");
-                for (mode, m) in &c.modes {
+                println!("mode                    items  amended  retired  changed    code");
+                let none = ModeCost::default();
+                let modes: BTreeSet<&String> = c.modes.keys().chain(c.code.keys()).collect();
+                for mode in modes {
+                    let m = c.modes.get(mode).unwrap_or(&none);
                     let share = m
                         .share_changed()
                         .map_or_else(String::new, |s| format!("{s}%"));
                     println!(
-                        "{mode:<22} {:>6} {:>8} {:>8} {:>8}",
+                        "{mode:<22} {:>6} {:>8} {:>8} {:>8} {:>7}",
                         m.items,
                         m.amended,
                         m.retired_total(),
-                        share
+                        share,
+                        c.code.get(mode).copied().unwrap_or(0)
                     );
                 }
                 if c.unrecorded > 0 {

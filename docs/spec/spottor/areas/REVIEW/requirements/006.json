@@ -86,29 +86,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/weak.rs::unexplained",
-        "hash": "3fcf8e3e5118c6626041132ec8378553fcabdcd8"
-      },
-      {
-        "selector": "src/review/checks.rs::weak_grounds",
-        "hash": "75aff1cdda0172b322f48e68a052752ebe280f1d"
-      },
-      {
-        "selector": "src/review/config.rs::ReviewSection",
-        "hash": "6d2ea42f0412fb1008e0e8de3d6053406636763e"
-      }
+      "src/review/weak.rs::unexplained",
+      "src/review/checks.rs::weak_grounds",
+      "src/review/config.rs::ReviewSection"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::weak_grounds_wait_or_say_why",
-        "hash": "58f796c916014a44fdc2bcd5e30f21172070ca82"
+        "selector": "tests/review.rs::weak_grounds_wait_or_say_why"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level",
-        "hash": "07925adc6b761e0e5a6beb0b555e083795a7d8f7"
+        "selector": "tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level"
       }
     ]
   },
@@ -126,6 +115,5 @@
       "rest": "64490c57d397",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

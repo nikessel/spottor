@@ -1,7 +1,7 @@
 {
   "title": "The mode of each piece of code",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-11-26"
     }
   },
@@ -38,6 +38,36 @@
           "delegation": "kept"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the code mode of each anchored piece of code once, however many requirements anchor it.",
@@ -56,6 +86,18 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/auto/code_mode.rs::record_code",
+      "src/model/kinds.rs::CodeRecord"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::code_that_two_requirements_anchor_has_one_record"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "AUTO-D015": {
@@ -68,8 +110,5 @@
       "mode": "fbf90a8b4ad7",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": {
-    "unknown": "not built yet"
   }
 }

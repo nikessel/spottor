@@ -115,16 +115,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/repo.rs::<Repo>::find_specs",
-        "hash": "c6733aae774c769b4bd31e9885a7cb267fa4020e"
-      }
+      "src/store/repo.rs::<Repo>::find_specs"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/repo.rs::tests::specs_are_found_at_or_below_the_start",
-        "hash": "70c5151dad84ebb60b50972c638ff200e13effd6"
+        "selector": "src/store/repo.rs::tests::specs_are_found_at_or_below_the_start"
       }
     ]
   },
@@ -138,6 +134,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

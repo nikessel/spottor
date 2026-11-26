@@ -30,9 +30,8 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause`, `src/review/due.rs::causes`, `src/review/due.rs::due`, `src/review/checks.rs::due_items`, `src/store/load.rs::report_markdown`, `src/review/change.rs::review_item`, `src/review/due.rs::pinned`
-- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due`, test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due`, test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due`, test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due`, test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/due.rs::link_cause` (autonomous), `src/review/due.rs::causes` (autonomous), `src/review/due.rs::due` (autonomous), `src/review/checks.rs::due_items` (autonomous), `src/store/load.rs::report_markdown` (autonomous), `src/review/change.rs::review_item` (autonomous), `src/review/due.rs::pinned` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due` (autonomous), test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due` (autonomous), test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due` (autonomous), test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due` (autonomous), test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due` (autonomous)
 
 ### <a id="review-r002"></a>REVIEW-R002 A fallen grade is due
 
@@ -46,9 +45,8 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) What brings an item back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause`, `src/model/grade.rs::<Assessment>::fell_from`
-- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due`, test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall`, test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall`, test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/due.rs::link_cause` (autonomous), `src/model/grade.rs::<Assessment>::fell_from` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due` (autonomous), test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall` (autonomous), test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall` (autonomous), test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due` (autonomous)
 
 **Overview.**
 
@@ -66,9 +64,8 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D005](../areas/REVIEW.md#review-d005) Every grade has a review point
 - **Terms:** `grade`, `review`, `spottor`
-- **Implemented in:** `src/model/grade.rs::Grade`, `src/review/due.rs::causes`
-- **Enforced in:** construction: `src/model/grade.rs::Grade`, test: `tests/review.rs::a_grade_does_not_load_without_its_review_point`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/grade.rs::Grade` (autonomous), `src/review/due.rs::causes` (autonomous)
+- **Enforced in:** construction: `src/model/grade.rs::Grade` (autonomous), test: `tests/review.rs::a_grade_does_not_load_without_its_review_point` (autonomous)
 
 ### <a id="review-r004"></a>REVIEW-R004 Every deferral comes back
 
@@ -82,9 +79,8 @@ A grade falls when its confidence falls, when its likelihood falls, or when its 
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D001](../areas/REVIEW.md#review-d001) What can be deferred; [REVIEW-D008](../areas/REVIEW.md#review-d008) Deferral and later are two things
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/model/point.rs::Deferral`
-- **Enforced in:** construction: `src/model/point.rs::Deferral`, test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/point.rs::Deferral` (autonomous)
+- **Enforced in:** construction: `src/model/point.rs::Deferral` (autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (autonomous)
 
 **Overview.**
 
@@ -102,9 +98,8 @@ The point is a date or an event, and a chain of events ends in a backstop.
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) Chains end in a backstop
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending`, `src/review/checks.rs::chains_end_in_backstops`
-- **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported`, test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event`, test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending` (autonomous), `src/review/checks.rs::chains_end_in_backstops` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported` (autonomous), test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event` (autonomous), test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on` (autonomous)
 
 **Overview.**
 
@@ -122,9 +117,8 @@ A backstop is a date set for a choice, or a review on a schedule. The configurat
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
 - **Cites:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Weak grounds wait or say why; [REVIEW-D010](../areas/REVIEW.md#review-d010) The kinds of grounds
 - **Terms:** `grounds`, `rest`, `spottor`
-- **Implemented in:** `src/review/weak.rs::unexplained`, `src/review/checks.rs::weak_grounds`, `src/review/config.rs::ReviewSection`
-- **Enforced in:** test: `tests/review.rs::weak_grounds_wait_or_say_why`, test: `tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/weak.rs::unexplained` (autonomous), `src/review/checks.rs::weak_grounds` (autonomous), `src/review/config.rs::ReviewSection` (autonomous)
+- **Enforced in:** test: `tests/review.rs::weak_grounds_wait_or_say_why` (autonomous), test: `tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level` (autonomous)
 
 **Overview.**
 
@@ -142,9 +136,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) A deferral that comes back makes the item due
 - **Terms:** `deferral`, `due`, `review`, `spottor`
-- **Implemented in:** `src/review/due.rs::causes`
-- **Enforced in:** test: `tests/review.rs::a_deferral_that_came_back_makes_its_item_due_until_acted_on`, test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/due.rs::causes` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferral_that_came_back_makes_its_item_due_until_acted_on` (autonomous), test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (autonomous)
 
 ### <a id="review-r008"></a>REVIEW-R008 A deferred act holds back its warnings
 
@@ -158,9 +151,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D016](../areas/REVIEW.md#review-d016) A deferred act holds back its warnings
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::held_back`, `src/review/deferral.rs::deferred`, `src/diag/registry.rs::<Registry>::run`, `src/diag/mod.rs::<Diagnostic>::about`, `src/auto/checks.rs::above_ceiling`, `src/lang/check.rs::term_records`
-- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other`, test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due`, test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/deferral.rs::held_back` (autonomous), `src/review/deferral.rs::deferred` (autonomous), `src/diag/registry.rs::<Registry>::run` (autonomous), `src/diag/mod.rs::<Diagnostic>::about` (autonomous), `src/auto/checks.rs::above_ceiling` (autonomous), `src/lang/check.rs::term_records` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other` (autonomous), test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due` (autonomous), test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed` (autonomous)
 
 ### <a id="review-r009"></a>REVIEW-R009 A fired event brings its waits back
 
@@ -174,9 +166,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D002](../areas/REVIEW.md#review-d002) One kind of event; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events exist
 - **Terms:** `due`, `named event`, `review`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::happened`, `src/review/change.rs::fire`, `src/cli/commands/fire.rs::run`
-- **Enforced in:** test: `tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it`, test: `tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::happened` (autonomous), `src/review/change.rs::fire` (autonomous), `src/cli/commands/fire.rs::run` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it` (autonomous), test: `tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back` (autonomous)
 
 ### <a id="review-r010"></a>REVIEW-R010 A backstop fires at its date
 
@@ -190,9 +181,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) Chains end in a backstop
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds`, `src/review/points.rs::<Clock<'a>>::came`
-- **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds` (autonomous), `src/review/points.rs::<Clock<'a>>::came` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes` (autonomous)
 
 ### <a id="review-r011"></a>REVIEW-R011 A reason in each deferral
 
@@ -206,9 +196,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [REVIEW-D017](../areas/REVIEW.md#review-d017) What a deferral records
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/model/point.rs::Deferral`, `src/review/change.rs::defer`, `src/review/checks.rs::deferral_reasons`, `src/review/checks.rs::one_sentence`
-- **Enforced in:** construction: `src/model/point.rs::Deferral`, construction: `src/model/text.rs::NonEmptyText`, test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/point.rs::Deferral` (autonomous), `src/review/change.rs::defer` (autonomous), `src/review/checks.rs::deferral_reasons` (autonomous), `src/review/checks.rs::one_sentence` (autonomous)
+- **Enforced in:** construction: `src/model/point.rs::Deferral` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (autonomous)
 
 ### <a id="review-r012"></a>REVIEW-R012 Due items in the tally
 
@@ -222,9 +211,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D018](../areas/REVIEW.md#review-d018) Due items and the gate
 - **Terms:** `due`, `spottor`
-- **Implemented in:** `src/diag/render.rs::<Tally>::of`, `src/diag/render.rs::<Tally>::summary`
-- **Enforced in:** test: `tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due`
-- **Code mode:** autonomous
+- **Implemented in:** `src/diag/render.rs::<Tally>::of` (autonomous), `src/diag/render.rs::<Tally>::summary` (autonomous)
+- **Enforced in:** test: `tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due` (autonomous)
 
 ### <a id="review-r013"></a>REVIEW-R013 A review records the revisions
 
@@ -238,9 +226,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Where a link is held; [REVIEW-D012](../areas/REVIEW.md#review-d012) One review command
 - **Terms:** `author`, `cite`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/change.rs::review`, `src/review/change.rs::repin`, `src/cli/commands/review.rs::run`
-- **Enforced in:** test: `tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note`, test: `tests/review.rs::review_only_one_link_leaves_the_others_due`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/change.rs::review` (autonomous), `src/review/change.rs::repin` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
+- **Enforced in:** test: `tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note` (autonomous), test: `tests/review.rs::review_only_one_link_leaves_the_others_due` (autonomous)
 
 ### <a id="review-r014"></a>REVIEW-R014 A rephrase is marked
 
@@ -254,9 +241,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D011](../areas/REVIEW.md#review-d011) A rephrase brings citations back
 - **Terms:** `citation`, `cite`, `due`, `spottor`
-- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased`, `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase`, `src/review/due.rs::current`, `src/cli/commands/amend.rs::mark_rephrase`
-- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation`, test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now`, test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase`, test: `tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased`
-- **Code mode:** autonomous
+- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased` (autonomous), `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase` (autonomous), `src/review/due.rs::current` (autonomous), `src/cli/commands/amend.rs::mark_rephrase` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation` (autonomous), test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now` (autonomous), test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase` (autonomous), test: `tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased` (autonomous)
 
 ### <a id="review-r015"></a>REVIEW-R015 A default review point
 
@@ -270,9 +256,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D013](../areas/REVIEW.md#review-d013) Review points come from the author or the configuration
 - **Terms:** `author`, `confidence`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/config.rs::<ReviewSection>::default_point`, `src/review/config.rs::<ReviewSection>::wait`, `src/review/change.rs::set_grades`
-- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one`, test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on`, test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait`, test: `tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/config.rs::<ReviewSection>::default_point` (autonomous), `src/review/config.rs::<ReviewSection>::wait` (autonomous), `src/review/change.rs::set_grades` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (autonomous), test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on` (autonomous), test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait` (autonomous), test: `tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (autonomous)
 
 ### <a id="review-r016"></a>REVIEW-R016 A deferred area defers its items
 
@@ -286,9 +271,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D014](../areas/REVIEW.md#review-d014) What can be deferred
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::deferred`, `src/review/deferral.rs::area_deferred`
-- **Enforced in:** test: `tests/review.rs::a_deferred_area_defers_each_of_its_items`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/deferral.rs::deferred` (autonomous), `src/review/deferral.rs::area_deferred` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferred_area_defers_each_of_its_items` (autonomous)
 
 ### <a id="review-r017"></a>REVIEW-R017 A snooze is recorded
 
@@ -302,9 +286,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D014](../areas/REVIEW.md#review-d014) What can be deferred
 - **Terms:** `author`, `defer`, `deferral`, `due`, `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::defer`, `src/cli/commands/defer.rs::run`
-- **Enforced in:** test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/change.rs::defer` (autonomous), `src/cli/commands/defer.rs::run` (autonomous)
+- **Enforced in:** test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (autonomous)
 
 ### <a id="review-r018"></a>REVIEW-R018 A review joins the context
 
@@ -318,9 +301,8 @@ Grounds are weak when a grade that the item rests on is below the level that the
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D019](../areas/REVIEW.md#review-d019) A person's review is recorded in the context
 - **Terms:** `context`, `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::review_item`, `src/cli/commands/review.rs::run`
-- **Enforced in:** test: `tests/context.rs::a_persons_review_joins_the_context`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/change.rs::review_item` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
+- **Enforced in:** test: `tests/context.rs::a_persons_review_joins_the_context` (autonomous)
 
 **Overview.**
 
@@ -338,9 +320,8 @@ The entry holds the person, the date, the outcome (agreed or changed) and a note
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D020](../areas/REVIEW.md#review-d020) The agent records the reviews a person gives
 - **Terms:** `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::review_by`
-- **Enforced in:** test: `tests/context.rs::an_agent_records_a_review_only_for_the_person_it_acts_for`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/change.rs::review_by` (autonomous)
+- **Enforced in:** test: `tests/context.rs::an_agent_records_a_review_only_for_the_person_it_acts_for` (autonomous)
 
 ### <a id="review-r020"></a>REVIEW-R020 When a human last saw it
 
@@ -354,9 +335,8 @@ The entry holds the person, the date, the outcome (agreed or changed) and a note
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
 - **Terms:** `spottor`
-- **Implemented in:** `src/review/context.rs::seen`, `src/view/pages.rs::<Page<'a>>::core_facts`, `src/view/show.rs::<Shown>::to_text`
-- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since`, test: `tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen`, test: `src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/context.rs::seen` (autonomous), `src/view/pages.rs::<Page<'a>>::core_facts` (autonomous), `src/view/show.rs::<Shown>::to_text` (autonomous)
+- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous), test: `src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous)
 
 **Overview.**
 
@@ -374,9 +354,8 @@ Never, when no human has.
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
 - **Terms:** `spottor`
-- **Implemented in:** `src/review/context.rs::seen`
-- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since`, test: `src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/context.rs::seen` (autonomous)
+- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked` (autonomous)
 
 ### <a id="review-r022"></a>REVIEW-R022 A due context
 
@@ -384,15 +363,14 @@ Never, when no human has.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
 - **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `spottor`
-- **Implemented in:** `src/review/context.rs::due_reasons`, `src/review/context.rs::context_due`, `src/model/context.rs::code_pin`
-- **Enforced in:** test: `tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes`
-- **Code mode:** autonomous
+- **Implemented in:** `src/review/context.rs::due_reasons` (autonomous), `src/review/context.rs::context_due` (autonomous), `src/model/context.rs::code_pin` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes` (autonomous)
 
 ### <a id="review-r023"></a>REVIEW-R023 What a context explains
 
@@ -400,15 +378,14 @@ Never, when no human has.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at options:human_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs::write_context`, `src/model/context.rs::as_of_now`
-- **Enforced in:** test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now`, test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act`
-- **Code mode:** autonomous
+- **Implemented in:** `src/cli/commands/context.rs::write_context` (autonomous), `src/model/context.rs::as_of_now` (autonomous)
+- **Enforced in:** test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (autonomous), test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous)
 
 **Overview.**
 

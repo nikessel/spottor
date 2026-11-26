@@ -116,34 +116,22 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/write/mod.rs::record",
-        "hash": "f084fa4d4c69f9760a0a67b558ce7e9a0ae321d1"
-      },
-      {
-        "selector": "src/auto/ceiling.rs::<Limits>::is_above",
-        "hash": "72e52014e041c111dc8f9e034e1d25bc672d5263"
-      },
-      {
-        "selector": "src/model/history.rs::<Mode>::is_above",
-        "hash": "078be4d6c182dd1280859be763973bba66a34846"
-      }
+      "src/write/mod.rs::record",
+      "src/auto/ceiling.rs::<Limits>::is_above",
+      "src/model/history.rs::<Mode>::is_above"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written",
-        "hash": "f8688d7a1cf5883d96f2d43f143483f340e6f3c2"
+        "selector": "tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous",
-        "hash": "92b56b7b166e5222d33f284935ff01265778fa8f"
+        "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_write_above_its_ceiling_is_refused",
-        "hash": "cfaeb34c4b45a6671aac3d5f6020cc535cdf2fd9"
+        "selector": "tests/transaction.rs::a_write_above_its_ceiling_is_refused"
       }
     ]
   },
@@ -161,6 +149,5 @@
       "mode": "fbf90a8b4ad7",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

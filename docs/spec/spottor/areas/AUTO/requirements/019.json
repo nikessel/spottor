@@ -100,24 +100,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/auto/mod.rs::<TxState>::checked",
-        "hash": "39ee2770e52a4f7addf8f4d1fd5d9c502c134eb8"
-      },
-      {
-        "selector": "src/auto/activity.rs::since_checkin",
-        "hash": "066fd5c17c0a389bca7f56d0d10b392de865350e"
-      },
-      {
-        "selector": "src/auto/config.rs::ActivitySection",
-        "hash": "951cd4bcb2d519d6d0b54b0a454400a0d37394df"
-      }
+      "src/auto/mod.rs::<TxState>::checked",
+      "src/auto/activity.rs::since_checkin",
+      "src/auto/config.rs::ActivitySection"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend",
-        "hash": "4237aa776386841a8e591265fa5836071735ac82"
+        "selector": "tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend"
       }
     ]
   },
@@ -132,6 +122,5 @@
       "check-in": "cd6e75d8716c",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

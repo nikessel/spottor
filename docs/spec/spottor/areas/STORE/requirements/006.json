@@ -85,25 +85,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/fmt.rs::run",
-        "hash": "d6eb5d7456be9ea6382b323cb7b088f36165093c"
-      },
-      {
-        "selector": "src/store/canonical.rs::to_canonical",
-        "hash": "fe5c1080af4e87510bca0a976515eadce212b461"
-      }
+      "src/cli/commands/fmt.rs::run",
+      "src/store/canonical.rs::to_canonical"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it",
-        "hash": "601d462a7a679de546a3091ea0229927643382a6"
+        "selector": "tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it"
       },
       {
         "class": "test",
-        "selector": "tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline",
-        "hash": "0a022b473d3afcaac7da4197a407a922b526ff39"
+        "selector": "tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline"
       }
     ]
   },
@@ -119,6 +111,5 @@
       "spec file": "fc2de8caafd1",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

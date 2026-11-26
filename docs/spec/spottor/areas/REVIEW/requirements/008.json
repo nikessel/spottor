@@ -116,46 +116,25 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/deferral.rs::held_back",
-        "hash": "590150ab97f15bbc36ffc8306d11e5a246c937a1"
-      },
-      {
-        "selector": "src/review/deferral.rs::deferred",
-        "hash": "42a253b1914d3b90b1ca4453181b8ddc2d3f48ca"
-      },
-      {
-        "selector": "src/diag/registry.rs::<Registry>::run",
-        "hash": "083ec809614745098b6219dc78b2839c9b04f737"
-      },
-      {
-        "selector": "src/diag/mod.rs::<Diagnostic>::about",
-        "hash": "99e693bdb76923c1dff71d796186ceaedc51af3c"
-      },
-      {
-        "selector": "src/auto/checks.rs::above_ceiling",
-        "hash": "ca99ddb54e9f1ff630484ff67ff9cc05fb0aba43"
-      },
-      {
-        "selector": "src/lang/check.rs::term_records",
-        "hash": "4c78eeee841e8888b6dd023c19d9e4b8a0a972ed"
-      }
+      "src/review/deferral.rs::held_back",
+      "src/review/deferral.rs::deferred",
+      "src/diag/registry.rs::<Registry>::run",
+      "src/diag/mod.rs::<Diagnostic>::about",
+      "src/auto/checks.rs::above_ceiling",
+      "src/lang/check.rs::term_records"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other",
-        "hash": "4ac806b4f71e0843282744d7da781cade52b6273"
+        "selector": "tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other"
       },
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due",
-        "hash": "3d0bb8c61b26b22aff5fd93f8797fa7eee95b3aa"
+        "selector": "tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due"
       },
       {
         "class": "test",
-        "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed",
-        "hash": "4c5bb5ecc09a7158cc21b173a62954f4e078379f"
+        "selector": "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed"
       }
     ]
   },
@@ -169,6 +148,5 @@
       "defer": "7533b6f3e388",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

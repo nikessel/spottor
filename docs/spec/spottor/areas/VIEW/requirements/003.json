@@ -163,39 +163,26 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/view/step.rs::in_step",
-        "hash": "5deb0b7fe5d1e28b81356aae82f686755073d083"
-      },
-      {
-        "selector": "src/cli/commands/check.rs::run",
-        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
-      },
-      {
-        "selector": "src/write/mod.rs::<Transaction<'a,Changed>>::check",
-        "hash": "1f717443f8cd7bdcc2653cf418141961239ecee3"
-      }
+      "src/view/step.rs::in_step",
+      "src/cli/commands/check.rs::run",
+      "src/write/mod.rs::<Transaction<'a,Changed>>::check"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/view.rs::a_committed_view_that_differs_is_an_error",
-        "hash": "2284f25e42ace13cd3bdd408fe057c55659d3f29"
+        "selector": "tests/view.rs::a_committed_view_that_differs_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors",
-        "hash": "65fe0279a8535ae8d60c45249375c59456f2f3cd"
+        "selector": "tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors"
       },
       {
         "class": "test",
-        "selector": "tests/view.rs::a_write_keeps_the_views_in_step",
-        "hash": "5335b1b915fccd50f0eca891d9695876426087f4"
+        "selector": "tests/view.rs::a_write_keeps_the_views_in_step"
       },
       {
         "class": "test",
-        "selector": "tests/view.rs::views_in_step_are_no_error",
-        "hash": "fb8491dbdc154105326396097ecb34b1b0cb11f1"
+        "selector": "tests/view.rs::views_in_step_are_no_error"
       }
     ]
   },
@@ -210,6 +197,5 @@
       "spottor": "582a21b00904",
       "view": "b7ff42c75f24"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

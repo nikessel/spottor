@@ -98,39 +98,26 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/review/config.rs::<ReviewSection>::default_point",
-        "hash": "8aabfc03679d16ccbe2c4923886d797fa8d66f4b"
-      },
-      {
-        "selector": "src/review/config.rs::<ReviewSection>::wait",
-        "hash": "9861bfd85a007c3465cdd0ca34bdaba5ef257f7a"
-      },
-      {
-        "selector": "src/review/change.rs::set_grades",
-        "hash": "8412af4f9567b0efe5ac01d846b480ce734e024d"
-      }
+      "src/review/config.rs::<ReviewSection>::default_point",
+      "src/review/config.rs::<ReviewSection>::wait",
+      "src/review/change.rs::set_grades"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one",
-        "hash": "a746da97844952cbdd6acec19606c4ccb0d8a806"
+        "selector": "tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one"
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on",
-        "hash": "82fb151c0f212847127c9919538b6e245ecc71cd"
+        "selector": "tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on"
       },
       {
         "class": "test",
-        "selector": "src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait",
-        "hash": "99b899b9eea02c2542b88b393400ca3a68c7f85a"
+        "selector": "src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait"
       },
       {
         "class": "test",
-        "selector": "tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one",
-        "hash": "59632781afe58b615f7b1202275b5e5f0705b44d"
+        "selector": "tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one"
       }
     ]
   },
@@ -147,6 +134,5 @@
       "review": "c2a1ec96b178",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

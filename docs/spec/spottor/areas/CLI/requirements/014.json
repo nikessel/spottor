@@ -77,20 +77,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/git.rs::<Git>::main_branch",
-        "hash": "b7642d3a5d4b57025aef8743561f8ac0f357c44d"
-      },
-      {
-        "selector": "src/cli/commands/init.rs::main_branch",
-        "hash": "17ba140bcd3bd4f27e23351b6fc47c645c4a5904"
-      }
+      "src/cli/git.rs::<Git>::main_branch",
+      "src/cli/commands/init.rs::main_branch"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master",
-        "hash": "57c16f2d752b313f428c9f981d726e35d7fb295c"
+        "selector": "tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master"
       }
     ]
   },
@@ -104,6 +97,5 @@
       "main branch": "c045abee802c",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

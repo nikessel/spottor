@@ -150,16 +150,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/cli/commands/check.rs::run",
-        "hash": "8f6337b86f8b1a7041e598a4424b72e947d320d1"
-      }
+      "src/cli/commands/check.rs::run"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second",
-        "hash": "b8440d32db9dfc8f5101ed2e75f8411993ec9249"
+        "selector": "tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second"
       }
     ]
   },
@@ -173,6 +169,5 @@
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

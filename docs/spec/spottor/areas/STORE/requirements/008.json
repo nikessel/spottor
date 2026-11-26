@@ -118,30 +118,21 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/store/config.rs::<Config>::load",
-        "hash": "678fd8e215dc6ff57e3e613625993ef72444cffb"
-      },
-      {
-        "selector": "src/store/config.rs::merge",
-        "hash": "f09faaa11f4b923e208564cdac6f28b8d68ac274"
-      }
+      "src/store/config.rs::<Config>::load",
+      "src/store/config.rs::merge"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/store/config.rs::tests::nearer_files_override_key_by_key",
-        "hash": "6abafd06c023737b1f18e63aef157f6975d45f1a"
+        "selector": "src/store/config.rs::tests::nearer_files_override_key_by_key"
       },
       {
         "class": "test",
-        "selector": "src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both",
-        "hash": "c1ffe38d54bf928ca2c10030cd0caaf8fe9513a6"
+        "selector": "src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both"
       },
       {
         "class": "test",
-        "selector": "tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec",
-        "hash": "71e4ab17a6f63a03ccfc191c274fb14409520150"
+        "selector": "tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec"
       }
     ]
   },
@@ -154,6 +145,5 @@
     "terms": {
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

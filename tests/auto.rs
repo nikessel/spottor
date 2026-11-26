@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use jiff::{SignedDuration, Timestamp};
 use spottor::auto::activity::{self, active_time};
 use spottor::auto::ceiling::{CeilingSource, limits};
-use spottor::auto::code_mode::record_code_mode;
+use spottor::auto::code_mode::{Recorded, hold_to_ceilings, record_code};
 use spottor::auto::config::Timeout;
 use spottor::auto::stats::{costs, on_behalf};
 use spottor::diag::{Code, Registry};
@@ -17,7 +17,7 @@ use spottor::model::activity::{ActivityLog, EndCause, Period, PeriodState};
 use spottor::model::grade::Grade;
 use spottor::model::history::{Author, Mode, Order, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
-use spottor::model::kinds::{OnBehalf, Risk};
+use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
 use spottor::model::lifecycle::{Lifecycle, RetireCause};
 use spottor::model::link::ParentId;
 use spottor::model::setup::Overrides;
@@ -299,32 +299,71 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     f.spec.file.risk_binding = BTreeMap::from([(Risk::High, Rung::Recommend)]);
     f.spec.requirements.get_mut(&req()).unwrap().risk = Risk::High;
     f.save();
-    let (config, registry) = open(&f);
     let w = person(None);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
-    tx.apply(&w, |spec| {
-        let mode = record_code_mode(spec, &req(), Some(Mode::Recommend(Order::AgentFirst)), &w)?;
-        assert_eq!(mode, Mode::Recommend(Order::AgentFirst));
-        Ok(vec![Touch::Item(
-            ItemId::Requirement(req()),
-            WriteAct::Linked,
-        )])
-    })
-    .unwrap()
-    .check(today())
-    .unwrap()
-    .commit()
-    .unwrap();
+    let sel = |s: &str| Selector(s.into());
+    let hash = ContentHash::parse("0123456789ab").unwrap();
+    let name = |spec: &mut Spec, s: &str| {
+        let r = spec.requirements.get_mut(&req()).unwrap();
+        r.anchors.implementation.push(sel(s));
+    };
+    name(&mut f.spec, "src/a.rs");
+    let declared = Mode::Recommend(Order::AgentFirst);
+    let r = record_code(
+        &mut f.spec,
+        &req(),
+        &sel("src/a.rs"),
+        hash.clone(),
+        Some(&declared),
+        &w,
+    );
+    assert_eq!(r, Recorded::New(declared));
+    hold_to_ceilings(&f.spec, [&sel("src/a.rs")]).unwrap();
+    // The record is kept in `code.json`.
+    f.save();
     assert_eq!(
-        f.loaded().spec.requirements[&req()].code_mode,
+        f.loaded().spec.code[&sel("src/a.rs")].mode,
         Mode::Recommend(Order::AgentFirst)
     );
     let mut spec = f.loaded().spec;
-    let err = record_code_mode(&mut spec, &req(), Some(Mode::Autonomous), &w).unwrap_err();
-    assert!(err.to_string().contains("above its ceiling"), "{err}");
-    // No mode declared: the setup's default.
-    let mode = record_code_mode(&mut spec, &req(), None, &w).unwrap();
-    assert_eq!(mode, spec.file.autonomy.default);
+    // Linking again without a mode keeps the record's; declaring one changes it.
+    let r = record_code(&mut spec, &req(), &sel("src/a.rs"), hash.clone(), None, &w);
+    assert_eq!(r, Recorded::Kept(Mode::Recommend(Order::AgentFirst)));
+    let r = record_code(
+        &mut spec,
+        &req(),
+        &sel("src/a.rs"),
+        hash.clone(),
+        Some(&Mode::Autonomous),
+        &w,
+    );
+    assert!(matches!(r, Recorded::Changed { .. }), "{r:?}");
+    let err = hold_to_ceilings(&spec, [&sel("src/a.rs")]).unwrap_err();
+    assert!(err.to_string().contains("above the ceiling"), "{err}");
+    // New code with no mode declared: the setup's default.
+    name(&mut spec, "src/b.rs");
+    let r = record_code(&mut spec, &req(), &sel("src/b.rs"), hash, None, &w);
+    assert_eq!(r, Recorded::New(spec.file.autonomy.default.clone()));
+}
+
+#[test]
+fn the_totals_of_modes_count_the_code_of_each_mode() {
+    let mut f = fixture();
+    for (s, mode) in [
+        ("src/a.rs", Mode::Autonomous),
+        ("src/b.rs", Mode::Autonomous),
+        ("tests/a.rs::t", Mode::FactsOnly),
+        ("old.rs", Mode::Unknown("written before spottor".into())),
+    ] {
+        let record = CodeRecord {
+            hash: ContentHash::parse("0123456789ab").unwrap(),
+            mode,
+        };
+        f.spec.code.insert(Selector(s.into()), record);
+    }
+    let c = costs(&f.spec);
+    assert_eq!(c.code["autonomous"], 2);
+    assert_eq!(c.code["facts_only"], 1);
+    assert_eq!(c.code["unknown"], 1);
 }
 
 fn period(start: &str, state: PeriodState) -> Period {

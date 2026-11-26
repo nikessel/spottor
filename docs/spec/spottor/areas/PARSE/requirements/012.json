@@ -57,6 +57,21 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL speak to a custom parser in lines of JSON over its standard streams.",
@@ -77,28 +92,15 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/parse/custom.rs::start",
-        "hash": "b266f6ea984586f4f7feb9fc28295bc7c8c3949a"
-      },
-      {
-        "selector": "src/parse/custom.rs::ask",
-        "hash": "ba7cacaefde6f2d97639c0ef259ede8f7d12c081"
-      },
-      {
-        "selector": "src/parse/custom.rs::send",
-        "hash": "345b00c7c20926c5d93763d6c8efea6874595199"
-      },
-      {
-        "selector": "src/parse/custom.rs::receive",
-        "hash": "524ebb54424eacb6da13c40979caa40ca5bbb1c3"
-      }
+      "src/parse/custom.rs::start",
+      "src/parse/custom.rs::ask",
+      "src/parse/custom.rs::send",
+      "src/parse/custom.rs::receive"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json",
-        "hash": "6a2723220cad0beb83199e98cffd214e482fd5e7"
+        "selector": "tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json"
       }
     ]
   },
@@ -112,6 +114,5 @@
       "custom parser": "8bdb64bea5dc",
       "spottor": "582a21b00904"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

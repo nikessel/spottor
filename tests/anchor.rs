@@ -9,7 +9,7 @@ use std::fs;
 
 use spottor::anchor::resolve::split_lines;
 use spottor::anchor::{resolver, selector::Target};
-use spottor::diag::Code;
+use spottor::diag::{Code, Level};
 use spottor::model::history::Mode;
 use spottor::model::kinds::{Enforcer, EnforcerClass};
 use spottor::model::point::{Act, Deferral, Point};
@@ -49,7 +49,7 @@ fn an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol() {
         .anchors
         .implementation
         .iter()
-        .map(|a| a.selector.0.as_str())
+        .map(|a| a.0.as_str())
         .collect();
     assert_eq!(
         sels,
@@ -219,9 +219,11 @@ fn a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place() {
         text(&o)
     );
     assert_eq!(
-        lab.requirement().anchors.implementation[0].selector.0,
+        lab.requirement().anchors.implementation[0].0,
         "src/lib.rs:28-33"
     );
+    assert!(lab.record("src/lib.rs:28-33").is_some());
+    assert!(lab.record("src/lib.rs:26-31").is_none());
     assert_eq!(lab.content_diags(), vec![]);
 }
 
@@ -238,7 +240,7 @@ fn fix_moves_the_anchors_of_one_spec_when_another_does_not_read() {
     assert!(out.contains("moved to src/lib.rs:28-33"), "{out}");
     assert!(out.contains("no anchor fixed in aaa"), "{out}");
     assert_eq!(
-        lab.requirement().anchors.implementation[0].selector.0,
+        lab.requirement().anchors.implementation[0].0,
         "src/lib.rs:28-33"
     );
 }
@@ -556,13 +558,105 @@ fn anchoring_an_implementation_records_the_code_mode() {
     let lab = lab_with_content();
     let o = lab.anchor(&["--impl", "src/util/more.rs", "--code-mode", "facts_only"]);
     assert!(o.status.success(), "{}", text(&o));
-    assert_eq!(lab.requirement().code_mode, Mode::FactsOnly);
+    let mode = |sel: &str| lab.record(sel).expect("record").mode;
+    assert_eq!(mode("src/util/more.rs"), Mode::FactsOnly);
     let o = lab.anchor(&["--code-mode", "unknown:written before spottor"]);
     assert!(o.status.success(), "{}", text(&o));
     assert_eq!(
-        lab.requirement().code_mode,
+        mode("src/util/more.rs"),
         Mode::Unknown("written before spottor".into())
     );
+}
+
+#[test]
+fn code_that_two_requirements_anchor_has_one_record() {
+    let mut lab = lab_with_content();
+    let other = lab.another(2);
+    lab.ok(&["anchor", &lab.req.to_string(), "--impl", "src/util/more.rs"]);
+    lab.ok(&["anchor", &other.to_string(), "--impl", "src/util/more.rs"]);
+    let code: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(lab.fx.spec_dir().join("code.json")).unwrap())
+            .unwrap();
+    assert_eq!(code.as_object().unwrap().len(), 1, "{code}");
+    assert!(code["src/util/more.rs"]["hash"].is_string(), "{code}");
+    // The requirements name the code by its selector alone.
+    assert_eq!(
+        lab.requirement().anchors.implementation[0].0,
+        "src/util/more.rs"
+    );
+    assert_eq!(lab.content_diags(), vec![]);
+}
+
+#[test]
+fn linking_code_that_has_a_record_keeps_its_mode() {
+    let mut lab = lab_with_content();
+    let other = lab.another(2);
+    let o = lab.anchor(&["--impl", "src/util/more.rs", "--code-mode", "facts_only"]);
+    assert!(o.status.success(), "{}", text(&o));
+    // The bug of 2026-11-26: anchoring without a mode overwrote the mode of the code.
+    let o = lab.anchor_of(&other, &["--impl", "src/util/more.rs"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(
+        text(&o).contains("keeps its mode facts_only"),
+        "{}",
+        text(&o)
+    );
+    assert_eq!(
+        lab.record("src/util/more.rs").unwrap().mode,
+        Mode::FactsOnly
+    );
+    // Declared, it changes, for every requirement that names the code.
+    let o = lab.anchor_of(&other, &["--code-mode", "autonomous"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(
+        lab.record("src/util/more.rs").unwrap().mode,
+        Mode::Autonomous
+    );
+}
+
+#[test]
+fn a_record_is_dropped_once_no_requirement_names_it() {
+    let mut lab = lab_with_content();
+    let other = lab.another(2);
+    lab.anchor(&["--impl", "src/util/more.rs"]);
+    lab.anchor_of(&other, &["--impl", "src/util/more.rs"]);
+    lab.ok(&["anchor", &other.to_string(), "--remove", "src/util/more.rs"]);
+    assert!(lab.record("src/util/more.rs").is_some());
+    let out = lab.ok(&[
+        "anchor",
+        &lab.req.to_string(),
+        "--remove",
+        "src/util/more.rs",
+    ]);
+    assert!(
+        out.contains("dropped the record of src/util/more.rs"),
+        "{out}"
+    );
+    assert!(lab.record("src/util/more.rs").is_none());
+}
+
+#[test]
+fn code_with_no_record_is_an_error() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/util/more.rs"]);
+    lab.fx.write_raw("code.json", "{}\n");
+    let found = lab.with(&[Code::CodeRecordMissing]);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].message.contains("src/util/more.rs"), "{found:?}");
+    assert_eq!(Code::CodeRecordMissing.default_level(), Level::Deny);
+}
+
+#[test]
+fn a_record_no_requirement_names_is_an_error() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/util/more.rs"]);
+    let path = lab.fx.spec_dir().join("code.json");
+    let text = fs::read_to_string(&path).unwrap();
+    fs::write(&path, text.replace("src/util/more.rs", "src/util/mod.rs")).unwrap();
+    let found = lab.with(&[Code::CodeRecordOrphan]);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].message.contains("src/util/mod.rs"), "{found:?}");
+    assert_eq!(Code::CodeRecordOrphan.default_level(), Level::Deny);
 }
 
 /// Replace `from` with `to` in every spec file that holds it.

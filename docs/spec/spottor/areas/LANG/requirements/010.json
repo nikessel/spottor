@@ -85,20 +85,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lang/lexicon.rs::Lexicon::elsewhere",
-        "hash": "0e328983ecf85da7f55ba45cd235704335d3f3e6"
-      },
-      {
-        "selector": "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",
-        "hash": "2d09f526472d812fe344c56ae2409b274810fccb"
-      }
+      "src/lang/lexicon.rs::Lexicon::elsewhere",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/lang.rs::a_term_only_another_area_defines_is_an_error",
-        "hash": "08a230ed598b035536f4f130e78e2146c9c34d0f"
+        "selector": "tests/lang.rs::a_term_only_another_area_defines_is_an_error"
       }
     ]
   },
@@ -112,6 +105,5 @@
       "spottor": "582a21b00904",
       "term": "0c8d54d63571"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }
