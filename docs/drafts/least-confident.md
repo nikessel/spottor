@@ -157,13 +157,13 @@ rewording of the spec:
 - **Directory-anchor drift keeps only tree ids** (ANCHOR-R012): git may collect the objects, and
   the diff is then lost.
 - **The Rust normal form** (PARSE-R004) misses rustfmt's removal of nested parentheses and the
-  merging of derives, so such an edit drifts an anchor; a new form re-hashes every Rust anchor.
+  merging of derives, so such an edit drifts an anchor; a new form (after `rust-1`) changes the
+  stored hash only of symbols whose text holds a pattern it rewrites.
 - **A requirement not yet built holds the mode `unknown: not built yet`**, a value with a meaning
   of its own; removing its last implementation anchor keeps the old mode.
 - **Small load checks no requirement asks for**: an option key is free text, and a decision's
-  chosen key may equal a rejected one; a report's hash is not checked against its file; an empty
-  unknown mode, term names and reason keys load unchecked; a period may be renewed before it
-  starts.
+  chosen key may equal a rejected one; an empty unknown mode, term names and reason keys load
+  unchecked; a period may be renewed before it starts.
 
 **Spec rewordings**
 
