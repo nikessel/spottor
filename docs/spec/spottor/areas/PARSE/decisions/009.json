@@ -1,0 +1,141 @@
+{
+  "title": "Where a lint must be denied to count as an enforcer",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "When a lint counts as an enforcer of a requirement. A lint stops a build only when set to deny or forbid, and Rust lets that level be set in several places; this decides which of them spottor reads.",
+    "overview": "An analysis enforcer names a lint, such as `analysis:lint:clippy::unwrap_used`. At `deny` or `forbid` a broken lint fails the build; at `warn` it prints and the build passes, so it keeps nothing true.\n\nThe level can be set in the **manifest** (`Cargo.toml`), under `[lints]` or `[workspace.lints]`; in the source, with `#![deny(..)]` at a crate root; or for a whole group, such as `clippy::pedantic`. spottor reads files only and builds nothing (PARSE-D004).\n\nIt touches what a test enforcer must be (PARSE-D008) and whether a reader can tell built from planned (NEED-007).",
+    "detail": "**Scenario.** A requirement says no code may panic on a missing value, and is enforced by `clippy::unwrap_used`. Three packages set it in three ways:\n- `Cargo.toml` has `[lints.clippy] unwrap_used = \"deny\"`;\n- `src/lib.rs` starts with `#![deny(clippy::unwrap_used)]`;\n- `Cargo.toml` denies `clippy::restriction`, the group that holds it.\n\n**Hard cases.**\n- Any of these can be lowered for one item with `#[allow(..)]`, wherever the level was set; only `forbid` cannot be.\n- A package can have several crate roots: a library, binaries, tests, examples.\n- Which lints a group holds is known to clippy, and changes between Rust releases.\n- A command line or a CI script can pass `-D` flags that no file shows.\n\n**Comparable tools.** toulmin 0.6.0 checked that a lint enforcer was denied in the manifest.",
+    "record": "The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-05, together with what a test enforcer must be, triaged auto: a proposal that follows from rulings already made, written unless its title read wrong. Its options weighed the test half only. On 2026-11-26, writing its context showed that PARSE-D006 answered two questions; it was split, this is the second, and the options other than the manifest were written then.",
+    "refs": [
+      {
+        "item": "PARSE-D004",
+        "revision": "15b69c347f3c"
+      },
+      {
+        "item": "PARSE-D008",
+        "revision": "2a6f2d15cee1"
+      },
+      {
+        "item": "PARSE-R008",
+        "revision": "1df10bb0d908"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203"
+      }
+    ],
+    "as_of": {
+      "revision": "fd3c1907a159"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "Where must a lint be denied for it to count as a lint enforcer?",
+  "options": {
+    "groups": {
+      "summary": "As in the first option, and a lint counts when a group that holds it, such as `clippy::restriction`, is denied in the manifest.",
+      "gain": "A package that denies a whole group gets every lint in it as a possible enforcer, without naming each one.",
+      "cost": "Which lints a group holds is known to clippy, not written in any file of the repository, and changes between Rust releases.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints.clippy]\nrestriction = { level = \"deny\", priority = -1 }"
+        }
+      ]
+    },
+    "manifest": {
+      "summary": "The lint is set to deny or forbid in the root manifest, under `[lints]` or `[workspace.lints]`.",
+      "gain": "One file to read for the whole package, with no build; a lint that only warns cannot pass as an enforcer.",
+      "cost": "A lint denied only in the source, or only through a group, cannot be an enforcer until the manifest names it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints.clippy]\nunwrap_used = \"deny\"   # analysis:lint:clippy::unwrap_used is an enforcer; \"warn\" is not"
+        }
+      ]
+    },
+    "source": {
+      "summary": "As in the option before, and a lint denied at a crate root in the source, with `#![deny(..)]` or `#![forbid(..)]`, counts too.",
+      "gain": "Packages that set their levels in `lib.rs`, as was common before the manifest's `[lints]`, need no change.",
+      "cost": "Every crate root has to be found and read, and a level set in one root holds for that crate only, so a lint can be denied in the library and not in a binary.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// src/lib.rs\n#![deny(clippy::unwrap_used)]"
+        }
+      ]
+    }
+  },
+  "ruling": "A lint counts as an enforcer when the manifest denies it.",
+  "chosen": {
+    "key": "manifest",
+    "because": "The manifest is one place that holds for every crate of the package, and it can be read with no build."
+  },
+  "rejected": {
+    "groups": "Which lints a group holds is not written in the repository's files.",
+    "source": "A level set in one crate root does not hold for the other crates of the package."
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "3fa7119e2203",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "enforcer": "0634e4bf2df3",
+      "manifest": "449d4cb43608"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26."
+  }
+}

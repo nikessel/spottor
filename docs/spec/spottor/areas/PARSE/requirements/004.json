@@ -5,6 +5,21 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A `cargo fmt` run changes no behaviour, so it should bring no anchor back for review; otherwise reviews of drift become routine and are waved through.",
+    "overview": "A part is hashed over its tokens in a **fixed form**, which undoes what rustfmt adds or removes: trailing commas, the commas between match arms, braces round a single expression after `=>` or `|`, the `;` after a final `return`, `break` or `continue`, the order of `use` and `mod x;` runs, and braces round a single import. The form has a version, `rust-1`, which keys the parse cache.\n\nSome default rewrites of rustfmt are not undone, such as merged derives and nested parentheses, so the statement promises more than the code holds; an open question.",
+    "detail": "```rust\n// one hash\nfn f() -> u8 { loop { return 1 } }\nfn f() -> u8 {\n    loop {\n        return 1;\n    }\n}\n```",
+    "refs": [
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      }
+    ],
+    "as_of": {
+      "revision": "e7e860d06b9e",
+      "code": "8b1661936224"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +90,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

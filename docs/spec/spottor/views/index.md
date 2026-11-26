@@ -36,7 +36,8 @@
 | [LANG-D003](areas/LANG.md#lang-d003) A spec can define a built-in term again | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D004](areas/LANG.md#lang-d004) The subject of a requirement | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D009](areas/LANG.md#lang-d009) English only | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
+| [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
 | [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D012](areas/REVIEW.md#review-d012) One review command | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D013](areas/REVIEW.md#review-d013) Review points come from the author or the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -65,8 +66,9 @@
 | [LANG-D006](areas/LANG.md#lang-d006) One act for each response | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [LANG-D007](areas/LANG.md#lang-d007) Length, modal words and vague words | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [LANG-D008](areas/LANG.md#lang-d008) A changed term brings its users back | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [PARSE-D005](areas/PARSE.md#parse-d005) What reads Rust files | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [PARSE-D008](areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
+| [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of PARSE-D006; it split PARSE-D006 on 2026-11-26. |
 | [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [REVIEW-D015](areas/REVIEW.md#review-d015) A deferral that comes back makes the item due | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -171,9 +173,11 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-030](needs.md#need-030) A run cut short never breaks a spec |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-031](needs.md#need-031) Time is measured, not estimated |
 | 2027-01-25 | link to [GROUP-001](needs.md#group-001) The author comes back | [NEED-032](needs.md#need-032) The documented defaults are the tool's defaults |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D005](areas/PARSE.md#parse-d005) What reads Rust files |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D008](areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D010](areas/REVIEW.md#review-d010) The kinds of grounds |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D011](areas/REVIEW.md#review-d011) A rephrase brings citations back |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D012](areas/REVIEW.md#review-d012) One review command |
@@ -205,6 +209,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [AUTO-Q005](areas/AUTO.md#auto-q005) Whose active time is totalled
 - [AUTO-Q006](areas/AUTO.md#auto-q006) How the risk binding and the rest of the setup are changed
 - [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
+- [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
+- [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
 - [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
 
 ## Counts
@@ -217,8 +223,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
-| decision | 0 | 138 | 0 | 5 | 143 |
-| question | 8 | 0 | 0 | 0 | 8 |
+| decision | 0 | 140 | 0 | 7 | 147 |
+| question | 10 | 0 | 0 | 0 | 10 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
@@ -231,7 +237,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)
-- [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 7)
+- [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 9)
 - [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 23, decisions: 22)
 - [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 17, decisions: 10)
 - [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 13, decisions: 8)

@@ -131,13 +131,17 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [PARSE-D001](areas/PARSE.md#parse-d001) A parser for each file type | The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in. | `map` | active |  |
-| [PARSE-D002](areas/PARSE.md#parse-d002) Rust drift is in its tokens | A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift. | `tokens` | active |  |
-| [PARSE-D003](areas/PARSE.md#parse-d003) No formatter run by the tool | The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes. | `none` | active |  |
-| [PARSE-D004](areas/PARSE.md#parse-d004) No logic for test files or features | The tool has no logic of its own for which files hold tests or which features a test needs. | `none` | active |  |
-| [PARSE-D005](areas/PARSE.md#parse-d005) syn reads Rust | The built-in Rust parser reads each file with syn, once for each run, cached by content hash. | `syn` | active | nikessel (high/likely) |
-| [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint | A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies. | `attribute` | active | nikessel (high/likely) |
-| [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs | A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row. | `once` | active | nikessel (medium) |
+| [PARSE-D001](areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language | The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in. | `map` | active |  |
+| [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift | A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift. | `tokens` | active |  |
+| [PARSE-D003](areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes | The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes. | `none` | active |  |
+| [PARSE-D004](areas/PARSE.md#parse-d004) How spottor tells test code from product code | The tool has no logic of its own for which files hold tests or which features a test needs. | `none` | active |  |
+| [PARSE-D005](areas/PARSE.md#parse-d005) What reads Rust files | The built-in Rust parser reads each file with syn, once for each run, cached by content hash. | `syn` | active | nikessel (high/likely) |
+| [PARSE-D006](areas/PARSE.md#parse-d006) What counts as a test and a lint (retired) | A test enforcer is a function with an attribute whose last segment is test, and a lint enforcer is a lint the manifest denies. | `attribute` | retired | nikessel (high/likely) |
+| [PARSE-D007](areas/PARSE.md#parse-d007) How a custom parser runs (retired) | A custom parser runs once for each run, after the user allowed it, and is stopped after it fails on several files in a row. | `once` | retired | nikessel (medium) |
+| [PARSE-D008](areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer | A named Rust part counts as a test enforcer when it is a function with an attribute whose last path segment is test. | `attribute` | active | nikessel (high/likely) |
+| [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer | A lint counts as an enforcer when the manifest denies it. | `manifest` | active | nikessel (high/likely) |
+| [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | A custom parser runs as one process for each run of spottor, kept open for the rest of it. | `once` | active | nikessel (medium) |
+| [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | spottor runs a custom parser named in a repository only after the user has allowed it, and again after its program changes. | `allow` | active | nikessel (medium) |
 
 ## [REVIEW](areas/REVIEW.md) Review
 

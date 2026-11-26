@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A parser that fails or hangs on every file would cost a timeout per file, hours on a large repository, so spottor stops it after a few failures (NEED-025).",
+    "overview": "Three failures in a row stop a parser for the rest of the run: an error answer, a malformed answer, no answer within its timeout (10 s by default, `timeout_ms` in `[parsers]`), or an exit. A success resets the count. A parser that fails to start, or answers the hello with another protocol version, is stopped at once. Its remaining files are reported unreadable, and when it exits, the end of what it wrote on standard error is shown.",
+    "refs": [
+      {
+        "item": "PARSE-D010",
+        "revision": "f21f5cbd50aa"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "3ae2637a2478"
+      }
+    ],
+    "as_of": {
+      "revision": "c928143a736a",
+      "code": "150bd9558db5"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -65,6 +83,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a custom parser fails on several files in a row, THEN spottor SHALL stop it for the run.",
@@ -97,8 +154,8 @@
   },
   "cites": {
     "decisions": {
-      "PARSE-D007": {
-        "revision": "1e323d56225d"
+      "PARSE-D010": {
+        "revision": "f21f5cbd50aa"
       }
     },
     "terms": {

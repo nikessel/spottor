@@ -1,12 +1,37 @@
 {
-  "title": "Rust drift is in its tokens",
+  "title": "What change to a Rust part counts as drift",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Ruled by nikessel on 2026-11-25, with the spike of the parser protocol. Draft SG-RUST-03."
+    "summary": "When a change to an anchored Rust part, such as a function, counts as **drift**: a change since its last review, which brings the anchor back for someone to look at. Too wide, and every formatter run brings reviews nobody needs; too narrow, and a change in behaviour passes unseen.",
+    "overview": "An **anchor** ties a requirement to content and records a hash of that content when someone reviews it. F28 ruled that spottor hashes with git's algorithms: a directory by its tree, a file by its blob, and a part of a file as a blob of the part's content. A drifted anchor stays drifted until someone records the new hash (`spottor anchor ID --review`).\n\nThe question is what the content of a Rust part is: its bytes as written, or its **tokens** (the words and symbols the compiler reads) in one fixed layout, with some of them left out.\n\nIt touches:\n- whether the spec and the code stay in step without noise (NEED-012);\n- files of other types, which drift on their bytes unless a parser reads them (PARSE-D003), and the tokens a custom parser sends (PARSE-D010);\n- rustfmt, Rust's standard formatter, which many projects run on every save.",
+    "detail": "**Scenario.** `Lock::acquire` is anchored. In one week:\n1. `cargo fmt` breaks a long match arm onto several lines, wraps it in braces and adds a trailing comma;\n2. someone rewords a `//` comment, and the doc comment above the function;\n3. someone adds `#[allow(clippy::too_many_lines)]`;\n4. someone changes `tries - 1` to `tries`.\n\nHashed as bytes, all four drift. Hashed as tokens without comments, doc comments and lint attributes, the second and third do not; the first does not only if what rustfmt adds is left out too.\n\n**What rustfmt adds.** rustfmt adds and removes tokens, not only spaces, when it breaks a line: a trailing comma, a `;` after a final `return`, braces round a match arm. A hash of tokens alone still drifts on a plain `cargo fmt` run. Leaving rustfmt's changes out means spottor imitates each rewrite rustfmt makes, and keeps up with new ones.\n\n**Doc comments.** A doc comment often says what a function promises its callers, close to what a requirement says. A changed promise over unchanged code is a reason to look; a fixed typo is not.\n\n**Attributes.** `#[allow]`, `#[deny]` and the like change what the compiler reports, not how the code behaves. Other attributes, such as `#[cfg(test)]`, change what is compiled, and count under every option.\n\n**Comparable tools.** toulmin 0.6.0 hashed a symbol's tokens, leaving out whitespace, comments, doc comments and lint attributes. Git compares bytes, and ignores layout only when asked (`git diff -w`).",
+    "record": "F28 (nikessel, 2026-11-23, refined 2026-11-24) ruled that anchors use git's hashes, and that a part of a file is hashed with git's blob algorithm over its content. Read literally, a `rustfmt` run, a reworded comment or a moved blank line then makes every anchor in a file drift.\n\nThe spec the agent drafted on 2026-11-25 (EV-006) put the question as draft SG-RUST-03, with three options: any change to the bytes; a change to the tokens, as 0.6.0 did; or the tokens with doc comments counting. On the same day the spike of the parser protocol (draft SG-RUST-06) found that 0.6.0's walk over tokens drifts on a plain `cargo fmt` run, because rustfmt adds tokens when it breaks a line.",
+    "refs": [
+      {
+        "item": "NEED-012",
+        "revision": "6537d467ba39"
+      },
+      {
+        "item": "PARSE-D003",
+        "revision": "030cff6049bd"
+      },
+      {
+        "item": "PARSE-D010",
+        "revision": "f21f5cbd50aa"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "0.6.0's token walk drifts on a plain `cargo fmt` run, since rustfmt adds tokens when it breaks a line (trailing commas, `;`, braces round a match arm)."
+      }
+    ],
+    "as_of": {
+      "revision": "6c46d0a4ab01"
+    }
   },
   "review": {
     "notes": [
@@ -59,23 +84,99 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What change to an anchored Rust part counts as drift?",
   "options": {
     "bytes": {
-      "summary": "Any change to the bytes."
+      "summary": "Any change to the part's bytes, as F28 reads literally.",
+      "gain": "The simplest rule: the hash is git's blob of the bytes as written, nothing is imitated, and no change at all goes unseen.",
+      "cost": "A formatter run, a reworded comment or a moved blank line drifts every anchor in the file, so reviews of drift become routine and are waved through.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(bytes of src/store/lock.rs, lines 13-25)"
+        }
+      ]
+    },
+    "docs": {
+      "summary": "Tokens as in the option before, except that a change to a doc comment drifts.",
+      "gain": "A doc comment often states what the code promises, which is what a requirement is about, so a changed promise comes back for review.",
+      "cost": "Every typo fixed in documentation drifts, and a doc comment on a type drifts every anchor that covers the type.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "/// Returns the lock, or an error after `tries` attempts.   // counts for drift"
+        }
+      ]
     },
     "tokens": {
-      "summary": "The tokens, without what rustfmt changes."
+      "summary": "A change to the part's tokens, leaving out comments, doc comments, lint attributes and what rustfmt adds or removes.",
+      "gain": "Drift means the code behaves differently; formatter runs and comment edits stay quiet; the fixed text is still hashed as a git blob, so F28 holds.",
+      "cost": "spottor imitates each rewrite rustfmt makes, and one it misses drifts; a reworded doc comment that changes a promise passes unseen.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(fixed_text(tokens - comments - docs - lint attributes - rustfmt's additions))"
+        },
+        {
+          "level": "detail",
+          "lang": "rust",
+          "text": "// these two give one hash\nmatch x { Some(v) => { v } None => 0, }\nmatch x {\n    Some(v) => v,   // rustfmt's layout\n    None => 0,\n}"
+        }
+      ]
     }
   },
   "ruling": "A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift.",
   "chosen": {
     "key": "tokens",
-    "because": "Drift then means that the code does something else."
+    "because": "Drift then means that the code does something else. The agent put this option first, since 0.6.0 hashed tokens too."
   },
   "rejected": {
-    "bytes": "A formatter run would then drift every anchor."
+    "bytes": "A formatter run would then drift every anchor.",
+    "docs": "A comment above a function states what it should do, not what it does; drift is kept to a change in what the code does."
   },
   "lock_in": "costly",
   "grounds": {

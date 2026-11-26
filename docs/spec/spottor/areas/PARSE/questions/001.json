@@ -1,0 +1,89 @@
+{
+  "title": "What a test enforcer is in a language read by a custom parser",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "In Rust, a test enforcer that names a part has to be a function marked as a test. For a language read by a custom parser, no rule says what a test is, and spottor refuses every named part, so a Python test can be anchored only by file or by lines.",
+    "overview": "An **enforcer** keeps a requirement true: construction, analysis (a lint), test or inspection. It is anchored through a **selector**: a whole file (`tests/test_move.py`), a range of lines (`tests/test_move.py:4-5`) or a named part (`tests/test_move.py::test_move`).\n\nFor Rust, a named part is a test if it is a function with an attribute whose last segment is `test` (PARSE-R007). A **custom parser**, a program the user allows, answers each part with a `test` flag, which protocol version 1 carries. spottor does not read it: every part from a custom parser has the kind \"other\", the check wants a function, so `anchor` refuses every named part as a test enforcer. Files and ranges are taken unchecked, in every language.\n\n**Suggested:** flag. The user already trusts the parser to say where parts are and which tokens count; whether a part is a test is one more fact of the same kind, and the protocol carries it already.\n\n**Why you:** it sets what \"enforced by a test\" means outside Rust, which a reader trusts (NEED-007), and makes the flag part of the promise to parser authors.",
+    "detail": "**Scenario.** A Python project's parser answers `test_move` with `\"test\": true` and `helper` with `\"test\": false`. The author runs:\n\n```text\nspottor anchor MOVE-R001 --enforcer test:tests/test_move.py::test_move\nspottor anchor MOVE-R001 --enforcer test:tests/test_move.py::helper\nspottor anchor MOVE-R001 --enforcer test:tests/test_move.py:4-5    # the lines of helper\n```\n\nspottor refuses the first two, saying that a test is a function with an attribute whose last segment is `test`, which means nothing in Python. It takes the third unchecked.\n\n**Why it matters.** Too loose, and a helper with no assertions counts as a test. Too strict, and a real test can be anchored only by file or range, which hold more than the test and drift with nearby edits.\n\n**What a parser knows.** pytest takes a function whose name starts with `test_`; JUnit marks one with `@Test`; Go takes `func TestX(t *testing.T)`. A parser written for its language knows this; spottor does not.\n\n**Effort.** Trusting the flag is a small change to the two places that check a test enforcer (`enforcer_kind` in `check`, `check_enforcer` in `anchor`), with tests. Checking ranges too would be more work under any option.",
+    "record": "The fidelity review after the build (2026-11-25, finding 18) noted that with a custom parser, test enforcers are never checked, and that a range is accepted unchecked. The review pass on 2026-11-26 found it holds differently: the flag and ranges go unchecked, but a named part is refused. It left the ruling to nikessel as RV-RULE-05 (`docs/drafts/review/03-rulings-a.md`), and `least-confident.md` lists it. Checked against the code on 2026-11-26: unchanged.",
+    "refs": [
+      {
+        "item": "PARSE-R007",
+        "revision": "a484cd400343"
+      },
+      {
+        "item": "PARSE-D008",
+        "revision": "2a6f2d15cee1"
+      },
+      {
+        "item": "PARSE-R012",
+        "revision": "5ff04a6bce0a"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      }
+    ],
+    "as_of": {
+      "revision": "983dc3008000"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "In a language read by a custom parser, what does spottor accept as a test enforcer?",
+  "options": {
+    "any": {
+      "summary": "No check outside Rust: any named part, range or file from a custom parser's language is taken as a test.",
+      "gain": "Nothing is blocked, a test is anchored by its own name, and there is no rule to explain.",
+      "cost": "The test class means less in a custom language than in Rust, and `helper` passes as a test; the parser's flag goes unused.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor anchor MOVE-R001 --enforcer test:tests/test_move.py::helper   # taken"
+        }
+      ]
+    },
+    "flag": {
+      "summary": "Trust the parser's flag: a named part counts as a test when the parser marks it `\"test\": true`. Files and ranges are taken as they are, as in Rust.",
+      "gain": "Works in every language, and the parser knows its language's ways (pytest's `test_` prefix, JUnit's `@Test`); the flag the protocol carries gets a use.",
+      "cost": "The check is only as good as a program the user wrote: a parser that marks every part as a test passes everything, and the flag becomes a promise.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "Some((PartKind::Function, true)) | Some((PartKind::Other, true)) => a test"
+        }
+      ]
+    },
+    "refuse": {
+      "summary": "Only Rust's parts are checked; a named part from a custom parser is refused as a test enforcer. Files and ranges are taken as they are.",
+      "gain": "spottor claims nothing it cannot back, and nothing has to change in the code.",
+      "cost": "A Python test can be anchored only by file or range, which are coarse and drift with nearby edits; a range round a helper still passes; the refusal speaks of Rust attributes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: tests/test_move.py::test_move is not a test: a test is a function with an attribute whose last segment is `test`"
+        }
+      ]
+    }
+  }
+}

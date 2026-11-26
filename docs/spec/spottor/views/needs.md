@@ -361,7 +361,7 @@ This need finds drift through content; NEED-010 finds it through events and time
 
 Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "report drift", which nikessel found too vague to act on (F15). In batch 7 (2026-11-24) nikessel wanted N13, "a report of change can be trusted", as a need of its own; in batch 8 the same day N13 was merged into this one, on the agent's reason that a false report is this need's problem. F21 and F28 shaped how content is anchored and hashed.
 
-- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) A range that moves is found again; [PARSE-D002](areas/PARSE.md#parse-d002) Rust drift is in its tokens; [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
+- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) A range that moves is found again; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
 
 ### <a id="need-013"></a>NEED-013 Nothing goes unspecified unnoticed
 
@@ -433,7 +433,7 @@ Code comes first. An anchor selects a directory, a file, some lines or a named p
 
 Session 1, question 1 (2026-11-23), nikessel: "In principle an anchor can point to any file, documents included, but the first use is code". F14, widened the same day with the privacy policy example. It became N16 of the needs draft, from toulmin 0.6.0's need 010 (any language through a profile).
 
-- **Refers to:** [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects; [PARSE-D001](areas/PARSE.md#parse-d001) A parser for each file type; [WONT-002](needs.md#wont-002) No network access
+- **Refers to:** [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects; [PARSE-D001](areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [WONT-002](needs.md#wont-002) No network access
 
 ### <a id="need-016"></a>NEED-016 Items are written right the first time
 

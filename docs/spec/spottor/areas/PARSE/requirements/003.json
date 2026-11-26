@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A named part keeps its selector through edits elsewhere in its file, which a range of lines does not, so Rust code is anchored by its path within the file.",
+    "overview": "The path is within the file, not the crate (PARSE-D004). `Type::method` also finds a method in an impl block of `Type`, an inherent impl before a trait impl, and generic arguments may be left out. A path that two parts share is refused as ambiguous, never guessed. Definitions of one path under different `cfg`s are one part, from the first one's first line to the last one's last line, and a test only if each is.",
+    "detail": "```text\nsrc/store/lock.rs::Lock                    a struct\nsrc/store/lock.rs::Lock::path              a field\nsrc/store/lock.rs::<Lock>::acquire         a method of the inherent impl\nsrc/store/lock.rs::<Lock as Drop>::drop    a method of a trait impl\nsrc/store/lock.rs::stale::is_stale         a function in an inline module\nsrc/store/lock.rs::Kind::Shared            an enum variant\n```",
+    "refs": [
+      {
+        "item": "PARSE-D004",
+        "revision": "15b69c347f3c"
+      },
+      {
+        "item": "PARSE-D005",
+        "revision": "86ba75948bdd"
+      }
+    ],
+    "as_of": {
+      "revision": "364e40ec41d3",
+      "code": "9c787f913b30"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -71,6 +90,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,6 +5,28 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A Rust file that does not parse has no parts to compare, so its anchors are reported, never taken as unchanged or as drifted (NEED-020).",
+    "overview": "`check` reports P001 `unreadable-anchor` for each anchor into the file, with the line where syn stopped. The whole file is unreadable, not only the broken part, since syn reads a file whole (PARSE-D005). A file that is not UTF-8 is reported the same way, and so is a file whose custom parser failed on it or was stopped (PARSE-R011).",
+    "refs": [
+      {
+        "item": "PARSE-D005",
+        "revision": "86ba75948bdd"
+      },
+      {
+        "item": "PARSE-R011",
+        "revision": "c928143a736a"
+      },
+      {
+        "item": "NEED-020",
+        "revision": "a60fd6d8a04f"
+      }
+    ],
+    "as_of": {
+      "revision": "1d0b6e3f1780",
+      "code": "bcfddaac7684"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -90,6 +112,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

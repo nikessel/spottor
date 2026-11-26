@@ -5,6 +5,28 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "\"Enforced by a test\" is what a reader trusts, so a named part counts as a test only when the code itself marks it as one (NEED-007).",
+    "overview": "The rule holds for a test enforcer that names a part: it has to be a function whose attribute ends in `test` (`#[test]`, `#[tokio::test]`). `anchor` refuses any other part, and `check` reports P002 `not-a-test` once the attribute goes. A whole file, a directory or a range of lines is taken as it is, unchecked. A part from a custom parser is always refused, whatever its `test` flag says; what a test is outside Rust is an open question.",
+    "refs": [
+      {
+        "item": "PARSE-D008",
+        "revision": "2a6f2d15cee1"
+      },
+      {
+        "item": "PARSE-R012",
+        "revision": "5ff04a6bce0a"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      }
+    ],
+    "as_of": {
+      "revision": "a484cd400343",
+      "code": "17983c6fdc38"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -84,6 +106,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL count a function as a test only when an attribute whose last segment is test marks it.",
@@ -124,8 +185,8 @@
       "PARSE-D004": {
         "revision": "15b69c347f3c"
       },
-      "PARSE-D006": {
-        "revision": "20bdc108c1b3"
+      "PARSE-D008": {
+        "revision": "2a6f2d15cee1"
       }
     },
     "terms": {

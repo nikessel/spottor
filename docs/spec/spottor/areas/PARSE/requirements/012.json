@@ -5,6 +5,25 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Lines of JSON over standard streams let a parser be written in any language with no library from spottor; the format is a public promise to every parser author.",
+    "overview": "Version 1 opens with a handshake, then sends one `read` request per file, each with an id. An answer gives the parts (path, first and last line, a `test` flag, tokens) or an error. A part's hash is the blob id of its tokens, one per line, so the parser decides what counts for drift. An answer with another id, late from a request that timed out, is skipped. A file that is not UTF-8 is never sent.",
+    "detail": "```text\n-> {\"hello\":{\"protocol\":1}}\n<- {\"hello\":{\"protocol\":1}}\n-> {\"read\":{\"id\":1,\"path\":\"tools/a.py\",\"text\":\"def main():\\n    pass\\n\"}}\n<- {\"id\":1,\"parts\":[{\"path\":[\"main\"],\"first_line\":1,\"last_line\":2,\"test\":false,\"tokens\":[\"def\",\"main\",\"(\",\")\",\":\",\"pass\"]}]}\n<- {\"id\":2,\"error\":\"line 3: unexpected indent\"}\n```\n\nThe spike's protocol also had a `lints` request; version 1 leaves it out, so a language read by a custom parser has no lint enforcers. The `test` flag is read but accepts no test enforcer yet (PARSE-R007).",
+    "refs": [
+      {
+        "item": "PARSE-D010",
+        "revision": "f21f5cbd50aa"
+      },
+      {
+        "item": "PARSE-R007",
+        "revision": "a484cd400343"
+      }
+    ],
+    "as_of": {
+      "revision": "5ff04a6bce0a",
+      "code": "73c63b97a6a2"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -93,6 +112,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL speak to a custom parser in lines of JSON over its standard streams.",
@@ -127,8 +185,8 @@
   },
   "cites": {
     "decisions": {
-      "PARSE-D007": {
-        "revision": "1e323d56225d"
+      "PARSE-D010": {
+        "revision": "f21f5cbd50aa"
       }
     },
     "terms": {

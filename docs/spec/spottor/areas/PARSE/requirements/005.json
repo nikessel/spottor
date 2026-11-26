@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Comments explain code without changing what it does, so rewording one brings no anchor back for review.",
+    "overview": "Comments are not tokens, so they never enter the fixed form. Doc comments are left out too, and so are lint attributes (`#[allow]`, `#[warn]`, `#[deny]`, `#[forbid]`, `#[expect]`) and `#[rustfmt::..]` and `#[clippy::..]` attributes. The statement names comments alone; the anchored tests cover lint attributes as well. Every other attribute, such as `#[cfg(test)]`, counts.",
+    "refs": [
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      }
+    ],
+    "as_of": {
+      "revision": "e4281c6aa41f",
+      "code": "10313a2d0405"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +89,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

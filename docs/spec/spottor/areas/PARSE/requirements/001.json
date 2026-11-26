@@ -5,6 +5,21 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Each file type is read by the parser its users chose, so a spec can govern named parts in any language, with Rust read out of the box.",
+    "overview": "The key is the extension after the last dot, as written: `rs` and `RS` are two keys, and a file with no extension, such as a `Makefile`, is read as bytes. `rs` reads with the built-in Rust parser unless the configuration maps it to something else. An entry that is not `\"bytes\"`, `{ builtin = \"rust\" }` or `{ custom = ... }` is an error in the configuration. The parse cache is keyed by the parser, and for a custom parser by its program files, so a changed parser reads each file again.",
+    "detail": "```toml\n[parsers]\nrs  = { builtin = \"rust\" }                                              # the default\npy  = { custom = [\"tools/spottor-python\", \"--fast\"], timeout_ms = 5000 }\ntxt = \"bytes\"                                                           # also the default\n```",
+    "refs": [
+      {
+        "item": "PARSE-D001",
+        "revision": "3aa2a4abf58b"
+      }
+    ],
+    "as_of": {
+      "revision": "73fc17ddb60c",
+      "code": "c9c7b0b06589"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -69,6 +84,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
