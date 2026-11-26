@@ -338,3 +338,40 @@ nikessel gives one.
 - An example configuration lists every option at its default; a test keeps the code's defaults
   and the example in step, and holds that the example lists every option. A need and a
   requirement against drift. This repo's own configuration stays as it is (it sets non-defaults).
+
+## Agreed in round 2 (nikessel, 2026-11-26)
+
+The agent proposed, nikessel agreed (the chat after 0d7c030):
+
+- **Levels** (each adds to the one before; markdown, code blocks allowed; a small item may stop at
+  `summary`; depth is the model's judgment): `summary` (default max 60 words), `overview` (+200),
+  `detail` (+400), `record` (+600). Per-kind defaults; requirements about half. Configuration takes
+  a min and a max per level and kind; this repo sets no minimum.
+- **Shape**: not tied to one level. An option (and a context) may hold several shapes, each placed
+  at the level the model judges: a one-line shape can sit at `summary`, an elaborate one at
+  `detail`. Shapes are code, pseudo code, JSON, TOML or a command; diagrams later.
+- **Last seen by a human**: the latest of a write by a person, a write by an agent at a rung below
+  `autonomous`, and a review entry by a person; never counts as infinitely long ago. Only recorded
+  events count; the viewer keeps no state.
+- **The agent records human reviews** (into the guide): when nikessel gives feedback on an item, in
+  the viewer or in conversation, the agent marks it reviewed by nikessel. If the agent then changes
+  the item, the new version is not reviewed, unless nikessel agrees to the change; then it is.
+- **Viewer defaults by last seen**: within 7 days `summary`, 30 `overview`, 90 `detail`, older or
+  never everything, with decisions blind first. The command-line tool shows what the agent asks
+  for, by level.
+- **Re-review triggers** (proposed; nikessel did not object): the item is rephrased, its anchored
+  code changes, or a referenced item changes. `context.as_of` pins the item's revision when its
+  context was last checked; a due context is a new lint, warning by default; a context write or
+  `spottor context ID --reviewed` clears it.
+- **Quotes**: a ref may carry a quote copied from a report, shown inline; `check` errors when the
+  quote no longer appears in the report.
+- **Context automation**: the autonomy setup gets a `context` entry, its own default and ceiling,
+  default `autonomous`, whatever the kind's own mode.
+- **Example configuration**: `spottor.example.toml` lists every option at its default; a test holds
+  that its values equal the code's defaults and that it lists every option. A need (documented
+  defaults never drift from the tool's) and a requirement for it.
+- **Process**: format first; then one agent pilots the AUTO area; nikessel reads it; adjust the
+  guide; then the other areas.
+
+Next: rewrite part 3 (the spec items) and redo the AUTO-D009 sample in levels, and ask nikessel for
+a yes on that list alone.
