@@ -5,6 +5,28 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "**Drift**, a change to anchored content since its review, is what keeps spec and code in step (NEED-012): each one is reported so a person can judge it.",
+    "overview": "The reviewed hash is the one in the code record (ANCHOR-D010). A changed anchor is C001, a warning, with the diff where git holds the reviewed content (ANCHOR-R012). A range found again elsewhere is reported as moved instead (ANCHOR-R006); content that is gone is C003, an error. Drift is cleared by re-reviewing the anchor, `spottor anchor --review`.",
+    "refs": [
+      {
+        "item": "ANCHOR-D002",
+        "revision": "ace0cda62f70"
+      },
+      {
+        "item": "NEED-012",
+        "revision": "6537d467ba39"
+      },
+      {
+        "item": "ANCHOR-R012",
+        "revision": "4f4a73169954"
+      }
+    ],
+    "as_of": {
+      "revision": "9568d5f35548",
+      "code": "10d4af59f0fc"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -129,6 +151,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

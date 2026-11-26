@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "`check` alone writes nothing tracked (F31), so recording a moved anchor's new place is the job of `check --fix`.",
+    "overview": "The fix rewrites the key of the code record and every live requirement that names the old selector. A retired requirement keeps the old selector, and the old record with it. The fix lists each change it made.",
+    "refs": [
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      }
+    ],
+    "as_of": {
+      "revision": "5e1c8e873595",
+      "code": "45f90014d482"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -183,6 +201,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

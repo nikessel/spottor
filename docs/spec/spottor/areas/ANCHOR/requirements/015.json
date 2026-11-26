@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An active requirement with nothing anchored is not built, and the warning keeps that visible until it is built or its build is deferred.",
+    "overview": "Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts only implementation anchors as built. A **deferral** of the build, held by the requirement or its area until it comes back, holds the warning back. The warning is C008.",
+    "refs": [
+      {
+        "item": "ANCHOR-D005",
+        "revision": "1a6c880259fc"
+      },
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      }
+    ],
+    "as_of": {
+      "revision": "b2e20515c211",
+      "code": "43746aa77f9e"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -116,6 +134,19 @@
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

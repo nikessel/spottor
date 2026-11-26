@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "Any content may be governed (NEED-015), so an anchor can select a directory, a file, a range of lines, or a named part of a file, whatever the file holds.",
+    "overview": "An **anchor** points a requirement at the content it implements or enforces. Only a requirement holds anchors: `spottor anchor` refuses any other kind, so \"an item\" claims more than holds. A file or directory whose name holds `#` or `:` cannot be anchored whole or by lines, since the selector reads those characters as a heading or a range; a named part of such a file works. Both gaps are an open question for nikessel. Selectors also reach lint settings in `Cargo.toml` (`lint:NAME`).",
+    "refs": [
+      {
+        "item": "ANCHOR-D001",
+        "revision": "b9091d38c31a"
+      },
+      {
+        "item": "NEED-015",
+        "revision": "9031084ad30c"
+      }
+    ],
+    "as_of": {
+      "revision": "007477a36e9f",
+      "code": "ee70e8305813"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -157,6 +175,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

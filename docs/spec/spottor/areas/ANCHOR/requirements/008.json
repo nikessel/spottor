@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A file that no item governs in a directory the spec claims would grow unseen (NEED-013), so `check` names it.",
+    "overview": "The directories are `[govern] dirs` in `spottor.toml`, and the exclusions `[govern] exclude`, each with a reason. A file counts as governed when a live requirement anchors it, a part of it, or a directory above it. Files of the spec itself are skipped. A listed directory that holds no file is an error of the configuration (C009). The warning is C006.",
+    "refs": [
+      {
+        "item": "ANCHOR-D006",
+        "revision": "401c33c3acf7"
+      },
+      {
+        "item": "NEED-013",
+        "revision": "4b7d8f8e7f51"
+      }
+    ],
+    "as_of": {
+      "revision": "0281648f52d5",
+      "code": "ddf366d311f3"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -95,6 +113,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

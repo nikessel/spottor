@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An **enforcer** is what keeps a requirement true, in classes from construction to inspection; a weaker class must say why no stronger one serves.",
+    "overview": "**Construction** means the shape of the code leaves no way to write the wrong state. The same error, C005, covers an enforcer anchor of a class the requirement does not list. Nothing reports the other way: a listed class with no anchor, or a class listed twice. When that should be reported is an open question for nikessel.",
+    "refs": [
+      {
+        "item": "ANCHOR-D005",
+        "revision": "1a6c880259fc"
+      }
+    ],
+    "as_of": {
+      "revision": "d7d7a21ff0d4",
+      "code": "21591037747e"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -116,6 +130,19 @@
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

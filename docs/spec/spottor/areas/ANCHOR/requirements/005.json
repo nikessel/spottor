@@ -5,6 +5,20 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "A heading anchor covers the section under the heading, so a change to the section's text drifts it.",
+    "overview": "The section ends at the next heading of the same or a higher level (`##` ends at `##` or `#`), as ANCHOR-D004 says; \"its level\" in the statement means that. Subheadings lie inside it. A section with no later heading runs to the end of the file. Repeated headings get slugs as GitHub makes them (`example`, `example-1`).",
+    "refs": [
+      {
+        "item": "ANCHOR-D004",
+        "revision": "df34daa8b4cb"
+      }
+    ],
+    "as_of": {
+      "revision": "d1f04f6a9eba",
+      "code": "14c21ce2644a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +89,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

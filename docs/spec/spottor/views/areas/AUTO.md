@@ -593,7 +593,7 @@ A **code record** is an entry of `code.json`, keyed by selector, holding the has
 
 A record named by no requirement is an error (C012), and so is a requirement that names code with no record (C011). A record named only by retired requirements stays.
 
-- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector; [AUTO-R011](../areas/AUTO.md#auto-r011) The code mode (retired); [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [AUTO-R011](../areas/AUTO.md#auto-r011) The code mode (retired); [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 
 ### <a id="auto-r021"></a>AUTO-R021 Linking keeps the code mode
 
@@ -1709,7 +1709,7 @@ Session 8, batch 1, question 4 (2026-11-25, draft SG-AUTO-02) asked how code car
 
 On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec too thin to review: a one-line context and one rejected option. That led to the design of context itself. The question was put again, as this decision, with the shared-code case spelled out and two further options for holding the mode once per piece of code (`link` and `code`). This decision supersedes AUTO-D009.
 
-- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [AUTO-R011](../areas/AUTO.md#auto-r011) The code mode (retired); [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) No spec ids in content; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling
+- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [AUTO-R011](../areas/AUTO.md#auto-r011) The code mode (retired); [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling
 
 **Question.** Where does spottor record the mode that a piece of code was written at?
 
@@ -2351,7 +2351,7 @@ The removal write records its own mode, not the mode of the code it removed, so 
 
 RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-25), in `docs/drafts/review/05-format.md`. On 2026-11-26 code modes moved to code records (AUTO-D015, ANCHOR-D010), which removed the placeholder and the field it was about. This question is what of the finding holds after that move.
 
-- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector; [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R023](../areas/AUTO.md#auto-r023) Code in the totals of modes
+- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R023](../areas/AUTO.md#auto-r023) Code in the totals of modes
 
 - **Option** `drop`: The record goes once no requirement, live or retired, names it; a record named only by retired requirements stays.
   - **Gains:** No change; `code.json` holds only code some requirement names, and nothing extra to explain.

@@ -361,7 +361,7 @@ This need finds drift through content; NEED-010 finds it through events and time
 
 Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "report drift", which nikessel found too vague to act on (F15). In batch 7 (2026-11-24) nikessel wanted N13, "a report of change can be trusted", as a need of its own; in batch 8 the same day N13 was merged into this one, on the agent's reason that a false report is this need's problem. F21 and F28 shaped how content is anchored and hashed.
 
-- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) A range that moves is found again; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
+- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) A context is checked again when what it explains changes
 
 ### <a id="need-013"></a>NEED-013 Nothing goes unspecified unnoticed
 
@@ -577,7 +577,7 @@ A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so
 
 Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (any program reads the files), reshaped on the agent's suggestion: the readers include people reading diffs, and the file format was left to the session on storage. nikessel ruled JSON, one file per item, on 2026-11-25 (SG-STOR-01).
 
-- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) The format each item is written in; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
+- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) The format each item is written in; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
 
 ### <a id="need-022"></a>NEED-022 It fits any repository's layout
 

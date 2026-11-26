@@ -5,6 +5,20 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A code record that no requirement names governs nothing, yet would still be counted and kept in step; `check` reports it.",
+    "overview": "A retired requirement counts as naming its records, so they stay with it. `spottor anchor --remove` drops a record once no requirement names it, so the error comes from hand edits. It is C012.",
+    "refs": [
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      }
+    ],
+    "as_of": {
+      "revision": "9e52c0f9730e",
+      "code": "88e1487726b0"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -77,6 +91,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

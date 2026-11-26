@@ -1,12 +1,41 @@
 {
-  "title": "No spec ids in content",
+  "title": "Whether content files may name spec items by id",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-07."
+    "summary": "Whether a content file, such as code or a document, may name spec items by their ids: a comment `// LANG-R003: ...`, or a test named after a requirement. Such a link helps a reader without the tool, and goes stale when the item changes and the comment does not.",
+    "overview": "A **content file** is a file of the repository other than the spec's own files (F26). An **anchor** points a requirement at content with a hash, so a change is reported. Links therefore run from the spec to the content.\n\nSomeone editing `ears.rs` wants to know which items govern it (NEED-014). Two ways lead there: the file says so in a comment, or a command answers (`spottor which src/lang/ears.rs:120`).\n\nAn id never changes meaning (F18: a change of meaning gets a new id), and a retired id is kept as a tombstone, a record of what became of it. So spottor can tell whether an id written somewhere is live, retired or unknown.\n\nIt touches:\n- which files are read for ids, and the exceptions they need;\n- `which` (ANCHOR-D008);\n- the record of code modes (AUTO-D015), which cannot live in the source if ids do not.",
+    "detail": "**Scenarios.**\n- LANG-R003 is retired and replaced by LANG-R020, or its anchor moves to another function. A comment keeps saying LANG-R003, and nothing tells the reader.\n- A reviewer on GitHub, without spottor, reads a function and sees no hint that it is specified at all.\n\n**Exceptions any reading of files for ids needs.** Tests build small specs of their own whose ids match by chance; guides and format documents show ids as examples; drafts and notes discuss items by id.\n\n```toml\n[govern]\nids_allowed = { \"tests/**\" = \"Tests build specs of their own.\", \"guides/**\" = \"The guides show ids as examples.\" }\n```\n\n**Hard cases.**\n- **An id inside a string or a log message**, such as a help text that shows `MODEL-R001` as an example.\n- **A live id whose requirement was reworded:** a check of ids alone passes it.\n- **A changelog line** \"fixes STORE-R009\": useful to a reader, and the same case in a document.\n\n**Comparable tools.** toulmin 0.6.0 made a spec id in any file its language profiles read an error, except in an examples directory. OpenFastTrack and StrictDoc put requirement ids into source comments and check that each names a real requirement. Regulated projects often name tests after requirement ids.\n\n**Lock-in.** Allowing ids and refusing them later means removing every id written in the meantime.",
+    "record": "toulmin 0.6.0 refused spec ids in the code it read. nikessel widened anchors to any file (F14, F21) and asked that whoever changes content finds the spec about it (NEED-014). Draft SG-CONT-07, marked for review, kept the rule from 0.6.0 and named the case against it.\n\nThe blind brief RV-ANCHOR-D007 (2026-11-26) set out three options: allow ids freely, allow them checked, or refuse them. The option of checked ids had not been weighed before the brief.\n\nThe review pass after the build found that the scan reads fewer files than \"a content file\" says, and left that to nikessel as a question of its own.",
+    "refs": [
+      {
+        "item": "NEED-014",
+        "revision": "8393477707ec"
+      },
+      {
+        "item": "ANCHOR-D008",
+        "revision": "a4f17afc1b90"
+      },
+      {
+        "item": "ANCHOR-R009",
+        "revision": "a5a872a99229"
+      },
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "Against: a comment naming the requirement helps a reader without the tool."
+      }
+    ],
+    "as_of": {
+      "revision": "9f3d9963cd18"
+    }
   },
   "allow": {
     "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
@@ -58,14 +87,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "May a content file name spec items by their ids?",
   "options": {
     "allow": {
-      "summary": "Allow ids in comments."
+      "summary": "Content may name any id, and spottor ignores them.",
+      "gain": "A reader without spottor sees the link; nothing to configure or build.",
+      "cost": "A stale id goes unseen; the link lives in two places that can disagree; an agent may scatter ids through the code.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// LANG-R003: an off-pattern statement is an error"
+        }
+      ]
     },
     "ban": {
-      "summary": "Refuse spec ids in content."
+      "summary": "A spec id in a content file is an error; paths that need ids are listed in the configuration, each with a reason; `which` leads from a file to its items.",
+      "gain": "One place for links, so nothing in the code goes stale; code stays free of ids.",
+      "cost": "A reader without spottor sees nothing; exceptions to keep for tests, guides and docs; which files the scan reads is a choice of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[C007]: src/lang/ears.rs holds the spec id LANG-R003 (first on line 41)"
+        }
+      ]
+    },
+    "checked": {
+      "summary": "Content may name ids, and `check` reports one that is retired or unknown, and could report one whose item does not anchor that file.",
+      "gain": "Readable in plain code and kept honest, as OpenFastTrack and StrictDoc do; the tombstones make the check cheap.",
+      "cost": "Still two places for one link; a new check to build and tune for ids in strings and logs; a live id whose requirement was reworded passes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: src/lang/ears.rs:41 names LANG-R003, which was retired for LANG-R020"
+        }
+      ]
     }
   },
   "ruling": "A spec id written in a content file is an error, and the way from a file to its items is a command.",
@@ -74,7 +173,8 @@
     "because": "Links run from the spec to the content, and an id in code goes stale unseen."
   },
   "rejected": {
-    "allow": "A comment that names a requirement goes stale without a check."
+    "allow": "A comment that names a requirement goes stale without a check.",
+    "checked": "A live id still passes the check when its requirement changes, and the link would be kept twice."
   },
   "lock_in": "costly",
   "grounds": {

@@ -1,0 +1,85 @@
+{
+  "title": "What ANCHOR-R001 promises an author can anchor",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "ANCHOR-R001 says an author can anchor an item to any part of a content file. Two parts of that do not hold: only a requirement can hold anchors, and a file whose name holds `#` or `:` cannot be anchored whole or by lines. Either the statement narrows or the tool widens.",
+    "overview": "An **anchor** points a requirement at content by a **selector**: a path with an optional part, such as `src/x.rs::f`, `docs/a.md#intro` or `src/x.rs:10-20`. A **content file** is any file outside the spec.\n\n`spottor anchor` refuses a decision or a need (\"only a requirement has anchors\"), and no decision says other kinds may anchor. The selector reads `::` as a part, then the last `#` as a heading, then the last `:` as a range, so `notes#1.md` parses as a heading of `notes` and `a:b.txt` as a bad range. A part inside such a file works (`a#b.rs::f`), and so does a directory above it.\n\nNo file of this repository has such a name.\n\n**Suggested:** narrow. The decisions never asked for more, and a directory or part covers the rare name.\n\n**Why you:** it decides whether a statement is cut to fit the tool or the tool grows to fit it.",
+    "detail": "**Hard cases.**\n- **Decisions about code.** A decision such as \"the hashes of git\" bears on `hash.rs`, but reaches it only through the requirements that cite it.\n- **A file named `C#.md` or `12:30.log`.** Under `narrow` it is governed through its directory; under `escape` it is written with a quoted or escaped path.\n- **The `lint:` form:** selectors also reach lint settings in `Cargo.toml`, which the statement does not mention either.\n\n**Effort.** `narrow` is a new statement superseding ANCHOR-R001. `escape` adds a quoting rule to the selector parser and to `check --fix`, which writes selectors. `any-item` puts anchors on every kind, with checks for drift, `which` and code records over all of them.",
+    "record": "Found by the review pass after the build (2026-11-25) and listed in `docs/drafts/least-confident.md` among statements that claim more than their decisions. No brief was written for it. Checked against the code on 2026-11-26: `requirement_id` in `src/cli/commands/anchor.rs` refuses other kinds, and `Target::parse` reads `#` and `:` as above.",
+    "refs": [
+      {
+        "item": "ANCHOR-R001",
+        "revision": "007477a36e9f"
+      },
+      {
+        "item": "ANCHOR-D001",
+        "revision": "b9091d38c31a"
+      },
+      {
+        "item": "ANCHOR-D005",
+        "revision": "1a6c880259fc"
+      }
+    ],
+    "as_of": {
+      "revision": "c151c309dcc3"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "What should the requirement on anchoring promise, given that only a requirement holds anchors and some file names cannot be selected whole?",
+  "options": {
+    "any-item": {
+      "summary": "Keep \"an item\": let decisions and other kinds hold anchors, and add the escape.",
+      "gain": "A decision can point at the code it shapes, and the statement holds as written.",
+      "cost": "Drift, `which`, code records and the views have to handle anchors on every kind; ANCHOR-D005's classes fit only requirements.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor anchor ANCHOR-D002 --impl src/anchor/hash.rs"
+        }
+      ]
+    },
+    "escape": {
+      "summary": "Reword to a requirement, and add an escape to the selector syntax so any file name can be selected.",
+      "gain": "Any file can be anchored whole or by lines, as the statement promises.",
+      "cost": "A quoting rule in the parser and in every place that writes selectors, for names no file here has.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "\"notes#1.md\"   \"logs/12:30.log\":5-9"
+        }
+      ]
+    },
+    "narrow": {
+      "summary": "Reword ANCHOR-R001 to a requirement and the four kinds of selector; a name that holds `#` or `:` is governed through a directory or a part.",
+      "gain": "The statement says what holds, with no code to change; nothing the decisions asked for is lost.",
+      "cost": "A file with such a name cannot be anchored whole or by lines; a decision still reaches code only through requirements.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL let an author anchor a requirement to a directory, a file, a range of lines or a named part of a file."
+        }
+      ]
+    }
+  }
+}

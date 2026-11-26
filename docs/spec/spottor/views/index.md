@@ -12,10 +12,10 @@
 | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
-| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) What a heading anchor selects | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) How a spec says which content must be governed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | nikessel | medium, review 2027-02-18 | nikessel let the agent decide; the guide asks each requirement for a reason of its own, which a shared reason meets only in part. |
 | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -50,8 +50,8 @@
 | [VIEW-D006](areas/VIEW.md#view-d006) The dependency budget | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. |
 | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | nikessel | high, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25). |
-| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
-| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
+| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D004](areas/CLI.md#cli-d004) A write that adds an error is refused | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D005](areas/CLI.md#cli-d005) A subcommand for each kind | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [CLI-D008](areas/CLI.md#cli-d008) Exit codes | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
@@ -88,12 +88,12 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | when | what | item |
 |---|---|---|
 | 2026-12-25 | grade comes back | [MODEL-A001](areas/MODEL.md#model-a001) Only the author uses spottor |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) What a heading anchor selects |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) How a spec says which content must be governed |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds |
@@ -202,6 +202,10 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 ### Open questions
 
+- [ANCHOR-Q001](areas/ANCHOR.md#anchor-q001) Which files the scan for spec ids reads
+- [ANCHOR-Q002](areas/ANCHOR.md#anchor-q002) When a listed enforcer class with no anchor is reported
+- [ANCHOR-Q003](areas/ANCHOR.md#anchor-q003) How the reviewed content behind a drift diff is kept
+- [ANCHOR-Q004](areas/ANCHOR.md#anchor-q004) What ANCHOR-R001 promises an author can anchor
 - [AUTO-Q001](areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling
 - [AUTO-Q002](areas/AUTO.md#auto-q002) Writes to the shared vocabulary and the record of modes
 - [AUTO-Q003](areas/AUTO.md#auto-q003) The record of code that no live requirement names
@@ -233,7 +237,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 174 | 0 | 2 | 176 |
 | decision | 0 | 140 | 0 | 7 | 147 |
-| question | 19 | 0 | 0 | 0 | 19 |
+| question | 23 | 0 | 0 | 0 | 23 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |

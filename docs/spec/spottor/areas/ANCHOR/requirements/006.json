@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "An edit above a range shifts it without changing it, so a range found once elsewhere is reported as moved, not as drift.",
+    "overview": "The search covers the same file, or the file it was renamed to, as git finds an exact rename once it is staged or committed. It also applies to a heading whose section is unchanged and to a renamed part. A block found more than once is reported as drift, not guessed. A directory is never relocated. A moved anchor is C002, a warning.",
+    "refs": [
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "ANCHOR-R007",
+        "revision": "5e1c8e873595"
+      }
+    ],
+    "as_of": {
+      "revision": "f9fad1620b23",
+      "code": "aa4261b1757a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -103,6 +121,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

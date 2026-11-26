@@ -7,15 +7,15 @@
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
 | [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects | An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree. | `four` | active |  |
-| [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) The hashes of git | Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file. | `git` | active |  |
-| [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) A range that moves is found again | When a range does not match, its block is searched for in the file, and a block found once is reported as moved. | `search` | active |  |
-| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) A heading anchors its section | A heading anchor selects the heading and the text up to the next heading of the same or a higher level. | `section` | active | nikessel (medium) |
-| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) Implementation and enforcers | A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection. | `classes` | active | nikessel (high/likely) |
-| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) Governed directories in the configuration | The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason. | `config` | active | nikessel (medium) |
-| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) No spec ids in content | A spec id written in a content file is an error, and the way from a file to its items is a command. | `ban` | active | nikessel (medium) |
-| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) From a file to its items | A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it. | `which` | active | nikessel (high/likely) |
-| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) A drift report shows what changed | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
-| [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) Code records are kept in one file, keyed by selector | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
+| [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed | Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file. | `git` | active |  |
+| [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches | When a range does not match, its block is searched for in the file, and a block found once is reported as moved. | `search` | active |  |
+| [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) What a heading anchor selects | A heading anchor selects the heading and the text up to the next heading of the same or a higher level. | `section` | active | nikessel (medium) |
+| [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it | A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection. | `classes` | active | nikessel (high/likely) |
+| [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) How a spec says which content must be governed | The configuration names the directories a spec governs, and each content file in them is governed or excluded with a reason. | `config` | active | nikessel (medium) |
+| [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id | A spec id written in a content file is an error, and the way from a file to its items is a command. | `ban` | active | nikessel (medium) |
+| [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items | A command lists the items that govern a file or a line, and for a file with none, the items of the files beside it. | `which` | active | nikessel (high/likely) |
+| [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
+| [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) How code records are stored and named | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
 | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | A weaker enforcer gives its reason written out, or names a shared reason of the spec by its key. | `shared` | active | nikessel (medium) |
 
 ## [AUTO](areas/AUTO.md) Automation

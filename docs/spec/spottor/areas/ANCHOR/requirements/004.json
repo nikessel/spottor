@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "The other half of ANCHOR-R003: content that matches its reviewed hash is not reported, so drift reports stay worth reading.",
+    "overview": "A stored prefix of the hash matches any full hash that starts with it.",
+    "refs": [
+      {
+        "item": "ANCHOR-R003",
+        "revision": "9568d5f35548"
+      },
+      {
+        "item": "NEED-012",
+        "revision": "6537d467ba39"
+      }
+    ],
+    "as_of": {
+      "revision": "5f6d3c77a7cc",
+      "code": "487867675558"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -75,6 +93,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

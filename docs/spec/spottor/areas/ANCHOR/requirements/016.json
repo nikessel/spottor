@@ -5,6 +5,24 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A requirement names code by its selector, and a selector with no **code record** has no reviewed hash or mode to check against.",
+    "overview": "It is reported as C011, `code-record-missing`, whose level is fixed: the configuration cannot lower it. A hand edit of a requirement or of `code.json` is the usual cause; `spottor anchor` always writes both.",
+    "refs": [
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      },
+      {
+        "item": "NEED-012",
+        "revision": "6537d467ba39"
+      }
+    ],
+    "as_of": {
+      "revision": "e0517e3afe86",
+      "code": "14173c37501e"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -62,6 +80,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

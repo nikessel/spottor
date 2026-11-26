@@ -5,6 +5,24 @@
       "since": "2026-11-25"
     }
   },
+  "context": {
+    "summary": "The share of built requirements says how far the code has come against the spec (NEED-007).",
+    "overview": "A requirement counts as built once it has an implementation anchor; one with only an enforcer anchor counts as planned, though ANCHOR-R015 is satisfied by it. Retired and proposed requirements are left out. `check` prints the share, such as \"171 of 171 active requirements built (100%)\".",
+    "refs": [
+      {
+        "item": "ANCHOR-D005",
+        "revision": "1a6c880259fc"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      }
+    ],
+    "as_of": {
+      "revision": "32d029a35d7f",
+      "code": "1ad454a5e8bf"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -108,6 +126,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

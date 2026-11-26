@@ -263,7 +263,7 @@ F14 (nikessel, 2026-11-23): an anchor could point to any file, documents include
 
 Draft SG-GUID-01 (2026-11-25) set the question out, citing F14 and the anchoring of a markdown heading (SG-CONT-03). In the report of that day (EV-006), it was in the group of proposals for nikessel to skim and strike where wrong. No session batch asked it.
 
-- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [GUIDE-R001](../areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R005](../areas/GUIDE.md#guide-r005) The way to disagree; [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) No spec ids in content; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [GUIDE-R001](../areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R005](../areas/GUIDE.md#guide-r005) The way to disagree; [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "Silence lets it stand."
 
 **Question.** Where should the text of the guides that spottor prints be kept?

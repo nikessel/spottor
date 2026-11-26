@@ -1,12 +1,36 @@
 {
-  "title": "Implementation and enforcers",
+  "title": "How a requirement records what implements and enforces it",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-CONT-05."
+    "summary": "What a requirement records about the code that carries it out and what keeps it true. A reader wants to know whether a requirement is built and how sure it is to hold: a type that makes the fault impossible says more than a test, and a test more than a person reading the code.",
+    "overview": "An **anchor** ties a requirement to content with a hash, so changes are reported. An **enforcer** is what keeps a requirement true: a type, a lint, a test, or a person's inspection.\n\nTwo things can be recorded:\n- **What implements it:** the code that does what the statement says.\n- **What enforces it:** the thing that would fail if that code broke.\n\nThey may be the same code (a type that is both), or apart (a function and its test).\n\nIt touches:\n- the share of built requirements (ANCHOR-R013) and the warning for one not built (ANCHOR-R015);\n- the reason a weaker enforcer gives (ANCHOR-R014);\n- drift, since a changed test is as much a change as changed code;\n- the trace table in the views.",
+    "detail": "**The shape on a requirement:**\n\n```json\n\"enforcers\": [{\"class\": \"test\", \"why_not_stronger\": \"…\"}],\n\"anchors\": {\n  \"implementation\": [\"src/anchor/drift.rs::status\"],\n  \"enforcer\": [{\"class\": \"test\", \"selector\": \"tests/anchor.rs::a_changed_file_drifts\"}]\n}\n```\n\n**Classes, strongest first:**\n- **construction:** the shape of the code leaves no way to write the wrong state;\n- **analysis:** a lint or a static check;\n- **test:** a test fails if the code breaks;\n- **inspection:** a person reads it.\n\n**Hard cases.**\n- **A type that is both:** a newtype that cannot hold a bad value implements and enforces at once.\n- **A requirement with no test yet:** built, but enforced only on paper.\n- **Measured properties:** speed, size, or a model run against the code; 0.6.0 had classes for them.\n\n**Comparable tools.** DO-178C and similar standards trace each requirement to code and to tests separately. OpenFastTrack traces requirements to implementation and test artefacts as distinct kinds. toulmin 0.6.0 kept six enforcer kinds, each planned or held.",
+    "record": "Draft SG-CONT-05 kept this from toulmin 0.6.0, minus its measurement classes, which SG-GRND-01 dropped with measurements as grounds since no item of the old spec used them. Session 1, batch 1 listed \"enforcers\" among the old tool's groups: each rule names what holds it true, and the tally says how far the code has come.",
+    "refs": [
+      {
+        "item": "NEED-007",
+        "revision": "ba1fec8c5ffd"
+      },
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      },
+      {
+        "item": "ANCHOR-R014",
+        "revision": "d7d7a21ff0d4"
+      },
+      {
+        "item": "ANCHOR-R015",
+        "revision": "b2e20515c211"
+      }
+    ],
+    "as_of": {
+      "revision": "1a6c880259fc"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +79,84 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "How does a requirement record what implements it and what keeps it true?",
   "options": {
     "classes": {
-      "summary": "Classes of enforcer, the strongest first."
+      "summary": "Two lists of anchors: implementation, and enforcers, each enforcer tagged with a class from construction to inspection; a weaker class says why no stronger one serves.",
+      "gain": "A reader sees how sure each requirement is to hold; a type or a lint counts as much as it proves; enforcers drift like code.",
+      "cost": "Four classes to learn and a reason to write for each weaker one; a listed class can be left without an anchor unless something checks it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"anchors\": {\"implementation\": [\"src/x.rs::f\"], \"enforcer\": [{\"class\": \"test\", \"selector\": \"tests/x.rs::t\"}]}"
+        }
+      ]
+    },
+    "measured": {
+      "summary": "The classes, plus those of 0.6.0 for a model and a measurement, each enforcer planned or held.",
+      "gain": "Speed, size and model checks are named for what they are; a planned enforcer shows what is still to come.",
+      "cost": "More classes and a state for each, which no requirement of the old spec used; a measurement is a test in practice.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"enforcer\": [{\"class\": \"measurement\", \"selector\": \"benches/check.rs::large_spec\", \"upkeep\": \"planned\"}]"
+        }
+      ]
     },
     "tests": {
-      "summary": "Tests only."
+      "summary": "Implementation anchors and the tests that cover them, with no classes.",
+      "gain": "One idea everyone knows; nothing to grade; the trace is code to test.",
+      "cost": "A type that makes the fault impossible, or a lint, does not count; a requirement no test can reach looks unenforced.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"anchors\": {\"implementation\": [\"src/x.rs::f\"], \"tests\": [\"tests/x.rs::t\"]}"
+        }
+      ]
     }
   },
   "ruling": "A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection.",
@@ -71,6 +165,7 @@
     "because": "A reader then knows how sure each requirement is to hold."
   },
   "rejected": {
+    "measured": "No item of the old spec used them, and a measurement or a model run is enforced as a test.",
     "tests": "A type that makes a fault impossible is stronger than a test."
   },
   "lock_in": "costly",

@@ -1,12 +1,37 @@
 {
-  "title": "A heading anchors its section",
+  "title": "What a heading anchor selects",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "overview": "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-CONT-03."
+    "summary": "What content an anchor on a markdown heading covers. A heading is how a document is anchored by its structure, as a symbol anchors code (F14's privacy policy). Whether it covers the line or the text under it decides which edits drift it.",
+    "overview": "An **anchor** ties a requirement to content with a hash, and **drift** is a change to that content since it was reviewed. A heading anchor is written `FILE#slug`, where the slug is made from the heading text as GitHub makes it (`## Check it` becomes `#check-it`).\n\nA heading has a level (`#`, `##`, ...). Below it come text, and perhaps subheadings. The options differ in how much of that the hash covers.\n\nIt touches:\n- documents governed by sections, such as guides and policies;\n- moves: a renamed heading whose text is unchanged can be found again by its hash, as a moved range is (ANCHOR-D003);\n- `which FILE:LINE`, which lists the anchors covering a line.",
+    "detail": "**Scenario.** `guides/commands.md#check` is anchored.\n\n```markdown\n## check            <- the heading\nRuns every check.   <- its text\n### --fix           <- a subheading\nApplies fixes.\n## show             <- the next heading of the same level\n```\n\nCovering the heading line alone, a change to \"Runs every check.\" does not drift it. Covering the section, it does, and so does a change to `--fix`'s text, since it lies inside.\n\n**Hard cases.**\n- **Repeated headings:** two `## Example` headings get the slugs `example` and `example-1`; reordering them swaps what each slug names.\n- **A section that ends at the file's end:** it covers the rest of the file.\n- **Overlap:** a requirement on `#check` and another on `#--fix` both drift on an edit to `--fix`'s text, which is right.\n- **A heading in a code block** is not a heading.\n\n**Comparable tools.** Markdown renderers and GitHub link to a heading by its slug, and treat a section as running to the next heading of the same or a higher level.",
+    "record": "F14 (nikessel, 2026-11-23) gave the example of a privacy policy in markdown as content a requirement governs. F21's open points (2026-11-23) said a range in a structured file is better anchored by its structure. Draft SG-CONT-03 proposed heading anchors, marked for review, with a renamed heading whose section is unchanged treated as moved.",
+    "refs": [
+      {
+        "item": "ANCHOR-D001",
+        "revision": "b9091d38c31a"
+      },
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "ANCHOR-R005",
+        "revision": "d1f04f6a9eba"
+      },
+      {
+        "item": "EV-006",
+        "revision": "3fa7119e2203",
+        "quote": "This is the structure anchor for documents (F14's privacy policy)."
+      }
+    ],
+    "as_of": {
+      "revision": "df34daa8b4cb"
+    }
   },
   "review": {
     "notes": [
@@ -55,14 +80,72 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
+  "question": "What does an anchor on a markdown heading select?",
   "options": {
     "line": {
-      "summary": "The heading line only."
+      "summary": "The heading line alone.",
+      "gain": "Simple and stable: only a renamed heading drifts it; no rule for where a section ends.",
+      "cost": "The text under the heading can change freely without a report, which is what an anchor is for.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "guides/commands.md#check   ->   \"## check\""
+        }
+      ]
     },
     "section": {
-      "summary": "The section under the heading."
+      "summary": "The heading and the text below it, up to the next heading of the same or a higher level, subsections included.",
+      "gain": "A change to the text a reader means by \"the section\" drifts the anchor; a document is anchored by its parts as code is by its functions.",
+      "cost": "A long section with many subsections drifts on any edit in them; a section that ends at the file's end grows with every addition there.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "guides/commands.md#check   ->   \"## check\" up to the next \"## \" or \"# \""
+        }
+      ]
     }
   },
   "ruling": "A heading anchor selects the heading and the text up to the next heading of the same or a higher level.",
