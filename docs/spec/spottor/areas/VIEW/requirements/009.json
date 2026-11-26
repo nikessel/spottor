@@ -109,6 +109,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.",
@@ -138,7 +151,7 @@
       {
         "class": "test",
         "selector": "tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second",
-        "hash": "739ef117b85dd3f23d219fb74a244040f88adfaf"
+        "hash": "073df23c210d687755a6fa3d6c908925f73ca26e"
       }
     ]
   },
