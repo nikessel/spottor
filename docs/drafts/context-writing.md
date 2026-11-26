@@ -1,290 +1,548 @@
 # Writing context: principles, the new items, samples, and how the work is split
 
-Status: **proposal for nikessel's agreement, 2026-11-26.** Nothing here is written to the spec yet.
-It applies the rulings in `options/decision-context-batch-1.md` and the plan
-`/root/.claude/plans/cheerful-whistling-firefly.md`. Once agreed, part 1 becomes the guide
-`guides/context.md`, and part 3 becomes spec items.
+Status: **proposal for nikessel's agreement, round 3, 2026-11-26.** Nothing here is written to the
+spec yet. Parts 1 to 4 are rewritten to the design agreed in rounds 1 and 2 (the two sections at
+the end). It applies the rulings in `options/decision-context-batch-1.md` and the plan
+`/root/.claude/plans/cheerful-whistling-firefly.md`, whose format section the rounds replace.
+Once agreed, parts 1 and 2 become the guide `guides/context.md`, and part 3 becomes spec items.
 
 ## 1. Principles
 
-1. **Write for a developer who wasn't there.** The reader is a capable developer who has not seen
-   this work, or saw it a month ago and forgot. The context tells them what they need to judge
-   the item: what it is, why it exists, what was weighed, and what it touches. It is the
-   explanation you would give a colleague reviewing your implementation.
-2. **The less a human was involved, the more you explain.** An item taken without a human
-   (nobody reviewed it) gets the full explanation, because the reader knows nothing of how it
-   came about. An item decided with nikessel gets a shorter record. It is still written down, so
-   that months later the reader can see why it was decided, and if it was wrong, how it went
-   wrong.
-3. **Length has an upper limit and no minimum.** A simple item gets a short context. If the
-   context of one item needs more words than the limit for its rung, the item is probably doing
-   too much and should be split. Default limits for the background, set in `[context] max_words`:
-   - `facts_only` 300
-   - `options` 400
-   - `recommend` 600
-   - `autonomous` 800
+1. **Write for a developer who wasn't there, or was there and forgot.** The reader is a capable
+   developer who has not seen this work, or saw it a month ago and no longer remembers it. The
+   context tells them what they need to judge the item: what it is, why it exists, what was
+   weighed, and what it touches. It is the explanation you would give a colleague reviewing your
+   work.
+2. **Always write in full.** Every item gets its whole context, whoever took part in it. A decision
+   taken with nikessel is explained as fully as one taken without, so that months later a reader
+   can see why it was decided and, if it was wrong, how it went wrong. How much an item needs is
+   the writer's judgment: a small item may stop after its summary.
+3. **Write in levels of detail.** A context has four levels. Each adds to the one before and reads
+   on from it, so a reader can stop after any of them:
+   - `summary`: what it is and why it exists, in two or three sentences;
+   - `overview`: the terms, the problem, and what it touches;
+   - `detail`: scenarios, hard cases, trade-offs, shapes, what comparable tools do;
+   - `record`: where it came from and when: sessions, findings, what was said.
 
-   References don't count toward the limit.
-4. **Reference, don't repeat.** When a report, a spike, another decision or a finding already
-   explains something, put its id in `refs` and say in one sentence what it shows. Don't copy it.
-5. **For a decision, the context and options are the blind part.** The background, the question
-   and the options are shown before the answer. They must not reveal or hint at the choice:
-   - argue every option at its best, at a similar length, with its real gain and real cost;
+   Each level has a maximum number of words, set per kind in the configuration (part 3). A level
+   that needs more is a sign that the item does too much and should be split. References, quotes
+   and code blocks don't count toward it.
+4. **How much is shown depends on the reader, not on how it was written.** The longer since a
+   human last saw an item, the more of its context is shown. Never counts as the longest time. The
+   viewer shows `summary` within 7 days, `overview` within 30, `detail` within 90, and everything
+   after that or if never. The agent uses the same thresholds when it brings an item up, by asking
+   `spottor show ID --level LEVEL` for the depth it needs.
+5. **Reference, don't repeat.** When a report, another item or a finding already explains
+   something, put its id in `refs` and say in one sentence what it shows. When one sentence of a
+   report is what matters, quote it in the reference; it is shown inline, and `check` makes sure
+   the report still says it.
+6. **For a decision, the context and the options are the blind part.** The levels, the question
+   and the options are shown before the answer when no human has seen the decision. They must not
+   reveal or hint at the choice:
+   - argue every option at its best, at a similar length, with its real gain and its real cost;
    - no "currently", "today" or "the code does";
-   - the reasons for the choice go only in `chosen.because` and `rejected`.
+   - the `record` tells the history up to the question. How it was answered, and who suggested
+     what, goes into `chosen.because`, `rejected` and the review entries, which sit behind the
+     reveal.
 
-   Other kinds (requirements, needs and so on) have no hidden answer. Their background may
-   explain directly.
-6. **Show the shape.** Where an option changes data, a file or a command, its `shape` shows it: a
-   few lines of JSON, TOML or a command line. Abstract prose about data structures is not enough.
-7. **Keep it current.** When a human reviews an item, the outcome (agreed or changed, with a
-   note) goes into `context.reviews`. When a decision changes, the agent removes the background
-   that no longer applies in the same change. Git keeps the old text, so the context doesn't
-   grow without bound.
-8. **Define terms on first use.** Define spottor's own words (mode, rung, ceiling, anchor,
-   enforcer, pin, revision) in a clause the first time they appear, or point to the dictionary
-   term.
-9. **Plain English and the house style.** Short sentences, active voice, lists where they help.
-   No undefined jargon, no marketing words, no emoji. Inline code for commands, files and
-   fields. Never copy text from toulmin 0.6.0 or its spec; describe it in your own words.
-10. **Honest about the record.** Say who decided and how sure they were where it matters. Say what
+   Other kinds have no hidden answer, so their context may explain directly.
+7. **Show the shape.** Where an option or an item changes data, a file, a command or code, show
+   it: real or pseudo code, JSON, TOML, a command line; anything a markdown code block can hold
+   (diagrams later). In a context, a shape is a code block in the level where it helps. An option
+   holds a list of shapes, each at the level you judge: a one-line shape can sit at `summary`, an
+   elaborate one at `detail`. Abstract prose about data structures is not enough.
+8. **Keep it current.** A context explains an item at a given revision, its anchored code and the
+   items it references. When any of them changes, the context is due for another look (`check`
+   says so). Revise it, and remove what no longer applies: git keeps the old text, so the context
+   doesn't grow without bound. A context write, or `spottor context ID --reviewed` when nothing
+   needed changing, clears it.
+9. **Record the reviews a human gives.** When nikessel gives feedback on an item, in the viewer or
+   in a conversation, the agent records a review entry for nikessel: the outcome (`agreed` or
+   `changed`) and a note of what was said. If the agent then changes the item, the new version is
+   not reviewed, unless nikessel agrees to the change; then the agent records that too.
+10. **Define terms on first use.** Define spottor's own words (mode, rung, ceiling, anchor,
+    enforcer, pin, revision) in a clause the first time a context uses them, or point to the
+    dictionary term.
+11. **Plain English and the house style.** Short sentences, active voice, lists where they help.
+    No undefined jargon, no marketing words, no emoji. Inline code for commands, files and fields.
+    Never copy text from toulmin 0.6.0 or its spec; describe it in your own words.
+12. **Honest about the record.** Say who decided and how sure they were where it matters. Say what
     is unverified ("not run", "from memory") rather than implying it was checked.
 
-## 2. What each kind's context covers
+## 2. What each level holds, by kind
 
-The figures in brackets are typical sizes, not rules. The hard limit is the per-rung maximum
-above.
+Every item needs a `summary`. How far past it an item goes is the writer's judgment, within the
+maximum per level (part 3).
 
-- **Decision, taken without a human** (≈ 250–600 words):
-  - the problem and the terms;
-  - why it matters, with one concrete scenario;
-  - what it touches (needs, findings, other decisions);
-  - what 0.6.0 or comparable tools do;
-  - what nikessel said before that bears on it.
+- **Decision:**
+  - `summary`: the question in plain words and why it matters;
+  - `overview`: the terms, the problem, and what it touches (needs, findings, other decisions);
+  - `detail`: one concrete scenario at least, the hard cases, what 0.6.0 or comparable tools do,
+    shapes;
+  - `record`: where the question came from (session, batch, finding, draft), what nikessel said
+    before that bears on it, quoted briefly with the batch and question number.
 
-  It also has 2–4 options, each with summary, shape where it applies, gain and cost. `chosen.because`
-  says why; each rejected option gets a reason of one or two sentences.
-- **Decision, taken with nikessel** (≈ 80–250): the question as it was put, what nikessel said
-  (quoted briefly, with the batch and question number), and the options as weighed. The same
-  option fields apply.
-- **Question** (≈ 150–500): like a decision taken without a human, but there is no answer yet,
-  and the options must be complete enough for nikessel to pick.
-- **Requirement** (≈ 40–200):
-  - why this statement, in one or two sentences;
-  - what it covers and what it leaves out;
-  - how it is checked: the enforcer, and why a stronger one wasn't possible;
-  - which decision it rests on (in `refs` and a clause, not restated).
-- **Need** (≈ 60–200): whose need it is, the situation that gives rise to it, what goes wrong
-  without it, and where it came from (session, finding).
-- **Non-goal** (≈ 60–200): what is excluded, why, and what it would cost to include it later.
-- **Dimension, group** (≈ 40–150): what it is for and how it is used.
-- **Report, assumption** (≈ 40–150): what was measured or assumed, how, and what rests on it.
-  The report's own `.md` holds the content; the background only places it.
+  Besides the levels, the question, and 2 to 5 options, each with a summary, a gain, a cost and
+  shapes where they apply. `chosen.because` says why; each rejected option gets a reason of one or
+  two sentences.
+- **Question:** like a decision, with no answer yet. The options must be complete enough for
+  nikessel to pick one.
+- **Requirement:**
+  - `summary`: why this statement;
+  - `overview`: what it covers and what it leaves out; how it is checked (the enforcer, and why a
+    stronger one wasn't possible); the decision it rests on (in `refs` and a clause, not
+    restated);
+  - `detail`: edge cases, and the shape of what it reads or writes;
+  - `record`: where it came from.
+- **Need:**
+  - `summary`: whose need it is and what goes wrong without it;
+  - `overview`: the situation that gives rise to it, and what rests on it;
+  - `record`: where it came from (session, finding).
+- **Non-goal:**
+  - `summary`: what is excluded and why;
+  - `overview`: what a builder would be tempted to add, and what it would cost to include it
+    later;
+  - `record`: where it came from.
+- **Dimension, group:** `summary`: what it is for; `overview`: how it is used.
+- **Report, assumption:**
+  - `summary`: what was measured or assumed;
+  - `overview`: how, and what rests on it.
+
+  A report's own `.md` holds the content; the context only places it.
 
 ## 3. The spec items for this change (Phase 0)
 
-The agent writes these for nikessel, as `kept`. Ids are given by spottor; the letters below are
-placeholders. Each decision gets a full context in the new shape, and AUTO-D009 is the sample in
-part 4.
+### The format the items describe
 
-**MODEL** (mode `options:human_first`: nikessel answered before seeing options)
+Every kind holds `context` in its core. It replaces `rationale` and the decision's list
+`context`, and is not part of the item's meaning, so editing it changes no revision.
 
-- **MODEL-Da "Every item carries its context".** Ruling: every item holds a context (background,
-  references, reviews), kept outside the item's meaning. Options:
-  - `core`: in every kind;
-  - `decisions`: decisions only;
+```json
+"context": {
+  "summary": "Markdown.", "overview": "Markdown.", "detail": "Markdown.", "record": "Markdown.",
+  "refs": [
+    {"item": "NEED-003", "revision": "8d1f0c2a77e4"},
+    {"item": "EV-006", "revision": "3fa7119e2203", "quote": "One sentence copied from the report."}
+  ],
+  "reviews": [{"date": "2026-11-26", "by": "nikessel", "outcome": "changed", "note": "…"}],
+  "as_of": {"revision": "570f81435470", "code": "9c1e0a7d2b44"}
+}
+```
+
+- Levels may be left out from the end: an item may stop at `summary`.
+- `refs` pin each referenced item's revision, as citations do; a changed target makes the context
+  due.
+- `as_of` holds the item's revision, and a hash over the hashes of its anchored code, when its
+  context was last written or checked.
+
+A decision (and a question, without the answer) keeps the question and the options apart from
+the answer:
+
+```json
+"question": "Where does spottor record the mode that a piece of code was written at?",
+"options": {
+  "code": {"summary": "…", "gain": "…", "cost": "…",
+           "shapes": [{"level": "summary", "lang": "json", "text": "{\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}"}]}
+},
+"ruling": "…",
+"chosen": {"key": "code", "because": "…"},
+"rejected": {"requirement": "Why not, in one or two sentences."}
+```
+
+Configuration, every value at its default (this repo adds only the `[lints]` line, once the
+content is in):
+
+```toml
+[context]                        # words each level adds, for decisions and questions
+summary  = { max = 60 }          # a level also takes `min`; none is set by default
+overview = { max = 200 }
+detail   = { max = 400 }
+record   = { max = 600 }
+[context.kinds.requirement]      # the same for one kind, over [context]; built in: half
+summary  = { max = 30 }          # for every other kind (question 3 below)
+overview = { max = 100 }
+detail   = { max = 200 }
+record   = { max = 300 }
+
+[lints]
+missing-context = "deny"         # default: warn
+```
+
+The autonomy setup (`spec.json`, and `area.json` for an area) gets a `context` entry:
+
+```json
+"autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous",
+             "context": {"default": "autonomous", "ceiling": "autonomous"}}
+```
+
+New diagnostics (codes given in the build):
+
+| Name | Default | Reported when |
+|---|---|---|
+| `missing-context` | warn | an item has no `summary`; a decision lacks its question, two options, a gain or cost, or leaves an option neither chosen nor rejected; a question lacks its question or two options |
+| `context-length` | warn | a level holds more words than its maximum, or fewer than its minimum |
+| `context-ref-unknown` | error | a reference names no item |
+| `quote-not-found` | error | a quote no longer appears in the report it names (line breaks and runs of spaces ignored) |
+| `context-due` | warn | the item was rephrased, its anchored code changed, or a referenced item changed, since `as_of` |
+| `code-record-missing` | error | a requirement names code that has no record |
+| `code-record-orphan` | error | no requirement names a code record |
+
+### How the items are written
+
+The agent writes them for nikessel, `kept`, through spottor. Ids are given by spottor; the letters
+below are placeholders. Modes:
+
+- `options:human_first`: the idea and the ruling are nikessel's, given before any options were
+  shown;
+- `recommend:agent_first`: the agent proposed with a recommendation, and nikessel agreed or chose
+  otherwise.
+
+The items get a short context when they are written, since the levels don't exist yet. Their
+levelled context is written right after Phase 1, before the AUTO pilot, so they serve as more
+samples.
+
+### MODEL
+
+- **MODEL-Da "Every item carries its context"** (`options:human_first`). Ruling: every item holds
+  a context of levels, references, reviews and `as_of`, kept outside its meaning; it replaces
+  `rationale` and the decision's `context` list. Options:
+  - `core`: in the core of every kind;
+  - `decisions`: in decisions only;
   - `beside`: a markdown file next to each item.
 
   Chosen `core`.
-- **MODEL-Db "A decision keeps its question and options apart from its answer".** Options:
-  - `apart`: question and options, then chosen and rejected by key;
-  - `inline`: each summary inside chosen and rejected, as before.
+- **MODEL-Db "A decision keeps its question and options apart from its answer"**
+  (`options:human_first`). Options:
+  - `apart`: the question and the options, then the choice and the rejected options by key;
+  - `inline`: each summary inside `chosen` and `rejected`, as before.
 
-  Chosen `apart`. Questions use the same option shape.
-- **MODEL-Dc "Context has an upper bound, set per rung".** Mode `recommend:agent_first`. Options:
-  - `upper`: an upper bound per rung, no minimum;
-  - `both`: a minimum and a maximum;
-  - `fixed`: one fixed limit.
+  Chosen `apart`. A question uses the same option shape.
+- **MODEL-Dc "Context is written in levels of detail"** (`recommend:agent_first`: the idea is
+  nikessel's, the names and sizes the agent's). Ruling: a context has four levels, `summary`,
+  `overview`, `detail` and `record`, each adding to the one before; the writer judges how deep an
+  item goes. Options:
+  - `levels`: four named levels, each adding to the last;
+  - `single`: one background text, with a limit that grows with the rung;
+  - `free`: one text with no limit; the reader skims.
 
-  Chosen `upper`. A missing part is the lint `missing-context`, whose level is configured.
+  Chosen `levels`.
+- **MODEL-Dd "The configuration bounds each level for each kind"** (`recommend:agent_first`).
+  Ruling: the configuration takes a minimum and a maximum of words for each level and kind; the
+  defaults are a maximum of 60, 200, 400 and 600 words added, half that for every kind but
+  decisions and questions, and no minimum; references, quotes and code blocks don't count.
+  Options:
+  - `level-kind`: bounds per level and kind;
+  - `level`: bounds per level, the same for every kind;
+  - `rung`: one bound per rung of autonomy (the first proposal).
+
+  Chosen `level-kind`.
+- **MODEL-De "A shape sits at a level"** (`options:human_first`). Ruling: an option holds a list
+  of shapes, each at the level its writer judges; in a context, a shape is a code block inside a
+  level. Options:
+  - `levelled`: each shape names its level;
+  - `detail`: shapes show from `detail` only;
+  - `single`: one shape per option, always shown.
+
+  Chosen `levelled`.
+- **MODEL-Df "A reference may quote a report"** (`options:human_first`). Ruling: a reference
+  names an item with a pin, and may carry a sentence copied from a report, which `check` holds to
+  the report's text. Options:
+  - `quote`: copied text, checked against the report;
+  - `section`: a selector into the report's markdown, such as a heading;
+  - `id`: the id alone, as before.
+
+  Chosen `quote`.
 - **Requirements (MODEL):**
-  - spottor SHALL hold, for each item, a context of a background, references and reviews.
+  - spottor SHALL hold, for each item, a context of levels, references and reviews.
+  - spottor SHALL keep the revision of an item when only its context changes.
   - spottor SHALL keep the question and the options of a decision apart from its choice.
   - IF an item lacks a part of the context that its kind needs, THEN spottor SHALL report a
-    diagnostic at the level that the configuration sets.
-  - IF the background of an item holds more words than the configuration allows for the rung of
-    the item, THEN spottor SHALL report a warning.
-  - IF the references of a context name an item that does not exist, THEN spottor SHALL report an
-    error.
-  - spottor SHALL keep the revision of an item when only its context changes.
-  - spottor SHALL write the context of an item and the options of a decision on command.
+    diagnostic at the configured level.
+  - IF a level of a context holds more words than its configured maximum, or fewer than its
+    minimum, THEN spottor SHALL report a warning.
+  - spottor SHALL leave references, quotes and code blocks out of the word count of a level.
+  - IF a reference names an item that does not exist, THEN spottor SHALL report an error.
+  - IF a quote no longer appears in the report it names, THEN spottor SHALL report an error.
+  - spottor SHALL write the context of an item, and the options of a decision or a question, on
+    command.
+  - MODEL-R014 amended: IF an option of a decision is neither chosen nor rejected, THEN spottor
+    SHALL report a diagnostic. (It folds into `missing-context`.)
 
-**REVIEW** (mode `options:human_first`)
+### REVIEW
 
-- **REVIEW-Da "A person's review ends a decision taken alone".** Ruling: an item is taken without
-  a human until a person reviews it, and the review's outcome joins its context. Options:
+- **REVIEW-Da "A person's review is recorded in the context"** (`options:human_first`). Ruling:
+  an item is taken without a human until a person reviews it; the review's person, date, outcome
+  and note join its context. Options:
   - `entry`: a review entry; `on_behalf` stays, so confidence can later be compared with
     outcomes;
   - `clear`: remove `on_behalf`;
   - `status`: a new lifecycle state.
 
   Chosen `entry`.
+- **REVIEW-Db "The agent records the reviews a person gives"** (`options:human_first`). Ruling:
+  when a person gives feedback on an item, the agent records a review entry for that person; a
+  later change by the agent is not reviewed until the person agrees to it. Options:
+  - `agent`: the agent records the entry for the person it acts for;
+  - `person`: only a command run by the person counts;
+  - `viewer`: the viewer records it when the person opens the item (state in the viewer).
+
+  Chosen `agent`.
+- **REVIEW-Dc "When a human last saw an item"** (`recommend:agent_first`). Ruling: the latest of
+  a write by a person, a write by an agent at a rung below `autonomous`, and a review entry by a
+  person; with none, never, which counts as the longest time. Only recorded events count.
+  Options:
+  - `recorded`: recorded events only;
+  - `opened`: the viewer also records each time a person opens an item;
+  - `rung`: no date, only whether a human ever took part.
+
+  Chosen `recorded`.
+- **REVIEW-Dd "A context is checked again when what it explains changes"**
+  (`recommend:agent_first`; question 5 below). Ruling: `as_of` pins the item's revision and its
+  anchored code, and each reference pins its target; a change to any of them makes the context
+  due, a warning by default; a context write or `spottor context ID --reviewed` clears it.
+  Options:
+  - `pinned`: pins and a lint;
+  - `guide`: the guide asks the agent to keep context current, with no check;
+  - `age`: a context is due again after a fixed time.
+
+  Chosen `pinned`.
 - **Requirements (REVIEW):**
-  - WHEN a person reviews an item with an outcome, spottor SHALL add the outcome, the date and the
-    person to the context of the item.
-  - IF an agent records a review outcome, THEN spottor SHALL refuse the write.
+  - WHEN a review is recorded, spottor SHALL add the person, the date, the outcome and a note to
+    the context of the item.
+  - IF an agent records a review for a person it does not act for, THEN spottor SHALL refuse the
+    write.
+  - spottor SHALL show, for each item, the date a human last saw it, or that no human has.
+  - WHEN an item is rephrased, its anchored code changes, or an item its context references
+    changes, spottor SHALL report its context as due.
+  - WHEN a context is written or marked reviewed, spottor SHALL record the revisions and the code
+    it now explains.
 
-**VIEW** (mode `options:human_first`)
+### AUTO and ANCHOR
 
-- **VIEW-Da "What is shown first follows the autonomy".** Options:
-  - `follow`: blind first when the item was taken without a human, answer first otherwise;
-  - `always-blind`;
-  - `always-answer`.
-
-  Chosen `follow`.
-- **Requirements (VIEW):**
-  - WHILE a decision is taken without a human, spottor SHALL show its choice after its background,
-    question and options, folded.
-  - WHEN `show` runs with `--blind`, spottor SHALL leave out the choice of a decision.
-
-**ANCHOR / AUTO** (mode `recommend:agent_first`: options shown, and nikessel chose otherwise than
-suggested)
-
-- **AUTO-D009 amended.** Ruling: the code mode is a property of the anchored code, held once for
-  each piece of code. Options:
+- **AUTO-D009 amended** (`recommend:agent_first`: the agent suggested `link`, nikessel chose
+  `code`). Ruling: the code mode is a property of the anchored code, held once for each piece of
+  code. Options:
   - `requirement`: one mode per requirement, as before;
-  - `link`: one mode per requirement's anchor;
+  - `link`: one mode on each anchor, with a check that keeps the copies for the same code equal;
   - `code`: one record per piece of code, which requirements name;
   - `commit`: a trailer on each commit, read through blame;
   - `notes`: line attribution in git notes.
 
-  Chosen `code`.
-- **ANCHOR-Da "Code records are kept in one file, keyed by selector".** Options:
-  - `file`: `code.json` keyed by selector;
+  Chosen `code`. The sample in part 4.
+- **AUTO-Da "Writing context has its own autonomy"** (`options:human_first`). Ruling: the
+  autonomy setup holds a default and a ceiling for writes of context, apart from those of the
+  kind; the default is `autonomous`. A write of context records its own act, `context`, so it
+  doesn't count as a change to the item's content. Options:
+  - `own`: an entry of its own in the setup;
+  - `kind`: context follows the mode of the item's kind;
+  - `fixed`: always `autonomous`, with no setting.
+
+  Chosen `own`.
+- **ANCHOR-Da "Code records are kept in one file, keyed by selector"**
+  (`recommend:agent_first`). Options:
+  - `file`: `code.json` at the spec root, keyed by selector;
   - `ids`: `CODE-NNN` files that requirements name by id.
 
   Chosen `file`.
-- **Requirements (ANCHOR / AUTO):**
+- **Requirements (AUTO and ANCHOR):**
   - AUTO-R011 amended: spottor SHALL record the code mode of each anchored piece of code once,
-    whatever the number of requirements that anchor it.
+    however many requirements anchor it.
   - WHEN an anchor names code that already has a record, spottor SHALL keep the mode of that
-    record unless the write declares another.
+    record unless the write declares another. (The bug hit in ea89c8c becomes its test.)
   - IF the code mode of a piece of code is above the ceiling of a requirement that anchors it,
     THEN spottor SHALL refuse the write.
+  - spottor SHALL count the anchored code of each mode in the statistics of modes.
+  - spottor SHALL hold a write of context to the default and the ceiling that the setup gives for
+    context.
+  - spottor SHALL record a write of context with an act of its own.
   - IF a requirement names code that has no record, THEN spottor SHALL report an error.
   - IF no requirement names a code record, THEN spottor SHALL report an error.
-  - spottor SHALL count the anchored code of each mode in the statistics of modes.
 
-**STORE / CLI** (mode `options:human_first`)
+### VIEW
 
-- **STORE-D004 amended "A run finds the spec around it".** Ruling: a run uses the spec whose
-  directory holds the place where it runs; else the specs at or below that place; else the one
-  spec in the repository. The root stays the git root.
-- **CLI-Da "Typed paths are read from where spottor runs".** Options:
-  - `here`: the current directory, as Cargo does;
-  - `root`: the repository root, as before.
+- **VIEW-Da "What is shown first follows whether a human has seen the item"**
+  (`options:human_first`). Ruling: a decision no human has seen shows its context, question and
+  options first, with its choice, reasons and reviews folded behind them; any other decision
+  shows its answer first. Options:
+  - `follow`: blind first until a human has seen it;
+  - `blind`: always blind first;
+  - `answer`: always the answer first.
 
-  Chosen `here`.
-- **Requirements (STORE / CLI):**
+  Chosen `follow`.
+- **VIEW-Db "spottor shows the depth it is asked for"** (`recommend:agent_first`). Ruling: the
+  views print every level; `show` prints up to the level asked for (all by default) and the date
+  a human last saw the item; choosing the depth from that date is left to the viewer and to the
+  agent, through the guide. Options:
+  - `asked`: full views, `show --level`, the depth chosen by the reader;
+  - `dated`: spottor picks the depth from the date, in views and `show`; the views would then
+    change with the date, against VIEW-D005 (the same input gives the same output);
+  - `summary`: views and `show` print the summary only, the rest on request.
+
+  Chosen `asked`.
+- **Requirements (VIEW):**
+  - WHILE no human has seen a decision, spottor SHALL show its choice, reasons and reviews after
+    its context, question and options, folded.
+  - WHEN `show` runs with `--blind`, spottor SHALL leave out the choice of a decision.
+  - WHEN `show` runs with a level, spottor SHALL print the context and the shapes up to that
+    level.
+  - spottor SHALL print every level of the context of an item in its view.
+
+### STORE, CLI and GUIDE
+
+- **STORE-D004 amended "A run finds the spec around it"** (`options:human_first`). Ruling: a run
+  uses the spec whose directory holds the place where it runs; else the specs at or below that
+  place; else the one spec in the repository. The root stays the git root.
+- **CLI-Da "Typed paths are read from where spottor runs"** (`options:human_first`). Options:
+  - `here`: from the current directory, as Cargo does;
+  - `root`: from the repository root, as before.
+
+  Chosen `here`. `lint:` selectors stay at the root.
+- **NEED-0xx "The documented defaults are the tool's defaults"** (`options:human_first`).
+  Statement: a user finds the default of every option in one file, and it is the default the tool
+  uses.
+- **STORE-Da "An example configuration lists every option at its default"**
+  (`options:human_first`). Options:
+  - `example`: `spottor.example.toml` in the repository, held to the code by a test both ways;
+  - `docs`: the defaults written in `docs/format.md` only, as now;
+  - `printed`: a command prints the defaults from the code, so there is nothing to drift.
+
+  Chosen `example`. This repo's own `spottor.toml` stays as it is: it sets values that differ from
+  the defaults.
+- **GUIDE-Da "A guide on writing context"** (`options:human_first`). Ruling: `spottor guide
+  context` prints the principles, what each level holds by kind, how deep to show an item by when
+  a human last saw it, recording a human's reviews, and keeping context current. Options:
+  - `guide`: a guide of its own, which the method guide points to;
+  - `kinds`: a part of each kind's guide;
+  - `docs`: a document in the repository that spottor doesn't print.
+
+  Chosen `guide`.
+- **Requirements (STORE, CLI and GUIDE):**
   - WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.
   - WHEN no spec is at or below the directory where spottor runs, and the repository holds one
     spec, spottor SHALL use that spec.
   - spottor SHALL read a selector typed on the command line relative to the directory where it
     runs, and store it relative to the repository root.
+  - spottor SHALL ship an example configuration that sets every option to the value it takes when
+    unset. (Enforcer: a test that the example's values equal the code's defaults, and that it
+    lists every option.)
+  - spottor SHALL print a guide on writing context.
 
 ## 4. Samples
 
 ### AUTO-D009 in the new shape
 
-This decision was taken without a human, then changed on review, so it also shows a review entry.
+The decision was taken without a human, then changed on review, so it also shows a review entry.
+Before that review, the viewer would have shown everything blind; now nikessel has seen it, so
+the answer shows first.
 
 ```json
 {
   "title": "Code carries its mode for each piece of code",
   "context": {
-    "background": "A **mode** records how much the agent decided in a piece of work, as a rung on a ladder: `facts_only`, `options`, `recommend`, `autonomous` (or `unknown:WHY`). Items record the mode of each write in `writes`. This decision is about the *code*: how the mode the code was written at is recorded.\n\nAn **anchor** ties a requirement to the code that implements or enforces it: a selector such as `src/cli/commands/check.rs::run` and a hash of that code. Spec ids are not allowed in source files (ANCHOR-D007), so a mode record lives in the spec or in git.\n\nWhy it matters: NEED-003 and F45 ask for an honest record of how much of each item and each piece of code the agent decided, so that the rungs can later be compared by what they cost (how much `autonomous` code was rewritten, against code written with the human closer). The comparison is only as fine as the record.\n\nThe hard cases:\n- **Shared code:** 56 of the 543 anchored selectors are named by more than one requirement; `check.rs::run` by seven. Whatever holds the mode must give such code one answer.\n- **Mixed authorship:** the agent builds a function and nikessel later rewrites part of it by hand.\n- **Linking existing code:** anchoring code that already exists to a further requirement says nothing about how that code was written.\n\nGit's author field does not answer it: Claude Code adds a `Co-Authored-By` trailer that says an agent took part, not at which rung. toulmin 0.6.0 held one `code_mode` per requirement. The outside tool git-ai records per line, in git notes, which lines an agent wrote.",
-    "refs": ["NEED-003", "AUTO-R011", "ANCHOR-D007"],
+    "summary": "Where spottor records the **mode** that a piece of code was written at: how much the agent decided, as a rung from `facts_only` to `autonomous`. The record feeds the later comparison of each rung against the rework it caused (NEED-003), so it must give each piece of code one honest answer, including code that several requirements anchor.",
+    "overview": "A **mode** records how much the agent decided in a piece of work: `facts_only`, `options`, `recommend` or `autonomous`, or `unknown` with a reason. Every write to an item records one. This decision is about the *code*: where the mode it was written at is kept.\n\nAn **anchor** ties a requirement to the code that implements or enforces it, by a selector such as `src/cli/commands/check.rs::run` and a hash of that code. Spec ids may not appear in source files (ANCHOR-D007), so the record lives in the spec or in git.\n\nThree cases make it hard:\n- **Shared code:** 56 of the 543 anchored selectors are named by more than one requirement, and `check.rs::run` by seven. Each needs one answer.\n- **Mixed authorship:** the agent writes a function, and nikessel later rewrites part of it by hand.\n- **Linking existing code:** anchoring code that already exists to a further requirement says nothing about how that code was written.",
+    "detail": "**What the record is for.** F45 asks whether letting the agent decide more paid off. In outline, the comparison reads:\n\n```text\nfor each piece of anchored code:\n    mode  = the mode it was written at\n    churn = lines changed since it was first built   (from git)\nreport churn per mode, against lines built per mode\n```\n\nIt is only as fine as the record. A mode held more than once for the same code can count it under two rungs; a mode per line can tell nikessel's edit from the agent's.\n\n**What git says.** A commit's author is whoever ran git. Claude Code adds a `Co-Authored-By` trailer, which says an agent took part, not at which rung. Git alone can't answer the question.\n\n**Comparable tools.** toulmin 0.6.0 held one `code_mode` on each requirement, set when it was built. git-ai, an outside tool, has the agent's harness write line ranges into git notes, saying which lines an agent wrote.\n\n**What else it touches.**\n- AUTO-R011 states that the mode is recorded.\n- The ceiling: a write whose mode is above the strictest ceiling that reaches it is refused (AUTO-R005, AUTO-R006). Shared code is reached by the ceilings of every requirement that anchors it.\n- `stats modes` totals items by mode (AUTO-R010); code needs the same totals, whichever option holds its mode.\n- `check --fix` rewrites a selector when its code moves, so whatever holds the mode must move with it.",
+    "record": "Session 8, batch 1, question 4 asked how the code records its mode (draft SG-AUTO-02). The agent took the decision for nikessel on the night of 2026-11-25, with low confidence, so it was on the list of the least sure decisions.\n\nOn 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec too thin to review: a one-line context and one rejected option. That led to the design of context itself. The question was put again with the shared-code case spelled out, and two further options for holding the mode once per piece of code (`link` and `code`).",
+    "refs": [
+      {"item": "NEED-003", "revision": "8d1f0c2a77e4"},
+      {"item": "AUTO-R011", "revision": "2b9e04d1c6a3"},
+      {"item": "ANCHOR-D007", "revision": "e1a7735c09bf"},
+      {"item": "AUTO-R006", "revision": "4c0d9e8f12aa"}
+    ],
     "reviews": [
       {"date": "2026-11-26", "by": "nikessel", "outcome": "changed",
-       "note": "The mode belongs to the code: two requirements can anchor the same code, so neither the requirement nor the link can hold it. It is kept in the spec, not in commit trailers: a trailer means walking history, and it grows with every requirement linked to the same code."}
-    ]
+       "note": "Options shown with the agent's suggestion, `link`; nikessel chose `code`: two requirements can anchor the same code, so the mode is a property of the code itself, which the requirements link to. Not a commit trailer: reading it means walking history, and it grows with every requirement linked to the same code."}
+    ],
+    "as_of": {"revision": "570f81435470"}
   },
   "question": "Where does spottor record the mode that a piece of code was written at?",
   "options": {
     "requirement": {
       "summary": "One mode on each requirement, set when it is built.",
-      "shape": "\"code_mode\": \"autonomous\"   (a field on the requirement)",
-      "gain": "One field and one flag; easy to total per rung.",
-      "cost": "Shared code gets one mode per requirement, which can disagree; a later edit or a new link changes it without anyone writing that code."
+      "gain": "One field and one flag, and totals by rung come straight from the requirements.",
+      "cost": "Code that several requirements anchor gets one mode from each, which can disagree; linking existing code to a requirement gives it a mode nobody wrote it at.",
+      "shapes": [{"level": "summary", "lang": "json", "text": "\"code_mode\": \"autonomous\"   // a field of the requirement"}]
     },
     "link": {
-      "summary": "One mode on each anchor inside a requirement.",
-      "shape": "\"implementation\": [{\"selector\": \"src/x.rs::f\", \"hash\": \"…\", \"mode\": \"autonomous\"}]",
-      "gain": "Finer than one per requirement; rides on the anchor hash, so a change to the code is already noticed.",
-      "cost": "Code anchored by several requirements holds several copies of its mode, which can disagree."
+      "summary": "One mode on each anchor, with a check that keeps the copies for the same code equal.",
+      "gain": "Nothing new to find: the mode sits beside the hash it describes, and `anchor` updates every copy at once.",
+      "cost": "The mode is stored once for each requirement that anchors the code, and every write to one copy must touch all the others.",
+      "shapes": [{"level": "summary", "lang": "json", "text": "\"implementation\": [{\"selector\": \"src/x.rs::f\", \"hash\": \"…\", \"mode\": \"autonomous\"}]"}]
     },
     "code": {
-      "summary": "One record per piece of code, holding its hash and mode; requirements name it.",
-      "shape": "code.json: {\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}\nrequirement: \"implementation\": [\"src/x.rs::f\"]",
-      "gain": "One answer per piece of code however many requirements name it; linking existing code does not change it.",
-      "cost": "A new file to keep in step with renames and removals; one mode per piece of code, so an edit inside a function still shares its label."
+      "summary": "One record per piece of code, holding its hash and mode, which requirements name.",
+      "gain": "One answer per piece of code, however many requirements name it; linking existing code leaves it alone.",
+      "cost": "A new file to keep in step with renames and removals; one mode per piece of code, so a hand edit inside a function shares its label.",
+      "shapes": [
+        {"level": "summary", "lang": "json", "text": "code.json: {\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}"},
+        {"level": "detail", "lang": "json", "text": "// a requirement names the record by its selector\n\"anchors\": {\"implementation\": [\"src/x.rs::f\"],\n            \"enforcer\": [{\"class\": \"test\", \"selector\": \"tests/x.rs::f_works\"}]}"}
+      ]
     },
     "commit": {
       "summary": "A trailer on each commit, read through `git blame`.",
-      "shape": "Spottor-Mode: recommend:human_first   (a commit trailer)",
-      "gain": "Line by line, so mixed authorship is exact; churn per rung comes from history.",
-      "cost": "Costly and slow to read; rebases and squashes must keep trailers; the record lives outside the spec."
+      "gain": "Line by line, so mixed authorship is exact, and churn per rung comes from history.",
+      "cost": "Slow to read, since it walks history; rebases and squashes must keep the trailers; the record lives outside the spec.",
+      "shapes": [{"level": "summary", "lang": "text", "text": "Spottor-Mode: recommend:human_first   (a commit trailer)"}]
     },
     "notes": {
-      "summary": "Line attribution in git notes written by the agent's harness, as git-ai does.",
-      "shape": "refs/notes/…: line ranges → agent session",
-      "gain": "Exact for mixed commits, with nothing to type.",
-      "cost": "Needs a hook in every agent and an outside format; notes are not pushed by default; says agent or human, not the rung."
+      "summary": "Line attribution in git notes, written by the agent's harness, as git-ai does.",
+      "gain": "Exact for mixed commits, with nothing for anyone to type.",
+      "cost": "Needs a hook in every agent and an outside format; notes are not pushed by default; it says agent or human, not the rung.",
+      "shapes": [{"level": "detail", "lang": "text", "text": "refs/notes/ai: commit → [{file, lines 12-40, agent session}]"}]
     }
   },
   "ruling": "The code mode is a property of the anchored code, held once for each piece of code.",
-  "chosen": {"key": "code", "because": "Two requirements can anchor the same code, so only a record of the code itself gives one answer; it stays in the spec, where it can change over time and be found without walking history."},
+  "chosen": {"key": "code", "because": "Two requirements can anchor the same code, so only a record of the code itself gives one answer. It stays in the spec, where it can change over time and be read without walking history."},
   "rejected": {
     "requirement": "Shared code would carry as many modes as requirements, and linking existing code would overwrite how it was written.",
-    "link": "The same code anchored twice holds two copies that can disagree.",
+    "link": "It stores the same fact once per requirement and needs a check to keep the copies equal; the mode belongs to the code, not to the link.",
     "commit": "Reading it means walking history, and a trailer grows with each requirement linked to the same code.",
     "notes": "Outside the spec, not pushed by default, and it gives agent or human rather than a rung."
   }
 }
 ```
 
+The revisions above are placeholders. The other fields (`status`, `writes`, `lock_in`, `grounds`,
+`on_behalf`) are as before and left out here.
+
 ### A requirement (AUTO-R011 as amended)
 
-> **background:** The mode the code was written at is what F45 compares against later churn, so
-> each piece of anchored code needs exactly one. The record sits on the code (AUTO-D009), so a
-> requirement that links existing code does not change how that code is said to have been
-> written. Checked by tests, since the mode is read from files at run time, where the compiler
-> does not reach.
+> **summary:** F45 compares each rung against the rework it later caused, so each piece of
+> anchored code needs exactly one mode, however many requirements anchor it.
+>
+> **overview:** The mode sits on the code's record (AUTO-D009), so a requirement that links
+> existing code doesn't change how that code is said to have been written. Checked by tests,
+> since the mode is read from files at run time, where the compiler doesn't reach.
+>
 > **refs:** AUTO-D009, NEED-003
 
 ### A need (NEED-003)
 
-> **background:** nikessel wants to know, later, which parts of the spec and the code the agent
-> decided, and at what rung. Without that, there's no way to tell whether letting the agent
-> decide more paid off or caused rework (F45). It came from session 1. It is the reason every
-> write records a mode, and the reason code records one too.
+> **summary:** nikessel wants to know later what the agent decided, in the spec and the code, and
+> at what rung, to tell whether that paid off or caused rework.
+>
+> **overview:** It is why every write records a mode, and why code records one too (AUTO-D009).
+> F45 builds the comparison on it.
+>
+> **record:** It came from session 1 (2026-11-23).
+>
 > **refs:** AUTO-D009
 
 ### A question from the review pass (RV-RULE-01, a ruling left open)
 
-This becomes **AUTO-Qn "Where a write of unknown mode stands against a ceiling"**. Its
-background is the brief's context, cut to what a reader needs and checked against the code. Its
-options are the brief's three, each with summary, shape, gain and cost. There is no answer until
-nikessel gives one.
+This becomes **AUTO-Qn "Where a write of unknown mode stands against a ceiling"**. Its levels are
+cut from the brief's context and checked against the code. Its options are the brief's three, each
+with a summary, a gain, a cost and shapes. There is no answer until nikessel gives one.
 
 ## 5. How the work is split
 
 1. **Phase 0 items:** I write them myself (part 3), after you agree.
 2. **Code, migration, viewer (Phases 1–4 and 6):** I write them myself, in sequence. They touch
-   the same files, so splitting them gives conflicts.
+   the same files, so splitting them gives conflicts. The Phase 0 items get their levelled
+   context once Phase 1 lands.
 3. **Context content (Phase 5), with Opus 5.5 subagents:**
    - **Pilot first.** One agent writes the AUTO area (14 decisions, the requirements, AUTO's
-     questions from the review pass). You read it, in the viewer or as a file, and we adjust part
+     questions from the review pass). You read it, in the viewer or as a file, and we adjust parts
      1 and 2 before anything else is written.
    - **Then one agent per remaining area** (ANCHOR, CLI, GUIDE, LANG, MODEL, PARSE, REVIEW, STORE,
      VIEW), plus one for the spec-wide kinds (needs, non-goals, dimensions, groups, reports, the
@@ -297,22 +555,45 @@ nikessel gives one.
 
      It writes a draft file (`/root/spottor-build/context/<AREA>.toml`) and nothing else.
    - **I check every draft before applying it:**
-     - limits and refs (by script);
-     - neutrality of the decision options (by script and by reading);
+     - the words per level, refs and quotes (by `spottor check` on a scratch copy);
+     - the neutrality of the decision options and the blind levels (by script and by reading);
      - facts against the code (by sampling).
 
-     Then I apply it through spottor's own commands, so every change is a recorded write
-     (`autonomous`, for nikessel, delegated).
+     Then I apply it through spottor's own commands, so every change is a recorded write (act
+     `context`, `autonomous`, for nikessel, delegated).
 4. **Questions from the review pass:** the 13 rulings, 7 format changes and 5 spec rewordings
    become Question items in their areas. They are written by the agent for that area.
 
-## 6. To agree before starting
+## 6. To agree in round 3
 
-1. The principles in part 1, and the limits per rung (300 / 400 / 600 / 800 words).
-2. What each kind's context covers (part 2), and the typical sizes.
-3. The Phase 0 items, their options and the chosen keys (part 3).
-4. The samples (part 4): is AUTO-D009 the right depth and shape?
-5. The process (part 5): pilot on AUTO, you read it, then the rest.
+1. Yes to the item list in part 3?
+2. Yes to the AUTO-D009 sample in part 4: its depth, the four levels, the shapes at their levels,
+   and the review entry?
+3. **Question:** what are the default maximums for kinds other than decisions and questions?
+   - A. Half for every other kind (30, 100, 200, 300). Cost: a need or non-goal that grew from a
+     long discussion may hit the limit.
+   - B. Half for requirements only; every other kind gets the decision's full numbers. Cost: the
+     limit stops signalling an item that does too much.
+   - C. Set per kind, from what part 2 expects each kind to hold. Cost: eight sets of numbers to
+     tune before any content exists to tune them on.
+
+   **Suggested:** A. The pilot will show where it pinches, and the numbers are configuration.
+   **Why you:** it sets how much you'll be shown at each level.
+4. **Question:** when the agent changes an item at `autonomous` after you last saw it, how does it
+   count?
+   - A. The date stays; the item is marked "changed since you last saw it", and the viewer shows
+     it from `overview` at least. Cost: one more state for the viewer to show.
+   - B. As never seen: blind first, everything shown. Cost: a small fix to an item you know well
+     reopens it in full.
+   - C. The date stays, with no mark. Cost: you may not notice the change.
+
+   **Suggested:** A.
+   **Why you:** it's about what you want to be shown.
+5. You didn't comment on the re-review triggers in round 2, so they stand as proposed: the item
+   rephrased, its anchored code changed, or a referenced item changed; a warning by default. Are
+   they complete? And is it right that spottor's own output stays free of dates (views print every
+   level; `show --level` prints what the agent asks for), with the 7, 30 and 90 day depths living
+   in the viewer and the guide?
 
 ## Answers, round 1 (nikessel, 2026-11-26)
 
