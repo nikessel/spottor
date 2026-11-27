@@ -37,7 +37,7 @@
       "date": "2026-11-26",
       "act": "created",
       "mode": {
-        "options": "human_first"
+        "recommend": "agent_first"
       },
       "author": {
         "agent": {
@@ -52,7 +52,7 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": {
-        "options": "human_first"
+        "recommend": "agent_first"
       },
       "author": {
         "agent": {
