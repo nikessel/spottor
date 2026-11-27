@@ -7,6 +7,7 @@
       "id": "B01",
       "title": "Four answers that settle about sixty items",
       "mode": "think",
+      "applied": "2026-11-27",
       "why": "Each answer here is a rule for many items at once, so a minute here saves the most minutes later. The first decides how much of the rest of this queue you read at all.",
       "entries": [
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide", "n": 1, "title": "Who settles the 29 low-stakes open questions", "settles": 29,
@@ -72,44 +73,6 @@
       ]
     },
     {
-      "id": "B06",
-      "title": "Quick: storage, and how strict spottor is",
-      "mode": "skim",
-      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
-      "entries": [
-        { "id": "STORE-Q001" }, { "id": "STORE-Q002" }, { "id": "STORE-Q003" }, { "id": "STORE-Q004" }, { "id": "STORE-Q005" },
-        { "id": "STORE-Q006" }, { "id": "MODEL-Q003" }, { "id": "MODEL-Q004" }, { "id": "REVIEW-Q006" }
-      ]
-    },
-    {
-      "id": "B07",
-      "title": "Quick: reviews, and what the record keeps",
-      "mode": "skim",
-      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
-      "entries": [
-        { "id": "REVIEW-Q002" }, { "id": "REVIEW-Q003" }, { "id": "REVIEW-Q004" }, { "id": "REVIEW-Q005" },
-        { "id": "AUTO-Q002" }, { "id": "AUTO-Q003" }, { "id": "AUTO-Q004" }, { "id": "AUTO-Q005" }
-      ]
-    },
-    {
-      "id": "B08",
-      "title": "Quick: anchors, parsers and the views",
-      "mode": "skim",
-      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
-      "entries": [
-        { "id": "ANCHOR-Q002" }, { "id": "ANCHOR-Q003" }, { "id": "ANCHOR-Q004" }, { "id": "PARSE-Q001" }, { "id": "PARSE-Q002" }, { "id": "VIEW-Q001" }
-      ]
-    },
-    {
-      "id": "B09",
-      "title": "Quick: words and commands",
-      "mode": "skim",
-      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
-      "entries": [
-        { "id": "LANG-Q001" }, { "id": "LANG-Q002" }, { "id": "LANG-Q003" }, { "id": "CLI-Q001" }, { "id": "CLI-Q002" }, { "id": "CLI-Q004" }
-      ]
-    },
-    {
       "id": "B10",
       "title": "Decided for you: anchors, parsers and the views",
       "mode": "skim",
@@ -137,6 +100,52 @@
       "entries": [
         { "id": "REVIEW-D014" }, { "id": "REVIEW-D011" }, { "id": "REVIEW-D012" }, { "id": "REVIEW-D013" }, { "id": "REVIEW-D016" },
         { "id": "STORE-D008" }, { "id": "STORE-D009" }, { "id": "LANG-D003" }, { "id": "LANG-D009" }, { "id": "AUTO-D006" }, { "id": "AUTO-D011" }
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Quick: storage, and how strict spottor is",
+      "mode": "skim",
+      "settled_by": "agent",
+      "after": ["B02", "B03", "B04", "B05"],
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "STORE-Q001" }, { "id": "STORE-Q002" }, { "id": "STORE-Q003" }, { "id": "STORE-Q004" }, { "id": "STORE-Q005" },
+        { "id": "STORE-Q006" }, { "id": "MODEL-Q003" }, { "id": "MODEL-Q004" }, { "id": "REVIEW-Q006" }
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Quick: reviews, and what the record keeps",
+      "mode": "skim",
+      "settled_by": "agent",
+      "after": ["B02", "B03", "B04", "B05"],
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "REVIEW-Q002" }, { "id": "REVIEW-Q003" }, { "id": "REVIEW-Q004" }, { "id": "REVIEW-Q005" },
+        { "id": "AUTO-Q002" }, { "id": "AUTO-Q003" }, { "id": "AUTO-Q004" }, { "id": "AUTO-Q005" }
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Quick: anchors, parsers and the views",
+      "mode": "skim",
+      "settled_by": "agent",
+      "after": ["B02", "B03", "B04", "B05"],
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "ANCHOR-Q002" }, { "id": "ANCHOR-Q003" }, { "id": "ANCHOR-Q004" }, { "id": "PARSE-Q001" }, { "id": "PARSE-Q002" }, { "id": "VIEW-Q001" }
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Quick: words and commands",
+      "mode": "skim",
+      "settled_by": "agent",
+      "after": ["B02", "B03", "B04", "B05"],
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "LANG-Q001" }, { "id": "LANG-Q002" }, { "id": "LANG-Q003" }, { "id": "CLI-Q001" }, { "id": "CLI-Q002" }, { "id": "CLI-Q004" }
       ]
     }
   ]

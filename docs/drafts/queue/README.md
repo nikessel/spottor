@@ -51,7 +51,9 @@ kind `answer` or `batch` in `/root/spottor-build/comments/comments.jsonl`
 
 The agent applies a batch's answers in the spec, then sets `"applied": "<date>"` on the batch in
 `queue.json` and may reply in place (POST a comment with `author: "agent"`). It re-ranks the batches
-still to come when an answer changes them.
+still to come when an answer changes them. A batch with `"settled_by": "agent"` is the agent's to settle once the
+batches in its `after` are applied; the viewer shows it as the agent's and does not count it as
+waiting for nikessel.
 
 ## For nikessel to decide
 
@@ -70,3 +72,7 @@ still to come when an answer changes them.
 
    **Suggested:** B. You still see every change to your rulings, at less than a third of the time of
    C. **Why you:** it decides how far the agent may change your rulings without you seeing them.
+
+   **Answer (nikessel, 2026-11-27):** A, after batches 2 to 5. The agent re-derives each Suggested
+   from those answers, settles the low-risk ones for nikessel, and asks again about any that is not
+   low risk. Batches 6 to 9 are marked the agent's (`"settled_by": "agent"`) and moved to the end.

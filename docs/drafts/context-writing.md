@@ -928,3 +928,42 @@ These were not acted on. Each is in the area's draft notes in more detail.
   part of D013; REVIEW-D012 `two` ("authors mixed the two up"), REVIEW-D009 `named`.
 - **Words agents wrote around** (worth adding to the vocabulary): README, draft, doc, trust, budget,
   probability, container, leaf, mistake, fill, traced, re-pin, focused, inform.
+
+## Answers on the area context (nikessel, 2026-11-27)
+
+nikessel answered batch 1 of the queue (the three questions above, and the queue README's first)
+by dictation. In the queue's order:
+
+1. **Who settles the 29 low-stakes open questions** (queue README): A, the agent takes each
+   Suggested, but only after batches 2 to 5 are answered, and only while each is low risk. "My
+   answers for the more fundamental questions should impact what the suggestions are for the low
+   stakes questions": the agent re-derives each Suggested from those answers and from answer 2
+   below, then records it on nikessel's behalf (medium confidence, review 2027-01-25). One that is
+   not low risk stays nikessel's. STORE-Q004 (the index) is settled now by answer 2: `index`.
+2. **Rulings that claim more than the code holds** (question 3 above): B, "build what each ruling
+   says unless you think that the ruling is incorrect"; the value judgment is the agent's. A
+   requirement is always built in full; when it is not, it is flagged as partly built, in a place
+   the agent chooses. The agent's judgments:
+   - GUIDE-D001, PARSE-D003, CLI-D018, MODEL-D010, STORE-D006 and STORE-R012, ANCHOR-D002 and
+     REVIEW-D015: build them. CLI-D018 is built as a fixture per diagnostic code and a test that
+     every code has one; insta and proptest are not part of the ruling. ANCHOR-D002 is built
+     without gix (VIEW-D006, which allows it, is in batch 5): the repository's own object format
+     and git's filters.
+   - REVIEW-D004: the code is wrong, not the ruling. A rise in grade is no longer a new revision.
+   - MODEL-D016 (spec-wide decisions and questions): waits for batch 3, where MODEL-Q001, STORE-D005
+     and MODEL-Q002 ask about the same mechanism.
+   - The partly-built mark: `anchors.unbuilt` on a requirement says what of the statement the code
+     does not do yet (`spottor anchor ID --unbuilt TEXT`, cleared with `--built`). A new warning,
+     `requirement-partly-built`, holds it up until it is finished or deferred (act `build`); the
+     built share counts it apart. Recorded as an ANCHOR decision the agent took for nikessel.
+3. **Your decisions that answer two questions** (question 2 above): A, split them all. Each half
+   keeps nikessel's ruling and the original's mode; the splits and relinks are written at
+   `recommend:agent_first`, as for the AUTO pilot.
+4. **Mode of the context-design decisions** (question 1 above): B, "if those two were not mine,
+   look through the transcripts". They were: the session of 2026-11-26 08:30 has "it should show
+   the blind brief first ... so we always start by showing without answers" (VIEW-D007), and 08:50
+   has "you might wanna make context a general concept that could be reused" (MODEL-D023), both
+   before any options. So MODEL-D023 and VIEW-D007 stay `options:human_first`; MODEL-D024, D027,
+   REVIEW-D019 and D020 are now `recommend:agent_first` (code/spottor 86bff8a, a hand edit). The
+   requirements under the four (MODEL-R019, R026, R027, REVIEW-R018, R019) were created
+   `agent_first` already; their status writes still say `options:human_first`, left as they are.
