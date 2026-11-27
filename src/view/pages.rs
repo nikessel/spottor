@@ -8,7 +8,8 @@ use super::text::{self, code, inline};
 use crate::model::context::ContextLevel;
 use crate::model::dictionary::{Dictionary, TermKind, TermStatus};
 use crate::model::grade::Grade;
-use crate::model::id::{AreaCode, ItemId, RequirementId};
+use crate::model::graph::{Graph, Role};
+use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::{Answer, EnforcerAnchor, Options, Selector};
 use crate::model::kinds::{
     Assumption, Core, Decision, Dimension, Group, Need, NonGoal, Question, Report, Requirement,
@@ -56,7 +57,7 @@ pub fn anchor(id: &ItemId) -> String {
 
 /// Every page, by path relative to the views directory.
 pub fn render_all(spec: &Spec) -> BTreeMap<PathBuf, String> {
-    let rev = Reverse::of(spec);
+    let rev = Graph::of(spec);
     let mut out = BTreeMap::new();
     out.insert(PathBuf::from(INDEX), index(spec));
     out.insert(PathBuf::from(NEEDS), needs(spec, &rev));
@@ -67,39 +68,6 @@ pub fn render_all(spec: &Spec) -> BTreeMap<PathBuf, String> {
         out.insert(area_page(code), area(spec, code, entry, &rev));
     }
     out
-}
-
-/// The links read the other way, computed once per render.
-#[derive(Debug, Default)]
-pub struct Reverse {
-    /// For each item, the requirements that name it as a parent.
-    pub refined_by: BTreeMap<ItemId, BTreeSet<RequirementId>>,
-    /// For each item, the items that link to it (parents, citations, groups served).
-    pub linked_from: BTreeMap<ItemId, BTreeSet<ItemId>>,
-}
-
-impl Reverse {
-    /// Read every link of the spec once.
-    pub fn of(spec: &Spec) -> Reverse {
-        let mut rev = Reverse::default();
-        for (id, r) in &spec.requirements {
-            for p in r.parents.ids() {
-                rev.refined_by
-                    .entry(ItemId::from(p.clone()))
-                    .or_default()
-                    .insert(id.clone());
-            }
-        }
-        for (id, item) in spec.items() {
-            for (target, _) in item.links() {
-                rev.linked_from
-                    .entry(target)
-                    .or_default()
-                    .insert(id.clone());
-            }
-        }
-        rev
-    }
 }
 
 /// A page being written: knows its depth below the views directory, for relative links.
@@ -337,9 +305,10 @@ impl<'a> Page<'a> {
         }
     }
 
-    fn refined(&mut self, id: &ItemId, rev: &Reverse) {
-        if let Some(children) = rev.refined_by.get(id) {
-            let ids = children.iter().map(|c| ItemId::Requirement(c.clone()));
+    fn refined(&mut self, id: &ItemId, rev: &Graph) {
+        let children = rev.linked_as(id, Role::Refines);
+        if !children.is_empty() {
+            let ids = children.into_iter().cloned();
             self.line(format!("- **Refined by:** {}", self.ids(ids)));
         }
     }
@@ -688,7 +657,7 @@ fn term_count(spec: &Spec) -> usize {
 // Spec-wide items
 // ---------------------------------------------------------------------------------------------
 
-fn needs(spec: &Spec, rev: &Reverse) -> String {
+fn needs(spec: &Spec, rev: &Graph) -> String {
     let mut p = Page::new(
         spec,
         0,
@@ -748,19 +717,23 @@ fn needs(spec: &Spec, rev: &Reverse) -> String {
     p.finish()
 }
 
-fn group(p: &mut Page<'_>, id: &ItemId, g: &Group, rev: &Reverse) {
+fn group(p: &mut Page<'_>, id: &ItemId, g: &Group, rev: &Graph) {
     p.item_heading("###", id, &g.core);
     p.quote(&g.description);
     p.core_facts(&g.core);
-    if let Some(needs) = rev.linked_from.get(id) {
-        p.line(format!("- **Needs:** {}", p.ids(needs.iter().cloned())));
+    let needs = rev.linked_as(id, Role::Serves);
+    if !needs.is_empty() {
+        p.line(format!(
+            "- **Needs:** {}",
+            p.ids(needs.into_iter().cloned())
+        ));
     }
     p.context(&g.core);
     p.reviews(&g.core);
     p.blank();
 }
 
-fn need(p: &mut Page<'_>, id: &ItemId, n: &Need, rev: &Reverse) {
+fn need(p: &mut Page<'_>, id: &ItemId, n: &Need, rev: &Graph) {
     p.item_heading("###", id, &n.core);
     p.quote(&n.statement);
     p.core_facts(&n.core);
@@ -775,7 +748,7 @@ fn need(p: &mut Page<'_>, id: &ItemId, n: &Need, rev: &Reverse) {
     p.blank();
 }
 
-fn non_goal(p: &mut Page<'_>, id: &ItemId, n: &NonGoal, rev: &Reverse) {
+fn non_goal(p: &mut Page<'_>, id: &ItemId, n: &NonGoal, rev: &Graph) {
     p.item_heading("###", id, &n.core);
     p.quote(&n.statement);
     p.core_facts(&n.core);
@@ -820,7 +793,7 @@ fn report(p: &mut Page<'_>, id: &ItemId, r: &Report, dir: &str) {
 // Area pages
 // ---------------------------------------------------------------------------------------------
 
-fn area(spec: &Spec, code: &AreaCode, entry: &AreaEntry, rev: &Reverse) -> String {
+fn area(spec: &Spec, code: &AreaCode, entry: &AreaEntry, rev: &Graph) -> String {
     let a = &entry.area;
     let mut p = Page::new(spec, 1, &format!("{code}: {}", a.name));
     p.line(inline(&a.purpose));
@@ -962,7 +935,7 @@ fn reason(spec: &Spec, r: &crate::model::setup::Reason) -> String {
     }
 }
 
-fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Reverse) {
+fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Graph) {
     p.item_heading("###", id, &r.core);
     p.quote(&r.statement);
     p.core_facts(&r.core);
@@ -1082,7 +1055,7 @@ fn question(p: &mut Page<'_>, id: &ItemId, q: &Question) {
     p.blank();
 }
 
-fn assumption(p: &mut Page<'_>, id: &ItemId, a: &Assumption, rev: &Reverse) {
+fn assumption(p: &mut Page<'_>, id: &ItemId, a: &Assumption, rev: &Graph) {
     p.item_heading("###", id, &a.core);
     p.quote(&a.statement);
     p.core_facts(&a.core);
@@ -1090,8 +1063,12 @@ fn assumption(p: &mut Page<'_>, id: &ItemId, a: &Assumption, rev: &Reverse) {
     p.line(format!("- **Grade:** {g}"));
     p.line(format!("- **Signpost:** {}", inline(&a.signpost)));
     p.line(format!("- **Verdict:** {}", text::verdict(&a.verdict)));
-    if let Some(citers) = rev.linked_from.get(id) {
-        p.line(format!("- **Cited by:** {}", p.ids(citers.iter().cloned())));
+    let citers = rev.linkers(id);
+    if !citers.is_empty() {
+        p.line(format!(
+            "- **Cited by:** {}",
+            p.ids(citers.into_iter().cloned())
+        ));
     }
     p.context(&a.core);
     p.reviews(&a.core);

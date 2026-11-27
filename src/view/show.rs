@@ -8,9 +8,10 @@ use serde::Serialize;
 use super::text;
 use crate::anchor::{Build, build_of};
 use crate::model::context::{Context, ContextLevel};
+use crate::model::graph::{Graph, links_of};
 use crate::model::history::WriteRecord;
 use crate::model::id::ItemId;
-use crate::model::kinds::{Answer, Chosen, OptionKey, Options};
+use crate::model::kinds::{Chosen, OptionKey, Options};
 use crate::model::point::{Event, Point};
 use crate::model::revision::Revision;
 use crate::model::spec::Fate;
@@ -324,50 +325,10 @@ fn json(id: &ItemId, item: ItemRef<'_>) -> Result<serde_json::Value, ShowError> 
 
 /// Every link from an item with its role and pin.
 pub fn out_links(item: ItemRef<'_>) -> Vec<(&'static str, ItemId, Option<Revision>)> {
-    let mut out = Vec::new();
-    match item {
-        ItemRef::Requirement(r) => {
-            for (p, pin) in r.parents.pins() {
-                out.push((
-                    "refines",
-                    ItemId::from(p.clone()),
-                    Some(pin.revision.clone()),
-                ));
-            }
-            for (id, pin) in r.cites.items() {
-                out.push(("cites", id, Some(pin.revision.clone())));
-            }
-        }
-        ItemRef::Decision(d) => {
-            for (id, pin) in d.grounds.items() {
-                out.push(("rests on", id, Some(pin.revision.clone())));
-            }
-            if let Some(q) = &d.answers {
-                out.push(("answers", ItemId::Question(q.clone()), None));
-            }
-        }
-        ItemRef::Need(n) => {
-            for (g, link) in &n.serves {
-                out.push(("serves", ItemId::Group(*g), Some(link.revision.clone())));
-            }
-        }
-        ItemRef::Question(q) => {
-            if let Some(Answer::Decision(d)) = &q.answer {
-                out.push(("answered by", ItemId::Decision(d.clone()), None));
-            }
-        }
-        ItemRef::Spike(s) => {
-            if let Some(r) = &s.report {
-                out.push(("reports in", ItemId::Report(r.clone()), None));
-            }
-        }
-        ItemRef::NonGoal(_)
-        | ItemRef::Group(_)
-        | ItemRef::Dimension(_)
-        | ItemRef::Report(_)
-        | ItemRef::Assumption(_) => {}
-    }
-    out
+    links_of(item)
+        .into_iter()
+        .map(|(role, target, pin)| (role.as_str(), target, pin))
+        .collect()
 }
 
 /// An id with its item's title, as `show` writes ids in its texts.
@@ -533,18 +494,18 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
             pinned,
         })
         .collect();
-    let mut linked_from = Vec::new();
-    for (other, o) in spec.items() {
-        for (role, target, _) in out_links(o) {
-            if target == id {
-                linked_from.push(LinkIn {
-                    role,
-                    id: other.clone(),
-                    title: o.core().title.clone(),
-                });
-            }
-        }
-    }
+    let linked_from = Graph::of(spec)
+        .linked_from(&id)
+        .into_iter()
+        .map(|(role, other)| LinkIn {
+            role: role.as_str(),
+            id: other.clone(),
+            title: spec
+                .item(other)
+                .map(|o| o.core().title.clone())
+                .unwrap_or_default(),
+        })
+        .collect();
     let core = item.core();
     // Only a decision has a choice to leave out.
     let blind = depth.blind && matches!(item, ItemRef::Decision(_));

@@ -8,6 +8,7 @@ pub mod context_checks;
 pub mod context_config;
 pub mod dictionary;
 pub mod grade;
+pub mod graph;
 pub mod history;
 pub mod id;
 pub mod kinds;

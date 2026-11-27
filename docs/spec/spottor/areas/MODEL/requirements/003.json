@@ -16,7 +16,7 @@
     ],
     "as_of": {
       "revision": "b521cda6afd5",
-      "code": "261f8881928b"
+      "code": "6bdfd62c1267"
     }
   },
   "review": {
@@ -90,6 +90,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the parent links of requirements form a cycle, THEN spottor SHALL report an error that names each item of the cycle.",
@@ -110,7 +149,8 @@
   ],
   "anchors": {
     "implementation": [
-      "src/model/checks.rs::parent_cycles"
+      "src/model/checks.rs::parent_cycles",
+      "src/model/graph.rs::<Graph>::parent_cycles"
     ],
     "enforcer": [
       {
@@ -120,6 +160,10 @@
       {
         "class": "test",
         "selector": "tests/model_checks.rs::a_chain_of_parents_is_no_cycle"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/graph.rs::tests::only_parent_links_make_a_cycle"
       }
     ]
   },

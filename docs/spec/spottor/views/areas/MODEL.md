@@ -74,14 +74,14 @@ The reason is part of the later link's type and may not be blank, so a file with
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A cycle is a property of the whole graph, which no type can rule out.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D006](../areas/MODEL.md#model-d006) How many parents a requirement may refine; [MODEL-D010](../areas/MODEL.md#model-d010) What code holds the graph of items and links
 - **Terms:** `parent`, `spottor`
-- **Implemented in:** `src/model/checks.rs::parent_cycles` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item` (autonomous), test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle` (autonomous)
+- **Implemented in:** `src/model/checks.rs::parent_cycles` (autonomous), `src/model/graph.rs::<Graph>::parent_cycles` (autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item` (autonomous), test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle` (autonomous), test: `src/model/graph.rs::tests::only_parent_links_make_a_cycle` (autonomous)
 
 **Summary.**
 
@@ -714,6 +714,31 @@ It is part of the `missing-context` check (MODEL-R020). It also reports a reject
 Written on 2026-11-26 with the context design; MODEL-R014 was retired the same day and names this one as its successor.
 
 - **Refers to:** [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [MODEL-R014](../areas/MODEL.md#model-r014) A decision names what it rejected (retired); [MODEL-R020](../areas/MODEL.md#model-r020) A missing part of a context
+
+### <a id="model-r028"></a>MODEL-R028 One graph of items and links
+
+> spottor SHALL read the links to each item from one graph of every link in the spec.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
+- **Cites:** [MODEL-D010](../areas/MODEL.md#model-d010) What code holds the graph of items and links
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/model/graph.rs` (autonomous), `src/view/show.rs::show` (autonomous), `src/view/pages.rs::render_all` (autonomous)
+- **Enforced in:** test: `src/model/graph.rs::tests::the_links_to_an_item_read_in_the_order_they_were_added` (autonomous), test: `tests/view.rs::show_prints_an_item_with_its_links_both_ways_and_its_writes` (autonomous)
+
+**Summary.**
+
+Every walk over links (who links here, what refines a need, which parents loop) reads one graph, so they agree and none is written twice.
+
+**Overview.**
+
+The graph is petgraph's, built from the items whenever a spec is read: items are nodes in the order the spec lists them, links are edges with their role (refines, cites, rests on, answers, answered by, serves, reports in) in the order each item holds them, and a link to a missing id gets a node of its own. `show` reads "Linked from" from it, the views read "Refined by", "Needs" and "Cited by", and the check for parent cycles (MODEL-R003) runs Tarjan's components over its parent links.
+
+- **Refers to:** [MODEL-R003](../areas/MODEL.md#model-r003) No cycle of parents
 
 ## Decisions
 
@@ -1506,7 +1531,7 @@ Session 2, batch 2, question 3 (2026-11-24) asked which item holds a link, with 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `petgraph`
@@ -1537,6 +1562,8 @@ let cycles = petgraph::algo::tarjan_scc(&g);                 // parent cycles
 **Record.**
 
 nikessel asked in session 2, batch 1, round 4 (2026-11-24) that petgraph be considered for holding the graph (F37). Session 2, batch 2, question 5 weighed it, given with the agent's view up front since it was mechanics, and left the final call to the dependency budget of session 12.
+
+Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says; until then petgraph found parent cycles only). One graph of every item and link, held with petgraph and built from the items whenever a spec is read (MODEL-R028), is now read by every walk over links: `show`'s links to an item, the views' "Refined by", "Needs" and "Cited by", and the cycle check. Value judgment by the agent: the graph is built where it is read, not kept beside the spec, since a write changes the items and a kept graph would have to follow; building it is one pass over the items, as the maps it replaced were. Nothing lists the reach of a change yet: no requirement asks for it.
 
 - **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-R003](../areas/MODEL.md#model-r003) No cycle of parents; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on
 

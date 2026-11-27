@@ -944,7 +944,7 @@
     "mode": "autonomous"
   },
   "src/model/checks.rs::parent_cycles": {
-    "hash": "43a451984654b36310708f3748a6c77af1e5674d",
+    "hash": "664766863e5cedf9b4eb1055c429c7e1e3beb357",
     "mode": "autonomous"
   },
   "src/model/checks.rs::requirements_in_areas": {
@@ -1025,6 +1025,22 @@
   },
   "src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade": {
     "hash": "037a6aabd9bac40c94be33f3ea74e8855b0c88a4",
+    "mode": "autonomous"
+  },
+  "src/model/graph.rs": {
+    "hash": "566bc491dc01069d67ca99b06d0e967eeb1fcb72",
+    "mode": "autonomous"
+  },
+  "src/model/graph.rs::<Graph>::parent_cycles": {
+    "hash": "7153024595748a2ea17bf365e76cf597e6539c2c",
+    "mode": "autonomous"
+  },
+  "src/model/graph.rs::tests::only_parent_links_make_a_cycle": {
+    "hash": "92f6c0f24d8be83e74f17f65f9e9db5efdd68b5e",
+    "mode": "autonomous"
+  },
+  "src/model/graph.rs::tests::the_links_to_an_item_read_in_the_order_they_were_added": {
+    "hash": "02648c083f61383395dee21d4b70701119f494cc",
     "mode": "autonomous"
   },
   "src/model/history.rs::<Mode>::is_above": {
@@ -1604,7 +1620,7 @@
     "mode": "autonomous"
   },
   "src/view/pages.rs::area": {
-    "hash": "f3483de180482f231d44b7f82177af753708638a",
+    "hash": "be5d213a5aa218d23bcb538e83df1191a12a2d12",
     "mode": "autonomous"
   },
   "src/view/pages.rs::decision": {
@@ -1623,8 +1639,12 @@
     "hash": "0af96df87b7154755f1fac1b53108520396c84af",
     "mode": "autonomous"
   },
+  "src/view/pages.rs::render_all": {
+    "hash": "c2cb8ea20cc99f49d6668437eb75e756c4bf9b3f",
+    "mode": "autonomous"
+  },
   "src/view/pages.rs::requirement": {
-    "hash": "3b0eb96293d676137f3917a28873db541b96e516",
+    "hash": "fe18d12de7e5771da10bd014187fc9bf4e46ecb8",
     "mode": "autonomous"
   },
   "src/view/pages.rs::trace": {
@@ -1648,7 +1668,7 @@
     "mode": "autonomous"
   },
   "src/view/show.rs::show": {
-    "hash": "7f7df0c815e8448f2a5ba73027f884bd72f321a9",
+    "hash": "ade9868e6f371bf643aad2246809f6b073db12f5",
     "mode": "autonomous"
   },
   "src/view/step.rs::in_step": {
@@ -2749,6 +2769,10 @@
   },
   "tests/view.rs::each_id_in_a_view_is_shown_with_its_title": {
     "hash": "e0f8ee1e22fcc0be293186de8960d7f8dd6e5bdb",
+    "mode": "autonomous"
+  },
+  "tests/view.rs::show_prints_an_item_with_its_links_both_ways_and_its_writes": {
+    "hash": "5e9c72222fee53566ae9be56fefbd32bad3b08f7",
     "mode": "autonomous"
   },
   "tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area": {

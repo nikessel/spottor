@@ -1,16 +1,11 @@
 //! The checks of the item model, registered with the check registry.
 
-use std::collections::BTreeMap;
-
-use petgraph::algo::tarjan_scc;
-use petgraph::graph::{DiGraph, NodeIndex};
-
 use crate::diag::{Code, Ctx, Diagnostic, Registry, Subject};
 use crate::model::Spec;
-use crate::model::id::{ItemId, RequirementId};
+use crate::model::graph::Graph;
+use crate::model::id::ItemId;
 use crate::model::kinds::{Answer, LockIn};
 use crate::model::lifecycle::Lifecycle;
-use crate::model::link::ParentId;
 use crate::store::layout;
 
 /// Register the model's passes.
@@ -69,30 +64,8 @@ fn broken_links(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
 
 /// The parent links of requirements form no cycle; each cycle is named in full.
 fn parent_cycles(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
-    let mut graph = DiGraph::<&RequirementId, ()>::new();
-    let index: BTreeMap<&RequirementId, NodeIndex> = spec
-        .requirements
-        .keys()
-        .map(|k| (k, graph.add_node(k)))
-        .collect();
-    for (id, req) in &spec.requirements {
-        let from = index[id];
-        for p in req.parents.ids() {
-            if let ParentId::Requirement(parent) = p
-                && let Some(&to) = index.get(parent)
-            {
-                graph.add_edge(from, to, ());
-            }
-        }
-    }
     let mut out = Vec::new();
-    for scc in tarjan_scc(&graph) {
-        let is_cycle = scc.len() > 1 || scc.first().is_some_and(|n| graph.contains_edge(*n, *n));
-        if !is_cycle {
-            continue;
-        }
-        let mut members: Vec<&RequirementId> = scc.iter().map(|n| graph[*n]).collect();
-        members.sort();
+    for members in Graph::of(spec).parent_cycles() {
         let Some(lowest) = members.first() else {
             continue;
         };

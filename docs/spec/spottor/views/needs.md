@@ -759,7 +759,7 @@ Session 1 (2026-11-23), N27 of the needs draft, from toulmin 0.6.0's need 027 (a
 - **Last seen by a human:** 2026-11-24
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R018](areas/ANCHOR.md#anchor-r018) A shared reason is shown; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views
+- **Refined by:** [ANCHOR-R018](areas/ANCHOR.md#anchor-r018) A shared reason is shown; [MODEL-R028](areas/MODEL.md#model-r028) One graph of items and links; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views
 
 **Summary.**
 
