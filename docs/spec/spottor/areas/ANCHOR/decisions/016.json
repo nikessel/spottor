@@ -1,0 +1,110 @@
+{
+  "title": "Where the reviewed hash of an anchor is kept",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Where spottor keeps the hash of anchored content as it was last reviewed, against which drift is found. Kept in the committed spec, it travels with every clone and shows in a diff; kept in an index of spottor's own, the spec files stay quiet but a clone starts with nothing.",
+    "overview": "**Drift** is a change to anchored content since it was last reviewed, found by comparing the content's hash (ANCHOR-D015) with the **reviewed hash**, the one recorded when someone last confirmed the requirement still holds.\n\nTwo hashes are in play: the reviewed one, which changes only on a review, and the current one, which spottor works out on each run. Working out the current hash of a large directory costs time, so spottor may keep the current hashes in an **index** of its own, rebuilt when it cannot be read (STORE-D006).\n\nThe question is where the reviewed one lives: with the spec, committed and shared, or with the current ones in the index.\n\nIt touches the code records, which hold each selector's reviewed hash (ANCHOR-D010), what a clone or a CI job can check, and what a review changes in a diff.",
+    "detail": "**Scenario.** An author reviews ANCHOR-R003 after a change to `src/anchor/drift.rs` and pushes. A CI job clones the repository and runs `check`.\n- In the spec: the clone holds the reviewed hash, so CI finds no drift, and the review shows in the pull request as a changed hash.\n- In the index: the clone has no index, so CI has nothing to compare with until the index is built, and the review leaves no trace in the commit.\n\n**Shape**, in the spec's code records:\n\n```json\n\"src/anchor/drift.rs::report\": {\"hash\": \"9daeaf...\", \"reviewed\": \"2026-11-27\"}\n```\n\n**Hard cases.**\n- **Two branches review the same anchor:** a hash in a committed file conflicts in a merge, and git shows it.\n- **An index lost or out of date** must be rebuilt from the content, and is never the only record of what was reviewed.",
+    "record": "Session 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory. Draft SG-CONT-02 listed these and marked them ruled.\n\nIt was first ruled together with which hash an anchor holds, as ANCHOR-D002, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "ANCHOR-D002",
+        "revision": "ace0cda62f70"
+      },
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      },
+      {
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
+      },
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      }
+    ],
+    "as_of": {
+      "revision": "4975525001c8"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Where is the hash of an anchor's content, as it was last reviewed, kept?",
+  "options": {
+    "index": {
+      "summary": "Both the reviewed and the current hashes are held in spottor's own index, outside the committed files.",
+      "gain": "Reviews leave the spec files alone, so they make no diff and no merge conflict.",
+      "cost": "A clone or a CI job starts with no reviewed hash, so it cannot check drift, and what was reviewed is lost with the index."
+    },
+    "spec": {
+      "summary": "The reviewed hash is held in the committed spec files; spottor's own index holds only current hashes.",
+      "gain": "A clone carries what was reviewed, so CI checks drift with no state of its own, and a review shows in the diff.",
+      "cost": "Every review writes a committed file, and two branches that review the same anchor conflict in a merge.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/spec/<name>/code.json      reviewed hashes (committed)\n.git/spottor/index              current hashes (rebuilt)"
+        }
+      ]
+    }
+  },
+  "ruling": "The reviewed hash of an anchor is held in the committed spec files.",
+  "chosen": {
+    "key": "spec",
+    "because": "CI then finds what was reviewed in the repository, and a review is part of the history."
+  },
+  "rejected": {
+    "index": "CI could then not check drift, and what was reviewed would not be shared."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "spec file": "fc2de8caafd1"
+    }
+  }
+}

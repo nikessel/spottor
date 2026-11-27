@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Whether spottor needs a git repository to work at all, or only for what reads history. It decides whether a spec can be checked in an unpacked archive, a container without `.git`, or a directory that was never a repository (NEED-022).",
-    "overview": "spottor hashes the content that requirements anchor with git's own algorithm (F28), so its hashes equal git's where git has them. Some features read history:\n- `check --base REV`, which checks the spec as it was (CLI-D011);\n- renumbering ids that clash with the main branch (CLI-D001);\n- the diff behind an anchor whose content changed.\n\nIt touches where spottor keeps its own state (the write lock, long output), the speed of a check, and NEED-022.",
+    "overview": "spottor hashes the content that requirements anchor with git's own algorithm (F28), so its hashes equal git's where git has them. Some features read history:\n- `check --base REV`, which checks the spec as it was (CLI-D011);\n- renumbering ids that clash with the main branch (CLI-D023);\n- the diff behind an anchor whose content changed.\n\nIt touches where spottor keeps its own state (the write lock, long output), the speed of a check, and NEED-022.",
     "detail": "**Scenarios.**\n- A release archive holds the spec and the code, but no `.git`. Someone runs `spottor check` on it.\n- A CI job checks out a shallow clone: a plain check needs nothing more, while `check --base` needs the base commit.\n- A user runs `spottor check --base main` in a directory with no repository.\n\n**Hard cases.**\n- Where spottor keeps its own files when there is no git directory.\n- Hashing without git, with results equal to git's for SHA-1 and SHA-256 repositories alike.\n\n**Comparable tools.** Cargo builds a crate from a plain directory and uses git only to fetch git dependencies. pre-commit needs a repository to run at all.",
     "record": "F28 (nikessel, 2026-11-23, refined 2026-11-24): anchors use git's hashes, SHA-1 and SHA-256 alike, computed through low-level gix crates. Draft SG-IDEN-06 (2026-11-25), in the review group of EV-006.",
     "refs": [
@@ -16,7 +16,7 @@
         "revision": "9a7a074d5d5a"
       },
       {
-        "item": "CLI-D001",
+        "item": "CLI-D023",
         "revision": "24a45b273fa5"
       },
       {
@@ -110,6 +110,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,0 +1,127 @@
+{
+  "title": "Whether ids are made so that two branches never give the same one",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Two branches can each add an item and give it the same next id, such as `MODEL-R007`. This decides whether ids are made so that no clash can happen, or stay short and in order, with a clash settled when the branches meet.",
+    "overview": "Ids are sequential per kind and area: a new item takes the highest id ever given in its area, plus one (MODEL-R007). Work on two branches, or in two containers at once, gives both items the same id.\n\nA clash can be avoided, with ids no other branch can give, or settled, with one of the two items renumbered when the branches meet. Which of the two keeps the id is a question of its own (CLI-D023).\n\nIt touches every id in the format and the checks, the renumbering of an item (CLI-D010), and citations in commits and documents outside the spec, which no rewrite reaches (NEED-018).",
+    "detail": "**Shapes.**\n\n```text\nsequential:  MODEL-R007\nrandom:      MODEL-R7k3f\nranges:      MODEL-R100 to MODEL-R199 claimed by branch a\n```\n\n**Hard cases.**\n- Ids are read out: nikessel dictates much of the text, and a random part is hard to say.\n- Ranges are records: someone hands them out, and numbers jump between branches.\n- A settled clash renames an item, and a mention outside the spec keeps the old name.",
+    "record": "Draft SG-IDEN-02 (2026-11-25) put this to nikessel as a question to decide, with three options: keep sequential ids and have `check --fix` renumber the newer item, rewriting its mentions and recording the old id; ids with a short random part; or numbers claimed per branch from a range. The draft gave why it was nikessel's to settle: the id is the one thing that cannot change once cited outside the spec.\n\nIt was first ruled together with which item keeps a clashing id, as CLI-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      },
+      {
+        "item": "MODEL-R007",
+        "revision": "39333c136ecd"
+      },
+      {
+        "item": "CLI-D001",
+        "revision": "24a45b273fa5"
+      },
+      {
+        "item": "CLI-D010",
+        "revision": "c4c73dd89e9f"
+      },
+      {
+        "item": "CLI-D023",
+        "revision": "24a45b273fa5"
+      }
+    ],
+    "as_of": {
+      "revision": "c93fecd4ae5e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Should ids be made so that two branches never give the same one, or follow in order, with a new id given on a merge?",
+  "options": {
+    "random": {
+      "summary": "Each id carries a short random part, so two branches never give the same one.",
+      "gain": "No clash, no renumbering and no main branch to name; an id is final the moment it is made.",
+      "cost": "Ids lose their order and are hard to read and to say aloud; every id in the format and the checks changes."
+    },
+    "ranges": {
+      "summary": "Each branch claims a range of numbers, such as `MODEL-R100` to `MODEL-R199`, and gives ids only from it.",
+      "gain": "Ids stay short, ordered within a branch, and final when made.",
+      "cost": "Ranges are bookkeeping: someone hands them out and records them, and numbers jump between branches."
+    },
+    "settle": {
+      "summary": "Sequential ids; when two branches meet with the same id, one of the two items is renumbered, its mentions rewritten and its old id recorded.",
+      "gain": "Ids stay short, in order and easy to say; nothing to hand out or claim.",
+      "cost": "An id made on a branch can change on a merge, even after it was cited."
+    }
+  },
+  "ruling": "Ids follow in order, and an item whose id collides across two branches gets a new id when they merge.",
+  "chosen": {
+    "key": "settle",
+    "because": "Ids stay short and in order, and a renumber on merge needs no records of its own."
+  },
+  "rejected": {
+    "random": "Ids would have no order and would be hard to read out, and nikessel speaks much of the text.",
+    "ranges": "Ranges are records that someone has to keep, where a renumber on merge needs none."
+  },
+  "lock_in": "one_way",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "id": "381722304d3d"
+    }
+  }
+}

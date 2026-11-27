@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Every grade comes back for review at a point (REVIEW-D005). This decides where that point comes from when a grade is written. Too soon, and reviews become churn; too late, and a claim that turned false stays unseen (F36).",
-    "overview": "A **grade** says how sure the spec is of a claim about the world: an IPCC confidence from very low to very high, and at high or above a likelihood (MODEL-D011). Assumptions, reports, a need's link to a user group, and a decision an agent took for a human carry one.\n\nA **review point** is when the grade comes back: a date, a named event, or a state another item reaches, such as `MODEL-A001:high`.\n\nF36 splits drift in two. Content that changes is found by its hash, at once. A review point is for what no content can show false, and its author knows best how likely the claim is to change and what it costs if it does.\n\nIt touches REVIEW-R015, the `[review]` section of the configuration, `review --grade` and `--next`, and every grade the agent writes on someone's behalf.",
+    "overview": "A **grade** says how sure the spec is of a claim about the world: an IPCC confidence from very low to very high, and at high or above a likelihood (MODEL-D030). Assumptions, reports, a need's link to a user group, and a decision an agent took for a human carry one.\n\nA **review point** is when the grade comes back: a date, a named event, or a state another item reaches, such as `MODEL-A001:high`.\n\nF36 splits drift in two. Content that changes is found by its hash, at once. A review point is for what no content can show false, and its author knows best how likely the claim is to change and what it costs if it does.\n\nIt touches REVIEW-R015, the `[review]` section of the configuration, `review --grade` and `--next`, and every grade the agent writes on someone's behalf.",
     "detail": "**Scenario.** An agent writes 60 decisions overnight on a human's behalf, each graded by how sure it is the human would agree: some low, most medium, a few high. Each grade needs a point.\n- If only the author sets points, the agent picks 60 dates, or leaves some out.\n- With a default by confidence, the low ones come back in weeks and the high ones in months.\n- With one wait for all, the 60 come back on the same day.\n\n**Hard cases.**\n- A grade whose point came is reviewed and the author names no new point. Does it get another, or stay without one?\n- The right point is an event, such as a report being written. A default can only give a date.\n- Kinds differ: an assumption about users may change faster than a report of a measurement.\n\n**toulmin 0.6.0** gave every proposed item a date it comes back at, four weeks after it was written, from one spec-wide wait. An assumption came back at a date, when a named spike concluded, or when a named need came into force.",
     "record": "F36 (2026-11-24, session 2 check-in): the author of a claim sets its review time from how likely it is to change and what that costs. Session 2, batch 4, question 2 (2026-11-25): nikessel wants \"an event where one can settle the confidence, a time only as a last resort\".\n\nSession 2, batch 7, question 7 (2026-11-25) asked whether every grade has a review point, with three options: every grade; only grades below high; only where the author sets one. nikessel's answer, \"a backstop for everything\", is REVIEW-D005. Where the point comes from when none is given was not asked; draft SG-GRND-05 of the agent's draft spec of 2026-11-25 stated it as a proposal for nikessel to read.",
     "refs": [
@@ -16,8 +16,8 @@
         "revision": "41f66219c616"
       },
       {
-        "item": "MODEL-D011",
-        "revision": "e6821f559f18"
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
       },
       {
         "item": "NEED-010",
@@ -109,6 +109,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

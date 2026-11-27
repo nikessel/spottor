@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A context explains an item at one moment. When the item, its code or what it refers to changes, the explanation can turn wrong. This decides how a context that may no longer hold is found, so that a reader months later is not misled.",
-    "overview": "An item's **context** is kept outside its meaning: writing it changes no **revision** (the hash over the parts that hold its meaning), and the item's revision does not track its context (MODEL-D023).\n\nA context can go stale three ways:\n- the item is reworded or amended;\n- its anchored code changes (a **code record** holds the hash and mode of each piece of anchored code, ANCHOR-D010);\n- an item it refers to changes.\n\nCitations already work this way: a link pins its target's revision, and a change makes the citing item due (MODEL-D009, REVIEW-D004).\n\nIt touches REVIEW-R022 and R023, the act a write of context records (AUTO-D016), and quotes held to their reports (MODEL-D028).",
+    "overview": "An item's **context** is kept outside its meaning: writing it changes no **revision** (the hash over the parts that hold its meaning), and the item's revision does not track its context (MODEL-D036).\n\nA context can go stale three ways:\n- the item is reworded or amended;\n- its anchored code changes (a **code record** holds the hash and mode of each piece of anchored code, ANCHOR-D010);\n- an item it refers to changes.\n\nCitations already work this way: a link pins its target's revision, and a change makes the citing item due (MODEL-D009, REVIEW-D004).\n\nIt touches REVIEW-R022 and R023, the act a write of context records (AUTO-D016), and quotes held to their reports (MODEL-D028).",
     "detail": "**Scenario.** Suppose the context of REVIEW-R017 says that a second snooze replaces the first. Then the code changes to keep every snooze, and REVIEW-D014, which the context refers to, is amended.\n- With pins: `check` warns that the context is due, naming what changed; the agent revises it, or marks it current with one command.\n- With a guide only: the agent is asked to remember; nothing finds it if it does not.\n- With an age: every context comes due after, say, 90 days, whether or not anything changed.\n\n**Hard cases.**\n- A rename across the spec changes hundreds of revisions at once, and every context that refers to them comes due.\n- Code shared by seven requirements changes, and all seven contexts come due.\n- A context whose text is still right needs a cheap way to say so.\n- A change made the day after a review.\n\n```text\nwarning[R005]: the context of REVIEW-R017 is due for another look: the item was rephrased; REVIEW-D014 changed\n```",
     "record": "Decision-context batch 1, question 4 (2026-11-26): nikessel answered that context no longer relevant, \"after a decision is revised and the code with it\", is removed, with git keeping the history, and that \"Context must not grow without bound\". Principle 8 of the design of context (`docs/drafts/context-writing.md`) asks that a context be kept current. Part 3 of the draft set out three options for finding one that is not.",
     "refs": [
       {
-        "item": "MODEL-D023",
-        "revision": "c746c387c94f"
+        "item": "MODEL-D036",
+        "revision": "47c0295673bf"
       },
       {
         "item": "MODEL-D009",
@@ -104,6 +104,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

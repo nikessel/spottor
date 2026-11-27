@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A deferral or a review point can wait on an event that names an item, such as a spike being finished. When that item does not exist, the wait can never come back, and spottor reports it only as a chain of events with no date at its end.",
-    "overview": "A **point** is when something comes back: a date, or an **event**. An event can name an item: `MODEL-S007:finished`, `EV-007:written`, `MODEL-A001:medium`. Every chain of events has to end in a **backstop**, a date sure to fire (REVIEW-D003); `R002 chain-without-backstop` reports one that does not, a warning by default. A link to an item that does not exist is `M001 broken-link`, an error the configuration cannot lower (MODEL-R009).\n\nWhat spottor does today: the items named in points are not among the links M001 checks. A missing item has no review point to bound it, so R002 reports the chain, with its general reason. The rendered views mark the item as missing.\n\n**Suggested:** m001. A missing id is a broken reference wherever it is written; the error refuses the `defer` that names it, before anything is written.\n\n**Why you:** it trades an error that cannot be lowered, which turns the spec red when an item is erased later, against a level each spec sets (F42).",
+    "overview": "A **point** is when something comes back: a date, or an **event**. An event can name an item: `MODEL-S007:finished`, `EV-007:written`, `MODEL-A001:medium`. Every chain of events has to end in a **backstop**, a date sure to fire (REVIEW-D025); `R002 chain-without-backstop` reports one that does not, a warning by default. A link to an item that does not exist is `M001 broken-link`, an error the configuration cannot lower (MODEL-R009).\n\nWhat spottor does today: the items named in points are not among the links M001 checks. A missing item has no review point to bound it, so R002 reports the chain, with its general reason. The rendered views mark the item as missing.\n\n**Suggested:** m001. A missing id is a broken reference wherever it is written; the error refuses the `defer` that names it, before anything is written.\n\n**Why you:** it trades an error that cannot be lowered, which turns the spec red when an item is erased later, against a level each spec sets (F42).",
     "detail": "**Scenario**, tried in a copy of this spec:\n\n```text\nspottor defer REVIEW-R010 --act build --until MODEL-S077:finished --reason \"The spike decides it.\"\n```\n\nMODEL-S077 does not exist. `defer` wrote and exited 0; `check` exited 0 with one warning: \"its deferred build of REVIEW-R010 waits on MODEL-S077 reaching finished, a chain of events that ends in no backstop: no event in it is bounded by a date\". The view's Deferred line read \"MODEL-S077 (missing)\".\n\nThe same comes from a hand edit, from an item erased later, or from an old id typed after a `move`: inside a point the old id is not followed to the new one.\n\n**Hard cases.**\n- An area's deferrals live in `area.json`, outside the item checks.\n- Two diagnostics for one wait is noise; one at a warning can be missed.\n\n**Comparable tools.** make stops with \"No rule to make target\" when a prerequisite names nothing; a GitHub Actions job whose `needs:` names a missing job fails when the workflow loads. toulmin 0.6.0 reported a reference to a missing item as an error, wherever it was written.",
     "record": "F40 and session 2, batches 5 and 6 (2026-11-25) set that nothing deferred may be forgotten, so every chain ends in a backstop. A later review of the code widened M001 to more fields that name items, and left points out, since which code names the problem needs a ruling (RV-RULE-13).",
     "refs": [
       {
-        "item": "REVIEW-D003",
-        "revision": "c9b5304ecc48"
+        "item": "REVIEW-D025",
+        "revision": "6e0a34b956d0"
       },
       {
         "item": "REVIEW-R005",
@@ -36,6 +36,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

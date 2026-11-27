@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "How long spottor keeps a **custom parser** running: a program a user names to read a language spottor has no parser for. It decides how fast a check is with one, how far a bug in it can spread, and the form of the protocol every parser author writes to.",
-    "overview": "A custom parser is any executable named in the configuration for a file extension, such as `py = { custom = \"tools/spottor-python\" }` (PARSE-D001). spottor sends it a file's text as a line of JSON on its standard input, and reads the file's parts (lines, whether each is a test, its tokens) from its standard output. Answers are cached by the file's git hash, so a warm run sends only the files that changed.\n\nLeft open by that: when the program starts, and how many files it serves before it exits.\n\nIt touches speed and robustness (NEED-025, NEED-026), whether the user must allow the program first (PARSE-D011), and the protocol (PARSE-R012), a public promise whose version is fixed once parsers exist.",
+    "overview": "A custom parser is any executable named in the configuration for a file extension, such as `py = { custom = \"tools/spottor-python\" }` (PARSE-D012, PARSE-D013). spottor sends it a file's text as a line of JSON on its standard input, and reads the file's parts (lines, whether each is a test, its tokens) from its standard output. Answers are cached by the file's git hash, so a warm run sends only the files that changed.\n\nLeft open by that: when the program starts, and how many files it serves before it exits.\n\nIt touches speed and robustness (NEED-025, NEED-026), whether the user must allow the program first (PARSE-D011), and the protocol (PARSE-R012), a public promise whose version is fixed once parsers exist.",
     "detail": "**Speed.** The spike of the protocol (2026-11-25) measured about 0.3 ms per file over an open process. For a parser of Python over 575 files, a process for each file took about 30 ms per file, against about 6 ms with one process kept open.\n\n**Robustness.** A parser has a bug and fails or hangs on every file. With 2,000 Python files and a timeout of 10 seconds each, one check takes over five hours unless spottor stops asking it (PARSE-R011).\n\n**Hard cases.**\n- A parser that keeps state can carry a bug from one file to the next.\n- A parser that answers after spottor gave up on a file must not have that answer taken for the next file.\n- A process that outlives the run keeps running after spottor is upgraded, and may speak an older protocol.\n\n**Comparable tools.** git's filters come in both forms: a command per file, and a long-running filter process started once per git command. Language servers stay up across many requests, and Bazel's persistent workers across builds.",
     "record": "On 2026-11-25 nikessel ruled that a further language is read through a parser per file type, one kind being a program spottor runs (draft SG-RUST-06). The agent's spike of the program option, the same day, ran one process per run, and listed a way to stop a parser that hangs as an open point. Draft SG-RUST-06 then listed how the program runs as points for nikessel to review.\n\nF33 (nikessel, 2026-11-24): git is fast without a daemon because it skips work, and a daemon or file watcher is likely wanted later, as a deferred need and not a non-goal.\n\nPARSE-D007 is on the list of the least sure decisions (`least-confident.md`), with blind brief RV-PARSE-D007 (2026-11-26). Writing its context that day showed it answered two questions, how long the parser lives and whether the user allows it; it was split, and this is the first.",
     "refs": [
       {
-        "item": "PARSE-D001",
-        "revision": "3aa2a4abf58b"
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
       },
       {
         "item": "PARSE-D011",
@@ -74,6 +74,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

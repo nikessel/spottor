@@ -1,0 +1,133 @@
+{
+  "title": "Where a need names the users it serves",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "How sure a spec can be that users need something depends on who the users are (F39). This decides where the spec says who its users are: in each need, once for the whole spec, or as items of their own that needs link to.",
+    "overview": "A **need** states what a user asks of the product. Its **grade** says how sure the spec is of it (MODEL-D029, MODEL-D030).\n\nThe problem: evidence for a need comes from users, not from the author's wish (F34). If the only user is the author, the author's word makes a need near certain. If the users are anyone in the open source community, one person's word makes it weak. A grade that does not say whose need it is says little.\n\nWhere a need's grade sits once the users are named is a question of its own (MODEL-D032).\n\nIt touches the kinds of item (MODEL-D001), since one option adds a kind; which groups this spec names (MODEL-D022); and the warning on a need that names no users (MODEL-R013).",
+    "detail": "**Shapes.**\n\n```json\n\"serves\": [\"GROUP-001\", \"GROUP-002\"]                     // groups as items\n\"users\": \"Rust developers who keep a spec beside code\"   // in the need's own text\n```\n\n**Hard cases.**\n- The users are redefined, for example to include agents. Every grade judged against them is then judged against something else, and should come back for review.\n- A need serves only one kind of user. Any scheme must let it say so.\n- A spec with one author and no other users. Any scheme must stay cheap there.\n\n**What 0.6.0 did.** Its own spec said who the users were in the rationale of its first need, and nowhere else.",
+    "record": "nikessel raised F34 and F39 in session 2, batch 3 (2026-11-24): a need's grounds hold a confidence and a reason, and confidence only means something against a stated user base. Batch 4, question 3 (2026-11-25) asked where the user base is written, with four options: once for the whole spec, linked by revision from each need; groups of users as a kind; in each need's own text; or once for the spec, with a narrower group named in a need's reason.\n\nIt was first ruled together with where a need's grade sits, as MODEL-D015, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "MODEL-D001",
+        "revision": "e01ac96036bd"
+      },
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "MODEL-D022",
+        "revision": "c743bf563b0d"
+      },
+      {
+        "item": "MODEL-D032",
+        "revision": "f854271af514"
+      },
+      {
+        "item": "MODEL-R013",
+        "revision": "7d0fa2ae1544"
+      }
+    ],
+    "as_of": {
+      "revision": "8ace4d3a888a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Where does the spec say who the users of a need are?",
+  "options": {
+    "groups": {
+      "summary": "Each group of users is an item, and a need links to the groups it serves.",
+      "gain": "Each group is written once and pinned by revision, so redefining a group brings back what is judged against it.",
+      "cost": "A new kind with its own files, and links to set on every need."
+    },
+    "in-need": {
+      "summary": "Each need says in its own text who its users are, beside its grade.",
+      "gain": "Nothing new to model or link: each need reads on its own, and can name exactly the users it means.",
+      "cost": "The users are written again in every need and free to differ; nothing notices when the users change."
+    },
+    "narrower": {
+      "summary": "One statement of the users for the whole spec, and a need may name a narrower group in the reason for its grade.",
+      "gain": "One base to read and review, with room for the need that serves only some of the users.",
+      "cost": "The narrower group is free text that nothing links or checks."
+    },
+    "one-base": {
+      "summary": "One statement of who the users are, for the whole spec; each need's grade links to it by revision.",
+      "gain": "One place to read and change, and a change to it brings every grade back for review. No new kind.",
+      "cost": "A need that matters to two kinds of user cannot say so, and the author's certainty and the open source unknown merge."
+    }
+  },
+  "ruling": "A user group is a kind, and each need serves one or more groups.",
+  "chosen": {
+    "key": "groups",
+    "because": "Each group is then written once, and a change to it brings back what rests on it."
+  },
+  "rejected": {
+    "in-need": "The users would be written again in every need, free to differ, and nothing would bring a grade back when they change.",
+    "narrower": "The group within a group would be free text in a reason, which nothing links or checks.",
+    "one-base": "It cannot tell one need's two groups apart."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "kind": "7df5cf60a4d5"
+    }
+  }
+}

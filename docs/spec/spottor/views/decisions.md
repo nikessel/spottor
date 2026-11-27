@@ -6,8 +6,8 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects | An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree. | `four` | active |  |
-| [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed | Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file. | `git` | active |  |
+| [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects (retired) | An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree. | `four` | retired |  |
+| [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed (retired) | Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file. | `git` | retired |  |
 | [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches | When a range does not match, its block is searched for in the file, and a block found once is reported as moved. | `search` | active |  |
 | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) What a heading anchor selects | A heading anchor selects the heading and the text up to the next heading of the same or a higher level. | `section` | active | nikessel (medium) |
 | [ANCHOR-D005](areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it | A requirement anchors what implements it and, apart from that, what enforces it, in classes from construction to inspection. | `classes` | active | nikessel (high/likely) |
@@ -18,6 +18,10 @@
 | [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) How code records are stored and named | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
 | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | A weaker enforcer gives its reason written out, or names a shared reason of the spec by its key. | `shared` | active | nikessel (medium) |
 | [ANCHOR-D012](areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked | A requirement built in part keeps a note on its anchors of what is not built. Check warns about it until the rest is built or its build is deferred. | `note` | active | nikessel (medium) |
+| [ANCHOR-D013](areas/ANCHOR.md#anchor-d013) What an anchor selects | An anchor selects a directory, a file, some lines or a named part of a file. | `four` | active |  |
+| [ANCHOR-D014](areas/ANCHOR.md#anchor-d014) How the anchors of one item are hashed together | The anchors of an item form a tree, with a hash for each anchor and one for the item. | `tree` | active |  |
+| [ANCHOR-D015](areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content | Content is hashed with the blob and tree hashes of git. | `git` | active |  |
+| [ANCHOR-D016](areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept | The reviewed hash of an anchor is held in the committed spec files. | `spec` | active |  |
 
 ## [AUTO](areas/AUTO.md) Automation
 
@@ -48,7 +52,7 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [CLI-D001](areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | active |  |
+| [CLI-D001](areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave (retired) | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | retired |  |
 | [CLI-D002](areas/CLI.md#cli-d002) How this spec moves from toulmin 0.6.0 to spottor | A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once. | `converter` | active |  |
 | [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut | The product has about twenty commands, merged from the forty of the old tool, with one for each act of an author. | `twenty` | active | nikessel (medium) |
 | [CLI-D004](areas/CLI.md#cli-d004) What happens to a write that would add an error | Each write is checked before it is written, and one that adds an error writes nothing. | `refuse` | active | nikessel (high/likely) |
@@ -69,6 +73,8 @@
 | [CLI-D019](areas/CLI.md#cli-d019) Where a path typed on the command line is read from | A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository. | `here` | active |  |
 | [CLI-D020](areas/CLI.md#cli-d020) Whether spottor prints JSON for programs as well as text for people | Diagnostics print as rustc prints them, and as JSON lines on request. | `both` | active | nikessel (medium) |
 | [CLI-D021](areas/CLI.md#cli-d021) What spottor does with output too long for its caller | Long output goes to a file, and spottor prints a line that says where. | `file` | active | nikessel (medium) |
+| [CLI-D022](areas/CLI.md#cli-d022) Whether ids are made so that two branches never give the same one | Ids follow in order, and an item whose id collides across two branches gets a new id when they merge. | `settle` | active |  |
+| [CLI-D023](areas/CLI.md#cli-d023) Which item keeps an id that two branches both give | The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id. | `main` | active |  |
 
 ## [GUIDE](areas/GUIDE.md) Guidance
 
@@ -111,30 +117,40 @@
 | [MODEL-D008](areas/MODEL.md#model-d008) Whether a parent requirement may be broad | A requirement is specific and can be verified at every level, and a parent covers a larger part, not a more vague one. | `precise` | active |  |
 | [MODEL-D009](areas/MODEL.md#model-d009) Which file holds a link | Each link is held in the file of the item that cites, with the revision of its target. | `citing` | active |  |
 | [MODEL-D010](areas/MODEL.md#model-d010) What code holds the graph of items and links | The code holds the graph of items and links with the petgraph crate. | `petgraph` | active |  |
-| [MODEL-D011](areas/MODEL.md#model-d011) How a claim is graded | A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide. | `ipcc-both` | active |  |
+| [MODEL-D011](areas/MODEL.md#model-d011) How a claim is graded (retired) | A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide. | `ipcc-both` | retired |  |
 | [MODEL-D012](areas/MODEL.md#model-d012) At which confidence a likelihood may be given | A likelihood is given only at high confidence or above, and is left out where the evidence allows none. | `high` | active |  |
 | [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade | A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not. | `world` | active |  |
 | [MODEL-D014](areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded | A graded kind is always graded, and knowing nothing is very low confidence. | `very-low` | active |  |
-| [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users | A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade. | `link-grade` | active |  |
+| [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users (retired) | A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade. | `link-grade` | retired |  |
 | [MODEL-D016](areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec | Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either. | `by-kind` | active |  |
 | [MODEL-D017](areas/MODEL.md#model-d017) How a spec gets its first area | The first requirement is refused until the spec has an area, and the refusal says how to add one. | `refuse` | active |  |
 | [MODEL-D018](areas/MODEL.md#model-d018) Which links between areas are checked | An item can cite an item of another area only when its own area can depend on that area. | `declared` | active |  |
 | [MODEL-D019](areas/MODEL.md#model-d019) How the spec holds a report | A report is an item with an id and a status, active once written, and a review records each change to it. | `item` | active |  |
-| [MODEL-D020](areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | active |  |
+| [MODEL-D020](areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id (retired) | A finding is a kind with no id, kept until it is done with and then deleted, with git as the record. | `no-id` | retired |  |
 | [MODEL-D021](areas/MODEL.md#model-d021) The risk of the MODEL and REVIEW areas before spottor has users | The item model and review stay at low risk until users show uses of spottor where a bug costs more. | `low` | active |  |
 | [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names | The spec has two user groups: its author, who designs software with it, and anyone who uses it as an open source tool. | `two` | active | nikessel (very_high/very_likely) |
-| [MODEL-D023](areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept | Every item holds a context of levels, references and reviews, kept outside its meaning. | `core` | active |  |
+| [MODEL-D023](areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept (retired) | Every item holds a context of levels, references and reviews, kept outside its meaning. | `core` | retired |  |
 | [MODEL-D024](areas/MODEL.md#model-d024) How a decision holds its options against its answer | A decision holds its question and its options apart from its choice, and a question holds options of the same shape. | `apart` | active |  |
 | [MODEL-D025](areas/MODEL.md#model-d025) How the text of a context is divided | A context is written in four levels, summary, overview, detail and record, each adding to the one before. | `levels` | active |  |
-| [MODEL-D026](areas/MODEL.md#model-d026) How the length of a context is bounded | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
+| [MODEL-D026](areas/MODEL.md#model-d026) How the length of a context is bounded (retired) | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | retired |  |
 | [MODEL-D027](areas/MODEL.md#model-d027) At which level a shape is shown | An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels. | `levelled` | active |  |
 | [MODEL-D028](areas/MODEL.md#model-d028) How a context points into a report | A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report. | `quote` | active |  |
+| [MODEL-D029](areas/MODEL.md#model-d029) What scale a grade uses | A grade uses the words of the IPCC, with their definitions written down and explained in the guide. | `ipcc` | active |  |
+| [MODEL-D030](areas/MODEL.md#model-d030) Which measures a graded claim carries | A grade holds the two IPCC measures, confidence and likelihood, as types reused wherever something is graded. | `both` | active |  |
+| [MODEL-D031](areas/MODEL.md#model-d031) Where a need names the users it serves | A user group is a kind, and each need serves one or more groups. | `groups` | active |  |
+| [MODEL-D032](areas/MODEL.md#model-d032) Where the grade of a need is held | Each link from a need to a user group holds a grade. | `link-grade` | active |  |
+| [MODEL-D033](areas/MODEL.md#model-d033) How a finding is kept until it is done with | A finding is kept until it is done with and then deleted, with git as the record. | `deleted` | active |  |
+| [MODEL-D034](areas/MODEL.md#model-d034) Whether a finding has an id | A finding has no id. | `no-id` | active |  |
+| [MODEL-D035](areas/MODEL.md#model-d035) Which items carry a context | Every item holds a context. | `every` | active |  |
+| [MODEL-D036](areas/MODEL.md#model-d036) Where the context of an item is kept | The context of an item is kept in its file, outside its meaning, in levels with references and reviews. | `core` | active |  |
+| [MODEL-D037](areas/MODEL.md#model-d037) What the bounds on the length of a context are set for | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
+| [MODEL-D038](areas/MODEL.md#model-d038) What bounds the other kinds take by default | A kind other than a decision or a question takes half of each default maximum of a decision. | `half` | active |  |
 
 ## [PARSE](areas/PARSE.md) Parsers
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [PARSE-D001](areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language | The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in. | `map` | active |  |
+| [PARSE-D001](areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language (retired) | The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in. | `map` | retired |  |
 | [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift | A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift. | `tokens` | active |  |
 | [PARSE-D003](areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes | The tool runs no formatter, and the guide recommends one before the tool reads a file as bytes. | `none` | active |  |
 | [PARSE-D004](areas/PARSE.md#parse-d004) How spottor tells test code from product code | The tool has no logic of its own for which files hold tests or which features a test needs. | `none` | active |  |
@@ -145,17 +161,19 @@
 | [PARSE-D009](areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer | A lint counts as an enforcer when the manifest denies it. | `manifest` | active | nikessel (high/likely) |
 | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | A custom parser runs as one process for each run of spottor, kept open for the rest of it. | `once` | active | nikessel (medium) |
 | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | spottor runs a custom parser named in a repository only after the user has allowed it, and again after its program changes. | `allow` | active | nikessel (medium) |
+| [PARSE-D012](areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language | A file is read as bytes, by the parser built into spottor for Rust, or by a custom program that the configuration names. | `map` | active |  |
+| [PARSE-D013](areas/PARSE.md#parse-d013) What picks the parser of a file | The configuration maps file extensions to parsers. | `extension` | active |  |
 
 ## [REVIEW](areas/REVIEW.md) Review
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [REVIEW-D001](areas/REVIEW.md#review-d001) How much of a spec can be deferred | Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event. | `most` | active |  |
+| [REVIEW-D001](areas/REVIEW.md#review-d001) How much of a spec can be deferred (retired) | Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event. | `most` | retired |  |
 | [REVIEW-D002](areas/REVIEW.md#review-d002) Whether waits share one kind of event | An event is one concept, reused wherever something waits. | `generic` | active |  |
-| [REVIEW-D003](areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good | Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date. | `backstop` | active |  |
+| [REVIEW-D003](areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good (retired) | Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date. | `backstop` | retired |  |
 | [REVIEW-D004](areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back | An item comes back for review when an item it cites changes, or when the grade of a cited item falls. | `either-falls` | active |  |
 | [REVIEW-D005](areas/REVIEW.md#review-d005) Which grades have a review point | Every grade comes back for review at a point, and the chain of that point ends at a date. | `every` | active |  |
-| [REVIEW-D006](areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why | An item that rests on weak grounds waits for them to grow more sure, or records why it does not. | `enforced` | active |  |
+| [REVIEW-D006](areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why (retired) | An item that rests on weak grounds waits for them to grow more sure, or records why it does not. | `enforced` | retired |  |
 | [REVIEW-D007](areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed | Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first. | `advise` | active |  |
 | [REVIEW-D008](areas/REVIEW.md#review-d008) How a deferral relates to the later state | Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state. | `two` | active |  |
 | [REVIEW-D009](areas/REVIEW.md#review-d009) Which events a wait can name | A wait names what the tool sees in the spec, or a named event that an author fires by hand, with a backstop. | `named` | active |  |
@@ -168,10 +186,20 @@
 | [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred | While an act of an item is deferred, the warnings about that act are held back, and every other check holds. | `hold-back` | active | nikessel (medium) |
 | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records | A deferral records its point, a reason of one sentence, and the mode and author of its write. | `full` | active | nikessel (high/likely) |
 | [REVIEW-D018](areas/REVIEW.md#review-d018) How due items weigh on a check | A check reports each due item as a warning, and the configuration sets whether it fails a gate. | `warn` | active | nikessel (high/likely) |
-| [REVIEW-D019](areas/REVIEW.md#review-d019) How a person's review of an item is held | An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context. | `entry` | active |  |
+| [REVIEW-D019](areas/REVIEW.md#review-d019) How a person's review of an item is held (retired) | An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context. | `entry` | retired |  |
 | [REVIEW-D020](areas/REVIEW.md#review-d020) Who records the review a person gives | The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees. | `agent` | active |  |
-| [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item | A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it. | `recorded` | active |  |
+| [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item (retired) | A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it. | `recorded` | retired |  |
 | [REVIEW-D022](areas/REVIEW.md#review-d022) What brings a context back for another look | A context records the revision, the anchored code and the references it explains, and is due when one of them changes. | `pinned` | active |  |
+| [REVIEW-D023](areas/REVIEW.md#review-d023) How much of a spec can be deferred | Most items can be deferred, and each deferral is recorded. | `most` | active |  |
+| [REVIEW-D024](areas/REVIEW.md#review-d024) How long a deferral waits | A deferral waits for as long as the author says, and comes back at a date or on an event. | `point` | active |  |
+| [REVIEW-D025](areas/REVIEW.md#review-d025) Where the bound of a wait sits | Events can form a chain with no cycle, and every chain ends in a backstop. | `backstop` | active |  |
+| [REVIEW-D026](areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain | A backstop fires by itself at a date: a fixed date, or a review on a schedule. | `date` | active |  |
+| [REVIEW-D027](areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds | An item on weak grounds waits for them to grow more sure or records why not, and check reports it otherwise. | `enforced` | active |  |
+| [REVIEW-D028](areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers | The configuration sets which kinds the weak-grounds check covers. | `configured` | active |  |
+| [REVIEW-D029](areas/REVIEW.md#review-d029) When an item counts as taken without a human | An item is taken without a human until a person reviews it. | `until-review` | active |  |
+| [REVIEW-D030](areas/REVIEW.md#review-d030) How a person's review of an item is held | The person, date, outcome and note of a review join the context of the item. | `entry` | active |  |
+| [REVIEW-D031](areas/REVIEW.md#review-d031) What counts as a human having seen an item | A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it. | `recorded` | active |  |
+| [REVIEW-D032](areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts | A change by an agent at autonomous after a human last saw an item keeps the date, and marks the item changed since. | `marked` | active |  |
 
 ## [STORE](areas/STORE.md) Storage
 
@@ -179,7 +207,7 @@
 |---|---|---|---|---|
 | [STORE-D001](areas/STORE.md#store-d001) The format each item is written in | Each item is a JSON file of its own, in canonical form. | `json` | active |  |
 | [STORE-D002](areas/STORE.md#store-d002) How a write survives a crash or a second run | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
-| [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | active |  |
+| [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one (retired) | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | retired |  |
 | [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it (retired) | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | retired |  |
 | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
 | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
@@ -188,6 +216,8 @@
 | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | The configuration is a TOML file at the root or in each directory below it, where nearer files win key by key. | `cascade` | active | nikessel (medium) |
 | [STORE-D010](areas/STORE.md#store-d010) Which spec a run uses, given where it runs | A run uses the spec around the place where it runs, else the specs at or below it, else the one spec in the repository. | `around` | active |  |
 | [STORE-D011](areas/STORE.md#store-d011) Where a user reads the default of every option | The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test. | `example` | active |  |
+| [STORE-D012](areas/STORE.md#store-d012) How a spec records the format it is written in | A spec records the version of its format. | `record` | active |  |
+| [STORE-D013](areas/STORE.md#store-d013) How a spec moves to a newer format | A check with the fix flag moves a spec to the format version of the binary. | `fix` | active |  |
 
 ## [VIEW](areas/VIEW.md) Views
 

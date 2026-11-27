@@ -1,0 +1,119 @@
+{
+  "title": "How a spec moves to a newer format",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "How a spec written in an older format is brought forward to the one a newer binary writes. A **migration** rewrites files from one format to the next; the question is how a user runs it, and so where it is found and documented.",
+    "overview": "The **format** is the shape of the files on disk, and a spec records the version of its format (STORE-D012). A newer binary that meets an older version has to read it, refuse it, or move it forward.\n\nA **migration** is the step that rewrites files from an older format to a newer one, where it can, with guidance for the agent where it cannot.\n\nspottor applies its other fixes through one flag on `check`, as `cargo clippy --fix` does (F31). A migration could be one more fix, or a command of its own.\n\nUntil spottor is first published, it owes no compatibility with files an earlier build wrote (WONT-001), so migrations matter from the first release on. Whether the migration is built before a format changes is asked apart (STORE-Q005).",
+    "detail": "**Scenario.** A release renames a field of every decision. A user upgrades and runs `check`.\n- With the fix flag: `check` reports the old format and says to run `check --fix`, which rewrites every decision and the record.\n- With a command: `check` says to run `spottor migrate`, a step of its own.\n\n**Hard cases.**\n- **A change no rule can make**, such as a field split in two by meaning: the migration stops and says what the agent or author has to decide.\n- **A spec two versions behind:** migrations chain, each from one version to the next.\n- **A migration that stops halfway** has to leave a spec that a binary of one of the two versions still reads.\n\n```sh\nspottor check --fix        # moves the format with the other fixes\nspottor migrate            # a command of its own\n```",
+    "record": "F17 (nikessel, 2026-11-23) asked for a `migrate` command that moves a spec forward where it can, and guidance for the agent where it cannot. F31 (2026-11-24) made fixes a flag on `check`, as `cargo clippy --fix`, rather than commands of their own, and so set the migration aside as a command.\n\nIt was first ruled together with how a spec records its format, as STORE-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-023",
+        "revision": "6107ae7991c3"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "STORE-D003",
+        "revision": "3c9b78ed21c9"
+      },
+      {
+        "item": "STORE-D012",
+        "revision": "cccc8ee39523"
+      },
+      {
+        "item": "STORE-Q005",
+        "revision": "ef7625f5b36e"
+      }
+    ],
+    "as_of": {
+      "revision": "150cff15c054"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "question": "How does a spec written in an earlier format move to the format of a newer binary?",
+  "options": {
+    "command": {
+      "summary": "A `migrate` command of its own that moves a spec forward.",
+      "gain": "A migration is a step of its own, run on purpose and easy to find in the documents.",
+      "cost": "One more command to learn; fixes then live in two places, and a user has to know which one moves the format."
+    },
+    "fix": {
+      "summary": "`check --fix` moves a spec in an older format to the version of the binary, with the other fixes.",
+      "gain": "A spec moves forward with the command users already run for fixes; one place for every rewrite.",
+      "cost": "A migration is one fix among many, harder to run on its own; each format change needs a migration written and tested."
+    }
+  },
+  "ruling": "A check with the fix flag moves a spec to the format version of the binary.",
+  "chosen": {
+    "key": "fix",
+    "because": "The migration then runs where fixes already run."
+  },
+  "rejected": {
+    "command": "Fixes are one flag on `check`, not commands of their own."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

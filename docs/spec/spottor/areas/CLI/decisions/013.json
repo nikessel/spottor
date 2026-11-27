@@ -7,12 +7,12 @@
   },
   "context": {
     "summary": "Whether spottor writes git hooks into a repository, such as a pre-push hook that runs `spottor check`, or only shows how. A hook is the gate that keeps a broken spec from being pushed, but writing one changes a repository's setup.",
-    "overview": "A **git hook** is a script in `.git/hooks/` that git runs at a step such as a commit, a merge or a push; it belongs to each clone and is not versioned. A CI step runs the same checks on a server.\n\nIds that clash across branches (CLI-D001) are a case git catches only in part: an id that is a file on one side and a line in a shared file on the other gives no conflict. The ruling on that case asked `init` to offer a hook for it.\n\nIt touches `init`, the method guide (GUIDE-R003), and repositories that already manage hooks with a tool such as pre-commit or husky.",
+    "overview": "A **git hook** is a script in `.git/hooks/` that git runs at a step such as a commit, a merge or a push; it belongs to each clone and is not versioned. A CI step runs the same checks on a server.\n\nIds that clash across branches (CLI-D023) are a case git catches only in part: an id that is a file on one side and a line in a shared file on the other gives no conflict. The ruling on that case asked `init` to offer a hook for it.\n\nIt touches `init`, the method guide (GUIDE-R003), and repositories that already manage hooks with a tool such as pre-commit or husky.",
     "detail": "**Scenario.** A user runs `spottor init` in a repository whose `.git/hooks/pre-push` already runs their tests. Writing spottor's hook replaces it, appends to it, or asks first.\n\n**A gate, in outline:**\n\n```sh\n# .git/hooks/pre-push\nspottor check --deny-warnings\nspottor render --check\nspottor fmt --check\n```\n\n**Hard cases.**\n- A merge made on GitHub runs no local hook, so only CI sees it.\n- Hook managers (pre-commit, husky, lefthook) own `.git/hooks`; a tool that writes there fights them.\n- An agent running `init` cannot answer a prompt the way a person can.\n\n**Comparable tools.** pre-commit and husky install hooks only when asked (`pre-commit install`). Git LFS installs its hooks with `git lfs install`.",
     "record": "Draft SG-CLI-08 (2026-11-25), in the later group of EV-006. The same day, nikessel's ruling on ids that clash across branches (SG-IDEN-02) brought one hook forward: where git does not catch a clash, `init` asks whether to install a hook that does.",
     "refs": [
       {
-        "item": "CLI-D001",
+        "item": "CLI-D023",
         "revision": "24a45b273fa5"
       },
       {
@@ -85,6 +85,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

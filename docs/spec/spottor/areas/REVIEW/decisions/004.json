@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "Which changes to an item bring back for review the items that cite it. A change of meaning has to; a grade that changes is the open part, since a grade can rise, fall, or do both at once.",
-    "overview": "An item **cites** another when it rests on it: a requirement on a decision, a decision on a report. The link **pins** the target: it holds the target's **revision**, a hash of the fields that carry its meaning. When the revision moves, the citing item is **due**: brought back for review.\n\nA **grade** says how sure the spec is of a claim. It has two measures, from the IPCC: a **confidence** (very low to very high) and, at high confidence or above, a **likelihood** (exceptionally unlikely to virtually certain). Assumptions and reports hold one.\n\nThe problem: a grade can rise (more sure), fall, or rise in one measure while it falls in the other. Each change is a reason to read the citing items again, or not.\n\nIt touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D006) and how often items come back.",
-    "detail": "**Scenarios.**\n- A report goes from medium to low confidence. A decision that rests on it may no longer hold.\n- An assumption goes from high and likely to very high and about as likely as not. More confidence, less likelihood.\n- A likelihood is taken away: the evidence no longer supports one.\n- An assumption grows from low to high. A decision that rejected an option for lack of confidence might then choose it.\n\n**Hard cases.**\n- A change in both measures, in opposite ways: is that a fall?\n- A rise that matters, as in the last scenario: either every citing item comes back, or only an item that waits on the rise (REVIEW-D006).\n\n**What a link holds:**\n\n```json\n\"cites\": {\"assumptions\": {\"MODEL-A001\": {\"revision\": \"a1b2c3d4e5f6\",\n                                         \"grade\": {\"confidence\": \"high\", \"likelihood\": \"likely\"}}}}\n```\n\nA rule of \"due unless neither measure fell\" is the same as either-falls, stated the other way.",
+    "overview": "An item **cites** another when it rests on it: a requirement on a decision, a decision on a report. The link **pins** the target: it holds the target's **revision**, a hash of the fields that carry its meaning. When the revision moves, the citing item is **due**: brought back for review.\n\nA **grade** says how sure the spec is of a claim. It has two measures, from the IPCC: a **confidence** (very low to very high) and, at high confidence or above, a **likelihood** (exceptionally unlikely to virtually certain). Assumptions and reports hold one.\n\nThe problem: a grade can rise (more sure), fall, or rise in one measure while it falls in the other. Each change is a reason to read the citing items again, or not.\n\nIt touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D027) and how often items come back.",
+    "detail": "**Scenarios.**\n- A report goes from medium to low confidence. A decision that rests on it may no longer hold.\n- An assumption goes from high and likely to very high and about as likely as not. More confidence, less likelihood.\n- A likelihood is taken away: the evidence no longer supports one.\n- An assumption grows from low to high. A decision that rejected an option for lack of confidence might then choose it.\n\n**Hard cases.**\n- A change in both measures, in opposite ways: is that a fall?\n- A rise that matters, as in the last scenario: either every citing item comes back, or only an item that waits on the rise (REVIEW-D027).\n\n**What a link holds:**\n\n```json\n\"cites\": {\"assumptions\": {\"MODEL-A001\": {\"revision\": \"a1b2c3d4e5f6\",\n                                         \"grade\": {\"confidence\": \"high\", \"likelihood\": \"likely\"}}}}\n```\n\nA rule of \"due unless neither measure fell\" is the same as either-falls, stated the other way.",
     "record": "Session 2, batch 7, question 4 (2026-11-25) asked whether a grade is part of an item's revision, so that a change to it brings back everything that cites it.\n\nQuestion 5 of the same batch asked what counts as a fall when one measure rises and the other falls: either measure falls; grades ordered by confidence, then likelihood; or any change but a clean rise. EV-003, the briefing on the item model, describes links in the old tool as pinning their target.\n\nBuilt in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then the grade was part of the revision of an assumption or report, so a rise also brought each citer back, against the ruling. The grade left the revision; the pins of this spec to the one assumption and six reports were moved to the new revisions once, as a change of format, not as reviews.",
     "refs": [
       {
@@ -16,8 +16,8 @@
         "revision": "b5ae72b91611"
       },
       {
-        "item": "REVIEW-D006",
-        "revision": "97b47466510e"
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
       },
       {
         "item": "EV-003",
@@ -104,6 +104,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

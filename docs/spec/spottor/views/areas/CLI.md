@@ -278,19 +278,19 @@ An id cited before a move, in a commit, a document or a person's memory, must st
 > IF a merged branch gives a held id to another item, THEN spottor SHALL give the item of the branch the next free id.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
-- **Cites:** [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave
+- **Cites:** [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give
 - **Terms:** `id`, `spottor`
 - **Implemented in:** `src/cli/commands/move_item.rs::collisions` (autonomous), `src/cli/commands/move_item.rs::free_id` (autonomous), `src/cli/commands/move_item.rs::same_item` (autonomous)
 - **Enforced in:** test: `tests/commands.rs::an_item_of_a_merged_branch_whose_id_collides_takes_the_next_free_id` (autonomous)
 
 **Summary.**
 
-Two branches can give one id to two items; the branch's item gives way, by the rule of CLI-D001.
+Two branches can give one id to two items; the branch's item gives way, by the rule of CLI-D023.
 
 **Overview.**
 
@@ -326,19 +326,19 @@ A rewording or an addition must not cost an item its id, while a change of meani
 > spottor SHALL take the main branch from origin HEAD, then main, then master.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
-- **Cites:** [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave
+- **Cites:** [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give
 - **Terms:** `main branch`, `spottor`
 - **Implemented in:** `src/cli/git.rs::<Git>::main_branch` (autonomous), `src/cli/commands/init.rs::main_branch` (autonomous)
 - **Enforced in:** test: `tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master` (autonomous)
 
 **Summary.**
 
-Which branch's ids are final must be found without asking a remote, the same way on every clone (CLI-D001).
+Which branch's ids are final must be found without asking a remote, the same way on every clone (CLI-D023).
 
 **Overview.**
 
@@ -491,97 +491,6 @@ Each diagnostic code has a fixture spec that check reports it on, so a code that
 The fixtures live in one test file, one arm of a match per code. The match names every code and has no wildcard, so adding a code to the table does not compile until its fixture is written. The test runs `check --format json` through the binary on each fixture, in its own git repository, and fails on each code not reported; a second test checks that the spec every fixture starts from reports nothing. Codes at allow by default, such as V002, are raised by the fixture's own configuration.
 
 ## Decisions
-
-### <a id="cli-d001"></a>CLI-D001 Which item keeps an id that two branches both gave
-
-> The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** one-way
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `id`, `main branch`
-
-**Summary.**
-
-Two branches can each add an item and give it the same next id, such as `MODEL-R007`. When they meet, one of the two must take another id. This decides which one, and so which ids are safe to cite, since an id cited outside the spec cannot be taken back (NEED-018).
-
-**Overview.**
-
-Ids are sequential per kind and area: a new item takes the highest id ever given in its area, plus one (MODEL-R007). Work on two branches, or in two containers at once, gives both items the same id.
-
-Each item is a file named by its id, so git itself reports the common case as an add/add conflict, in a merge and in a rebase alike. It misses an id that is a file on one side and only a line in a shared file on the other, such as a retired item or a **tombstone** (the record that an id was given and where it went).
-
-It touches:
-- the check that no id is held twice (MODEL-R008);
-- which branch counts as the main one (CLI-R014);
-- the renumbering of an item, which a clash needs (CLI-D010);
-- citations in commits and documents outside the spec, which no rewrite reaches.
-
-**Detail.**
-
-**Scenario.** On branch `a`, an agent adds `MODEL-R007` and names it in a commit message. On `main`, someone else adds `MODEL-R007` too, and merges first. When `a` is merged, one of the two items becomes `MODEL-R008`, and every mention of it on its side must follow.
-
-**Hard cases.**
-- The id that changes may already be cited in a commit, a pull request or a chat, which no rewrite reaches.
-- Branches do not record when an item was written, and a rebase rewrites commit dates.
-- A merge made on GitHub runs no local hook, so only a CI step sees it.
-- Two containers working on one branch clash the same way once they push.
-
-**Avoiding the clash** rather than settling it: ids with a short random part, so no two branches give the same one, or a range of numbers claimed by each branch.
-
-**Record.**
-
-Draft SG-IDEN-02 (2026-11-25) put this to nikessel as a question to decide, with three options: keep sequential ids and have `check --fix` renumber the newer item, rewriting its mentions and recording the old id; ids with a short random part; or numbers claimed per branch from a range. The draft gave why it was nikessel's to settle: the id is the one thing that cannot change once cited outside the spec.
-
-- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](../areas/MODEL.md#model-r008) No id held twice; [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "An id made on any other branch is provisional until the branch is merged into it"
-
-**Question.** When two branches give the same id to two items, which item keeps it?
-
-- **Option** `first`: The item written first keeps the id; the later one is renumbered when the branches meet, with its mentions rewritten and its old id recorded.
-  - **Gains:** Fair to both sides, and the item that may have been cited longest keeps its id.
-  - **Costs:** Branches do not record when an item was written, and commit dates can be rewritten; an id on the main branch can change after a merge.
-  - **Shape** (summary):
-
-    ```text
-    spottor check --fix    # after the merge: the newer MODEL-R007 becomes MODEL-R008
-    ```
-
-- **Option** `main`: The item already on the main branch keeps the id; the item from the branch being merged takes the next free id, and its mentions on that side follow.
-  - **Gains:** An id that has reached the main branch never changes, so it is safe to cite; the rule needs no clock, only the name of the main branch.
-  - **Costs:** An id made on any other branch is provisional until merged and may change, even after it was cited in a commit; spottor must know which branch is the main one.
-  - **Shape** (summary):
-
-    ```text
-    spottor move --collisions    # during the merge: this branch's MODEL-R007 becomes MODEL-R008
-    ```
-
-- **Option** `random`: Each id carries a short random part, so two branches never give the same one.
-  - **Gains:** No clash, no renumbering and no main branch to name; an id is final the moment it is made.
-  - **Costs:** Ids lose their order and are hard to read and to say aloud, which matters to someone who dictates; every id in the format and the checks changes.
-  - **Shape** (summary):
-
-    ```text
-    MODEL-R7f3a
-    ```
-
-- **Option** `ranges`: Each branch claims a range of numbers, such as `MODEL-R100` to `MODEL-R199`, and gives ids only from it.
-  - **Gains:** Ids stay short, ordered within a branch, and final when made.
-  - **Costs:** Ranges are bookkeeping: someone hands them out and records them, and numbers jump between branches.
-  - **Shape** (summary):
-
-    ```toml
-    [ids.ranges]
-    "feature-x" = "100-199"
-    ```
-
-
-- **Chosen:** `main`. Because: An id on the main branch is then never changed by a merge.
-- **Rejected:** `first`. Because: Branches do not record when an item was written.
-- **Rejected:** `random`. Because: Ids would have no order and would be hard to read out, and nikessel speaks much of his text.
-- **Rejected:** `ranges`. Because: Ranges are records that someone has to keep, where a renumber on merge needs none.
 
 ### <a id="cli-d002"></a>CLI-D002 How this spec moves from toulmin 0.6.0 to spottor
 
@@ -895,7 +804,7 @@ Draft SG-CLI-03 (2026-11-25), in the auto group of EV-006, following MODEL-D002 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `code`, `diagnostic`
@@ -910,7 +819,7 @@ A **diagnostic** is one finding of a check: a code such as `R003`, a name such a
 
 toulmin 0.6.0 gave each diagnostic a fixed severity, and `check --deny-warnings` raised every warning at once. There was no level per check and no preset. F43 adds that defaults lean strict, since an agent absorbs much of the churn.
 
-It touches what a write may add (CLI-D004), the exit code of `check` (CLI-D008), due items as a gate, and items on weak grounds (REVIEW-D006).
+It touches what a write may add (CLI-D004), the exit code of `check` (CLI-D008), due items as a gate, and items on weak grounds (REVIEW-D027).
 
 **Detail.**
 
@@ -932,7 +841,7 @@ weak-grounds = "deny"
 
 F42 (nikessel, session 2, batch 7, 2026-11-25): several rules end in "refused or warned about, by configuration", and these should share one scheme, something like warn-on and deny-on lists with presets, perhaps grouped by event or by kind. F42 was left for a later session on diagnostics and their defaults. Draft SG-CLI-04 (2026-11-25) made a proposal, in the review group of EV-006, fifth in the list worth a closer look.
 
-- **Refers to:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "Silence lets it stand."
 
 **Question.** How is the level of each diagnostic set?
@@ -1144,7 +1053,7 @@ F18 (nikessel, 2026-11-23, on old need 002) decided that `edit` is replaced by a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`
@@ -1155,7 +1064,7 @@ What happens when an item must leave its area, or take another number: whether i
 
 **Overview.**
 
-Ids are per area: `STORE-R004` lives in STORE. An item moves when areas are split or merged, when it was filed in the wrong area, or when its id clashes with another branch's (CLI-D001).
+Ids are per area: `STORE-R004` lives in STORE. An item moves when areas are split or merged, when it was filed in the wrong area, or when its id clashes with another branch's (CLI-D023).
 
 A **tombstone** is a record, kept in the spec's hidden files, that an id was given and what became of it (F10). Ids are never given twice: the next id counts every id ever given (MODEL-R007).
 
@@ -1178,7 +1087,7 @@ It touches `check --base`, which must match an item across a move (CLI-D011), an
 
 F10 (nikessel, 2026-11-23): an item can be deleted, its id is never reused, and a tombstone records that the id was used. Draft SG-IDEN-04 (2026-11-25), in the auto group of EV-006, following F10 and the rule on ids that clash across branches (SG-IDEN-02), which needs a renumber too.
 
-- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed; [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave; [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed; [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give; [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "The agent writes it unless a title reads wrong to you."
 
 **Question.** What does a move to another area or number do to an item's id?
@@ -1282,7 +1191,7 @@ F20 (2026-11-23): toulmin 0.6.0 turned down a spec rename because the errors the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `spec`, `tool`
@@ -1295,7 +1204,7 @@ Whether spottor needs a git repository to work at all, or only for what reads hi
 
 spottor hashes the content that requirements anchor with git's own algorithm (F28), so its hashes equal git's where git has them. Some features read history:
 - `check --base REV`, which checks the spec as it was (CLI-D011);
-- renumbering ids that clash with the main branch (CLI-D001);
+- renumbering ids that clash with the main branch (CLI-D023);
 - the diff behind an anchor whose content changed.
 
 It touches where spottor keeps its own state (the write lock, long output), the speed of a check, and NEED-022.
@@ -1317,7 +1226,7 @@ It touches where spottor keeps its own state (the write lock, long output), the 
 
 F28 (nikessel, 2026-11-23, refined 2026-11-24): anchors use git's hashes, SHA-1 and SHA-256 alike, computed through low-level gix crates. Draft SG-IDEN-06 (2026-11-25), in the review group of EV-006.
 
-- **Refers to:** [NEED-022](../needs.md#need-022) It fits any repository's layout; [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave; [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-022](../needs.md#need-022) It fits any repository's layout; [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give; [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "Silence lets it stand."
 
 **Question.** Does spottor need git to check a spec, or only for history?
@@ -1349,7 +1258,7 @@ F28 (nikessel, 2026-11-23, refined 2026-11-24): anchors use git's hashes, SHA-1 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
@@ -1362,7 +1271,7 @@ Whether spottor writes git hooks into a repository, such as a pre-push hook that
 
 A **git hook** is a script in `.git/hooks/` that git runs at a step such as a commit, a merge or a push; it belongs to each clone and is not versioned. A CI step runs the same checks on a server.
 
-Ids that clash across branches (CLI-D001) are a case git catches only in part: an id that is a file on one side and a line in a shared file on the other gives no conflict. The ruling on that case asked `init` to offer a hook for it.
+Ids that clash across branches (CLI-D023) are a case git catches only in part: an id that is a file on one side and a line in a shared file on the other gives no conflict. The ruling on that case asked `init` to offer a hook for it.
 
 It touches `init`, the method guide (GUIDE-R003), and repositories that already manage hooks with a tool such as pre-commit or husky.
 
@@ -1390,7 +1299,7 @@ spottor fmt --check
 
 Draft SG-CLI-08 (2026-11-25), in the later group of EV-006. The same day, nikessel's ruling on ids that clash across branches (SG-IDEN-02) brought one hook forward: where git does not catch a clash, `init` asks whether to install a hook that does.
 
-- **Refers to:** [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave; [GUIDE-R003](../areas/GUIDE.md#guide-r003) The method guide; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give; [GUIDE-R003](../areas/GUIDE.md#guide-r003) The method guide; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "put off, with what brings it back."
 
 **Question.** Does spottor install git hooks, or only show how to write them?
@@ -1988,6 +1897,123 @@ Writing the context of CLI-D007 on 2026-11-26 showed it answered two questions: 
 
 </details>
 
+### <a id="cli-d022"></a>CLI-D022 Whether ids are made so that two branches never give the same one
+
+> Ids follow in order, and an item whose id collides across two branches gets a new id when they merge.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `id`
+
+**Summary.**
+
+Two branches can each add an item and give it the same next id, such as `MODEL-R007`. This decides whether ids are made so that no clash can happen, or stay short and in order, with a clash settled when the branches meet.
+
+**Overview.**
+
+Ids are sequential per kind and area: a new item takes the highest id ever given in its area, plus one (MODEL-R007). Work on two branches, or in two containers at once, gives both items the same id.
+
+A clash can be avoided, with ids no other branch can give, or settled, with one of the two items renumbered when the branches meet. Which of the two keeps the id is a question of its own (CLI-D023).
+
+It touches every id in the format and the checks, the renumbering of an item (CLI-D010), and citations in commits and documents outside the spec, which no rewrite reaches (NEED-018).
+
+**Detail.**
+
+**Shapes.**
+
+```text
+sequential:  MODEL-R007
+random:      MODEL-R7k3f
+ranges:      MODEL-R100 to MODEL-R199 claimed by branch a
+```
+
+**Hard cases.**
+- Ids are read out: nikessel dictates much of the text, and a random part is hard to say.
+- Ranges are records: someone hands them out, and numbers jump between branches.
+- A settled clash renames an item, and a mention outside the spec keeps the old name.
+
+**Record.**
+
+Draft SG-IDEN-02 (2026-11-25) put this to nikessel as a question to decide, with three options: keep sequential ids and have `check --fix` renumber the newer item, rewriting its mentions and recording the old id; ids with a short random part; or numbers claimed per branch from a range. The draft gave why it was nikessel's to settle: the id is the one thing that cannot change once cited outside the spec.
+
+It was first ruled together with which item keeps a clashing id, as CLI-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed; [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave (retired); [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id; [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give
+
+**Question.** Should ids be made so that two branches never give the same one, or follow in order, with a new id given on a merge?
+
+- **Option** `random`: Each id carries a short random part, so two branches never give the same one.
+  - **Gains:** No clash, no renumbering and no main branch to name; an id is final the moment it is made.
+  - **Costs:** Ids lose their order and are hard to read and to say aloud; every id in the format and the checks changes.
+- **Option** `ranges`: Each branch claims a range of numbers, such as `MODEL-R100` to `MODEL-R199`, and gives ids only from it.
+  - **Gains:** Ids stay short, ordered within a branch, and final when made.
+  - **Costs:** Ranges are bookkeeping: someone hands them out and records them, and numbers jump between branches.
+- **Option** `settle`: Sequential ids; when two branches meet with the same id, one of the two items is renumbered, its mentions rewritten and its old id recorded.
+  - **Gains:** Ids stay short, in order and easy to say; nothing to hand out or claim.
+  - **Costs:** An id made on a branch can change on a merge, even after it was cited.
+
+- **Chosen:** `settle`. Because: Ids stay short and in order, and a renumber on merge needs no records of its own.
+- **Rejected:** `random`. Because: Ids would have no order and would be hard to read out, and nikessel speaks much of the text.
+- **Rejected:** `ranges`. Because: Ranges are records that someone has to keep, where a renumber on merge needs none.
+
+### <a id="cli-d023"></a>CLI-D023 Which item keeps an id that two branches both give
+
+> The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `id`, `main branch`
+
+**Summary.**
+
+When two branches meet with the same id given to two items, one of the two must take another id (CLI-D022). This decides which one, and so which ids are safe to cite, since an id cited outside the spec cannot be taken back (NEED-018).
+
+**Overview.**
+
+Each item is a file named by its id, so git itself reports the common case as an add/add conflict, in a merge and in a rebase alike. It misses an id that is a file on one side and only a line in a shared file on the other, such as a retired item or a **tombstone** (the record that an id was given and where it went).
+
+It touches:
+- the check that no id is held twice (MODEL-R008);
+- which branch counts as the main one (CLI-R014);
+- the renumbering of an item, which a clash needs (CLI-D010);
+- citations in commits and documents outside the spec, which no rewrite reaches.
+
+**Detail.**
+
+**Scenario.** On branch `a`, an agent adds `MODEL-R007` and names it in a commit message. On `main`, someone else adds `MODEL-R007` too, and merges first. When `a` is merged, one of the two items becomes `MODEL-R008`, and every mention of it on its side must follow.
+
+**Hard cases.**
+- The id that changes may already be cited in a commit, a pull request or a chat, which no rewrite reaches.
+- Branches do not record when an item was written, and a rebase rewrites commit dates.
+- A merge made on GitHub runs no local hook, so only a CI step sees it.
+- Two containers working on one branch clash the same way once they push.
+
+**Record.**
+
+Draft SG-IDEN-02 (2026-11-25) offered to keep sequential ids and have `check --fix` renumber the newer item. The ruling took the main branch as the holder of final ids instead.
+
+It was first ruled together with whether ids are kept from clashing at all, as CLI-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [MODEL-R008](../areas/MODEL.md#model-r008) No id held twice; [CLI-D001](../areas/CLI.md#cli-d001) Which item keeps an id that two branches both gave (retired); [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id; [CLI-D022](../areas/CLI.md#cli-d022) Whether ids are made so that two branches never give the same one; [CLI-R014](../areas/CLI.md#cli-r014) The main branch is found
+
+**Question.** When two branches give the same id to two items, which item keeps it?
+
+- **Option** `first`: The item written first keeps the id; the later one is renumbered when the branches meet, with its mentions rewritten and its old id recorded.
+  - **Gains:** Fair to both sides, and the item that may have been cited longest keeps its id.
+  - **Costs:** Branches do not record when an item was written, and commit dates can be rewritten; an id on the main branch can change after a merge.
+- **Option** `main`: The item already on the main branch keeps the id; the item from the branch being merged takes the next free id, and its mentions on that side follow.
+  - **Gains:** An id that has reached the main branch never changes, so it is safe to cite; the rule needs no clock, only the name of the main branch.
+  - **Costs:** An id made on any other branch is provisional until merged and may change, even after it was cited in a commit; spottor must know which branch is the main one.
+
+- **Chosen:** `main`. Because: An id on the main branch is then never changed by a merge.
+- **Rejected:** `first`. Because: Branches do not record when an item was written.
+
 ## Questions
 
 ### <a id="cli-q001"></a>CLI-Q001 Which commands send output over the line limit to a file
@@ -2310,4 +2336,5 @@ spottor check --base origin/main     # only what this branch adds
 
 ## Retired
 
+- <a id="cli-d001"></a>CLI-D001 Which item keeps an id that two branches both gave: retired 2026-11-27 (split into CLI-D022 and CLI-D023)
 - <a id="cli-d007"></a>CLI-D007 Output for people and for agents: retired 2026-11-26 (split into CLI-D020 and CLI-D021)

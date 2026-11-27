@@ -1,0 +1,109 @@
+{
+  "title": "Which kinds the weak-grounds check covers",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "An item on weak grounds waits for them to grow more sure or says why not (REVIEW-D027). This decides which kinds of item that check reaches: decisions only, every kind that rests on grounds, or whatever each spec sets.",
+    "overview": "Requirements (through `cites`) and decisions (through `grounds`) are the kinds that rest on assumptions and reports.\n\nThe case for decisions only: a decision that rejected an option for lack of confidence can flip when its grounds grow more sure; a requirement under a weak ground does not change. The case for both: F43 leans the defaults strict, since an agent absorbs much of the churn. One scheme for all such settings is F42's.\n\nWhich kinds a spec covers by default is asked apart (REVIEW-Q004).",
+    "detail": "**Scenario.** A requirement serves a need of low confidence. Should the need grow more sure, the requirement stays as it is. A check that covers requirements asks for a wait or a reason on it anyway.\n\n**Shape.**\n\n```toml\n[review]\nweak_below = \"medium\"\nweak_kinds = [\"decision\"]        # or [\"decision\", \"requirement\"]\n```\n\n**Hard cases.**\n- Every requirement of a young spec rests on low grounds: covering them asks for dozens of waits or reasons.\n- A kind added later that rests on grounds: a fixed reach has to be changed in spottor itself.",
+    "record": "Session 2, batch 7, question 6 (2026-11-25) offered the check for every item that cites a ground below a set confidence, or for decisions only; the agent put decisions only first. The answer set the reach in the configuration, which went past the options put to it.\n\nIt was first ruled together with whether the check exists, as REVIEW-D006, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D006",
+        "revision": "97b47466510e"
+      },
+      {
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
+      },
+      {
+        "item": "REVIEW-Q004",
+        "revision": "42532bf08d6e"
+      },
+      {
+        "item": "REVIEW-R006",
+        "revision": "ff30e534bda7"
+      }
+    ],
+    "as_of": {
+      "revision": "6da94461810f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Which kinds of item does the check on weak grounds reach?",
+  "options": {
+    "configured": {
+      "summary": "A key in the configuration sets which kinds the check covers.",
+      "gain": "Each spec tunes the churn: decisions only, or every kind that rests on grounds.",
+      "cost": "A configuration key and a default to choose."
+    },
+    "decisions": {
+      "summary": "Decisions only, fixed: a decision on a ground below a set confidence waits on its rise or says why.",
+      "gain": "It covers the kind whose choice can flip, and spares requirements, which a surer ground does not change.",
+      "cost": "A requirement that was shaped by a weak ground is never asked; the reach is fixed for every spec."
+    },
+    "every-item": {
+      "summary": "Every item that cites a ground below a set confidence, fixed.",
+      "gain": "No case is missed, whatever the kind; one rule to state.",
+      "cost": "Every requirement under a low need asks for a wait or a reason, though a surer need changes none of them."
+    }
+  },
+  "ruling": "The configuration sets which kinds the weak-grounds check covers.",
+  "chosen": {
+    "key": "configured",
+    "because": "Each spec can then set how many waits and reasons it asks for."
+  },
+  "rejected": {
+    "decisions": "The reach would be fixed, where each spec has to be able to set it. This option was put first.",
+    "every-item": "Its reach is fixed, where each spec has to be able to set which kinds it covers."
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grounds": "1888dfa48fc9",
+      "kind": "7df5cf60a4d5"
+    }
+  }
+}

@@ -6,14 +6,14 @@
     }
   },
   "context": {
-    "summary": "A grade says how sure the spec is of a claim (MODEL-D011). The question is what carries one: every item, only claims about the world, or grades on items alone or on links alone. It decides where an author must grade and where a grade would only repeat another.",
+    "summary": "A grade says how sure the spec is of a claim (MODEL-D030). The question is what carries one: every item, only claims about the world, or grades on items alone or on links alone. It decides where an author must grade and where a grade would only repeat another.",
     "overview": "A grade can sit in two places:\n- **on an item**, for its own soundness: an assumption's likelihood, a report whose spike may have had a bug;\n- **on a link**, for how far one item supports another: how much a group needs a need.\n\nNot every item states something that could be wrong. A decision is a choice, a term a definition, a spike a plan. Grading them asks an author for a number that says nothing, or copies the grades of their grounds.\n\nThe case that shapes it: one need, two user groups. The author certainly needs it; open-source users may not (F39). One grade on the need cannot hold both.",
     "detail": "**Shapes.**\n\n```rust\nstruct Assumption { statement: Text, grade: Grade, .. }\nstruct GroupLink  { group: GroupId, pin: Revision, grade: Grade }     // need -> group\nstruct Cites<T>   { target: T, pin: Revision }                        // no grade\n```\n\n**Candidates, item by item.** Assumption: a claim the spec rests on. Report once written: its findings may be wrong. Need: graded per group it serves. Requirement, decision, non-goal: choices. Question, spike, area, group, finding: open, a plan, a definition, or temporary. A citation: the target holds the grade.\n\n**Hard cases.**\n- *A decision on weak grounds.* Its grade is its grounds' grades; a grade of its own may disagree with them.\n- *A report cited by ten decisions.* Its soundness is one fact; copied onto ten links it can drift.\n- *An agent deciding for a human.* What the decision rests on is a claim that the human would choose so, which can be graded.",
     "record": "Session 2, batch 6, question 3 (2026-11-25) asked where grades sit, with three options: on items, on links, or both. nikessel asked for examples and a code sketch before answering. Batch 7 set out the agent's design of the grade types, with a table of the things graded, and asked in question 1 whether its rule holds.",
     "refs": [
       {
-        "item": "MODEL-D011",
-        "revision": "e6821f559f18"
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
       },
       {
         "item": "MODEL-D014",
@@ -103,6 +103,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

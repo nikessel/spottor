@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Before its first release, spottor reads only the spec files its own build writes. Until then only this repository holds spec files, so compatibility code would guard nothing.",
-    "overview": "A builder adds compatibility unasked: readers for each earlier format, shims for missing fields, a migration per change. Before release, a format change is instead applied once to this repository and every build writes the files again.\n\nIncluding it later costs nothing extra: from the first release on crates.io, NEED-023 holds and the version record with its migrations takes over (STORE-D003).",
+    "overview": "A builder adds compatibility unasked: readers for each earlier format, shims for missing fields, a migration per change. Before release, a format change is instead applied once to this repository and every build writes the files again.\n\nIncluding it later costs nothing extra: from the first release on crates.io, NEED-023 holds and the version record with its migrations takes over (STORE-D012, STORE-D013).",
     "record": "F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverses toulmin 0.6.0's non-goal \"no support for old files\" only from the first release. That old non-goal was F16's one good example, since a builder writes compatibility code unasked, and the briefing found it broken in 0.6.0 itself (EV-001). In batch 7 (2026-11-24, F33) nikessel found compatibility code the one candidate a modern agent adds without asking.",
     "refs": [
       {
@@ -15,8 +15,8 @@
         "revision": "6107ae7991c3"
       },
       {
-        "item": "STORE-D003",
-        "revision": "3c9b78ed21c9"
+        "item": "STORE-D012",
+        "revision": "cccc8ee39523"
       },
       {
         "item": "EV-001",
@@ -64,6 +64,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

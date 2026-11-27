@@ -1,0 +1,100 @@
+{
+  "title": "What bounds the other kinds take by default",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "The bounds on a context are set for each level and each kind (MODEL-D037), and the built-in numbers are written for decisions and questions. This decides what every other kind gets when its own table sets none: needs, requirements, reports, terms and the rest.",
+    "overview": "A decision's context may add up to 60, 200, 400 and 600 words at its four levels. A decision weighs up to five options and tells their history; a requirement states one thing, and a need or a non-goal states one claim.\n\nA bound gives a warning, not a refusal (MODEL-R021), and a project can set any kind's numbers in its configuration. The default decides what a project that sets nothing is warned about.\n\nIt touches the example configuration that lists every default (STORE-D011) and the guide on writing context.",
+    "detail": "**Shapes.**\n\n```toml\n[context.kinds.requirement]    # what \"half\" gives every other kind\nsummary = { max = 30 }\noverview = { max = 100 }\ndetail = { max = 200 }\nrecord = { max = 300 }\n```\n\n**Hard cases.**\n- A need or a non-goal that grew from a long discussion may hit the limit, though it does one thing.\n- A requirement given a decision's room passes at 60 words, and nobody sees that it does too much.\n- Numbers per kind have to be set before any content exists to tune them on.",
+    "record": "Round 3 of the context design (2026-11-26, `docs/drafts/context-writing.md`, question 3) asked the default maximums for kinds other than decisions and questions, with three options: half for every other kind (30, 100, 200, 300); half for requirements only, the decision's full numbers for every other kind; or set per kind. nikessel agreed to the first.\n\nIt was first ruled together with what the bounds attach to, as MODEL-D026, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "MODEL-D026",
+        "revision": "8fd64e3dfd86"
+      },
+      {
+        "item": "MODEL-D037",
+        "revision": "8fd64e3dfd86"
+      },
+      {
+        "item": "MODEL-R021",
+        "revision": "d7be58c09998"
+      },
+      {
+        "item": "STORE-D011",
+        "revision": "abab1b7c4fc3"
+      }
+    ],
+    "as_of": {
+      "revision": "f7cb71d78002"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "What are the default bounds on the words of kinds other than decisions and questions?",
+  "options": {
+    "half": {
+      "summary": "Half for every other kind: 30, 100, 200 and 300 words.",
+      "gain": "One rule for every other kind, and a requirement that does too much warns early.",
+      "cost": "A need or non-goal that grew from a long discussion may hit the limit."
+    },
+    "per-kind": {
+      "summary": "Numbers set per kind, from what each kind is expected to hold.",
+      "gain": "Each kind gets the room that fits it from the start.",
+      "cost": "Eight sets of numbers to tune before any content exists to tune them on."
+    },
+    "requirements-half": {
+      "summary": "Half for requirements only; every other kind gets the decision's full numbers.",
+      "gain": "A need, a report or a term never hits a limit meant for a requirement.",
+      "cost": "The limit stops signalling a need or a report that does too much."
+    }
+  },
+  "ruling": "A kind other than a decision or a question takes half of each default maximum of a decision.",
+  "chosen": {
+    "key": "half",
+    "because": "One rule covers every other kind, and a project can set other numbers in its configuration."
+  },
+  "rejected": {
+    "per-kind": "Eight sets of numbers would be set before any content showed what fits.",
+    "requirements-half": "The limit would no longer signal the other kinds when they do too much."
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "terms": {
+      "kind": "7df5cf60a4d5"
+    }
+  }
+}

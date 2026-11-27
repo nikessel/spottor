@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A fall in the grade of an assumption or a report brings back the items that cite it. Two other grades bring nothing back when they fall: the grade on a decision the agent took for a person, and a need's grade for each user group.",
-    "overview": "A **grade** says how sure the spec is. A citation **pins** its target: it holds the target's revision (a hash of its meaning) and, for a graded target, its grade. The citing item is **due** when the revision moves or the grade falls (REVIEW-D004).\n\nTwo more grades:\n- a **delegated decision** (one the agent took for a person) holds in `on_behalf` the agent's confidence that the person would choose the same;\n- a need holds a grade on each link to a user group: how sure it is that the group has the need.\n\nWhat spottor does today: a decision has no grade of its own, and `on_behalf` is outside its revision; a link to a parent need pins only the need's statement. So `spottor review CLI-D021 --grade low` makes nothing due, and the weak-grounds check (REVIEW-D006) reads neither.\n\n**Suggested:** on-behalf. F47 asks that the agent's least sure choices fall out of the method, down to the code resting on them; a need's grade is about who has the need, not about the requirements under it.\n\n**Why you:** it weighs how far the agent's re-grading ripples through your spec against a re-pin of every citation of a delegated decision.",
+    "overview": "A **grade** says how sure the spec is. A citation **pins** its target: it holds the target's revision (a hash of its meaning) and, for a graded target, its grade. The citing item is **due** when the revision moves or the grade falls (REVIEW-D004).\n\nTwo more grades:\n- a **delegated decision** (one the agent took for a person) holds in `on_behalf` the agent's confidence that the person would choose the same;\n- a need holds a grade on each link to a user group: how sure it is that the group has the need.\n\nWhat spottor does today: a decision has no grade of its own, and `on_behalf` is outside its revision; a link to a parent need pins only the need's statement. So `spottor review CLI-D021 --grade low` makes nothing due, and the weak-grounds check (REVIEW-D027) reads neither.\n\n**Suggested:** on-behalf. F47 asks that the agent's least sure choices fall out of the method, down to the code resting on them; a need's grade is about who has the need, not about the requirements under it.\n\n**Why you:** it weighs how far the agent's re-grading ripples through your spec against a re-pin of every citation of a delegated decision.",
     "detail": "**Scenarios.**\n- CLI-D021 was delegated at medium. The agent learns the person dislikes it and lowers the grade to low. CLI-R004 rests on it. Should it come back?\n- LANG-D005 is delegated at low. A trial in a copy of this spec: `review LANG-D005 --grade very_low` left LANG-R003, which cites it, not due, and raised no weak-grounds warning.\n- NEED-008's link to GROUP-001 falls from high to low. MODEL-R001, MODEL-R006 and MODEL-R013 refine NEED-008.\n\nEach `on_behalf` grade has its own review point, at which the decision itself comes due.\n\n**Scale in this spec.** 73 of 141 live decisions are delegated (4 at low, 37 at medium, 30 at high, 2 at very high), all but ANCHOR-D011 with a review point on 2027-01-25. 90 requirements hold 99 citations of them.\n\n**Hard cases.**\n- A need with several groups: which fall counts? spottor refuses `review --grade` on such a need; each link is graded with `link`.\n- A session of re-grading brings many items back at once.\n\n**What a citation would pin:**\n\n```json\n\"cites\": {\"decisions\": {\"CLI-D021\": {\"revision\": \"af6450dc02eb\",\n                                     \"grade\": {\"confidence\": \"medium\"}}}}\n```",
     "record": "nikessel ruled in session 2, batch 7 (2026-11-25) that an item comes back when the grade of an item it cites falls (REVIEW-D004). F39 put a grade on each link from a need to a user group. F47 (2026-11-25) asked that the agent's least sure choices \"fall out of the method, as the decisions resting on low grades\". The review pass found that REVIEW-R002 speaks of \"the grade of an item\", which these two grades do not meet, and left it for a ruling (RV-RULE-02), since counting the delegated grade means re-pinning every citation of a delegated decision.",
     "refs": [
@@ -20,8 +20,8 @@
         "revision": "146c22aeb5fc"
       },
       {
-        "item": "REVIEW-D006",
-        "revision": "97b47466510e"
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
       },
       {
         "item": "CLI-D021",
@@ -40,6 +40,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

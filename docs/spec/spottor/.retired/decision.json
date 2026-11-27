@@ -1,5 +1,393 @@
 {
   "items": {
+    "ANCHOR-D001": {
+      "title": "What an anchor selects",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into ANCHOR-D013 and ANCHOR-D014"
+          }
+        }
+      },
+      "context": {
+        "summary": "What an **anchor** can point at. An anchor ties a requirement to the content that implements or enforces it, with a hash of that content, so a change on either side is reported. What it can select decides which content a spec can govern at all, and how closely a report says what changed.",
+        "overview": "A **content file** is any file of the repository outside the spec's own files (F26): code, a document, a configuration. **Drift** is a change to anchored content since it was last reviewed.\n\nThe question is one of grain:\n- A whole file works for any type, but an edit anywhere in a large file drifts every requirement anchored to it.\n- A named part, such as a Rust function, drifts only when that part changes, but needs a parser for each language.\n- A line range works in any text file, but moves when lines above it change.\n- A document has no functions; a privacy policy is read by sections (F14).\n\nIt touches:\n- the selector syntax every anchor is written in, and `check --fix`, which rewrites selectors;\n- the parsers (the PARSE area) and headings (ANCHOR-D004);\n- what happens to a range that moved (ANCHOR-D003);\n- NEED-015, which asks that any content can be governed.",
+        "detail": "**The shapes a selector could take:**\n\n```text\nguides/                         a directory, with everything below it\ndocs/privacy.md                 a whole file\nsrc/lib.rs:40-62                a range of lines\nsrc/lang/ears.rs::parse         a named part: a Rust symbol\nguides/commands.md#check        a markdown heading and its section\n```\n\n**Hard cases.**\n- **A file with no parser**, such as YAML or SQL: only the whole file or a range can select part of it, and a range shifts when lines above it change.\n- **Generated files or images:** only a directory or a whole file can govern them.\n- **Several anchors on one item:** a report can name each anchor that changed, or give one hash over all of them, which says at once whether anything changed but not what.\n- **A name that holds `#` or `:`** collides with the syntax for headings and ranges.\n\n**Comparable tools.** toulmin 0.6.0 anchored Rust by symbol and every other file only whole, by its bytes. OpenFastTrack and StrictDoc go the other way: the source names the requirement in a comment, and the tool checks the comment, so the grain is wherever the comment sits.\n\n**Effort.** Each kind of selector needs its own resolver, its own relocation when it moves, and its own line in `which`. Directories need git's tree hash (ANCHOR-D002).",
+        "record": "F14 (nikessel, 2026-11-23): anchors to any file, widened the same day from code to content, with a privacy policy met by a markdown file as the example. F21 (nikessel, 2026-11-23) asked for ranges of lines, and noted that 0.6.0 anchored other files only whole. F28 (2026-11-23 and 24) asked for directory anchors, always recursive as a git tree is, and for anchors that compose: one item may anchor any mix of directories, files and parts.\n\nSession 1, batch 1, question 2 offered narrower reaches for the old group \"spec and code in step\": Rust only, a real profile boundary, or text anchors only (a file plus a mark in it), whatever the language.\n\nSession 1, batch 4, question 2 (2026-11-24) asked how an item's anchors combine: one hash over the union, one per anchor, or both.\n\nDraft SG-CONT-01 gathered these.",
+        "refs": [
+          {
+            "item": "NEED-015",
+            "revision": "9031084ad30c"
+          },
+          {
+            "item": "ANCHOR-D002",
+            "revision": "ace0cda62f70"
+          },
+          {
+            "item": "ANCHOR-D003",
+            "revision": "5a03f6ca7f6d"
+          },
+          {
+            "item": "ANCHOR-D004",
+            "revision": "df34daa8b4cb"
+          }
+        ],
+        "as_of": {
+          "revision": "b9091d38c31a"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "What may an anchor select, and how are the anchors of one item hashed together?",
+      "options": {
+        "four": {
+          "summary": "Four kinds: a directory, a file, a range of lines, or a named part of a file (a Rust symbol, a markdown heading). An item's anchors form a git tree, one entry each.",
+          "gain": "Any content can be governed at the grain that fits it; a report names the one anchor that changed, and the tree's hash compares the whole item at once.",
+          "cost": "Four resolvers, four ways to move, and a selector syntax whose `#` and `:` collide with some file names; a named part needs a parser for its language.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "guides/   docs/privacy.md   src/lib.rs:40-62   src/x.rs::parse   guides/a.md#check"
+            }
+          ]
+        },
+        "marks": {
+          "summary": "Text anchors only: a mark written into any file opens and closes the anchored text, whatever the language.",
+          "gain": "One kind for every language, with no parser and no relocation: the mark moves with the text.",
+          "cost": "Every governed file carries marks the spec owns; a mark can be deleted or copied by hand; generated files and directories cannot hold one.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "# spottor:begin parse-rules ... # spottor:end parse-rules"
+            }
+          ]
+        },
+        "symbols": {
+          "summary": "Named parts only: a symbol in code, a heading in a document, each through a parser.",
+          "gain": "Every anchor survives edits around it with no search, and each drifts only when its own part changes; one kind to build.",
+          "cost": "Content with no parser, a directory, or a whole document cannot be governed; each new language needs a parser first.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "src/lang/ears.rs::parse   guides/commands.md#check"
+            }
+          ]
+        },
+        "whole": {
+          "summary": "Rust symbols, and every other file whole, as toulmin 0.6.0 did.",
+          "gain": "Two kinds, both proven in 0.6.0; no ranges to relocate; a whole file needs no parser.",
+          "cost": "A long document drifts as a whole on any edit; a directory has to be listed file by file; a privacy policy cannot be governed by section.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "src/lang/ears.rs::parse   docs/privacy.md"
+            }
+          ]
+        }
+      },
+      "ruling": "An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree.",
+      "chosen": {
+        "key": "four",
+        "because": "A report then names the anchor that changed, and a document or a directory can be governed whole. The tree gives a hash for each anchor and one for the item."
+      },
+      "rejected": {
+        "marks": "It writes the spec into the content, and content that cannot hold a mark cannot be governed.",
+        "symbols": "A document or a whole directory could then not be governed.",
+        "whole": "It cannot govern a section of a document or a directory, which the reach to any content asks for."
+      },
+      "lock_in": "one_way",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "anchor": "b7ac93b5cfea"
+        }
+      }
+    },
+    "ANCHOR-D002": {
+      "title": "How anchored content is hashed",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into ANCHOR-D015 and ANCHOR-D016"
+          }
+        }
+      },
+      "context": {
+        "summary": "Which hash an anchor holds for its content. The hash is what makes drift visible: spottor keeps the hash of the content as it was reviewed, and reports drift when the content hashes differently. The choice decides who else can check the hash and where the reviewed content can be found again.",
+        "overview": "An **anchor** ties a requirement to content (a directory, a file or a part of a file) by a selector and a hash. **Drift** is any change to anchored content since it was last reviewed.\n\nA hash of one's own can be fitted to the task: hash tokens, so a reformat is no drift; keep it short. Git's hashes, the blob hash of a file's bytes and the tree hash of a directory, are known to every tool that reads git, and git's object store may already hold the content behind them.\n\nIt touches:\n- the stored form of every anchor's hash;\n- the diff a drift report can show (ANCHOR-D009), which needs the reviewed content found by its hash;\n- the parsers, whose normal form of a Rust part decides which edits drift it;\n- where the reviewed hash is kept: in the committed spec files, or in an index of spottor's own in the git directory.",
+        "detail": "**The shapes.**\n\n```text\ngit blob:  sha1(\"blob <len>\\0\" + bytes)       same id as `git hash-object FILE`\ngit tree:  sha1(\"tree <len>\\0\" + entries)     same id as `git rev-parse HEAD:guides`\nown:       blake3(tokens)[..8]                 a fingerprint only spottor knows\n```\n\n**Hard cases.**\n- **A part of a file** has no object in git. A git-style blob hash of the part's bytes still lets spottor store and later find it, but git never made it.\n- **Git's filters** (line endings, `ident`, Git LFS) mean the bytes on disk and the bytes git hashes can differ, so a hash of the file on disk need not equal git's unless the filters are applied.\n- **SHA-256.** Git can run with SHA-256 object ids, and is moving towards it as a default; a tool on git's hashes has to follow.\n- **A reformat.** A blob hash changes on any byte. A token hash ignores formatting, so a reformat is not drift.\n\n**Comparable tools.** toulmin 0.6.0 held its own short blake3 fingerprint over tokens or bytes, in a seal with the requirement's revision. Git LFS and git-annex keep their own ids for content, with git's ids beside them.\n\n**Effort.** Git's hashes need SHA-1 and, later, SHA-256; the gix crates have both. A hash of one's own needs nothing from git.",
+        "record": "F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's hashes where git has them, and what that would take: a part of a file hashed with git's blob algorithm through gix's low-level crates; both SHA-1 and SHA-256, since git is moving to SHA-256; git's filters applied, so a hash equals git's byte for byte.\n\nSession 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory.\n\nDraft SG-CONT-02 listed these and marked them ruled.\n\nBuilt in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says): the repository's object format, SHA-1 or SHA-256 (ANCHOR-R025), and the hash git would store after its filters (ANCHOR-R026). Value judgments by the agent: spottor's own code hashes, with `sha2` for SHA-256, not gix (VIEW-D006 is still open); git itself runs the filters (`git hash-object`), so the hash is exact for every filter, a Git LFS driver included; without git, raw bytes are hashed, since no filter can run.",
+        "refs": [
+          {
+            "item": "NEED-021",
+            "revision": "1f035765c9a3"
+          },
+          {
+            "item": "ANCHOR-D009",
+            "revision": "7d9c6cff0f9b"
+          }
+        ],
+        "as_of": {
+          "revision": "ace0cda62f70"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "Which hash does an anchor hold for its content, and where is the reviewed hash kept?",
+      "options": {
+        "git": {
+          "summary": "Git's blob and tree hashes: a directory by its tree hash, a file by its blob hash, a part by the blob hash of its bytes. The reviewed hash is held in the committed spec files.",
+          "gain": "Any program that reads git can check a hash; git's object store may already hold the reviewed content, which a diff needs; a clone carries what was reviewed.",
+          "cost": "Any byte changes the hash, so a reformat drifts; SHA-256 and git's filters have to be followed to stay equal to git; a hash is 40 or 64 hex digits.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "code.json: {\"guides/\": {\"hash\": \"9f2c…\", \"mode\": \"autonomous\"}}   // git's tree id"
+            }
+          ]
+        },
+        "own": {
+          "summary": "A hash of spottor's own, such as a short fingerprint over tokens, held with the requirement.",
+          "gain": "Fitted to the task: a token hash ignores a reformat, the value is short, and it does not depend on git's choice of algorithm or filters.",
+          "cost": "Nothing else can check it or find content by it, so a diff needs another way to the reviewed text; a directory needs a scheme of its own.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"seal\": {\"fingerprint\": \"3fa9c1e07b21d4aa\", \"revision\": \"…\"}"
+            }
+          ]
+        }
+      },
+      "ruling": "Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file.",
+      "chosen": {
+        "key": "git",
+        "because": "Any program that reads git can then check a hash, with no tool of its own."
+      },
+      "rejected": {
+        "own": "Nothing else could check it, and the reviewed content could not be found in git by it."
+      },
+      "lock_in": "one_way",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "blob": "adab4873aebf",
+          "content": "89683d3d6729",
+          "git": "339d6d987d32",
+          "spec file": "fc2de8caafd1"
+        }
+      }
+    },
     "AUTO-D008": {
       "title": "What carries a mode, and who is recorded beside it",
       "status": {
@@ -571,6 +959,232 @@
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
       }
     },
+    "CLI-D001": {
+      "title": "Which item keeps an id that two branches both gave",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into CLI-D022 and CLI-D023"
+          }
+        }
+      },
+      "context": {
+        "summary": "Two branches can each add an item and give it the same next id, such as `MODEL-R007`. When they meet, one of the two must take another id. This decides which one, and so which ids are safe to cite, since an id cited outside the spec cannot be taken back (NEED-018).",
+        "overview": "Ids are sequential per kind and area: a new item takes the highest id ever given in its area, plus one (MODEL-R007). Work on two branches, or in two containers at once, gives both items the same id.\n\nEach item is a file named by its id, so git itself reports the common case as an add/add conflict, in a merge and in a rebase alike. It misses an id that is a file on one side and only a line in a shared file on the other, such as a retired item or a **tombstone** (the record that an id was given and where it went).\n\nIt touches:\n- the check that no id is held twice (MODEL-R008);\n- which branch counts as the main one (CLI-R014);\n- the renumbering of an item, which a clash needs (CLI-D010);\n- citations in commits and documents outside the spec, which no rewrite reaches.",
+        "detail": "**Scenario.** On branch `a`, an agent adds `MODEL-R007` and names it in a commit message. On `main`, someone else adds `MODEL-R007` too, and merges first. When `a` is merged, one of the two items becomes `MODEL-R008`, and every mention of it on its side must follow.\n\n**Hard cases.**\n- The id that changes may already be cited in a commit, a pull request or a chat, which no rewrite reaches.\n- Branches do not record when an item was written, and a rebase rewrites commit dates.\n- A merge made on GitHub runs no local hook, so only a CI step sees it.\n- Two containers working on one branch clash the same way once they push.\n\n**Avoiding the clash** rather than settling it: ids with a short random part, so no two branches give the same one, or a range of numbers claimed by each branch.",
+        "record": "Draft SG-IDEN-02 (2026-11-25) put this to nikessel as a question to decide, with three options: keep sequential ids and have `check --fix` renumber the newer item, rewriting its mentions and recording the old id; ids with a short random part; or numbers claimed per branch from a range. The draft gave why it was nikessel's to settle: the id is the one thing that cannot change once cited outside the spec.",
+        "refs": [
+          {
+            "item": "NEED-018",
+            "revision": "aaf6a3b9b770"
+          },
+          {
+            "item": "MODEL-R007",
+            "revision": "39333c136ecd"
+          },
+          {
+            "item": "MODEL-R008",
+            "revision": "88ab5a1df155"
+          },
+          {
+            "item": "CLI-D010",
+            "revision": "c4c73dd89e9f"
+          },
+          {
+            "item": "EV-006",
+            "revision": "31ec2adc70ab",
+            "quote": "An id made on any other branch is provisional until the branch is merged into it"
+          }
+        ],
+        "as_of": {
+          "revision": "24a45b273fa5"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "When two branches give the same id to two items, which item keeps it?",
+      "options": {
+        "first": {
+          "summary": "The item written first keeps the id; the later one is renumbered when the branches meet, with its mentions rewritten and its old id recorded.",
+          "gain": "Fair to both sides, and the item that may have been cited longest keeps its id.",
+          "cost": "Branches do not record when an item was written, and commit dates can be rewritten; an id on the main branch can change after a merge.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor check --fix    # after the merge: the newer MODEL-R007 becomes MODEL-R008"
+            }
+          ]
+        },
+        "main": {
+          "summary": "The item already on the main branch keeps the id; the item from the branch being merged takes the next free id, and its mentions on that side follow.",
+          "gain": "An id that has reached the main branch never changes, so it is safe to cite; the rule needs no clock, only the name of the main branch.",
+          "cost": "An id made on any other branch is provisional until merged and may change, even after it was cited in a commit; spottor must know which branch is the main one.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor move --collisions    # during the merge: this branch's MODEL-R007 becomes MODEL-R008"
+            }
+          ]
+        },
+        "random": {
+          "summary": "Each id carries a short random part, so two branches never give the same one.",
+          "gain": "No clash, no renumbering and no main branch to name; an id is final the moment it is made.",
+          "cost": "Ids lose their order and are hard to read and to say aloud, which matters to someone who dictates; every id in the format and the checks changes.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "MODEL-R7f3a"
+            }
+          ]
+        },
+        "ranges": {
+          "summary": "Each branch claims a range of numbers, such as `MODEL-R100` to `MODEL-R199`, and gives ids only from it.",
+          "gain": "Ids stay short, ordered within a branch, and final when made.",
+          "cost": "Ranges are bookkeeping: someone hands them out and records them, and numbers jump between branches.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[ids.ranges]\n\"feature-x\" = \"100-199\""
+            }
+          ]
+        }
+      },
+      "ruling": "The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.",
+      "chosen": {
+        "key": "main",
+        "because": "An id on the main branch is then never changed by a merge."
+      },
+      "rejected": {
+        "first": "Branches do not record when an item was written.",
+        "random": "Ids would have no order and would be hard to read out, and nikessel speaks much of his text.",
+        "ranges": "Ranges are records that someone has to keep, where a renumber on merge needs none."
+      },
+      "lock_in": "one_way",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "id": "381722304d3d",
+          "main branch": "c045abee802c"
+        }
+      }
+    },
     "CLI-D007": {
       "title": "Output for people and for agents",
       "status": {
@@ -757,6 +1371,1247 @@
           }
         },
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+      }
+    },
+    "MODEL-D011": {
+      "title": "How a claim is graded",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into MODEL-D029 and MODEL-D030"
+          }
+        }
+      },
+      "context": {
+        "summary": "Some items state things about the world that the spec relies on, and those claims carry a **grade**: how sure the author is. The question is what scale or scales a grade uses. It sets what an author can say about a weak claim, and whether two grades can be compared.",
+        "overview": "A claim can be weak in two ways: the evidence for it may be thin, or the thing it states may be unlikely. The IPCC, which grades findings in climate reports, keeps two separate measures for this (EV-003):\n- **Confidence:** very low to very high, judged from the evidence and how far the sources agree. Not a probability.\n- **Likelihood:** a probability that an outcome holds, in ten words from exceptionally unlikely to virtually certain, with overlapping ranges.\n\n0.6.0 gave each assumption one of four likelihood words, with ranges of its own and no word below even odds; needs had no grade.\n\nThe case that sharpens it: a need held on the author's word alone, for users of an open-source tool. Little is known, but nobody believes users probably do not want it.",
+        "detail": "**Shapes.**\n\n```json\n\"grade\": \"low\"                              // confidence alone\n\"grade\": {\"high\": \"likely\"}                 // confidence with a likelihood\n\"likelihood\": \"about-as-likely-as-not\"      // 0.6.0's form\n```\n\n**Hard cases.**\n- *The author's need, for open-source users.* As a likelihood it reads \"unlikely\" or \"about as likely as not\", which claims a probability nobody has. As a confidence it reads \"low\": weakly evidenced.\n- *An assumption such as \"agents run commands in parallel\".* What it states is a probability; a confidence alone drops that.\n- *A spike whose test had a bug.* Its report may have found the right thing, with little confidence in its method.\n- *Comparing grades.* A need and an assumption it rests on can be compared only if they share a scale.\n\n**What it touches.** Which items carry a grade (MODEL-D013), the line below which no likelihood is given (MODEL-D012), and when a fall in grade brings citing items back.",
+        "record": "Session 2, batch 4, question 1 asked for one confidence scale for needs and assumptions, with four options: the four IPCC words of 0.6.0, one scale extended down, low/medium/high for needs, and a number. The briefing then gained the IPCC's two measures (EV-003). Batch 5, question 1 (2026-11-25) asked which measure a need carries: likelihood with four words, likelihood with all ten, confidence for needs and likelihood for assumptions, or confidence alone.",
+        "refs": [
+          {
+            "item": "EV-003",
+            "revision": "8fce09504e69",
+            "quote": "It is qualitative, and the guidance says it is not to be read as a probability."
+          },
+          {
+            "item": "MODEL-D012",
+            "revision": "04217d1138d1"
+          },
+          {
+            "item": "MODEL-D013",
+            "revision": "36f200218581"
+          }
+        ],
+        "as_of": {
+          "revision": "e6821f559f18"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "What scale does a grade use?",
+      "options": {
+        "confidence-only": {
+          "summary": "Confidence for every graded claim, and no likelihood anywhere.",
+          "gain": "One scale, judged from evidence and agreement, with no probability to invent.",
+          "cost": "A claim whose content is a probability, as many assumptions are, cannot state it.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"grade\": \"medium\""
+            }
+          ]
+        },
+        "ipcc-both": {
+          "summary": "Both IPCC measures, confidence and likelihood, as types reused wherever something is graded, with their definitions written down and explained in the guide.",
+          "gain": "A weak claim and an unlikely one are told apart; one source defines both scales, and a reader can check the guidance.",
+          "cost": "Two scales to learn and to set on each grade; the rules that tie them together have to be written too.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "rust",
+              "text": "enum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Likelihood>) }"
+            }
+          ]
+        },
+        "old-words": {
+          "summary": "The four likelihood words of 0.6.0, from about as likely as not to virtually certain, with their own ranges.",
+          "gain": "Known from 0.6.0, four words, and the converter keeps every grade as it is.",
+          "cost": "No word below even odds, no way to say the evidence is thin, and ranges that differ from the source's.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"likelihood\": \"likely\"     // 66 to 90 percent in 0.6.0"
+            }
+          ]
+        },
+        "one-word": {
+          "summary": "One shared scale of single words for needs and assumptions, the likelihood words extended down to unlikely.",
+          "gain": "One scale learned once, and a need can be compared with the assumption it rests on.",
+          "cost": "A need held on one person's word is graded as a probability, so thin evidence reads as unlikely.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"grade\": \"unlikely\""
+            }
+          ]
+        },
+        "split": {
+          "summary": "As the IPCC uses them: a need carries a confidence; an assumption carries a likelihood, and a confidence too where that is below high.",
+          "gain": "Each kind gets the measure that fits its claim, and a need on thin evidence reads as low, not unlikely.",
+          "cost": "Which measure applies depends on the kind, and a need or a report that also states a probability has nowhere to put it.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "need: \"confidence\": \"low\"      assumption: \"likelihood\": \"likely\""
+            }
+          ]
+        }
+      },
+      "ruling": "A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide.",
+      "chosen": {
+        "key": "ipcc-both",
+        "because": "Confidence and likelihood say different things, and the reasons for the IPCC scale can rest on research."
+      },
+      "rejected": {
+        "confidence-only": "It leaves out the likelihood that an assumption states.",
+        "old-words": "They had bands of their own and no measure of confidence.",
+        "one-word": "One word cannot say both how sure the evidence is and how likely the claim is. The agent put this option first when the scale was asked.",
+        "split": "A need, a report or an assumption can each need both measures. The agent put this option first when the measures were asked."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "confidence": "33341afa196b",
+          "grade": "b68966bb5767",
+          "measure": "3f16b7d76158"
+        }
+      }
+    },
+    "MODEL-D015": {
+      "title": "Where a need's grade is judged against its users",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into MODEL-D031 and MODEL-D032"
+          }
+        }
+      },
+      "context": {
+        "summary": "How the spec says who its users are, and where a need holds its **grade** against them. How sure a spec can be that users need something depends on who the users are, so a grade that does not say whose need it is says little (F39).",
+        "overview": "A **need** states what a user asks of the product. A **grade** says how sure the spec is of a claim: a confidence from very low to very high, and a likelihood only at high confidence or above, after the two IPCC measures (MODEL-D011, MODEL-D012).\n\nThe problem: evidence for a need comes from users, not from the author's wish (F34). If the only user is the author, the author's word makes a need near certain. If the users are anyone in the open source community, one person's word makes it weak. The same need can be both at once.\n\nIt touches:\n- the kinds of item (MODEL-D001), since one option adds a kind;\n- which groups this spec names (MODEL-D022);\n- the warning on a need that names no users (MODEL-R013) and the grade on each link (MODEL-R006);\n- when a grade comes back for review, since no content can show a confidence wrong (F36).",
+        "detail": "**Scenario.** NEED-031 asks that time on a spec is measured, not estimated. nikessel asked for it, so for the author it is near certain. Whether open source users want it is unknown: nobody has asked them, so the confidence is low and no likelihood can be given.\n\n```json\n\"serves\": {\"GROUP-001\": {\"revision\": \"…\", \"grade\": {\"confidence\": \"high\"}},\n           \"GROUP-002\": {\"revision\": \"…\", \"grade\": {\"confidence\": \"low\"}}}\n```\n\n**Hard cases.**\n- The users are redefined, for example to include agents. Every grade judged against them is then judged against something else, and should come back for review.\n- A need serves only one kind of user. Any scheme must let it say so without a grade for the others.\n- A spec with one author and no other users. Any scheme must stay cheap there.\n\n**What 0.6.0 did.** Needs carried no grade at all (EV-003). Its own spec said who the users were in the rationale of its first need, and nowhere else.",
+        "record": "nikessel raised F34 and F39 in session 2, batch 3 (2026-11-24): a need's grounds hold a confidence and a reason, and confidence only means something against a stated user base. \"If the users were the author alone, the author's word would make it very high; if they are anyone in the open-source community, one person's word makes it low.\"\n\nBatch 4, question 3 (2026-11-25) asked where the user base is written, with four options: once for the whole spec, linked by revision from each need; groups of users as a kind, with a confidence per need and group; in each need's own text; or once for the spec, with a narrower group named in a need's reason. Batch 5, question 2 (2026-11-25) asked where the grade sits once two uses were named: on the need, judged against the widest group, or on each link from a need to a group.",
+        "refs": [
+          {
+            "item": "MODEL-D011",
+            "revision": "e6821f559f18"
+          },
+          {
+            "item": "MODEL-D022",
+            "revision": "c743bf563b0d"
+          },
+          {
+            "item": "MODEL-R006",
+            "revision": "7875bd8c5a19"
+          },
+          {
+            "item": "MODEL-R013",
+            "revision": "7d0fa2ae1544"
+          },
+          {
+            "item": "NEED-031",
+            "revision": "b640f8db0c8b"
+          },
+          {
+            "item": "EV-003",
+            "revision": "8fce09504e69",
+            "quote": "Needs have no grade of their own."
+          }
+        ],
+        "as_of": {
+          "revision": "e9330b8c69fb"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How does a need hold its grade against the users it serves?",
+      "options": {
+        "in-need": {
+          "summary": "Each need says in its own text who its users are, beside its grade.",
+          "gain": "Nothing new to model or link: each need reads on its own, and can name exactly the users it means.",
+          "cost": "The users are written again in every need and free to differ; nothing notices when the users change."
+        },
+        "link-grade": {
+          "summary": "Each group of users is an item; a need links to the groups it serves, and each link holds its own grade.",
+          "gain": "One need can be near certain for the author and unknown for everyone else, and each link pins the group's revision, so redefining a group brings its grades back.",
+          "cost": "A new kind with its own files, and a grade to set and review for each pair of need and group.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"serves\": {\"GROUP-001\": {\"revision\": \"…\", \"grade\": {\"confidence\": \"high\"}}}"
+            }
+          ]
+        },
+        "narrower": {
+          "summary": "One statement of the users for the whole spec, and a need may name a narrower group in the reason for its grade.",
+          "gain": "One base to read and review, with room for the need that serves only some of the users.",
+          "cost": "The narrower group is free text that nothing links or checks, and each need still holds one grade."
+        },
+        "need-grade": {
+          "summary": "Groups of users are items a need links to, and the need holds one grade, judged against the widest group it serves.",
+          "gain": "One grade per need, as easy to read and sort as a single number, while the links still say whom the need serves.",
+          "cost": "The high grade for the author is lost under the low one for everyone else, and with it the reason to name the author's group at all.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"serves\": [\"GROUP-001\", \"GROUP-002\"], \"grade\": {\"confidence\": \"low\"}"
+            }
+          ]
+        },
+        "one-base": {
+          "summary": "One statement of who the users are, for the whole spec; each need's grade links to it by revision.",
+          "gain": "One place to read and change, and a change to it brings every grade back for review. No new kind.",
+          "cost": "A need that matters to two kinds of user still gets one grade, so the author's certainty and the open source unknown merge.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "spec.json: \"users\": \"…\";   need: \"grade\": {\"confidence\": \"low\", \"against\": \"users@3fa7\"}"
+            }
+          ]
+        }
+      },
+      "ruling": "A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade.",
+      "chosen": {
+        "key": "link-grade",
+        "because": "One need can be sure for one group and not for another, which one grade on the need is unable to hold."
+      },
+      "rejected": {
+        "in-need": "The users would be written again in every need, free to differ, and nothing would bring a grade back when they change.",
+        "narrower": "The group within a group would be free text in a reason, which nothing links or checks, and a need would still hold one grade.",
+        "need-grade": "It holds one grade where each group needs its own.",
+        "one-base": "It is unable to give one need two grades for two groups."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "grade": "b68966bb5767",
+          "kind": "7df5cf60a4d5"
+        }
+      }
+    },
+    "MODEL-D020": {
+      "title": "How a finding is kept, and whether it has an id",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into MODEL-D033 and MODEL-D034"
+          }
+        }
+      },
+      "context": {
+        "summary": "A **finding** is knowledge that comes up while working, before anyone knows whether it goes into the spec, gets researched, or is dropped. This decides how such a note is kept and named, so that it leaves a record without the weight of a full item.",
+        "overview": "F41 asked for a place for these notes: written down so a record exists, and removed without much fuss.\n\nThe kinds of item have ids, one shared lifecycle, and retire into hidden files that keep them (MODEL-D003, MODEL-D004, MODEL-D005). An id is never given out twice, since the next id follows the highest ever given (MODEL-R007).\n\nThe pull is two ways. A note is short-lived, and most are dropped. But people name things by id: a note that is mentioned in commits needs a name that keeps pointing at it.\n\nIt touches ids, storage (one file for many notes, or one each), and the guide.",
+        "detail": "**Scenario.** In a session, \"the ids of deleted notes\" comes up as an aside. It is written down. A week later it has become a question with options, and the note is done with.\n\n**Hard cases.**\n- A note that people cite for weeks. This project's list of old-tool notes is such a case: by 2026-11-25 its F-numbers were named in 22 commit messages.\n- A note with the highest id is deleted. Unless the highest id is recorded, the next note gets the same id.\n\n**This project.** 0.6.0 has no such kind, so the notes were kept in a markdown file among the drafts outside the spec, numbered by hand (F1, F2, …).\n\n```markdown\n- The ids of deleted notes: does a deleted note's id come back?\n```",
+        "record": "nikessel raised F41 in session 2, batch 4 (2026-11-25), and pointed to the list of F-numbers as an example. Batch 5, question 5 (2026-11-25) asked how to keep them, with three options: a kind in the one lifecycle, retired when taken up or dropped; a plain markdown file that `check` does not read; or the kind, with all of them in one file. Batch 6, question 5 (2026-11-25) then asked what deleting one would mean for its id: never given out twice, no ids, or ids given out again.",
+        "refs": [
+          {
+            "item": "MODEL-D003",
+            "revision": "00ca5ba6e873"
+          },
+          {
+            "item": "MODEL-D004",
+            "revision": "c8fb0131417c"
+          },
+          {
+            "item": "MODEL-R007",
+            "revision": "39333c136ecd"
+          }
+        ],
+        "as_of": {
+          "revision": "747ce95d8696"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How does the spec keep a finding, from when it is written down until it is done with?",
+      "options": {
+        "file": {
+          "summary": "A plain markdown list in the spec, numbered by hand; `check` does not read it.",
+          "gain": "Nothing to learn or build, and any editor will do.",
+          "cost": "Ids, links and states are all kept by hand, and nothing checks them."
+        },
+        "kept-id": {
+          "summary": "A kind with an id, deleted when done with; spottor records the highest id given, so an id never comes back.",
+          "gain": "An id to cite in commits and chat that never points at the wrong note.",
+          "cost": "Ids and a counter for notes meant to be brief, and every deleted note still uses up a number."
+        },
+        "no-id": {
+          "summary": "Sentences with no id, kept until done with and then deleted, with git as the record.",
+          "gain": "The lightest form: nothing to number, retire or keep in step.",
+          "cost": "Nothing stable to cite: a mention in a commit cannot point at one, beyond a number shown for the moment.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "one markdown file per area and one for the spec: a list, one sentence per note, no id"
+            }
+          ]
+        },
+        "retire": {
+          "summary": "A kind in the one lifecycle, with an id: written active, retired when taken up or dropped, then hidden.",
+          "gain": "Stable ids, links to what a note became, and a record kept in the retired file.",
+          "cost": "A passing note carries the weight of an item, and retired notes pile up in the record.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "MODEL-F007 active → retired {\"taken_up\": \"MODEL-Q002\"}"
+            }
+          ]
+        },
+        "reused-id": {
+          "summary": "A kind with an id, deleted when done with; ids are given out again, and git history tells the two apart.",
+          "gain": "Short ids and no counter to keep.",
+          "cost": "An old mention may name a different note than the one it meant."
+        }
+      },
+      "ruling": "A finding is a kind with no id, kept until it is done with and then deleted, with git as the record.",
+      "chosen": {
+        "key": "no-id",
+        "because": "A finding is temporary by nature, and one that is cited over weeks has become a question or a decision."
+      },
+      "rejected": {
+        "file": "Ids, links and states would all be kept by hand, with nothing to check them.",
+        "kept-id": "Ids that never repeat are for what is kept for good, and a note is not kept.",
+        "retire": "A finding is not part of the record as a need or a requirement is.",
+        "reused-id": "An old mention would point at whichever note holds its id later."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "git": "339d6d987d32",
+          "id": "381722304d3d",
+          "kind": "7df5cf60a4d5"
+        }
+      }
+    },
+    "MODEL-D023": {
+      "title": "Which items carry an account of why, and where it is kept",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into MODEL-D035 and MODEL-D036"
+          }
+        }
+      },
+      "context": {
+        "summary": "Every item needs an explanation of what it is, why it exists and what was weighed, for a reader who was not there. This decides which items carry that explanation, the **context**, and where it is kept, which sets whether it is read, checked and kept current along with the item.",
+        "overview": "A **revision** is a hash of what an item means. Items that cite it pin the revision, and a change to it brings them back for review. Whatever holds the explanation must decide whether editing it counts as such a change.\n\nThe spec held two thin fields for this: a `rationale` list on each kind, and a `context` list on a decision, often one line naming the session and the draft. The fuller account, 33 blind briefs of 150 to 400 words each, lived in drafts outside the spec, where `check` did not see them and they went stale unnoticed. 67 of the 117 decisions were taken by the agent for nikessel overnight, and requirements, needs and reports were written the same way.\n\nIt touches NEED-001 (a developer can explain and defend the product), how a person's review is recorded (REVIEW-D019), what is shown first (VIEW-D007), who may write context (AUTO-D016), and every kind's file.",
+        "detail": "**Scenarios.**\n- A requirement written by the agent overnight. Months later a reader asks why it says what it says, and which decision it serves.\n- A decision nikessel ruled in a session. The reasons were spoken, then forgotten; when the decision proves wrong, nobody can tell how.\n- A brief kept in a separate file. The decision is reworded; the brief still argues the old wording.\n\n**Hard cases.**\n- An explanation that is part of the revision: fixing a typo in it brings back every item that cites the item.\n- An explanation in a file of its own: renames, moves and retirement must carry it, and `check` must learn to read it.\n\n**Comparable tools.** An architecture decision record (Nygard's form) keeps the context, the decision and its consequences together in one markdown file per decision. sphinx-needs and Doorstop let any item hold free text beside its fields.\n\n```json\n\"context\": {\"summary\": \"…\", \"overview\": \"…\", \"refs\": [{\"item\": \"NEED-003\", \"revision\": \"…\"}]}\n```",
+        "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and found the spec itself too thin to review. \"If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision ... we should figure out a way to put that into the spec itself.\"\n\nThe first batch on decision context (2026-11-26) asked, among others, what counts as decided without a human (question 1: a decision taken for a human, a write at a high rung, any agent's write, or the same for every kind), what the context must hold (question 2), and what becomes of the 33 briefs (question 6: moved into the items, kept as drafts the items link to, or split). The first draft of the context design (`docs/drafts/context-writing.md`, commit f6c6373) then set out where the context lives.",
+        "refs": [
+          {
+            "item": "NEED-001",
+            "revision": "72f4e36cfb58"
+          },
+          {
+            "item": "REVIEW-D019",
+            "revision": "8bad7ce14318"
+          },
+          {
+            "item": "VIEW-D007",
+            "revision": "875785096e93"
+          },
+          {
+            "item": "AUTO-D016",
+            "revision": "391131825214"
+          },
+          {
+            "item": "MODEL-R017",
+            "revision": "8e510fff199c"
+          },
+          {
+            "item": "MODEL-R018",
+            "revision": "0c607251e144"
+          }
+        ],
+        "as_of": {
+          "revision": "c746c387c94f"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "Which items hold an account of what they are and why, and where is it kept?",
+      "options": {
+        "beside": {
+          "summary": "A markdown file next to each item, holding its account.",
+          "gain": "Free form, easy to read and edit in any editor, and the item's JSON stays small.",
+          "cost": "A second file per item to move, rename and retire with it, which `check` does not read unless taught to.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "areas/AUTO/decisions/015.json  +  areas/AUTO/decisions/015.md"
+            }
+          ]
+        },
+        "core": {
+          "summary": "A context in the core that every kind shares, outside the fields hashed into the revision.",
+          "gain": "Every item is explained in one place, `check` reads it with the item, and editing it brings nothing back for review.",
+          "cost": "Every file grows, every kind's format changes at once, and since it is outside the revision, a wrong explanation brings no citer back.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "{\"title\": \"…\", \"status\": …, \"context\": {\"summary\": \"…\", \"overview\": \"…\"}, \"statement\": \"…\"}"
+            }
+          ]
+        },
+        "decisions": {
+          "summary": "A context on decisions only, where options are weighed and chosen.",
+          "gain": "The account sits where choices are made, and the other kinds stay lean and keep their format.",
+          "cost": "A requirement, a need or a report written by the agent alone has no account of why it says what it says."
+        },
+        "unattended": {
+          "summary": "A context only on items taken without a human, kept until a person has reviewed them.",
+          "gain": "The effort goes where no human knows the item, and items a human decided stay short.",
+          "cost": "An item decided with a human keeps no account, so if it proves wrong, nobody can trace how."
+        }
+      },
+      "ruling": "Every item holds a context of levels, references and reviews, kept outside its meaning.",
+      "chosen": {
+        "key": "core",
+        "because": "Every kind is read later by a developer who was not there, and a context outside the meaning changes no revision."
+      },
+      "rejected": {
+        "beside": "Check would not read it, so it would go stale unseen, as the briefs outside the spec did.",
+        "decisions": "Requirements, needs and the other kinds are also written without the human, and need the same account.",
+        "unattended": "An item decided with a human needs its account too, so that it is clear later how a wrong choice came about."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "terms": {
+          "context": "12064106e223",
+          "reference": "7ddb9ba4c29a",
+          "review": "c2a1ec96b178"
+        }
+      }
+    },
+    "MODEL-D026": {
+      "title": "How the length of a context is bounded",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into MODEL-D037 and MODEL-D038"
+          }
+        }
+      },
+      "context": {
+        "summary": "A context grows if nothing stops it, and a long one is a sign that its item does too much. This decides what the configured bounds on its words attach to: each level, each kind of item, the rung, the risk, or one number.",
+        "overview": "A **rung** says how much the agent decided in a write, from `facts_only` to `autonomous`. A context is written in levels (MODEL-D025), each adding to the one before, and words are counted without code blocks (MODEL-R022). A bound gives a warning, not a refusal (MODEL-R021).\n\nKinds differ: a decision weighs up to five options and tells their history; a requirement states one thing. Items differ in how they were written, but every item is written in full, whoever took part.\n\nIt touches the `[context]` section of the configuration, the example configuration that lists every default (STORE-D011), and the guide.",
+        "detail": "**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.\n\n**Hard cases.**\n- A minimum makes small items pad their text; a default of none leaves it to the writer.\n- The numbers have to be set before there is content to tune them on.\n- A bound per rung gives an item decided with a human less room, though it is explained as fully.\n\n```toml\n[context]                      # words each level adds\nsummary = { max = 60 }\n[context.kinds.requirement]\nsummary = { max = 30, min = 5 }\n```",
+        "record": "The first batch on decision context, question 3 (2026-11-26), asked how spottor knows there is enough context, with four options: required parts, an error when missing; required parts with a minimum of words, a warning below it; both scaled by risk and lock-in; or no check, with thin decisions listed first in review. On question 4 nikessel added: \"Context must not grow without bound: a configured upper limit on its length.\" The first draft of the context design (commit f6c6373) proposed `[context] max_words` per rung (300, 400, 600 and 800), with three options: an upper bound per rung only, a minimum and a maximum, or one fixed limit.",
+        "refs": [
+          {
+            "item": "MODEL-D025",
+            "revision": "1a1ad056a131"
+          },
+          {
+            "item": "MODEL-R021",
+            "revision": "d7be58c09998"
+          },
+          {
+            "item": "MODEL-R022",
+            "revision": "3cd49c0ba0b6"
+          },
+          {
+            "item": "STORE-D011",
+            "revision": "abab1b7c4fc3"
+          }
+        ],
+        "as_of": {
+          "revision": "8fd64e3dfd86"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How does the configuration bound how long a context may be?",
+      "options": {
+        "fixed": {
+          "summary": "One maximum of words for the whole context of any item.",
+          "gain": "One number to learn and set, the same everywhere.",
+          "cost": "No level signals on its own, and the one number fits neither a short requirement nor a long decision.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[context] max_words = 600"
+            }
+          ]
+        },
+        "level": {
+          "summary": "Bounds for each level, the same for every kind.",
+          "gain": "Four numbers, easy to learn and to set.",
+          "cost": "A requirement gets the room meant for a decision, so the bound misses a requirement that does too much.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[context] summary = { max = 60 }   overview = { max = 200 }"
+            }
+          ]
+        },
+        "level-kind": {
+          "summary": "A minimum and a maximum of words for each level and each kind, with built-in maximums and no minimum unless set.",
+          "gain": "A requirement warns at a fraction of a decision's length, each level signals on its own, and a project sets its own numbers.",
+          "cost": "Up to 80 numbers to set, defaults chosen before content existed, and one table per kind to learn.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[context] summary = { max = 60 }   [context.kinds.requirement] summary = { max = 30 }"
+            }
+          ]
+        },
+        "risk": {
+          "summary": "Bounds and required parts that grow with the item's risk and lock-in, raised to errors at the top.",
+          "gain": "More care is asked where a mistake costs more, and a cheap item is left alone.",
+          "cost": "What a reader needs follows what they know, not the risk, and each check's level comes to depend on two fields."
+        },
+        "rung": {
+          "summary": "One bound on the whole context for each rung: more words where the agent decided more alone.",
+          "gain": "The most explaining where there was the least oversight, in four numbers.",
+          "cost": "Length follows how the item was written, so an item decided with a human gets less room though it is explained in full.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[context] max_words = { facts_only = 300, options = 400, recommend = 600, autonomous = 800 }"
+            }
+          ]
+        }
+      },
+      "ruling": "The configuration bounds the words each level adds for each kind, with no minimum by default.",
+      "chosen": {
+        "key": "level-kind",
+        "because": "A requirement needs less than a decision, and a project can set the bounds it wants."
+      },
+      "rejected": {
+        "fixed": "One number fits neither a short requirement nor a decision that weighs five options.",
+        "level": "A requirement would get room it does not need, so the bound would not signal one that does too much.",
+        "risk": "What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.",
+        "rung": "The length would follow how the item was written, while every item is written in full."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "terms": {
+          "kind": "7df5cf60a4d5"
+        }
+      }
+    },
+    "PARSE-D001": {
+      "title": "How spottor reads the parts of files in each language",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into PARSE-D012 and PARSE-D013"
+          }
+        }
+      },
+      "context": {
+        "summary": "How spottor finds the named parts of a file, such as a function or a class, in each language, so that a requirement can be tied to one part rather than a whole file. It decides which languages a spec can govern part by part, and what a user does to add one.",
+        "overview": "An **anchor** ties a requirement to the content that carries it out, through a **selector**: a file, a range of lines, a markdown heading, or a named part such as `src/store/lock.rs::Lock::acquire`. A **parser** reads one type of file and gives its named parts, each with its lines, whether it is a test, and the text its hash covers.\n\nWithout a parser, a file can still be anchored whole, by lines or by heading. But a range of lines shifts with every edit above it, and any change inside it counts.\n\nspottor is meant to govern any content, not only code (NEED-015). toulmin 0.6.0, the tool it replaces, found named parts in Rust alone.\n\nIt touches:\n- what counts as drift in a part (PARSE-D002) and as a test (PARSE-D008);\n- how Rust itself is read (PARSE-D005), and how a program a user names is run (PARSE-D010) and allowed (PARSE-D011);\n- the budget of dependencies (VIEW-D006).",
+        "detail": "**Scenario.** A repository holds Rust in `src/` and Python in `tools/`. An author wants to anchor a requirement to `tools/move.py::Mover.run`, a method of a Python class.\n- With Rust alone, the method can be anchored only by its lines, which shift as the file grows.\n- With a grammar, spottor loads a Python grammar and a file of queries, shipped or added by the user.\n- With a program, the user names one that reads Python and answers with its parts.\n\n**What a parser has to say.** Where each named part is; which parts are tests; which tokens count for drift, so that layout and comments need not. The last two differ by language: pytest takes a function whose name starts with `test_` as a test, JUnit marks one with `@Test`, and each language has its own comments and its own formatter.\n\n**Hard cases.**\n- A language's own tools know its tests and lints better than a generic grammar does.\n- A file type nobody wrote a parser for drifts on any change of layout (PARSE-D003).\n- What selects the parser: a file extension (`py`) or a pattern of paths (`tools/**/*.py`).\n- Whatever form a user writes a parser in becomes a public promise once parsers exist.\n\n**Comparable tools.** Neovim, Helix and GitHub's code navigation read most languages through tree-sitter grammars and query files. A language server is a program for one language, spoken to over a protocol. toulmin 0.6.0 read Rust with syn and every other file whole.",
+        "record": "The plan for spottor asked whether Rust is the only language spottor reads by parts, or sits behind a boundary that other languages can use. The spec the agent drafted on 2026-11-25 (EV-006) put it as draft SG-RUST-01, proposing that Rust and a plain text profile ship first, with other languages as later work behind the same boundary.\n\nOn 2026-11-25 the question went on to how a further language is added (draft SG-RUST-06), with four options: a tree-sitter grammar and query file named in the configuration; a program spottor runs, answering a small JSON protocol; languages added to spottor itself, by contribution; or grammars for common languages that ship, with programs for the rest. The same day the agent tried the program option in a spike: a Python parser in Python took 219 lines, and the protocol added about 0.3 ms per file.",
+        "refs": [
+          {
+            "item": "NEED-015",
+            "revision": "9031084ad30c"
+          },
+          {
+            "item": "PARSE-D002",
+            "revision": "6c46d0a4ab01"
+          },
+          {
+            "item": "PARSE-D003",
+            "revision": "030cff6049bd"
+          },
+          {
+            "item": "PARSE-D005",
+            "revision": "86ba75948bdd"
+          },
+          {
+            "item": "PARSE-D008",
+            "revision": "2a6f2d15cee1"
+          },
+          {
+            "item": "PARSE-D010",
+            "revision": "f21f5cbd50aa"
+          },
+          {
+            "item": "PARSE-D011",
+            "revision": "a139f819c3be"
+          },
+          {
+            "item": "VIEW-D006",
+            "revision": "d0a702bed380"
+          },
+          {
+            "item": "EV-006",
+            "revision": "31ec2adc70ab",
+            "quote": "A Python profile in Python took 219 lines of code."
+          }
+        ],
+        "as_of": {
+          "revision": "3aa2a4abf58b"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How does spottor find the named parts of a file in each language?",
+      "options": {
+        "both": {
+          "summary": "Tree-sitter grammars for common languages ship inside spottor, and a program the user names reads any other language.",
+          "gain": "Common languages work with no setup, and any other can still be added by its users.",
+          "cost": "Two ways to add a language, both to document and keep stable, and the dependency written in C besides.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "py  = { builtin = \"python\" }                 # a shipped grammar\nzig = { custom = \"tools/spottor-zig\" }         # a program for the rest"
+            }
+          ]
+        },
+        "map": {
+          "summary": "The configuration maps each file extension to a parser: bytes, a parser built into spottor (Rust), or a program the user names.",
+          "gain": "Any language can be read by parts, with the parser its users prefer; Rust works with no setup; a file type with no parser still works as bytes.",
+          "cost": "spottor runs programs a repository names, so it needs a protocol kept stable and a trust step; someone has to write a parser for each further language.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "py = { custom = \"tools/spottor-python\" }   # rs is built in; any other extension is \"bytes\""
+            },
+            {
+              "level": "detail",
+              "lang": "toml",
+              "text": "[parsers]\nrs  = { builtin = \"rust\" }                                              # the default\npy  = { custom = [\"tools/spottor-python\", \"--fast\"], timeout_ms = 5000 }\ntxt = \"bytes\"                                                           # no named parts"
+            }
+          ]
+        },
+        "rust-only": {
+          "summary": "Rust is the only language read by parts; every other file is read whole, by lines or by heading; a further language is added inside spottor.",
+          "gain": "Nothing promised to outside parsers, nothing run that a repository names, and one parser to test and keep.",
+          "cost": "A spec cannot govern the parts of code in any other language, and a user waits for a release of spottor to add one, which may never come.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "tools/move.py:40-62   # the only way to anchor a Python method"
+            }
+          ]
+        },
+        "tree-sitter": {
+          "summary": "A tree-sitter grammar and a query file for each language, named in the configuration and loaded at run time.",
+          "gain": "Grammars exist for most languages and editors already read code this way; queries say which nodes are parts, tests and comments.",
+          "cost": "A dependency written in C; a grammar a user adds is a compiled library loaded at run time, or WebAssembly with a heavier runtime; a generic grammar knows less of a language's tests than its own tools.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "py = { grammar = \"parsers/python.so\", queries = \"parsers/python.scm\" }"
+            }
+          ]
+        }
+      },
+      "ruling": "The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in.",
+      "chosen": {
+        "key": "map",
+        "because": "The product then reads any language, and reads Rust well. The map by extension was the proposal of the agent, and it was kept."
+      },
+      "rejected": {
+        "both": "It needs two ways to add a language and a dependency written in another language; which languages ship can wait until one is wanted.",
+        "rust-only": "A spec could then not govern code in other languages, and a user would wait for a release to add one.",
+        "tree-sitter": "It needs a dependency written in another language."
+      },
+      "lock_in": "one_way",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "parser": "ccc5ee768bcc"
+        }
       }
     },
     "PARSE-D006": {
@@ -974,6 +2829,1249 @@
           }
         },
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
+    "REVIEW-D001": {
+      "title": "How much of a spec can be deferred",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-D023 and REVIEW-D024"
+          }
+        }
+      },
+      "context": {
+        "summary": "How much of the work in a spec an author can put off, and for how long. Not everything can be done at once: a design waits on another area being built, a decision waits on a report. Putting work off must not mean losing it.",
+        "overview": "A **deferral** records that one act on an item (deciding it, building it, reviewing it, refining it) waits. Its **point** is what brings it back: a date, or an **event**, something that happens in the spec, such as a report being written. When the point comes, the item is **due**: brought back for review and listed by `check` until someone acts.\n\nThe problem (F40): work of every kind waits, from part of the item model to a design decision, and code often starts before the spec is finished. toulmin 0.6.0 let only an assumption wait (on a date, a spike or a need coming into force), and gave every proposal the same date four weeks on. Ideas and planned work were forgotten.\n\nIt touches:\n- the exact acts and targets a deferral can name (REVIEW-D014);\n- a deferral beside the \"later\" state (REVIEW-D008);\n- the events a wait can name (REVIEW-D002, REVIEW-D009) and what ends a chain of them (REVIEW-D003);\n- whether code can start before the spec is reviewed (REVIEW-D007).",
+        "detail": "**Scenarios.**\n- The design of the views waits until the store is built.\n- A decision waits for a spike's report.\n- A due review is put off a week, since the author is in the middle of another area.\n- An assumption about a second user waits until one turns up.\n\n**Hard cases.**\n- A wait on an event that never comes: a report nobody is bound to write.\n- Deferring used to silence `check`: every warning put off, none settled.\n- An area that waits as a whole: one wait per item means dozens of the same wait.\n- A wait on another wait, which waits on the first: nothing ever comes back.\n\n**What a deferral holds**, in the item's file:\n\n```json\n\"deferrals\": [{\"act\": \"build\",\n               \"until\": {\"event\": {\"report_written\": {\"report\": \"EV-007\"}}},\n               \"reason\": \"The parser waits on the spike's numbers.\"}]\n```\n\n**Comparable tools.** Issue trackers have a \"snooze\" or a due date on a ticket, with no tie to what the ticket waits for. GitHub Actions jobs wait on other jobs by name (`needs:`), within one run only.",
+        "record": "nikessel raised deferral in session 2, batch 4, question 2 (2026-11-25). Asked when a need's confidence comes back for review, nikessel widened it to waiting in general (F40): \"Nothing deferred may be forgotten.\" F41, on loose findings and ideas, came from the same answer.\n\nBatch 5, question 3 (2026-11-25) asked which items can wait, with three options: any proposed item; any item and whole areas; only questions and spikes. It also asked whether code may start on an area before the whole spec is reviewed (REVIEW-D007). It was left unanswered, and asked again unchanged as batch 6, question 1, the same day.",
+        "refs": [
+          {
+            "item": "REVIEW-D014",
+            "revision": "f7b627ecd96c"
+          },
+          {
+            "item": "REVIEW-D008",
+            "revision": "5e2c1572294a"
+          },
+          {
+            "item": "REVIEW-D002",
+            "revision": "888c8652b43c"
+          },
+          {
+            "item": "REVIEW-D003",
+            "revision": "c9b5304ecc48"
+          },
+          {
+            "item": "REVIEW-D009",
+            "revision": "96052c7900fd"
+          },
+          {
+            "item": "REVIEW-D007",
+            "revision": "e92aff455e9f"
+          }
+        ],
+        "as_of": {
+          "revision": "497762faf7b3"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "Which parts of a spec can an author put off, and how long can they wait?",
+      "options": {
+        "any-item": {
+          "summary": "Any proposed item of any kind can be deferred. A part of the design waits by deferring the question or decision that holds it.",
+          "gain": "One rule for every kind, and the wait sits on the item it concerns, so a reader sees it where the work is.",
+          "cost": "Only proposals wait: an accepted requirement whose build is put off has no form, and an area that waits as a whole waits item by item.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor defer VIEW-D003 --until EV-007:written"
+            }
+          ]
+        },
+        "few": {
+          "summary": "Only questions and spikes can be deferred; any other item that waits does so by citing an open question or a spike.",
+          "gain": "One way to wait, easy to check and to show: every wait is a question with its options, so nothing waits without a stated choice behind it.",
+          "cost": "An author writes a question for every wait, even to put off a build or a review. A part of the model or a whole area has no direct way to wait.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW-R004 cites VIEW-Q002 (open)   # the requirement waits while the question is open"
+            }
+          ]
+        },
+        "items-and-areas": {
+          "summary": "As any-item, and whole areas: a deferred area defers what is in it, and its requirements are not expected to be built.",
+          "gain": "Covers the common case of one area's design waiting on another area being built, in one record instead of one per item.",
+          "cost": "A fixed list of what can wait: an accepted item, a single act of an item, or a due review still has no form.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor defer VIEW --until STORE:built"
+            }
+          ]
+        },
+        "most": {
+          "summary": "Most things can be deferred, for as long as the author says, and every deferral holds its way back: a date, or an event.",
+          "gain": "Any kind of work can wait with no workaround, and nothing that waits is lost, since each wait names what brings it back.",
+          "cost": "More waits to hold, check and show; deferring can be used to quiet warnings; which acts and targets exactly is left to settle apart.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor defer ITEM-OR-AREA --act build --until DATE-OR-EVENT --reason \"...\""
+            }
+          ]
+        }
+      },
+      "ruling": "Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event.",
+      "chosen": {
+        "key": "most",
+        "because": "Not all work can be done at once, and nothing that is deferred may be forgotten. The answer went past the three options put to it."
+      },
+      "rejected": {
+        "any-item": "It stops at proposals and at single items, while accepted items and whole areas wait too.",
+        "few": "The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.",
+        "items-and-areas": "It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "author": "a87df090d4a3",
+          "defer": "7533b6f3e388",
+          "deferral": "cc0435d8e814",
+          "event": "aed024976234"
+        }
+      }
+    },
+    "REVIEW-D003": {
+      "title": "How a wait on an event is kept from waiting for good",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-D025 and REVIEW-D026"
+          }
+        }
+      },
+      "context": {
+        "summary": "What stops a deferral that waits on an event from waiting for good when the event never comes. An event can fail to happen: a report nobody writes, an area never built. The question is what in a wait is sure to bring it back.",
+        "overview": "An **event** is something that happens in the spec and brings back what waits on it (REVIEW-D002). A wait can name an event that is itself a wait: a decision waits on a report, and the report's writing waits on a spike. That is a **chain** of events.\n\nA **backstop** is what is sure to fire: a date, or a review on a schedule. The question is where it sits: on each deferral, at the end of each chain, or nowhere, trusting the event.\n\nIt touches:\n- what a deferral holds (REVIEW-D017) and what a review point holds (REVIEW-D005);\n- the check that reports a chain with no backstop (REVIEW-R005), and at which level;\n- whether deciding not to do the planned work also fires the event.",
+        "detail": "**Scenarios.**\n- A decision waits on a report. The report's own deferral waits on a spike. The spike has an end date. One date bounds all three.\n- Five deferrals wait on one report. The report is never written. Each deferral had to come back somewhere.\n- The planned report is dropped. Whatever waited on it has to be told.\n\n**Hard cases.**\n- A cycle: X waits on Y, Y waits on X.\n- An event on an item that is retired, or that stays proposed for good, so the event can never happen.\n- A date on each deferral that is guessed, and moved again and again.\n\n**The shapes:**\n\n```text\nchain:     VIEW-D003 --until EV-007:written\n           EV-007    --until MODEL-S010:finished\n           MODEL-S010 ends 2027-02-01              # the backstop bounds all three\ndate each: VIEW-D003 --until EV-007:written --or 2027-02-01\n```\n\n**Comparable tools.** Make and GitHub Actions refuse a cycle among targets or jobs. A ticket with a due date has a backstop of its own, with no tie to what it waits for.",
+        "record": "F40 (2026-11-25, session 2, batch 4) asked that a deferral say for how long at the least, ideally tied to an event, a time being the last resort.\n\nBatch 5, question 4 (2026-11-25) asked what a deferral holds: an event or a time, at least one; always a time, and an event where one exists; or an event, or a time where none exists, with `check` refusing an event that can no longer happen.\n\nBatch 6, question 4 (the same day) asked what ends a chain: only a deadline; a deadline or a fixed point in the project, such as a release; or a deadline or a list of open work that every `check` shows. It also asked whether a chain with no backstop is refused or warned about.",
+        "refs": [
+          {
+            "item": "REVIEW-D002",
+            "revision": "888c8652b43c"
+          },
+          {
+            "item": "REVIEW-D017",
+            "revision": "cecf34655b15"
+          },
+          {
+            "item": "REVIEW-D005",
+            "revision": "41f66219c616"
+          },
+          {
+            "item": "REVIEW-R005",
+            "revision": "ecb31480ba9f"
+          }
+        ],
+        "as_of": {
+          "revision": "c9b5304ecc48"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "What keeps a wait on an event from waiting for good when the event never comes?",
+      "options": {
+        "backstop": {
+          "summary": "Events can chain, with no cycle, and every chain ends in a backstop that fires by itself at a date: a deadline, or a review on a schedule.",
+          "gain": "One date bounds every wait in the chain; a wait can name only its event; deciding not to do the planned work fires the event too.",
+          "cost": "A chain is checked as a whole; a forgotten event still waits until the backstop, which can be months away.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW-D003 -> EV-007:written -> MODEL-S010:finished -> 2027-02-01"
+            }
+          ]
+        },
+        "date-each": {
+          "summary": "Every deferral holds a date, and an event where one exists; whichever comes first brings it back.",
+          "gain": "Each wait is bounded on its own and can be read alone; no chain to follow, no check across items.",
+          "cost": "A date on every wait, often a guess; five waits on one report need five dates, each moved by hand when the report slips.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor defer VIEW-D003 --until EV-007:written --or 2027-02-01"
+            }
+          ]
+        },
+        "dead-event": {
+          "summary": "A deferral holds an event, or a date where no event exists, and `check` refuses an event that can no longer happen.",
+          "gain": "No guessed dates where an event exists; an event on a retired item is caught as soon as it can no longer come.",
+          "cost": "It catches a retired target but not one that stays proposed for good, which is the common way an event fails to come.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "error: VIEW-D003 waits on EV-007, which is retired"
+            }
+          ]
+        },
+        "event-alone": {
+          "summary": "A deferral holds an event or a date, at least one, and an event alone is trusted to come.",
+          "gain": "The simplest form: the author names what the wait is for, and nothing more is asked or checked.",
+          "cost": "An event can fail to come, a report never written or an area never built, and what waits on it then waits for good.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor defer VIEW-D003 --until EV-007:written"
+            }
+          ]
+        },
+        "open-list": {
+          "summary": "A chain ends in a date, or in a list of open work that every `check` shows until it is done.",
+          "gain": "No date to guess where none is known; the open work stays in sight on every run.",
+          "cost": "A list shown on every run is soon read past, and nothing in it is sure to bring a wait back.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "open: EV-007 not written (3 waits)"
+            }
+          ]
+        }
+      },
+      "ruling": "Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date.",
+      "chosen": {
+        "key": "backstop",
+        "because": "A deferral that waits on a report that nobody has to write then sits there for good. The chain and its backstop came from the answer, which went past the options put to it."
+      },
+      "rejected": {
+        "date-each": "One backstop at the end of a chain serves every deferral that waits on it. This option was put first, and the answer chose the chain.",
+        "dead-event": "It finds a retired target, not one that stays proposed for good.",
+        "event-alone": "An event that never comes leaves its waits forgotten, which deferral exists to stop.",
+        "open-list": "A list that every check shows is still ignored, which is the forgetting that deferral exists to stop."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "backstop": "1de535873527",
+          "event": "aed024976234"
+        }
+      }
+    },
+    "REVIEW-D006": {
+      "title": "Whether an item on weak grounds has to wait or say why",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-D027 and REVIEW-D028"
+          }
+        }
+      },
+      "context": {
+        "summary": "Whether spottor makes an item that rests on weak grounds either wait for them to grow more sure, or record why it goes ahead. A choice made for lack of confidence can flip when the grounds improve, and nothing brings it back by itself.",
+        "overview": "An item's **grounds** are the assumptions and reports it rests on. A ground is **weak** when its grade, how sure the spec is of it, is low. A fall in a ground's grade brings the items that cite it back (REVIEW-D004); a rise does not.\n\nThe problem: a decision that rejected an option for lack of confidence may choose differently once the ground is more sure. It can wait on the event \"the grade of X reaches high\", but only if someone remembers to write that wait. Most items on a weak ground, such as a requirement under a need of low confidence, would not change when the ground grows more sure.\n\nThe wait's backstop is the ground's own review point (REVIEW-D005). The way of setting how strict a check is follows F42: one scheme for every such check.",
+        "detail": "**Scenarios.**\n- A decision chose SQLite over Postgres, resting on an assumption at low confidence that one machine holds the load. Should the assumption rise to high, the choice may flip.\n- A requirement serves a need of low confidence. Should the need grow more sure, the requirement stays as it is.\n\n**Hard cases.**\n- Every requirement of a young spec rests on low grounds: a check on all of them asks for dozens of waits or reasons.\n- A reason that explains a weak ground away, with no record of who wrote it.\n\n**The two ways out**, for an item resting on assumption CORE-A002 at low:\n\n```text\nwait:    spottor defer CORE-D003 --act review --until CORE-A002:high --reason \"...\"\nreason:  review.weak_grounds = {\"CORE-A002\": \"SQLite ships at once; a move costs a week.\"}\n```\n\n**Comparable tools.** rustc and clippy set allow, warn or deny per lint; an allowed lint can carry a reason written beside it.",
+        "record": "In session 2, batch 7 (2026-11-25), after the question of what counts as a fall, nikessel asked how an item that waits on a grade rising is kept from being forgotten: the event must be defined, guidance must say which kinds should wait on it, and something down the chain must end in a time.\n\nQuestion 6 of that batch then asked whether spottor checks it: guidance only; every item that cites a ground below a set confidence waits on its rise or records why not, refused or warned by configuration; or the same for decisions only. F42 and F43 were raised in the answer.",
+        "refs": [
+          {
+            "item": "REVIEW-D004",
+            "revision": "bc1462888819"
+          },
+          {
+            "item": "REVIEW-D005",
+            "revision": "41f66219c616"
+          }
+        ],
+        "as_of": {
+          "revision": "97b47466510e"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "Does spottor make an item on weak grounds wait for them to grow more sure, or record why it does not wait?",
+      "options": {
+        "decisions": {
+          "summary": "Check it for decisions only: a decision on a ground below a set confidence waits on its rise or says why.",
+          "gain": "It covers the kind whose choice can flip, and spares requirements, which a surer ground does not change.",
+          "cost": "A requirement that was shaped by a weak ground is never asked; the reach is fixed for every spec.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning: CORE-D003 rests on CORE-A002 (low) with no wait and no reason"
+            }
+          ]
+        },
+        "enforced": {
+          "summary": "Enforce it, with its reach and its weight set in the configuration: which kinds it covers, and whether a breach is refused or warned about.",
+          "gain": "The one case that matters cannot be forgotten, and each spec tunes the churn: decisions only, or every kind, warned or refused.",
+          "cost": "A configuration key and a default to choose; a spec that covers every kind gets many waits or reasons to write.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[review]\nweak_below = \"medium\""
+            }
+          ]
+        },
+        "every-item": {
+          "summary": "Check it for every item that cites a ground below a set confidence; refused or warned by configuration.",
+          "gain": "No case is missed, whatever the kind; one rule to state.",
+          "cost": "Every requirement under a low need asks for a wait or a reason, though a surer need changes none of them.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning: MODEL-R001 rests on NEED-008 (low) with no wait and no reason"
+            }
+          ]
+        },
+        "guide": {
+          "summary": "Say it in the guide only: an agent or author reads which items should wait on a rise, and spottor checks nothing.",
+          "gain": "No check, no configuration, no churn; the author judges each case.",
+          "cost": "The rule lives in memory: an item written on a weak ground, with no wait, stays as it is when the ground grows more sure.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor guide review   # \"a decision on weak grounds waits on their rise\""
+            }
+          ]
+        }
+      },
+      "ruling": "An item that rests on weak grounds waits for them to grow more sure, or records why it does not.",
+      "chosen": {
+        "key": "enforced",
+        "because": "An option rejected for lack of confidence can win once the grounds grow more sure. Its reach in the configuration came from the answer, which went past the options put to it."
+      },
+      "rejected": {
+        "decisions": "The check is the same, but which kinds it reaches is set by each spec. This option was put first.",
+        "every-item": "Its reach is fixed, where each spec has to be able to set which kinds it covers.",
+        "guide": "The one case that matters is then forgotten."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "reports": {
+          "EV-003": {
+            "revision": "8fce09504e69",
+            "grade": {
+              "confidence": "high"
+            }
+          }
+        },
+        "terms": {
+          "grounds": "1888dfa48fc9",
+          "rest": "64490c57d397"
+        }
+      }
+    },
+    "REVIEW-D019": {
+      "title": "How a person's review of an item is held",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-D029 and REVIEW-D030"
+          }
+        }
+      },
+      "context": {
+        "summary": "An item the agent took without a human stays that way until a person reviews it. This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.",
+        "overview": "When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). The choices it is least sure of can then be found and reviewed first.\n\nEvery item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D023). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).\n\nA person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.\n\nIt touches when a human last saw an item (REVIEW-D021), what a decision shows first (VIEW-D007), and NEED-003: whether the agent's confidence matched what the human found.",
+        "detail": "**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.\n- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.\n- Clear: `on_behalf` is removed, and the item reads as if a human had taken it.\n- Status: the item moves to a state such as `reviewed`, beside `active`.\n- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.\n\n**Hard cases.**\n- A review that agrees and changes nothing.\n- The agent changes the item again after the review (REVIEW-D020).\n- Requirements and needs carry no `on_behalf`, yet a person can review them too.\n- A decision reviewed, then superseded: where does the review go?",
+        "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and wrote: \"If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision\". Decision-context batch 1 followed the same day. Its question 1 asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. Its question 4 asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back.\n\nRounds 1 to 3 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`, 2026-11-26) followed. Part 3 of that draft set out three ways to hold the review.",
+        "refs": [
+          {
+            "item": "MODEL-D023",
+            "revision": "c746c387c94f"
+          },
+          {
+            "item": "MODEL-D003",
+            "revision": "00ca5ba6e873"
+          },
+          {
+            "item": "REVIEW-D020",
+            "revision": "3123fd3403cf"
+          },
+          {
+            "item": "REVIEW-D021",
+            "revision": "dc32628ec8a3"
+          },
+          {
+            "item": "VIEW-D007",
+            "revision": "875785096e93"
+          },
+          {
+            "item": "NEED-003",
+            "revision": "237da1a90ae1"
+          }
+        ],
+        "as_of": {
+          "revision": "8bad7ce14318"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How is a person's review of an item held in the item?",
+      "options": {
+        "clear": {
+          "summary": "When a person reviews the item, `on_behalf` is removed, so the item reads as decided with a human.",
+          "gain": "Nothing to add to the format; an item either carries `on_behalf` or not, and every reader sees at once which.",
+          "cost": "How sure the agent was is lost, along with what the person said, so no one can later compare confidence with outcome.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "\"on_behalf\": {...}   ->   removed at the review"
+            }
+          ]
+        },
+        "entry": {
+          "summary": "A review entry in the context: the person, the date, the outcome and a note; `on_behalf` stays as it was.",
+          "gain": "The agent's confidence and the person's verdict sit side by side, so they can be compared later; the lifecycle is untouched.",
+          "cost": "An item keeps saying the agent took it, even after a person agreed; a reader has to look at the entries to learn it was reviewed.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"context\": {\"reviews\": [{\"date\": \"2026-11-26\", \"by\": \"nikessel\", \"outcome\": \"changed\", \"note\": \"...\"}]}"
+            }
+          ]
+        },
+        "owner": {
+          "summary": "The item's author becomes the person who reviewed it, and the agent's version stays in the history of writes.",
+          "gain": "The item says plainly who answers for it; the history still shows the agent wrote it first.",
+          "cost": "The latest write no longer says who wrote the text and at which mode, so a study of what the agent decided must dig through history; what the person said has no place.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "{\"date\": \"2026-11-26\", \"act\": \"reviewed\", \"author\": {\"person\": {\"name\": \"nikessel\"}}}   // becomes the owner"
+            }
+          ]
+        },
+        "status": {
+          "summary": "A new state in the lifecycle, such as `reviewed`, which the item enters when a person reviews it.",
+          "gain": "Every list and view that filters by state can show what is reviewed; one field answers the question.",
+          "cost": "Review is about who saw the item, not where it stands, so the state mixes two things; every kind and check has to handle one more state.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"status\": {\"reviewed\": {\"since\": \"2026-11-26\", \"by\": \"nikessel\"}}"
+            }
+          ]
+        }
+      },
+      "ruling": "An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context.",
+      "chosen": {
+        "key": "entry",
+        "because": "Keeping the record lets the confidence of the agent be compared later with what the person found."
+      },
+      "rejected": {
+        "clear": "How sure the agent was would be lost.",
+        "owner": "The writes would then no longer say who wrote each version and at which mode, and what the person said would have no place.",
+        "status": "A review says who saw the item, not where it stands, so one lifecycle stays."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "terms": {
+          "context": "12064106e223",
+          "review": "c2a1ec96b178"
+        }
+      }
+    },
+    "REVIEW-D021": {
+      "title": "When a human last saw an item",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-D031 and REVIEW-D032"
+          }
+        }
+      },
+      "context": {
+        "summary": "The viewer and the agent choose how much of an item's context to show by how long ago a human last saw it, and a decision no human has seen is shown blind (VIEW-D007). This decides what counts as a human having seen it, so the date is honest and every reader gets the same answer.",
+        "overview": "Every write records its **mode** (how much the agent decided, as a rung from `facts_only` to `autonomous`) and its author: a person, or an agent and the human it acts for (AUTO-D017, AUTO-D018). A person's feedback is a review entry in the context (REVIEW-D019).\n\nThe viewer shows `summary` for an item seen within 7 days, `overview` within 30, `detail` within 90, and everything after that or if never; the guide tells the agent the same (VIEW-D008). Never counts as the longest time ago.\n\nIt touches REVIEW-R020 and R021, what a decision shows first (VIEW-D007), and writes of context at `autonomous` (AUTO-D016).",
+        "detail": "**Scenarios.** Which of these mean a human saw the item?\n- The agent created it at `autonomous`, working alone overnight.\n- The agent amended it at the rung `recommend`, agent first: it proposed, and nikessel agreed.\n- The agent wrote nikessel's ruling at the rung `options`, human first.\n- nikessel opened its page in the viewer yesterday and said nothing.\n- nikessel reviewed it a year ago, and nobody has touched it since.\n\n**Hard cases.**\n- The agent changes the item alone after a human saw it. Round 3, question 4 asked separately how that counts.\n- One message agrees with twenty items at once.\n- A read in the viewer cannot be told apart from the agent's read of the same file.\n\n**Shape** of what a reader sees:\n\n```text\nMODEL-D023 Every item carries its context\n  decision, active since 2026-11-26\n  last seen by a human 2026-11-26\n\nAUTO-D017 What carries a mode\n  decision, active since 2026-11-26\n  never seen by a human\n```",
+        "record": "Round 1 of the design of context (2026-11-26, `docs/drafts/context-writing.md`): nikessel asked that the viewer pick its default depth \"from one metric: the time since a human last looked at the item\", with never as the longest possible time. Decision-context batch 1 had ruled the same day that the viewer keeps no state of its own for the time being, and asked what counts as decided without a human (REVIEW-D019 holds that answer).\n\nSession 2, batch 11, follow-up 2 (2026-11-25) put off whether opening a view counts as the human's activity until the views topic, and at the latest 2027-01-25. Part 3 of the draft set out three options.",
+        "refs": [
+          {
+            "item": "VIEW-D007",
+            "revision": "875785096e93"
+          },
+          {
+            "item": "VIEW-D008",
+            "revision": "dc26d47c5b81"
+          },
+          {
+            "item": "AUTO-D017",
+            "revision": "e43f922551aa"
+          },
+          {
+            "item": "AUTO-D018",
+            "revision": "25a5b1b92ea8"
+          },
+          {
+            "item": "REVIEW-D019",
+            "revision": "8bad7ce14318"
+          },
+          {
+            "item": "AUTO-D016",
+            "revision": "391131825214"
+          },
+          {
+            "item": "REVIEW-R020",
+            "revision": "18b43e5c5f36"
+          },
+          {
+            "item": "REVIEW-R021",
+            "revision": "db33bffe605f"
+          }
+        ],
+        "as_of": {
+          "revision": "dc32628ec8a3"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "What counts as a human having seen an item, and so gives the date a human last saw it?",
+      "options": {
+        "opened": {
+          "summary": "The recorded events, and the viewer also records each time a person opens an item.",
+          "gain": "A human's quiet reading counts, so items read but not commented on are shown at a shallower depth.",
+          "cost": "The viewer has to keep state or write to the spec; opening a page is not reading it; a read cannot be told from the agent's.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": ".git/spottor/seen.json: {\"REVIEW-D014\": \"2026-11-26\"}   # written by the viewer"
+            }
+          ]
+        },
+        "recorded": {
+          "summary": "Recorded events only: a write by a person, a write by an agent at a rung below `autonomous`, and a review entry by a person; with none, never.",
+          "gain": "The answer comes from the spec alone, so `show`, the views and the viewer agree, and git keeps it.",
+          "cost": "Reading without a word leaves no trace, so an item a human read closely can still show as never seen.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "last = max(write by a person, write by an agent below autonomous, review entry by a person)"
+            }
+          ]
+        },
+        "rung": {
+          "summary": "No date: only whether a human ever took part, from the rungs of the writes.",
+          "gain": "One yes or no per item, simple to compute and to show; nothing depends on the date.",
+          "cost": "An item seen a year ago shows like one seen yesterday, so the depth of what is shown cannot follow time.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "human_took_part = any(write by a person or below autonomous)"
+            }
+          ]
+        }
+      },
+      "ruling": "A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.",
+      "chosen": {
+        "key": "recorded",
+        "because": "Each one is in the spec, so every reader gets the same answer without state in a viewer. The agent put this option first."
+      },
+      "rejected": {
+        "opened": "It needs state in the viewer, and opening is not reading.",
+        "rung": "An item seen a year ago would show like one seen today."
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "terms": {
+          "review": "c2a1ec96b178"
+        }
+      }
+    },
+    "STORE-D003": {
+      "title": "How a spec records its format and moves to a newer one",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into STORE-D012 and STORE-D013"
+          }
+        }
+      },
+      "context": {
+        "summary": "Whether a spec records the version of the format its files are in, and how a spec moves forward when that format changes. Without either, an older binary can misread a newer spec, or an upgrade can break a spec without anyone seeing it (NEED-023).",
+        "overview": "The **format** is the shape of the files on disk, as `docs/format.md` describes it. Two cases need care:\n- an older binary meets a spec written by a newer one, say on a CI machine nobody upgraded;\n- a newer binary meets a spec in an older format, after a field was renamed or split.\n\nThree tools are at hand:\n- a **record**: a version that spottor writes into the spec itself;\n- a **pin**: a minimum version of the tool, set by hand in the configuration, as toulmin 0.6.0's `requires`;\n- a **migration**: a step that rewrites files from an older format to a newer one.\n\nUntil spottor is first published, it owes no compatibility with files an earlier build wrote (WONT-001), so migrations matter from the first release on.\n\nIt touches NEED-023, NEED-024 (a newer spec is read when nothing breaks), how fixes are applied (F31: `check --fix`), and the requirements on newer formats (STORE-R007, STORE-R014).",
+        "detail": "**Scenario.** A team upgrades spottor, and the new build adds a field to every decision. A CI job still runs the old build.\n- With no record, the old build meets a field it does not know. It either reports every decision as malformed, with no hint that the tool is too old, or it skips the field and may write the files back without it.\n- With a record, the old build reads the newer version first and refuses with a clear message.\n- With a pin, the team must have raised the pin by hand when it upgraded.\n\n**What a record holds.** The version of the tool that last wrote the spec, or a format version of its own, kept apart from the tool's. A format version lets two releases that did not change the format read each other's specs. Session 1 batch 5 Q4 asked this.\n\n**Who writes the record.** If `check` updated it, a hook or a CI run would change the working tree. If only write commands update it, a spec that is only checked keeps an old record.\n\n**What a pin covers that a record does not.** A newer binary whose checks are stricter, before any write has happened.\n\n**Comparable tools.** git records a format version in each repository's configuration (`core.repositoryformatversion`) and refuses one it does not know. toulmin 0.6.0 had a pin, `requires`, set by hand in `toulmin.toml`.",
+        "record": "F17 (nikessel, 2026-11-23) reversed 0.6.0's rule of reading only the files its own version writes. It asked for semantic versioning; format changes marked as compatible or breaking; a `migrate` command that moves a spec forward where it can, and guidance for the agent where it cannot; and a record of the version that wrote the spec, which the tool overwrites. F23 then put compatibility off until the first release (WONT-001).\n\nSession 1 batch 3 Q3 asked how a pin and a record combine, with four options: both; the record only, an older binary refusing; the pin only; the record only, written by write commands and never by `check`. The agent put first both, with the record never written by `check`.\n\nF31 (2026-11-24) made fixes a flag on `check`, as `cargo clippy --fix`, rather than a command of their own.\n\nLater follow-ups, session 1 batch 4 Q3 and batch 5 Q4, asked what an older binary does with a newer record; STORE-R007 and STORE-R014 carry those answers.",
+        "refs": [
+          {
+            "item": "NEED-023",
+            "revision": "6107ae7991c3"
+          },
+          {
+            "item": "NEED-024",
+            "revision": "d6fa3766d6a6"
+          },
+          {
+            "item": "WONT-001",
+            "revision": "0030ab4b7505"
+          },
+          {
+            "item": "STORE-R007",
+            "revision": "8349cd2f5a30"
+          },
+          {
+            "item": "STORE-R014",
+            "revision": "14841a98f7e2"
+          }
+        ],
+        "as_of": {
+          "revision": "3c9b78ed21c9"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "How does a spec record the format it is written in, and how does it move to a newer one?",
+      "options": {
+        "both": {
+          "summary": "A pin in the configuration and a record in the spec, the record written only by write commands, never by `check`.",
+          "gain": "Each covers what the other misses, misread formats and stricter checks; `check` never changes the working tree.",
+          "cost": "Two version fields to explain and keep; the pin still goes stale by hand; a spec that is only checked keeps an old record."
+        },
+        "command": {
+          "summary": "A version record, with a `migrate` command of its own that moves a spec forward.",
+          "gain": "A migration is a step of its own, run on purpose and easy to find in the documents.",
+          "cost": "One more command to learn; fixes then live in two places, and a user has to know which one moves the format.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor migrate   # moves the spec to the format of this binary"
+            }
+          ]
+        },
+        "none": {
+          "summary": "No version record: each binary reads every spec as if it were in its own format.",
+          "gain": "Nothing to write or keep in step; no field changes on an upgrade, so an upgrade adds nothing to a diff.",
+          "cost": "An older binary misreads a newer spec, or reports every new field as an error with no hint why; nothing tells which specs need a migration."
+        },
+        "pin": {
+          "summary": "A minimum tool version set by hand in the configuration, as 0.6.0's `requires`, and no record.",
+          "gain": "It covers stricter checks too; one line, set on purpose, readable without the tool.",
+          "cost": "Kept current only by hand, so it goes stale; it says what a team wants, not which format the files are in; it gives no way to migrate.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "requires = \"0.3.0\"   # spottor.toml: an older spottor refuses"
+            }
+          ]
+        },
+        "record": {
+          "summary": "The spec records the version of its format; `check --fix` moves a spec in an older format to the version of the binary.",
+          "gain": "Each binary knows what it reads before reading it; a spec moves forward with the command users already run for fixes.",
+          "cost": "A field every write keeps right; each format change needs a migration written and tested; it says nothing of a newer binary's stricter checks.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spec.json: \"format\": {\"version\": \"1.0\"}      spottor check --fix   # 1.0 -> 1.1"
+            }
+          ]
+        }
+      },
+      "ruling": "A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.",
+      "chosen": {
+        "key": "record",
+        "because": "An upgrade then never breaks a spec unseen, and the migration runs where fixes already run."
+      },
+      "rejected": {
+        "both": "The pin adds a field kept by hand, beside a record that already tells a binary which format it reads.",
+        "command": "Fixes are one flag on `check`, not commands of their own.",
+        "none": "A newer format would then be misread.",
+        "pin": "A pin is set by hand and goes stale, and it says nothing of which format the files are in."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "spec": "ccc01e7f959b"
+        }
       }
     },
     "STORE-D004": {

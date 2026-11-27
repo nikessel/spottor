@@ -191,7 +191,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D017](areas/REVIEW.md#review-d017) What a deferral records |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [REVIEW-D018](areas/REVIEW.md#review-d018) How due items weigh on a check |
-| 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas |
+| 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q007](areas/REVIEW.md#review-q007) When an author hears of a due item in another area |
+| 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q008](areas/REVIEW.md#review-q008) What a due item in another area blocks |
+| 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q009](areas/REVIEW.md#review-q009) How spottor knows which areas are in focus |
 | 2027-01-25 | build deferred: The spec keeps no date for three kinds of event, and no ruling yet says it should. | [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches |
@@ -230,12 +232,14 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [MODEL-Q004](areas/MODEL.md#model-q004) Where the link between a decision and the question it answers is held
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
 - [PARSE-Q002](areas/PARSE.md#parse-q002) The rustfmt rewrites that the fixed form of Rust does not undo
-- [REVIEW-Q001](areas/REVIEW.md#review-q001) Due items from other areas
 - [REVIEW-Q002](areas/REVIEW.md#review-q002) Whether a delegated decision's grade and a need's grade bring citing items back
 - [REVIEW-Q003](areas/REVIEW.md#review-q003) How the reason for not waiting on weak grounds is written
 - [REVIEW-Q004](areas/REVIEW.md#review-q004) Which kinds the weak-grounds check covers
 - [REVIEW-Q005](areas/REVIEW.md#review-q005) What reports a wait on an item that does not exist
 - [REVIEW-Q006](areas/REVIEW.md#review-q006) What spottor does when a report's markdown does not read
+- [REVIEW-Q007](areas/REVIEW.md#review-q007) When an author hears of a due item in another area
+- [REVIEW-Q008](areas/REVIEW.md#review-q008) What a due item in another area blocks
+- [REVIEW-Q009](areas/REVIEW.md#review-q009) How spottor knows which areas are in focus
 - [STORE-Q001](areas/STORE.md#store-q001) Which directories the walk for specs skips
 - [STORE-Q002](areas/STORE.md#store-q002) What else may sit in a spec directory
 - [STORE-Q003](areas/STORE.md#store-q003) Whether a retired item keeps a file of its own
@@ -253,23 +257,23 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 188 | 0 | 2 | 190 |
-| decision | 0 | 142 | 0 | 8 | 150 |
-| question | 35 | 0 | 0 | 1 | 36 |
+| decision | 0 | 157 | 0 | 23 | 180 |
+| question | 37 | 0 | 0 | 2 | 39 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
 
 ## Areas
 
-- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 26, decisions: 12)
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 26, decisions: 14)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
-- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 20)
+- [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 21)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 9, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
-- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 28)
-- [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 9)
-- [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 22)
-- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 18, decisions: 10)
+- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 33)
+- [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 10)
+- [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 27)
+- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 18, decisions: 11)
 - [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 13, decisions: 8)
 
 ## Views

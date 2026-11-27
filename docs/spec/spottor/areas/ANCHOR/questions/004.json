@@ -16,8 +16,8 @@
         "revision": "007477a36e9f"
       },
       {
-        "item": "ANCHOR-D001",
-        "revision": "b9091d38c31a"
+        "item": "ANCHOR-D013",
+        "revision": "7d1366fff9bf"
       },
       {
         "item": "ANCHOR-D005",
@@ -32,6 +32,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -22,12 +22,12 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 > IF a grade gives a likelihood at a confidence below high, THEN spottor SHALL report an error.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The grade is read from a spec file at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
-- **Cites:** [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-D012](../areas/MODEL.md#model-d012) At which confidence a likelihood may be given; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D014](../areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded
+- **Cites:** [MODEL-D012](../areas/MODEL.md#model-d012) At which confidence a likelihood may be given; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D014](../areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries
 - **Terms:** `confidence`, `grade`, `spottor`
 - **Implemented in:** `src/model/grade.rs::RawAssessment` (autonomous), `src/model/grade.rs::likelihoods_below_high` (autonomous), `src/store/load.rs::<Reader<'_>>::raw_checks` (autonomous)
 - **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read` (autonomous), test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade` (autonomous), test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded` (autonomous), test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error` (autonomous)
@@ -148,25 +148,25 @@ It covers every pinned link: parents, cited decisions, assumptions and reports. 
 > spottor SHALL hold a grade in each link from a need to a user group.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
-- **Cites:** [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users
+- **Cites:** [MODEL-D032](../areas/MODEL.md#model-d032) Where the grade of a need is held
 - **Terms:** `grade`, `spottor`
 - **Implemented in:** `src/model/kinds.rs::Need::serves` (autonomous), `src/model/link.rs::group_links_without_grade` (autonomous)
 - **Enforced in:** construction: `src/model/link.rs::GroupLink` (autonomous), test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade` (autonomous), test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error` (autonomous)
 
 **Summary.**
 
-One need can be certain for the author and weak for open-source users (MODEL-D015), so the grade sits on each link from a need to a group.
+One need can be certain for the author and weak for open-source users (MODEL-D032), so the grade sits on each link from a need to a group.
 
 **Overview.**
 
 `spottor link NEED-001 GROUP-002` refuses a link without `--grade`. A file with an ungraded group link does not read, and a scan of the raw file names the link first.
 
-- **Refers to:** [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade
+- **Refers to:** [MODEL-D032](../areas/MODEL.md#model-d032) Where the grade of a need is held; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade
 
 ### <a id="model-r007"></a>MODEL-R007 The next id is computed
 
@@ -251,12 +251,12 @@ It covers every link an item holds: parents, cited decisions, assumptions and re
 > spottor SHALL hold each item in one state of the one lifecycle.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
-- **Cites:** [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D019](../areas/MODEL.md#model-d019) How the spec holds a report; [MODEL-D020](../areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id
+- **Cites:** [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D019](../areas/MODEL.md#model-d019) How the spec holds a report; [MODEL-D033](../areas/MODEL.md#model-d033) How a finding is kept until it is done with
 - **Terms:** `lifecycle`, `spottor`
 - **Implemented in:** `src/model/lifecycle.rs::Lifecycle` (autonomous)
 - **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle` (autonomous)
@@ -334,25 +334,25 @@ Why an item left force is part of the record: for a reader who finds it, and for
 > IF a need serves no user group, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
-- **Cites:** [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names
+- **Cites:** [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names; [MODEL-D031](../areas/MODEL.md#model-d031) Where a need names the users it serves
 - **Terms:** `spottor`
 - **Implemented in:** `src/model/checks.rs::needs_serve_groups` (autonomous)
 - **Enforced in:** test: `tests/model_checks.rs::a_need_without_a_group_is_a_warning` (autonomous)
 
 **Summary.**
 
-A need is judged against the users it serves, and its confidence lives on its link to each group (MODEL-D015). A need with no group has no grade at all.
+A need is judged against the users it serves (MODEL-D031), and its confidence lives on its link to each group (MODEL-D032). A need with no group has no grade.
 
 **Overview.**
 
 It is a warning, not an error, so a need can be written before its groups are settled. Retired needs are not checked.
 
-- **Refers to:** [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names
+- **Refers to:** [MODEL-D031](../areas/MODEL.md#model-d031) Where a need names the users it serves; [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names
 
 ### <a id="model-r015"></a>MODEL-R015 A one-way requirement rests on a decision
 
@@ -415,12 +415,12 @@ Written by the agent on 2026-11-25 for NEED-011, which had no requirement. The s
 > spottor SHALL hold a context for each item.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
-- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept
+- **Cites:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `spottor`
 - **Implemented in:** `src/model/context.rs::Context` (autonomous)
 - **Enforced in:** construction: `src/model/kinds.rs::Core` (autonomous)
@@ -444,19 +444,19 @@ A context holds four levels of text, references pinned at a revision, the review
 }
 ```
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-R019](../areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](../areas/MODEL.md#model-r020) A missing part of a context
+- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [MODEL-R019](../areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](../areas/MODEL.md#model-r020) A missing part of a context
 
 ### <a id="model-r018"></a>MODEL-R018 A change of context keeps the revision
 
 > spottor SHALL keep the revision of an item when only its context changes.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
-- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept
+- **Cites:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `revision`, `spottor`
 - **Implemented in:** `src/cli/commands/context.rs::write_context` (autonomous), `src/cli/commands/options.rs::write_options` (autonomous)
 - **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::options_are_written_on_command` (autonomous)
@@ -471,7 +471,7 @@ The context, the title and the writes are not hashed. Neither are a decision's q
 
 The other way round: when the revision changes, the context is due for another look (REVIEW-R022).
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-R025](../areas/MODEL.md#model-r025) Context on command; [MODEL-R026](../areas/MODEL.md#model-r026) Options on command; [REVIEW-R022](../areas/REVIEW.md#review-r022) A due context
+- **Refers to:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [MODEL-R025](../areas/MODEL.md#model-r025) Context on command; [MODEL-R026](../areas/MODEL.md#model-r026) Options on command; [REVIEW-R022](../areas/REVIEW.md#review-r022) A due context
 
 ### <a id="model-r019"></a>MODEL-R019 The choice apart from the options
 
@@ -512,12 +512,12 @@ A decision holds `question` and `options` (each with summary, gain, cost and sha
 > IF an item lacks a part of the context that its kind needs, THEN spottor SHALL report a diagnostic at the configured level.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
-- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept
+- **Cites:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context
 - **Terms:** `context`, `diagnostic`, `kind`, `spottor`
 - **Implemented in:** `src/model/context_checks.rs::missing_context` (autonomous), `src/model/context_checks.rs::missing_parts` (autonomous)
 - **Enforced in:** test: `tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level` (autonomous)
@@ -530,19 +530,19 @@ A context that is never written helps nobody. `check` names what an item still l
 
 Every live item needs a summary. A decision also needs its question, at least two options each with a summary, gain and cost, the chosen key among them, a reason for the choice, and a reason for every other option. A question needs its question and options. Deeper levels and shapes are never required. Retired items are skipped. The code is `missing-context`, a warning unless `[lints]` sets another level.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [MODEL-R027](../areas/MODEL.md#model-r027) Every option chosen or rejected
+- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [MODEL-R027](../areas/MODEL.md#model-r027) Every option chosen or rejected
 
 ### <a id="model-r021"></a>MODEL-R021 The length of a level
 
 > IF a level of a context holds more words than its configured maximum, or fewer than its minimum, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
-- **Cites:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded
+- **Cites:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-D038](../areas/MODEL.md#model-d038) What bounds the other kinds take by default
 - **Terms:** `context`, `spottor`
 - **Implemented in:** `src/model/context_checks.rs::context_length` (autonomous), `src/model/context_config.rs::ContextSection` (autonomous)
 - **Enforced in:** test: `tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning` (autonomous), test: `src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says` (autonomous)
@@ -555,19 +555,19 @@ A level that runs long is a sign its item does too much; a minimum, where a proj
 
 Each level is counted on its own. The bound comes from the kind's own `[context.kinds.KIND]` table; failing that, from `[context]`, halved for kinds other than decisions and questions; failing that, from built-in maximums of 60, 200, 400 and 600 words, halved the same way. There is no minimum unless one is set. Retired items are skipped.
 
-- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded; [MODEL-R022](../areas/MODEL.md#model-r022) What a level counts; [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
+- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-D038](../areas/MODEL.md#model-d038) What bounds the other kinds take by default; [MODEL-R022](../areas/MODEL.md#model-r022) What a level counts; [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
 
 ### <a id="model-r022"></a>MODEL-R022 What a level counts
 
 > spottor SHALL leave code blocks out of the word count of a level.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
-- **Cites:** [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded
+- **Cites:** [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for
 - **Terms:** `code`, `spottor`
 - **Implemented in:** `src/model/context.rs::word_count` (autonomous)
 - **Enforced in:** test: `tests/model_checks.rs::code_blocks_do_not_count_toward_a_level` (autonomous), test: `src/model/context.rs::tests::code_blocks_and_bare_symbols_are_not_words` (autonomous)
@@ -584,7 +584,7 @@ A word is a whitespace-separated token holding a letter or a digit, so a bare `-
 
 A fence that is never closed leaves the rest of the level uncounted.
 
-- **Refers to:** [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded; [MODEL-R021](../areas/MODEL.md#model-r021) The length of a level
+- **Refers to:** [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-R021](../areas/MODEL.md#model-r021) The length of a level
 
 ### <a id="model-r023"></a>MODEL-R023 A reference to no item
 
@@ -641,12 +641,12 @@ The quote must appear in the report's markdown once runs of whitespace are squee
 > spottor SHALL write the context of an item on command.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
-- **Cites:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept
+- **Cites:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `spottor`
 - **Implemented in:** `src/cli/commands/context.rs` (autonomous)
 - **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (autonomous)
@@ -659,7 +659,7 @@ Writing context through spottor pins each reference, records the write as its ow
 
 `spottor context ID` sets one level (`--summary`, `--overview`, `--detail`, `--record`), adds or removes a reference (`--ref`, `--quote ID=TEXT`, `--unref`), replaces the whole context from a TOML file (`--file`), or marks it current (`--reviewed`). Each write sets `as_of`. A retired item's context is kept as it was. The mode and ceiling of such a write are AUTO-D016's.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act; [MODEL-R023](../areas/MODEL.md#model-r023) A reference to no item
+- **Refers to:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act; [MODEL-R023](../areas/MODEL.md#model-r023) A reference to no item
 
 ### <a id="model-r026"></a>MODEL-R026 Options on command
 
@@ -1591,124 +1591,20 @@ Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (bui
 - **Chosen:** `petgraph`. Because: It holds a graph and walks it, so the code does not write that again. The agent put this option first.
 - **Rejected:** `own`. Because: The walks and the checks for a cycle are already written there, with tests.
 
-### <a id="model-d011"></a>MODEL-D011 How a claim is graded
-
-> A grade uses the two IPCC measures, confidence and likelihood, with their definitions written down and explained in the guide.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `confidence`, `grade`, `measure`
-
-**Summary.**
-
-Some items state things about the world that the spec relies on, and those claims carry a **grade**: how sure the author is. The question is what scale or scales a grade uses. It sets what an author can say about a weak claim, and whether two grades can be compared.
-
-**Overview.**
-
-A claim can be weak in two ways: the evidence for it may be thin, or the thing it states may be unlikely. The IPCC, which grades findings in climate reports, keeps two separate measures for this (EV-003):
-- **Confidence:** very low to very high, judged from the evidence and how far the sources agree. Not a probability.
-- **Likelihood:** a probability that an outcome holds, in ten words from exceptionally unlikely to virtually certain, with overlapping ranges.
-
-0.6.0 gave each assumption one of four likelihood words, with ranges of its own and no word below even odds; needs had no grade.
-
-The case that sharpens it: a need held on the author's word alone, for users of an open-source tool. Little is known, but nobody believes users probably do not want it.
-
-**Detail.**
-
-**Shapes.**
-
-```json
-"grade": "low"                              // confidence alone
-"grade": {"high": "likely"}                 // confidence with a likelihood
-"likelihood": "about-as-likely-as-not"      // 0.6.0's form
-```
-
-**Hard cases.**
-- *The author's need, for open-source users.* As a likelihood it reads "unlikely" or "about as likely as not", which claims a probability nobody has. As a confidence it reads "low": weakly evidenced.
-- *An assumption such as "agents run commands in parallel".* What it states is a probability; a confidence alone drops that.
-- *A spike whose test had a bug.* Its report may have found the right thing, with little confidence in its method.
-- *Comparing grades.* A need and an assumption it rests on can be compared only if they share a scale.
-
-**What it touches.** Which items carry a grade (MODEL-D013), the line below which no likelihood is given (MODEL-D012), and when a fall in grade brings citing items back.
-
-**Record.**
-
-Session 2, batch 4, question 1 asked for one confidence scale for needs and assumptions, with four options: the four IPCC words of 0.6.0, one scale extended down, low/medium/high for needs, and a number. The briefing then gained the IPCC's two measures (EV-003). Batch 5, question 1 (2026-11-25) asked which measure a need carries: likelihood with four words, likelihood with all ten, confidence for needs and likelihood for assumptions, or confidence alone.
-
-- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D012](../areas/MODEL.md#model-d012) At which confidence a likelihood may be given; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade
-- **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "It is qualitative, and the guidance says it is not to be read as a probability."
-
-**Question.** What scale does a grade use?
-
-- **Option** `confidence-only`: Confidence for every graded claim, and no likelihood anywhere.
-  - **Gains:** One scale, judged from evidence and agreement, with no probability to invent.
-  - **Costs:** A claim whose content is a probability, as many assumptions are, cannot state it.
-  - **Shape** (summary):
-
-    ```json
-    "grade": "medium"
-    ```
-
-- **Option** `ipcc-both`: Both IPCC measures, confidence and likelihood, as types reused wherever something is graded, with their definitions written down and explained in the guide.
-  - **Gains:** A weak claim and an unlikely one are told apart; one source defines both scales, and a reader can check the guidance.
-  - **Costs:** Two scales to learn and to set on each grade; the rules that tie them together have to be written too.
-  - **Shape** (summary):
-
-    ```rust
-    enum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Likelihood>) }
-    ```
-
-- **Option** `old-words`: The four likelihood words of 0.6.0, from about as likely as not to virtually certain, with their own ranges.
-  - **Gains:** Known from 0.6.0, four words, and the converter keeps every grade as it is.
-  - **Costs:** No word below even odds, no way to say the evidence is thin, and ranges that differ from the source's.
-  - **Shape** (summary):
-
-    ```json
-    "likelihood": "likely"     // 66 to 90 percent in 0.6.0
-    ```
-
-- **Option** `one-word`: One shared scale of single words for needs and assumptions, the likelihood words extended down to unlikely.
-  - **Gains:** One scale learned once, and a need can be compared with the assumption it rests on.
-  - **Costs:** A need held on one person's word is graded as a probability, so thin evidence reads as unlikely.
-  - **Shape** (summary):
-
-    ```json
-    "grade": "unlikely"
-    ```
-
-- **Option** `split`: As the IPCC uses them: a need carries a confidence; an assumption carries a likelihood, and a confidence too where that is below high.
-  - **Gains:** Each kind gets the measure that fits its claim, and a need on thin evidence reads as low, not unlikely.
-  - **Costs:** Which measure applies depends on the kind, and a need or a report that also states a probability has nowhere to put it.
-  - **Shape** (summary):
-
-    ```json
-    need: "confidence": "low"      assumption: "likelihood": "likely"
-    ```
-
-
-- **Chosen:** `ipcc-both`. Because: Confidence and likelihood say different things, and the reasons for the IPCC scale can rest on research.
-- **Rejected:** `confidence-only`. Because: It leaves out the likelihood that an assumption states.
-- **Rejected:** `old-words`. Because: They had bands of their own and no measure of confidence.
-- **Rejected:** `one-word`. Because: One word cannot say both how sure the evidence is and how likely the claim is. The agent put this option first when the scale was asked.
-- **Rejected:** `split`. Because: A need, a report or an assumption can each need both measures. The agent put this option first when the measures were asked.
-
 ### <a id="model-d012"></a>MODEL-D012 At which confidence a likelihood may be given
 
 > A likelihood is given only at high confidence or above, and is left out where the evidence allows none.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `confidence`
 
 **Summary.**
 
-A grade has a confidence and may have a likelihood (MODEL-D011). The question is how much confidence a grade needs before it may also state a likelihood, so that a probability is never claimed on evidence too thin to bear it.
+A grade has a confidence and may have a likelihood (MODEL-D030). The question is how much confidence a grade needs before it may also state a likelihood, so that a probability is never claimed on evidence too thin to bear it.
 
 **Overview.**
 
@@ -1741,7 +1637,7 @@ enum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Lik
 
 Batch 5 of session 2 gave the open-source group "low confidence and low likelihood" on a need, and the agent flagged that this goes against the IPCC guidance. Session 2, batch 6, question 2 (2026-11-25) asked when a likelihood is given where the evidence is thin, with four options: both always, likelihood only from medium confidence up, the IPCC in full with evidence and agreement recorded, and a likelihood optional at any confidence. Batch 7 asked whether the likelihood is optional at high confidence.
 
-- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence
+- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence
 - **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "A finding given a likelihood is taken to have high or very high confidence unless the text says otherwise."
 
 **Question.** From which confidence up may a grade give a likelihood?
@@ -1804,14 +1700,14 @@ Batch 5 of session 2 gave the open-source group "low confidence and low likeliho
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`, `spec`, `statement`
 
 **Summary.**
 
-A grade says how sure the spec is of a claim (MODEL-D011). The question is what carries one: every item, only claims about the world, or grades on items alone or on links alone. It decides where an author must grade and where a grade would only repeat another.
+A grade says how sure the spec is of a claim (MODEL-D030). The question is what carries one: every item, only claims about the world, or grades on items alone or on links alone. It decides where an author must grade and where a grade would only repeat another.
 
 **Overview.**
 
@@ -1844,7 +1740,7 @@ struct Cites<T>   { target: T, pin: Revision }                        // no grad
 
 Session 2, batch 6, question 3 (2026-11-25) asked where grades sit, with three options: on items, on links, or both. nikessel asked for examples and a code sketch before answering. Batch 7 set out the agent's design of the grade types, with a table of the things graded, and asked in question 1 whether its rule holds.
 
-- **Refers to:** [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-D014](../areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded; [MODEL-R006](../areas/MODEL.md#model-r006) A grade on each link from a need to a group
+- **Refers to:** [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries; [MODEL-D014](../areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded; [MODEL-R006](../areas/MODEL.md#model-r006) A grade on each link from a need to a group
 
 **Question.** Which items and links carry a grade?
 
@@ -1896,7 +1792,7 @@ Session 2, batch 6, question 3 (2026-11-25) asked where grades sit, with three o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `confidence`, `kind`
@@ -1933,7 +1829,7 @@ It touches the grade types, the checks, and the rule that a fall in grade brings
 
 Session 2, batch 7 (2026-11-25) set out the agent's design of grades in the type system and asked four questions; question 3 asked whether there is a "not graded yet" state, and stated the agent's view with it.
 
-- **Refers to:** [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded
+- **Refers to:** [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries
 
 **Question.** May a graded claim be left without a grade?
 
@@ -1958,100 +1854,6 @@ Session 2, batch 7 (2026-11-25) set out the agent's design of grades in the type
 
 - **Chosen:** `very-low`. Because: Very low confidence is an honest grade, and a missing one says nothing. The agent put this option first.
 - **Rejected:** `ungraded`. Because: It leaves a claim that the spec rests on with no grade at all.
-
-### <a id="model-d015"></a>MODEL-D015 Where a need's grade is judged against its users
-
-> A user group is a kind, each need serves one or more groups, and each link from a need to a group holds a grade.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `grade`, `kind`
-
-**Summary.**
-
-How the spec says who its users are, and where a need holds its **grade** against them. How sure a spec can be that users need something depends on who the users are, so a grade that does not say whose need it is says little (F39).
-
-**Overview.**
-
-A **need** states what a user asks of the product. A **grade** says how sure the spec is of a claim: a confidence from very low to very high, and a likelihood only at high confidence or above, after the two IPCC measures (MODEL-D011, MODEL-D012).
-
-The problem: evidence for a need comes from users, not from the author's wish (F34). If the only user is the author, the author's word makes a need near certain. If the users are anyone in the open source community, one person's word makes it weak. The same need can be both at once.
-
-It touches:
-- the kinds of item (MODEL-D001), since one option adds a kind;
-- which groups this spec names (MODEL-D022);
-- the warning on a need that names no users (MODEL-R013) and the grade on each link (MODEL-R006);
-- when a grade comes back for review, since no content can show a confidence wrong (F36).
-
-**Detail.**
-
-**Scenario.** NEED-031 asks that time on a spec is measured, not estimated. nikessel asked for it, so for the author it is near certain. Whether open source users want it is unknown: nobody has asked them, so the confidence is low and no likelihood can be given.
-
-```json
-"serves": {"GROUP-001": {"revision": "…", "grade": {"confidence": "high"}},
-           "GROUP-002": {"revision": "…", "grade": {"confidence": "low"}}}
-```
-
-**Hard cases.**
-- The users are redefined, for example to include agents. Every grade judged against them is then judged against something else, and should come back for review.
-- A need serves only one kind of user. Any scheme must let it say so without a grade for the others.
-- A spec with one author and no other users. Any scheme must stay cheap there.
-
-**What 0.6.0 did.** Needs carried no grade at all (EV-003). Its own spec said who the users were in the rationale of its first need, and nowhere else.
-
-**Record.**
-
-nikessel raised F34 and F39 in session 2, batch 3 (2026-11-24): a need's grounds hold a confidence and a reason, and confidence only means something against a stated user base. "If the users were the author alone, the author's word would make it very high; if they are anyone in the open-source community, one person's word makes it low."
-
-Batch 4, question 3 (2026-11-25) asked where the user base is written, with four options: once for the whole spec, linked by revision from each need; groups of users as a kind, with a confidence per need and group; in each need's own text; or once for the spec, with a narrower group named in a need's reason. Batch 5, question 2 (2026-11-25) asked where the grade sits once two uses were named: on the need, judged against the widest group, or on each link from a need to a group.
-
-- **Refers to:** [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names; [MODEL-R006](../areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-R013](../areas/MODEL.md#model-r013) Each need serves a group; [NEED-031](../needs.md#need-031) Time is measured, not estimated; [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "Needs have no grade of their own."
-
-**Question.** How does a need hold its grade against the users it serves?
-
-- **Option** `in-need`: Each need says in its own text who its users are, beside its grade.
-  - **Gains:** Nothing new to model or link: each need reads on its own, and can name exactly the users it means.
-  - **Costs:** The users are written again in every need and free to differ; nothing notices when the users change.
-- **Option** `link-grade`: Each group of users is an item; a need links to the groups it serves, and each link holds its own grade.
-  - **Gains:** One need can be near certain for the author and unknown for everyone else, and each link pins the group's revision, so redefining a group brings its grades back.
-  - **Costs:** A new kind with its own files, and a grade to set and review for each pair of need and group.
-  - **Shape** (summary):
-
-    ```json
-    "serves": {"GROUP-001": {"revision": "…", "grade": {"confidence": "high"}}}
-    ```
-
-- **Option** `narrower`: One statement of the users for the whole spec, and a need may name a narrower group in the reason for its grade.
-  - **Gains:** One base to read and review, with room for the need that serves only some of the users.
-  - **Costs:** The narrower group is free text that nothing links or checks, and each need still holds one grade.
-- **Option** `need-grade`: Groups of users are items a need links to, and the need holds one grade, judged against the widest group it serves.
-  - **Gains:** One grade per need, as easy to read and sort as a single number, while the links still say whom the need serves.
-  - **Costs:** The high grade for the author is lost under the low one for everyone else, and with it the reason to name the author's group at all.
-  - **Shape** (summary):
-
-    ```json
-    "serves": ["GROUP-001", "GROUP-002"], "grade": {"confidence": "low"}
-    ```
-
-- **Option** `one-base`: One statement of who the users are, for the whole spec; each need's grade links to it by revision.
-  - **Gains:** One place to read and change, and a change to it brings every grade back for review. No new kind.
-  - **Costs:** A need that matters to two kinds of user still gets one grade, so the author's certainty and the open source unknown merge.
-  - **Shape** (summary):
-
-    ```json
-    spec.json: "users": "…";   need: "grade": {"confidence": "low", "against": "users@3fa7"}
-    ```
-
-
-- **Chosen:** `link-grade`. Because: One need can be sure for one group and not for another, which one grade on the need is unable to hold.
-- **Rejected:** `in-need`. Because: The users would be written again in every need, free to differ, and nothing would bring a grade back when they change.
-- **Rejected:** `narrower`. Because: The group within a group would be free text in a reason, which nothing links or checks, and a need would still hold one grade.
-- **Rejected:** `need-grade`. Because: It holds one grade where each group needs its own.
-- **Rejected:** `one-base`. Because: It is unable to give one need two grades for two groups.
 
 ### <a id="model-d016"></a>MODEL-D016 Which kinds of item sit in an area, and which in the whole spec
 
@@ -2350,87 +2152,6 @@ Session 2, batch 3, question 3 (2026-11-24) asked how evidence is held, with thr
 - **Rejected:** `draft`. Because: The content hash and a review already tell a written report from a reviewed one, so the state would add nothing.
 - **Rejected:** `files`. Because: A report not written yet then shows only as a missing file.
 
-### <a id="model-d020"></a>MODEL-D020 How a finding is kept, and whether it has an id
-
-> A finding is a kind with no id, kept until it is done with and then deleted, with git as the record.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `git`, `id`, `kind`
-
-**Summary.**
-
-A **finding** is knowledge that comes up while working, before anyone knows whether it goes into the spec, gets researched, or is dropped. This decides how such a note is kept and named, so that it leaves a record without the weight of a full item.
-
-**Overview.**
-
-F41 asked for a place for these notes: written down so a record exists, and removed without much fuss.
-
-The kinds of item have ids, one shared lifecycle, and retire into hidden files that keep them (MODEL-D003, MODEL-D004, MODEL-D005). An id is never given out twice, since the next id follows the highest ever given (MODEL-R007).
-
-The pull is two ways. A note is short-lived, and most are dropped. But people name things by id: a note that is mentioned in commits needs a name that keeps pointing at it.
-
-It touches ids, storage (one file for many notes, or one each), and the guide.
-
-**Detail.**
-
-**Scenario.** In a session, "the ids of deleted notes" comes up as an aside. It is written down. A week later it has become a question with options, and the note is done with.
-
-**Hard cases.**
-- A note that people cite for weeks. This project's list of old-tool notes is such a case: by 2026-11-25 its F-numbers were named in 22 commit messages.
-- A note with the highest id is deleted. Unless the highest id is recorded, the next note gets the same id.
-
-**This project.** 0.6.0 has no such kind, so the notes were kept in a markdown file among the drafts outside the spec, numbered by hand (F1, F2, …).
-
-```markdown
-- The ids of deleted notes: does a deleted note's id come back?
-```
-
-**Record.**
-
-nikessel raised F41 in session 2, batch 4 (2026-11-25), and pointed to the list of F-numbers as an example. Batch 5, question 5 (2026-11-25) asked how to keep them, with three options: a kind in the one lifecycle, retired when taken up or dropped; a plain markdown file that `check` does not read; or the kind, with all of them in one file. Batch 6, question 5 (2026-11-25) then asked what deleting one would mean for its id: never given out twice, no ids, or ids given out again.
-
-- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D004](../areas/MODEL.md#model-d004) Which items leave the main files; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed
-
-**Question.** How does the spec keep a finding, from when it is written down until it is done with?
-
-- **Option** `file`: A plain markdown list in the spec, numbered by hand; `check` does not read it.
-  - **Gains:** Nothing to learn or build, and any editor will do.
-  - **Costs:** Ids, links and states are all kept by hand, and nothing checks them.
-- **Option** `kept-id`: A kind with an id, deleted when done with; spottor records the highest id given, so an id never comes back.
-  - **Gains:** An id to cite in commits and chat that never points at the wrong note.
-  - **Costs:** Ids and a counter for notes meant to be brief, and every deleted note still uses up a number.
-- **Option** `no-id`: Sentences with no id, kept until done with and then deleted, with git as the record.
-  - **Gains:** The lightest form: nothing to number, retire or keep in step.
-  - **Costs:** Nothing stable to cite: a mention in a commit cannot point at one, beyond a number shown for the moment.
-  - **Shape** (summary):
-
-    ```text
-    one markdown file per area and one for the spec: a list, one sentence per note, no id
-    ```
-
-- **Option** `retire`: A kind in the one lifecycle, with an id: written active, retired when taken up or dropped, then hidden.
-  - **Gains:** Stable ids, links to what a note became, and a record kept in the retired file.
-  - **Costs:** A passing note carries the weight of an item, and retired notes pile up in the record.
-  - **Shape** (summary):
-
-    ```text
-    MODEL-F007 active → retired {"taken_up": "MODEL-Q002"}
-    ```
-
-- **Option** `reused-id`: A kind with an id, deleted when done with; ids are given out again, and git history tells the two apart.
-  - **Gains:** Short ids and no counter to keep.
-  - **Costs:** An old mention may name a different note than the one it meant.
-
-- **Chosen:** `no-id`. Because: A finding is temporary by nature, and one that is cited over weeks has become a question or a decision.
-- **Rejected:** `file`. Because: Ids, links and states would all be kept by hand, with nothing to check them.
-- **Rejected:** `kept-id`. Because: Ids that never repeat are for what is kept for good, and a note is not kept.
-- **Rejected:** `retire`. Because: A finding is not part of the record as a need or a requirement is.
-- **Rejected:** `reused-id`. Because: An old mention would point at whichever note holds its id later.
-
 ### <a id="model-d021"></a>MODEL-D021 The risk of the MODEL and REVIEW areas before spottor has users
 
 > The item model and review stay at low risk until users show uses of spottor where a bug costs more.
@@ -2504,7 +2225,7 @@ Session 2, batch 10 (2026-11-25) set up the two areas before their first item: a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-001](../needs.md#ev-001) Briefing 1: needs, users, non-goals, systems; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `spec`, `tool`
@@ -2515,7 +2236,7 @@ Needs are graded against the users they serve (F39), so this spec has to name it
 
 **Overview.**
 
-A **user group** is an item naming a set of users; a need links to the groups it serves (MODEL-D015). Two uses of spottor were in view: its author, using it as an internal tool to design software, and anyone using it as an open source tool, with no one more specific in mind.
+A **user group** is an item naming a set of users; a need links to the groups it serves (MODEL-D031). Two uses of spottor were in view: its author, using it as an internal tool to design software, and anyone using it as an open source tool, with no one more specific in mind.
 
 The author's word makes a need near certain for the author. For people the author has never asked, the same word is weak evidence.
 
@@ -2536,9 +2257,9 @@ It touches every need's links and grades, the assumption that only the author us
 
 **Record.**
 
-F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) asked whether the spec names one group or two, and where the grade sits; where the grade sits is MODEL-D015. Draft SG-MODL-01 (2026-11-25) listed the groups as items to write.
+F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) asked whether the spec names one group or two, and where the grade sits; where the grade sits is MODEL-D032. Draft SG-MODL-01 (2026-11-25) listed the groups as items to write.
 
-- **Refers to:** [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor; [GROUP-001](../needs.md#group-001) The author; [GROUP-002](../needs.md#group-002) Open source users; [EV-001](../needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
+- **Refers to:** [MODEL-D031](../areas/MODEL.md#model-d031) Where a need names the users it serves; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor; [GROUP-001](../needs.md#group-001) The author; [GROUP-002](../needs.md#group-002) Open source users; [EV-001](../needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
 
 **Question.** Which groups of users does this spec name, for its needs to be graded against?
 
@@ -2570,85 +2291,6 @@ F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) 
 - **Taken on behalf of:** nikessel (very_high/very_likely, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47).
 
 </details>
-
-### <a id="model-d023"></a>MODEL-D023 Which items carry an account of why, and where it is kept
-
-> Every item holds a context of levels, references and reviews, kept outside its meaning.
-
-- **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Terms:** `context`, `reference`, `review`
-
-**Summary.**
-
-Every item needs an explanation of what it is, why it exists and what was weighed, for a reader who was not there. This decides which items carry that explanation, the **context**, and where it is kept, which sets whether it is read, checked and kept current along with the item.
-
-**Overview.**
-
-A **revision** is a hash of what an item means. Items that cite it pin the revision, and a change to it brings them back for review. Whatever holds the explanation must decide whether editing it counts as such a change.
-
-The spec held two thin fields for this: a `rationale` list on each kind, and a `context` list on a decision, often one line naming the session and the draft. The fuller account, 33 blind briefs of 150 to 400 words each, lived in drafts outside the spec, where `check` did not see them and they went stale unnoticed. 67 of the 117 decisions were taken by the agent for nikessel overnight, and requirements, needs and reports were written the same way.
-
-It touches NEED-001 (a developer can explain and defend the product), how a person's review is recorded (REVIEW-D019), what is shown first (VIEW-D007), who may write context (AUTO-D016), and every kind's file.
-
-**Detail.**
-
-**Scenarios.**
-- A requirement written by the agent overnight. Months later a reader asks why it says what it says, and which decision it serves.
-- A decision nikessel ruled in a session. The reasons were spoken, then forgotten; when the decision proves wrong, nobody can tell how.
-- A brief kept in a separate file. The decision is reworded; the brief still argues the old wording.
-
-**Hard cases.**
-- An explanation that is part of the revision: fixing a typo in it brings back every item that cites the item.
-- An explanation in a file of its own: renames, moves and retirement must carry it, and `check` must learn to read it.
-
-**Comparable tools.** An architecture decision record (Nygard's form) keeps the context, the decision and its consequences together in one markdown file per decision. sphinx-needs and Doorstop let any item hold free text beside its fields.
-
-```json
-"context": {"summary": "…", "overview": "…", "refs": [{"item": "NEED-003", "revision": "…"}]}
-```
-
-**Record.**
-
-On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and found the spec itself too thin to review. "If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision ... we should figure out a way to put that into the spec itself."
-
-The first batch on decision context (2026-11-26) asked, among others, what counts as decided without a human (question 1: a decision taken for a human, a write at a high rung, any agent's write, or the same for every kind), what the context must hold (question 2), and what becomes of the 33 briefs (question 6: moved into the items, kept as drafts the items link to, or split). The first draft of the context design (`docs/drafts/context-writing.md`, commit f6c6373) then set out where the context lives.
-
-- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [MODEL-R017](../areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R018](../areas/MODEL.md#model-r018) A change of context keeps the revision
-
-**Question.** Which items hold an account of what they are and why, and where is it kept?
-
-- **Option** `beside`: A markdown file next to each item, holding its account.
-  - **Gains:** Free form, easy to read and edit in any editor, and the item's JSON stays small.
-  - **Costs:** A second file per item to move, rename and retire with it, which `check` does not read unless taught to.
-  - **Shape** (summary):
-
-    ```text
-    areas/AUTO/decisions/015.json  +  areas/AUTO/decisions/015.md
-    ```
-
-- **Option** `core`: A context in the core that every kind shares, outside the fields hashed into the revision.
-  - **Gains:** Every item is explained in one place, `check` reads it with the item, and editing it brings nothing back for review.
-  - **Costs:** Every file grows, every kind's format changes at once, and since it is outside the revision, a wrong explanation brings no citer back.
-  - **Shape** (summary):
-
-    ```json
-    {"title": "…", "status": …, "context": {"summary": "…", "overview": "…"}, "statement": "…"}
-    ```
-
-- **Option** `decisions`: A context on decisions only, where options are weighed and chosen.
-  - **Gains:** The account sits where choices are made, and the other kinds stay lean and keep their format.
-  - **Costs:** A requirement, a need or a report written by the agent alone has no account of why it says what it says.
-- **Option** `unattended`: A context only on items taken without a human, kept until a person has reviewed them.
-  - **Gains:** The effort goes where no human knows the item, and items a human decided stay short.
-  - **Costs:** An item decided with a human keeps no account, so if it proves wrong, nobody can trace how.
-
-- **Chosen:** `core`. Because: Every kind is read later by a developer who was not there, and a context outside the meaning changes no revision.
-- **Rejected:** `beside`. Because: Check would not read it, so it would go stale unseen, as the briefs outside the spec did.
-- **Rejected:** `decisions`. Because: Requirements, needs and the other kinds are also written without the human, and need the same account.
-- **Rejected:** `unattended`. Because: An item decided with a human needs its account too, so that it is clear later how a wrong choice came about.
 
 ### <a id="model-d024"></a>MODEL-D024 How a decision holds its options against its answer
 
@@ -2726,7 +2368,7 @@ The first batch on decision context, question 5 (2026-11-26), asked whether the 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Terms:** `context`
 
@@ -2736,11 +2378,11 @@ A context can run from one line to several pages. This decides how its text is d
 
 **Overview.**
 
-Readers differ in what they already know. One saw the item yesterday; another never has. How long ago a human last saw an item is recorded (REVIEW-D021), and the viewer and the agent choose how much to show (VIEW-D008).
+Readers differ in what they already know. One saw the item yesterday; another never has. How long ago a human last saw an item is recorded (REVIEW-D031), and the viewer and the agent choose how much to show (VIEW-D008).
 
 Writers differ too. Every item is explained, whoever took part in it, and how much an item needs is the writer's judgment: a small item needs little.
 
-It touches the bounds on length (MODEL-D026), where shapes sit (MODEL-D027), what `show` prints (VIEW-R012), the guide on writing context (GUIDE-D006), and every kind's format.
+It touches the bounds on length (MODEL-D037), where shapes sit (MODEL-D027), what `show` prints (VIEW-R012), the guide on writing context (GUIDE-D006), and every kind's format.
 
 **Detail.**
 
@@ -2757,7 +2399,7 @@ It touches the bounds on length (MODEL-D026), where shapes sit (MODEL-D027), wha
 
 The first batch on decision context, question 2 (2026-11-26), asked what the context must hold, with three options: fixed sections (background, question, every option with its shape, a worked hard case, what it touches); free text with a minimum length; or a fixed core with more sections as risk and lock-in rise. nikessel answered that the amount is the agent's judgment and grows with the autonomy, "as a developer would explain an implementation to another developer". The first draft of the context design (commit f6c6373) proposed one `background` text with a bound per rung of 300 to 800 words.
 
-- **Refers to:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded; [MODEL-D027](../areas/MODEL.md#model-d027) At which level a shape is shown; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given
+- **Refers to:** [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-D027](../areas/MODEL.md#model-d027) At which level a shape is shown; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given
 
 **Question.** How is the text of a context split up, so that a reader can stop once they have enough?
 
@@ -2800,98 +2442,6 @@ The first batch on decision context, question 2 (2026-11-26), asked what the con
 - **Rejected:** `scaled`. Because: What a reader needs follows what they already know of the item, not its risk.
 - **Rejected:** `sections`. Because: Every item would hold the same sections, whether it needs them or not, and no part is short enough to read first.
 - **Rejected:** `single`. Because: How much is shown would follow how the item was written, not what the reader knows.
-
-### <a id="model-d026"></a>MODEL-D026 How the length of a context is bounded
-
-> The configuration bounds the words each level adds for each kind, with no minimum by default.
-
-- **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Terms:** `kind`
-
-**Summary.**
-
-A context grows if nothing stops it, and a long one is a sign that its item does too much. This decides what the configured bounds on its words attach to: each level, each kind of item, the rung, the risk, or one number.
-
-**Overview.**
-
-A **rung** says how much the agent decided in a write, from `facts_only` to `autonomous`. A context is written in levels (MODEL-D025), each adding to the one before, and words are counted without code blocks (MODEL-R022). A bound gives a warning, not a refusal (MODEL-R021).
-
-Kinds differ: a decision weighs up to five options and tells their history; a requirement states one thing. Items differ in how they were written, but every item is written in full, whoever took part.
-
-It touches the `[context]` section of the configuration, the example configuration that lists every default (STORE-D011), and the guide.
-
-**Detail.**
-
-**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.
-
-**Hard cases.**
-- A minimum makes small items pad their text; a default of none leaves it to the writer.
-- The numbers have to be set before there is content to tune them on.
-- A bound per rung gives an item decided with a human less room, though it is explained as fully.
-
-```toml
-[context]                      # words each level adds
-summary = { max = 60 }
-[context.kinds.requirement]
-summary = { max = 30, min = 5 }
-```
-
-**Record.**
-
-The first batch on decision context, question 3 (2026-11-26), asked how spottor knows there is enough context, with four options: required parts, an error when missing; required parts with a minimum of words, a warning below it; both scaled by risk and lock-in; or no check, with thin decisions listed first in review. On question 4 nikessel added: "Context must not grow without bound: a configured upper limit on its length." The first draft of the context design (commit f6c6373) proposed `[context] max_words` per rung (300, 400, 600 and 800), with three options: an upper bound per rung only, a minimum and a maximum, or one fixed limit.
-
-- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-R021](../areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](../areas/MODEL.md#model-r022) What a level counts; [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
-
-**Question.** How does the configuration bound how long a context may be?
-
-- **Option** `fixed`: One maximum of words for the whole context of any item.
-  - **Gains:** One number to learn and set, the same everywhere.
-  - **Costs:** No level signals on its own, and the one number fits neither a short requirement nor a long decision.
-  - **Shape** (summary):
-
-    ```toml
-    [context] max_words = 600
-    ```
-
-- **Option** `level`: Bounds for each level, the same for every kind.
-  - **Gains:** Four numbers, easy to learn and to set.
-  - **Costs:** A requirement gets the room meant for a decision, so the bound misses a requirement that does too much.
-  - **Shape** (summary):
-
-    ```toml
-    [context] summary = { max = 60 }   overview = { max = 200 }
-    ```
-
-- **Option** `level-kind`: A minimum and a maximum of words for each level and each kind, with built-in maximums and no minimum unless set.
-  - **Gains:** A requirement warns at a fraction of a decision's length, each level signals on its own, and a project sets its own numbers.
-  - **Costs:** Up to 80 numbers to set, defaults chosen before content existed, and one table per kind to learn.
-  - **Shape** (summary):
-
-    ```toml
-    [context] summary = { max = 60 }   [context.kinds.requirement] summary = { max = 30 }
-    ```
-
-- **Option** `risk`: Bounds and required parts that grow with the item's risk and lock-in, raised to errors at the top.
-  - **Gains:** More care is asked where a mistake costs more, and a cheap item is left alone.
-  - **Costs:** What a reader needs follows what they know, not the risk, and each check's level comes to depend on two fields.
-- **Option** `rung`: One bound on the whole context for each rung: more words where the agent decided more alone.
-  - **Gains:** The most explaining where there was the least oversight, in four numbers.
-  - **Costs:** Length follows how the item was written, so an item decided with a human gets less room though it is explained in full.
-  - **Shape** (summary):
-
-    ```toml
-    [context] max_words = { facts_only = 300, options = 400, recommend = 600, autonomous = 800 }
-    ```
-
-
-- **Chosen:** `level-kind`. Because: A requirement needs less than a decision, and a project can set the bounds it wants.
-- **Rejected:** `fixed`. Because: One number fits neither a short requirement nor a decision that weighs five options.
-- **Rejected:** `level`. Because: A requirement would get room it does not need, so the bound would not signal one that does too much.
-- **Rejected:** `risk`. Because: What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.
-- **Rejected:** `rung`. Because: The length would follow how the item was written, while every item is written in full.
 
 ### <a id="model-d027"></a>MODEL-D027 At which level a shape is shown
 
@@ -3043,6 +2593,647 @@ The first draft of the context design (commit f6c6373, 2026-11-26) held referenc
 - **Chosen:** `quote`. Because: The reader sees the one sentence that matters, and check finds it when the report no longer says it.
 - **Rejected:** `id`. Because: The reader has to read the whole report to find the part that matters.
 - **Rejected:** `section`. Because: It points at a section, not at the sentence, and the reader has to open the report.
+
+### <a id="model-d029"></a>MODEL-D029 What scale a grade uses
+
+> A grade uses the words of the IPCC, with their definitions written down and explained in the guide.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `grade`
+
+**Summary.**
+
+Some items state things about the world that the spec relies on, and those claims carry a **grade**: how sure the author is. This decides the words or numbers a grade is written in, which sets what an author can say about a weak claim and whether a reader can check what a grade means.
+
+**Overview.**
+
+toulmin 0.6.0 gave each assumption one of four likelihood words, from about as likely as not to virtually certain, with ranges of its own and no word below even odds; needs had no grade.
+
+A scale can be a few words of the spec's own, a number, or a scale defined elsewhere. The IPCC, which grades findings in climate reports, defines its scales in writing, with guidance on how to apply them (EV-003):
+- **Confidence:** very low to very high, judged from the evidence and how far the sources agree.
+- **Likelihood:** ten words from exceptionally unlikely to virtually certain, each with a range of probability.
+
+Which of those measures a claim carries is a question of its own (MODEL-D030). This one touches the guide, the converter from 0.6.0, and every check that compares grades.
+
+**Detail.**
+
+**Shapes.**
+
+```json
+"grade": {"confidence": "low"}                   // a scale defined by the IPCC
+"likelihood": "about-as-likely-as-not"           // 0.6.0's four words
+"grade": 0.4                                     // a number
+```
+
+**Hard cases.**
+- *The author's need, for open-source users.* Little is known, but nobody believes users probably do not want it. A scale with no word below even odds cannot say so.
+- *Two authors grading the same claim.* With written definitions they can check each other; with words of the spec's own, each reads them their way.
+- *A number.* It reads as precise, though nobody measured it.
+
+**Record.**
+
+Session 2, batch 4, question 1 asked for one confidence scale for needs and assumptions, with four options: the four IPCC words of 0.6.0, one scale extended down, low/medium/high for needs, and a number. The agent put the scale extended down first. The briefing then gained the IPCC's two measures (EV-003), and the answer took the IPCC's scales with their definitions.
+
+It was first ruled together with which measures a claim carries, as MODEL-D011, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded (retired); [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries
+
+**Question.** What scale does a grade use?
+
+- **Option** `ipcc`: The scales of the IPCC, confidence and likelihood, with their definitions written down and explained in the guide.
+  - **Gains:** One source defines the words, so a reader can check a grade against the guidance, and the reasons for the scale rest on research.
+  - **Costs:** More words to learn than the old four, and the definitions have to be kept in the guide.
+- **Option** `number`: A number between 0 and 1 for how sure the author is of the claim.
+  - **Gains:** Fine steps, easy to sort, compare and add up across items.
+  - **Costs:** It claims a precision nobody measured, and two authors mean different things by the same number.
+- **Option** `old-words`: The four likelihood words of 0.6.0, from about as likely as not to virtually certain, with their own ranges.
+  - **Gains:** Known from 0.6.0, four words, and the converter keeps every grade as it is.
+  - **Costs:** No word below even odds, no way to say the evidence is thin, and ranges that differ from the source's.
+- **Option** `one-word`: One shared scale of single words for needs and assumptions, the likelihood words extended down to unlikely.
+  - **Gains:** One scale learned once, and a need can be compared with the assumption it rests on.
+  - **Costs:** A need held on one person's word is graded as a probability, so thin evidence reads as unlikely.
+- **Option** `three-words`: Three words of the spec's own, low, medium and high, for how sure the spec is of a need.
+  - **Gains:** Three words anyone reads at once, with nothing to look up.
+  - **Costs:** No written definitions, so each author reads them their way; nothing for the likelihood an assumption states.
+
+- **Chosen:** `ipcc`. Because: The reasons for the IPCC scale can rest on research, and a reader can check a grade against its definitions.
+- **Rejected:** `number`. Because: A number claims more than any evidence gives, with no definitions to check it against.
+- **Rejected:** `old-words`. Because: They had bands of their own and no measure of confidence.
+- **Rejected:** `one-word`. Because: One word cannot say both how sure the evidence is and how likely the claim is.
+- **Rejected:** `three-words`. Because: Words of the spec's own have no definitions a reader can check, and say nothing of likelihood.
+
+### <a id="model-d030"></a>MODEL-D030 Which measures a graded claim carries
+
+> A grade holds the two IPCC measures, confidence and likelihood, as types reused wherever something is graded.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `confidence`, `grade`, `measure`
+
+**Summary.**
+
+A claim can be weak in two ways: the evidence for it may be thin, or the thing it states may be unlikely. This decides which of the two measures a **grade** holds, for which kinds, and so whether a weak claim and an unlikely one can be told apart.
+
+**Overview.**
+
+A grade uses the scales of the IPCC (MODEL-D029), which keeps two separate measures (EV-003):
+- **Confidence:** very low to very high, judged from the evidence and how far the sources agree. Not a probability.
+- **Likelihood:** a probability that an outcome holds, in ten words from exceptionally unlikely to virtually certain, with overlapping ranges.
+
+The case that sharpens it: a need held on the author's word alone, for users of an open-source tool. Little is known, but nobody believes users probably do not want it. As a likelihood it reads "unlikely"; as a confidence it reads "low": weakly evidenced.
+
+It touches which items carry a grade (MODEL-D013), the line below which no likelihood is given (MODEL-D012), and when a fall in grade brings citing items back.
+
+**Detail.**
+
+**Shapes.**
+
+```json
+"grade": {"confidence": "low"}                              // confidence alone
+"grade": {"confidence": "high", "likelihood": "likely"}     // both
+```
+
+**Hard cases.**
+- *An assumption such as "agents run commands in parallel".* What it states is a probability; a confidence alone drops that.
+- *A spike whose test had a bug.* Its report may have found the right thing, with little confidence in its method.
+- *A need that also states a probability,* such as "most users run on Linux". A measure fixed by kind has nowhere to put it.
+- *Comparing grades.* A need and an assumption it rests on can be compared only if they share the measure.
+
+**Record.**
+
+Session 2, batch 5, question 1 (2026-11-25) asked which measure a need carries: likelihood with four words, likelihood with all ten, confidence for needs and likelihood for assumptions, or confidence alone. The agent put first confidence for needs and likelihood for assumptions. The answer took both measures, for every graded kind.
+
+It was first ruled together with what scale a grade uses, as MODEL-D011, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded (retired); [MODEL-D012](../areas/MODEL.md#model-d012) At which confidence a likelihood may be given; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D029](../areas/MODEL.md#model-d029) What scale a grade uses
+
+**Question.** Which measures does a graded claim carry: confidence, likelihood, or both?
+
+- **Option** `both`: Both measures, confidence and likelihood, as types reused wherever something is graded.
+  - **Gains:** A weak claim and an unlikely one are told apart, for every kind, with one pair of types.
+  - **Costs:** Two measures to set on each grade; the rules that tie them together have to be written too.
+- **Option** `confidence-only`: Confidence for every graded claim, and no likelihood anywhere.
+  - **Gains:** One measure, judged from evidence and agreement, with no probability to invent.
+  - **Costs:** A claim whose content is a probability, as many assumptions are, cannot state it.
+- **Option** `likelihood-only`: Likelihood alone, in all ten of the IPCC's words, for every graded claim.
+  - **Gains:** One measure, with words down to exceptionally unlikely, so a doubtful claim can be stated.
+  - **Costs:** Thin evidence has to be written as a probability, so a need nobody has asked about reads as unlikely.
+- **Option** `split`: As the IPCC uses them: a need carries a confidence; an assumption carries a likelihood, and a confidence too where that is below high.
+  - **Gains:** Each kind gets the measure that fits its claim, and a need on thin evidence reads as low, not unlikely.
+  - **Costs:** Which measure applies depends on the kind, and a need or a report that also states a probability has nowhere to put it.
+
+- **Chosen:** `both`. Because: Confidence and likelihood say different things, and a claim of any kind can need either.
+- **Rejected:** `confidence-only`. Because: It leaves out the likelihood that an assumption states.
+- **Rejected:** `likelihood-only`. Because: It cannot say that the evidence is thin, only that the claim is unlikely.
+- **Rejected:** `split`. Because: A need, a report or an assumption can each need both measures. The agent put this option first.
+
+### <a id="model-d031"></a>MODEL-D031 Where a need names the users it serves
+
+> A user group is a kind, and each need serves one or more groups.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `kind`
+
+**Summary.**
+
+How sure a spec can be that users need something depends on who the users are (F39). This decides where the spec says who its users are: in each need, once for the whole spec, or as items of their own that needs link to.
+
+**Overview.**
+
+A **need** states what a user asks of the product. Its **grade** says how sure the spec is of it (MODEL-D029, MODEL-D030).
+
+The problem: evidence for a need comes from users, not from the author's wish (F34). If the only user is the author, the author's word makes a need near certain. If the users are anyone in the open source community, one person's word makes it weak. A grade that does not say whose need it is says little.
+
+Where a need's grade sits once the users are named is a question of its own (MODEL-D032).
+
+It touches the kinds of item (MODEL-D001), since one option adds a kind; which groups this spec names (MODEL-D022); and the warning on a need that names no users (MODEL-R013).
+
+**Detail.**
+
+**Shapes.**
+
+```json
+"serves": ["GROUP-001", "GROUP-002"]                     // groups as items
+"users": "Rust developers who keep a spec beside code"   // in the need's own text
+```
+
+**Hard cases.**
+- The users are redefined, for example to include agents. Every grade judged against them is then judged against something else, and should come back for review.
+- A need serves only one kind of user. Any scheme must let it say so.
+- A spec with one author and no other users. Any scheme must stay cheap there.
+
+**What 0.6.0 did.** Its own spec said who the users were in the rationale of its first need, and nowhere else.
+
+**Record.**
+
+nikessel raised F34 and F39 in session 2, batch 3 (2026-11-24): a need's grounds hold a confidence and a reason, and confidence only means something against a stated user base. Batch 4, question 3 (2026-11-25) asked where the user base is written, with four options: once for the whole spec, linked by revision from each need; groups of users as a kind; in each need's own text; or once for the spec, with a narrower group named in a need's reason.
+
+It was first ruled together with where a need's grade sits, as MODEL-D015, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users (retired); [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names; [MODEL-D032](../areas/MODEL.md#model-d032) Where the grade of a need is held; [MODEL-R013](../areas/MODEL.md#model-r013) Each need serves a group
+
+**Question.** Where does the spec say who the users of a need are?
+
+- **Option** `groups`: Each group of users is an item, and a need links to the groups it serves.
+  - **Gains:** Each group is written once and pinned by revision, so redefining a group brings back what is judged against it.
+  - **Costs:** A new kind with its own files, and links to set on every need.
+- **Option** `in-need`: Each need says in its own text who its users are, beside its grade.
+  - **Gains:** Nothing new to model or link: each need reads on its own, and can name exactly the users it means.
+  - **Costs:** The users are written again in every need and free to differ; nothing notices when the users change.
+- **Option** `narrower`: One statement of the users for the whole spec, and a need may name a narrower group in the reason for its grade.
+  - **Gains:** One base to read and review, with room for the need that serves only some of the users.
+  - **Costs:** The narrower group is free text that nothing links or checks.
+- **Option** `one-base`: One statement of who the users are, for the whole spec; each need's grade links to it by revision.
+  - **Gains:** One place to read and change, and a change to it brings every grade back for review. No new kind.
+  - **Costs:** A need that matters to two kinds of user cannot say so, and the author's certainty and the open source unknown merge.
+
+- **Chosen:** `groups`. Because: Each group is then written once, and a change to it brings back what rests on it.
+- **Rejected:** `in-need`. Because: The users would be written again in every need, free to differ, and nothing would bring a grade back when they change.
+- **Rejected:** `narrower`. Because: The group within a group would be free text in a reason, which nothing links or checks.
+- **Rejected:** `one-base`. Because: It cannot tell one need's two groups apart.
+
+### <a id="model-d032"></a>MODEL-D032 Where the grade of a need is held
+
+> Each link from a need to a user group holds a grade.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `grade`
+
+**Summary.**
+
+A need links to the groups of users it serves (MODEL-D031). This decides whether it holds one grade, or one for each group, and so whether a need can be sure for one group and unknown for another.
+
+**Overview.**
+
+A **grade** says how sure the spec is of a claim: a confidence, and a likelihood only at high confidence or above (MODEL-D030, MODEL-D012). A **user group** is an item that says who some of the users are, and a need links to each group it serves.
+
+The same need can be near certain for the author, who asked for it, and unknown for everyone else, whom nobody asked. One grade per need has to pick one of the two.
+
+It touches which groups this spec names (MODEL-D022), the grade on each link (MODEL-R006), and when a grade comes back for review, since no content can show a confidence wrong (F36).
+
+**Detail.**
+
+**Scenario.** NEED-031 asks that time on a spec is measured, not estimated. nikessel asked for it, so for the author it is near certain. Whether open source users want it is unknown: nobody has asked them, so the confidence is low and no likelihood can be given.
+
+```json
+"serves": {"GROUP-001": {"revision": "…", "grade": {"confidence": "high"}},
+           "GROUP-002": {"revision": "…", "grade": {"confidence": "low"}}}
+```
+
+**Hard cases.**
+- A need serves only one group. It then holds one grade either way.
+- Sorting needs by how sure they are: with a grade per link, a sort has to pick a group or the lowest grade.
+
+**Record.**
+
+Batch 5, question 2 (2026-11-25) asked where the grade sits once two uses were named: on the need, judged against the widest group, or on each link from a need to a group.
+
+It was first ruled together with where a need names its users, as MODEL-D015, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-031](../needs.md#need-031) Time is measured, not estimated; [MODEL-D015](../areas/MODEL.md#model-d015) Where a need's grade is judged against its users (retired); [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names; [MODEL-D031](../areas/MODEL.md#model-d031) Where a need names the users it serves; [MODEL-R006](../areas/MODEL.md#model-r006) A grade on each link from a need to a group
+
+**Question.** Where does a need hold its grade, once it names the groups it serves?
+
+- **Option** `link-grade`: Each link from a need to a group holds its own grade.
+  - **Gains:** One need can be near certain for the author and unknown for everyone else, and each link pins the group's revision.
+  - **Costs:** A grade to set and review for each pair of need and group; no single grade to sort needs by.
+- **Option** `need-grade`: The need holds one grade, judged against the widest group it serves.
+  - **Gains:** One grade per need, as easy to read and sort as a single number, while the links still say whom the need serves.
+  - **Costs:** The high grade for the author is lost under the low one for everyone else, and with it the reason to name the author's group at all.
+
+- **Chosen:** `link-grade`. Because: One need can be sure for one group and not for another, which one grade on the need is unable to hold.
+- **Rejected:** `need-grade`. Because: It holds one grade where each group needs its own.
+
+### <a id="model-d033"></a>MODEL-D033 How a finding is kept until it is done with
+
+> A finding is kept until it is done with and then deleted, with git as the record.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `git`
+
+**Summary.**
+
+A **finding** is knowledge that comes up while working, before anyone knows whether it goes into the spec, gets researched, or is dropped. This decides where such a note lives and what becomes of it when it is done with, so that it leaves a record without the weight of a full item.
+
+**Overview.**
+
+F41 asked for a place for these notes: written down so a record exists, and removed without much fuss.
+
+The kinds of item have one shared lifecycle, and retire into hidden files that keep them (MODEL-D003, MODEL-D004, MODEL-D005). A finding could be one more kind in that lifecycle, a file outside what `check` reads, or a note that is deleted when done with, with git's history as its record.
+
+Whether a finding has an id is a question of its own (MODEL-D034).
+
+It touches storage (one file for many notes, or one each), the lifecycle, and the guide.
+
+**Detail.**
+
+**Scenario.** In a session, "the ids of deleted notes" comes up as an aside. It is written down. A week later it has become a question with options, and the note is done with.
+
+**Shapes.**
+
+```markdown
+<spec>/findings.md
+- The ids of deleted notes: does a deleted note's id come back?
+```
+
+**Hard cases.**
+- Most notes are dropped. A record of each in the retired files grows with every passing aside.
+- A note that people cite for weeks. This project's list of old-tool notes is such a case.
+
+**This project.** 0.6.0 has no such kind, so the notes were kept in a markdown file among the drafts outside the spec, numbered by hand (F1, F2, …).
+
+**Record.**
+
+nikessel raised F41 in session 2, batch 4 (2026-11-25), and pointed to the list of F-numbers as an example. Batch 5, question 5 (2026-11-25) asked how to keep them, with three options: a kind in the one lifecycle, retired when taken up or dropped; a plain markdown file that `check` does not read; or the kind, with all of them in one file.
+
+It was first ruled together with whether a finding has an id, as MODEL-D020, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D004](../areas/MODEL.md#model-d004) Which items leave the main files; [MODEL-D020](../areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id (retired); [MODEL-D034](../areas/MODEL.md#model-d034) Whether a finding has an id
+
+**Question.** How does the spec keep a finding, from when it is written down until it is done with?
+
+- **Option** `deleted`: Notes in one file of the spec, kept until done with and then deleted, with git as the record.
+  - **Gains:** The lightest form: nothing to retire or keep in step, and git still holds every note that was ever written.
+  - **Costs:** A note done with is gone from the spec, so finding it again means searching git's history.
+- **Option** `file`: A plain markdown list in the drafts, numbered by hand; `check` does not read it.
+  - **Gains:** Nothing to learn or build, and any editor will do.
+  - **Costs:** Ids, links and states are all kept by hand, and nothing checks them.
+- **Option** `retire`: A kind in the one lifecycle: written active, retired when taken up or dropped, then hidden.
+  - **Gains:** Links to what a note became, and a record kept in the retired file.
+  - **Costs:** A passing note carries the weight of an item, and retired notes pile up in the record.
+
+- **Chosen:** `deleted`. Because: A finding is temporary by nature, and git keeps the record.
+- **Rejected:** `file`. Because: Ids, links and states would all be kept by hand, with nothing to check them.
+- **Rejected:** `retire`. Because: A finding is not part of the record as a need or a requirement is.
+
+### <a id="model-d034"></a>MODEL-D034 Whether a finding has an id
+
+> A finding has no id.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `id`
+
+**Summary.**
+
+A finding is a short-lived note, deleted when it is done with (MODEL-D033). This decides whether it carries an id, which sets whether a commit or a chat can name it, and what an old mention points at once it is gone.
+
+**Overview.**
+
+An item's id is never given out twice, since the next id follows the highest ever given (MODEL-R007).
+
+The pull is two ways. A note is short-lived, and most are dropped. But people name things by id: a note that is mentioned in commits needs a name that keeps pointing at it.
+
+Three answers: an id that never comes back, with a counter that outlives deleted notes; no id at all; or ids given out again, with git's history telling two notes of one id apart.
+
+It touches ids and the counter behind them, and what a mention in a commit can point at.
+
+**Detail.**
+
+**Hard cases.**
+- A note that people cite for weeks. This project's list of old-tool notes is such a case: by 2026-11-25 its F-numbers were named in 22 commit messages.
+- A note with the highest id is deleted. Unless the highest id is recorded, the next note gets the same id.
+- A note cited for long has become something else: a question or a decision, which has an id of its own.
+
+**Record.**
+
+Batch 6, question 5 (2026-11-25) asked what deleting a finding would mean for its id: never given out twice, no ids, or ids given out again.
+
+It was first ruled together with how a finding is kept, as MODEL-D020, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D020](../areas/MODEL.md#model-d020) How a finding is kept, and whether it has an id (retired); [MODEL-D033](../areas/MODEL.md#model-d033) How a finding is kept until it is done with; [MODEL-R007](../areas/MODEL.md#model-r007) The next id is computed
+
+**Question.** Does a finding have an id, and if it does, can a deleted finding's id be given again?
+
+- **Option** `kept-id`: An id per finding; spottor records the highest id given, so an id never comes back.
+  - **Gains:** An id to cite in commits and chat that never points at the wrong note.
+  - **Costs:** Ids and a counter for notes meant to be brief, and every deleted note still uses up a number.
+- **Option** `no-id`: Sentences with no id, named for the moment by a number shown beside them.
+  - **Gains:** Nothing to number or keep in step, and no counter that outlives the notes.
+  - **Costs:** Nothing stable to cite: a mention in a commit cannot point at one.
+- **Option** `reused-id`: An id per finding; ids are given out again, and git history tells the two apart.
+  - **Gains:** Short ids and no counter to keep.
+  - **Costs:** An old mention may name a different note than the one it meant.
+
+- **Chosen:** `no-id`. Because: A finding is temporary by nature, and one that is cited over weeks has become a question or a decision.
+- **Rejected:** `kept-id`. Because: Ids that never repeat are for what is kept for good, and a note is not kept.
+- **Rejected:** `reused-id`. Because: An old mention would point at whichever note holds its id later.
+
+### <a id="model-d035"></a>MODEL-D035 Which items carry a context
+
+> Every item holds a context.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Terms:** `context`
+
+**Summary.**
+
+Every item needs an explanation of what it is, why it exists and what was weighed, for a reader who was not there. This decides which items carry that explanation, the **context**: every kind, decisions only, or only what was taken without a human.
+
+**Overview.**
+
+The spec held two thin fields for this: a `rationale` list on each kind, and a `context` list on a decision, often one line naming the session and the draft. The fuller account, 33 blind briefs of 150 to 400 words each, lived in drafts outside the spec. 67 of the 117 decisions were taken by the agent for nikessel overnight, and requirements, needs and reports were written the same way.
+
+Where the context is kept is a question of its own (MODEL-D036).
+
+It touches NEED-001 (a developer can explain and defend the product), how a person's review is recorded (REVIEW-D019), what is shown first (VIEW-D007), who may write context (AUTO-D016), and every kind's file.
+
+**Detail.**
+
+**Scenarios.**
+- A requirement written by the agent overnight. Months later a reader asks why it says what it says, and which decision it serves.
+- A decision nikessel ruled in a session. The reasons were spoken, then forgotten; when the decision proves wrong, nobody can tell how.
+
+**Hard cases.**
+- An item reviewed by a human: does its account stay, or may it be cut back?
+- A small item, such as a term or a plain need: an account in full is padding.
+
+**Comparable tools.** An architecture decision record (Nygard's form) keeps the context, the decision and its consequences together, for decisions only. sphinx-needs and Doorstop let any item hold free text beside its fields.
+
+**Record.**
+
+On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and found the spec itself too thin to review: "If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision ... we should figure out a way to put that into the spec itself."
+
+The first batch on decision context (2026-11-26) asked, among others, what counts as decided without a human (question 1) and what the context must hold (question 2). The answer to question 2 asked for context on decisions made with the human too.
+
+It was first ruled together with where the context is kept, as MODEL-D023, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held (retired); [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept (retired); [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
+
+**Question.** Which items hold an account of what they are and why?
+
+- **Option** `decisions`: A context on decisions only, where options are weighed and chosen.
+  - **Gains:** The account sits where choices are made, and the other kinds stay lean and keep their format.
+  - **Costs:** A requirement, a need or a report written by the agent alone has no account of why it says what it says.
+- **Option** `every`: A context on every kind of item: needs, requirements, decisions, questions, reports and the rest.
+  - **Gains:** Every item is explained, whoever wrote it and however it was taken.
+  - **Costs:** Every kind's file grows, and every kind needs its own rules for what its context holds.
+- **Option** `unattended`: A context only on items taken without a human, kept until a person has reviewed them.
+  - **Gains:** The effort goes where no human knows the item, and items a human decided stay short.
+  - **Costs:** An item decided with a human keeps no account, so if it proves wrong, nobody can trace how.
+
+- **Chosen:** `every`. Because: Every kind is read later by a developer who was not there.
+- **Rejected:** `decisions`. Because: Requirements, needs and the other kinds are also written without the human, and need the same account.
+- **Rejected:** `unattended`. Because: An item decided with a human needs its account too, so that it is clear later how a wrong choice came about.
+
+### <a id="model-d036"></a>MODEL-D036 Where the context of an item is kept
+
+> The context of an item is kept in its file, outside its meaning, in levels with references and reviews.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Terms:** `context`, `reference`, `review`
+
+**Summary.**
+
+Every item carries a **context** (MODEL-D035). This decides where it is kept, which sets whether it is read, checked and kept current along with the item, and whether editing it brings back the items that cite it.
+
+**Overview.**
+
+A **revision** is a hash of what an item means. Items that cite it pin the revision, and a change to it brings them back for review. Whatever holds the explanation must decide whether editing it counts as such a change.
+
+The fuller account of this spec's decisions, 33 blind briefs, lived in drafts outside the spec, where `check` did not see them and they went stale unnoticed.
+
+It touches every kind's file and format, what `check` reads, what brings a context back for another look (REVIEW-D022), and the levels a context is written in (MODEL-D025).
+
+**Detail.**
+
+**Hard cases.**
+- An explanation that is part of the revision: fixing a typo in it brings back every item that cites the item.
+- An explanation in a file of its own: renames, moves and retirement must carry it, and `check` must learn to read it.
+- A brief kept in the drafts. The decision is reworded; the brief still argues the old wording.
+
+**Shape**, in the item's own file:
+
+```json
+"context": {"summary": "…", "overview": "…", "refs": [{"item": "NEED-003", "revision": "…"}]}
+```
+
+**Record.**
+
+The first draft of the context design (`docs/drafts/context-writing.md`, commit f6c6373, 2026-11-26) set out where the context lives, with three options: in the core of every kind; in decisions only; or a markdown file next to each item. Question 6 of the first batch on decision context (the same day) asked what becomes of the 33 briefs: moved into the items, kept as drafts the items link to, or split.
+
+It was first ruled together with which items carry a context, as MODEL-D023, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept (retired); [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [REVIEW-D022](../areas/REVIEW.md#review-d022) What brings a context back for another look
+
+**Question.** Where is the context of an item kept, and does a change to it count as a change to the item?
+
+- **Option** `beside`: A markdown file next to each item, holding its account.
+  - **Gains:** Free form, easy to read and edit in any editor, and the item's JSON stays small.
+  - **Costs:** A second file per item to move, rename and retire with it, which `check` does not read unless taught to.
+- **Option** `core`: In the item's own file, in the core every kind shares, outside the fields hashed into the revision.
+  - **Gains:** `check` reads it with the item, it moves and retires with it, and editing it brings nothing back for review.
+  - **Costs:** Every file grows, every kind's format changes at once, and a wrong explanation brings no citer back.
+- **Option** `drafts`: Briefs in the drafts outside the spec, which the items link to.
+  - **Gains:** Nothing in the spec's format changes, and a brief can be as long as it needs.
+  - **Costs:** `check` does not see the briefs, so they go stale unnoticed, and a link can point at a brief that moved.
+
+- **Chosen:** `core`. Because: It is read and checked with the item, and a change to it changes no revision.
+- **Rejected:** `beside`. Because: Check would not read it, so it would go stale unseen, as the briefs outside the spec did.
+- **Rejected:** `drafts`. Because: Briefs outside the spec went stale unnoticed, since `check` did not see them.
+
+### <a id="model-d037"></a>MODEL-D037 What the bounds on the length of a context are set for
+
+> The configuration bounds the words each level adds for each kind, with no minimum by default.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `kind`
+
+**Summary.**
+
+A context grows if nothing stops it, and a long one is a sign that its item does too much. This decides what the configured bounds on its words attach to: each level, each kind of item, the rung, the risk, or one number.
+
+**Overview.**
+
+A **rung** says how much the agent decided in a write, from `facts_only` to `autonomous`. A context is written in levels (MODEL-D025), each adding to the one before, and words are counted without code blocks (MODEL-R022). A bound gives a warning, not a refusal (MODEL-R021).
+
+Kinds differ: a decision weighs up to five options and tells their history; a requirement states one thing. Items differ in how they were written, but every item is written in full, whoever took part.
+
+The default numbers for kinds other than decisions and questions are a question of their own (MODEL-D038).
+
+It touches the `[context]` section of the configuration and the example configuration that lists every default (STORE-D011).
+
+**Detail.**
+
+**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.
+
+**Hard cases.**
+- A minimum makes small items pad their text; a default of none leaves it to the writer.
+- The numbers have to be set before there is content to tune them on.
+- A bound per rung gives an item decided with a human less room, though it is explained as fully.
+
+```toml
+[context]                      # words each level adds
+summary = { max = 60 }
+[context.kinds.requirement]
+summary = { max = 30, min = 5 }
+```
+
+**Record.**
+
+The first batch on decision context, question 3 (2026-11-26), asked how spottor knows there is enough context, with four options: required parts, an error when missing; required parts with a minimum of words, a warning below it; both scaled by risk and lock-in; or no check, with thin decisions listed first in review. On question 4 nikessel added: "Context must not grow without bound: a configured upper limit on its length." The first draft of the context design (commit f6c6373) proposed `[context] max_words` per rung, with three options: an upper bound per rung only, a minimum and a maximum, or one fixed limit.
+
+It was first ruled together with the default bounds of the other kinds, as MODEL-D026, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded (retired); [MODEL-D038](../areas/MODEL.md#model-d038) What bounds the other kinds take by default; [MODEL-R021](../areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](../areas/MODEL.md#model-r022) What a level counts; [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
+
+**Question.** What are the configured bounds on the words of a context set for: each level, each kind, the rung, the risk, or the whole?
+
+- **Option** `fixed`: One maximum of words for the whole context of any item.
+  - **Gains:** One number to learn and set, the same everywhere.
+  - **Costs:** No level signals on its own, and the one number fits neither a short requirement nor a long decision.
+- **Option** `level`: Bounds for each level, the same for every kind.
+  - **Gains:** Four numbers, easy to learn and to set.
+  - **Costs:** A requirement gets the room meant for a decision, so the bound misses a requirement that does too much.
+- **Option** `level-kind`: A minimum and a maximum of words for each level and each kind, with built-in maximums and no minimum unless set.
+  - **Gains:** A requirement warns at a fraction of a decision's length, each level signals on its own, and a project sets its own numbers.
+  - **Costs:** Up to 80 numbers to set, defaults chosen before content existed, and one table per kind to learn.
+- **Option** `risk`: Bounds and required parts that grow with the item's risk and lock-in, raised to errors at the top.
+  - **Gains:** More care is asked where a mistake costs more, and a cheap item is left alone.
+  - **Costs:** What a reader needs follows what they know, not the risk, and each check's level comes to depend on two fields.
+- **Option** `rung`: One bound on the whole context for each rung: more words where the agent decided more alone.
+  - **Gains:** The most explaining where there was the least oversight, in four numbers.
+  - **Costs:** Length follows how the item was written, so an item decided with a human gets less room though it is explained in full.
+
+- **Chosen:** `level-kind`. Because: A requirement needs less than a decision, and a project can set the bounds it wants.
+- **Rejected:** `fixed`. Because: One number fits neither a short requirement nor a decision that weighs five options.
+- **Rejected:** `level`. Because: A requirement would get room it does not need, so the bound would not signal one that does too much.
+- **Rejected:** `risk`. Because: What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.
+- **Rejected:** `rung`. Because: The length would follow how the item was written, while every item is written in full.
+
+### <a id="model-d038"></a>MODEL-D038 What bounds the other kinds take by default
+
+> A kind other than a decision or a question takes half of each default maximum of a decision.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `kind`
+
+**Summary.**
+
+The bounds on a context are set for each level and each kind (MODEL-D037), and the built-in numbers are written for decisions and questions. This decides what every other kind gets when its own table sets none: needs, requirements, reports, terms and the rest.
+
+**Overview.**
+
+A decision's context may add up to 60, 200, 400 and 600 words at its four levels. A decision weighs up to five options and tells their history; a requirement states one thing, and a need or a non-goal states one claim.
+
+A bound gives a warning, not a refusal (MODEL-R021), and a project can set any kind's numbers in its configuration. The default decides what a project that sets nothing is warned about.
+
+It touches the example configuration that lists every default (STORE-D011) and the guide on writing context.
+
+**Detail.**
+
+**Shapes.**
+
+```toml
+[context.kinds.requirement]    # what "half" gives every other kind
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+```
+
+**Hard cases.**
+- A need or a non-goal that grew from a long discussion may hit the limit, though it does one thing.
+- A requirement given a decision's room passes at 60 words, and nobody sees that it does too much.
+- Numbers per kind have to be set before any content exists to tune them on.
+
+**Record.**
+
+Round 3 of the context design (2026-11-26, `docs/drafts/context-writing.md`, question 3) asked the default maximums for kinds other than decisions and questions, with three options: half for every other kind (30, 100, 200, 300); half for requirements only, the decision's full numbers for every other kind; or set per kind. nikessel agreed to the first.
+
+It was first ruled together with what the bounds attach to, as MODEL-D026, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [MODEL-D026](../areas/MODEL.md#model-d026) How the length of a context is bounded (retired); [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-R021](../areas/MODEL.md#model-r021) The length of a level; [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
+
+**Question.** What are the default bounds on the words of kinds other than decisions and questions?
+
+- **Option** `half`: Half for every other kind: 30, 100, 200 and 300 words.
+  - **Gains:** One rule for every other kind, and a requirement that does too much warns early.
+  - **Costs:** A need or non-goal that grew from a long discussion may hit the limit.
+- **Option** `per-kind`: Numbers set per kind, from what each kind is expected to hold.
+  - **Gains:** Each kind gets the room that fits it from the start.
+  - **Costs:** Eight sets of numbers to tune before any content exists to tune them on.
+- **Option** `requirements-half`: Half for requirements only; every other kind gets the decision's full numbers.
+  - **Gains:** A need, a report or a term never hits a limit meant for a requirement.
+  - **Costs:** The limit stops signalling a need or a report that does too much.
+
+- **Chosen:** `half`. Because: One rule covers every other kind, and a project can set other numbers in its configuration.
+- **Rejected:** `per-kind`. Because: Eight sets of numbers would be set before any content showed what fits.
+- **Rejected:** `requirements-half`. Because: The limit would no longer signal the other kinds when they do too much.
 
 ## Questions
 
@@ -3367,3 +3558,8 @@ Session 2, batch 10, question 2 (2026-11-25): nikessel set the risk of the first
 ## Retired
 
 - <a id="model-r014"></a>MODEL-R014 A decision names what it rejected: retired 2026-11-26 (superseded by [MODEL-R027](../areas/MODEL.md#model-r027) Every option chosen or rejected)
+- <a id="model-d011"></a>MODEL-D011 How a claim is graded: retired 2026-11-27 (split into MODEL-D029 and MODEL-D030)
+- <a id="model-d015"></a>MODEL-D015 Where a need's grade is judged against its users: retired 2026-11-27 (split into MODEL-D031 and MODEL-D032)
+- <a id="model-d020"></a>MODEL-D020 How a finding is kept, and whether it has an id: retired 2026-11-27 (split into MODEL-D033 and MODEL-D034)
+- <a id="model-d023"></a>MODEL-D023 Which items carry an account of why, and where it is kept: retired 2026-11-27 (split into MODEL-D035 and MODEL-D036)
+- <a id="model-d026"></a>MODEL-D026 How the length of a context is bounded: retired 2026-11-27 (split into MODEL-D037 and MODEL-D038)

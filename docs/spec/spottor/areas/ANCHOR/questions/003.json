@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A drift report shows the diff from the reviewed content where git holds it (ANCHOR-R012). spottor writes that content into git's object store, but nothing keeps it there: `git gc` can collect it, a clone never has it, and a directory's files are not written at all. Drift is still found; the diff is lost.",
-    "overview": "**Drift** is a change to anchored content since its review. The reviewed hash is git's blob or tree id (ANCHOR-D002).\n\nWhen it anchors or reviews, `spottor anchor` writes the reviewed content with `git hash-object -w`: the bytes of a file or a part, or the tree objects of a directory, not its files. These loose objects are reachable from no commit or ref. Two ways lose the diff:\n- **A directory reviewed with its edits unstaged:** git never had the old files, so a later report says only \"changed guides/commands.md\".\n- **`git gc`**, which git also runs by itself, deletes unreachable loose objects older than two weeks by default; a fresh clone never had them. Then no diff shows at all, for directories and parts alike.\n\nThis spec has one directory record (`guides/`, GUIDE-R002) and 617 records of parts.\n\n**Suggested:** ref. One ref keeps every reviewed content safe from `gc` for as long as its anchor lives, with one piece of state instead of thousands.\n\n**Why you:** it decides whether spottor writes refs into your repository, a choice no decision covers.",
+    "overview": "**Drift** is a change to anchored content since its review. The reviewed hash is git's blob or tree id (ANCHOR-D015).\n\nWhen it anchors or reviews, `spottor anchor` writes the reviewed content with `git hash-object -w`: the bytes of a file or a part, or the tree objects of a directory, not its files. These loose objects are reachable from no commit or ref. Two ways lose the diff:\n- **A directory reviewed with its edits unstaged:** git never had the old files, so a later report says only \"changed guides/commands.md\".\n- **`git gc`**, which git also runs by itself, deletes unreachable loose objects older than two weeks by default; a fresh clone never had them. Then no diff shows at all, for directories and parts alike.\n\nThis spec has one directory record (`guides/`, GUIDE-R002) and 617 records of parts.\n\n**Suggested:** ref. One ref keeps every reviewed content safe from `gc` for as long as its anchor lives, with one piece of state instead of thousands.\n\n**Why you:** it decides whether spottor writes refs into your repository, a choice no decision covers.",
     "detail": "**Hard cases.**\n- **Pushing:** a ref in `refs/spottor/` is local unless pushed, so a clone, CI or a colleague still has no diff unless the ref travels with the spec.\n- **Removal and `move`:** whatever keeps the content has to drop it when the anchor goes, or `gc` never frees it.\n- **Parts:** a Rust symbol's text is never an object of any commit, so only something spottor writes can keep it.\n- **Size:** a large directory reviewed often writes many objects; they are shared with git's when the files were committed.\n\n**Shapes.**\n\n```text\nref per anchor:  refs/spottor/anchors/GUIDE-R002/1  ->  tree 9f2c…\none ref:         refs/spottor/reviewed  ->  commit  ->  tree { <hash> -> object, ... }\n```\n\n**Effort.** `blobs` is a few lines in `keep`. A ref needs cleanup on anchor removal and on `move`. `history` replaces `held_tree` and `held_blob` with a search of the log.",
     "record": "Found by the fidelity review after the build (2026-11-25, finding 31): a directory anchor keeps only tree ids, and git may collect the objects. The reviewers left it to nikessel as RV-FMT-04 (`docs/drafts/review/05-format.md`), since keeping objects from `gc` needs refs, which no decision covers; a ref per anchor was the reviewer's idea. F28 (2026-11-24) put spottor's own state in the git directory, never pushed, and named Git LFS, git-annex and rerere as tools that keep state there. toulmin 0.6.0 looked for reviewed content in the project's history. Checked against the code on 2026-11-26: the finding holds, and the reviewed hashes have since moved to `code.json`. The test of ANCHOR-R012 commits its files before anchoring, so it covers neither way of losing the diff.",
     "refs": [
@@ -20,8 +20,8 @@
         "revision": "7d9c6cff0f9b"
       },
       {
-        "item": "ANCHOR-D002",
-        "revision": "ace0cda62f70"
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
       }
     ],
     "as_of": {
@@ -32,6 +32,19 @@
     {
       "date": "2026-11-26",
       "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

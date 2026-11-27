@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "A grade has a confidence and may have a likelihood (MODEL-D011). The question is how much confidence a grade needs before it may also state a likelihood, so that a probability is never claimed on evidence too thin to bear it.",
+    "summary": "A grade has a confidence and may have a likelihood (MODEL-D030). The question is how much confidence a grade needs before it may also state a likelihood, so that a probability is never claimed on evidence too thin to bear it.",
     "overview": "**Confidence** says how well a claim is backed; **likelihood** says how probable it is. A likelihood on thin evidence claims more than is known: \"low confidence, unlikely\" reads as if users probably do not want something, when nothing is known either way.\n\nThe IPCC guidance gives a likelihood only where the evidence allows it, and treats a finding given a likelihood as one of high or very high confidence (EV-003). With limited evidence and low agreement it gives only the evidence and agreement words.\n\nWhat is at stake: which grades can exist, whether the rule is held by the type or by a check, and what an author writes for a claim on thin evidence.",
     "detail": "**Shapes.**\n\n```rust\n// the likelihood sits inside the confidences that allow it\nenum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Likelihood>) }\n```\n\n```json\n\"grade\": \"medium\"                 // allowed under every option\n\"grade\": {\"medium\": \"likely\"}     // allowed only if the line is at medium or below\n```\n\n**Hard cases.**\n- *A need for open-source users, on the author's word.* Low confidence; a likelihood would be a guess.\n- *A hand edit that writes a likelihood below the line.* If the type has no such value, the file does not load; if a check guards it, the file loads and the check reports it.\n- *At or above the line.* The likelihood may still be left out where the evidence says nothing about probability.",
     "record": "Batch 5 of session 2 gave the open-source group \"low confidence and low likelihood\" on a need, and the agent flagged that this goes against the IPCC guidance. Session 2, batch 6, question 2 (2026-11-25) asked when a likelihood is given where the evidence is thin, with four options: both always, likelihood only from medium confidence up, the IPCC in full with evidence and agreement recorded, and a likelihood optional at any confidence. Batch 7 asked whether the likelihood is optional at high confidence.",
@@ -17,8 +17,8 @@
         "quote": "A finding given a likelihood is taken to have high or very high confidence unless the text says otherwise."
       },
       {
-        "item": "MODEL-D011",
-        "revision": "e6821f559f18"
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
       },
       {
         "item": "MODEL-R001",
@@ -83,6 +83,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

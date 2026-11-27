@@ -100,75 +100,75 @@ Assumptions, reports and each link from a need to a user group hold a grade, and
 > spottor SHALL hold in each deferral the point that brings its item back.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
-- **Cites:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred; [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state
+- **Cites:** [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D024](../areas/REVIEW.md#review-d024) How long a deferral waits
 - **Terms:** `deferral`, `spottor`
 - **Implemented in:** `src/model/point.rs::Deferral` (autonomous)
 - **Enforced in:** construction: `src/model/point.rs::Deferral` (autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (autonomous)
 
 **Summary.**
 
-A deferral with no way back is a way to forget work, which REVIEW-D001 rules out.
+A deferral with no way back is a way to forget work, which REVIEW-D024 rules out.
 
 **Overview.**
 
 The point is a date or an event, and a chain of events ends in a backstop (REVIEW-R005). An item or an area holds at most one deferral per act, and `defer` replaces the one it had; an area's deferrals sit in its `area.json`. `defer` refuses a date in the past, a named event nobody declared, and a wait on the deferral's own return.
 
-- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
+- **Refers to:** [REVIEW-D024](../areas/REVIEW.md#review-d024) How long a deferral waits; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
 
 ### <a id="review-r005"></a>REVIEW-R005 Every chain ends in a backstop
 
 > IF a chain of events does not end in a backstop, THEN spottor SHALL report it at the level that the configuration sets.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A chain is a property of the events of the whole spec, which no type can rule out.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
-- **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good
+- **Cites:** [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain
 - **Terms:** `backstop`, `event`, `spottor`
 - **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending` (autonomous), `src/review/checks.rs::chains_end_in_backstops` (autonomous)
 - **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported` (autonomous), test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event` (autonomous), test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on` (autonomous)
 
 **Summary.**
 
-An event can fail to come, and a chain that ends in no date leaves whatever waits on it waiting for good (REVIEW-D003).
+An event can fail to come, and a chain that ends in no date leaves whatever waits on it waiting for good (REVIEW-D025).
 
 **Overview.**
 
 A chain is bounded when an event in it has a date: a named event's backstop; for an event on an item, that item's review points, deferrals and a spike's end. A cycle and an undeclared named event are reported with their cause. An event that names an item that does not exist is reported as a chain with no date, with no word that the item is missing, which an open question asks about.
 
-- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good
+- **Refers to:** [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain
 
 ### <a id="review-r006"></a>REVIEW-R006 Weak grounds wait or say why
 
 > IF an item rests on weak grounds with no wait and no reason, THEN spottor SHALL report it at the level the configuration sets.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grounds grow weak in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
-- **Cites:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [REVIEW-D010](../areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on
+- **Cites:** [REVIEW-D010](../areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-D028](../areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers
 - **Terms:** `grounds`, `rest`, `spottor`
 - **Implemented in:** `src/review/weak.rs::unexplained` (autonomous), `src/review/checks.rs::weak_grounds` (autonomous), `src/review/config.rs::ReviewSection` (autonomous)
 - **Enforced in:** test: `tests/review.rs::weak_grounds_wait_or_say_why` (autonomous), test: `tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level` (autonomous)
 
 **Summary.**
 
-A choice made for lack of confidence can flip once its grounds grow more sure, and nothing else brings it back (REVIEW-D006).
+A choice made for lack of confidence can flip once its grounds grow more sure, and nothing else brings it back (REVIEW-D027).
 
 **Overview.**
 
-A ground is weak below `[review] weak_below` (medium by default). The wait is a deferral of the item until the ground's grade reaches that level, as `--until MODEL-A001:medium`; the reason is a sentence in the item's `review.weak_grounds`, keyed by the ground. Requirements and decisions are covered, fixed, where REVIEW-D006 set the kinds in the configuration; no command writes the reason. Two open questions ask about both. No ground in this spec is below medium.
+A ground is weak below `[review] weak_below` (medium by default). The wait is a deferral of the item until the ground's grade reaches that level, as `--until MODEL-A001:medium`; the reason is a sentence in the item's `review.weak_grounds`, keyed by the ground. Requirements and decisions are covered, fixed, where REVIEW-D028 set the kinds in the configuration; no command writes the reason. Two open questions ask about both. No ground in this spec is below medium.
 
-- **Refers to:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why
+- **Refers to:** [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-D028](../areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers
 
 ### <a id="review-r007"></a>REVIEW-R007 A deferral comes back
 
@@ -257,25 +257,25 @@ A named event is a trigger only a person sees; firing it by hand is how spottor 
 > WHEN the date of a backstop passes, spottor SHALL fire its event.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
-- **Cites:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good
+- **Cites:** [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain
 - **Terms:** `backstop`, `event`, `spottor`
 - **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds` (autonomous), `src/review/points.rs::<Clock<'a>>::came` (autonomous)
 - **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes` (autonomous)
 
 **Summary.**
 
-A backstop is sure to fire only if spottor fires it without being told; otherwise a forgotten event waits for good (REVIEW-D003).
+A backstop is sure to fire only if spottor fires it without being told; otherwise a forgotten event waits for good (REVIEW-D026).
 
 **Overview.**
 
 An event comes when it happens, or when one of its bounds comes: a named event's backstop date; for an event on an item, that item's review points, deferrals and a spike's end, followed down the chain. A wait whose chain reaches a past date comes back, whatever became of the event.
 
-- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
+- **Refers to:** [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
 
 ### <a id="review-r011"></a>REVIEW-R011 A reason in each deferral
 
@@ -469,23 +469,23 @@ Putting off a due review is the most common deferral; recording it keeps a revie
 > WHEN a review is recorded, spottor SHALL add an entry for it to the context of the item.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held
+- **Cites:** [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held
 - **Terms:** `context`, `review`, `spottor`
 - **Implemented in:** `src/review/change.rs::review_item` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
 - **Enforced in:** test: `tests/context.rs::a_persons_review_joins_the_context` (autonomous)
 
 **Summary.**
 
-A person's feedback is what ends an item being taken without a human (REVIEW-D019); keeping it in the context puts it where a reader looks.
+A person's feedback is what ends an item being taken without a human (REVIEW-D029); keeping it in the context puts it where a reader looks.
 
 **Overview.**
 
-`spottor review ID --outcome agreed\|changed --note TEXT` adds the date, the person, the outcome and the note to `context.reviews`. The note may be left out, although REVIEW-D019 names it. A review without `--outcome`, an author's check that the links still hold, keeps its note in the item's review notes, outside the context. An area takes no entry.
+`spottor review ID --outcome agreed\|changed --note TEXT` adds the date, the person, the outcome and the note to `context.reviews`. The note may be left out, although REVIEW-D030 names it. A review without `--outcome`, an author's check that the links still hold, keeps its note in the item's review notes, outside the context. An area takes no entry.
 
 **Detail.**
 
@@ -494,7 +494,7 @@ A person's feedback is what ends an item being taken without a human (REVIEW-D01
                          "note": "Options shown with the agent's choice; nikessel chose code."}]}
 ```
 
-- **Refers to:** [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives
+- **Refers to:** [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives
 
 ### <a id="review-r019"></a>REVIEW-R019 A review only for the person acted for
 
@@ -526,37 +526,37 @@ The person is taken from the write's author: an agent records a review only for 
 > spottor SHALL show, for each item, when a human last saw it.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
+- **Cites:** [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item
 - **Terms:** `spottor`
 - **Implemented in:** `src/review/context.rs::seen` (autonomous), `src/view/pages.rs::<Page<'a>>::core_facts` (autonomous), `src/view/show.rs::<Shown>::to_text` (autonomous)
 - **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous), test: `src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous)
 
 **Summary.**
 
-How much context the viewer and the agent show depends on how long ago a human last saw an item (REVIEW-D021), so spottor shows that date.
+How much context the viewer and the agent show depends on how long ago a human last saw an item (REVIEW-D031), so spottor shows that date.
 
 **Overview.**
 
 `show` prints `last seen by a human DATE` or `never seen by a human`, and each item's page in the views prints the same date. The date is the latest write by a person, write by an agent below `autonomous`, or review entry by a person; the `reviewed` write that recorded an entry counts at any mode. spottor picks no depth from the date (VIEW-D008).
 
-- **Refers to:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
+- **Refers to:** [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
 
 ### <a id="review-r021"></a>REVIEW-R021 Changed since a human saw it
 
 > spottor SHALL show whether an agent changed an item at autonomous after a human last saw it.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
-- **Cites:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item
+- **Cites:** [REVIEW-D032](../areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts
 - **Terms:** `spottor`
 - **Implemented in:** `src/review/context.rs::seen` (autonomous)
 - **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked` (autonomous)
@@ -573,7 +573,7 @@ An agent may change an item alone after a human saw it; the date stays, so witho
 
 Round 3, question 4 of the design of context (2026-11-26) asked how such a change counts: the date stays and the item is marked; the item counts as never seen; or the date stays with no mark. nikessel chose the first, with the viewer showing such an item from `overview` at least.
 
-- **Refers to:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first
+- **Refers to:** [REVIEW-D032](../areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first
 
 ### <a id="review-r022"></a>REVIEW-R022 A due context
 
@@ -694,116 +694,13 @@ A deferral back by an event whose date the spec does not keep (a grade reached, 
 
 ## Decisions
 
-### <a id="review-d001"></a>REVIEW-D001 How much of a spec can be deferred
-
-> Most items can be deferred, for as long as the author says, and each deferral comes back at a date or on an event.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `author`, `defer`, `deferral`, `event`
-
-**Summary.**
-
-How much of the work in a spec an author can put off, and for how long. Not everything can be done at once: a design waits on another area being built, a decision waits on a report. Putting work off must not mean losing it.
-
-**Overview.**
-
-A **deferral** records that one act on an item (deciding it, building it, reviewing it, refining it) waits. Its **point** is what brings it back: a date, or an **event**, something that happens in the spec, such as a report being written. When the point comes, the item is **due**: brought back for review and listed by `check` until someone acts.
-
-The problem (F40): work of every kind waits, from part of the item model to a design decision, and code often starts before the spec is finished. toulmin 0.6.0 let only an assumption wait (on a date, a spike or a need coming into force), and gave every proposal the same date four weeks on. Ideas and planned work were forgotten.
-
-It touches:
-- the exact acts and targets a deferral can name (REVIEW-D014);
-- a deferral beside the "later" state (REVIEW-D008);
-- the events a wait can name (REVIEW-D002, REVIEW-D009) and what ends a chain of them (REVIEW-D003);
-- whether code can start before the spec is reviewed (REVIEW-D007).
-
-**Detail.**
-
-**Scenarios.**
-- The design of the views waits until the store is built.
-- A decision waits for a spike's report.
-- A due review is put off a week, since the author is in the middle of another area.
-- An assumption about a second user waits until one turns up.
-
-**Hard cases.**
-- A wait on an event that never comes: a report nobody is bound to write.
-- Deferring used to silence `check`: every warning put off, none settled.
-- An area that waits as a whole: one wait per item means dozens of the same wait.
-- A wait on another wait, which waits on the first: nothing ever comes back.
-
-**What a deferral holds**, in the item's file:
-
-```json
-"deferrals": [{"act": "build",
-               "until": {"event": {"report_written": {"report": "EV-007"}}},
-               "reason": "The parser waits on the spike's numbers."}]
-```
-
-**Comparable tools.** Issue trackers have a "snooze" or a due date on a ticket, with no tie to what the ticket waits for. GitHub Actions jobs wait on other jobs by name (`needs:`), within one run only.
-
-**Record.**
-
-nikessel raised deferral in session 2, batch 4, question 2 (2026-11-25). Asked when a need's confidence comes back for review, nikessel widened it to waiting in general (F40): "Nothing deferred may be forgotten." F41, on loose findings and ideas, came from the same answer.
-
-Batch 5, question 3 (2026-11-25) asked which items can wait, with three options: any proposed item; any item and whole areas; only questions and spikes. It also asked whether code may start on an area before the whole spec is reviewed (REVIEW-D007). It was left unanswered, and asked again unchanged as batch 6, question 1, the same day.
-
-- **Refers to:** [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to; [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name; [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed
-
-**Question.** Which parts of a spec can an author put off, and how long can they wait?
-
-- **Option** `any-item`: Any proposed item of any kind can be deferred. A part of the design waits by deferring the question or decision that holds it.
-  - **Gains:** One rule for every kind, and the wait sits on the item it concerns, so a reader sees it where the work is.
-  - **Costs:** Only proposals wait: an accepted requirement whose build is put off has no form, and an area that waits as a whole waits item by item.
-  - **Shape** (summary):
-
-    ```text
-    spottor defer VIEW-D003 --until EV-007:written
-    ```
-
-- **Option** `few`: Only questions and spikes can be deferred; any other item that waits does so by citing an open question or a spike.
-  - **Gains:** One way to wait, easy to check and to show: every wait is a question with its options, so nothing waits without a stated choice behind it.
-  - **Costs:** An author writes a question for every wait, even to put off a build or a review. A part of the model or a whole area has no direct way to wait.
-  - **Shape** (summary):
-
-    ```text
-    VIEW-R004 cites VIEW-Q002 (open)   # the requirement waits while the question is open
-    ```
-
-- **Option** `items-and-areas`: As any-item, and whole areas: a deferred area defers what is in it, and its requirements are not expected to be built.
-  - **Gains:** Covers the common case of one area's design waiting on another area being built, in one record instead of one per item.
-  - **Costs:** A fixed list of what can wait: an accepted item, a single act of an item, or a due review still has no form.
-  - **Shape** (summary):
-
-    ```text
-    spottor defer VIEW --until STORE:built
-    ```
-
-- **Option** `most`: Most things can be deferred, for as long as the author says, and every deferral holds its way back: a date, or an event.
-  - **Gains:** Any kind of work can wait with no workaround, and nothing that waits is lost, since each wait names what brings it back.
-  - **Costs:** More waits to hold, check and show; deferring can be used to quiet warnings; which acts and targets exactly is left to settle apart.
-  - **Shape** (summary):
-
-    ```text
-    spottor defer ITEM-OR-AREA --act build --until DATE-OR-EVENT --reason "..."
-    ```
-
-
-- **Chosen:** `most`. Because: Not all work can be done at once, and nothing that is deferred may be forgotten. The answer went past the three options put to it.
-- **Rejected:** `any-item`. Because: It stops at proposals and at single items, while accepted items and whole areas wait too.
-- **Rejected:** `few`. Because: The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.
-- **Rejected:** `items-and-areas`. Because: It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014.
-
 ### <a id="review-d002"></a>REVIEW-D002 Whether waits share one kind of event
 
 > An event is one concept, reused wherever something waits.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `event`
@@ -815,13 +712,13 @@ Whether every wait in a spec uses a single kind of event, or each kind of wait h
 **Overview.**
 
 An **event** is something that happens in the spec, such as a report being written or an area being built, that brings back whatever waits on it. Waits come in several forms:
-- a **deferral**: an act on an item waits (REVIEW-D001);
+- a **deferral**: an act on an item waits (REVIEW-D023);
 - a **review point**: a graded claim comes back to be read again (REVIEW-D005);
-- an item on weak grounds waits for them to grow more sure (REVIEW-D006).
+- an item on weak grounds waits for them to grow more sure (REVIEW-D027).
 
 toulmin 0.6.0 had triggers per use: an assumption came back at a date, when a named spike concluded, or when a named need came into force; a question could wait on a spike. Nothing else waited.
 
-It touches which events exist (REVIEW-D009), how a chain of them ends (REVIEW-D003), and the command forms that name them.
+It touches which events exist (REVIEW-D009), how a chain of them ends (REVIEW-D025, REVIEW-D026), and the command forms that name them.
 
 **Detail.**
 
@@ -846,7 +743,7 @@ per use:    assumption.recheck = date | spike_concluded | need_in_force
 
 No batch put this as its own question. It came up in session 2, batch 6, question 1 (2026-11-25), on what can be deferred (REVIEW-D001). Which events exist was left for the topic of grounds and staleness, and became batch 12, question 3 (REVIEW-D009).
 
-- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name; [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good
+- **Refers to:** [REVIEW-D024](../areas/REVIEW.md#review-d024) How long a deferral waits; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name; [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits
 
 **Question.** Do all waits in a spec share a single kind of event, or does each kind of wait have its own triggers?
 
@@ -872,119 +769,6 @@ No batch put this as its own question. It came up in session 2, batch 6, questio
 - **Chosen:** `generic`. Because: Waits on a report, on a grade or on an area being built then work the same way. It came from the answer on what can be deferred, not from an option put to it.
 - **Rejected:** `per-use`. Because: Each wait then has its own rules, and an author learns several lists where one would do.
 
-### <a id="review-d003"></a>REVIEW-D003 How a wait on an event is kept from waiting for good
-
-> Events can form a chain with no cycle, and every chain ends in a backstop that fires by itself at a date.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `backstop`, `event`
-
-**Summary.**
-
-What stops a deferral that waits on an event from waiting for good when the event never comes. An event can fail to happen: a report nobody writes, an area never built. The question is what in a wait is sure to bring it back.
-
-**Overview.**
-
-An **event** is something that happens in the spec and brings back what waits on it (REVIEW-D002). A wait can name an event that is itself a wait: a decision waits on a report, and the report's writing waits on a spike. That is a **chain** of events.
-
-A **backstop** is what is sure to fire: a date, or a review on a schedule. The question is where it sits: on each deferral, at the end of each chain, or nowhere, trusting the event.
-
-It touches:
-- what a deferral holds (REVIEW-D017) and what a review point holds (REVIEW-D005);
-- the check that reports a chain with no backstop (REVIEW-R005), and at which level;
-- whether deciding not to do the planned work also fires the event.
-
-**Detail.**
-
-**Scenarios.**
-- A decision waits on a report. The report's own deferral waits on a spike. The spike has an end date. One date bounds all three.
-- Five deferrals wait on one report. The report is never written. Each deferral had to come back somewhere.
-- The planned report is dropped. Whatever waited on it has to be told.
-
-**Hard cases.**
-- A cycle: X waits on Y, Y waits on X.
-- An event on an item that is retired, or that stays proposed for good, so the event can never happen.
-- A date on each deferral that is guessed, and moved again and again.
-
-**The shapes:**
-
-```text
-chain:     VIEW-D003 --until EV-007:written
-           EV-007    --until MODEL-S010:finished
-           MODEL-S010 ends 2027-02-01              # the backstop bounds all three
-date each: VIEW-D003 --until EV-007:written --or 2027-02-01
-```
-
-**Comparable tools.** Make and GitHub Actions refuse a cycle among targets or jobs. A ticket with a due date has a backstop of its own, with no tie to what it waits for.
-
-**Record.**
-
-F40 (2026-11-25, session 2, batch 4) asked that a deferral say for how long at the least, ideally tied to an event, a time being the last resort.
-
-Batch 5, question 4 (2026-11-25) asked what a deferral holds: an event or a time, at least one; always a time, and an event where one exists; or an event, or a time where none exists, with `check` refusing an event that can no longer happen.
-
-Batch 6, question 4 (the same day) asked what ends a chain: only a deadline; a deadline or a fixed point in the project, such as a release; or a deadline or a list of open work that every `check` shows. It also asked whether a chain with no backstop is refused or warned about.
-
-- **Refers to:** [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D017](../areas/REVIEW.md#review-d017) What a deferral records; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
-
-**Question.** What keeps a wait on an event from waiting for good when the event never comes?
-
-- **Option** `backstop`: Events can chain, with no cycle, and every chain ends in a backstop that fires by itself at a date: a deadline, or a review on a schedule.
-  - **Gains:** One date bounds every wait in the chain; a wait can name only its event; deciding not to do the planned work fires the event too.
-  - **Costs:** A chain is checked as a whole; a forgotten event still waits until the backstop, which can be months away.
-  - **Shape** (summary):
-
-    ```text
-    VIEW-D003 -> EV-007:written -> MODEL-S010:finished -> 2027-02-01
-    ```
-
-- **Option** `date-each`: Every deferral holds a date, and an event where one exists; whichever comes first brings it back.
-  - **Gains:** Each wait is bounded on its own and can be read alone; no chain to follow, no check across items.
-  - **Costs:** A date on every wait, often a guess; five waits on one report need five dates, each moved by hand when the report slips.
-  - **Shape** (summary):
-
-    ```text
-    spottor defer VIEW-D003 --until EV-007:written --or 2027-02-01
-    ```
-
-- **Option** `dead-event`: A deferral holds an event, or a date where no event exists, and `check` refuses an event that can no longer happen.
-  - **Gains:** No guessed dates where an event exists; an event on a retired item is caught as soon as it can no longer come.
-  - **Costs:** It catches a retired target but not one that stays proposed for good, which is the common way an event fails to come.
-  - **Shape** (summary):
-
-    ```text
-    error: VIEW-D003 waits on EV-007, which is retired
-    ```
-
-- **Option** `event-alone`: A deferral holds an event or a date, at least one, and an event alone is trusted to come.
-  - **Gains:** The simplest form: the author names what the wait is for, and nothing more is asked or checked.
-  - **Costs:** An event can fail to come, a report never written or an area never built, and what waits on it then waits for good.
-  - **Shape** (summary):
-
-    ```text
-    spottor defer VIEW-D003 --until EV-007:written
-    ```
-
-- **Option** `open-list`: A chain ends in a date, or in a list of open work that every `check` shows until it is done.
-  - **Gains:** No date to guess where none is known; the open work stays in sight on every run.
-  - **Costs:** A list shown on every run is soon read past, and nothing in it is sure to bring a wait back.
-  - **Shape** (summary):
-
-    ```text
-    open: EV-007 not written (3 waits)
-    ```
-
-
-- **Chosen:** `backstop`. Because: A deferral that waits on a report that nobody has to write then sits there for good. The chain and its backstop came from the answer, which went past the options put to it.
-- **Rejected:** `date-each`. Because: One backstop at the end of a chain serves every deferral that waits on it. This option was put first, and the answer chose the chain.
-- **Rejected:** `dead-event`. Because: It finds a retired target, not one that stays proposed for good.
-- **Rejected:** `event-alone`. Because: An event that never comes leaves its waits forgotten, which deferral exists to stop.
-- **Rejected:** `open-list`. Because: A list that every check shows is still ignored, which is the forgetting that deferral exists to stop.
-
 ### <a id="review-d004"></a>REVIEW-D004 Which changes to a cited item bring its citing items back
 
 > An item comes back for review when an item it cites changes, or when the grade of a cited item falls.
@@ -1008,7 +792,7 @@ A **grade** says how sure the spec is of a claim. It has two measures, from the 
 
 The problem: a grade can rise (more sure), fall, or rise in one measure while it falls in the other. Each change is a reason to read the citing items again, or not.
 
-It touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D006) and how often items come back.
+It touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D027) and how often items come back.
 
 **Detail.**
 
@@ -1020,7 +804,7 @@ It touches what a link holds (MODEL-D009), the waits on a grade (REVIEW-D006) an
 
 **Hard cases.**
 - A change in both measures, in opposite ways: is that a fall?
-- A rise that matters, as in the last scenario: either every citing item comes back, or only an item that waits on the rise (REVIEW-D006).
+- A rise that matters, as in the last scenario: either every citing item comes back, or only an item that waits on the rise (REVIEW-D027).
 
 **What a link holds:**
 
@@ -1039,7 +823,7 @@ Question 5 of the same batch asked what counts as a fall when one measure rises 
 
 Built in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then the grade was part of the revision of an assumption or report, so a rise also brought each citer back, against the ruling. The grade left the revision; the pins of this spec to the one assumption and six reports were moved to the new revisions once, as a change of format, not as reviews.
 
-- **Refers to:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Refers to:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "When the target changes, the link is stale and the citing item is due for review."
 
 **Question.** Which changes to a cited item bring back for review the items that cite it?
@@ -1082,7 +866,7 @@ Built in full on 2026-11-27, when nikessel asked for each ruling to be built (ba
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`, `review`
@@ -1095,11 +879,11 @@ Which graded claims come back for review after a while, whatever else happens. A
 
 A **grade** says how sure the spec is of a claim about the world: a confidence and, at high or above, a likelihood. Assumptions, reports and each link from a need to a user group hold one.
 
-A **review point** is when a graded claim comes back to be read again: a date, or an event whose chain ends in a date (REVIEW-D003).
+A **review point** is when a graded claim comes back to be read again: a date, or an event whose chain ends in a date (REVIEW-D026).
 
 The problem (F36): drift is found by content or by time. Content is checked wherever it can be, on every run. A review point is for what no content can show false, such as "only one person uses spottor". A point costs a review; a missing point costs a claim that turned false and stays unseen.
 
-It touches where points come from when the author gives none (REVIEW-D013), the wait on a grade that rises (REVIEW-D006), and how large the spec grows.
+It touches where points come from when the author gives none (REVIEW-D013), the wait on a grade that rises (REVIEW-D027), and how large the spec grows.
 
 **Detail.**
 
@@ -1124,7 +908,7 @@ F36 (2026-11-24, session 2 check-in) set the split between drift by content and 
 
 Session 2, batch 7, question 7 (2026-11-25) asked which grades get a review point, with three options: every grade; only grades below high; only where the author sets one. It came after nikessel asked how an item waiting on a grade to rise is kept from being forgotten.
 
-- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-D013](../areas/REVIEW.md#review-d013) Where review points come from; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why
+- **Refers to:** [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain; [REVIEW-D013](../areas/REVIEW.md#review-d013) Where review points come from; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds
 
 **Question.** Which grades come back for review at a point, whatever else happens?
 
@@ -1160,108 +944,13 @@ Session 2, batch 7, question 7 (2026-11-25) asked which grades get a review poin
 - **Rejected:** `author-sets`. Because: It leaves each review to memory, which is the forgetting that review points exist to stop.
 - **Rejected:** `below-high`. Because: A high grade that turned wrong then goes unseen.
 
-### <a id="review-d006"></a>REVIEW-D006 Whether an item on weak grounds has to wait or say why
-
-> An item that rests on weak grounds waits for them to grow more sure, or records why it does not.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
-- **Terms:** `grounds`, `rest`
-
-**Summary.**
-
-Whether spottor makes an item that rests on weak grounds either wait for them to grow more sure, or record why it goes ahead. A choice made for lack of confidence can flip when the grounds improve, and nothing brings it back by itself.
-
-**Overview.**
-
-An item's **grounds** are the assumptions and reports it rests on. A ground is **weak** when its grade, how sure the spec is of it, is low. A fall in a ground's grade brings the items that cite it back (REVIEW-D004); a rise does not.
-
-The problem: a decision that rejected an option for lack of confidence may choose differently once the ground is more sure. It can wait on the event "the grade of X reaches high", but only if someone remembers to write that wait. Most items on a weak ground, such as a requirement under a need of low confidence, would not change when the ground grows more sure.
-
-The wait's backstop is the ground's own review point (REVIEW-D005). The way of setting how strict a check is follows F42: one scheme for every such check.
-
-**Detail.**
-
-**Scenarios.**
-- A decision chose SQLite over Postgres, resting on an assumption at low confidence that one machine holds the load. Should the assumption rise to high, the choice may flip.
-- A requirement serves a need of low confidence. Should the need grow more sure, the requirement stays as it is.
-
-**Hard cases.**
-- Every requirement of a young spec rests on low grounds: a check on all of them asks for dozens of waits or reasons.
-- A reason that explains a weak ground away, with no record of who wrote it.
-
-**The two ways out**, for an item resting on assumption CORE-A002 at low:
-
-```text
-wait:    spottor defer CORE-D003 --act review --until CORE-A002:high --reason "..."
-reason:  review.weak_grounds = {"CORE-A002": "SQLite ships at once; a move costs a week."}
-```
-
-**Comparable tools.** rustc and clippy set allow, warn or deny per lint; an allowed lint can carry a reason written beside it.
-
-**Record.**
-
-In session 2, batch 7 (2026-11-25), after the question of what counts as a fall, nikessel asked how an item that waits on a grade rising is kept from being forgotten: the event must be defined, guidance must say which kinds should wait on it, and something down the chain must end in a time.
-
-Question 6 of that batch then asked whether spottor checks it: guidance only; every item that cites a ground below a set confidence waits on its rise or records why not, refused or warned by configuration; or the same for decisions only. F42 and F43 were raised in the answer.
-
-- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point
-
-**Question.** Does spottor make an item on weak grounds wait for them to grow more sure, or record why it does not wait?
-
-- **Option** `decisions`: Check it for decisions only: a decision on a ground below a set confidence waits on its rise or says why.
-  - **Gains:** It covers the kind whose choice can flip, and spares requirements, which a surer ground does not change.
-  - **Costs:** A requirement that was shaped by a weak ground is never asked; the reach is fixed for every spec.
-  - **Shape** (summary):
-
-    ```text
-    warning: CORE-D003 rests on CORE-A002 (low) with no wait and no reason
-    ```
-
-- **Option** `enforced`: Enforce it, with its reach and its weight set in the configuration: which kinds it covers, and whether a breach is refused or warned about.
-  - **Gains:** The one case that matters cannot be forgotten, and each spec tunes the churn: decisions only, or every kind, warned or refused.
-  - **Costs:** A configuration key and a default to choose; a spec that covers every kind gets many waits or reasons to write.
-  - **Shape** (summary):
-
-    ```toml
-    [review]
-    weak_below = "medium"
-    ```
-
-- **Option** `every-item`: Check it for every item that cites a ground below a set confidence; refused or warned by configuration.
-  - **Gains:** No case is missed, whatever the kind; one rule to state.
-  - **Costs:** Every requirement under a low need asks for a wait or a reason, though a surer need changes none of them.
-  - **Shape** (summary):
-
-    ```text
-    warning: MODEL-R001 rests on NEED-008 (low) with no wait and no reason
-    ```
-
-- **Option** `guide`: Say it in the guide only: an agent or author reads which items should wait on a rise, and spottor checks nothing.
-  - **Gains:** No check, no configuration, no churn; the author judges each case.
-  - **Costs:** The rule lives in memory: an item written on a weak ground, with no wait, stays as it is when the ground grows more sure.
-  - **Shape** (summary):
-
-    ```text
-    spottor guide review   # "a decision on weak grounds waits on their rise"
-    ```
-
-
-- **Chosen:** `enforced`. Because: An option rejected for lack of confidence can win once the grounds grow more sure. Its reach in the configuration came from the answer, which went past the options put to it.
-- **Rejected:** `decisions`. Because: The check is the same, but which kinds it reaches is set by each spec. This option was put first.
-- **Rejected:** `every-item`. Because: Its reach is fixed, where each spec has to be able to set which kinds it covers.
-- **Rejected:** `guide`. Because: The one case that matters is then forgotten.
-
 ### <a id="review-d007"></a>REVIEW-D007 Whether code can start before the spec is reviewed
 
 > Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `grounds`, `review`, `spec`, `spottor`
@@ -1276,7 +965,7 @@ A **review** of the spec here means a person reading it and accepting it as the 
 
 The problem: this project planned one review of the whole spec before any code (phase 2 of its plan). Code built to a spec that later changes is rework; a spec that waits for every part to be settled delays code that could already teach something. Requirements, needs and areas change as a project goes on: needs are found, areas come and go, requirements are added and deleted.
 
-It touches deferral (REVIEW-D001): areas not yet reviewed wait on something, and the guide, which says how far to settle a requirement before building it.
+It touches deferral (REVIEW-D023): areas not yet reviewed wait on something, and the guide, which says how far to settle a requirement before building it.
 
 **Detail.**
 
@@ -1301,7 +990,7 @@ whole gate: error: code anchored before the spec is reviewed
 
 Session 2, batch 5, question 3 (2026-11-25) asked, beside what can be deferred, whether code may start on an area before the whole spec is reviewed, since the plan's phase 2 was one review of the whole spec before any code. It was left unanswered, and asked again as batch 6, question 1, the same day. F40 had noted that code often starts before the spec is finished.
 
-- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred
+- **Refers to:** [REVIEW-D023](../areas/REVIEW.md#review-d023) How much of a spec can be deferred
 
 **Question.** Can code on an area start before the spec of the area is reviewed?
 
@@ -1343,7 +1032,7 @@ Session 2, batch 5, question 3 (2026-11-25) asked, beside what can be deferred, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `deferral`
@@ -1354,7 +1043,7 @@ Whether putting an item off and marking it as wanted later are one thing or two.
 
 **Overview.**
 
-**Later** is one of the states of the one lifecycle that every item goes through (MODEL-D003): the item is wanted, but not yet, as a need's horizon was in toulmin 0.6.0. A **deferral** records that an act on an item waits until a point, a date or an event (REVIEW-D001).
+**Later** is one of the states of the one lifecycle that every item goes through (MODEL-D003): the item is wanted, but not yet, as a need's horizon was in toulmin 0.6.0. A **deferral** records that an act on an item waits until a point, a date or an event (REVIEW-D024).
 
 The problem: different things wait. An answer to a question, a decision to be taken, a requirement to be built, a review that is due, the spec of a whole area. Some of these items are accepted and in force; some are not wanted yet at all.
 
@@ -1385,7 +1074,7 @@ After REVIEW-D001, D002 and D003 and MODEL-D003, session 2, batch 12 (2026-11-25
 
 Facts given with the batch: 0.6.0 gave every proposed item a date to come back four weeks after it was proposed, so every proposal was deferred by default; its needs carried a horizon.
 
-- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred; [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to; [REVIEW-D016](../areas/REVIEW.md#review-d016) What check reports about an act while it is deferred
+- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [REVIEW-D023](../areas/REVIEW.md#review-d023) How much of a spec can be deferred; [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to; [REVIEW-D016](../areas/REVIEW.md#review-d016) What check reports about an act while it is deferred
 
 **Question.** Are a deferral and the later state of the lifecycle one thing or two?
 
@@ -1427,7 +1116,7 @@ Facts given with the batch: 0.6.0 gave every proposed item a date to come back f
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `backstop`, `named event`, `spec`, `tool`
@@ -1438,7 +1127,7 @@ Which events a deferral or a review point can wait on. Some things that should b
 
 **Overview.**
 
-An **event** is something that brings back whatever waits on it (REVIEW-D002). A **backstop** is a date that is sure to fire, which ends every chain of events (REVIEW-D003).
+An **event** is something that brings back whatever waits on it (REVIEW-D002). A **backstop** is a date that is sure to fire, which ends every chain of events (REVIEW-D025, REVIEW-D026).
 
 What the spec itself shows: a date; an item reaching a state (accepted, answered, built, retired); a report being written; a grade reaching a level; an area being built (each requirement in force in it is built); a deferral coming back.
 
@@ -1475,7 +1164,7 @@ REVIEW-D002 left the list of events to the topic of grounds and staleness. Sessi
 
 toulmin 0.6.0 brought an assumption back at a date, when a named spike concluded, or when a named need came into force (F40).
 
-- **Refers to:** [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor
+- **Refers to:** [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor
 
 **Question.** Which events can a deferral or a review point wait on?
 
@@ -1696,7 +1385,7 @@ F18 (2026-11-23) found that toulmin 0.6.0 rewrote an item in place under the sam
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rest`, `review`, `revision`
@@ -1716,7 +1405,7 @@ So an author who checks an item may:
 - set the next review point of its own grade;
 - leave a note of what they found.
 
-It touches the number of commands (about twenty, CLI-D003), how a person's feedback on an item is recorded (REVIEW-D019), and NEED-018: a citation stays correct.
+It touches the number of commands (about twenty, CLI-D003), how a person's feedback on an item is recorded (REVIEW-D030), and NEED-018: a citation stays correct.
 
 **Detail.**
 
@@ -1743,7 +1432,7 @@ It touches the number of commands (about twenty, CLI-D003), how a person's feedb
 
 No session batch asked it. Draft SG-GRND-04 of the agent's draft spec of 2026-11-25 stated it as a proposal for nikessel to read, among those where silence lets a proposal stand. F18 (2026-11-23) names 0.6.0's `ack` as the only safeguard when an item is reworded in place. Session 2, batch 11, question 5 (2026-11-25) named `ack` and `review` as the records that claim a human looked, on another subject (what activity enforcement holds back).
 
-- **Refers to:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [CLI-D003](../areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [NEED-018](../needs.md#need-018) A citation stays correct
+- **Refers to:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [CLI-D003](../areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut; [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held; [NEED-018](../needs.md#need-018) A citation stays correct
 
 **Question.** How many commands does an author use to pin the citations of an item again and set the next review point of its grade?
 
@@ -1781,7 +1470,7 @@ No session batch asked it. Draft SG-GRND-04 of the agent's draft spec of 2026-11
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `confidence`, `kind`, `review`
@@ -1792,7 +1481,7 @@ Every grade comes back for review at a point (REVIEW-D005). This decides where t
 
 **Overview.**
 
-A **grade** says how sure the spec is of a claim about the world: an IPCC confidence from very low to very high, and at high or above a likelihood (MODEL-D011). Assumptions, reports, a need's link to a user group, and a decision an agent took for a human carry one.
+A **grade** says how sure the spec is of a claim about the world: an IPCC confidence from very low to very high, and at high or above a likelihood (MODEL-D030). Assumptions, reports, a need's link to a user group, and a decision an agent took for a human carry one.
 
 A **review point** is when the grade comes back: a date, a named event, or a state another item reaches, such as `MODEL-A001:high`.
 
@@ -1820,7 +1509,7 @@ F36 (2026-11-24, session 2 check-in): the author of a claim sets its review time
 
 Session 2, batch 7, question 7 (2026-11-25) asked whether every grade has a review point, with three options: every grade; only grades below high; only where the author sets one. nikessel's answer, "a backstop for everything", is REVIEW-D005. Where the point comes from when none is given was not asked; draft SG-GRND-05 of the agent's draft spec of 2026-11-25 stated it as a proposal for nikessel to read.
 
-- **Refers to:** [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review; [REVIEW-R015](../areas/REVIEW.md#review-r015) A default review point
+- **Refers to:** [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries; [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review; [REVIEW-R015](../areas/REVIEW.md#review-r015) A default review point
 
 **Question.** Where does the review point of a grade come from when its author gives none?
 
@@ -1877,7 +1566,7 @@ Session 2, batch 7, question 7 (2026-11-25) asked whether every grade has a revi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `defer`, `deferral`, `due`, `review`
@@ -1890,7 +1579,7 @@ A deferral puts one act off until a date or an event. This decides what it can b
 
 A **deferral** waits on one act (decide, build, review or refine) until a point brings it back (REVIEW-D008, REVIEW-D009). An **area** is a part of the spec with its own items, such as `MODEL` or `VIEW`. To **snooze** is to defer a review that is due.
 
-REVIEW-D001 says most items can be deferred, for as long as the author says. F40 adds a case it does not cover: "when one area is implemented, the design of another comes due".
+Most items can be deferred (REVIEW-D023), for as long as the author says (REVIEW-D024). F40 adds a case it does not cover: "when one area is implemented, the design of another comes due".
 
 It touches where a deferral is stored, what a deferral holds back while it waits (REVIEW-D016), what happens when it comes back (REVIEW-D015), and the events that name an area, such as `STORE:built`.
 
@@ -1915,7 +1604,7 @@ F40 (2026-11-25, session 2, batch 4): good tooling for deferring work; nothing d
 
 Session 2, batch 12, question 2 (2026-11-25) asked it, with three options: any item, each on its own; any item and an area as a whole; and also a due review, recorded as a snooze. nikessel answered questions 1 and 3 of that batch; this one went unanswered into the agent's draft spec as draft SG-GRND-08.
 
-- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred; [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D016](../areas/REVIEW.md#review-d016) What check reports about an act while it is deferred; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-R016](../areas/REVIEW.md#review-r016) A deferred area defers its items; [REVIEW-R017](../areas/REVIEW.md#review-r017) A snooze is recorded
+- **Refers to:** [REVIEW-D023](../areas/REVIEW.md#review-d023) How much of a spec can be deferred; [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D016](../areas/REVIEW.md#review-d016) What check reports about an act while it is deferred; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-R016](../areas/REVIEW.md#review-r016) A deferred area defers its items; [REVIEW-R017](../areas/REVIEW.md#review-r017) A snooze is recorded
 
 **Question.** Besides an item on its own, what else can a deferral be put on?
 
@@ -1974,7 +1663,7 @@ When the date or the event of a deferral arrives, its item has to come back to s
 
 **Overview.**
 
-A deferral **comes back** when its point is reached: a date passes, an event fires, or a backstop (an event that fires by itself at a date) ends the chain (REVIEW-D003).
+A deferral **comes back** when its point is reached: a date passes, an event fires, or a backstop (an event that fires by itself at a date) ends the chain (REVIEW-D025, REVIEW-D026).
 
 An item is **due** when it is brought back for review. `check` lists each due item as a diagnostic and counts it in its last line (REVIEW-R012).
 
@@ -2004,7 +1693,7 @@ Session 2, batch 12, question 4 (2026-11-25) asked it, with three options: the i
 
 Built on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then only a review or a new deferral ended a deferral that came back; now doing the act ends it too (REVIEW-R024). The setting the batch kept is `[review] escalate_after`, off by default (REVIEW-R025), built in part: a deferral back by an event whose date the spec does not keep never turns, and that build is deferred to 2027-01-25.
 
-- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check; [REVIEW-R007](../areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R012](../areas/REVIEW.md#review-r012) Due items in the tally
+- **Refers to:** [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check; [REVIEW-R007](../areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R012](../areas/REVIEW.md#review-r012) Due items in the tally
 
 **Question.** What happens to an item when a deferral of one of its acts comes back?
 
@@ -2226,7 +1915,7 @@ F47 (2026-11-25, with batch 10): every kind of choice carries a mode, and attrib
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `due`
@@ -2241,7 +1930,7 @@ An item is **due** when it is brought back for review. The **gate** is the check
 
 Each diagnostic has a level, `allow`, `warn` or `deny`, which `[lints]` in the configuration sets by code, name or group (CLI-D006, F42). A check exits with 1 when something is at `deny` (CLI-D008).
 
-F43 asks that defaults lean to the strict side, since an agent absorbs much of the churn. F44 asks that an author working in one area not be pulled away by due items in others; which areas count is REVIEW-Q001, deferred to 2027-01-25.
+F43 asks that defaults lean to the strict side, since an agent absorbs much of the churn. F44 asks that an author working in one area not be pulled away by due items in others; when an author hears of them, what they block and which areas count are REVIEW-Q007 to REVIEW-Q009, deferred to 2027-01-25.
 
 It touches REVIEW-R012 (due items in the tally), `check --due`, and `check --deny-warnings`.
 
@@ -2266,7 +1955,7 @@ F42 (2026-11-25, batch 7): one configuration for how strict each check is, like 
 
 Session 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any due item anywhere blocks the gate, as 0.6.0; only due items in the areas a change touches; nothing, due only informs; or the second, with anything overdue past a grace period blocking everywhere. nikessel put the whole batch off to 2027-01-25, with no research, until it is a real problem (REVIEW-Q001). Draft SG-GRND-13 of the agent's draft spec stated a level for due items, apart from the focus, as a proposal for nikessel to read.
 
-- **Refers to:** [REVIEW-Q001](../areas/REVIEW.md#review-q001) Due items from other areas; [CLI-D006](../areas/CLI.md#cli-d006) How the level of each diagnostic is set; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [REVIEW-R012](../areas/REVIEW.md#review-r012) Due items in the tally
+- **Refers to:** [REVIEW-Q007](../areas/REVIEW.md#review-q007) When an author hears of a due item in another area; [REVIEW-Q008](../areas/REVIEW.md#review-q008) What a due item in another area blocks; [CLI-D006](../areas/CLI.md#cli-d006) How the level of each diagnostic is set; [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says; [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [REVIEW-R012](../areas/REVIEW.md#review-r012) Due items in the tally
 
 **Question.** How does a due item weigh on a check and on the gate?
 
@@ -2321,103 +2010,13 @@ Session 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any du
 
 </details>
 
-### <a id="review-d019"></a>REVIEW-D019 How a person's review of an item is held
-
-> An item is taken without a human until a person reviews it, and the person, date, outcome and note of the review join its context.
-
-- **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Terms:** `context`, `review`
-
-**Summary.**
-
-An item the agent took without a human stays that way until a person reviews it. This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.
-
-**Overview.**
-
-When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). The choices it is least sure of can then be found and reviewed first.
-
-Every item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D023). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).
-
-A person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.
-
-It touches when a human last saw an item (REVIEW-D021), what a decision shows first (VIEW-D007), and NEED-003: whether the agent's confidence matched what the human found.
-
-**Detail.**
-
-**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.
-- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.
-- Clear: `on_behalf` is removed, and the item reads as if a human had taken it.
-- Status: the item moves to a state such as `reviewed`, beside `active`.
-- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.
-
-**Hard cases.**
-- A review that agrees and changes nothing.
-- The agent changes the item again after the review (REVIEW-D020).
-- Requirements and needs carry no `on_behalf`, yet a person can review them too.
-- A decision reviewed, then superseded: where does the review go?
-
-**Record.**
-
-On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and wrote: "If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision". Decision-context batch 1 followed the same day. Its question 1 asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. Its question 4 asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back.
-
-Rounds 1 to 3 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`, 2026-11-26) followed. Part 3 of that draft set out three ways to hold the review.
-
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
-
-**Question.** How is a person's review of an item held in the item?
-
-- **Option** `clear`: When a person reviews the item, `on_behalf` is removed, so the item reads as decided with a human.
-  - **Gains:** Nothing to add to the format; an item either carries `on_behalf` or not, and every reader sees at once which.
-  - **Costs:** How sure the agent was is lost, along with what the person said, so no one can later compare confidence with outcome.
-  - **Shape** (summary):
-
-    ```text
-    "on_behalf": {...}   ->   removed at the review
-    ```
-
-- **Option** `entry`: A review entry in the context: the person, the date, the outcome and a note; `on_behalf` stays as it was.
-  - **Gains:** The agent's confidence and the person's verdict sit side by side, so they can be compared later; the lifecycle is untouched.
-  - **Costs:** An item keeps saying the agent took it, even after a person agreed; a reader has to look at the entries to learn it was reviewed.
-  - **Shape** (summary):
-
-    ```json
-    "context": {"reviews": [{"date": "2026-11-26", "by": "nikessel", "outcome": "changed", "note": "..."}]}
-    ```
-
-- **Option** `owner`: The item's author becomes the person who reviewed it, and the agent's version stays in the history of writes.
-  - **Gains:** The item says plainly who answers for it; the history still shows the agent wrote it first.
-  - **Costs:** The latest write no longer says who wrote the text and at which mode, so a study of what the agent decided must dig through history; what the person said has no place.
-  - **Shape** (summary):
-
-    ```json
-    {"date": "2026-11-26", "act": "reviewed", "author": {"person": {"name": "nikessel"}}}   // becomes the owner
-    ```
-
-- **Option** `status`: A new state in the lifecycle, such as `reviewed`, which the item enters when a person reviews it.
-  - **Gains:** Every list and view that filters by state can show what is reviewed; one field answers the question.
-  - **Costs:** Review is about who saw the item, not where it stands, so the state mixes two things; every kind and check has to handle one more state.
-  - **Shape** (summary):
-
-    ```json
-    "status": {"reviewed": {"since": "2026-11-26", "by": "nikessel"}}
-    ```
-
-
-- **Chosen:** `entry`. Because: Keeping the record lets the confidence of the agent be compared later with what the person found.
-- **Rejected:** `clear`. Because: How sure the agent was would be lost.
-- **Rejected:** `owner`. Because: The writes would then no longer say who wrote each version and at which mode, and what the person said would have no place.
-- **Rejected:** `status`. Because: A review says who saw the item, not where it stands, so one lifecycle stays.
-
 ### <a id="review-d020"></a>REVIEW-D020 Who records the review a person gives
 
 > The agent records a review for a person who gives feedback on an item. A later change by the agent stays unreviewed until that person agrees.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `review`
 
@@ -2427,13 +2026,13 @@ A person gives feedback on an item in a viewer or in a conversation, and rarely 
 
 **Overview.**
 
-A person's review is held as an entry in the item's context: who, when, `agreed` or `changed`, and a note (REVIEW-D019).
+A person's review is held as an entry in the item's context: who, when, `agreed` or `changed`, and a note (REVIEW-D030).
 
 Every write by an agent names the human it acts for (AUTO-D018). An agent working for nikessel can only speak for nikessel.
 
 Who records the review decides how many reviews are recorded at all, and whether a recorded review can be trusted.
 
-It touches when a human last saw an item (REVIEW-D021), REVIEW-R019, the guide on context (GUIDE-D006), and the viewer, which only reads the spec.
+It touches when a human last saw an item (REVIEW-D031), REVIEW-R019, the guide on context (GUIDE-D006), and the viewer, which only reads the spec.
 
 **Detail.**
 
@@ -2456,7 +2055,7 @@ spottor review REVIEW-D014 --outcome changed --note "drop the snooze"
 
 It came from the design of context on 2026-11-26 (`docs/drafts/context-writing.md`, branch `spec/foundation`). Decision-context batch 1, the same day, ruled that the viewer keeps no state of its own, for the time being. Round 2 of that design spoke of feedback given "in the viewer or in conversation". Part 3 of the draft set out three options for who records a review.
 
-- **Refers to:** [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [REVIEW-R019](../areas/REVIEW.md#review-r019) A review only for the person acted for
+- **Refers to:** [REVIEW-D029](../areas/REVIEW.md#review-d029) When an item counts as taken without a human; [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [REVIEW-R019](../areas/REVIEW.md#review-r019) A review only for the person acted for
 
 **Question.** Who records the review that a person gives on an item?
 
@@ -2492,103 +2091,13 @@ It came from the design of context on 2026-11-26 (`docs/drafts/context-writing.m
 - **Rejected:** `person`. Because: Most feedback would go unrecorded, since the person rarely runs spottor.
 - **Rejected:** `viewer`. Because: Opening is not reviewing, and the viewer keeps no state.
 
-### <a id="review-d021"></a>REVIEW-D021 When a human last saw an item
-
-> A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.
-
-- **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** cheap
-- **Terms:** `review`
-
-**Summary.**
-
-The viewer and the agent choose how much of an item's context to show by how long ago a human last saw it, and a decision no human has seen is shown blind (VIEW-D007). This decides what counts as a human having seen it, so the date is honest and every reader gets the same answer.
-
-**Overview.**
-
-Every write records its **mode** (how much the agent decided, as a rung from `facts_only` to `autonomous`) and its author: a person, or an agent and the human it acts for (AUTO-D017, AUTO-D018). A person's feedback is a review entry in the context (REVIEW-D019).
-
-The viewer shows `summary` for an item seen within 7 days, `overview` within 30, `detail` within 90, and everything after that or if never; the guide tells the agent the same (VIEW-D008). Never counts as the longest time ago.
-
-It touches REVIEW-R020 and R021, what a decision shows first (VIEW-D007), and writes of context at `autonomous` (AUTO-D016).
-
-**Detail.**
-
-**Scenarios.** Which of these mean a human saw the item?
-- The agent created it at `autonomous`, working alone overnight.
-- The agent amended it at the rung `recommend`, agent first: it proposed, and nikessel agreed.
-- The agent wrote nikessel's ruling at the rung `options`, human first.
-- nikessel opened its page in the viewer yesterday and said nothing.
-- nikessel reviewed it a year ago, and nobody has touched it since.
-
-**Hard cases.**
-- The agent changes the item alone after a human saw it. Round 3, question 4 asked separately how that counts.
-- One message agrees with twenty items at once.
-- A read in the viewer cannot be told apart from the agent's read of the same file.
-
-**Shape** of what a reader sees:
-
-```text
-MODEL-D023 Every item carries its context
-  decision, active since 2026-11-26
-  last seen by a human 2026-11-26
-
-AUTO-D017 What carries a mode
-  decision, active since 2026-11-26
-  never seen by a human
-```
-
-**Record.**
-
-Round 1 of the design of context (2026-11-26, `docs/drafts/context-writing.md`): nikessel asked that the viewer pick its default depth "from one metric: the time since a human last looked at the item", with never as the longest possible time. Decision-context batch 1 had ruled the same day that the viewer keeps no state of its own for the time being, and asked what counts as decided without a human (REVIEW-D019 holds that answer).
-
-Session 2, batch 11, follow-up 2 (2026-11-25) put off whether opening a view counts as the human's activity until the views topic, and at the latest 2027-01-25. Part 3 of the draft set out three options.
-
-- **Refers to:** [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held; [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [REVIEW-R020](../areas/REVIEW.md#review-r020) When a human last saw it; [REVIEW-R021](../areas/REVIEW.md#review-r021) Changed since a human saw it
-
-**Question.** What counts as a human having seen an item, and so gives the date a human last saw it?
-
-- **Option** `opened`: The recorded events, and the viewer also records each time a person opens an item.
-  - **Gains:** A human's quiet reading counts, so items read but not commented on are shown at a shallower depth.
-  - **Costs:** The viewer has to keep state or write to the spec; opening a page is not reading it; a read cannot be told from the agent's.
-  - **Shape** (summary):
-
-    ```text
-    .git/spottor/seen.json: {"REVIEW-D014": "2026-11-26"}   # written by the viewer
-    ```
-
-- **Option** `recorded`: Recorded events only: a write by a person, a write by an agent at a rung below `autonomous`, and a review entry by a person; with none, never.
-  - **Gains:** The answer comes from the spec alone, so `show`, the views and the viewer agree, and git keeps it.
-  - **Costs:** Reading without a word leaves no trace, so an item a human read closely can still show as never seen.
-  - **Shape** (summary):
-
-    ```text
-    last = max(write by a person, write by an agent below autonomous, review entry by a person)
-    ```
-
-- **Option** `rung`: No date: only whether a human ever took part, from the rungs of the writes.
-  - **Gains:** One yes or no per item, simple to compute and to show; nothing depends on the date.
-  - **Costs:** An item seen a year ago shows like one seen yesterday, so the depth of what is shown cannot follow time.
-  - **Shape** (summary):
-
-    ```text
-    human_took_part = any(write by a person or below autonomous)
-    ```
-
-
-- **Chosen:** `recorded`. Because: Each one is in the spec, so every reader gets the same answer without state in a viewer. The agent put this option first.
-- **Rejected:** `opened`. Because: It needs state in the viewer, and opening is not reading.
-- **Rejected:** `rung`. Because: An item seen a year ago would show like one seen today.
-
 ### <a id="review-d022"></a>REVIEW-D022 What brings a context back for another look
 
 > A context records the revision, the anchored code and the references it explains, and is due when one of them changes.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `revision`
 
@@ -2598,7 +2107,7 @@ A context explains an item at one moment. When the item, its code or what it ref
 
 **Overview.**
 
-An item's **context** is kept outside its meaning: writing it changes no **revision** (the hash over the parts that hold its meaning), and the item's revision does not track its context (MODEL-D023).
+An item's **context** is kept outside its meaning: writing it changes no **revision** (the hash over the parts that hold its meaning), and the item's revision does not track its context (MODEL-D036).
 
 A context can go stale three ways:
 - the item is reworded or amended;
@@ -2630,7 +2139,7 @@ warning[R005]: the context of REVIEW-R017 is due for another look: the item was 
 
 Decision-context batch 1, question 4 (2026-11-26): nikessel answered that context no longer relevant, "after a decision is revised and the code with it", is removed, with git keeping the history, and that "Context must not grow without bound". Principle 8 of the design of context (`docs/drafts/context-writing.md`) asks that a context be kept current. Part 3 of the draft set out three options for finding one that is not.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [MODEL-D028](../areas/MODEL.md#model-d028) How a context points into a report; [REVIEW-R022](../areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](../areas/REVIEW.md#review-r023) What a context explains
+- **Refers to:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [MODEL-D028](../areas/MODEL.md#model-d028) How a context points into a report; [REVIEW-R022](../areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](../areas/REVIEW.md#review-r023) What a context explains
 
 **Question.** How does spottor find a context that may no longer hold?
 
@@ -2673,106 +2182,668 @@ Decision-context batch 1, question 4 (2026-11-26): nikessel answered that contex
 - **Rejected:** `age`. Because: It brings back contexts that still hold, and misses a change made the day after.
 - **Rejected:** `guide`. Because: Nothing finds a context that was missed.
 
-## Questions
+### <a id="review-d023"></a>REVIEW-D023 How much of a spec can be deferred
 
-### <a id="review-q001"></a>REVIEW-Q001 Due items from other areas
+> Most items can be deferred, and each deferral is recorded.
 
-> Should spottor keep the due items of other areas from pulling an author out of the area they work on?
-
-- **Status:** proposed since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `defer`, `deferral`
 
 **Summary.**
 
-Whether an author working in one area should be shown, and held up by, items due for review in other areas. Events fire for areas the author is not working on, and switching to them costs focus; saving them for later risks forgetting them.
+How much of the work in a spec an author can put off. Not everything can be done at once: a design waits on another area being built, a decision waits on a report. This decides whether most work can wait, or only some kinds of item.
 
 **Overview.**
 
-An item is **due** when something brings it back for review: an item it cites changed, a grade fell, a review point or a deferral came (REVIEW-D004, REVIEW-D005). A **gate** is a check that has to pass before a change is pushed.
+A **deferral** records that one act on an item (deciding it, building it, reviewing it, refining it) waits.
 
-What spottor does today:
-- every `check` lists every due item in the spec, in every area, as a warning (REVIEW-D018); the levels configuration decides whether a gate fails on them;
-- `check --base REV` reports only what is new against a commit, so an item already due there is not shown.
+The problem (F40): work of every kind waits, from part of the item model to a design decision, and code often starts before the spec is finished. toulmin 0.6.0 let only an assumption wait, on a date, a spike or a need coming into force. Ideas and planned work were forgotten.
 
-The problem (F44): working in one area, the author sees items come due in unrelated ones, and "save them for later" leaves open how much later. It holds three parts: when the author hears of such an item, what it blocks, and how spottor knows which areas are in focus.
+How long a deferral waits, and what brings it back, is a question of its own (REVIEW-D024). The exact acts and targets a deferral can name are REVIEW-D014's.
 
-**Suggested:** as-is. Due items are warnings by default, `--base` already hides what was due before the change, and an author can defer or snooze an item; build more once the churn shows.
-
-**Why you:** it turns on your working habits and the churn you accept, and you deferred it yourself until it is a real problem.
+It touches a deferral beside the "later" state (REVIEW-D008) and whether code can start before the spec is reviewed (REVIEW-D007).
 
 **Detail.**
 
 **Scenarios.**
-- An author works on the views. An assumption in the item model reaches its review point. Every `check` of the views now shows it.
-- A report is rewritten, and twelve requirements in four areas come due in one run.
-- Nobody works on the language area for two months; its due items pile up.
+- The design of the views waits until the store is built.
+- A decision waits for a spike's report.
+- A due review is put off a week, since the author is in the middle of another area.
+- An assumption about a second user waits until one turns up.
 
 **Hard cases.**
-- A change that spans several areas, or starts a new one with no items yet.
-- A due item in an area the change depends on: it may matter to the work at hand.
-- An agent working alone: holding back too much stops it on the human; showing too much pulls it off its task.
+- Deferring used to silence `check`: every warning put off, none settled.
+- An area that waits as a whole: one wait per item means dozens of the same wait.
+- An accepted requirement whose build is put off: a proposal is not the only thing that waits.
+
+**Comparable tools.** Issue trackers have a "snooze" or a due date on a ticket, with no tie to what the ticket waits for.
+
+**Record.**
+
+nikessel raised deferral in session 2, batch 4, question 2 (2026-11-25). Asked when a need's confidence comes back for review, nikessel widened it to waiting in general (F40): "Nothing deferred may be forgotten."
+
+Batch 5, question 3 (2026-11-25) asked which items can wait, with three options: any proposed item; any item and whole areas; only questions and spikes. It was left unanswered, and asked again unchanged as batch 6, question 1, the same day. The answer went past the three options: most things can wait.
+
+It was first ruled together with how long a deferral waits, as REVIEW-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred (retired); [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed; [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to; [REVIEW-D024](../areas/REVIEW.md#review-d024) How long a deferral waits
+
+**Question.** Which parts of a spec can an author put off?
+
+- **Option** `any-item`: Any proposed item of any kind can be deferred. A part of the design waits by deferring the question or decision that holds it.
+  - **Gains:** One rule for every kind, and the wait sits on the item it concerns, so a reader sees it where the work is.
+  - **Costs:** Only proposals wait: an accepted requirement whose build is put off has no form, and an area that waits as a whole waits item by item.
+- **Option** `few`: Only questions and spikes can be deferred; any other item that waits does so by citing an open question or a spike.
+  - **Gains:** One way to wait, easy to check and to show: every wait is a question with its options, so nothing waits without a stated choice behind it.
+  - **Costs:** An author writes a question for every wait, even to put off a build or a review. A part of the model or a whole area has no direct way to wait.
+- **Option** `items-and-areas`: As any-item, and whole areas: a deferred area defers what is in it, and its requirements are not expected to be built.
+  - **Gains:** Covers the common case of one area's design waiting on another area being built, in one record instead of one per item.
+  - **Costs:** A fixed list of what can wait: an accepted item, a single act of an item, or a due review still has no form.
+- **Option** `most`: Most things can be deferred: an item of any kind in any state, an act of it, an area, a due review.
+  - **Gains:** Any kind of work can wait with no workaround, and the wait sits where the work is.
+  - **Costs:** More waits to hold, check and show; deferring can be used to quiet warnings; which acts and targets exactly is left to settle apart.
+
+- **Chosen:** `most`. Because: Not all work can be done at once, and work of every kind waits.
+- **Rejected:** `any-item`. Because: It stops at proposals and at single items, while accepted items and whole areas wait too.
+- **Rejected:** `few`. Because: The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.
+- **Rejected:** `items-and-areas`. Because: It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014.
+
+### <a id="review-d024"></a>REVIEW-D024 How long a deferral waits
+
+> A deferral waits for as long as the author says, and comes back at a date or on an event.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `author`, `deferral`, `event`
+
+**Summary.**
+
+How long work that was put off may wait, and what brings it back. Putting work off must not mean losing it, and a fixed time does not fit work that waits on something else happening.
+
+**Overview.**
+
+A **deferral** records that one act on an item waits (REVIEW-D023). Its **point** is what brings it back: a date, or an **event**, something that happens in the spec, such as a report being written. When the point comes, the item is **due**: brought back for review and listed by `check` until someone acts.
+
+toulmin 0.6.0 gave every proposal the same date four weeks on, whatever it waited for.
+
+It touches the events a wait can name (REVIEW-D002, REVIEW-D009), what ends a chain of them (REVIEW-D025), and what happens when a deferral comes back (REVIEW-D015).
+
+**Detail.**
+
+**What a deferral holds**, in the item's file:
+
+```json
+"deferrals": [{"act": "build",
+               "until": {"event": {"report_written": {"report": "EV-007"}}},
+               "reason": "The parser waits on the spike's numbers."}]
+```
+
+**Hard cases.**
+- A wait on an event that never comes: a report nobody is bound to write.
+- A wait on another wait, which waits on the first: nothing ever comes back.
+- A fixed four weeks: a design that waits on a whole area being built comes back again and again before it can be settled.
+
+**Comparable tools.** GitHub Actions jobs wait on other jobs by name (`needs:`), within one run only.
+
+**Record.**
+
+F40 (nikessel, 2026-11-25, session 2, batch 4) asked that a deferral say for how long at the least, ideally tied to an event, a time being the last resort: "Nothing deferred may be forgotten." Batch 5, question 4 then asked what a deferral holds (REVIEW-D025).
+
+It was first ruled together with which parts of a spec can wait, as REVIEW-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D001](../areas/REVIEW.md#review-d001) How much of a spec can be deferred (retired); [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-D023](../areas/REVIEW.md#review-d023) How much of a spec can be deferred; [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits
+
+**Question.** How long can a deferral wait, and what brings it back?
+
+- **Option** `fixed`: Every deferral comes back after the same time, set in the configuration, as 0.6.0 brought every proposal back four weeks on.
+  - **Gains:** Nothing to choose per wait, and nothing can wait for good.
+  - **Costs:** The time fits no wait: work that waits on an event comes back before it can be done, or long after.
+- **Option** `point`: As long as the author says: every deferral holds the point that brings it back, a date or an event.
+  - **Gains:** Each wait fits what it waits for, and nothing that waits is lost, since each one names what brings it back.
+  - **Costs:** A point to choose for every wait, and an event that never comes has to be caught some other way.
+  - **Shape** (summary):
+
+    ```text
+    spottor defer VIEW-D003 --act decide --until EV-007:written --reason "..."
+    ```
+
+
+- **Chosen:** `point`. Because: Nothing that is deferred may be forgotten, and what a wait is for decides how long it waits.
+- **Rejected:** `fixed`. Because: The time would fit no wait, and work that waits on something else would come back before it could be done.
+
+### <a id="review-d025"></a>REVIEW-D025 Where the bound of a wait sits
+
+> Events can form a chain with no cycle, and every chain ends in a backstop.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `backstop`, `event`
+
+**Summary.**
+
+What stops a deferral that waits on an event from waiting for good when the event never comes. An event can fail to happen: a report nobody writes, an area never built. The question is where in a wait the part that is sure to bring it back sits.
+
+**Overview.**
+
+An **event** is something that happens in the spec and brings back what waits on it (REVIEW-D002). A wait can name an event that is itself a wait: a decision waits on a report, and the report's writing waits on a spike. That is a **chain** of events.
+
+A **backstop** is what is sure to fire. The question is where it sits: on each deferral, at the end of each chain, or nowhere, trusting the event. What counts as a backstop is a question of its own (REVIEW-D026).
+
+It touches what a deferral holds (REVIEW-D017), the check that reports a chain with no backstop (REVIEW-R005), and whether deciding not to do the planned work also fires the event.
+
+**Detail.**
+
+**Scenarios.**
+- A decision waits on a report. The report's own deferral waits on a spike. The spike has an end date. One date bounds all three.
+- Five deferrals wait on one report. The report is never written. Each deferral had to come back somewhere.
+- The planned report is dropped. Whatever waited on it has to be told.
+
+**Hard cases.**
+- A cycle: X waits on Y, Y waits on X.
+- An event on an item that is retired, or that stays proposed for good, so the event can never happen.
+- A date on each deferral that is guessed, and moved again and again.
 
 **The shapes:**
 
 ```text
-as-is:       warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came   (one line per item)
-focus:       VIEW: 2 due (shown in full)      MODEL: 3 due      LANG: 1 due
-session:     spottor check --due              # run on a schedule, say weekly
-next-touch:  LANG-R004 due since 2026-11-01, overdue past 30 days: shown everywhere
+chain:     VIEW-D003 --until EV-007:written
+           EV-007    --until MODEL-S010:finished
+           MODEL-S010 ends 2027-02-01              # the backstop bounds all three
+date each: VIEW-D003 --until EV-007:written --or 2027-02-01
+```
+
+**Comparable tools.** Make and GitHub Actions refuse a cycle among targets or jobs.
+
+**Record.**
+
+F40 (2026-11-25, session 2, batch 4) asked that a deferral say for how long at the least, ideally tied to an event, a time being the last resort.
+
+Batch 5, question 4 (2026-11-25) asked what a deferral holds: an event or a time, at least one; always a time, and an event where one exists; or an event, or a time where none exists, with `check` refusing an event that can no longer happen. The second was put first. The answer chose a chain with a backstop at its end, which went past the options put to it.
+
+It was first ruled together with what ends a chain, as REVIEW-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good (retired); [REVIEW-D017](../areas/REVIEW.md#review-d017) What a deferral records; [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop
+
+**Question.** What keeps a wait on an event from waiting for good when the event never comes?
+
+- **Option** `backstop`: Events can chain, with no cycle, and every chain ends in a backstop.
+  - **Gains:** One backstop bounds every wait in the chain; a wait can name only its event; deciding not to do the planned work fires the event too.
+  - **Costs:** A chain is checked as a whole; a forgotten event still waits until the backstop, which can be months away.
+- **Option** `date-each`: Every deferral holds a date, and an event where one exists; whichever comes first brings it back.
+  - **Gains:** Each wait is bounded on its own and can be read alone; no chain to follow, no check across items.
+  - **Costs:** A date on every wait, often a guess; five waits on one report need five dates, each moved by hand when the report slips.
+- **Option** `dead-event`: A deferral holds an event, or a date where no event exists, and `check` refuses an event that can no longer happen.
+  - **Gains:** No guessed dates where an event exists; an event on a retired item is caught as soon as it can no longer come.
+  - **Costs:** It catches a retired target but not one that stays proposed for good, which is the common way an event fails to come.
+- **Option** `event-alone`: A deferral holds an event or a date, at least one, and an event alone is trusted to come.
+  - **Gains:** The simplest form: the author names what the wait is for, and nothing more is asked or checked.
+  - **Costs:** An event can fail to come, a report never written or an area never built, and what waits on it then waits for good.
+
+- **Chosen:** `backstop`. Because: A deferral that waits on a report that nobody has to write then still comes back.
+- **Rejected:** `date-each`. Because: One backstop at the end of a chain serves every deferral that waits on it. This option was put first.
+- **Rejected:** `dead-event`. Because: It finds a retired target, not one that stays proposed for good.
+- **Rejected:** `event-alone`. Because: An event that never comes leaves its waits forgotten, which deferral exists to stop.
+
+### <a id="review-d026"></a>REVIEW-D026 What counts as a backstop at the end of a chain
+
+> A backstop fires by itself at a date: a fixed date, or a review on a schedule.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `backstop`, `review`
+
+**Summary.**
+
+Every chain of waits ends in a **backstop**, which is sure to bring it back (REVIEW-D025). This decides what may serve as one: only a deadline, also a review on a schedule, a point in the project such as a release, or a list of open work that stays in sight.
+
+**Overview.**
+
+A **chain** of events is a wait on an event that is itself a wait. Its backstop is the one part that does not depend on someone doing the planned work.
+
+A date fires by itself. A point in the project, such as a release, fires when the project gets there, which may be never. A list shown on every run fires nothing; it relies on someone reading it.
+
+It touches what a review point holds (REVIEW-D005), the event fired when a backstop's date passes (REVIEW-R010), and the check on a chain with no backstop (REVIEW-R005), whose level the configuration sets.
+
+**Detail.**
+
+**Shapes.**
+
+```text
+deadline:  MODEL-S010 ends 2027-02-01
+schedule:  MODEL-A003 review every 90 days
+release:   VIEW-D003 --until release:1.0
+open list: check prints "open work: EV-007 (3 waits)" on every run
+```
+
+**Hard cases.**
+- A release that slips for a year: everything behind it waits a year.
+- A review on a schedule that nobody holds: the date still passes, and the item is due.
+- A list read past on every run, which is the forgetting deferral exists to stop.
+
+**Record.**
+
+Batch 6, question 4 (2026-11-25) asked what ends a chain: only a deadline; a deadline or a fixed point in the project, such as a release; or a deadline or a list of open work that every `check` shows. It also asked whether a chain with no backstop is refused or warned about; the answer put that level in the configuration (REVIEW-R005). The answer took a deadline or a review on a schedule.
+
+It was first ruled together with where the bound of a wait sits, as REVIEW-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good (retired); [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R010](../areas/REVIEW.md#review-r010) A backstop fires at its date
+
+**Question.** What can end a chain of events as its backstop?
+
+- **Option** `date`: A date that fires by itself: a deadline, or a review on a schedule.
+  - **Gains:** Every chain is sure to come back, and a review that recurs serves as a backstop with no date to move by hand.
+  - **Costs:** A date to set where none is known, and a backstop months away still lets a forgotten event wait that long.
+- **Option** `deadline`: Only a deadline, a fixed date written on the chain.
+  - **Gains:** One form to check and show, and always sure to fire.
+  - **Costs:** An item reviewed on a schedule needs a deadline written beside it, and moved by hand at each review.
+- **Option** `open-list`: A deadline, or a list of open work that every `check` shows until it is done.
+  - **Gains:** No date to guess where none is known; the open work stays in sight on every run.
+  - **Costs:** A list shown on every run is soon read past, and nothing in it is sure to bring a wait back.
+- **Option** `release`: A deadline, or a fixed point in the project, such as a release.
+  - **Gains:** A wait can follow the project's own milestones, with no date to guess.
+  - **Costs:** A release can slip for good, so what waits on it can wait for good too.
+
+- **Chosen:** `date`. Because: A date fires by itself, and a review on a schedule is one too.
+- **Rejected:** `deadline`. Because: A review on a schedule is as sure to fire as a fixed date, and would need one written beside it.
+- **Rejected:** `open-list`. Because: A list that every check shows is still ignored, which is the forgetting that deferral exists to stop.
+- **Rejected:** `release`. Because: A release can be put off for good, and what waits on it with it.
+
+### <a id="review-d027"></a>REVIEW-D027 Whether spottor checks items that rest on weak grounds
+
+> An item on weak grounds waits for them to grow more sure or records why not, and check reports it otherwise.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `grounds`
+
+**Summary.**
+
+Whether spottor makes an item that rests on weak grounds either wait for them to grow more sure, or record why it goes ahead. A choice made for lack of confidence can flip when the grounds improve, and nothing brings it back by itself.
+
+**Overview.**
+
+An item's **grounds** are the assumptions and reports it rests on. A ground is **weak** when its grade, how sure the spec is of it, is low. A fall in a ground's grade brings the items that cite it back (REVIEW-D004); a rise does not.
+
+The problem: a decision that rejected an option for lack of confidence may choose differently once the ground is more sure. It can wait on the event "the grade of X reaches high", but only if someone remembers to write that wait.
+
+The wait's backstop is the ground's own review point (REVIEW-D005). The way of setting how strict a check is follows F42: one scheme for every such check. Which kinds the check covers is a question of its own (REVIEW-D028).
+
+**Detail.**
+
+**Scenario.** A decision chose SQLite over Postgres, resting on an assumption at low confidence that one machine holds the load. Should the assumption rise to high, the choice may flip.
+
+**Hard cases.**
+- Every item of a young spec rests on low grounds: a check asks for dozens of waits or reasons.
+- A reason that explains a weak ground away, with no record of who wrote it.
+
+**The two ways out**, for an item resting on assumption CORE-A002 at low:
+
+```text
+wait:    spottor defer CORE-D003 --act review --until CORE-A002:high --reason "..."
+reason:  review.weak_grounds = {"CORE-A002": "SQLite ships at once; a move costs a week."}
+```
+
+**Comparable tools.** rustc and clippy set allow, warn or deny per lint; an allowed lint can carry a reason written beside it.
+
+**Record.**
+
+In session 2, batch 7 (2026-11-25), after the question of what counts as a fall, nikessel asked how an item that waits on a grade rising is kept from being forgotten: the event must be defined, guidance must say which kinds should wait on it, and something down the chain must end in a time. Question 6 of that batch then asked whether spottor checks it, with three options; F42 and F43 were raised in the answer.
+
+It was first ruled together with which kinds the check covers, as REVIEW-D006, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why (retired); [REVIEW-D028](../areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
+
+**Question.** Does spottor make an item on weak grounds wait for them to grow more sure, or record why it does not wait?
+
+- **Option** `enforced`: A check: an item on a weak ground waits on its rise or records why not, and a breach is refused or warned about as the configuration sets.
+  - **Gains:** The one case that matters cannot be forgotten, and each spec sets how hard the check bites.
+  - **Costs:** A wait or a reason to write for each item it reaches, and a level to choose.
+- **Option** `guide`: Say it in the guide only: an agent or author reads which items should wait on a rise, and spottor checks nothing.
+  - **Gains:** No check, no configuration, no churn; the author judges each case.
+  - **Costs:** The rule lives in memory: an item written on a weak ground, with no wait, stays as it is when the ground grows more sure.
+
+- **Chosen:** `enforced`. Because: An option rejected for lack of confidence can win once the grounds grow more sure.
+- **Rejected:** `guide`. Because: The one case that matters is then forgotten.
+
+### <a id="review-d028"></a>REVIEW-D028 Which kinds the weak-grounds check covers
+
+> The configuration sets which kinds the weak-grounds check covers.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Terms:** `grounds`, `kind`
+
+**Summary.**
+
+An item on weak grounds waits for them to grow more sure or says why not (REVIEW-D027). This decides which kinds of item that check reaches: decisions only, every kind that rests on grounds, or whatever each spec sets.
+
+**Overview.**
+
+Requirements (through `cites`) and decisions (through `grounds`) are the kinds that rest on assumptions and reports.
+
+The case for decisions only: a decision that rejected an option for lack of confidence can flip when its grounds grow more sure; a requirement under a weak ground does not change. The case for both: F43 leans the defaults strict, since an agent absorbs much of the churn. One scheme for all such settings is F42's.
+
+Which kinds a spec covers by default is asked apart (REVIEW-Q004).
+
+**Detail.**
+
+**Scenario.** A requirement serves a need of low confidence. Should the need grow more sure, the requirement stays as it is. A check that covers requirements asks for a wait or a reason on it anyway.
+
+**Shape.**
+
+```toml
+[review]
+weak_below = "medium"
+weak_kinds = ["decision"]        # or ["decision", "requirement"]
+```
+
+**Hard cases.**
+- Every requirement of a young spec rests on low grounds: covering them asks for dozens of waits or reasons.
+- A kind added later that rests on grounds: a fixed reach has to be changed in spottor itself.
+
+**Record.**
+
+Session 2, batch 7, question 6 (2026-11-25) offered the check for every item that cites a ground below a set confidence, or for decisions only; the agent put decisions only first. The answer set the reach in the configuration, which went past the options put to it.
+
+It was first ruled together with whether the check exists, as REVIEW-D006, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why (retired); [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-Q004](../areas/REVIEW.md#review-q004) Which kinds the weak-grounds check covers; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
+
+**Question.** Which kinds of item does the check on weak grounds reach?
+
+- **Option** `configured`: A key in the configuration sets which kinds the check covers.
+  - **Gains:** Each spec tunes the churn: decisions only, or every kind that rests on grounds.
+  - **Costs:** A configuration key and a default to choose.
+- **Option** `decisions`: Decisions only, fixed: a decision on a ground below a set confidence waits on its rise or says why.
+  - **Gains:** It covers the kind whose choice can flip, and spares requirements, which a surer ground does not change.
+  - **Costs:** A requirement that was shaped by a weak ground is never asked; the reach is fixed for every spec.
+- **Option** `every-item`: Every item that cites a ground below a set confidence, fixed.
+  - **Gains:** No case is missed, whatever the kind; one rule to state.
+  - **Costs:** Every requirement under a low need asks for a wait or a reason, though a surer need changes none of them.
+
+- **Chosen:** `configured`. Because: Each spec can then set how many waits and reasons it asks for.
+- **Rejected:** `decisions`. Because: The reach would be fixed, where each spec has to be able to set it. This option was put first.
+- **Rejected:** `every-item`. Because: Its reach is fixed, where each spec has to be able to set which kinds it covers.
+
+### <a id="review-d029"></a>REVIEW-D029 When an item counts as taken without a human
+
+> An item is taken without a human until a person reviews it.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Terms:** `review`
+
+**Summary.**
+
+Items the agent took alone need more context and a human's look. This decides which items count as taken without a human, so that the viewer, `show` and a later study of the agent's choices agree on what a person still has to see.
+
+**Overview.**
+
+When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). Every write also records its **mode**, how much the agent decided (AUTO-D017).
+
+What counts as taken without a human could be read from the first write (its mode or its author), from `on_behalf`, or be a state that something ends.
+
+How a person's review is held is a question of its own (REVIEW-D030). When a human last saw an item is REVIEW-D021's.
+
+It touches what a decision shows first (VIEW-D007) and NEED-005: the human keeps knowing what was built and why.
+
+**Detail.**
+
+**Scenarios.**
+- The agent took AUTO-D009 overnight, graded low. nikessel reads it and agrees. Is it still taken without a human?
+- The agent writes a requirement alone. It carries no `on_behalf`, since `on_behalf` is for decisions.
+- The agent writes nikessel's ruling at the rung `options`, human first.
+
+**Hard cases.**
+- A rule read from the first write never changes: an item reviewed and agreed still counts as the agent's.
+- A rule on decisions only leaves requirements and needs that the agent wrote alone unmarked.
+
+**Record.**
+
+Decision-context batch 1 (2026-11-26), question 1, asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. nikessel answered none of the four: "not decided together with a human: everything the agent decided overnight. Once nikessel has reviewed it, it is decided with a human", a state that review ends.
+
+It was first ruled together with how a review is held, as REVIEW-D019, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built; [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held (retired); [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item (retired); [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first
+
+**Question.** What makes an item count as taken without a human, and what ends it?
+
+- **Option** `agent-author`: Any decision whose author is an agent, at any rung.
+  - **Gains:** The simplest rule: who wrote it, read from the writes alone.
+  - **Costs:** A ruling of nikessel's that the agent wrote down counts as the agent's.
+- **Option** `every-kind`: `on_behalf` on decisions, and the same rule for requirements and the other kinds an agent writes alone.
+  - **Gains:** Every kind is covered, from one field.
+  - **Costs:** Every kind needs `on_behalf`, and it still stays after a person agrees.
+- **Option** `first-write`: Any decision whose first write is at `autonomous` or `recommend`, whoever it was for.
+  - **Gains:** Read from the writes alone, with nothing for the agent to add.
+  - **Costs:** A decision the agent proposed and nikessel agreed counts as unattended, and a review never ends it.
+- **Option** `on-behalf`: A decision with `on_behalf`: the agent took it for a named human.
+  - **Gains:** Read from one field the agent already writes, for every decision.
+  - **Costs:** Requirements and other kinds carry no `on_behalf`, and a decision keeps it after a person agrees.
+- **Option** `until-review`: A state that a review ends: an item is taken without a human until a person reviews it.
+  - **Gains:** It follows what a human knows, for any kind of item.
+  - **Costs:** A review has to be recorded, and an item read with no word stays the agent's.
+
+- **Chosen:** `until-review`. Because: An item the agent decided alone is decided with a human once a person has reviewed it.
+- **Rejected:** `agent-author`. Because: It counts as the agent's a ruling that came from a human.
+- **Rejected:** `every-kind`. Because: It never ends once a person has reviewed the item.
+- **Rejected:** `first-write`. Because: It never ends, and it counts as the agent's a choice that a human accepted.
+- **Rejected:** `on-behalf`. Because: It never ends, and it leaves out every kind but decisions.
+
+### <a id="review-d030"></a>REVIEW-D030 How a person's review of an item is held
+
+> The person, date, outcome and note of a review join the context of the item.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Terms:** `context`, `review`
+
+**Summary.**
+
+An item taken without a human stays that way until a person reviews it (REVIEW-D029). This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.
+
+**Overview.**
+
+When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). The choices it is least sure of can then be found and reviewed first.
+
+Every item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D036). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).
+
+A person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.
+
+It touches when a human last saw an item (REVIEW-D021), who records the review (REVIEW-D020), and NEED-003: whether the agent's confidence matched what the human found.
+
+**Detail.**
+
+**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.
+- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.
+- Clear: `on_behalf` is removed, and the item reads as if a human had taken it.
+- Status: the item moves to a state such as `reviewed`, beside `active`.
+- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.
+
+**Hard cases.**
+- A review that agrees and changes nothing.
+- The agent changes the item again after the review (REVIEW-D020).
+- A decision reviewed, then superseded: where does the review go?
+
+**Record.**
+
+Decision-context batch 1 (2026-11-26), question 4, asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back. nikessel answered that what the human decided on review is added to the context. Part 3 of the design of context (`docs/drafts/context-writing.md`, 2026-11-26) then set out three ways to hold the review.
+
+It was first ruled together with what counts as taken without a human, as REVIEW-D019, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held (retired); [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item (retired); [REVIEW-D029](../areas/REVIEW.md#review-d029) When an item counts as taken without a human
+
+**Question.** How is a person's review of an item held in the item?
+
+- **Option** `clear`: When a person reviews the item, `on_behalf` is removed, so the item reads as decided with a human.
+  - **Gains:** Nothing to add to the format; an item either carries `on_behalf` or not, and every reader sees at once which.
+  - **Costs:** How sure the agent was is lost, along with what the person said, so no one can later compare confidence with outcome.
+- **Option** `entry`: A review entry in the context: the person, the date, the outcome and a note; `on_behalf` stays as it was.
+  - **Gains:** The agent's confidence and the person's verdict sit side by side, so they can be compared later; the lifecycle is untouched.
+  - **Costs:** An item keeps saying the agent took it, even after a person agreed; a reader has to look at the entries to learn it was reviewed.
+- **Option** `owner`: The item's author becomes the person who reviewed it, and the agent's version stays in the history of writes.
+  - **Gains:** The item says plainly who answers for it; the history still shows the agent wrote it first.
+  - **Costs:** The latest write no longer says who wrote the text and at which mode; what the person said has no place.
+- **Option** `status`: A new state in the lifecycle, such as `reviewed`, which the item enters when a person reviews it.
+  - **Gains:** Every list and view that filters by state can show what is reviewed; one field answers the question.
+  - **Costs:** Review is about who saw the item, not where it stands, so the state mixes two things; every kind and check has to handle one more state.
+
+- **Chosen:** `entry`. Because: Keeping the record lets the confidence of the agent be compared later with what the person found.
+- **Rejected:** `clear`. Because: How sure the agent was would be lost.
+- **Rejected:** `owner`. Because: The writes would then no longer say who wrote each version and at which mode, and what the person said would have no place.
+- **Rejected:** `status`. Because: A review says who saw the item, not where it stands, so one lifecycle stays.
+
+### <a id="review-d031"></a>REVIEW-D031 What counts as a human having seen an item
+
+> A human last saw an item at the latest write by a person, write by an agent below autonomous, or review by a person. If there is none, no human has seen it.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `review`
+
+**Summary.**
+
+The viewer and the agent choose how much of an item's context to show by how long ago a human last saw it, and a decision no human has seen is shown blind (VIEW-D007). This decides what counts as a human having seen it, so the date is honest and every reader gets the same answer.
+
+**Overview.**
+
+Every write records its **mode** (how much the agent decided, as a rung from `facts_only` to `autonomous`) and its author: a person, or an agent and the human it acts for (AUTO-D017, AUTO-D018). A person's feedback is a review entry in the context (REVIEW-D030).
+
+The viewer shows `summary` for an item seen within 7 days, `overview` within 30, `detail` within 90, and everything after that or if never; the guide tells the agent the same (VIEW-D008). Never counts as the longest time ago.
+
+How a change by the agent alone after a human saw the item counts is a question of its own (REVIEW-D032).
+
+It touches REVIEW-R020 and writes of context at `autonomous` (AUTO-D016).
+
+**Detail.**
+
+**Scenarios.** Which of these mean a human saw the item?
+- The agent created it at `autonomous`, working alone overnight.
+- The agent amended it at the rung `recommend`, agent first: it proposed, and nikessel agreed.
+- The agent wrote nikessel's ruling at the rung `options`, human first.
+- nikessel opened its page in the viewer yesterday and said nothing.
+- nikessel reviewed it a year ago, and nobody has touched it since.
+
+**Hard cases.**
+- One message agrees with twenty items at once.
+- A read in the viewer cannot be told apart from the agent's read of the same file.
+
+**Shape** of what a reader sees:
+
+```text
+MODEL-D023 Every item carries its context
+  decision, active since 2026-11-26
+  last seen by a human 2026-11-26
 ```
 
 **Record.**
 
-nikessel raised F44 on 2026-11-25, after the session 2 check-in: events firing for unrelated areas pull an author out of focus, and the author also chooses when to run spottor and can set a review further out or defer longer. toulmin 0.6.0 had a third severity, due, that held back no write; its strict gate failed on any due item in the spec, whatever area the change touched.
+Round 1 of the design of context (2026-11-26, `docs/drafts/context-writing.md`): nikessel asked that the viewer pick its default depth "from one metric: the time since a human last looked at the item", with never as the longest possible time. Decision-context batch 1 had ruled the same day that the viewer keeps no state of its own for the time being.
 
-Session 2, batch 8 (2026-11-25) put three questions: when an author hears of a due item in another area (at once; in full only for focus areas, a count for others; at a review session on a schedule; when someone next works there, everywhere once overdue past a grace period); what a due item blocks (any; only in areas the change touches; nothing; touched areas, plus overdue past a grace period everywhere); and how spottor knows the focus (from the change; declared; both).
+Session 2, batch 11, follow-up 2 (2026-11-25) put off whether opening a view counts as the human's activity until the views topic, and at the latest 2027-01-25. Part 3 of the draft set out three options; the agent put first the recorded events.
 
-nikessel deferred all three unanswered, with no research, until it is a real problem, or until the churn itself is the reminder, with a review on 2027-01-25. 0.6.0 could not hold the question as an item, so the date lived in the findings.
+It was first ruled together with how a later change by the agent counts, as REVIEW-D021, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
 
-- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check
+- **Refers to:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item (retired); [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held; [REVIEW-D032](../areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts; [REVIEW-R020](../areas/REVIEW.md#review-r020) When a human last saw it; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
 
-- **Option** `as-is`: Build nothing for it: every check lists every due item as a warning, and the levels configuration decides whether due items fail a gate.
-  - **Gains:** Nothing to build; nothing is hidden; the author already chooses when to run spottor, and can set a later point, defer, or snooze a review.
-  - **Costs:** A session in one area shows due items from every area, and the agent judges alone how long to leave them.
-  - **Shape** (summary):
+**Question.** What counts as a human having seen an item, and so gives the date a human last saw it?
 
-    ```text
-    warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came
-    ```
+- **Option** `opened`: The recorded events, and the viewer also records each time a person opens an item.
+  - **Gains:** A human's quiet reading counts, so items read but not commented on are shown at a shallower depth.
+  - **Costs:** The viewer has to keep state or write to the spec; opening a page is not reading it; a read cannot be told from the agent's.
+- **Option** `recorded`: Recorded events only: a write by a person, a write by an agent at a rung below `autonomous`, and a review entry by a person; with none, never.
+  - **Gains:** The answer comes from the spec alone, so `show`, the views and the viewer agree, and git keeps it.
+  - **Costs:** Reading without a word leaves no trace, so an item a human read closely can still show as never seen.
+- **Option** `rung`: No date: only whether a human ever took part, from the rungs of the writes.
+  - **Gains:** One yes or no per item, simple to compute and to show; nothing depends on the date.
+  - **Costs:** An item seen a year ago shows like one seen yesterday, so the depth of what is shown cannot follow time.
 
-- **Option** `focus`: Due items in the areas in focus show in full, the others as one line per area with a count. A gate fails only on focus areas, and on anything overdue past a grace period.
-  - **Gains:** The author stays aware without being pulled over; the grace period is the backstop for an area nobody works in.
-  - **Costs:** A notion of focus, taken from the change against the base and widened by a flag, plus a grace period to build and set.
-  - **Shape** (summary):
+- **Chosen:** `recorded`. Because: Each one is in the spec, so every reader gets the same answer without state in a viewer.
+- **Rejected:** `opened`. Because: It needs state in the viewer, and opening is not reading.
+- **Rejected:** `rung`. Because: An item seen a year ago would show like one seen today.
 
-    ```text
-    spottor check --focus VIEW     # VIEW in full; MODEL: 3 due; LANG: 1 due
-    ```
+### <a id="review-d032"></a>REVIEW-D032 How a change by the agent alone after a human saw an item counts
 
-- **Option** `next-touch`: A due item shows when someone next works in its area, and everywhere once it is overdue past a grace period.
-  - **Gains:** Each due item reaches an author who is already in its context, where settling it costs least.
-  - **Costs:** An area nobody works in hides its due items until the grace period runs out; a grace period to set.
-  - **Shape** (summary):
+> A change by an agent at autonomous after a human last saw an item keeps the date, and marks the item changed since.
 
-    ```toml
-    [review]
-    grace = "30d"
-    ```
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
 
-- **Option** `session`: Due items are held back from ordinary checks and shown at a review session on a schedule, say weekly, which is itself the backstop.
-  - **Gains:** One planned switch of context a week instead of many small ones; a clear time to settle due items.
-  - **Costs:** What is cheap to settle at once waits for the session; a schedule to keep, and a session nobody holds lets items wait.
-  - **Shape** (summary):
+**Summary.**
 
-    ```toml
-    [review]
-    session = "weekly"
-    ```
+A human saw an item at a recorded point (REVIEW-D031); later the agent changes it alone. This decides whether the human still counts as having seen it, and whether the change is shown, so that a fix the human has not read is not taken as known.
 
+**Overview.**
 
-- **Answer:** open
+The date a human last saw an item sets how much of its context the viewer shows (VIEW-D008), and a decision no human has seen is shown blind (VIEW-D007). A write at `autonomous` is not a human seeing the item.
+
+Three answers: the date stays and the item is marked changed since; the item counts as never seen, as if it were new; or the date stays with no mark.
+
+It touches REVIEW-R021, which shows the mark, and what the viewer shows first.
+
+**Detail.**
+
+**Scenario.** nikessel reviewed MODEL-D023 on 2026-11-26. On 2026-11-27 the agent rewords its overview at `autonomous`.
+- Marked: "last seen by a human 2026-11-26, changed since"; the viewer shows it from `overview` at least.
+- Never seen: the decision shows blind again, everything unfolded.
+- No mark: it shows as seen on 2026-11-26, and the change may pass unnoticed.
+
+**Hard cases.**
+- A small fix to an item the human knows well: as never seen, it reopens in full.
+- Many small changes in a row: the mark stays until the human looks again.
+
+**Record.**
+
+Round 3 of the design of context (2026-11-26, `docs/drafts/context-writing.md`, question 4) asked how a change by the agent at `autonomous` after a human last saw the item counts, with three options: the date stays and the item is marked "changed since you last saw it", the viewer showing it from `overview` at least; as never seen; or the date stays with no mark. nikessel agreed to the first.
+
+It was first ruled together with what counts as a human having seen an item, as REVIEW-D021, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item (retired); [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [REVIEW-R021](../areas/REVIEW.md#review-r021) Changed since a human saw it; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
+
+**Question.** When an agent changes an item at autonomous after a human last saw it, how does the change count?
+
+- **Option** `marked`: The date stays, and the item is marked changed since a human last saw it; the viewer shows it from `overview` at least.
+  - **Gains:** The human sees that something changed, with no need to read it all again.
+  - **Costs:** One more state to show.
+- **Option** `never-seen`: The item counts as never seen: blind first, everything shown.
+  - **Gains:** No change by the agent alone can pass as known.
+  - **Costs:** A small fix to an item the human knows well reopens it in full.
+- **Option** `no-mark`: The date stays, with no mark of the change.
+  - **Gains:** Nothing more to record or show, and the item reads as seen.
+  - **Costs:** The human may not notice the change, and may take a version they never read as known.
+
+- **Chosen:** `marked`. Because: The human then sees the change without reading the whole item again.
+- **Rejected:** `never-seen`. Because: A small fix would show in full again an item the human knows well.
+- **Rejected:** `no-mark`. Because: The human might not see that the item changed.
+
+## Questions
 
 ### <a id="review-q002"></a>REVIEW-Q002 Whether a delegated decision's grade and a need's grade bring citing items back
 
@@ -2780,7 +2851,7 @@ nikessel deferred all three unanswered, with no research, until it is a real pro
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -2794,7 +2865,7 @@ Two more grades:
 - a **delegated decision** (one the agent took for a person) holds in `on_behalf` the agent's confidence that the person would choose the same;
 - a need holds a grade on each link to a user group: how sure it is that the group has the need.
 
-What spottor does today: a decision has no grade of its own, and `on_behalf` is outside its revision; a link to a parent need pins only the need's statement. So `spottor review CLI-D021 --grade low` makes nothing due, and the weak-grounds check (REVIEW-D006) reads neither.
+What spottor does today: a decision has no grade of its own, and `on_behalf` is outside its revision; a link to a parent need pins only the need's statement. So `spottor review CLI-D021 --grade low` makes nothing due, and the weak-grounds check (REVIEW-D027) reads neither.
 
 **Suggested:** on-behalf. F47 asks that the agent's least sure choices fall out of the method, down to the code resting on them; a need's grade is about who has the need, not about the requirements under it.
 
@@ -2826,7 +2897,7 @@ Each `on_behalf` grade has its own review point, at which the decision itself co
 
 nikessel ruled in session 2, batch 7 (2026-11-25) that an item comes back when the grade of an item it cites falls (REVIEW-D004). F39 put a grade on each link from a need to a user group. F47 (2026-11-25) asked that the agent's least sure choices "fall out of the method, as the decisions resting on low grades". The review pass found that REVIEW-R002 speaks of "the grade of an item", which these two grades do not meet, and left it for a ruling (RV-RULE-02), since counting the delegated grade means re-pinning every citation of a delegated decision.
 
-- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-R002](../areas/REVIEW.md#review-r002) A fallen grade is due; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [CLI-D021](../areas/CLI.md#cli-d021) What spottor does with output too long for its caller; [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
+- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-R002](../areas/REVIEW.md#review-r002) A fallen grade is due; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [CLI-D021](../areas/CLI.md#cli-d021) What spottor does with output too long for its caller; [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 
 - **Option** `both`: Both count: a citation of a delegated decision pins its grade, and a requirement's link to its parent need pins the need's grades for its groups.
   - **Gains:** One rule for every grade; a fall in a delegated choice or in a need's users reaches all the way to the code.
@@ -2864,11 +2935,11 @@ nikessel ruled in session 2, batch 7 (2026-11-25) that an item comes back when t
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
-An item on weak grounds waits for them to grow more sure or records why it does not (REVIEW-D006). spottor holds the reason in the item's file, and no command writes it: the author edits the JSON by hand.
+An item on weak grounds waits for them to grow more sure or records why it does not (REVIEW-D027). spottor holds the reason in the item's file, and no command writes it: the author edits the JSON by hand.
 
 **Overview.**
 
@@ -2902,7 +2973,7 @@ No ground in this spec is below medium, so R003 fires nowhere yet.
 
 nikessel ruled in session 2, batch 7, question 6 (2026-11-25) that an item on weak grounds waits on their rise or records why not. The review pass found that the reason has no command, listed it among choices left for a person, and wrote it up with the reach of the check as one ruling (RV-RULE-10). F7: "a rule goes into the tool's types when it can be enforced, or when the audit trail is wanted."
 
-- **Refers to:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
+- **Refers to:** [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
 
 - **Option** `allow`: One command writes every reason an item holds for a check: the reason for a weak ground and the codes it allows on itself.
   - **Gains:** Both fields written only by hand get one checked way in, with a mode and an author.
@@ -2940,11 +3011,11 @@ nikessel ruled in session 2, batch 7, question 6 (2026-11-25) that an item on we
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
-The check that an item on weak grounds waits or says why covers requirements and decisions, fixed in the code. The ruling it rests on (REVIEW-D006) set its reach in the configuration, with a default.
+The check that an item on weak grounds waits or says why covers requirements and decisions, fixed in the code. The ruling it rests on (REVIEW-D028) set its reach in the configuration, with a default.
 
 **Overview.**
 
@@ -2974,7 +3045,7 @@ weak_kinds = ["decision", "requirement"]
 
 The record of nikessel's answer to session 2, batch 7, question 6 (2026-11-25) reads: the check "is the same, but its reach is configured, not fixed to decisions; the default is left to session 11". The review pass found the reach fixed in the code and left it for a ruling, with the way the reason is written (RV-RULE-10).
 
-- **Refers to:** [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
+- **Refers to:** [REVIEW-D028](../areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers; [REVIEW-R006](../areas/REVIEW.md#review-r006) Weak grounds wait or say why
 
 - **Option** `config-both`: A key sets the kinds, with requirements and decisions by default.
   - **Gains:** Follows the ruling as worded; the strict default catches every case; a spec narrows it in one line.
@@ -3013,7 +3084,7 @@ The record of nikessel's answer to session 2, batch 7, question 6 (2026-11-25) r
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -3021,7 +3092,7 @@ A deferral or a review point can wait on an event that names an item, such as a 
 
 **Overview.**
 
-A **point** is when something comes back: a date, or an **event**. An event can name an item: `MODEL-S007:finished`, `EV-007:written`, `MODEL-A001:medium`. Every chain of events has to end in a **backstop**, a date sure to fire (REVIEW-D003); `R002 chain-without-backstop` reports one that does not, a warning by default. A link to an item that does not exist is `M001 broken-link`, an error the configuration cannot lower (MODEL-R009).
+A **point** is when something comes back: a date, or an **event**. An event can name an item: `MODEL-S007:finished`, `EV-007:written`, `MODEL-A001:medium`. Every chain of events has to end in a **backstop**, a date sure to fire (REVIEW-D025); `R002 chain-without-backstop` reports one that does not, a warning by default. A link to an item that does not exist is `M001 broken-link`, an error the configuration cannot lower (MODEL-R009).
 
 What spottor does today: the items named in points are not among the links M001 checks. A missing item has no review point to bound it, so R002 reports the chain, with its general reason. The rendered views mark the item as missing.
 
@@ -3051,7 +3122,7 @@ The same comes from a hand edit, from an item erased later, or from an old id ty
 
 F40 and session 2, batches 5 and 6 (2026-11-25) set that nothing deferred may be forgotten, so every chain ends in a backstop. A later review of the code widened M001 to more fields that name items, and left points out, since which code names the problem needs a ruling (RV-RULE-13).
 
-- **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop; [MODEL-R009](../areas/MODEL.md#model-r009) No broken link; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name
+- **Refers to:** [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-R005](../areas/REVIEW.md#review-r005) Every chain ends in a backstop; [MODEL-R009](../areas/MODEL.md#model-r009) No broken link; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name
 
 - **Option** `m001`: M001, as a broken link: items named in points count as links, so a missing one is an error that cannot be lowered, and R002 skips that chain.
   - **Gains:** The typo is caught at `defer`; one rule for every id in a file; the help can name what replaced a moved id.
@@ -3165,3 +3236,190 @@ as-is:  (nothing)
 
 
 - **Answer:** open
+
+### <a id="review-q007"></a>REVIEW-Q007 When an author hears of a due item in another area
+
+> When should spottor show an author who works in one area an item that has come due in another area?
+
+- **Status:** proposed since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
+- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+
+**Summary.**
+
+Items come due in areas an author is not working on, and switching to them costs focus (F44). This asks when the author is told of such an item: at once, as a count, at a review session, or when someone next works in its area.
+
+**Overview.**
+
+An item is **due** when something brings it back for review: an item it cites changed, a grade fell, a review point or a deferral came (REVIEW-D004, REVIEW-D005). Every `check` lists every due item in the spec, in every area, as a warning (REVIEW-D018); `check --base REV` reports only what is new against a commit.
+
+What a due item blocks (REVIEW-Q008) and how spottor knows the areas in focus (REVIEW-Q009) are asked apart.
+
+**Suggested:** at-once. `--base` already hides what was due before the change, and an author can defer or snooze an item; build more once the churn shows.
+
+**Why you:** it turns on your working habits, and you deferred it yourself until it is a real problem.
+
+**Detail.**
+
+**Scenarios.**
+- An author works on the views. An assumption in the item model reaches its review point. Every `check` of the views shows it.
+- A report is rewritten, and twelve requirements in four areas come due in one run.
+- Nobody works on the language area for two months; its due items pile up.
+
+**The shapes:**
+
+```text
+at-once:     warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came   (one line per item)
+count:       VIEW: 2 due (shown in full)      MODEL: 3 due      LANG: 1 due
+session:     spottor check --due              # run on a schedule, say weekly
+next-touch:  LANG-R004 due since 2026-11-01, overdue past 30 days: shown everywhere
+```
+
+**Record.**
+
+nikessel raised F44 on 2026-11-25, after the session 2 check-in. Session 2, batch 8 (2026-11-25), question 1 asked when an author hears of a due item in another area, with these four options. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25.
+
+It was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check; [REVIEW-Q001](../areas/REVIEW.md#review-q001) Due items from other areas (retired); [REVIEW-Q008](../areas/REVIEW.md#review-q008) What a due item in another area blocks; [REVIEW-Q009](../areas/REVIEW.md#review-q009) How spottor knows which areas are in focus
+
+- **Option** `at-once`: At once: every check lists every due item, in every area, as a warning.
+  - **Gains:** Nothing to build and nothing hidden; the author chooses when to run spottor.
+  - **Costs:** A session in one area shows due items from every area, and the agent judges alone how long to leave them.
+- **Option** `count`: In full for the areas in focus, and one line with a count for each other area.
+  - **Gains:** The author stays aware of other areas without being pulled over.
+  - **Costs:** A notion of focus to build, and the count is easy to read past.
+- **Option** `next-touch`: When someone next works in its area, and everywhere once it is overdue past a grace period.
+  - **Gains:** Each due item reaches an author already in its context, where settling it costs least.
+  - **Costs:** An area nobody works in hides its due items until the grace period runs out.
+- **Option** `session`: At a review session on a schedule, say weekly; ordinary checks hold due items back.
+  - **Gains:** One planned switch of context a week instead of many small ones.
+  - **Costs:** What is cheap to settle at once waits for the session; a session nobody holds lets items wait.
+
+- **Answer:** open
+
+### <a id="review-q008"></a>REVIEW-Q008 What a due item in another area blocks
+
+> What should a due item block when it is in an area that a change leaves alone?
+
+- **Status:** proposed since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
+- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+
+**Summary.**
+
+A gate is a check that has to pass before a change is pushed. This asks whether a due item in an area the change does not touch should fail that gate, so that an author is not held up by work elsewhere, without letting that work wait for good.
+
+**Overview.**
+
+An item is **due** when something brings it back for review (REVIEW-D004, REVIEW-D005). Every `check` reports each due item as a warning, and the levels configuration decides whether due items fail a gate (REVIEW-D018). toulmin 0.6.0's strict gate failed on any due item in the spec, whatever area the change touched.
+
+When an author hears of such an item (REVIEW-Q007) and how spottor knows the areas in focus (REVIEW-Q009) are asked apart.
+
+**Suggested:** any, as the levels set. Due items are warnings by default, so nothing blocks unless a spec asks for it.
+
+**Why you:** it sets what holds your pushes back, and you deferred it yourself until it is a real problem.
+
+**Detail.**
+
+**Scenarios.**
+- An author fixes a typo in a view's guide. An assumption in the item model came due yesterday. Should the push wait?
+- An area nobody works in collects due items for months.
+
+**Hard cases.**
+- A due item in an area the change depends on: it may matter to the work at hand.
+- An agent working alone: holding back too much stops it on the human.
+
+**Record.**
+
+Session 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any; only in areas the change touches; nothing; or touched areas, plus anything overdue past a grace period everywhere. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25.
+
+It was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check; [REVIEW-Q001](../areas/REVIEW.md#review-q001) Due items from other areas (retired); [REVIEW-Q007](../areas/REVIEW.md#review-q007) When an author hears of a due item in another area; [REVIEW-Q009](../areas/REVIEW.md#review-q009) How spottor knows which areas are in focus
+
+- **Option** `any`: Any due item, as the levels configuration sets, whatever area it is in.
+  - **Gains:** Nothing to build; one rule for every area, set in one place.
+  - **Costs:** A spec that makes due items fail its gate holds a change back for work in an area it does not touch.
+- **Option** `nothing`: Nothing: a due item never fails a gate.
+  - **Gains:** No push is ever held back by a review.
+  - **Costs:** Due items rest on the author's will alone, and pile up unseen.
+- **Option** `touched`: Only due items in the areas the change touches.
+  - **Gains:** An author is held up only by work in the areas at hand.
+  - **Costs:** An area nobody works in never blocks, so its due items can wait for good.
+- **Option** `touched-overdue`: Due items in the areas the change touches, and anything overdue past a grace period everywhere.
+  - **Gains:** Focus is kept, and the grace period is the backstop for an area nobody works in.
+  - **Costs:** A grace period to build and set, and a notion of which areas a change touches.
+
+- **Answer:** open
+
+### <a id="review-q009"></a>REVIEW-Q009 How spottor knows which areas are in focus
+
+> How should spottor know which areas an author is working on?
+
+- **Status:** proposed since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
+- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+
+**Summary.**
+
+Some answers to when an author hears of a due item, and what it blocks, need the areas in **focus**: those the author is working on. This asks where spottor learns them: from the change, from the author, from both, or not at all.
+
+**Overview.**
+
+A change against a base touches some files, and each file belongs to an area through the items that govern it. An author may also be working on an area the change has not reached yet, or start a new area with no items.
+
+It matters only if an answer to REVIEW-Q007 or REVIEW-Q008 needs a focus; with the answers as they stand, spottor has no notion of focus.
+
+**Suggested:** none, until an answer to the other two needs one.
+
+**Why you:** it rests on how you work across areas, and you deferred it yourself until it is a real problem.
+
+**Detail.**
+
+**Shapes.**
+
+```text
+change:    spottor check --base main        # the areas of the files changed
+declared:  spottor check --focus VIEW,MODEL
+both:      the areas of the change, widened by --focus
+```
+
+**Hard cases.**
+- A change that spans several areas, or starts a new one with no items yet.
+- An agent that works on one area but edits a shared file.
+
+**Record.**
+
+Session 2, batch 8 (2026-11-25), question 3 asked how spottor knows the focus: from the change; declared; or both. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25. No focus was an option of none of the three; it is how spottor works without one.
+
+It was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [REVIEW-Q001](../areas/REVIEW.md#review-q001) Due items from other areas (retired); [REVIEW-Q007](../areas/REVIEW.md#review-q007) When an author hears of a due item in another area; [REVIEW-Q008](../areas/REVIEW.md#review-q008) What a due item in another area blocks
+
+- **Option** `both`: From the change, widened by what the author declares.
+  - **Gains:** Works with nothing declared, and covers the area not yet changed.
+  - **Costs:** Two sources to build and explain.
+- **Option** `change`: From the change: the areas of the files and items changed against the base.
+  - **Gains:** Nothing to declare; it follows the work as it is done.
+  - **Costs:** An area the author starts on but has not changed yet is not in focus.
+- **Option** `declared`: Declared by the author, with a flag or a setting.
+  - **Gains:** The author says exactly what is in focus, before any file changes.
+  - **Costs:** One more thing to set, and a declaration left stale hides due items.
+- **Option** `none`: No notion of focus: every area is treated the same.
+  - **Gains:** Nothing to build, set or explain.
+  - **Costs:** No answer to the other two questions can tell areas in focus from the rest.
+
+- **Answer:** open
+
+## Retired
+
+- <a id="review-d001"></a>REVIEW-D001 How much of a spec can be deferred: retired 2026-11-27 (split into REVIEW-D023 and REVIEW-D024)
+- <a id="review-d003"></a>REVIEW-D003 How a wait on an event is kept from waiting for good: retired 2026-11-27 (split into REVIEW-D025 and REVIEW-D026)
+- <a id="review-d006"></a>REVIEW-D006 Whether an item on weak grounds has to wait or say why: retired 2026-11-27 (split into REVIEW-D027 and REVIEW-D028)
+- <a id="review-d019"></a>REVIEW-D019 How a person's review of an item is held: retired 2026-11-27 (split into REVIEW-D029 and REVIEW-D030)
+- <a id="review-d021"></a>REVIEW-D021 When a human last saw an item: retired 2026-11-27 (split into REVIEW-D031 and REVIEW-D032)
+- <a id="review-q001"></a>REVIEW-Q001 Due items from other areas: retired 2026-11-27 (split into REVIEW-Q007, REVIEW-Q008 and REVIEW-Q009)

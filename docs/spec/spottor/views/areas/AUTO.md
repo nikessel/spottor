@@ -1418,7 +1418,7 @@ F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `grade`
@@ -1431,7 +1431,7 @@ How a decision that the agent took on a human's behalf says so, and how sure the
 
 When a human delegates, the agent decides in their place, resting each choice on its own claim: "the human would have chosen this". F47 asked that this claim be graded, so the decisions the agent is least sure of fall out of the method and come first in a review.
 
-A **grade** is the IPCC measure (MODEL-D011): a confidence, and a likelihood only at high confidence or above.
+A **grade** is the IPCC measure (MODEL-D030): a confidence, and a likelihood only at high confidence or above.
 
 0.6.0 could hold the claim as an **assumption** item, which already carries a grade, and have the decision cite it. That was the interim rule while the spec was in 0.6.0 (F47).
 
@@ -1451,7 +1451,7 @@ It touches the list of decisions taken for a human (AUTO-R009), the grounds of a
 
 F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and that the agent's decisions for the human rest on a graded claim, so the least sure can be found and reviewed first. Until the automation topic was settled, each such decision in 0.6.0 cited an assumption. Draft SG-AUTO-04 (2026-11-25) put the question; session 8 had planned it for a later batch.
 
-- **Refers to:** [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [AUTO-R009](../areas/AUTO.md#auto-r009) The least sure choices first; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Refers to:** [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries; [AUTO-R009](../areas/AUTO.md#auto-r009) The least sure choices first; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 
 **Question.** How does a decision record that the agent took it for a human?
 
@@ -1779,7 +1779,7 @@ On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec to
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `ceiling`, `context`, `kind`, `setup`
 
@@ -1789,11 +1789,11 @@ Which **mode** (how much the agent decided) and **ceiling** (the highest rung al
 
 **Overview.**
 
-Every item holds a **context** (MODEL-D023): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.
+Every item holds a **context** (MODEL-D035): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.
 
 The **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.
 
-Whatever rule applies, writes of context show up in the cost report (AUTO-D013), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D021). Each of these has to decide whether a write of context counts.
+Whatever rule applies, writes of context show up in the cost report (AUTO-D013), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.
 
 **Detail.**
 
@@ -1810,7 +1810,7 @@ Whatever rule applies, writes of context show up in the cost report (AUTO-D013),
 
 It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
 
 **Question.** What mode and ceiling govern a write of context?
 

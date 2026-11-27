@@ -901,7 +901,7 @@ Earlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `context`, `review`
 
@@ -913,7 +913,7 @@ Whether a reader meets a decision's answer first, or its question and options fi
 
 A decision holds its **context**, its **question** and its **options** apart from its **answer**: the ruling, the chosen option and why, why each other option was rejected, and the reviews (MODEL-D024). Reading a decision **blind** means reading the first part without the second.
 
-A human has **seen** an item when a person wrote it, an agent wrote it at a rung below `autonomous` (with the human taking part), or a person's review was recorded (REVIEW-D021). On 2026-11-25 the agent took 67 decisions for nikessel alone.
+A human has **seen** an item when a person wrote it, an agent wrote it at a rung below `autonomous` (with the human taking part), or a person's review was recorded (REVIEW-D031). On 2026-11-25 the agent took 67 decisions for nikessel alone.
 
 It touches:
 - the views (VIEW-D004) and `show`, which has `--blind` to leave the answer out;
@@ -927,7 +927,7 @@ It touches:
 **Second scenario.** nikessel ruled VIEW-D001 in a session. Shown blind, a reader would unfold a ruling they gave themselves.
 
 **Hard cases.**
-- An agent changes a decision at `autonomous` after a human saw it: the human saw an earlier version (REVIEW-D021 marks it changed since).
+- An agent changes a decision at `autonomous` after a human saw it: the human saw an earlier version (REVIEW-D032 marks it changed since).
 - "A human has seen it" says nothing about whether this reader has.
 - A table of every decision on one page shows each ruling in a row, which no fold can hide.
 
@@ -948,7 +948,7 @@ On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and asked that a decisi
 
 The design of context was then agreed in three rounds on the same day (`docs/drafts/context-writing.md`).
 
-- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be
+- **Refers to:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it; [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [REVIEW-D032](../areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts; [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of; [AUTO-D009](../areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired); [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be
 
 **Question.** When a person reads a decision, is its answer shown before or after its question and options?
 
@@ -990,7 +990,7 @@ The design of context was then agreed in three rounds on the same day (`docs/dra
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on
 - **Terms:** `view`
@@ -1003,7 +1003,7 @@ A context has four levels, from a short summary to the full record (MODEL-D025).
 
 The **levels** are `summary`, `overview`, `detail` and `record`, each adding to the one before. An option's shapes also sit at a level (MODEL-D027).
 
-The rule by date: the longer since a human last saw an item (REVIEW-D021), the more of its context a reader needs. `summary` within 7 days, `overview` within 30, `detail` within 90, everything after that or if never.
+The rule by date: the longer since a human last saw an item (REVIEW-D031), the more of its context a reader needs. `summary` within 7 days, `overview` within 30, `detail` within 90, everything after that or if never.
 
 Three readers:
 - a person reading the committed views on GitHub;
@@ -1032,7 +1032,7 @@ spottor show AUTO-D007 --level overview
 
 In decision context batch 1, question 4 (2026-11-26), nikessel said the interface "shows less context by default when the human was there from the start, more the more autonomous the work was; all of it stays viewable." In round 1 of the design of context the same day, nikessel set the viewer's default depth by one measure, the time since a human last looked, with never as the longest time. Round 2 agreed the 7, 30 and 90 day depths for the viewer. Round 3, question 5, asked where the rule applies: in spottor's own output, or in the viewer and the guide.
 
-- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D027](../areas/MODEL.md#model-d027) At which level a shape is shown; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on; [VIEW-D003](../areas/VIEW.md#view-d003) Whether the rendered views are kept in git; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [NEED-027](../needs.md#need-027) It does not flood its caller
+- **Refers to:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D027](../areas/MODEL.md#model-d027) At which level a shape is shown; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on; [VIEW-D003](../areas/VIEW.md#view-d003) Whether the rendered views are kept in git; [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [NEED-027](../needs.md#need-027) It does not flood its caller
 
 **Question.** How much of the context of an item does spottor print, and who picks the depth?
 

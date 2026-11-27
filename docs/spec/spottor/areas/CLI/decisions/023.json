@@ -1,0 +1,111 @@
+{
+  "title": "Which item keeps an id that two branches both give",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "When two branches meet with the same id given to two items, one of the two must take another id (CLI-D022). This decides which one, and so which ids are safe to cite, since an id cited outside the spec cannot be taken back (NEED-018).",
+    "overview": "Each item is a file named by its id, so git itself reports the common case as an add/add conflict, in a merge and in a rebase alike. It misses an id that is a file on one side and only a line in a shared file on the other, such as a retired item or a **tombstone** (the record that an id was given and where it went).\n\nIt touches:\n- the check that no id is held twice (MODEL-R008);\n- which branch counts as the main one (CLI-R014);\n- the renumbering of an item, which a clash needs (CLI-D010);\n- citations in commits and documents outside the spec, which no rewrite reaches.",
+    "detail": "**Scenario.** On branch `a`, an agent adds `MODEL-R007` and names it in a commit message. On `main`, someone else adds `MODEL-R007` too, and merges first. When `a` is merged, one of the two items becomes `MODEL-R008`, and every mention of it on its side must follow.\n\n**Hard cases.**\n- The id that changes may already be cited in a commit, a pull request or a chat, which no rewrite reaches.\n- Branches do not record when an item was written, and a rebase rewrites commit dates.\n- A merge made on GitHub runs no local hook, so only a CI step sees it.\n- Two containers working on one branch clash the same way once they push.",
+    "record": "Draft SG-IDEN-02 (2026-11-25) offered to keep sequential ids and have `check --fix` renumber the newer item. The ruling took the main branch as the holder of final ids instead.\n\nIt was first ruled together with whether ids are kept from clashing at all, as CLI-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "aaf6a3b9b770"
+      },
+      {
+        "item": "MODEL-R008",
+        "revision": "88ab5a1df155"
+      },
+      {
+        "item": "CLI-D001",
+        "revision": "24a45b273fa5"
+      },
+      {
+        "item": "CLI-D010",
+        "revision": "c4c73dd89e9f"
+      },
+      {
+        "item": "CLI-D022",
+        "revision": "c93fecd4ae5e"
+      },
+      {
+        "item": "CLI-R014",
+        "revision": "231deafcba86"
+      }
+    ],
+    "as_of": {
+      "revision": "24a45b273fa5"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "When two branches give the same id to two items, which item keeps it?",
+  "options": {
+    "first": {
+      "summary": "The item written first keeps the id; the later one is renumbered when the branches meet, with its mentions rewritten and its old id recorded.",
+      "gain": "Fair to both sides, and the item that may have been cited longest keeps its id.",
+      "cost": "Branches do not record when an item was written, and commit dates can be rewritten; an id on the main branch can change after a merge."
+    },
+    "main": {
+      "summary": "The item already on the main branch keeps the id; the item from the branch being merged takes the next free id, and its mentions on that side follow.",
+      "gain": "An id that has reached the main branch never changes, so it is safe to cite; the rule needs no clock, only the name of the main branch.",
+      "cost": "An id made on any other branch is provisional until merged and may change, even after it was cited in a commit; spottor must know which branch is the main one."
+    }
+  },
+  "ruling": "The main branch holds the final ids, and an item from a merged branch whose id collides gets the next free id.",
+  "chosen": {
+    "key": "main",
+    "because": "An id on the main branch is then never changed by a merge."
+  },
+  "rejected": {
+    "first": "Branches do not record when an item was written."
+  },
+  "lock_in": "one_way",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "id": "381722304d3d",
+      "main branch": "c045abee802c"
+    }
+  }
+}

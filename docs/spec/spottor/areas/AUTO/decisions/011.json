@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "How a decision that the agent took on a human's behalf says so, and how sure the agent was. The human reviews these later, least sure first, so the record has to make them easy to find and to sort.",
-    "overview": "When a human delegates, the agent decides in their place, resting each choice on its own claim: \"the human would have chosen this\". F47 asked that this claim be graded, so the decisions the agent is least sure of fall out of the method and come first in a review.\n\nA **grade** is the IPCC measure (MODEL-D011): a confidence, and a likelihood only at high confidence or above.\n\n0.6.0 could hold the claim as an **assumption** item, which already carries a grade, and have the decision cite it. That was the interim rule while the spec was in 0.6.0 (F47).\n\nIt touches the list of decisions taken for a human (AUTO-R009), the grounds of a decision, and the review dates.",
+    "overview": "When a human delegates, the agent decides in their place, resting each choice on its own claim: \"the human would have chosen this\". F47 asked that this claim be graded, so the decisions the agent is least sure of fall out of the method and come first in a review.\n\nA **grade** is the IPCC measure (MODEL-D030): a confidence, and a likelihood only at high confidence or above.\n\n0.6.0 could hold the claim as an **assumption** item, which already carries a grade, and have the decision cite it. That was the interim rule while the spec was in 0.6.0 (F47).\n\nIt touches the list of decisions taken for a human (AUTO-R009), the grounds of a decision, and the review dates.",
     "detail": "**Scale.** In this spec, 67 of the 89 decisions written on 2026-11-25 were taken by the agent for nikessel (least-confident.md). Each needs whom it was for, a grade, and a sentence on why.\n\n**Hard cases.**\n- An assumption per decision has exactly one citer, its decision, and doubles the number of items to keep.\n- An assumption can be cited by several decisions; a field cannot. A claim shared by many decisions (\"nikessel prefers fewer settings\") is written once as an assumption, or repeated in each field.\n- When the human reviews, the claim is settled: the human decided. An assumption is then retired; a field is replaced or dropped.\n- A grade is also a date: a medium-confidence claim is due for review by a set day.",
     "record": "F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and that the agent's decisions for the human rest on a graded claim, so the least sure can be found and reviewed first. Until the automation topic was settled, each such decision in 0.6.0 cited an assumption. Draft SG-AUTO-04 (2026-11-25) put the question; session 8 had planned it for a later batch.",
     "refs": [
       {
-        "item": "MODEL-D011",
-        "revision": "e6821f559f18"
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
       },
       {
         "item": "AUTO-R009",
@@ -122,6 +122,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

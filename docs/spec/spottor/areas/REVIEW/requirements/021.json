@@ -11,8 +11,8 @@
     "record": "Round 3, question 4 of the design of context (2026-11-26) asked how such a change counts: the date stays and the item is marked; the item counts as never seen; or the date stays with no mark. nikessel chose the first, with the viewer showing such an item from `overview` at least.",
     "refs": [
       {
-        "item": "REVIEW-D021",
-        "revision": "dc32628ec8a3"
+        "item": "REVIEW-D032",
+        "revision": "c3b1c9d4f776"
       },
       {
         "item": "VIEW-D007",
@@ -103,6 +103,49 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL show whether an agent changed an item at autonomous after a human last saw it.",
@@ -138,8 +181,8 @@
   },
   "cites": {
     "decisions": {
-      "REVIEW-D021": {
-        "revision": "dc32628ec8a3"
+      "REVIEW-D032": {
+        "revision": "c3b1c9d4f776"
       }
     },
     "terms": {

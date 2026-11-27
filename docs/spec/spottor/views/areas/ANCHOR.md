@@ -23,12 +23,12 @@ Anchors from items to content, the hashes that show drift, governed directories,
 > spottor SHALL let an author anchor an item to any part of a content file.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
-- **Cites:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects
+- **Cites:** [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects
 - **Terms:** `anchor`, `author`, `content file`, `spottor`
 - **Implemented in:** `src/anchor/selector.rs::Target` (autonomous), `src/anchor/resolve.rs::<Resolver<'a>>::select` (autonomous), `src/cli/commands/anchor.rs::run` (autonomous)
 - **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol` (autonomous), test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error` (autonomous), test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back` (autonomous), test: `src/anchor/selector.rs::tests::bad_selectors_are_refused` (autonomous), test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with` (autonomous)
@@ -41,19 +41,19 @@ Any content may be governed (NEED-015), so an anchor can select a directory, a f
 
 An **anchor** points a requirement at the content it implements or enforces. Only a requirement holds anchors: `spottor anchor` refuses any other kind, so "an item" claims more than holds. A file or directory whose name holds `#` or `:` cannot be anchored whole or by lines, since the selector reads those characters as a heading or a range; a named part of such a file works. Both gaps are an open question for nikessel. Selectors also reach lint settings in `Cargo.toml` (`lint:NAME`).
 
-- **Refers to:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects; [NEED-015](../needs.md#need-015) Any content can be specified, not only code
+- **Refers to:** [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects; [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 
 ### <a id="anchor-r002"></a>ANCHOR-R002 The blob hash of git
 
 > spottor SHALL hash each anchored file with the blob hash of git.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
-- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `blob`, `git`, `spottor`
 - **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (autonomous), `src/anchor/hash.rs::<Format>::blob` (autonomous), `src/anchor/hash.rs::<Format>::tree` (autonomous)
 - **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids` (autonomous)
@@ -66,19 +66,19 @@ Git's blob hash lets any tool that reads git check an anchored file, and lets sp
 
 A directory takes git's tree hash, and a part of a file the blob hash of its selected text. The content hashed is what git would store, after its filters (ANCHOR-R026), and the hash is in the repository's object format (ANCHOR-R025). A reviewed hash may be stored as a prefix of 12 to 64 hex digits.
 
-- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-R026](../areas/ANCHOR.md#anchor-r026) Content as git would store it; [ANCHOR-R025](../areas/ANCHOR.md#anchor-r025) The object format of the repository
+- **Refers to:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-R026](../areas/ANCHOR.md#anchor-r026) Content as git would store it; [ANCHOR-R025](../areas/ANCHOR.md#anchor-r025) The object format of the repository
 
 ### <a id="anchor-r003"></a>ANCHOR-R003 Drift is reported
 
 > IF the content of an anchor differs from its reviewed hash, THEN spottor SHALL report drift in the anchor.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
-- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
 - **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/checks.rs::check_anchor` (autonomous)
 - **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed` (autonomous)
@@ -91,19 +91,19 @@ A directory takes git's tree hash, and a part of a file the blob hash of its sel
 
 The reviewed hash is the one in the code record (ANCHOR-D010). A changed anchor is C001, a warning, with the diff where git holds the reviewed content (ANCHOR-R012). A range found again elsewhere is reported as moved instead (ANCHOR-R006); content that is gone is C003, an error. Drift is cleared by re-reviewing the anchor, `spottor anchor --review`.
 
-- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step; [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift
+- **Refers to:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept; [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step; [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift
 
 ### <a id="anchor-r004"></a>ANCHOR-R004 No change, no drift
 
 > IF the content of each anchor matches its reviewed hash, THEN spottor SHALL report no drift.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
-- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
 - **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/hash.rs::<ObjectId>::matches` (autonomous)
 - **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift` (autonomous), test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id` (autonomous)
@@ -599,12 +599,12 @@ A reader of `show`, an area page or the trace table sees what of a requirement i
 > spottor SHALL hash anchored content in the object format of the repository.
 
 - **Status:** active since 2026-11-27
-- **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
-- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `content`, `spottor`
 - **Implemented in:** `src/anchor/hash.rs::Format` (autonomous), `src/anchor/content.rs::object_format` (autonomous)
 - **Enforced in:** test: `tests/hash.rs::a_sha256_repository_hashes_files_and_directories_as_git_does` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_sha256_ids` (autonomous)
@@ -622,12 +622,12 @@ The format is read from `extensions.objectFormat` in the config of the repositor
 > spottor SHALL hash each anchored file as git adds it, after its filters.
 
 - **Status:** active since 2026-11-27
-- **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
-- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `git`, `spottor`
 - **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::blobs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::hash_files` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::content` (autonomous)
 - **Enforced in:** test: `tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters` (autonomous)
@@ -642,205 +642,13 @@ Git hashes the files (`git hash-object --stdin-paths`), applying the line ending
 
 ## Decisions
 
-### <a id="anchor-d001"></a>ANCHOR-D001 What an anchor selects
-
-> An anchor selects a directory, a file, some lines or a named part of a file, and the anchors of an item form a tree.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** one-way
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `anchor`
-
-**Summary.**
-
-What an **anchor** can point at. An anchor ties a requirement to the content that implements or enforces it, with a hash of that content, so a change on either side is reported. What it can select decides which content a spec can govern at all, and how closely a report says what changed.
-
-**Overview.**
-
-A **content file** is any file of the repository outside the spec's own files (F26): code, a document, a configuration. **Drift** is a change to anchored content since it was last reviewed.
-
-The question is one of grain:
-- A whole file works for any type, but an edit anywhere in a large file drifts every requirement anchored to it.
-- A named part, such as a Rust function, drifts only when that part changes, but needs a parser for each language.
-- A line range works in any text file, but moves when lines above it change.
-- A document has no functions; a privacy policy is read by sections (F14).
-
-It touches:
-- the selector syntax every anchor is written in, and `check --fix`, which rewrites selectors;
-- the parsers (the PARSE area) and headings (ANCHOR-D004);
-- what happens to a range that moved (ANCHOR-D003);
-- NEED-015, which asks that any content can be governed.
-
-**Detail.**
-
-**The shapes a selector could take:**
-
-```text
-guides/                         a directory, with everything below it
-docs/privacy.md                 a whole file
-src/lib.rs:40-62                a range of lines
-src/lang/ears.rs::parse         a named part: a Rust symbol
-guides/commands.md#check        a markdown heading and its section
-```
-
-**Hard cases.**
-- **A file with no parser**, such as YAML or SQL: only the whole file or a range can select part of it, and a range shifts when lines above it change.
-- **Generated files or images:** only a directory or a whole file can govern them.
-- **Several anchors on one item:** a report can name each anchor that changed, or give one hash over all of them, which says at once whether anything changed but not what.
-- **A name that holds `#` or `:`** collides with the syntax for headings and ranges.
-
-**Comparable tools.** toulmin 0.6.0 anchored Rust by symbol and every other file only whole, by its bytes. OpenFastTrack and StrictDoc go the other way: the source names the requirement in a comment, and the tool checks the comment, so the grain is wherever the comment sits.
-
-**Effort.** Each kind of selector needs its own resolver, its own relocation when it moves, and its own line in `which`. Directories need git's tree hash (ANCHOR-D002).
-
-**Record.**
-
-F14 (nikessel, 2026-11-23): anchors to any file, widened the same day from code to content, with a privacy policy met by a markdown file as the example. F21 (nikessel, 2026-11-23) asked for ranges of lines, and noted that 0.6.0 anchored other files only whole. F28 (2026-11-23 and 24) asked for directory anchors, always recursive as a git tree is, and for anchors that compose: one item may anchor any mix of directories, files and parts.
-
-Session 1, batch 1, question 2 offered narrower reaches for the old group "spec and code in step": Rust only, a real profile boundary, or text anchors only (a file plus a mark in it), whatever the language.
-
-Session 1, batch 4, question 2 (2026-11-24) asked how an item's anchors combine: one hash over the union, one per anchor, or both.
-
-Draft SG-CONT-01 gathered these.
-
-- **Refers to:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [ANCHOR-D004](../areas/ANCHOR.md#anchor-d004) What a heading anchor selects
-
-**Question.** What may an anchor select, and how are the anchors of one item hashed together?
-
-- **Option** `four`: Four kinds: a directory, a file, a range of lines, or a named part of a file (a Rust symbol, a markdown heading). An item's anchors form a git tree, one entry each.
-  - **Gains:** Any content can be governed at the grain that fits it; a report names the one anchor that changed, and the tree's hash compares the whole item at once.
-  - **Costs:** Four resolvers, four ways to move, and a selector syntax whose `#` and `:` collide with some file names; a named part needs a parser for its language.
-  - **Shape** (summary):
-
-    ```text
-    guides/   docs/privacy.md   src/lib.rs:40-62   src/x.rs::parse   guides/a.md#check
-    ```
-
-- **Option** `marks`: Text anchors only: a mark written into any file opens and closes the anchored text, whatever the language.
-  - **Gains:** One kind for every language, with no parser and no relocation: the mark moves with the text.
-  - **Costs:** Every governed file carries marks the spec owns; a mark can be deleted or copied by hand; generated files and directories cannot hold one.
-  - **Shape** (summary):
-
-    ```text
-    # spottor:begin parse-rules ... # spottor:end parse-rules
-    ```
-
-- **Option** `symbols`: Named parts only: a symbol in code, a heading in a document, each through a parser.
-  - **Gains:** Every anchor survives edits around it with no search, and each drifts only when its own part changes; one kind to build.
-  - **Costs:** Content with no parser, a directory, or a whole document cannot be governed; each new language needs a parser first.
-  - **Shape** (summary):
-
-    ```text
-    src/lang/ears.rs::parse   guides/commands.md#check
-    ```
-
-- **Option** `whole`: Rust symbols, and every other file whole, as toulmin 0.6.0 did.
-  - **Gains:** Two kinds, both proven in 0.6.0; no ranges to relocate; a whole file needs no parser.
-  - **Costs:** A long document drifts as a whole on any edit; a directory has to be listed file by file; a privacy policy cannot be governed by section.
-  - **Shape** (summary):
-
-    ```text
-    src/lang/ears.rs::parse   docs/privacy.md
-    ```
-
-
-- **Chosen:** `four`. Because: A report then names the anchor that changed, and a document or a directory can be governed whole. The tree gives a hash for each anchor and one for the item.
-- **Rejected:** `marks`. Because: It writes the spec into the content, and content that cannot hold a mark cannot be governed.
-- **Rejected:** `symbols`. Because: A document or a whole directory could then not be governed.
-- **Rejected:** `whole`. Because: It cannot govern a section of a document or a directory, which the reach to any content asks for.
-
-### <a id="anchor-d002"></a>ANCHOR-D002 How anchored content is hashed
-
-> Content is hashed with the blob and tree hashes of git, and the reviewed hash is held in the spec file.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** one-way
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `blob`, `content`, `git`, `spec file`
-
-**Summary.**
-
-Which hash an anchor holds for its content. The hash is what makes drift visible: spottor keeps the hash of the content as it was reviewed, and reports drift when the content hashes differently. The choice decides who else can check the hash and where the reviewed content can be found again.
-
-**Overview.**
-
-An **anchor** ties a requirement to content (a directory, a file or a part of a file) by a selector and a hash. **Drift** is any change to anchored content since it was last reviewed.
-
-A hash of one's own can be fitted to the task: hash tokens, so a reformat is no drift; keep it short. Git's hashes, the blob hash of a file's bytes and the tree hash of a directory, are known to every tool that reads git, and git's object store may already hold the content behind them.
-
-It touches:
-- the stored form of every anchor's hash;
-- the diff a drift report can show (ANCHOR-D009), which needs the reviewed content found by its hash;
-- the parsers, whose normal form of a Rust part decides which edits drift it;
-- where the reviewed hash is kept: in the committed spec files, or in an index of spottor's own in the git directory.
-
-**Detail.**
-
-**The shapes.**
-
-```text
-git blob:  sha1("blob <len>\0" + bytes)       same id as `git hash-object FILE`
-git tree:  sha1("tree <len>\0" + entries)     same id as `git rev-parse HEAD:guides`
-own:       blake3(tokens)[..8]                 a fingerprint only spottor knows
-```
-
-**Hard cases.**
-- **A part of a file** has no object in git. A git-style blob hash of the part's bytes still lets spottor store and later find it, but git never made it.
-- **Git's filters** (line endings, `ident`, Git LFS) mean the bytes on disk and the bytes git hashes can differ, so a hash of the file on disk need not equal git's unless the filters are applied.
-- **SHA-256.** Git can run with SHA-256 object ids, and is moving towards it as a default; a tool on git's hashes has to follow.
-- **A reformat.** A blob hash changes on any byte. A token hash ignores formatting, so a reformat is not drift.
-
-**Comparable tools.** toulmin 0.6.0 held its own short blake3 fingerprint over tokens or bytes, in a seal with the requirement's revision. Git LFS and git-annex keep their own ids for content, with git's ids beside them.
-
-**Effort.** Git's hashes need SHA-1 and, later, SHA-256; the gix crates have both. A hash of one's own needs nothing from git.
-
-**Record.**
-
-F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's hashes where git has them, and what that would take: a part of a file hashed with git's blob algorithm through gix's low-level crates; both SHA-1 and SHA-256, since git is moving to SHA-256; git's filters applied, so a hash equals git's byte for byte.
-
-Session 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory.
-
-Draft SG-CONT-02 listed these and marked them ruled.
-
-Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says): the repository's object format, SHA-1 or SHA-256 (ANCHOR-R025), and the hash git would store after its filters (ANCHOR-R026). Value judgments by the agent: spottor's own code hashes, with `sha2` for SHA-256, not gix (VIEW-D006 is still open); git itself runs the filters (`git hash-object`), so the hash is exact for every filter, a Git LFS driver included; without git, raw bytes are hashed, since no filter can run.
-
-- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows
-
-**Question.** Which hash does an anchor hold for its content, and where is the reviewed hash kept?
-
-- **Option** `git`: Git's blob and tree hashes: a directory by its tree hash, a file by its blob hash, a part by the blob hash of its bytes. The reviewed hash is held in the committed spec files.
-  - **Gains:** Any program that reads git can check a hash; git's object store may already hold the reviewed content, which a diff needs; a clone carries what was reviewed.
-  - **Costs:** Any byte changes the hash, so a reformat drifts; SHA-256 and git's filters have to be followed to stay equal to git; a hash is 40 or 64 hex digits.
-  - **Shape** (summary):
-
-    ```json
-    code.json: {"guides/": {"hash": "9f2c…", "mode": "autonomous"}}   // git's tree id
-    ```
-
-- **Option** `own`: A hash of spottor's own, such as a short fingerprint over tokens, held with the requirement.
-  - **Gains:** Fitted to the task: a token hash ignores a reformat, the value is short, and it does not depend on git's choice of algorithm or filters.
-  - **Costs:** Nothing else can check it or find content by it, so a diff needs another way to the reviewed text; a directory needs a scheme of its own.
-  - **Shape** (summary):
-
-    ```json
-    "seal": {"fingerprint": "3fa9c1e07b21d4aa", "revision": "…"}
-    ```
-
-
-- **Chosen:** `git`. Because: Any program that reads git can then check a hash, with no tool of its own.
-- **Rejected:** `own`. Because: Nothing else could check it, and the reviewed content could not be found in git by it.
-
 ### <a id="anchor-d003"></a>ANCHOR-D003 What happens when an anchored range no longer matches
 
 > When a range does not match, its block is searched for in the file, and a block found once is reported as moved.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -859,7 +667,7 @@ The same question comes up for a heading whose section moved, a symbol that was 
 It touches:
 - what `check` reports, and what `check --fix` may rewrite (F31: `check` alone writes nothing tracked);
 - the selector in the code records;
-- ranges in structured files, which a symbol or heading anchors more steadily (ANCHOR-D001).
+- ranges in structured files, which a symbol or heading anchors more steadily (ANCHOR-D013).
 
 **Detail.**
 
@@ -889,7 +697,7 @@ F21 (nikessel, 2026-11-23) asked for ranges of lines, and that text added before
 
 The points raised with them: recording a new start line is a write, which `check` in a hook or in CI should not make; a block that appears twice cannot be placed without guessing; a range in a structured file is better anchored by its structure. F21 settled that `check` writes nothing tracked, and F31 (2026-11-24) made fixes a flag, `check --fix`. Draft SG-CONT-04.
 
-- **Refers to:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects; [ANCHOR-R006](../areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](../areas/ANCHOR.md#anchor-r007) Fix records the new place
+- **Refers to:** [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects; [ANCHOR-R006](../areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](../areas/ANCHOR.md#anchor-r007) Fix records the new place
 
 **Question.** What does spottor do when an anchored range no longer matches its reviewed hash?
 
@@ -929,7 +737,7 @@ The points raised with them: recording a new start line is a write, which `check
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -975,7 +783,7 @@ Covering the heading line alone, a change to "Runs every check." does not drift 
 
 F14 (nikessel, 2026-11-23) gave the example of a privacy policy in markdown as content a requirement governs. F21's open points (2026-11-23) said a range in a structured file is better anchored by its structure. Draft SG-CONT-03 proposed heading anchors, marked for review, with a renamed heading whose section is unchanged treated as moved.
 
-- **Refers to:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects; [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [ANCHOR-R005](../areas/ANCHOR.md#anchor-r005) A heading selects its section; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects; [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [ANCHOR-R005](../areas/ANCHOR.md#anchor-r005) A heading selects its section; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "This is the structure anchor for documents (F14's privacy policy)."
 
 **Question.** What does an anchor on a markdown heading select?
@@ -1392,7 +1200,7 @@ toulmin 0.6.0 had `which`. Draft SG-CONT-08 proposed `which FILE[:LINE]`, with n
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `drift`, `git`
@@ -1403,7 +1211,7 @@ What a reviewer is shown when anchored content has drifted. A hash says only tha
 
 **Overview.**
 
-**Drift** is a change to anchored content since it was last reviewed. An **anchor** holds the hash of the content as reviewed, which is git's blob or tree hash (ANCHOR-D002). So git's object store may still hold the reviewed content under that hash, if it was staged, committed or written there.
+**Drift** is a change to anchored content since it was last reviewed. An **anchor** holds the hash of the content as reviewed, which is git's blob or tree hash (ANCHOR-D015). So git's object store may still hold the reviewed content under that hash, if it was staged, committed or written there.
 
 The reviewer then reads the change, decides whether the requirement still holds, and re-reviews the anchor or fixes the code.
 
@@ -1442,7 +1250,7 @@ warning[C001]: the content of src/anchor/which.rs::run has changed (3fa9c1e0 -> 
 
 Draft SG-CONT-09 raised the question, marked for review, noting that the reviewed content is usually still in git's object store, since its hash is git's. toulmin 0.6.0 had looked for it in the project's history.
 
-- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift
+- **Refers to:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift
 
 **Question.** What does a drift report show the reviewer?
 
@@ -1760,6 +1568,319 @@ Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (ru
 
 </details>
 
+### <a id="anchor-d013"></a>ANCHOR-D013 What an anchor selects
+
+> An anchor selects a directory, a file, some lines or a named part of a file.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `anchor`
+
+**Summary.**
+
+What an **anchor** can point at. An anchor ties a requirement to the content that implements or enforces it, with a hash of that content, so a change on either side is reported. What it can select decides which content a spec can govern at all, and how closely a report says what changed.
+
+**Overview.**
+
+A **content file** is any file of the repository outside the spec's own files (F26): code, a document, a configuration. **Drift** is a change to anchored content since it was last reviewed.
+
+The question is one of grain:
+- A whole file works for any type, but an edit anywhere in a large file drifts every requirement anchored to it.
+- A named part, such as a Rust function, drifts only when that part changes, but needs a parser for each language.
+- A line range works in any text file, but moves when lines above it change.
+- A document has no functions; a privacy policy is read by sections (F14).
+
+It touches the selector syntax and `check --fix`, which rewrites selectors; the parsers (the PARSE area) and headings (ANCHOR-D004); what happens to a range that moved (ANCHOR-D003); and NEED-015, which asks that any content can be governed. How the anchors of one item are hashed together is a question of its own (ANCHOR-D014).
+
+**Detail.**
+
+**The shapes a selector could take:**
+
+```text
+guides/                         a directory, with everything below it
+docs/privacy.md                 a whole file
+src/lib.rs:40-62                a range of lines
+src/lang/ears.rs::parse         a named part: a Rust symbol
+guides/commands.md#check        a markdown heading and its section
+```
+
+**Hard cases.**
+- **A file with no parser**, such as YAML or SQL: only the whole file or a range can select part of it, and a range shifts when lines above it change.
+- **Generated files or images:** only a directory or a whole file can govern them.
+- **A name that holds `#` or `:`** collides with the syntax for headings and ranges.
+
+**Comparable tools.** toulmin 0.6.0 anchored Rust by symbol and every other file only whole, by its bytes. OpenFastTrack and StrictDoc go the other way: the source names the requirement in a comment, and the tool checks the comment, so the grain is wherever the comment sits.
+
+**Effort.** Each kind of selector needs its own resolver, its own relocation when it moves, and its own line in `which`. Directories need git's tree hash (ANCHOR-D015).
+
+**Record.**
+
+F14 (nikessel, 2026-11-23): anchors to any file, widened the same day from code to content, with a privacy policy met by a markdown file as the example. F21 (nikessel, 2026-11-23) asked for ranges of lines, and noted that 0.6.0 anchored other files only whole. F28 (2026-11-23 and 24) asked for directory anchors, always recursive as a git tree is.
+
+Session 1, batch 1, question 2 offered narrower reaches for the old group "spec and code in step": Rust only, a real profile boundary, or text anchors only (a file plus a mark in it), whatever the language. Draft SG-CONT-01 gathered these.
+
+It was first ruled together with how an item's anchors combine, as ANCHOR-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [ANCHOR-D004](../areas/ANCHOR.md#anchor-d004) What a heading anchor selects; [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects (retired); [ANCHOR-D014](../areas/ANCHOR.md#anchor-d014) How the anchors of one item are hashed together; [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
+
+**Question.** What may an anchor select?
+
+- **Option** `four`: Four kinds: a directory, a file, a range of lines, or a named part of a file (a Rust symbol, a markdown heading).
+  - **Gains:** Any content can be governed at the grain that fits it, and a report names the one anchor that changed.
+  - **Costs:** Four resolvers, four ways to move, and a selector syntax whose `#` and `:` collide with some file names; a named part needs a parser for its language.
+  - **Shape** (summary):
+
+    ```text
+    guides/   docs/privacy.md   src/lib.rs:40-62   src/x.rs::parse   guides/a.md#check
+    ```
+
+- **Option** `marks`: Text anchors only: a mark written into any file opens and closes the anchored text, whatever the language.
+  - **Gains:** One kind for every language, with no parser and no relocation: the mark moves with the text.
+  - **Costs:** Every governed file carries marks the spec owns; a mark can be deleted or copied by hand; generated files and directories cannot hold one.
+  - **Shape** (summary):
+
+    ```text
+    # spottor:begin parse-rules ... # spottor:end parse-rules
+    ```
+
+- **Option** `symbols`: Named parts only: a symbol in code, a heading in a document, each through a parser.
+  - **Gains:** Every anchor survives edits around it with no search, and each drifts only when its own part changes; one kind to build.
+  - **Costs:** Content with no parser, a directory, or a whole document cannot be governed; each new language needs a parser first.
+  - **Shape** (summary):
+
+    ```text
+    src/lang/ears.rs::parse   guides/commands.md#check
+    ```
+
+- **Option** `whole`: Rust symbols, and every other file whole, as toulmin 0.6.0 did.
+  - **Gains:** Two kinds, both proven in 0.6.0; no ranges to relocate; a whole file needs no parser.
+  - **Costs:** A long document drifts as a whole on any edit; a directory has to be listed file by file; a privacy policy cannot be governed by section.
+  - **Shape** (summary):
+
+    ```text
+    src/lang/ears.rs::parse   docs/privacy.md
+    ```
+
+
+- **Chosen:** `four`. Because: A report then names the anchor that changed, and a document or a directory can be governed whole.
+- **Rejected:** `marks`. Because: It writes the spec into the content, and content that cannot hold a mark cannot be governed.
+- **Rejected:** `symbols`. Because: A document or a whole directory could then not be governed.
+- **Rejected:** `whole`. Because: It cannot govern a section of a document or a directory, which the reach to any content asks for.
+
+### <a id="anchor-d014"></a>ANCHOR-D014 How the anchors of one item are hashed together
+
+> The anchors of an item form a tree, with a hash for each anchor and one for the item.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `anchor`
+
+**Summary.**
+
+How the hashes of an item's several anchors add up. One item may anchor any mix of directories, files and parts, and a drift report can name each anchor that changed, give one hash that says whether anything changed, or do both.
+
+**Overview.**
+
+An **anchor** ties a requirement to content by a selector and a hash (ANCHOR-D013); **drift** is a change to anchored content since it was last reviewed. A requirement often has several anchors: a function, the test that enforces it, a section of a guide.
+
+Two things are wanted from their hashes:
+- a report that names the anchor that changed, so a reviewer reads one diff, not all of them;
+- one value for the whole item, so a reader or a program can tell at once whether anything changed.
+
+A hash per anchor gives the first, a hash over the union gives the second. Git's tree object holds a hash per entry and has a hash of its own, so it gives both (ANCHOR-D015).
+
+It touches the stored form of the reviewed hashes (ANCHOR-D016), the drift report (ANCHOR-D009) and F28, which asked that anchors compose.
+
+**Detail.**
+
+**Scenario.** ANCHOR-R003 is anchored to `src/anchor/drift.rs::report`, to `tests/anchor.rs` and to the heading `guides/commands.md#check`. Someone edits the guide.
+- One hash per anchor: the report names the heading, and the other two stay quiet.
+- One hash over the union: the report says the item drifted, and the reviewer has to look through all three.
+- A tree: the entry for the heading differs, and so does the item's own hash.
+
+**Shape.**
+
+```text
+tree  4b825d...   ANCHOR-R003
+  blob  e69de2...   src/anchor/drift.rs::report
+  blob  9daeaf...   tests/anchor.rs
+  blob  1f0a33...   guides/commands.md#check
+```
+
+**Hard cases.**
+- **Order.** A union hash changes when the anchors are listed in another order unless they are sorted; a tree sorts its entries by name.
+- **An anchor added or removed** changes the item's hash, though no content changed.
+
+**Record.**
+
+F28 (nikessel, 2026-11-23 and 24) asked for anchors that compose: one item may anchor any mix of directories, files and parts. Session 1, batch 4, question 2 (2026-11-24) asked how an item's anchors combine, with three options: one hash over the union, one per anchor, or both. nikessel answered both, and described it as a git tree, one entry for each anchor.
+
+It was first ruled together with what an anchor selects, as ANCHOR-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects (retired); [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows; [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects; [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
+
+**Question.** How are the anchors of one item hashed together?
+
+- **Option** `each`: One hash for each anchor, and nothing for the item as a whole.
+  - **Gains:** Each report names the anchor that changed; nothing to build beyond the anchors' own hashes.
+  - **Costs:** Whether an item changed at all is read only by comparing every anchor in turn, and no single value stands for the item.
+- **Option** `tree`: The anchors of an item form a git tree, one entry each: a hash for each anchor, and the tree's hash for the item.
+  - **Gains:** A report names the one anchor that changed, and the tree's hash compares the whole item at once, in a form git can read.
+  - **Costs:** A tree to build for every item, with entry names drawn from selectors; adding or removing an anchor changes the item's hash.
+  - **Shape** (summary):
+
+    ```text
+    tree <item>   blob <anchor 1>   blob <anchor 2>
+    ```
+
+- **Option** `union`: One hash over the union of the item's anchored content, and no hash for each anchor.
+  - **Gains:** One short value per item, cheap to store and to compare.
+  - **Costs:** A report says only that the item drifted, so a reviewer reads every anchor to find which one changed.
+
+- **Chosen:** `tree`. Because: A report then names the anchor that changed, and one hash still says whether the item changed at all.
+- **Rejected:** `each`. Because: No one value would say whether the item changed, so a reader would compare every anchor in turn.
+- **Rejected:** `union`. Because: A report could then not say which anchor changed.
+
+### <a id="anchor-d015"></a>ANCHOR-D015 Which hash an anchor holds for its content
+
+> Content is hashed with the blob and tree hashes of git.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `blob`, `content`, `git`
+
+**Summary.**
+
+Which hash an anchor holds for its content. The hash is what makes drift visible: spottor keeps the hash of the content as it was reviewed, and reports drift when the content hashes differently. The choice decides who else can check the hash and where the reviewed content can be found again.
+
+**Overview.**
+
+An **anchor** ties a requirement to content (a directory, a file or a part of a file) by a selector and a hash. **Drift** is any change to anchored content since it was last reviewed.
+
+A hash of one's own can be fitted to the task: hash tokens, so a reformat is no drift; keep it short. Git's hashes, the blob hash of a file's bytes and the tree hash of a directory, are known to every tool that reads git, and git's object store may already hold the content behind them.
+
+It touches:
+- the stored form of every anchor's hash, and where the reviewed one is kept (ANCHOR-D016);
+- the diff a drift report can show (ANCHOR-D009), which needs the reviewed content found by its hash;
+- the parsers, whose normal form of a Rust part decides which edits drift it.
+
+**Detail.**
+
+**The shapes.**
+
+```text
+git blob:  sha1("blob <len>\0" + bytes)       same id as `git hash-object FILE`
+git tree:  sha1("tree <len>\0" + entries)     same id as `git rev-parse HEAD:guides`
+own:       blake3(tokens)[..8]                 a fingerprint only spottor knows
+```
+
+**Hard cases.**
+- **A part of a file** has no object in git. A git-style blob hash of the part's bytes still lets spottor store and later find it, but git never made it.
+- **Git's filters** (line endings, `ident`, Git LFS) mean the bytes on disk and the bytes git hashes can differ, so a hash of the file on disk need not equal git's unless the filters are applied.
+- **SHA-256.** Git can run with SHA-256 object ids, and is moving towards it as a default; a tool on git's hashes has to follow.
+- **A reformat.** A blob hash changes on any byte. A token hash ignores formatting, so a reformat is not drift.
+
+**Comparable tools.** toulmin 0.6.0 held its own short blake3 fingerprint over tokens or bytes, in a seal with the requirement's revision. Git LFS and git-annex keep their own ids for content, with git's ids beside them.
+
+**Record.**
+
+F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's hashes where git has them, and what that would take: a part of a file hashed with git's blob algorithm through gix's low-level crates; both SHA-1 and SHA-256, since git is moving to SHA-256; git's filters applied, so a hash equals git's byte for byte. Draft SG-CONT-02 listed these and marked them ruled.
+
+Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says): the repository's object format, SHA-1 or SHA-256 (ANCHOR-R025), and the hash git would store after its filters (ANCHOR-R026). Value judgments by the agent: spottor's own code hashes, with `sha2` for SHA-256, not gix (VIEW-D006 is still open); git itself runs the filters (`git hash-object`); without git, raw bytes are hashed, since no filter can run.
+
+It was first ruled together with where the reviewed hash is kept, as ANCHOR-D002, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows; [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed (retired); [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
+
+**Question.** Which hash does an anchor hold for its content?
+
+- **Option** `git`: Git's blob and tree hashes: a directory by its tree hash, a file by its blob hash, a part by the blob hash of its bytes.
+  - **Gains:** Any program that reads git can check a hash, and git's object store may already hold the reviewed content, which a diff needs.
+  - **Costs:** Any byte changes the hash, so a reformat drifts; SHA-256 and git's filters have to be followed to stay equal to git; a hash is 40 or 64 hex digits.
+- **Option** `own`: A hash of spottor's own, such as a short fingerprint over tokens, held with the requirement.
+  - **Gains:** Fitted to the task: a token hash ignores a reformat, the value is short, and it does not depend on git's choice of algorithm or filters.
+  - **Costs:** Nothing else can check it or find content by it, so a diff needs another way to the reviewed text; a directory needs a scheme of its own.
+
+- **Chosen:** `git`. Because: Any program that reads git can then check a hash, with no tool of its own.
+- **Rejected:** `own`. Because: Nothing else could check it, and the reviewed content could not be found in git by it.
+
+### <a id="anchor-d016"></a>ANCHOR-D016 Where the reviewed hash of an anchor is kept
+
+> The reviewed hash of an anchor is held in the committed spec files.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `anchor`, `spec file`
+
+**Summary.**
+
+Where spottor keeps the hash of anchored content as it was last reviewed, against which drift is found. Kept in the committed spec, it travels with every clone and shows in a diff; kept in an index of spottor's own, the spec files stay quiet but a clone starts with nothing.
+
+**Overview.**
+
+**Drift** is a change to anchored content since it was last reviewed, found by comparing the content's hash (ANCHOR-D015) with the **reviewed hash**, the one recorded when someone last confirmed the requirement still holds.
+
+Two hashes are in play: the reviewed one, which changes only on a review, and the current one, which spottor works out on each run. Working out the current hash of a large directory costs time, so spottor may keep the current hashes in an **index** of its own, rebuilt when it cannot be read (STORE-D006).
+
+The question is where the reviewed one lives: with the spec, committed and shared, or with the current ones in the index.
+
+It touches the code records, which hold each selector's reviewed hash (ANCHOR-D010), what a clone or a CI job can check, and what a review changes in a diff.
+
+**Detail.**
+
+**Scenario.** An author reviews ANCHOR-R003 after a change to `src/anchor/drift.rs` and pushes. A CI job clones the repository and runs `check`.
+- In the spec: the clone holds the reviewed hash, so CI finds no drift, and the review shows in the pull request as a changed hash.
+- In the index: the clone has no index, so CI has nothing to compare with until the index is built, and the review leaves no trace in the commit.
+
+**Shape**, in the spec's code records:
+
+```json
+"src/anchor/drift.rs::report": {"hash": "9daeaf...", "reviewed": "2026-11-27"}
+```
+
+**Hard cases.**
+- **Two branches review the same anchor:** a hash in a committed file conflicts in a merge, and git shows it.
+- **An index lost or out of date** must be rebuilt from the content, and is never the only record of what was reviewed.
+
+**Record.**
+
+Session 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory. Draft SG-CONT-02 listed these and marked them ruled.
+
+It was first ruled together with which hash an anchor holds, as ANCHOR-D002, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed (retired); [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
+
+**Question.** Where is the hash of an anchor's content, as it was last reviewed, kept?
+
+- **Option** `index`: Both the reviewed and the current hashes are held in spottor's own index, outside the committed files.
+  - **Gains:** Reviews leave the spec files alone, so they make no diff and no merge conflict.
+  - **Costs:** A clone or a CI job starts with no reviewed hash, so it cannot check drift, and what was reviewed is lost with the index.
+- **Option** `spec`: The reviewed hash is held in the committed spec files; spottor's own index holds only current hashes.
+  - **Gains:** A clone carries what was reviewed, so CI checks drift with no state of its own, and a review shows in the diff.
+  - **Costs:** Every review writes a committed file, and two branches that review the same anchor conflict in a merge.
+  - **Shape** (summary):
+
+    ```text
+    docs/spec/<name>/code.json      reviewed hashes (committed)
+    .git/spottor/index              current hashes (rebuilt)
+    ```
+
+
+- **Chosen:** `spec`. Because: CI then finds what was reviewed in the repository, and a review is part of the history.
+- **Rejected:** `index`. Because: CI could then not check drift, and what was reviewed would not be shared.
+
 ## Questions
 
 ### <a id="anchor-q001"></a>ANCHOR-Q001 Which files the scan for spec ids reads
@@ -1905,7 +2026,7 @@ Found by the invalid-states review after the build (2026-11-25, finding 11): a l
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -1913,7 +2034,7 @@ A drift report shows the diff from the reviewed content where git holds it (ANCH
 
 **Overview.**
 
-**Drift** is a change to anchored content since its review. The reviewed hash is git's blob or tree id (ANCHOR-D002).
+**Drift** is a change to anchored content since its review. The reviewed hash is git's blob or tree id (ANCHOR-D015).
 
 When it anchors or reviews, `spottor anchor` writes the reviewed content with `git hash-object -w`: the bytes of a file or a part, or the tree objects of a directory, not its files. These loose objects are reachable from no commit or ref. Two ways lose the diff:
 - **A directory reviewed with its edits unstaged:** git never had the old files, so a later report says only "changed guides/commands.md".
@@ -1946,7 +2067,7 @@ one ref:         refs/spottor/reviewed  ->  commit  ->  tree { <hash> -> object,
 
 Found by the fidelity review after the build (2026-11-25, finding 31): a directory anchor keeps only tree ids, and git may collect the objects. The reviewers left it to nikessel as RV-FMT-04 (`docs/drafts/review/05-format.md`), since keeping objects from `gc` needs refs, which no decision covers; a ref per anchor was the reviewer's idea. F28 (2026-11-24) put spottor's own state in the git directory, never pushed, and named Git LFS, git-annex and rerere as tools that keep state there. toulmin 0.6.0 looked for reviewed content in the project's history. Checked against the code on 2026-11-26: the finding holds, and the reviewed hashes have since moved to `code.json`. The test of ANCHOR-R012 commits its files before anchoring, so it covers neither way of losing the diff.
 
-- **Refers to:** [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows; [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Refers to:** [ANCHOR-R012](../areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows; [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 
 - **Option** `blobs`: Also write the blob of every file in an anchored directory, still as loose objects.
   - **Gains:** A small change with no format change; the diff works for reviews of unstaged work.
@@ -1990,7 +2111,7 @@ Found by the fidelity review after the build (2026-11-25, finding 31): a directo
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -2021,7 +2142,7 @@ No file of this repository has such a name.
 
 Found by the review pass after the build (2026-11-25) and listed in `docs/drafts/least-confident.md` among statements that claim more than their decisions. No brief was written for it. Checked against the code on 2026-11-26: `requirement_id` in `src/cli/commands/anchor.rs` refuses other kinds, and `Target::parse` reads `#` and `:` as above.
 
-- **Refers to:** [ANCHOR-R001](../areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-D001](../areas/ANCHOR.md#anchor-d001) What an anchor selects; [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
+- **Refers to:** [ANCHOR-R001](../areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects; [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
 
 - **Option** `any-item`: Keep "an item": let decisions and other kinds hold anchors, and add the escape.
   - **Gains:** A decision can point at the code it shapes, and the statement holds as written.
@@ -2052,3 +2173,8 @@ Found by the review pass after the build (2026-11-25) and listed in `docs/drafts
 
 
 - **Answer:** open
+
+## Retired
+
+- <a id="anchor-d001"></a>ANCHOR-D001 What an anchor selects: retired 2026-11-27 (split into ANCHOR-D013 and ANCHOR-D014)
+- <a id="anchor-d002"></a>ANCHOR-D002 How anchored content is hashed: retired 2026-11-27 (split into ANCHOR-D015 and ANCHOR-D016)

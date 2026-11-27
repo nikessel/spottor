@@ -11,8 +11,12 @@
     "detail": "```toml\n[parsers]\nrs  = { builtin = \"rust\" }                                              # the default\npy  = { custom = [\"tools/spottor-python\", \"--fast\"], timeout_ms = 5000 }\ntxt = \"bytes\"                                                           # also the default\n```",
     "refs": [
       {
-        "item": "PARSE-D001",
-        "revision": "3aa2a4abf58b"
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
+      },
+      {
+        "item": "PARSE-D013",
+        "revision": "0acc3cf804a1"
       }
     ],
     "as_of": {
@@ -106,6 +110,64 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each content file with the parser that the configuration maps to its extension.",
@@ -142,8 +204,11 @@
   },
   "cites": {
     "decisions": {
-      "PARSE-D001": {
-        "revision": "3aa2a4abf58b"
+      "PARSE-D012": {
+        "revision": "8a13a2b93ebc"
+      },
+      "PARSE-D013": {
+        "revision": "0acc3cf804a1"
       }
     },
     "terms": {

@@ -177,12 +177,12 @@ After a hand edit or a merge, an author needs one command that puts every spec f
 > IF a spec records a format version newer than the binary reads, THEN spottor SHALL refuse to read it.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
-- **Cites:** [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one
+- **Cites:** [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in
 - **Terms:** `spec`, `spottor`
 - **Implemented in:** `src/store/load.rs::load` (autonomous), `src/store/load.rs::written_version` (autonomous)
 - **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message` (autonomous)
@@ -193,9 +193,9 @@ A binary that reads a format it does not know could misread a spec (NEED-023), s
 
 **Overview.**
 
-`spec.json` holds `format.version` (`MAJOR.MINOR`), which spottor reads before anything else. A newer major is S003, which cannot be lowered: nothing loads, and the message says to install a newer spottor. A newer minor is read (STORE-R014), so "newer than the binary reads" means a newer major. An older or equal version is read as the binary's own format; nothing migrates it, though STORE-D003 says `check --fix` does, an open question.
+`spec.json` holds `format.version` (`MAJOR.MINOR`), which spottor reads before anything else. A newer major is S003, which cannot be lowered: nothing loads, and the message says to install a newer spottor. A newer minor is read (STORE-R014), so "newer than the binary reads" means a newer major. An older or equal version is read as the binary's own format; nothing migrates it, though STORE-D013 says `check --fix` does, an open question.
 
-- **Refers to:** [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read
+- **Refers to:** [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read
 
 ### <a id="store-r008"></a>STORE-R008 The configuration cascades
 
@@ -362,12 +362,12 @@ It covers content files read by a parser: the built-in Rust parser or a custom p
 > WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
-- **Cites:** [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one
+- **Cites:** [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in
 - **Terms:** `spec`, `spottor`
 - **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility` (autonomous), `src/store/load.rs::load` (autonomous), `src/write/mod.rs::TxError::NewerFormat` (autonomous)
 - **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields` (autonomous), test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written` (autonomous)
@@ -384,7 +384,7 @@ Same major, newer minor: the spec loads with unknown fields skipped, and the che
 
 One of five requirements written on 2026-11-25 for needs that had none (`least-confident.md`). In session 1 batch 5 Q4 (2026-11-24), nikessel had answered "neither for now: refuse", with proper compatibility left to a type-schema crate of nikessel's (F29); NEED-024 was first written as a deferred need.
 
-- **Refers to:** [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks; [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one
+- **Refers to:** [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks; [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in
 
 ### <a id="store-r015"></a>STORE-R015 The spec around the run
 
@@ -660,105 +660,6 @@ The decision was written from F35 into the draft spec of 2026-11-25 (EV-006).
 - **Chosen:** `git`. Because: A reader then sees the old file or the new one, never part of one. The lock stops two runs from writing the same id.
 - **Rejected:** `journal`. Because: Runs are cheap to repeat, and git shows what a stopped command left behind.
 - **Rejected:** `no-lock`. Because: Two runs of `new` at once would take the same free id, and an agent often starts several runs at once. nikessel first asked for this option, then took it back on these facts.
-
-### <a id="store-d003"></a>STORE-D003 How a spec records its format and moves to a newer one
-
-> A spec records the version of its format, and a check with the fix flag moves it to the version of the binary.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `spec`
-
-**Summary.**
-
-Whether a spec records the version of the format its files are in, and how a spec moves forward when that format changes. Without either, an older binary can misread a newer spec, or an upgrade can break a spec without anyone seeing it (NEED-023).
-
-**Overview.**
-
-The **format** is the shape of the files on disk, as `docs/format.md` describes it. Two cases need care:
-- an older binary meets a spec written by a newer one, say on a CI machine nobody upgraded;
-- a newer binary meets a spec in an older format, after a field was renamed or split.
-
-Three tools are at hand:
-- a **record**: a version that spottor writes into the spec itself;
-- a **pin**: a minimum version of the tool, set by hand in the configuration, as toulmin 0.6.0's `requires`;
-- a **migration**: a step that rewrites files from an older format to a newer one.
-
-Until spottor is first published, it owes no compatibility with files an earlier build wrote (WONT-001), so migrations matter from the first release on.
-
-It touches NEED-023, NEED-024 (a newer spec is read when nothing breaks), how fixes are applied (F31: `check --fix`), and the requirements on newer formats (STORE-R007, STORE-R014).
-
-**Detail.**
-
-**Scenario.** A team upgrades spottor, and the new build adds a field to every decision. A CI job still runs the old build.
-- With no record, the old build meets a field it does not know. It either reports every decision as malformed, with no hint that the tool is too old, or it skips the field and may write the files back without it.
-- With a record, the old build reads the newer version first and refuses with a clear message.
-- With a pin, the team must have raised the pin by hand when it upgraded.
-
-**What a record holds.** The version of the tool that last wrote the spec, or a format version of its own, kept apart from the tool's. A format version lets two releases that did not change the format read each other's specs. Session 1 batch 5 Q4 asked this.
-
-**Who writes the record.** If `check` updated it, a hook or a CI run would change the working tree. If only write commands update it, a spec that is only checked keeps an old record.
-
-**What a pin covers that a record does not.** A newer binary whose checks are stricter, before any write has happened.
-
-**Comparable tools.** git records a format version in each repository's configuration (`core.repositoryformatversion`) and refuses one it does not know. toulmin 0.6.0 had a pin, `requires`, set by hand in `toulmin.toml`.
-
-**Record.**
-
-F17 (nikessel, 2026-11-23) reversed 0.6.0's rule of reading only the files its own version writes. It asked for semantic versioning; format changes marked as compatible or breaking; a `migrate` command that moves a spec forward where it can, and guidance for the agent where it cannot; and a record of the version that wrote the spec, which the tool overwrites. F23 then put compatibility off until the first release (WONT-001).
-
-Session 1 batch 3 Q3 asked how a pin and a record combine, with four options: both; the record only, an older binary refusing; the pin only; the record only, written by write commands and never by `check`. The agent put first both, with the record never written by `check`.
-
-F31 (2026-11-24) made fixes a flag on `check`, as `cargo clippy --fix`, rather than a command of their own.
-
-Later follow-ups, session 1 batch 4 Q3 and batch 5 Q4, asked what an older binary does with a newer record; STORE-R007 and STORE-R014 carry those answers.
-
-- **Refers to:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read
-
-**Question.** How does a spec record the format it is written in, and how does it move to a newer one?
-
-- **Option** `both`: A pin in the configuration and a record in the spec, the record written only by write commands, never by `check`.
-  - **Gains:** Each covers what the other misses, misread formats and stricter checks; `check` never changes the working tree.
-  - **Costs:** Two version fields to explain and keep; the pin still goes stale by hand; a spec that is only checked keeps an old record.
-- **Option** `command`: A version record, with a `migrate` command of its own that moves a spec forward.
-  - **Gains:** A migration is a step of its own, run on purpose and easy to find in the documents.
-  - **Costs:** One more command to learn; fixes then live in two places, and a user has to know which one moves the format.
-  - **Shape** (summary):
-
-    ```text
-    spottor migrate   # moves the spec to the format of this binary
-    ```
-
-- **Option** `none`: No version record: each binary reads every spec as if it were in its own format.
-  - **Gains:** Nothing to write or keep in step; no field changes on an upgrade, so an upgrade adds nothing to a diff.
-  - **Costs:** An older binary misreads a newer spec, or reports every new field as an error with no hint why; nothing tells which specs need a migration.
-- **Option** `pin`: A minimum tool version set by hand in the configuration, as 0.6.0's `requires`, and no record.
-  - **Gains:** It covers stricter checks too; one line, set on purpose, readable without the tool.
-  - **Costs:** Kept current only by hand, so it goes stale; it says what a team wants, not which format the files are in; it gives no way to migrate.
-  - **Shape** (summary):
-
-    ```toml
-    requires = "0.3.0"   # spottor.toml: an older spottor refuses
-    ```
-
-- **Option** `record`: The spec records the version of its format; `check --fix` moves a spec in an older format to the version of the binary.
-  - **Gains:** Each binary knows what it reads before reading it; a spec moves forward with the command users already run for fixes.
-  - **Costs:** A field every write keeps right; each format change needs a migration written and tested; it says nothing of a newer binary's stricter checks.
-  - **Shape** (summary):
-
-    ```text
-    spec.json: "format": {"version": "1.0"}      spottor check --fix   # 1.0 -> 1.1
-    ```
-
-
-- **Chosen:** `record`. Because: An upgrade then never breaks a spec unseen, and the migration runs where fixes already run.
-- **Rejected:** `both`. Because: The pin adds a field kept by hand, beside a record that already tells a binary which format it reads.
-- **Rejected:** `command`. Because: Fixes are one flag on `check`, not commands of their own.
-- **Rejected:** `none`. Because: A newer format would then be misread.
-- **Rejected:** `pin`. Because: A pin is set by hand and goes stale, and it says nothing of which format the files are in.
 
 ### <a id="store-d005"></a>STORE-D005 Where each item's file sits in a spec
 
@@ -1365,6 +1266,153 @@ It came up in the design of context, round 1 (2026-11-26), while the defaults of
 - **Rejected:** `docs`. Because: Nothing holds them to the code, so they drift.
 - **Rejected:** `printed`. Because: There is no file to read without the tool, and the comment on each option would live in the code.
 
+### <a id="store-d012"></a>STORE-D012 How a spec records the format it is written in
+
+> A spec records the version of its format.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `spec`
+
+**Summary.**
+
+Whether a spec records the version of the format its files are in, and in what form. Without it, an older binary can misread a newer spec, or an upgrade can break a spec without anyone seeing it (NEED-023).
+
+**Overview.**
+
+The **format** is the shape of the files on disk, as `docs/format.md` describes it. Two cases need care:
+- an older binary meets a spec written by a newer one, say on a CI machine nobody upgraded;
+- a newer binary meets a spec in an older format, after a field was renamed or split.
+
+Two tools are at hand:
+- a **record**: a version that spottor writes into the spec itself;
+- a **pin**: a minimum version of the tool, set by hand in the configuration, as toulmin 0.6.0's `requires`.
+
+How a spec in an older format is moved forward is a question of its own (STORE-D013).
+
+It touches NEED-023, NEED-024 (a newer spec is read when nothing breaks), and the requirements on newer formats (STORE-R007, STORE-R014).
+
+**Detail.**
+
+**Scenario.** A team upgrades spottor, and the new build adds a field to every decision. A CI job still runs the old build.
+- With no record, the old build meets a field it does not know. It either reports every decision as malformed, with no hint that the tool is too old, or it skips the field and may write the files back without it.
+- With a record, the old build reads the newer version first and refuses with a clear message.
+- With a pin, the team must have raised the pin by hand when it upgraded.
+
+**What a record holds.** The version of the tool that last wrote the spec, or a format version of its own, kept apart from the tool's. A format version lets two releases that did not change the format read each other's specs. Session 1 batch 5 Q4 asked this.
+
+**Who writes the record.** If `check` updated it, a hook or a CI run would change the working tree. If only write commands update it, a spec that is only checked keeps an old record.
+
+**What a pin covers that a record does not.** A newer binary whose checks are stricter, before any write has happened.
+
+**Comparable tools.** git records a format version in each repository's configuration (`core.repositoryformatversion`) and refuses one it does not know.
+
+**Record.**
+
+F17 (nikessel, 2026-11-23) reversed 0.6.0's rule of reading only the files its own version writes. It asked for semantic versioning, format changes marked as compatible or breaking, and a record of the version that wrote the spec, which the tool overwrites. F23 then put compatibility off until the first release (WONT-001).
+
+Session 1 batch 3 Q3 asked how a pin and a record combine, with four options: both; the record only, an older binary refusing; the pin only; the record only, written by write commands and never by `check`. The agent put first both, with the record never written by `check`. Later follow-ups, batch 4 Q3 and batch 5 Q4, asked what an older binary does with a newer record; STORE-R007 and STORE-R014 carry those answers.
+
+It was first ruled together with how a spec moves to a newer format, as STORE-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks; [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read; [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one (retired); [STORE-D013](../areas/STORE.md#store-d013) How a spec moves to a newer format
+
+**Question.** How does a spec record the format it is written in?
+
+- **Option** `both`: A pin in the configuration and a record in the spec, the record written only by write commands, never by `check`.
+  - **Gains:** Each covers what the other misses, misread formats and stricter checks; `check` never changes the working tree.
+  - **Costs:** Two version fields to explain and keep; the pin still goes stale by hand; a spec that is only checked keeps an old record.
+- **Option** `none`: No version record: each binary reads every spec as if it were in its own format.
+  - **Gains:** Nothing to write or keep in step; no field changes on an upgrade, so an upgrade adds nothing to a diff.
+  - **Costs:** An older binary misreads a newer spec, or reports every new field as an error with no hint why; nothing tells which specs need a migration.
+- **Option** `pin`: A minimum tool version set by hand in the configuration, as 0.6.0's `requires`, and no record.
+  - **Gains:** It covers stricter checks too; one line, set on purpose, readable without the tool.
+  - **Costs:** Kept current only by hand, so it goes stale; it says what a team wants, not which format the files are in.
+  - **Shape** (summary):
+
+    ```toml
+    requires = ">=0.7"
+    ```
+
+- **Option** `record`: The spec records the version of its format, kept right by every write.
+  - **Gains:** Each binary knows what it reads before reading it, and refuses a newer format with a clear message.
+  - **Costs:** A field every write keeps right; it says nothing of a newer binary's stricter checks.
+  - **Shape** (summary):
+
+    ```json
+    "format": "1.2"
+    ```
+
+
+- **Chosen:** `record`. Because: An upgrade then never breaks a spec unseen.
+- **Rejected:** `both`. Because: The pin adds a field kept by hand, beside a record that already tells a binary which format it reads. The agent put this option first.
+- **Rejected:** `none`. Because: A newer format would then be misread.
+- **Rejected:** `pin`. Because: A pin is set by hand and goes stale, and it says nothing of which format the files are in.
+
+### <a id="store-d013"></a>STORE-D013 How a spec moves to a newer format
+
+> A check with the fix flag moves a spec to the format version of the binary.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `spec`
+
+**Summary.**
+
+How a spec written in an older format is brought forward to the one a newer binary writes. A **migration** rewrites files from one format to the next; the question is how a user runs it, and so where it is found and documented.
+
+**Overview.**
+
+The **format** is the shape of the files on disk, and a spec records the version of its format (STORE-D012). A newer binary that meets an older version has to read it, refuse it, or move it forward.
+
+A **migration** is the step that rewrites files from an older format to a newer one, where it can, with guidance for the agent where it cannot.
+
+spottor applies its other fixes through one flag on `check`, as `cargo clippy --fix` does (F31). A migration could be one more fix, or a command of its own.
+
+Until spottor is first published, it owes no compatibility with files an earlier build wrote (WONT-001), so migrations matter from the first release on. Whether the migration is built before a format changes is asked apart (STORE-Q005).
+
+**Detail.**
+
+**Scenario.** A release renames a field of every decision. A user upgrades and runs `check`.
+- With the fix flag: `check` reports the old format and says to run `check --fix`, which rewrites every decision and the record.
+- With a command: `check` says to run `spottor migrate`, a step of its own.
+
+**Hard cases.**
+- **A change no rule can make**, such as a field split in two by meaning: the migration stops and says what the agent or author has to decide.
+- **A spec two versions behind:** migrations chain, each from one version to the next.
+- **A migration that stops halfway** has to leave a spec that a binary of one of the two versions still reads.
+
+```sh
+spottor check --fix        # moves the format with the other fixes
+spottor migrate            # a command of its own
+```
+
+**Record.**
+
+F17 (nikessel, 2026-11-23) asked for a `migrate` command that moves a spec forward where it can, and guidance for the agent where it cannot. F31 (2026-11-24) made fixes a flag on `check`, as `cargo clippy --fix`, rather than commands of their own, and so set the migration aside as a command.
+
+It was first ruled together with how a spec records its format, as STORE-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release; [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one (retired); [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in; [STORE-Q005](../areas/STORE.md#store-q005) When the migration of a spec's format is built
+
+**Question.** How does a spec written in an earlier format move to the format of a newer binary?
+
+- **Option** `command`: A `migrate` command of its own that moves a spec forward.
+  - **Gains:** A migration is a step of its own, run on purpose and easy to find in the documents.
+  - **Costs:** One more command to learn; fixes then live in two places, and a user has to know which one moves the format.
+- **Option** `fix`: `check --fix` moves a spec in an older format to the version of the binary, with the other fixes.
+  - **Gains:** A spec moves forward with the command users already run for fixes; one place for every rewrite.
+  - **Costs:** A migration is one fix among many, harder to run on its own; each format change needs a migration written and tested.
+
+- **Chosen:** `fix`. Because: The migration then runs where fixes already run.
+- **Rejected:** `command`. Because: Fixes are one flag on `check`, not commands of their own.
+
 ## Questions
 
 ### <a id="store-q001"></a>STORE-Q001 Which directories the walk for specs skips
@@ -1582,15 +1630,15 @@ Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R011
 
 ### <a id="store-q005"></a>STORE-Q005 When the migration of a spec's format is built
 
-> Should the migration that STORE-D003 rules be built, held as a deferred requirement, or left out of its ruling until a format changes?
+> Should the migration that STORE-D013 rules be built, held as a deferred requirement, or left out of the spec until a format changes?
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
-STORE-D003 rules that `check --fix` moves a spec in an older format to the binary's version. Nothing does: `--fix` only moves anchors, and no requirement states a migration. The only format is 1.0, so nothing needs one yet; the question is how the promise is held until then.
+STORE-D013 rules that `check --fix` moves a spec in an older format to the binary's version. Nothing does: `--fix` only moves anchors, and no requirement states a migration. The only format is 1.0, so nothing needs one yet; the question is how the promise is held until then.
 
 **Overview.**
 
@@ -1598,11 +1646,11 @@ A spec records `format.version` (`MAJOR.MINOR`, 1.0) in `spec.json`. A newer maj
 
 Until spottor is first published, no compatibility on disk is owed (WONT-001), so the first migration is needed at the first change of format after the first release.
 
-A ruling cannot change in place: a change of meaning is a new decision that supersedes STORE-D003.
+A ruling cannot change in place: a change of meaning is a new decision that supersedes STORE-D013.
 
 **Suggested:** defer. The promise stays on record and comes back at the event that makes it real, with no code for a case that cannot happen yet.
 
-**Why you:** STORE-D003 is your ruling (F17, F29); what it promises, and when, is yours to change.
+**Why you:** STORE-D013 is your ruling (F17, F29); what it promises, and when, is yours to change.
 
 **Detail.**
 
@@ -1614,7 +1662,7 @@ defer   STORE-Rxxx: WHEN check runs with --fix on a spec in an older format, spo
         deferred: build, until the first change of format after the first release
 build   code: a list of migration steps (empty), `check --fix` writes the record,
         a warning when a spec is older
-narrow  STORE-Dxxx supersedes STORE-D003: a spec records the version of its format
+narrow  STORE-D013 retires; STORE-D012 alone says a spec records its format version
 ```
 
 **F29's warning.** F29 also asked that `check` warn when a spec was written by an older version. Any option can add it; while there is one format version, it never fires.
@@ -1625,7 +1673,7 @@ narrow  STORE-Dxxx supersedes STORE-D003: a spec records the version of its form
 
 Found by the fidelity review after the build (2026-11-25), as an extra to finding 46: STORE-D003 says `check --fix` migrates the format, and no code and no requirement do. It went to `least-confident.md` under decisions no code carries. No brief was written for it. Before that, F17 (2026-11-23) asked for a `migrate` command and a record the tool writes, F29 settled on the record and a fix, and F31 (2026-11-24) made fixes a flag on `check`.
 
-- **Refers to:** [STORE-D003](../areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release
+- **Refers to:** [STORE-D013](../areas/STORE.md#store-d013) How a spec moves to a newer format; [STORE-R007](../areas/STORE.md#store-r007) A newer format is refused; [STORE-R014](../areas/STORE.md#store-r014) A newer format with the same first number is read; [WONT-001](../needs.md#wont-001) No compatibility on disk before the first release
 
 - **Option** `build`: Build the path now: an empty list of migration steps, `check --fix` writing the binary's version, and a warning when a spec is older.
   - **Gains:** The first change of format only adds a step; F29's warning exists from the start.
@@ -1638,20 +1686,20 @@ Found by the fidelity review after the build (2026-11-25), as an extra to findin
 
 - **Option** `defer`: Write the migration as a requirement now, deferred until the first change of format after the first release.
   - **Gains:** The promise is on record and comes back by itself; no code for a case that cannot happen yet.
-  - **Costs:** One more deferred item, and an event someone has to fire; STORE-D003 stays ahead of the code until then.
+  - **Costs:** One more deferred item, and an event someone has to fire; STORE-D013 stays ahead of the code until then.
   - **Shape** (summary):
 
     ```text
     spottor new requirement --area STORE ... && spottor defer STORE-Rxxx --act build --until EVENT
     ```
 
-- **Option** `narrow`: Supersede STORE-D003 with a ruling on the record alone, and leave migration to a decision of its own when a format first changes.
-  - **Gains:** The ruling says what holds, and no item waits on an event.
-  - **Costs:** F17's wish for migration has no item until someone remembers it; a new decision to write and link.
+- **Option** `narrow`: Retire STORE-D013, so that STORE-D012 alone rules on the format, and leave migration to a decision of its own when a format first changes.
+  - **Gains:** No ruling says more than the code holds, and no item waits on an event.
+  - **Costs:** F17's wish for migration has no item until someone remembers it; a decision to write later.
   - **Shape** (summary):
 
     ```text
-    STORE-Dxxx: A spec records the version of its format.   (supersedes STORE-D003)
+    spottor status STORE-D013 retired --cause "other:..."   (STORE-D012 stays)
     ```
 
 
@@ -1730,5 +1778,6 @@ The review of tests after the build (2026-11-25, findings 10 and 11) unanchored 
 
 ## Retired
 
+- <a id="store-d003"></a>STORE-D003 How a spec records its format and moves to a newer one: retired 2026-11-27 (split into STORE-D012 and STORE-D013)
 - <a id="store-d004"></a>STORE-D004 A run covers the specs below it: retired 2026-11-26 (superseded by [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs)
 - <a id="store-q004"></a>STORE-Q004 Whether spottor keeps an index of content hashes: retired 2026-11-27 (answered)

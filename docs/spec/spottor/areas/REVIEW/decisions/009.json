@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Which events a deferral or a review point can wait on. Some things that should bring work back are visible in the spec; others happen outside it, in git or in the world, and only a person knows of them.",
-    "overview": "An **event** is something that brings back whatever waits on it (REVIEW-D002). A **backstop** is a date that is sure to fire, which ends every chain of events (REVIEW-D003).\n\nWhat the spec itself shows: a date; an item reaching a state (accepted, answered, built, retired); a report being written; a grade reaching a level; an area being built (each requirement in force in it is built); a deferral coming back.\n\nWhat it does not show: a second user starting to use the tool, a release, a branch merged, a customer saying yes.\n\nThe problem: a list too short leaves real triggers without a name, and an author picks a date and guesses. A list too long ties the tool to sources it has to read on every run.\n\nIt touches the file format of points, the commands that name them, and the guide.",
+    "overview": "An **event** is something that brings back whatever waits on it (REVIEW-D002). A **backstop** is a date that is sure to fire, which ends every chain of events (REVIEW-D025, REVIEW-D026).\n\nWhat the spec itself shows: a date; an item reaching a state (accepted, answered, built, retired); a report being written; a grade reaching a level; an area being built (each requirement in force in it is built); a deferral coming back.\n\nWhat it does not show: a second user starting to use the tool, a release, a branch merged, a customer saying yes.\n\nThe problem: a list too short leaves real triggers without a name, and an author picks a date and guesses. A list too long ties the tool to sources it has to read on every run.\n\nIt touches the file format of points, the commands that name them, and the guide.",
     "detail": "**Scenarios.**\n- MODEL-A001 assumes one user. It should come back when a second user turns up, which nothing in the repository shows.\n- A deferral waits until the next release, which is a git tag.\n- A decision waits until an area is built.\n\n**Hard cases.**\n- An event that only a person can fire, and nobody fires. Its backstop brings the waits back at its date.\n- A git tag that is moved or deleted after it fired.\n- An event named in one branch and fired in another.\n\n**The shapes:**\n\n```text\nspec:    --until STORE:built        --until EV-007:written     --until MODEL-A001:high\nnamed:   --until second-user --know \"A second user opens an issue.\" --backstop 2027-06-01\n         spottor fire second-user\ngit:     --until tag:v1.0\n```",
     "record": "REVIEW-D002 left the list of events to the topic of grounds and staleness. Session 2, batch 12, question 3 (2026-11-25) asked which events a wait can name, with three options: only what the tool sees in the spec; that, and named events an author declares and fires by hand, each with a backstop; that, and events from outside the spec (a git tag, a release, a branch merged). Draft SG-GRND-09 holds the same text.\n\ntoulmin 0.6.0 brought an assumption back at a date, when a named spike concluded, or when a named need came into force (F40).",
     "refs": [
@@ -16,8 +16,8 @@
         "revision": "888c8652b43c"
       },
       {
-        "item": "REVIEW-D003",
-        "revision": "c9b5304ecc48"
+        "item": "REVIEW-D025",
+        "revision": "6e0a34b956d0"
       },
       {
         "item": "MODEL-A001",
@@ -109,6 +109,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

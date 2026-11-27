@@ -10,7 +10,7 @@
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Needs:** [NEED-001](needs.md#need-001) A developer can explain the product and defend it; [NEED-002](needs.md#need-002) The human decides how far the agent goes; [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote; [NEED-004](needs.md#need-004) Care matches what is at stake; [NEED-005](needs.md#need-005) The human keeps knowing what was built; [NEED-006](needs.md#need-006) Decisions come before the content that carries them out; [NEED-007](needs.md#need-007) A reader can tell built from planned; [NEED-008](needs.md#need-008) A reader knows how far to trust each item; [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds; [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [NEED-011](needs.md#need-011) A builder adds nothing unwanted; [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed; [NEED-014](needs.md#need-014) Whoever changes content finds the spec about it; [NEED-015](needs.md#need-015) Any content can be specified, not only code; [NEED-016](needs.md#need-016) Items are written right the first time; [NEED-017](needs.md#need-017) Each statement reads one way; [NEED-018](needs.md#need-018) A citation stays correct; [NEED-019](needs.md#need-019) The spec holds what matters now, without losing what came before; [NEED-020](needs.md#need-020) A check never passes on a misread file; [NEED-021](needs.md#need-021) A spec is usable without the tool; [NEED-022](needs.md#need-022) It fits any repository's layout; [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks; [NEED-025](needs.md#need-025) It is fast enough to run on every edit; [NEED-026](needs.md#need-026) It stays fast on a very large repository; [NEED-027](needs.md#need-027) It does not flood its caller; [NEED-028](needs.md#need-028) Existing content can be specified; [NEED-029](needs.md#need-029) A person reads the whole spec; [NEED-030](needs.md#need-030) A run cut short never breaks a spec; [NEED-031](needs.md#need-031) Time is measured, not estimated; [NEED-032](needs.md#need-032) The documented defaults are the tool's defaults
 
 **Summary.**
@@ -25,7 +25,7 @@ A **user group** is a set of people the product serves. A need links to each gro
 
 F39, raised by nikessel in session 2, batch 3 (2026-11-24). In batch 4 (2026-11-25) nikessel made user groups a kind, where the agent had suggested one statement of the user base for the whole spec. In batch 5 nikessel named two groups, with the grade on each link. The agent wrote both groups from draft SG-MODL-01.
 
-- **Refers to:** [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users
+- **Refers to:** [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-D031](areas/MODEL.md#model-d031) Where a need names the users it serves
 
 ### <a id="group-002"></a>GROUP-002 Open source users
 
@@ -57,7 +57,7 @@ Session 2, batch 5, question 2 (2026-11-25): nikessel named two groups, the auth
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [GUIDE-R006](areas/GUIDE.md#guide-r006) A guide on context; [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected (retired); [MODEL-R017](areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R019](areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](areas/MODEL.md#model-r020) A missing part of a context; [MODEL-R021](areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](areas/MODEL.md#model-r022) What a level counts; [MODEL-R025](areas/MODEL.md#model-r025) Context on command; [MODEL-R026](areas/MODEL.md#model-r026) Options on command; [MODEL-R027](areas/MODEL.md#model-r027) Every option chosen or rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral; [VIEW-R010](areas/VIEW.md#view-r010) The choice after the options; [VIEW-R011](areas/VIEW.md#view-r011) A decision shown blind
 
@@ -69,13 +69,13 @@ The need behind spottor as a whole. A developer building with an agent loses tra
 
 It is written for developers of complex systems who use AI well but have started to lose oversight. They understand less of what is built and why, and they take the recommended option without thinking it through. With an agent, the amount of code outpaces what a human understands; spottor trades some speed for that understanding.
 
-Most of what records the reasons rests on it: each item carries a context (MODEL-D023), and a decision keeps its options and why each lost (MODEL-D024).
+Most of what records the reasons rests on it: each item carries a context (MODEL-D035), and a decision keeps its options and why each lost (MODEL-D024).
 
 **Record.**
 
 Session 1, question 1 (2026-11-23), nikessel on who the tool is for: "developers of highly complex systems who have been using AI well but have started to lose oversight". It became N1 of the session 1 needs draft, from that answer and from F4, whose guided way of disagreeing is slower but leaves the human understanding more.
 
-- **Refers to:** [MODEL-D023](areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D024](areas/MODEL.md#model-d024) How a decision holds its options against its answer
+- **Refers to:** [MODEL-D035](areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D024](areas/MODEL.md#model-d024) How a decision holds its options against its answer
 
 ### <a id="need-002"></a>NEED-002 The human decides how far the agent goes
 
@@ -159,7 +159,7 @@ F6, from session 0 (2026-11-23), where nikessel asked that risk be tagged relati
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R003](areas/GUIDE.md#guide-r003) The method guide; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-R018](areas/REVIEW.md#review-r018) A review joins the context; [REVIEW-R019](areas/REVIEW.md#review-r019) A review only for the person acted for; [REVIEW-R020](areas/REVIEW.md#review-r020) When a human last saw it; [REVIEW-R021](areas/REVIEW.md#review-r021) Changed since a human saw it
 
@@ -172,13 +172,13 @@ The author needs to keep knowing what was built and why, as the work goes on. Wi
 The more the agent writes, the less the human remembers of it. Three things rest on this need:
 - **check-ins**: the human recalls what was built and why, and the agent gathers the facts but does not give the answers unless the human skips (F5; AUTO-R018, AUTO-R019);
 - **the way to disagree**: the agent raises what it believes is wrong at once, and may let the human find the error, as the configuration sets (F4; GUIDE-R005);
-- **reviews**: a person's review is recorded, and so is when a human last saw an item (REVIEW-D019, REVIEW-D021).
+- **reviews**: a person's review is recorded, and so is when a human last saw an item (REVIEW-D030, REVIEW-D031).
 
 **Record.**
 
 F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after a substantial amount of work, and higher autonomy warrants more of them. It became N5 of the needs draft. The reviews and the date last seen came with the context design (2026-11-26).
 
-- **Refers to:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-D019](areas/REVIEW.md#review-d019) How a person's review of an item is held; [REVIEW-D021](areas/REVIEW.md#review-d021) When a human last saw an item
+- **Refers to:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-D029](areas/REVIEW.md#review-d029) When an item counts as taken without a human; [REVIEW-D031](areas/REVIEW.md#review-d031) What counts as a human having seen an item
 
 ### <a id="need-006"></a>NEED-006 Decisions come before the content that carries them out
 
@@ -237,7 +237,7 @@ Session 1 (2026-11-23), N7 of the needs draft, joining toulmin 0.6.0's needs 013
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R001](areas/MODEL.md#model-r001) No likelihood below high confidence; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
@@ -247,15 +247,15 @@ A reader needs to see what each item rests on, and how sure the spec is of it. W
 
 **Overview.**
 
-An item's **grounds** are the reports, assumptions and decisions it rests on. A **grade** says how sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, a likelihood (MODEL-D011). Only statements about the world carry one (MODEL-D013).
+An item's **grounds** are the reports, assumptions and decisions it rests on. A **grade** says how sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, a likelihood (MODEL-D030). Only statements about the world carry one (MODEL-D013).
 
-A need's grade sits on its link to each user group, since how sure one can be depends on who the users are (MODEL-D015). A fallen grade brings back what cites it (REVIEW-R002).
+A need's grade sits on its link to each user group, since how sure one can be depends on who the users are (MODEL-D032). A fallen grade brings back what cites it (REVIEW-R002).
 
 **Record.**
 
 Session 1 (2026-11-23), N8 of the needs draft, from toulmin 0.6.0's need 004 (show the grounds of each item). Session 2, batches 3 to 7 (2026-11-24 and 25), worked out the grades: F34 (evidence of a need comes from users) and F39 (confidence is judged against a stated user base).
 
-- **Refers to:** [MODEL-D011](areas/MODEL.md#model-d011) How a claim is graded; [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D015](areas/MODEL.md#model-d015) Where a need's grade is judged against its users; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
+- **Refers to:** [MODEL-D030](areas/MODEL.md#model-d030) Which measures a graded claim carries; [MODEL-D013](areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D032](areas/MODEL.md#model-d032) Where the grade of a need is held; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
 ### <a id="need-009"></a>NEED-009 A commitment is never on unstated weak grounds
 
@@ -287,7 +287,7 @@ F24, raised by nikessel on 2026-11-23 while correcting the README's story: the t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded; [REVIEW-R024](areas/REVIEW.md#review-r024) Doing a deferred act ends its deferral; [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error
 
@@ -299,7 +299,7 @@ The author needs each claim that no content can show false to come back for revi
 
 A **claim** is an assumption or a non-goal: a statement about the world that can stop being true. Drift is found two ways. NEED-012 finds it through content, which gives feedback at once, so content is checked wherever it can be. This need covers the rest, through events and time.
 
-The point of review is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force; a time only where no event can (REVIEW-D005, REVIEW-D003).
+The point of review is an event in the spec where one can settle the claim, such as a spike that concludes or a need that comes into force; a time only where no event can (REVIEW-D005, REVIEW-D025).
 
 **Detail.**
 
@@ -311,7 +311,7 @@ The repository is part of the world too; what matters is only whether content ca
 
 Session 1 (2026-11-23), N10 of the needs draft, from toulmin 0.6.0's need 006 (report a claim due for review), first worded as a claim "that the world falsifies". In the session 2 check-in (2026-11-24, F36), nikessel found "the world" confusing, since the repository is part of it, and the need was reworded to claims no content can show false. In batch 1, round 2, nikessel asked for events as well as times, from toulmin 0.6.0, which brings an assumption back when a spike concludes. On 2026-11-25 "can show" became "is able to show" in the statement, since spottor's language allows no modal word.
 
-- **Refers to:** [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [REVIEW-D005](areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D003](areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [WONT-002](needs.md#wont-002) No network access
+- **Refers to:** [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [REVIEW-D005](areas/REVIEW.md#review-d005) Which grades have a review point; [REVIEW-D025](areas/REVIEW.md#review-d025) Where the bound of a wait sits; [WONT-002](needs.md#wont-002) No network access
 
 ### <a id="need-011"></a>NEED-011 A builder adds nothing unwanted
 
@@ -343,7 +343,7 @@ F16 (2026-11-23), on reading toulmin 0.6.0's seventeen non-goals: the agent had 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R003](areas/ANCHOR.md#anchor-r003) Drift is reported; [ANCHOR-R004](areas/ANCHOR.md#anchor-r004) No change, no drift; [ANCHOR-R006](areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](areas/ANCHOR.md#anchor-r007) Fix records the new place; [ANCHOR-R012](areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-R016](areas/ANCHOR.md#anchor-r016) Code with no record; [ANCHOR-R017](areas/ANCHOR.md#anchor-r017) A record no requirement names; [PARSE-R004](areas/PARSE.md#parse-r004) A formatter run is never drift; [PARSE-R005](areas/PARSE.md#parse-r005) Comments never drift; [REVIEW-R022](areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](areas/REVIEW.md#review-r023) What a context explains
 
@@ -355,13 +355,13 @@ The author needs spottor to report where an item and its content went apart, and
 
 **Content** is what an anchor selects: a directory, a file, a range of lines or a named part of a file. **Drift** is what changed in it, or in its item, since the last review. Both halves of the statement are one aim: reports match what changed.
 
-This need finds drift through content; NEED-010 finds it through events and time. What rests on it includes git's hashes (ANCHOR-D002), finding a moved range again (ANCHOR-D003), drift of Rust in its tokens only (PARSE-D002), and a context that is due when what it explains changes (REVIEW-D022).
+This need finds drift through content; NEED-010 finds it through events and time. What rests on it includes git's hashes (ANCHOR-D015), finding a moved range again (ANCHOR-D003), drift of Rust in its tokens only (PARSE-D002), and a context that is due when what it explains changes (REVIEW-D022).
 
 **Record.**
 
 Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "report drift", which nikessel found too vague to act on (F15). In batch 7 (2026-11-24) nikessel wanted N13, "a report of change can be trusted", as a need of its own; in batch 8 the same day N13 was merged into this one, on the agent's reason that a false report is this need's problem. F21 and F28 shaped how content is anchored and hashed.
 
-- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) What brings a context back for another look
+- **Refers to:** [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [ANCHOR-D015](areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D003](areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches; [PARSE-D002](areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [REVIEW-D022](areas/REVIEW.md#review-d022) What brings a context back for another look
 
 ### <a id="need-013"></a>NEED-013 Nothing goes unspecified unnoticed
 
@@ -417,7 +417,7 @@ Session 1 (2026-11-23), N15 of the needs draft, from toulmin 0.6.0's need 018 (l
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [GUIDE-R009](areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
 
@@ -427,13 +427,13 @@ The author needs to govern documents and other files, not only code. A requireme
 
 **Overview.**
 
-Code comes first. An anchor selects a directory, a file, some lines or a named part of a file (ANCHOR-D001). A parser for each file type finds the named parts: bytes by default, Rust built in, and a custom program for any other type (PARSE-D001). Links are not anchored (F21), and none would be fetched (WONT-002).
+Code comes first. An anchor selects a directory, a file, some lines or a named part of a file (ANCHOR-D013). A parser for each file type finds the named parts: bytes by default, Rust built in, and a custom program for any other type (PARSE-D012). Links are not anchored (F21), and none would be fetched (WONT-002).
 
 **Record.**
 
 Session 1, question 1 (2026-11-23), nikessel: "In principle an anchor can point to any file, documents included, but the first use is code". F14, widened the same day with the privacy policy example. It became N16 of the needs draft, from toulmin 0.6.0's need 010 (any language through a profile).
 
-- **Refers to:** [ANCHOR-D001](areas/ANCHOR.md#anchor-d001) What an anchor selects; [PARSE-D001](areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [WONT-002](needs.md#wont-002) No network access
+- **Refers to:** [ANCHOR-D013](areas/ANCHOR.md#anchor-d013) What an anchor selects; [PARSE-D012](areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [WONT-002](needs.md#wont-002) No network access
 
 ### <a id="need-016"></a>NEED-016 Items are written right the first time
 
@@ -561,7 +561,7 @@ Session 1 (2026-11-23), N21 of the needs draft, from toulmin 0.6.0's need 012 (t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [ANCHOR-R025](areas/ANCHOR.md#anchor-r025) The object format of the repository; [ANCHOR-R026](areas/ANCHOR.md#anchor-r026) Content as git would store it; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
 
@@ -571,13 +571,13 @@ Other programs, and people reading a diff, need to read a spec without spottor. 
 
 **Overview.**
 
-A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so diffs stay small (STORE-R005). Content is hashed as git hashes it (ANCHOR-D002), so any git tool computes the same. A committed markdown view that differs from what spottor writes is an error (VIEW-R003), and diagnostics come as JSON on request (CLI-R005).
+A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so diffs stay small (STORE-R005). Content is hashed as git hashes it (ANCHOR-D015), so any git tool computes the same. A committed markdown view that differs from what spottor writes is an error (VIEW-R003), and diagnostics come as JSON on request (CLI-R005).
 
 **Record.**
 
 Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (any program reads the files), reshaped on the agent's suggestion: the readers include people reading diffs, and the file format was left to the session on storage. nikessel ruled JSON, one file per item, on 2026-11-25 (SG-STOR-01).
 
-- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) The format each item is written in; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D002](areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
+- **Refers to:** [STORE-D001](areas/STORE.md#store-d001) The format each item is written in; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [ANCHOR-D015](areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [VIEW-R003](areas/VIEW.md#view-r003) Views in step; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs
 
 ### <a id="need-022"></a>NEED-022 It fits any repository's layout
 
@@ -613,7 +613,7 @@ Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (a
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused
 
@@ -623,13 +623,13 @@ An author needs to upgrade spottor without a spec breaking or getting lost unnot
 
 **Overview.**
 
-A spec records the version of its format; a binary refuses a format newer than it reads (STORE-R007), and `check --fix` moves an older spec forward (STORE-D003). It applies from the first release on crates.io. Until then the non-goal WONT-001 holds: no compatibility with what an earlier build wrote.
+A spec records the version of its format; a binary refuses a format newer than it reads (STORE-R007), and `check --fix` moves an older spec forward (STORE-D013). It applies from the first release on crates.io. Until then the non-goal WONT-001 holds: no compatibility with what an earlier build wrote.
 
 **Record.**
 
 Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a version pin). F17 reversed 0.6.0's non-goal "no support for old files": semantic versioning, format changes marked compatible or breaking, migration. F29 dropped the pin set by hand. Batch 5 (2026-11-24) settled that an older binary refuses a spec in a later format (NEED-024).
 
-- **Refers to:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused; [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [WONT-001](needs.md#wont-001) No compatibility on disk before the first release; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks
+- **Refers to:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused; [STORE-D012](areas/STORE.md#store-d012) How a spec records the format it is written in; [STORE-D013](areas/STORE.md#store-d013) How a spec moves to a newer format; [WONT-001](needs.md#wont-001) No compatibility on disk before the first release; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks
 
 ### <a id="need-024"></a>NEED-024 A newer spec is read when nothing breaks
 
@@ -864,7 +864,7 @@ nikessel, round 1 of the context design (2026-11-26, context-writing.md): an exa
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -874,13 +874,13 @@ Before its first release, spottor reads only the spec files its own build writes
 
 A builder adds compatibility unasked: readers for each earlier format, shims for missing fields, a migration per change. Before release, a format change is instead applied once to this repository and every build writes the files again.
 
-Including it later costs nothing extra: from the first release on crates.io, NEED-023 holds and the version record with its migrations takes over (STORE-D003).
+Including it later costs nothing extra: from the first release on crates.io, NEED-023 holds and the version record with its migrations takes over (STORE-D012, STORE-D013).
 
 **Record.**
 
 F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverses toulmin 0.6.0's non-goal "no support for old files" only from the first release. That old non-goal was F16's one good example, since a builder writes compatibility code unasked, and the briefing found it broken in 0.6.0 itself (EV-001). In batch 7 (2026-11-24, F33) nikessel found compatibility code the one candidate a modern agent adds without asking.
 
-- **Refers to:** [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one; [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
+- **Refers to:** [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [STORE-D012](areas/STORE.md#store-d012) How a spec records the format it is written in; [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems
 - **Quotes** [EV-001](needs.md#ev-001) Briefing 1: needs, users, non-goals, systems: "The non-goal "no support for old files" sits beside schema shims for files written before modes and causes existed."
 
 ### <a id="wont-002"></a>WONT-002 No network access

@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A deferral puts one act off until a date or an event. This decides what it can be put on: a single item, a whole area, and a review that has come due. It sets how much an author writes to plan a wait, and what the record shows of reviews put off.",
-    "overview": "A **deferral** waits on one act (decide, build, review or refine) until a point brings it back (REVIEW-D008, REVIEW-D009). An **area** is a part of the spec with its own items, such as `MODEL` or `VIEW`. To **snooze** is to defer a review that is due.\n\nREVIEW-D001 says most items can be deferred, for as long as the author says. F40 adds a case it does not cover: \"when one area is implemented, the design of another comes due\".\n\nIt touches where a deferral is stored, what a deferral holds back while it waits (REVIEW-D016), what happens when it comes back (REVIEW-D015), and the events that name an area, such as `STORE:built`.",
+    "overview": "A **deferral** waits on one act (decide, build, review or refine) until a point brings it back (REVIEW-D008, REVIEW-D009). An **area** is a part of the spec with its own items, such as `MODEL` or `VIEW`. To **snooze** is to defer a review that is due.\n\nMost items can be deferred (REVIEW-D023), for as long as the author says (REVIEW-D024). F40 adds a case it does not cover: \"when one area is implemented, the design of another comes due\".\n\nIt touches where a deferral is stored, what a deferral holds back while it waits (REVIEW-D016), what happens when it comes back (REVIEW-D015), and the events that name an area, such as `STORE:built`.",
     "detail": "**Scenarios.**\n- The build of the area `VIEW` waits until `STORE` is built. On items alone, that is one deferral for each of its 13 requirements. On the area, it is one.\n- An assumption's review point comes while the author works on another area. They put the review off two weeks.\n- The refinement of a need waits on a report about its users.\n\n**Hard cases.**\n- A requirement is added to an area whose build waits. With a deferral per item, it waits only if someone remembers to add one.\n- An item deferred on its own, inside an area deferred as a whole, holds two waits.\n- A review put off five times in a row. Unless each time is recorded, it looks like a review done once.\n- Without a snooze, the only way to clear a due review is to do it, or to move the grade's point, which records a review that did not happen.\n\n**toulmin 0.6.0** had no deferral of an item or an area. An assumption came back at a date, a spike or a need; every proposed item carried a date it came back at.",
     "record": "F40 (2026-11-25, session 2, batch 4): good tooling for deferring work; nothing deferred may be forgotten. Batches 5 and 6 settled that most items can be deferred, always to a date or an event (REVIEW-D001).\n\nSession 2, batch 12, question 2 (2026-11-25) asked it, with three options: any item, each on its own; any item and an area as a whole; and also a due review, recorded as a snooze. nikessel answered questions 1 and 3 of that batch; this one went unanswered into the agent's draft spec as draft SG-GRND-08.",
     "refs": [
       {
-        "item": "REVIEW-D001",
-        "revision": "497762faf7b3"
+        "item": "REVIEW-D023",
+        "revision": "64932e138e5e"
       },
       {
         "item": "REVIEW-D008",
@@ -117,6 +117,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

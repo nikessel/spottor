@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "How strict each check is: whether each diagnostic has a level fixed in the code, or one that a project sets. Several rules end in \"refused or warned about, by configuration\", and nikessel asked for one scheme for all of them (F42).",
-    "overview": "A **diagnostic** is one finding of a check: a code such as `R003`, a name such as `weak-grounds`, a message, and the item or file. Its **level** is `allow` (not shown), `warn`, or `deny` (an error, which fails `check` and turns a write away).\n\ntoulmin 0.6.0 gave each diagnostic a fixed severity, and `check --deny-warnings` raised every warning at once. There was no level per check and no preset. F43 adds that defaults lean strict, since an agent absorbs much of the churn.\n\nIt touches what a write may add (CLI-D004), the exit code of `check` (CLI-D008), due items as a gate, and items on weak grounds (REVIEW-D006).",
+    "overview": "A **diagnostic** is one finding of a check: a code such as `R003`, a name such as `weak-grounds`, a message, and the item or file. Its **level** is `allow` (not shown), `warn`, or `deny` (an error, which fails `check` and turns a write away).\n\ntoulmin 0.6.0 gave each diagnostic a fixed severity, and `check --deny-warnings` raised every warning at once. There was no level per check and no preset. F43 adds that defaults lean strict, since an agent absorbs much of the churn.\n\nIt touches what a write may add (CLI-D004), the exit code of `check` (CLI-D008), due items as a gate, and items on weak grounds (REVIEW-D027).",
     "detail": "**Scenario.** One project wants an item on weak grounds to fail CI; another wants only a warning. With fixed levels one of them is unserved. With levels in the configuration each writes its own:\n\n```toml\n[lints]\nweak-grounds = \"deny\"\n```\n\n**Hard cases.**\n- **Errors that must stay errors.** A malformed file or a broken link means the spec cannot be read right; lowering it would hide that.\n- **Groups.** A project may want to set a whole area's checks, or all pedantic ones, at once.\n- **Nearer files.** A spec in a subdirectory may want to be stricter than the root.\n\n**Comparable tools.** rustc and clippy set allow, warn or deny per lint and per group (`clippy::pedantic`), in the code or in Cargo's `[lints]`. ESLint sets off, warn or error per rule, and shares presets through `extends`.",
     "record": "F42 (nikessel, session 2, batch 7, 2026-11-25): several rules end in \"refused or warned about, by configuration\", and these should share one scheme, something like warn-on and deny-on lists with presets, perhaps grouped by event or by kind. F42 was left for a later session on diagnostics and their defaults. Draft SG-CLI-04 (2026-11-25) made a proposal, in the review group of EV-006, fifth in the list worth a closer look.",
     "refs": [
@@ -20,8 +20,8 @@
         "revision": "51e7dd6c0d0c"
       },
       {
-        "item": "REVIEW-D006",
-        "revision": "97b47466510e"
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
       },
       {
         "item": "EV-006",
@@ -110,6 +110,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

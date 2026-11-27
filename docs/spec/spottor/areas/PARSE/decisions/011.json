@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A **custom parser** is a program that a repository's configuration names, which spottor runs to read a language it has no parser for. This decides whether checking a repository from someone else can run that program unasked, and what a user does before a check with one.",
-    "overview": "A custom parser is named per file extension in `spottor.toml`, such as `py = { custom = \"tools/spottor-python\" }` (PARSE-D001). The program is usually kept in the same repository, so whoever writes the repository writes the program.\n\n`spottor check` reads files and builds nothing (PARSE-D004). A user runs it on a branch under review, in CI, or on a repository fetched from elsewhere.\n\nIt touches how long the parser lives (PARSE-D010), whether a formatter named in the configuration is run (PARSE-D003), and safety and speed of a check (NEED-025).",
+    "overview": "A custom parser is named per file extension in `spottor.toml`, such as `py = { custom = \"tools/spottor-python\" }` (PARSE-D012, PARSE-D013). The program is usually kept in the same repository, so whoever writes the repository writes the program.\n\n`spottor check` reads files and builds nothing (PARSE-D004). A user runs it on a branch under review, in CI, or on a repository fetched from elsewhere.\n\nIt touches how long the parser lives (PARSE-D010), whether a formatter named in the configuration is run (PARSE-D003), and safety and speed of a check (NEED-025).",
     "detail": "**Scenario.** You clone a stranger's repository and run `spottor check`. Its `spottor.toml` names `tools/parse.py` as the parser for `py`. If spottor runs it, a check meant to read files runs the stranger's code.\n\n**Hard cases.**\n- The program changes after the user allowed it, in a commit pulled later.\n- An allowance kept for one repository does not cover a copy of it elsewhere, such as the tree of a base commit that a check compares against.\n- In CI each job starts from a fresh machine, so an allowance kept outside the repository has to be given again in each job.\n- A repository's own developers wrote the parser, and an extra step for them guards against nothing.\n\n**Comparable tools.** direnv runs a directory's `.envrc` only after `direnv allow`, and asks again after each change to it. Cargo runs a crate's `build.rs` with no question asked, and so does any build of code fetched from elsewhere.",
     "record": "On 2026-11-25 nikessel ruled that a further language is read through a parser per file type, one kind being a program spottor runs (draft SG-RUST-06). The agent's spike of the program option, the same day, listed a step to allow a command named in a cloned repository as an open point. Draft SG-RUST-06 then listed how the program runs as points for nikessel to review.\n\nPARSE-D007 is on the list of the least sure decisions (`least-confident.md`), with blind brief RV-PARSE-D007 (2026-11-26). Writing its context that day showed it answered two questions, how long the parser lives and whether the user allows it; it was split, and this is the second.",
     "refs": [
       {
-        "item": "PARSE-D001",
-        "revision": "3aa2a4abf58b"
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
       },
       {
         "item": "PARSE-D003",
@@ -61,6 +61,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

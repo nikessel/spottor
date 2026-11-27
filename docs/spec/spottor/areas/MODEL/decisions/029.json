@@ -1,0 +1,131 @@
+{
+  "title": "What scale a grade uses",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Some items state things about the world that the spec relies on, and those claims carry a **grade**: how sure the author is. This decides the words or numbers a grade is written in, which sets what an author can say about a weak claim and whether a reader can check what a grade means.",
+    "overview": "toulmin 0.6.0 gave each assumption one of four likelihood words, from about as likely as not to virtually certain, with ranges of its own and no word below even odds; needs had no grade.\n\nA scale can be a few words of the spec's own, a number, or a scale defined elsewhere. The IPCC, which grades findings in climate reports, defines its scales in writing, with guidance on how to apply them (EV-003):\n- **Confidence:** very low to very high, judged from the evidence and how far the sources agree.\n- **Likelihood:** ten words from exceptionally unlikely to virtually certain, each with a range of probability.\n\nWhich of those measures a claim carries is a question of its own (MODEL-D030). This one touches the guide, the converter from 0.6.0, and every check that compares grades.",
+    "detail": "**Shapes.**\n\n```json\n\"grade\": {\"confidence\": \"low\"}                   // a scale defined by the IPCC\n\"likelihood\": \"about-as-likely-as-not\"           // 0.6.0's four words\n\"grade\": 0.4                                     // a number\n```\n\n**Hard cases.**\n- *The author's need, for open-source users.* Little is known, but nobody believes users probably do not want it. A scale with no word below even odds cannot say so.\n- *Two authors grading the same claim.* With written definitions they can check each other; with words of the spec's own, each reads them their way.\n- *A number.* It reads as precise, though nobody measured it.",
+    "record": "Session 2, batch 4, question 1 asked for one confidence scale for needs and assumptions, with four options: the four IPCC words of 0.6.0, one scale extended down, low/medium/high for needs, and a number. The agent put the scale extended down first. The briefing then gained the IPCC's two measures (EV-003), and the answer took the IPCC's scales with their definitions.\n\nIt was first ruled together with which measures a claim carries, as MODEL-D011, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69"
+      },
+      {
+        "item": "MODEL-D011",
+        "revision": "e6821f559f18"
+      },
+      {
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
+      }
+    ],
+    "as_of": {
+      "revision": "4b51d223cf45"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "What scale does a grade use?",
+  "options": {
+    "ipcc": {
+      "summary": "The scales of the IPCC, confidence and likelihood, with their definitions written down and explained in the guide.",
+      "gain": "One source defines the words, so a reader can check a grade against the guidance, and the reasons for the scale rest on research.",
+      "cost": "More words to learn than the old four, and the definitions have to be kept in the guide."
+    },
+    "number": {
+      "summary": "A number between 0 and 1 for how sure the author is of the claim.",
+      "gain": "Fine steps, easy to sort, compare and add up across items.",
+      "cost": "It claims a precision nobody measured, and two authors mean different things by the same number."
+    },
+    "old-words": {
+      "summary": "The four likelihood words of 0.6.0, from about as likely as not to virtually certain, with their own ranges.",
+      "gain": "Known from 0.6.0, four words, and the converter keeps every grade as it is.",
+      "cost": "No word below even odds, no way to say the evidence is thin, and ranges that differ from the source's."
+    },
+    "one-word": {
+      "summary": "One shared scale of single words for needs and assumptions, the likelihood words extended down to unlikely.",
+      "gain": "One scale learned once, and a need can be compared with the assumption it rests on.",
+      "cost": "A need held on one person's word is graded as a probability, so thin evidence reads as unlikely."
+    },
+    "three-words": {
+      "summary": "Three words of the spec's own, low, medium and high, for how sure the spec is of a need.",
+      "gain": "Three words anyone reads at once, with nothing to look up.",
+      "cost": "No written definitions, so each author reads them their way; nothing for the likelihood an assumption states."
+    }
+  },
+  "ruling": "A grade uses the words of the IPCC, with their definitions written down and explained in the guide.",
+  "chosen": {
+    "key": "ipcc",
+    "because": "The reasons for the IPCC scale can rest on research, and a reader can check a grade against its definitions."
+  },
+  "rejected": {
+    "number": "A number claims more than any evidence gives, with no definitions to check it against.",
+    "old-words": "They had bands of their own and no measure of confidence.",
+    "one-word": "One word cannot say both how sure the evidence is and how likely the claim is.",
+    "three-words": "Words of the spec's own have no definitions a reader can check, and say nothing of likelihood."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767"
+    }
+  }
+}

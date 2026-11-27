@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A file that no parser reads is hashed as its bytes, so a change of layout alone makes its anchors drift. A formatter run before hashing would hide that in any language; the question is whether spottor runs one itself, and how, or leaves it to the user.",
-    "overview": "A file type with no parser is read as **bytes**: its anchors (the whole file, a range of lines, a heading) are hashed as written (PARSE-D001). That does no harm where a **deterministic formatter**, one that always writes the same text for the same code (black, prettier, gofmt), runs before spottor, since two layouts of the same code end as the same bytes.\n\nIt touches:\n- what a check may write: `check` is read-only, and fixes are written only under `check --fix` (F21, F31);\n- whether a check runs a program that the repository names, the same question of safety as for a custom parser (PARSE-D011);\n- the speed of a check on every edit (NEED-025).",
+    "overview": "A file type with no parser is read as **bytes**: its anchors (the whole file, a range of lines, a heading) are hashed as written (PARSE-D012). That does no harm where a **deterministic formatter**, one that always writes the same text for the same code (black, prettier, gofmt), runs before spottor, since two layouts of the same code end as the same bytes.\n\nIt touches:\n- what a check may write: `check` is read-only, and fixes are written only under `check --fix` (F21, F31);\n- whether a check runs a program that the repository names, the same question of safety as for a custom parser (PARSE-D011);\n- the speed of a check on every edit (NEED-025).",
     "detail": "**Scenario.** Python files are read as bytes. A requirement is anchored to `tools/move.py:10-30`. The author's editor reflows one long line in that range. The anchor drifts, and someone reviews a change that changed nothing.\n\n**Ways spottor could run it.**\n- *As a filter:* the configuration names a formatter that reads a file on standard input and writes it formatted to standard output (`black -`, `rustfmt --emit stdout`, `prettier --stdin-filepath`). spottor hashes what comes out; the file on disk is never touched. black takes about 0.1 s to start.\n- *In place:* spottor formats the anchored files and writes them before it checks, as a pre-commit hook does.\n- *Over the repository:* one command, such as `cargo fmt`, before each check.\n\n**Hard cases.**\n- A new release of a formatter that lays code out differently moves every hash it touches, with no change by anyone.\n- A file open in an editor is rewritten under it.\n- CI and every author need the same formatter at the same version for the hashes to agree.\n\n**Comparable tools.** pre-commit runs formatters that rewrite files in place before a commit. CI jobs commonly run a formatter in check mode (`cargo fmt --check`) and fail on a difference.",
     "record": "The question came from the ruling on parsers per file type (draft SG-RUST-06, 2026-11-25): a file type without a parser is hashed as bytes, which does no harm where a deterministic formatter runs first. nikessel then raised that spottor could run that formatter itself, on the files it checks or on the whole repository. The agent put it the same day as draft SG-RUST-07, with four options: a filter for each file type, a run in place before a check, one command over the repository, or none, with the guide telling the user to run the formatter first, in a hook or in CI.\n\nBuilt in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). spottor ran no formatter already; the guide did not yet recommend one. The method guide now has a section on files read as bytes, anchored by GUIDE-R009.",
     "refs": [
       {
-        "item": "PARSE-D001",
-        "revision": "3aa2a4abf58b"
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
       },
       {
         "item": "PARSE-D011",
@@ -88,6 +88,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

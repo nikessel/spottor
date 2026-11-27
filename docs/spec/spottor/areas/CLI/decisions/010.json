@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "What happens when an item must leave its area, or take another number: whether it gets a new id, and what becomes of the old one. Ids are cited in other items, commits and documents, so this decides which of those citations still lead somewhere (NEED-018).",
-    "overview": "Ids are per area: `STORE-R004` lives in STORE. An item moves when areas are split or merged, when it was filed in the wrong area, or when its id clashes with another branch's (CLI-D001).\n\nA **tombstone** is a record, kept in the spec's hidden files, that an id was given and what became of it (F10). Ids are never given twice: the next id counts every id ever given (MODEL-R007).\n\nMentions live in link fields (citations, parents, the answer to a question) and in prose. Citations outside the spec, in commit messages and pull requests, cannot be rewritten.\n\nIt touches `check --base`, which must match an item across a move (CLI-D011), and every command that takes an id.",
+    "overview": "Ids are per area: `STORE-R004` lives in STORE. An item moves when areas are split or merged, when it was filed in the wrong area, or when its id clashes with another branch's (CLI-D023).\n\nA **tombstone** is a record, kept in the spec's hidden files, that an id was given and what became of it (F10). Ids are never given twice: the next id counts every id ever given (MODEL-R007).\n\nMentions live in link fields (citations, parents, the answer to a question) and in prose. Citations outside the spec, in commit messages and pull requests, cannot be rewritten.\n\nIt touches `check --base`, which must match an item across a move (CLI-D011), and every command that takes an id.",
     "detail": "**Scenario.** `MOVE-R002` is moved to the area `FILE` and becomes `FILE-R002`. Three places name it: a decision's citation inside the spec, a commit message \"fix MOVE-R002 drift\", and a sentence in another item's context.\n\n**Hard cases.**\n- **Chains.** An item moved twice: the oldest id must still lead to it.\n- **Erased ids.** An id whose item was deleted leads nowhere, and should say so.\n- **On purpose.** Prose that names the old id deliberately, such as \"was MOVE-R002 until the split\".\n\n**Comparable tools.** toulmin 0.6.0 had `renumber` and `move`, and recorded the old ids it took away. A wiki keeps a redirect under a page's old name.",
     "record": "F10 (nikessel, 2026-11-23): an item can be deleted, its id is never reused, and a tombstone records that the id was used. Draft SG-IDEN-04 (2026-11-25), in the auto group of EV-006, following F10 and the rule on ids that clash across branches (SG-IDEN-02), which needs a renumber too.",
     "refs": [
@@ -20,7 +20,7 @@
         "revision": "39333c136ecd"
       },
       {
-        "item": "CLI-D001",
+        "item": "CLI-D023",
         "revision": "24a45b273fa5"
       },
       {
@@ -114,6 +114,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

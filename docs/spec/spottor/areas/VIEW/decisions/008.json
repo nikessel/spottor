@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A context has four levels, from a short summary to the full record (MODEL-D025). This decides how many of them spottor prints, and who picks the depth: spottor, from how long ago a human saw the item, or the reader. It sets what the committed views hold and what an agent is given (NEED-027).",
-    "overview": "The **levels** are `summary`, `overview`, `detail` and `record`, each adding to the one before. An option's shapes also sit at a level (MODEL-D027).\n\nThe rule by date: the longer since a human last saw an item (REVIEW-D021), the more of its context a reader needs. `summary` within 7 days, `overview` within 30, `detail` within 90, everything after that or if never.\n\nThree readers:\n- a person reading the committed views on GitHub;\n- the agent, running `show` to bring an item up;\n- the viewer kept outside spottor.\n\nIt touches VIEW-D005 (what the output may depend on), VIEW-D003 (committed views), the guide on context (GUIDE-D006), and NEED-027.",
+    "overview": "The **levels** are `summary`, `overview`, `detail` and `record`, each adding to the one before. An option's shapes also sit at a level (MODEL-D027).\n\nThe rule by date: the longer since a human last saw an item (REVIEW-D031), the more of its context a reader needs. `summary` within 7 days, `overview` within 30, `detail` within 90, everything after that or if never.\n\nThree readers:\n- a person reading the committed views on GitHub;\n- the agent, running `show` to bring an item up;\n- the viewer kept outside spottor.\n\nIt touches VIEW-D005 (what the output may depend on), VIEW-D003 (committed views), the guide on context (GUIDE-D006), and NEED-027.",
     "detail": "**Scenario.** VIEW-D001 was last seen by a human on 2026-11-25; AUTO-D007 never. By the rule, VIEW-D001 shows its summary until 2026-12-02, its overview until 2026-12-25, and so on; AUTO-D007 shows everything.\n\nIf the views applied the rule, `views/areas/VIEW.md` would change on 2026-12-02 with no commit, and a check comparing committed views with a fresh render would fail that morning.\n\n**The agent's case.** Bringing an item up for nikessel, the agent wants the depth nikessel needs, which can differ from what fits an unknown reader. A command that takes a level lets it ask:\n\n```text\nspottor show AUTO-D007 --level overview\n```\n\n**Hard cases.** JSON output for agents; option shapes at levels deeper than the one asked; references and quotes, which belong to no level.\n\n**Comparable tools.** `git log --oneline` against `git log`; `--help` against `-h` in clap: the reader asks for the depth.",
     "record": "In decision context batch 1, question 4 (2026-11-26), nikessel said the interface \"shows less context by default when the human was there from the start, more the more autonomous the work was; all of it stays viewable.\" In round 1 of the design of context the same day, nikessel set the viewer's default depth by one measure, the time since a human last looked, with never as the longest time. Round 2 agreed the 7, 30 and 90 day depths for the viewer. Round 3, question 5, asked where the rule applies: in spottor's own output, or in the viewer and the guide.",
     "refs": [
@@ -20,7 +20,7 @@
         "revision": "3209d1f3bc67"
       },
       {
-        "item": "REVIEW-D021",
+        "item": "REVIEW-D031",
         "revision": "dc32628ec8a3"
       },
       {
@@ -104,6 +104,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

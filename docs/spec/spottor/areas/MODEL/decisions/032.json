@@ -1,0 +1,106 @@
+{
+  "title": "Where the grade of a need is held",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "A need links to the groups of users it serves (MODEL-D031). This decides whether it holds one grade, or one for each group, and so whether a need can be sure for one group and unknown for another.",
+    "overview": "A **grade** says how sure the spec is of a claim: a confidence, and a likelihood only at high confidence or above (MODEL-D030, MODEL-D012). A **user group** is an item that says who some of the users are, and a need links to each group it serves.\n\nThe same need can be near certain for the author, who asked for it, and unknown for everyone else, whom nobody asked. One grade per need has to pick one of the two.\n\nIt touches which groups this spec names (MODEL-D022), the grade on each link (MODEL-R006), and when a grade comes back for review, since no content can show a confidence wrong (F36).",
+    "detail": "**Scenario.** NEED-031 asks that time on a spec is measured, not estimated. nikessel asked for it, so for the author it is near certain. Whether open source users want it is unknown: nobody has asked them, so the confidence is low and no likelihood can be given.\n\n```json\n\"serves\": {\"GROUP-001\": {\"revision\": \"…\", \"grade\": {\"confidence\": \"high\"}},\n           \"GROUP-002\": {\"revision\": \"…\", \"grade\": {\"confidence\": \"low\"}}}\n```\n\n**Hard cases.**\n- A need serves only one group. It then holds one grade either way.\n- Sorting needs by how sure they are: with a grade per link, a sort has to pick a group or the lowest grade.",
+    "record": "Batch 5, question 2 (2026-11-25) asked where the grade sits once two uses were named: on the need, judged against the widest group, or on each link from a need to a group.\n\nIt was first ruled together with where a need names its users, as MODEL-D015, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-031",
+        "revision": "b640f8db0c8b"
+      },
+      {
+        "item": "MODEL-D015",
+        "revision": "e9330b8c69fb"
+      },
+      {
+        "item": "MODEL-D022",
+        "revision": "c743bf563b0d"
+      },
+      {
+        "item": "MODEL-D031",
+        "revision": "8ace4d3a888a"
+      },
+      {
+        "item": "MODEL-R006",
+        "revision": "7875bd8c5a19"
+      }
+    ],
+    "as_of": {
+      "revision": "f854271af514"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Where does a need hold its grade, once it names the groups it serves?",
+  "options": {
+    "link-grade": {
+      "summary": "Each link from a need to a group holds its own grade.",
+      "gain": "One need can be near certain for the author and unknown for everyone else, and each link pins the group's revision.",
+      "cost": "A grade to set and review for each pair of need and group; no single grade to sort needs by."
+    },
+    "need-grade": {
+      "summary": "The need holds one grade, judged against the widest group it serves.",
+      "gain": "One grade per need, as easy to read and sort as a single number, while the links still say whom the need serves.",
+      "cost": "The high grade for the author is lost under the low one for everyone else, and with it the reason to name the author's group at all."
+    }
+  },
+  "ruling": "Each link from a need to a user group holds a grade.",
+  "chosen": {
+    "key": "link-grade",
+    "because": "One need can be sure for one group and not for another, which one grade on the need is unable to hold."
+  },
+  "rejected": {
+    "need-grade": "It holds one grade where each group needs its own."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767"
+    }
+  }
+}

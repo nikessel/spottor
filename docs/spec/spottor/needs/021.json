@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Other programs, and people reading a diff, need to read a spec without spottor. A format only spottor reads ties every script, review and reader to the tool.",
-    "overview": "A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so diffs stay small (STORE-R005). Content is hashed as git hashes it (ANCHOR-D002), so any git tool computes the same. A committed markdown view that differs from what spottor writes is an error (VIEW-R003), and diagnostics come as JSON on request (CLI-R005).",
+    "overview": "A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so diffs stay small (STORE-R005). Content is hashed as git hashes it (ANCHOR-D015), so any git tool computes the same. A committed markdown view that differs from what spottor writes is an error (VIEW-R003), and diagnostics come as JSON on request (CLI-R005).",
     "record": "Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (any program reads the files), reshaped on the agent's suggestion: the readers include people reading diffs, and the file format was left to the session on storage. nikessel ruled JSON, one file per item, on 2026-11-25 (SG-STOR-01).",
     "refs": [
       {
@@ -19,8 +19,8 @@
         "revision": "12334f2ed107"
       },
       {
-        "item": "ANCHOR-D002",
-        "revision": "ace0cda62f70"
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
       },
       {
         "item": "VIEW-R003",
@@ -74,6 +74,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

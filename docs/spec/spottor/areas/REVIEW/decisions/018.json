@@ -7,13 +7,17 @@
   },
   "context": {
     "summary": "A due item asks for a review. This decides whether it fails a check, fails only the gate, warns, or only informs, and so whether review can stop other work. Too weak, and due items pile up unread (F40); too strong, and an agent working alone stops until a human reviews.",
-    "overview": "An item is **due** when it is brought back for review. The **gate** is the check that has to pass before a push or in CI; spottor documents the hook rather than installing it (CLI-D013).\n\nEach diagnostic has a level, `allow`, `warn` or `deny`, which `[lints]` in the configuration sets by code, name or group (CLI-D006, F42). A check exits with 1 when something is at `deny` (CLI-D008).\n\nF43 asks that defaults lean to the strict side, since an agent absorbs much of the churn. F44 asks that an author working in one area not be pulled away by due items in others; which areas count is REVIEW-Q001, deferred to 2027-01-25.\n\nIt touches REVIEW-R012 (due items in the tally), `check --due`, and `check --deny-warnings`.",
+    "overview": "An item is **due** when it is brought back for review. The **gate** is the check that has to pass before a push or in CI; spottor documents the hook rather than installing it (CLI-D013).\n\nEach diagnostic has a level, `allow`, `warn` or `deny`, which `[lints]` in the configuration sets by code, name or group (CLI-D006, F42). A check exits with 1 when something is at `deny` (CLI-D008).\n\nF43 asks that defaults lean to the strict side, since an agent absorbs much of the churn. F44 asks that an author working in one area not be pulled away by due items in others; when an author hears of them, what they block and which areas count are REVIEW-Q007 to REVIEW-Q009, deferred to 2027-01-25.\n\nIt touches REVIEW-R012 (due items in the tally), `check --due`, and `check --deny-warnings`.",
     "detail": "**Scenario.** An agent works overnight at `autonomous` in the area `CLI`. At midnight the review point of an assumption in `MODEL` comes.\n- If due fails every check, each `check` the agent runs exits 1. The agent stops, or works around a red check, until a human reviews.\n- If due fails only the gate, the agent's checks pass, but its push fails on a claim in another area.\n- If due warns, the agent goes on, and the warning and the tally show it; a project that wants a hard stop sets the level to `deny`.\n- If due only informs, nothing can stop on it, whatever the configuration says.\n\n**toulmin 0.6.0** had a third severity beside error and warning. A due finding held back no write, and no setting allowed it away. Only a strict check failed on it, and the pre-push gate was strict, so a push of work in one area failed on a claim due in any other.\n\n```toml\n[lints]\ndue-for-review = \"deny\"   # a project's own choice of level\n```",
     "record": "F42 (2026-11-25, batch 7): one configuration for how strict each check is, like rustc's allow, warn and deny. F43 (2026-11-25): an agent running the tool absorbs much of the churn, so defaults lean strict. F44 (2026-11-25): due items pull an author out of the area they work on.\n\nSession 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any due item anywhere blocks the gate, as 0.6.0; only due items in the areas a change touches; nothing, due only informs; or the second, with anything overdue past a grace period blocking everywhere. nikessel put the whole batch off to 2027-01-25, with no research, until it is a real problem (REVIEW-Q001). Draft SG-GRND-13 of the agent's draft spec stated a level for due items, apart from the focus, as a proposal for nikessel to read.",
     "refs": [
       {
-        "item": "REVIEW-Q001",
-        "revision": "6126526283a0"
+        "item": "REVIEW-Q007",
+        "revision": "22deeba22687"
+      },
+      {
+        "item": "REVIEW-Q008",
+        "revision": "8bf21cac58fa"
       },
       {
         "item": "CLI-D006",
@@ -92,6 +96,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

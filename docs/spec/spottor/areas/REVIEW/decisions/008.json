@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Whether putting an item off and marking it as wanted later are one thing or two. The lifecycle has a state for an item that is not wanted yet; a deferral makes an item wait. The answer decides whether a deferred item leaves its state.",
-    "overview": "**Later** is one of the states of the one lifecycle that every item goes through (MODEL-D003): the item is wanted, but not yet, as a need's horizon was in toulmin 0.6.0. A **deferral** records that an act on an item waits until a point, a date or an event (REVIEW-D001).\n\nThe problem: different things wait. An answer to a question, a decision to be taken, a requirement to be built, a review that is due, the spec of a whole area. Some of these items are accepted and in force; some are not wanted yet at all.\n\nIt touches the lifecycle (MODEL-D003), what a deferral names (REVIEW-D014), what a deferred item holds back while it waits (REVIEW-D016), and the state that requirements count from when a check asks whether they are built.",
+    "overview": "**Later** is one of the states of the one lifecycle that every item goes through (MODEL-D003): the item is wanted, but not yet, as a need's horizon was in toulmin 0.6.0. A **deferral** records that an act on an item waits until a point, a date or an event (REVIEW-D024).\n\nThe problem: different things wait. An answer to a question, a decision to be taken, a requirement to be built, a review that is due, the spec of a whole area. Some of these items are accepted and in force; some are not wanted yet at all.\n\nIt touches the lifecycle (MODEL-D003), what a deferral names (REVIEW-D014), what a deferred item holds back while it waits (REVIEW-D016), and the state that requirements count from when a check asks whether they are built.",
     "detail": "**Scenarios.**\n- An accepted requirement whose build is put off until another area is built. Is it still in force?\n- A need nobody wants yet, but that is likely to come: \"a second user's needs\".\n- A decision whose answer waits on a report, while it is still proposed.\n\n**Hard cases.**\n- A deferred item that is also in the later state: two dates that say the same thing.\n- A check that every accepted requirement is built: a requirement whose build waits should not fail it, nor stop being a requirement.\n\n**The shapes:**\n\n```text\none:            REVIEW-R004  state: later  (until: STORE:built)\ntwo:            REVIEW-R004  state: accepted, deferrals: [{act: build, until: STORE:built}]\nonly deferral:  NEED-040     state: proposed, deferrals: [{act: decide, until: second-user}]\n```",
     "record": "After REVIEW-D001, D002 and D003 and MODEL-D003, session 2, batch 12 (2026-11-25) asked what those rulings left open. Its question 1 asked whether a deferral and the later state are one thing or two, with three options: one thing, where deferring moves an item to later; two things, a state and a wait on one act; only deferral, with no later state. Draft SG-GRND-07 holds the same text.\n\nFacts given with the batch: 0.6.0 gave every proposed item a date to come back four weeks after it was proposed, so every proposal was deferred by default; its needs carried a horizon.",
     "refs": [
@@ -16,8 +16,8 @@
         "revision": "00ca5ba6e873"
       },
       {
-        "item": "REVIEW-D001",
-        "revision": "497762faf7b3"
+        "item": "REVIEW-D023",
+        "revision": "64932e138e5e"
       },
       {
         "item": "REVIEW-D014",
@@ -92,6 +92,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

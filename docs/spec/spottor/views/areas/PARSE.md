@@ -23,12 +23,12 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 > spottor SHALL read each content file with the parser that the configuration maps to its extension.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
-- **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language
+- **Cites:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D013](../areas/PARSE.md#parse-d013) What picks the parser of a file
 - **Terms:** `content file`, `parser`, `spottor`
 - **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config` (autonomous), `src/parse/mod.rs::<ParserMap>::for_path` (autonomous)
 - **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to` (autonomous), test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again` (autonomous)
@@ -50,19 +50,19 @@ py  = { custom = ["tools/spottor-python", "--fast"], timeout_ms = 5000 }
 txt = "bytes"                                                           # also the default
 ```
 
-- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language
+- **Refers to:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D013](../areas/PARSE.md#parse-d013) What picks the parser of a file
 
 ### <a id="parse-r002"></a>PARSE-R002 Bytes by default
 
 > spottor SHALL read each content file with no mapped parser as bytes.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
-- **Cites:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes
+- **Cites:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language
 - **Terms:** `content file`, `parser`, `spottor`
 - **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
 - **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes` (autonomous)
@@ -368,114 +368,6 @@ The spike's protocol also had a `lints` request; version 1 leaves it out, so a l
 
 ## Decisions
 
-### <a id="parse-d001"></a>PARSE-D001 How spottor reads the parts of files in each language
-
-> The configuration maps file extensions to parsers: bytes, a built-in parser, or a custom program, with Rust built in.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** one-way
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `parser`
-
-**Summary.**
-
-How spottor finds the named parts of a file, such as a function or a class, in each language, so that a requirement can be tied to one part rather than a whole file. It decides which languages a spec can govern part by part, and what a user does to add one.
-
-**Overview.**
-
-An **anchor** ties a requirement to the content that carries it out, through a **selector**: a file, a range of lines, a markdown heading, or a named part such as `src/store/lock.rs::Lock::acquire`. A **parser** reads one type of file and gives its named parts, each with its lines, whether it is a test, and the text its hash covers.
-
-Without a parser, a file can still be anchored whole, by lines or by heading. But a range of lines shifts with every edit above it, and any change inside it counts.
-
-spottor is meant to govern any content, not only code (NEED-015). toulmin 0.6.0, the tool it replaces, found named parts in Rust alone.
-
-It touches:
-- what counts as drift in a part (PARSE-D002) and as a test (PARSE-D008);
-- how Rust itself is read (PARSE-D005), and how a program a user names is run (PARSE-D010) and allowed (PARSE-D011);
-- the budget of dependencies (VIEW-D006).
-
-**Detail.**
-
-**Scenario.** A repository holds Rust in `src/` and Python in `tools/`. An author wants to anchor a requirement to `tools/move.py::Mover.run`, a method of a Python class.
-- With Rust alone, the method can be anchored only by its lines, which shift as the file grows.
-- With a grammar, spottor loads a Python grammar and a file of queries, shipped or added by the user.
-- With a program, the user names one that reads Python and answers with its parts.
-
-**What a parser has to say.** Where each named part is; which parts are tests; which tokens count for drift, so that layout and comments need not. The last two differ by language: pytest takes a function whose name starts with `test_` as a test, JUnit marks one with `@Test`, and each language has its own comments and its own formatter.
-
-**Hard cases.**
-- A language's own tools know its tests and lints better than a generic grammar does.
-- A file type nobody wrote a parser for drifts on any change of layout (PARSE-D003).
-- What selects the parser: a file extension (`py`) or a pattern of paths (`tools/**/*.py`).
-- Whatever form a user writes a parser in becomes a public promise once parsers exist.
-
-**Comparable tools.** Neovim, Helix and GitHub's code navigation read most languages through tree-sitter grammars and query files. A language server is a program for one language, spoken to over a protocol. toulmin 0.6.0 read Rust with syn and every other file whole.
-
-**Record.**
-
-The plan for spottor asked whether Rust is the only language spottor reads by parts, or sits behind a boundary that other languages can use. The spec the agent drafted on 2026-11-25 (EV-006) put it as draft SG-RUST-01, proposing that Rust and a plain text profile ship first, with other languages as later work behind the same boundary.
-
-On 2026-11-25 the question went on to how a further language is added (draft SG-RUST-06), with four options: a tree-sitter grammar and query file named in the configuration; a program spottor runs, answering a small JSON protocol; languages added to spottor itself, by contribution; or grammars for common languages that ship, with programs for the rest. The same day the agent tried the program option in a spike: a Python parser in Python took 219 lines, and the protocol added about 0.3 ms per file.
-
-- **Refers to:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files; [PARSE-D008](../areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer; [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "A Python profile in Python took 219 lines of code."
-
-**Question.** How does spottor find the named parts of a file in each language?
-
-- **Option** `both`: Tree-sitter grammars for common languages ship inside spottor, and a program the user names reads any other language.
-  - **Gains:** Common languages work with no setup, and any other can still be added by its users.
-  - **Costs:** Two ways to add a language, both to document and keep stable, and the dependency written in C besides.
-  - **Shape** (summary):
-
-    ```toml
-    py  = { builtin = "python" }                 # a shipped grammar
-    zig = { custom = "tools/spottor-zig" }         # a program for the rest
-    ```
-
-- **Option** `map`: The configuration maps each file extension to a parser: bytes, a parser built into spottor (Rust), or a program the user names.
-  - **Gains:** Any language can be read by parts, with the parser its users prefer; Rust works with no setup; a file type with no parser still works as bytes.
-  - **Costs:** spottor runs programs a repository names, so it needs a protocol kept stable and a trust step; someone has to write a parser for each further language.
-  - **Shape** (summary):
-
-    ```toml
-    py = { custom = "tools/spottor-python" }   # rs is built in; any other extension is "bytes"
-    ```
-
-  - **Shape** (detail):
-
-    ```toml
-    [parsers]
-    rs  = { builtin = "rust" }                                              # the default
-    py  = { custom = ["tools/spottor-python", "--fast"], timeout_ms = 5000 }
-    txt = "bytes"                                                           # no named parts
-    ```
-
-- **Option** `rust-only`: Rust is the only language read by parts; every other file is read whole, by lines or by heading; a further language is added inside spottor.
-  - **Gains:** Nothing promised to outside parsers, nothing run that a repository names, and one parser to test and keep.
-  - **Costs:** A spec cannot govern the parts of code in any other language, and a user waits for a release of spottor to add one, which may never come.
-  - **Shape** (summary):
-
-    ```text
-    tools/move.py:40-62   # the only way to anchor a Python method
-    ```
-
-- **Option** `tree-sitter`: A tree-sitter grammar and a query file for each language, named in the configuration and loaded at run time.
-  - **Gains:** Grammars exist for most languages and editors already read code this way; queries say which nodes are parts, tests and comments.
-  - **Costs:** A dependency written in C; a grammar a user adds is a compiled library loaded at run time, or WebAssembly with a heavier runtime; a generic grammar knows less of a language's tests than its own tools.
-  - **Shape** (summary):
-
-    ```toml
-    py = { grammar = "parsers/python.so", queries = "parsers/python.scm" }
-    ```
-
-
-- **Chosen:** `map`. Because: The product then reads any language, and reads Rust well. The map by extension was the proposal of the agent, and it was kept.
-- **Rejected:** `both`. Because: It needs two ways to add a language and a dependency written in another language; which languages ship can wait until one is wanted.
-- **Rejected:** `rust-only`. Because: A spec could then not govern code in other languages, and a user would wait for a release to add one.
-- **Rejected:** `tree-sitter`. Because: It needs a dependency written in another language.
-
 ### <a id="parse-d002"></a>PARSE-D002 What change to a Rust part counts as drift
 
 > A Rust symbol has drift when its tokens change, and a change by rustfmt, to a comment or to a lint level is no drift.
@@ -591,7 +483,7 @@ A file that no parser reads is hashed as its bytes, so a change of layout alone 
 
 **Overview.**
 
-A file type with no parser is read as **bytes**: its anchors (the whole file, a range of lines, a heading) are hashed as written (PARSE-D001). That does no harm where a **deterministic formatter**, one that always writes the same text for the same code (black, prettier, gofmt), runs before spottor, since two layouts of the same code end as the same bytes.
+A file type with no parser is read as **bytes**: its anchors (the whole file, a range of lines, a heading) are hashed as written (PARSE-D012). That does no harm where a **deterministic formatter**, one that always writes the same text for the same code (black, prettier, gofmt), runs before spottor, since two layouts of the same code end as the same bytes.
 
 It touches:
 - what a check may write: `check` is read-only, and fixes are written only under `check --fix` (F21, F31);
@@ -620,7 +512,7 @@ The question came from the ruling on parsers per file type (draft SG-RUST-06, 20
 
 Built in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). spottor ran no formatter already; the guide did not yet recommend one. The method guide now has a section on files read as bytes, anchored by GUIDE-R009.
 
-- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
+- **Refers to:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 
 **Question.** Does spottor run a formatter before it hashes a file, and how?
 
@@ -761,7 +653,7 @@ The plan for spottor named the module and `cfg` logic of 0.6.0 as the strained p
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `parser`
@@ -778,7 +670,7 @@ Two libraries were weighed:
 
 Under both, a file is parsed once per run and the result is cached by the file's content hash, so an unchanged file is not parsed again (NEED-025, NEED-026).
 
-It touches the paths that name a part (PARSE-R003), what a file that does not parse gives (PARSE-R006, NEED-020), the budget of dependencies (VIEW-D006), and whether one mechanism could read other languages too (PARSE-D001).
+It touches the paths that name a part (PARSE-R003), what a file that does not parse gives (PARSE-R006, NEED-020), the budget of dependencies (VIEW-D006), and whether one mechanism could read other languages too (PARSE-D012).
 
 **Detail.**
 
@@ -796,7 +688,7 @@ It touches the paths that name a part (PARSE-R003), what a file that does not pa
 
 The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-04, triaged for review: a proposal for nikessel to strike or amend, with syn and tree-sitter as the two options. No session put it to nikessel as a question.
 
-- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on; [NEED-020](../needs.md#need-020) A check never passes on a misread file; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [NEED-026](../needs.md#need-026) It stays fast on a very large repository
+- **Refers to:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on; [NEED-020](../needs.md#need-020) A check never passes on a misread file; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [NEED-026](../needs.md#need-026) It stays fast on a very large repository
 
 **Question.** What does spottor use to read a Rust file?
 
@@ -993,7 +885,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-05,
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `custom parser`, `rest`, `spottor`
@@ -1004,7 +896,7 @@ How long spottor keeps a **custom parser** running: a program a user names to re
 
 **Overview.**
 
-A custom parser is any executable named in the configuration for a file extension, such as `py = { custom = "tools/spottor-python" }` (PARSE-D001). spottor sends it a file's text as a line of JSON on its standard input, and reads the file's parts (lines, whether each is a test, its tokens) from its standard output. Answers are cached by the file's git hash, so a warm run sends only the files that changed.
+A custom parser is any executable named in the configuration for a file extension, such as `py = { custom = "tools/spottor-python" }` (PARSE-D012, PARSE-D013). spottor sends it a file's text as a line of JSON on its standard input, and reads the file's parts (lines, whether each is a test, its tokens) from its standard output. Answers are cached by the file's git hash, so a warm run sends only the files that changed.
 
 Left open by that: when the program starts, and how many files it serves before it exits.
 
@@ -1031,7 +923,7 @@ F33 (nikessel, 2026-11-24): git is fast without a daemon because it skips work, 
 
 PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), with blind brief RV-PARSE-D007 (2026-11-26). Writing its context that day showed it answered two questions, how long the parser lives and whether the user allows it; it was split, and this is the first.
 
-- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [PARSE-R011](../areas/PARSE.md#parse-r011) A failing parser is stopped; [PARSE-R012](../areas/PARSE.md#parse-r012) The protocol of a custom parser; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [NEED-026](../needs.md#need-026) It stays fast on a very large repository; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [PARSE-R011](../areas/PARSE.md#parse-r011) A failing parser is stopped; [PARSE-R012](../areas/PARSE.md#parse-r012) The protocol of a custom parser; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [NEED-026](../needs.md#need-026) It stays fast on a very large repository; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "The protocol adds about 0.3 ms per file; starting a process per file would cost about 5 times as much, so one per run."
 
 **Question.** Does spottor start a custom parser for each file, once for each run, or once for many runs?
@@ -1082,7 +974,7 @@ PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), wi
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `custom parser`, `spottor`
@@ -1093,7 +985,7 @@ A **custom parser** is a program that a repository's configuration names, which 
 
 **Overview.**
 
-A custom parser is named per file extension in `spottor.toml`, such as `py = { custom = "tools/spottor-python" }` (PARSE-D001). The program is usually kept in the same repository, so whoever writes the repository writes the program.
+A custom parser is named per file extension in `spottor.toml`, such as `py = { custom = "tools/spottor-python" }` (PARSE-D012, PARSE-D013). The program is usually kept in the same repository, so whoever writes the repository writes the program.
 
 `spottor check` reads files and builds nothing (PARSE-D004). A user runs it on a branch under review, in CI, or on a repository fetched from elsewhere.
 
@@ -1117,7 +1009,7 @@ On 2026-11-25 nikessel ruled that a further language is read through a parser pe
 
 PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), with blind brief RV-PARSE-D007 (2026-11-26). Writing its context that day showed it answered two questions, how long the parser lives and whether the user allows it; it was split, and this is the second.
 
-- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D004](../areas/PARSE.md#parse-d004) How spottor tells test code from product code; [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives; [PARSE-R010](../areas/PARSE.md#parse-r010) A custom parser is allowed first; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D004](../areas/PARSE.md#parse-d004) How spottor tells test code from product code; [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives; [PARSE-R010](../areas/PARSE.md#parse-r010) A custom parser is allowed first; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Should spottor run a custom parser that a repository's configuration names only after the user has allowed it?
 
@@ -1149,6 +1041,158 @@ PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), wi
 - **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26.
 
 </details>
+
+### <a id="parse-d012"></a>PARSE-D012 How spottor reads the parts of files in each language
+
+> A file is read as bytes, by the parser built into spottor for Rust, or by a custom program that the configuration names.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** one-way
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `parser`, `spottor`
+
+**Summary.**
+
+How spottor finds the named parts of a file, such as a function or a class, in each language, so that a requirement can be tied to one part rather than a whole file. It decides which languages a spec can govern part by part, and what a user does to add one.
+
+**Overview.**
+
+An **anchor** ties a requirement to the content that carries it out, through a **selector**: a file, a range of lines, a markdown heading, or a named part such as `src/store/lock.rs::Lock::acquire`. A **parser** reads one type of file and gives its named parts, each with its lines, whether it is a test, and the text its hash covers.
+
+Without a parser, a file can still be anchored whole, by lines or by heading. But a range of lines shifts with every edit above it, and any change inside it counts.
+
+spottor is meant to govern any content, not only code (NEED-015). toulmin 0.6.0, the tool it replaces, found named parts in Rust alone.
+
+It touches what counts as drift in a part (PARSE-D002) and as a test (PARSE-D008); how Rust itself is read (PARSE-D005), and how a program a user names is run (PARSE-D010) and allowed (PARSE-D011); the budget of dependencies (VIEW-D006). Which parser a file gets is asked apart (PARSE-D013).
+
+**Detail.**
+
+**Scenario.** A repository holds Rust in `src/` and Python in `tools/`. An author wants to anchor a requirement to `tools/move.py::Mover.run`, a method of a Python class.
+- With Rust alone, the method can be anchored only by its lines, which shift as the file grows.
+- With a grammar, spottor loads a Python grammar and a file of queries, shipped or added by the user.
+- With a program, the user names one that reads Python and answers with its parts.
+
+**What a parser has to say.** Where each named part is; which parts are tests; which tokens count for drift, so that layout and comments need not. The last two differ by language: pytest takes a function whose name starts with `test_` as a test, JUnit marks one with `@Test`, and each language has its own comments and its own formatter.
+
+**Hard cases.**
+- A language's own tools know its tests and lints better than a generic grammar does.
+- A file type nobody wrote a parser for drifts on any change of layout (PARSE-D003).
+- Whatever form a user writes a parser in becomes a public promise once parsers exist.
+
+**Comparable tools.** Neovim, Helix and GitHub's code navigation read most languages through tree-sitter grammars and query files. A language server is a program for one language, spoken to over a protocol. toulmin 0.6.0 read Rust with syn and every other file whole.
+
+**Record.**
+
+The plan for spottor asked whether Rust is the only language spottor reads by parts, or sits behind a boundary that other languages can use. The spec the agent drafted on 2026-11-25 (EV-006) put it as draft SG-RUST-01, proposing that Rust and a plain text profile ship first, with other languages as later work behind the same boundary.
+
+On 2026-11-25 the question went on to how a further language is added (draft SG-RUST-06), with four options: a tree-sitter grammar and query file named in the configuration; a program spottor runs, answering a small JSON protocol; languages added to spottor itself, by contribution; or grammars for common languages that ship, with programs for the rest. The same day the agent tried the program option in a spike: a Python parser in Python took 219 lines, and the protocol added about 0.3 ms per file.
+
+It was first ruled together with what picks the parser of a file, as PARSE-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift; [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files; [PARSE-D008](../areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer; [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings; [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language (retired); [PARSE-D013](../areas/PARSE.md#parse-d013) What picks the parser of a file
+
+**Question.** How does spottor find the named parts of a file in each language?
+
+- **Option** `both`: Tree-sitter grammars for common languages ship inside spottor, and a program the user names reads any other language.
+  - **Gains:** Common languages work with no setup, and any other can still be added by its users.
+  - **Costs:** Two ways to add a language, both to document and keep stable, and the dependency written in C besides.
+- **Option** `map`: Three kinds of parser: bytes, a parser built into spottor (Rust), or a program the user names.
+  - **Gains:** Any language can be read by parts, with the parser its users prefer; Rust works with no setup; a file type with no parser still works as bytes.
+  - **Costs:** spottor runs programs a repository names, so it needs a protocol kept stable and a trust step; someone has to write a parser for each further language.
+- **Option** `rust-only`: Rust is the only language read by parts; every other file is read whole, by lines or by heading; a further language is added inside spottor.
+  - **Gains:** Nothing promised to outside parsers, nothing run that a repository names, and one parser to test and keep.
+  - **Costs:** A spec cannot govern the parts of code in any other language, and a user waits for a release of spottor to add one, which may never come.
+- **Option** `tree-sitter`: A tree-sitter grammar and a query file for each language, named in the configuration and loaded at run time.
+  - **Gains:** Grammars exist for most languages and editors already read code this way; queries say which nodes are parts, tests and comments.
+  - **Costs:** A dependency written in C; a grammar a user adds is a compiled library loaded at run time, or WebAssembly with a heavier runtime; a generic grammar knows less of a language's tests than its own tools.
+
+- **Chosen:** `map`. Because: The product then reads any language, and reads Rust well.
+- **Rejected:** `both`. Because: It needs two ways to add a language and a dependency written in another language; which languages ship can wait until one is wanted.
+- **Rejected:** `rust-only`. Because: A spec could then not govern code in other languages, and a user would wait for a release to add one.
+- **Rejected:** `tree-sitter`. Because: It needs a dependency written in another language.
+
+### <a id="parse-d013"></a>PARSE-D013 What picks the parser of a file
+
+> The configuration maps file extensions to parsers.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** 2026-11-27
+- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Terms:** `parser`
+
+**Summary.**
+
+How the configuration says which parser reads which file: by the file's extension, or by a pattern of paths. It sets how a repository with two kinds of file under one extension is read, and how short the configuration stays.
+
+**Overview.**
+
+A **parser** reads one type of file and gives its named parts; spottor has one built in for Rust and runs a program a user names for any other language (PARSE-D012). A file with no parser is read as bytes.
+
+Something has to pick the parser of each file:
+- an **extension**, such as `py`, mapped once for the whole repository;
+- a **pattern of paths**, such as `tools/**/*.py`, which can give two directories of the same extension two parsers.
+
+It touches the `[parsers]` section of the configuration, which becomes a public format once parsers exist, and the requirements on reading each file (PARSE-R001, PARSE-R002).
+
+**Detail.**
+
+**Shapes.**
+
+```toml
+[parsers]                     # by extension
+rs = { builtin = "rust" }
+py = { custom = ["tools/parse-py"] }
+
+[[parsers]]                   # by pattern
+paths = "tools/**/*.py"
+custom = ["tools/parse-py"]
+```
+
+**Hard cases.**
+- **One extension, two languages:** `.h` holds C or C++; `.md` holds plain markdown or a dialect with its own parts.
+- **A file with no extension**, such as `Makefile` or a script with a shebang line.
+- **Patterns that overlap:** with patterns, two rules can match one file, and an order or a priority has to settle it.
+
+**Comparable tools.** Editors pick a grammar by extension, with a pattern or a first line as an override; `.gitattributes` maps patterns of paths to filters and diff drivers.
+
+**Record.**
+
+The agent proposed the map by extension in draft SG-RUST-06 (2026-11-25), as part of how a further language is added, and it was kept with that ruling. No pattern of paths was put to nikessel as an option; the area writers named it as a hard case of the map on 2026-11-26.
+
+It was first ruled together with how spottor reads the parts of files, as PARSE-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).
+
+- **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language (retired); [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-R001](../areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](../areas/PARSE.md#parse-r002) Bytes by default
+
+**Question.** What in the configuration picks the parser that reads a file?
+
+- **Option** `extension`: Each file extension maps to one parser for the whole repository.
+  - **Gains:** One short line per language, read at a glance; a file's parser follows from its name alone.
+  - **Costs:** Two kinds of file under one extension cannot get two parsers, and a file with no extension gets none.
+  - **Shape** (summary):
+
+    ```toml
+    [parsers]
+    py = { custom = ["tools/parse-py"] }
+    ```
+
+- **Option** `pattern`: Patterns of paths map to parsers, as `.gitattributes` maps them to filters.
+  - **Gains:** Two directories of the same extension can get two parsers, and a file with no extension can still get one.
+  - **Costs:** Rules can overlap, so an order has to settle which one wins; a longer configuration for the common case.
+  - **Shape** (summary):
+
+    ```toml
+    [[parsers]]
+    paths = "tools/**/*.py"
+    custom = ["tools/parse-py"]
+    ```
+
+
+- **Chosen:** `extension`. Because: It keeps the configuration to one line for each language, and one parser for each extension is enough for the code in sight.
+- **Rejected:** `pattern`. Because: Rules that overlap need an order, for a case that no code in sight has.
 
 ## Questions
 
@@ -1305,5 +1349,6 @@ The fidelity review after the build (2026-11-25, finding 42) found the nested pa
 
 ## Retired
 
+- <a id="parse-d001"></a>PARSE-D001 How spottor reads the parts of files in each language: retired 2026-11-27 (split into PARSE-D012 and PARSE-D013)
 - <a id="parse-d006"></a>PARSE-D006 What counts as a test and a lint: retired 2026-11-26 (split into PARSE-D008 and PARSE-D009)
 - <a id="parse-d007"></a>PARSE-D007 How a custom parser runs: retired 2026-11-26 (split into PARSE-D010 and PARSE-D011)

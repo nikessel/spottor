@@ -554,7 +554,7 @@ Draft SG-LANG-01 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`, `term`
@@ -567,7 +567,7 @@ spottor builds in a few terms, such as the kinds of item, so every spec can use 
 
 A **built-in term** is one spottor defines for every spec: the kinds of item (need, requirement, decision, ...) and the two words of a grade, `confidence` and `likelihood`. A spec's own **dictionary** defines the rest.
 
-The case (F48): 0.6.0 defined `likelihood` for every spec as a plain scale of how probable an assumption is. This spec means the IPCC likelihood, given only at high confidence or above (MODEL-D011). `term add likelihood` was refused, so MODEL-R001 cited a definition that said something else, and the generated dictionary showed the built-in one.
+The case (F48): 0.6.0 defined `likelihood` for every spec as a plain scale of how probable an assumption is. This spec means the IPCC likelihood, given only at high confidence or above (MODEL-D030). `term add likelihood` was refused, so MODEL-R001 cited a definition that said something else, and the generated dictionary showed the built-in one.
 
 It touches the record of the terms each item uses (LANG-D008), and LANG-R012.
 
@@ -588,7 +588,7 @@ F48 was raised by the agent on 2026-11-25 while writing the MODEL decisions with
 
 Draft SG-LANG-03 of the draft spec (EV-006, 2026-11-25) put the question.
 
-- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D011](../areas/MODEL.md#model-d011) How a claim is graded; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence; [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R012](../areas/LANG.md#lang-r012) A built-in term defined again; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-017](../needs.md#need-017) Each statement reads one way; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries; [MODEL-R001](../areas/MODEL.md#model-r001) No likelihood below high confidence; [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it; [LANG-R012](../areas/LANG.md#lang-r012) A built-in term defined again; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** Can a spec give a built-in term a definition of its own?
 

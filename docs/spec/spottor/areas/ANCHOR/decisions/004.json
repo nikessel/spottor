@@ -12,8 +12,8 @@
     "record": "F14 (nikessel, 2026-11-23) gave the example of a privacy policy in markdown as content a requirement governs. F21's open points (2026-11-23) said a range in a structured file is better anchored by its structure. Draft SG-CONT-03 proposed heading anchors, marked for review, with a renamed heading whose section is unchanged treated as moved.",
     "refs": [
       {
-        "item": "ANCHOR-D001",
-        "revision": "b9091d38c31a"
+        "item": "ANCHOR-D013",
+        "revision": "7d1366fff9bf"
       },
       {
         "item": "ANCHOR-D003",
@@ -110,6 +110,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,0 +1,165 @@
+{
+  "title": "What an anchor selects",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "What an **anchor** can point at. An anchor ties a requirement to the content that implements or enforces it, with a hash of that content, so a change on either side is reported. What it can select decides which content a spec can govern at all, and how closely a report says what changed.",
+    "overview": "A **content file** is any file of the repository outside the spec's own files (F26): code, a document, a configuration. **Drift** is a change to anchored content since it was last reviewed.\n\nThe question is one of grain:\n- A whole file works for any type, but an edit anywhere in a large file drifts every requirement anchored to it.\n- A named part, such as a Rust function, drifts only when that part changes, but needs a parser for each language.\n- A line range works in any text file, but moves when lines above it change.\n- A document has no functions; a privacy policy is read by sections (F14).\n\nIt touches the selector syntax and `check --fix`, which rewrites selectors; the parsers (the PARSE area) and headings (ANCHOR-D004); what happens to a range that moved (ANCHOR-D003); and NEED-015, which asks that any content can be governed. How the anchors of one item are hashed together is a question of its own (ANCHOR-D014).",
+    "detail": "**The shapes a selector could take:**\n\n```text\nguides/                         a directory, with everything below it\ndocs/privacy.md                 a whole file\nsrc/lib.rs:40-62                a range of lines\nsrc/lang/ears.rs::parse         a named part: a Rust symbol\nguides/commands.md#check        a markdown heading and its section\n```\n\n**Hard cases.**\n- **A file with no parser**, such as YAML or SQL: only the whole file or a range can select part of it, and a range shifts when lines above it change.\n- **Generated files or images:** only a directory or a whole file can govern them.\n- **A name that holds `#` or `:`** collides with the syntax for headings and ranges.\n\n**Comparable tools.** toulmin 0.6.0 anchored Rust by symbol and every other file only whole, by its bytes. OpenFastTrack and StrictDoc go the other way: the source names the requirement in a comment, and the tool checks the comment, so the grain is wherever the comment sits.\n\n**Effort.** Each kind of selector needs its own resolver, its own relocation when it moves, and its own line in `which`. Directories need git's tree hash (ANCHOR-D015).",
+    "record": "F14 (nikessel, 2026-11-23): anchors to any file, widened the same day from code to content, with a privacy policy met by a markdown file as the example. F21 (nikessel, 2026-11-23) asked for ranges of lines, and noted that 0.6.0 anchored other files only whole. F28 (2026-11-23 and 24) asked for directory anchors, always recursive as a git tree is.\n\nSession 1, batch 1, question 2 offered narrower reaches for the old group \"spec and code in step\": Rust only, a real profile boundary, or text anchors only (a file plus a mark in it), whatever the language. Draft SG-CONT-01 gathered these.\n\nIt was first ruled together with how an item's anchors combine, as ANCHOR-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-015",
+        "revision": "9031084ad30c"
+      },
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "ANCHOR-D004",
+        "revision": "df34daa8b4cb"
+      },
+      {
+        "item": "ANCHOR-D001",
+        "revision": "b9091d38c31a"
+      },
+      {
+        "item": "ANCHOR-D014",
+        "revision": "8da3209c6610"
+      },
+      {
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
+      }
+    ],
+    "as_of": {
+      "revision": "7d1366fff9bf"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "What may an anchor select?",
+  "options": {
+    "four": {
+      "summary": "Four kinds: a directory, a file, a range of lines, or a named part of a file (a Rust symbol, a markdown heading).",
+      "gain": "Any content can be governed at the grain that fits it, and a report names the one anchor that changed.",
+      "cost": "Four resolvers, four ways to move, and a selector syntax whose `#` and `:` collide with some file names; a named part needs a parser for its language.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "guides/   docs/privacy.md   src/lib.rs:40-62   src/x.rs::parse   guides/a.md#check"
+        }
+      ]
+    },
+    "marks": {
+      "summary": "Text anchors only: a mark written into any file opens and closes the anchored text, whatever the language.",
+      "gain": "One kind for every language, with no parser and no relocation: the mark moves with the text.",
+      "cost": "Every governed file carries marks the spec owns; a mark can be deleted or copied by hand; generated files and directories cannot hold one.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "# spottor:begin parse-rules ... # spottor:end parse-rules"
+        }
+      ]
+    },
+    "symbols": {
+      "summary": "Named parts only: a symbol in code, a heading in a document, each through a parser.",
+      "gain": "Every anchor survives edits around it with no search, and each drifts only when its own part changes; one kind to build.",
+      "cost": "Content with no parser, a directory, or a whole document cannot be governed; each new language needs a parser first.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lang/ears.rs::parse   guides/commands.md#check"
+        }
+      ]
+    },
+    "whole": {
+      "summary": "Rust symbols, and every other file whole, as toulmin 0.6.0 did.",
+      "gain": "Two kinds, both proven in 0.6.0; no ranges to relocate; a whole file needs no parser.",
+      "cost": "A long document drifts as a whole on any edit; a directory has to be listed file by file; a privacy policy cannot be governed by section.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lang/ears.rs::parse   docs/privacy.md"
+        }
+      ]
+    }
+  },
+  "ruling": "An anchor selects a directory, a file, some lines or a named part of a file.",
+  "chosen": {
+    "key": "four",
+    "because": "A report then names the anchor that changed, and a document or a directory can be governed whole."
+  },
+  "rejected": {
+    "marks": "It writes the spec into the content, and content that cannot hold a mark cannot be governed.",
+    "symbols": "A document or a whole directory could then not be governed.",
+    "whole": "It cannot govern a section of a document or a directory, which the reach to any content asks for."
+  },
+  "lock_in": "one_way",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea"
+    }
+  }
+}

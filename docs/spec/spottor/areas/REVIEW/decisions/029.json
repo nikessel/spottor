@@ -1,0 +1,135 @@
+{
+  "title": "When an item counts as taken without a human",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Items the agent took alone need more context and a human's look. This decides which items count as taken without a human, so that the viewer, `show` and a later study of the agent's choices agree on what a person still has to see.",
+    "overview": "When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). Every write also records its **mode**, how much the agent decided (AUTO-D017).\n\nWhat counts as taken without a human could be read from the first write (its mode or its author), from `on_behalf`, or be a state that something ends.\n\nHow a person's review is held is a question of its own (REVIEW-D030). When a human last saw an item is REVIEW-D021's.\n\nIt touches what a decision shows first (VIEW-D007) and NEED-005: the human keeps knowing what was built and why.",
+    "detail": "**Scenarios.**\n- The agent took AUTO-D009 overnight, graded low. nikessel reads it and agrees. Is it still taken without a human?\n- The agent writes a requirement alone. It carries no `on_behalf`, since `on_behalf` is for decisions.\n- The agent writes nikessel's ruling at the rung `options`, human first.\n\n**Hard cases.**\n- A rule read from the first write never changes: an item reviewed and agreed still counts as the agent's.\n- A rule on decisions only leaves requirements and needs that the agent wrote alone unmarked.",
+    "record": "Decision-context batch 1 (2026-11-26), question 1, asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. nikessel answered none of the four: \"not decided together with a human: everything the agent decided overnight. Once nikessel has reviewed it, it is decided with a human\", a state that review ends.\n\nIt was first ruled together with how a review is held, as REVIEW-D019, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-005",
+        "revision": "2606992683cf"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "REVIEW-D021",
+        "revision": "dc32628ec8a3"
+      },
+      {
+        "item": "REVIEW-D030",
+        "revision": "eec0a8fa719e"
+      },
+      {
+        "item": "VIEW-D007",
+        "revision": "875785096e93"
+      }
+    ],
+    "as_of": {
+      "revision": "9fe2653247ca"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "What makes an item count as taken without a human, and what ends it?",
+  "options": {
+    "agent-author": {
+      "summary": "Any decision whose author is an agent, at any rung.",
+      "gain": "The simplest rule: who wrote it, read from the writes alone.",
+      "cost": "A ruling of nikessel's that the agent wrote down counts as the agent's."
+    },
+    "every-kind": {
+      "summary": "`on_behalf` on decisions, and the same rule for requirements and the other kinds an agent writes alone.",
+      "gain": "Every kind is covered, from one field.",
+      "cost": "Every kind needs `on_behalf`, and it still stays after a person agrees."
+    },
+    "first-write": {
+      "summary": "Any decision whose first write is at `autonomous` or `recommend`, whoever it was for.",
+      "gain": "Read from the writes alone, with nothing for the agent to add.",
+      "cost": "A decision the agent proposed and nikessel agreed counts as unattended, and a review never ends it."
+    },
+    "on-behalf": {
+      "summary": "A decision with `on_behalf`: the agent took it for a named human.",
+      "gain": "Read from one field the agent already writes, for every decision.",
+      "cost": "Requirements and other kinds carry no `on_behalf`, and a decision keeps it after a person agrees."
+    },
+    "until-review": {
+      "summary": "A state that a review ends: an item is taken without a human until a person reviews it.",
+      "gain": "It follows what a human knows, for any kind of item.",
+      "cost": "A review has to be recorded, and an item read with no word stays the agent's."
+    }
+  },
+  "ruling": "An item is taken without a human until a person reviews it.",
+  "chosen": {
+    "key": "until-review",
+    "because": "An item the agent decided alone is decided with a human once a person has reviewed it."
+  },
+  "rejected": {
+    "agent-author": "It counts as the agent's a ruling that came from a human.",
+    "every-kind": "It never ends once a person has reviewed the item.",
+    "first-write": "It never ends, and it counts as the agent's a choice that a human accepted.",
+    "on-behalf": "It never ends, and it leaves out every kind but decisions."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "terms": {
+      "review": "c2a1ec96b178"
+    }
+  }
+}

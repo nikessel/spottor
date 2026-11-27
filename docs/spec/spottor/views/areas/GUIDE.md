@@ -193,7 +193,7 @@ This repository's `spottor.toml` set no way to disagree until commit ea89c8c (20
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -210,13 +210,13 @@ The rules for writing context hold for every kind, so they are one guide, `spott
 
 It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording a person's reviews, and keeping context current.
 
-The test checks that the guide prints with its main sections, and that the method guide names it; whether its text matches the decisions on context (MODEL-D023 and those after it, REVIEW-D019 to REVIEW-D022) is checked by reading.
+The test checks that the guide prints with its main sections, and that the method guide names it; whether its text matches the decisions on context (MODEL-D024, D025, D027 and D035 to D038; REVIEW-D020, D022 and D029 to D032) is checked by reading.
 
 **Record.**
 
 Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.
 
-- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held
+- **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held
 
 ### <a id="guide-r007"></a>GUIDE-R007 Build a requirement in full
 
@@ -633,7 +633,7 @@ nikessel raised F7 in session 0 (2026-11-23), together with the research above. 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `context`, `spottor`
 
@@ -643,10 +643,10 @@ Every item holds a **context**: an explanation in levels for a developer who was
 
 **Overview.**
 
-A context (MODEL-D023) is written in four levels, `summary`, `overview`, `detail` and `record` (MODEL-D025), and is no part of what the item means. The rules for writing one hold:
+A context (MODEL-D036) is written in four levels, `summary`, `overview`, `detail` and `record` (MODEL-D025), and is no part of what the item means. The rules for writing one hold:
 - principles that apply to every kind, such as writing for a reader who was not there, and keeping a decision's context blind to its answer;
 - what each level holds for each kind;
-- how deep to show an item, by when a human last saw it (REVIEW-D021, VIEW-D008);
+- how deep to show an item, by when a human last saw it (REVIEW-D031, VIEW-D008);
 - recording the reviews a person gives (REVIEW-D020);
 - keeping a context current.
 
@@ -668,7 +668,7 @@ An agent reads the method guide at the start and a kind's guide before writing a
 
 The design of context began on 2026-11-26, when nikessel found the spec of AUTO-D009 too thin to review. The plan for that work first put how to write context into the guides of decision and question. The draft `docs/drafts/context-writing.md` (2026-11-26) set out the principles and levels; in round 1 nikessel answered: "The principles go into the guide." Part 3 of the draft then listed this decision with three options.
 
-- **Refers to:** [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives; [REVIEW-D021](../areas/REVIEW.md#review-d021) When a human last saw an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
+- **Refers to:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept; [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
 
 **Question.** Where should spottor give the rules for writing the context of an item?
 

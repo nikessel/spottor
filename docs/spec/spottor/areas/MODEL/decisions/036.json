@@ -1,0 +1,102 @@
+{
+  "title": "Where the context of an item is kept",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Every item carries a **context** (MODEL-D035). This decides where it is kept, which sets whether it is read, checked and kept current along with the item, and whether editing it brings back the items that cite it.",
+    "overview": "A **revision** is a hash of what an item means. Items that cite it pin the revision, and a change to it brings them back for review. Whatever holds the explanation must decide whether editing it counts as such a change.\n\nThe fuller account of this spec's decisions, 33 blind briefs, lived in drafts outside the spec, where `check` did not see them and they went stale unnoticed.\n\nIt touches every kind's file and format, what `check` reads, what brings a context back for another look (REVIEW-D022), and the levels a context is written in (MODEL-D025).",
+    "detail": "**Hard cases.**\n- An explanation that is part of the revision: fixing a typo in it brings back every item that cites the item.\n- An explanation in a file of its own: renames, moves and retirement must carry it, and `check` must learn to read it.\n- A brief kept in the drafts. The decision is reworded; the brief still argues the old wording.\n\n**Shape**, in the item's own file:\n\n```json\n\"context\": {\"summary\": \"…\", \"overview\": \"…\", \"refs\": [{\"item\": \"NEED-003\", \"revision\": \"…\"}]}\n```",
+    "record": "The first draft of the context design (`docs/drafts/context-writing.md`, commit f6c6373, 2026-11-26) set out where the context lives, with three options: in the core of every kind; in decisions only; or a markdown file next to each item. Question 6 of the first batch on decision context (the same day) asked what becomes of the 33 briefs: moved into the items, kept as drafts the items link to, or split.\n\nIt was first ruled together with which items carry a context, as MODEL-D023, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "MODEL-D023",
+        "revision": "c746c387c94f"
+      },
+      {
+        "item": "MODEL-D025",
+        "revision": "1a1ad056a131"
+      },
+      {
+        "item": "MODEL-D035",
+        "revision": "6934d74c2f1f"
+      },
+      {
+        "item": "REVIEW-D022",
+        "revision": "1ab6c1a4d52e"
+      }
+    ],
+    "as_of": {
+      "revision": "47c0295673bf"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    }
+  ],
+  "question": "Where is the context of an item kept, and does a change to it count as a change to the item?",
+  "options": {
+    "beside": {
+      "summary": "A markdown file next to each item, holding its account.",
+      "gain": "Free form, easy to read and edit in any editor, and the item's JSON stays small.",
+      "cost": "A second file per item to move, rename and retire with it, which `check` does not read unless taught to."
+    },
+    "core": {
+      "summary": "In the item's own file, in the core every kind shares, outside the fields hashed into the revision.",
+      "gain": "`check` reads it with the item, it moves and retires with it, and editing it brings nothing back for review.",
+      "cost": "Every file grows, every kind's format changes at once, and a wrong explanation brings no citer back."
+    },
+    "drafts": {
+      "summary": "Briefs in the drafts outside the spec, which the items link to.",
+      "gain": "Nothing in the spec's format changes, and a brief can be as long as it needs.",
+      "cost": "`check` does not see the briefs, so they go stale unnoticed, and a link can point at a brief that moved."
+    }
+  },
+  "ruling": "The context of an item is kept in its file, outside its meaning, in levels with references and reviews.",
+  "chosen": {
+    "key": "core",
+    "because": "It is read and checked with the item, and a change to it changes no revision."
+  },
+  "rejected": {
+    "beside": "Check would not read it, so it would go stale unseen, as the briefs outside the spec did.",
+    "drafts": "Briefs outside the spec went stale unnoticed, since `check` did not see them."
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "terms": {
+      "context": "12064106e223",
+      "reference": "7ddb9ba4c29a",
+      "review": "c2a1ec96b178"
+    }
+  }
+}
