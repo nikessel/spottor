@@ -17,7 +17,7 @@
       },
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "quote": "The agent writes it unless a title reads wrong to you."
       }
     ],
@@ -111,7 +111,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

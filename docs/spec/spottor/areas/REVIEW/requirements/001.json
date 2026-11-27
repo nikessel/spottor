@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A citation holds the revision it was last read at, so a change to what an item rests on cannot pass unseen (NEED-018).",
-    "overview": "A **revision** is a hash of the fields that carry an item's meaning; a **due** item is listed for review until someone reads it again. Every link that pins a revision counts: parents, cited decisions, assumptions, reports and terms, a decision's grounds, a need's links to its groups. A report is also due for an edit of its markdown. A change marked as wording only is still due, marked (REVIEW-R014). An assumption's or report's grade is part of its revision, so a rise in grade also makes citing items due, which REVIEW-D004 did not ask for.",
+    "overview": "A **revision** is a hash of the fields that carry an item's meaning; a **due** item is listed for review until someone reads it again. Every link that pins a revision counts: parents, cited decisions, assumptions, reports and terms, a decision's grounds, a need's links to its groups. A report is also due for an edit of its markdown. A change marked as wording only is still due, marked (REVIEW-R014). The grade of an assumption or report is not part of its revision; a link pins it apart (REVIEW-R002).",
     "refs": [
       {
         "item": "NEED-018",
@@ -20,6 +20,10 @@
       {
         "item": "REVIEW-D004",
         "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-R002",
+        "revision": "146c22aeb5fc"
       }
     ],
     "as_of": {
@@ -194,6 +198,32 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

@@ -17,7 +17,7 @@
       },
       {
         "item": "EV-005",
-        "revision": "80fdededa846",
+        "revision": "6b94bc838eec",
         "quote": "Nothing records keyboard or mouse input, which window has focus, or whether a prompt was dictated."
       },
       {
@@ -197,7 +197,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

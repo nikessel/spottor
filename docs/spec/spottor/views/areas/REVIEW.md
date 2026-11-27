@@ -24,7 +24,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -39,9 +39,9 @@ A citation holds the revision it was last read at, so a change to what an item r
 
 **Overview.**
 
-A **revision** is a hash of the fields that carry an item's meaning; a **due** item is listed for review until someone reads it again. Every link that pins a revision counts: parents, cited decisions, assumptions, reports and terms, a decision's grounds, a need's links to its groups. A report is also due for an edit of its markdown. A change marked as wording only is still due, marked (REVIEW-R014). An assumption's or report's grade is part of its revision, so a rise in grade also makes citing items due, which REVIEW-D004 did not ask for.
+A **revision** is a hash of the fields that carry an item's meaning; a **due** item is listed for review until someone reads it again. Every link that pins a revision counts: parents, cited decisions, assumptions, reports and terms, a decision's grounds, a need's links to its groups. A report is also due for an edit of its markdown. A change marked as wording only is still due, marked (REVIEW-R014). The grade of an assumption or report is not part of its revision; a link pins it apart (REVIEW-R002).
 
-- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [REVIEW-R014](../areas/REVIEW.md#review-r014) A rephrase is marked; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back
+- **Refers to:** [NEED-018](../needs.md#need-018) A citation stays correct; [REVIEW-R014](../areas/REVIEW.md#review-r014) A rephrase is marked; [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back; [REVIEW-R002](../areas/REVIEW.md#review-r002) A fallen grade is due
 
 ### <a id="review-r002"></a>REVIEW-R002 A fallen grade is due
 
@@ -49,14 +49,14 @@ A **revision** is a hash of the fields that carry an item's meaning; a **due** i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grades change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
 - **Implemented in:** `src/review/due.rs::link_cause` (autonomous), `src/model/grade.rs::<Assessment>::fell_from` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due` (autonomous), test: `tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall` (autonomous), test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall` (autonomous), test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due` (autonomous), test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall` (autonomous), test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due` (autonomous), test: `tests/review.rs::a_risen_grade_brings_nothing_back` (autonomous), test: `tests/review.rs::a_report_grade_is_not_part_of_its_revision` (autonomous)
 
 **Summary.**
 
@@ -65,6 +65,8 @@ A grade can fall with no change to a claim's words; the link holds the grade it 
 **Overview.**
 
 A grade falls when its confidence falls, its likelihood falls, or its likelihood is taken away. Only assumptions and reports count: a fall in a delegated decision's grade or in a need's grade for a user group brings nothing back, which an open question asks about. A citation of a graded item that holds no grade is due as well, so that a review pins one.
+
+The grade is not part of the item's revision, so a rise brings nothing back; a later fall is measured against the grade the link pinned, the one its citer read.
 
 - **Refers to:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back
 
@@ -933,7 +935,7 @@ Batch 6, question 4 (the same day) asked what ends a chain: only a deadline; a d
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `cite`, `grade`, `review`
@@ -978,6 +980,8 @@ A rule of "due unless neither measure fell" is the same as either-falls, stated 
 Session 2, batch 7, question 4 (2026-11-25) asked whether a grade is part of an item's revision, so that a change to it brings back everything that cites it.
 
 Question 5 of the same batch asked what counts as a fall when one measure rises and the other falls: either measure falls; grades ordered by confidence, then likelihood; or any change but a clean rise. EV-003, the briefing on the item model, describes links in the old tool as pinning their target.
+
+Built in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then the grade was part of the revision of an assumption or report, so a rise also brought each citer back, against the ruling. The grade left the revision; the pins of this spec to the one assumption and six reports were moved to the new revisions once, as a change of format, not as reviews.
 
 - **Refers to:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D006](../areas/REVIEW.md#review-d006) Whether an item on weak grounds has to wait or say why; [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "When the target changes, the link is stale and the citing item is due for review."

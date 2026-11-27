@@ -29,12 +29,12 @@
       },
       {
         "item": "EV-002",
-        "revision": "37b4b425e7cf",
+        "revision": "d3192579b383",
         "quote": "say it suits high-level stakeholder requirements best."
       },
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "quote": "a need says why something matters to a user group, so it is written as a ruling-strength sentence naming the group"
       }
     ],
@@ -177,7 +177,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

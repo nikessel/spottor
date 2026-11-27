@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "2ddf8cd7755b7cc2d296273494253ba86ea8f781",
+    "hash": "f35ce9956472740824fe3c5d95be57ccd62b6180",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -2495,8 +2495,12 @@
     "hash": "d169208b4958f029edcba90816014367ff5d62e3",
     "mode": "autonomous"
   },
-  "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall": {
-    "hash": "c29dcbb6594f4cf8b49b872071adb37cb51a93de",
+  "tests/review.rs::a_report_grade_is_not_part_of_its_revision": {
+    "hash": "8d1cafcb0d0f07d405567337158fae4891d3f9bb",
+    "mode": "autonomous"
+  },
+  "tests/review.rs::a_risen_grade_brings_nothing_back": {
+    "hash": "74a71beaa9687db156fccca9a4073b4a64927278",
     "mode": "autonomous"
   },
   "tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due": {

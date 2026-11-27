@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "MODEL-A001",
-        "revision": "8815d817aba5"
+        "revision": "fcb2d528be96"
       },
       {
         "item": "AUTO-D012",
@@ -164,7 +164,7 @@
   "grounds": {
     "assumptions": {
       "MODEL-A001": {
-        "revision": "8815d817aba5",
+        "revision": "fcb2d528be96",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"

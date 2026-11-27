@@ -25,9 +25,10 @@ reference; this page says how they look on disk.
 - **Revisions** are the first 12 hex digits of a blake3 hash over the compact JSON of an item's
   meaning-bearing fields (sorted keys). Title, context, history and layout are not part of it.
   Per kind: need, non-goal `statement`; group `description`; dimension `kind`, `meaning`,
-  `degrees`; report `content`, grade; requirement `statement`, `enforcers`; decision `ruling`,
-  chosen key; question `question`, `answer`; assumption `statement`, grade, `verdict`; spike `aim`.
-  A grade's part is its confidence and likelihood, never its review point.
+  `degrees`; report `content`; requirement `statement`, `enforcers`; decision `ruling`, chosen
+  key; question `question`, `answer`; assumption `statement`, `verdict`; spike `aim`. The grade of
+  a report or assumption is not part of its revision: a link pins it apart, so a fall brings the
+  citing item back and a rise does not.
 
 ## Layout
 

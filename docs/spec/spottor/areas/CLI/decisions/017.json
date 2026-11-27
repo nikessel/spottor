@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "quote": "Silence lets it stand."
       }
     ],
@@ -127,7 +127,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

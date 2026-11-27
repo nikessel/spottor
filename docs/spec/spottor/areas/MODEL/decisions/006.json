@@ -13,12 +13,12 @@
     "refs": [
       {
         "item": "EV-004",
-        "revision": "9016730c3b58",
+        "revision": "c9b609b02945",
         "quote": "A TestLink bug double-counted coverage because counters ran \"once per requirement link\" instead of once per distinct item; the cause was many-to-many links."
       },
       {
         "item": "EV-003",
-        "revision": "8f0db185580b"
+        "revision": "8fce09504e69"
       },
       {
         "item": "MODEL-D007",
@@ -175,13 +175,13 @@
   "grounds": {
     "reports": {
       "EV-003": {
-        "revision": "8f0db185580b",
+        "revision": "8fce09504e69",
         "grade": {
           "confidence": "high"
         }
       },
       "EV-004": {
-        "revision": "9016730c3b58",
+        "revision": "c9b609b02945",
         "grade": {
           "confidence": "medium"
         }

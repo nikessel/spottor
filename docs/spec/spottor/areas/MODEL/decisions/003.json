@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "EV-003",
-        "revision": "8f0db185580b",
+        "revision": "8fce09504e69",
         "quote": "Each kind has its own words for the same few states: active, accepted, held, valid, concluded all mean \"in force\"."
       },
       {
@@ -180,7 +180,7 @@
   "grounds": {
     "reports": {
       "EV-003": {
-        "revision": "8f0db185580b",
+        "revision": "8fce09504e69",
         "grade": {
           "confidence": "high"
         }

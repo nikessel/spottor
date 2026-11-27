@@ -11,7 +11,7 @@
     "refs": [
       {
         "item": "EV-005",
-        "revision": "80fdededa846",
+        "revision": "6b94bc838eec",
         "quote": "Depending on the rule, the same days come out between about 1 and 11 hours."
       },
       {
@@ -32,7 +32,7 @@
       }
     ],
     "as_of": {
-      "revision": "80fdededa846"
+      "revision": "6b94bc838eec"
     }
   },
   "writes": [

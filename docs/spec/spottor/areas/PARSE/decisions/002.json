@@ -25,7 +25,7 @@
       },
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "quote": "0.6.0's token walk drifts on a plain `cargo fmt` run, since rustfmt adds tokens when it breaks a line (trailing commas, `;`, braces round a match arm)."
       }
     ],
@@ -182,7 +182,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

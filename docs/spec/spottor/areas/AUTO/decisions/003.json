@@ -21,7 +21,7 @@
       },
       {
         "item": "EV-005",
-        "revision": "80fdededa846",
+        "revision": "6b94bc838eec",
         "quote": "Data committed to git is shared with everyone who clones the repo, and history keeps it after deletion."
       }
     ],
@@ -244,7 +244,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

@@ -288,7 +288,8 @@ pub struct Report {
 impl Item for Report {
     core_access!();
     fn meaning(&self) -> Value {
-        json!({ "content": self.content, "grade": self.grade.assessment })
+        // The grade is pinned apart: a fall brings citers back, a rise does not.
+        json!({ "content": self.content })
     }
     fn assessment(&self) -> Option<Assessment> {
         Some(self.grade.assessment)
@@ -777,7 +778,8 @@ pub struct Assumption {
 impl Item for Assumption {
     core_access!();
     fn meaning(&self) -> Value {
-        json!({ "statement": self.statement, "grade": self.grade.assessment, "verdict": self.verdict })
+        // The grade is pinned apart: a fall brings citers back, a rise does not.
+        json!({ "statement": self.statement, "verdict": self.verdict })
     }
     fn assessment(&self) -> Option<Assessment> {
         Some(self.grade.assessment)

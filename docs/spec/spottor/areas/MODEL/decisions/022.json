@@ -17,7 +17,7 @@
       },
       {
         "item": "MODEL-A001",
-        "revision": "8815d817aba5"
+        "revision": "fcb2d528be96"
       },
       {
         "item": "GROUP-001",
@@ -29,7 +29,7 @@
       },
       {
         "item": "EV-001",
-        "revision": "0856ebc1929a"
+        "revision": "bd531c8351d1"
       }
     ],
     "as_of": {
@@ -163,13 +163,13 @@
   "grounds": {
     "reports": {
       "EV-001": {
-        "revision": "0856ebc1929a",
+        "revision": "bd531c8351d1",
         "grade": {
           "confidence": "high"
         }
       },
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

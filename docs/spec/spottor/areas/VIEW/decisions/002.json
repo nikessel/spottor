@@ -37,12 +37,12 @@
       },
       {
         "item": "EV-001",
-        "revision": "0856ebc1929a",
+        "revision": "bd531c8351d1",
         "quote": "The scope grew a web server and TypeScript lenses that need Node and npm at run time and a private git dependency: 51 requirements and 10 of the 17 non-goals."
       },
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203"
+        "revision": "31ec2adc70ab"
       }
     ],
     "as_of": {
@@ -168,7 +168,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

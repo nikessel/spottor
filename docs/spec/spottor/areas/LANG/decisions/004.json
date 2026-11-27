@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "EV-002",
-        "revision": "37b4b425e7cf",
+        "revision": "d3192579b383",
         "quote": "GEARS, a 2025 offshoot aimed at specs for AI coding, generalises the slot to any noun: system, component, service, agent, function or artifact."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203"
+        "revision": "31ec2adc70ab"
       }
     ],
     "as_of": {
@@ -190,13 +190,13 @@
   "grounds": {
     "reports": {
       "EV-002": {
-        "revision": "37b4b425e7cf",
+        "revision": "d3192579b383",
         "grade": {
           "confidence": "high"
         }
       },
       "EV-006": {
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "grade": {
           "confidence": "medium"
         }

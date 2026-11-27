@@ -211,13 +211,40 @@ fn a_citation_of_a_graded_item_that_pins_no_grade_is_due() {
 }
 
 #[test]
-fn a_risen_grade_is_a_new_revision_but_no_fall() {
+fn a_risen_grade_brings_nothing_back() {
     let (mut fx, ids) = base();
+    let asm = fx.spec.assumptions.get_mut(&ids.asm).unwrap();
+    let before = spottor::model::kinds::Item::revision(&*asm);
+    asm.grade = "very_high/very_likely@2027-06-01".parse().unwrap();
+    assert_eq!(spottor::model::kinds::Item::revision(&*asm), before);
+    assert_eq!(
+        due_for(&check_on(&fx, today()), &ItemId::Decision(ids.dec.clone())),
+        None
+    );
+    // A fall afterwards is measured against the grade the citer read, not the risen one.
     fx.spec.assumptions.get_mut(&ids.asm).unwrap().grade =
-        "very_high/very_likely@2027-06-01".parse().unwrap();
+        "high/likely@2027-06-01".parse().unwrap();
+    assert_eq!(
+        due_for(&check_on(&fx, today()), &ItemId::Decision(ids.dec.clone())),
+        None
+    );
+    fx.spec.assumptions.get_mut(&ids.asm).unwrap().grade =
+        "high/about_as_likely_as_not@2027-06-01".parse().unwrap();
     let msg = due_for(&check_on(&fx, today()), &ItemId::Decision(ids.dec)).expect("due");
-    assert!(!msg.contains("fell"), "{msg}");
-    assert!(msg.contains("CORE-A001 has a new revision"), "{msg}");
+    assert!(msg.contains("fell from high/likely"), "{msg}");
+}
+
+#[test]
+fn a_report_grade_is_not_part_of_its_revision() {
+    let mut rep = spottor::model::kinds::Report {
+        core: fixtures::core("report 1".into()),
+        file: "r.md".into(),
+        grade: "medium@2027-06-01".parse().unwrap(),
+        content: spottor::model::revision::Revision::of_bytes(b"# Findings"),
+    };
+    let before = spottor::model::kinds::Item::revision(&rep);
+    rep.grade = "very_high/virtually_certain@2027-06-01".parse().unwrap();
+    assert_eq!(spottor::model::kinds::Item::revision(&rep), before);
 }
 
 #[test]

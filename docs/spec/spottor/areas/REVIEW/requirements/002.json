@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A grade can fall with no change to a claim's words; the link holds the grade it was read at, so a fall brings the citing item back (REVIEW-D004).",
-    "overview": "A grade falls when its confidence falls, its likelihood falls, or its likelihood is taken away. Only assumptions and reports count: a fall in a delegated decision's grade or in a need's grade for a user group brings nothing back, which an open question asks about. A citation of a graded item that holds no grade is due as well, so that a review pins one.",
+    "overview": "A grade falls when its confidence falls, its likelihood falls, or its likelihood is taken away. Only assumptions and reports count: a fall in a delegated decision's grade or in a need's grade for a user group brings nothing back, which an open question asks about. A citation of a graded item that holds no grade is due as well, so that a review pins one.\n\nThe grade is not part of the item's revision, so a rise brings nothing back; a later fall is measured against the grade the link pinned, the one its citer read.",
     "refs": [
       {
         "item": "REVIEW-D004",
@@ -16,7 +16,7 @@
     ],
     "as_of": {
       "revision": "146c22aeb5fc",
-      "code": "822de5270e7a"
+      "code": "c43b0e089352"
     }
   },
   "review": {
@@ -129,6 +129,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHEN the grade of an item falls, spottor SHALL make each item that cites it due for review.",
@@ -159,15 +185,19 @@
       },
       {
         "class": "test",
-        "selector": "tests/review.rs::a_risen_grade_is_a_new_revision_but_no_fall"
-      },
-      {
-        "class": "test",
         "selector": "src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall"
       },
       {
         "class": "test",
         "selector": "tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_risen_grade_brings_nothing_back"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_report_grade_is_not_part_of_its_revision"
       }
     ]
   },

@@ -20,7 +20,7 @@
       },
       {
         "item": "EV-001",
-        "revision": "0856ebc1929a",
+        "revision": "bd531c8351d1",
         "quote": "The non-goal \"no support for old files\" sits beside schema shims for files written before modes and causes existed."
       }
     ],

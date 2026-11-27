@@ -19,12 +19,12 @@
       },
       {
         "item": "EV-004",
-        "revision": "9016730c3b58",
+        "revision": "c9b609b02945",
         "quote": "Record why each multi-parent link exists; report all children with several parents for review (ArgonDigital)."
       }
     ],
     "as_of": {
-      "revision": "9016730c3b58"
+      "revision": "c9b609b02945"
     }
   },
   "writes": [

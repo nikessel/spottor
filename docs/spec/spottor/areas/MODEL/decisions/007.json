@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "EV-004",
-        "revision": "9016730c3b58"
+        "revision": "c9b609b02945"
       },
       {
         "item": "MODEL-D006",
@@ -179,7 +179,7 @@
   "grounds": {
     "reports": {
       "EV-004": {
-        "revision": "9016730c3b58",
+        "revision": "c9b609b02945",
         "grade": {
           "confidence": "medium"
         }

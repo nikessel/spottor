@@ -11,12 +11,12 @@
     "refs": [
       {
         "item": "EV-006",
-        "revision": "3fa7119e2203",
+        "revision": "31ec2adc70ab",
         "quote": "This report is the evidence the decisions written from them cite."
       }
     ],
     "as_of": {
-      "revision": "3fa7119e2203"
+      "revision": "31ec2adc70ab"
     }
   },
   "writes": [
