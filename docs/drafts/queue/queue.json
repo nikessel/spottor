@@ -1,0 +1,143 @@
+{
+  "human": "nikessel",
+  "written": "2026-11-27",
+  "method": "README.md",
+  "batches": [
+    {
+      "id": "B01",
+      "title": "Four answers that settle about sixty items",
+      "mode": "think",
+      "why": "Each answer here is a rule for many items at once, so a minute here saves the most minutes later. The first decides how much of the rest of this queue you read at all.",
+      "entries": [
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide", "n": 1, "title": "Who settles the 29 low-stakes open questions", "settles": 29,
+          "why": "Decides whether batches 6 to 9 are yours to skim or the agent's to settle: the biggest saving of your time on this list." },
+        { "doc": "drafts/context-writing.md", "heading": "For nikessel to decide", "n": 3, "title": "Rulings that claim more than the code holds", "settles": 9,
+          "why": "One default for nine rulings that promise more than the code does (gix, proptest, an index), and for the next such gap." },
+        { "doc": "drafts/context-writing.md", "heading": "For nikessel to decide", "n": 2, "title": "Your decisions that answer two questions", "settles": 16,
+          "why": "About sixteen of your own decisions each answer two questions; one answer covers them all." },
+        { "doc": "drafts/context-writing.md", "heading": "For nikessel to decide", "n": 1, "title": "Mode of the context-design decisions", "settles": 6,
+          "why": "Six records of whose idea it was; quick, and it sets what the cost study (F45) counts as yours." }
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "What a write records about who decided",
+      "mode": "think",
+      "why": "The record of modes is what spottor exists for, and what a second project leans on first. Four of these five are costly to undo, and you have seen none of them.",
+      "entries": [
+        { "id": "AUTO-D007", "why": "The rungs every write is graded on; every count and every ceiling uses them. Medium confidence, costly." },
+        { "id": "AUTO-D017", "why": "Whether the mode sits on each write or on the item: it shapes every file. Medium confidence, costly." },
+        { "id": "AUTO-D018", "why": "Who is recorded beside a mode, and whether a choice you handed over is told apart. Medium confidence, costly." },
+        { "id": "AUTO-Q001", "why": "Where \"unknown\" stands against a ceiling: a loophole, or no honest \"not known\". Costly." },
+        { "id": "AUTO-D013", "why": "Whether spottor itself compares the modes by what they cost later, the measure F45 asks for. Medium confidence, costly." }
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "The shape of a spec",
+      "mode": "think",
+      "why": "The file layout and the item model are what the next project's spec is written in; changing them after that means migrating it.",
+      "entries": [
+        { "id": "STORE-D005", "why": "Where each item's file sits: the only decision marked one-way." },
+        { "id": "MODEL-Q001", "why": "Requirements of the whole spec: you raised it and were unsure of your own rule; it changes the id grammar." },
+        { "id": "MODEL-Q002", "why": "Whether an area has a lifecycle: either rewords a costly decision of yours or changes the format." },
+        { "id": "LANG-D005", "why": "How a need is worded: low confidence that you agree, and costly once needs are written." },
+        { "id": "LANG-D004", "why": "Which subjects a requirement may name, and whether spottor checks them. Medium confidence, costly." }
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "Risk, the setup and check-ins",
+      "mode": "think",
+      "why": "Three of the four decisions the agent is least sure you agree with are here. Each is cheap to change, but together they set how much the agent may do alone.",
+      "entries": [
+        { "id": "AUTO-D012", "why": "What risk changes: low confidence, and risk sets the ceilings." },
+        { "id": "AUTO-D010", "why": "What the autonomy setup holds; four requirements build on it." },
+        { "id": "AUTO-Q006", "why": "No command sets the risk binding or changes the setup after init; the answer may add a command." },
+        { "id": "AUTO-D020", "why": "How check-ins are kept: low confidence." },
+        { "id": "AUTO-D019", "why": "How the way the agent disagrees with you is kept: low confidence." }
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Ids in code, the commands and the exit codes",
+      "mode": "think",
+      "why": "What a developer meets every day: the command set, the exit codes hooks depend on, and whether code may name spec ids.",
+      "entries": [
+        { "id": "ANCHOR-D007", "why": "Whether a code file may name spec ids at all; today it is an error. Medium confidence, costly." },
+        { "id": "ANCHOR-Q001", "why": "Follows from the one above: which files the scan for ids reads." },
+        { "id": "CLI-D003", "why": "About twenty commands, one per act of an author: costly to change once people know them." },
+        { "id": "CLI-Q003", "why": "The exit codes are a contract with every hook and script that calls spottor." },
+        { "id": "VIEW-D006", "why": "The rule for which crates spottor may use; it also bears on gix and proptest in batch 1." }
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Quick: storage, and how strict spottor is",
+      "mode": "skim",
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "STORE-Q001" }, { "id": "STORE-Q002" }, { "id": "STORE-Q003" }, { "id": "STORE-Q004" }, { "id": "STORE-Q005" },
+        { "id": "STORE-Q006" }, { "id": "MODEL-Q003" }, { "id": "MODEL-Q004" }, { "id": "REVIEW-Q006" }
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Quick: reviews, and what the record keeps",
+      "mode": "skim",
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "REVIEW-Q002" }, { "id": "REVIEW-Q003" }, { "id": "REVIEW-Q004" }, { "id": "REVIEW-Q005" },
+        { "id": "AUTO-Q002" }, { "id": "AUTO-Q003" }, { "id": "AUTO-Q004" }, { "id": "AUTO-Q005" }
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Quick: anchors, parsers and the views",
+      "mode": "skim",
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "ANCHOR-Q002" }, { "id": "ANCHOR-Q003" }, { "id": "ANCHOR-Q004" }, { "id": "PARSE-Q001" }, { "id": "PARSE-Q002" }, { "id": "VIEW-Q001" }
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Quick: words and commands",
+      "mode": "skim",
+      "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
+      "entries": [
+        { "id": "LANG-Q001" }, { "id": "LANG-Q002" }, { "id": "LANG-Q003" }, { "id": "CLI-Q001" }, { "id": "CLI-Q002" }, { "id": "CLI-Q004" }
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Decided for you: anchors, parsers and the views",
+      "mode": "skim",
+      "why": "Decisions the agent took for you with medium confidence. Read each ruling, and object only where it is wrong.",
+      "entries": [
+        { "id": "ANCHOR-D011" }, { "id": "PARSE-D010" }, { "id": "ANCHOR-D004" }, { "id": "ANCHOR-D006" }, { "id": "ANCHOR-D009" },
+        { "id": "PARSE-D011" }, { "id": "VIEW-D003" }
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Decided for you: the commands and the guides",
+      "mode": "skim",
+      "why": "Decisions the agent took for you with medium confidence, all cheap to change. Read each ruling, and object only where it is wrong.",
+      "entries": [
+        { "id": "CLI-D006" }, { "id": "CLI-D009" }, { "id": "CLI-D011" }, { "id": "CLI-D013" }, { "id": "CLI-D014" },
+        { "id": "CLI-D020" }, { "id": "CLI-D021" }, { "id": "CLI-D015" }, { "id": "GUIDE-D001" }
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "Decided for you: words, reviews and storage",
+      "mode": "skim",
+      "why": "Decisions the agent took for you with medium confidence, all cheap to change. Read each ruling, and object only where it is wrong.",
+      "entries": [
+        { "id": "REVIEW-D014" }, { "id": "REVIEW-D011" }, { "id": "REVIEW-D012" }, { "id": "REVIEW-D013" }, { "id": "REVIEW-D016" },
+        { "id": "STORE-D008" }, { "id": "STORE-D009" }, { "id": "LANG-D003" }, { "id": "LANG-D009" }, { "id": "AUTO-D006" }, { "id": "AUTO-D011" }
+      ]
+    }
+  ]
+}
