@@ -419,7 +419,7 @@ Session 1 (2026-11-23), N15 of the needs draft, from toulmin 0.6.0's need 018 (l
 - **Last seen by a human:** 2026-11-24
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
+- **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [GUIDE-R009](areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
 
 **Summary.**
 

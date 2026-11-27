@@ -58,7 +58,7 @@ txt = "bytes"                                                           # also t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
@@ -75,9 +75,9 @@ A file type nobody wrote a parser for can still be governed, so no content is ou
 
 Every extension but `rs` is read as bytes unless the configuration maps it. Such a file can be anchored whole, by a range of lines or by a markdown heading, each hashed as written, so a change of layout drifts it. It has no named parts: a selector such as `notes.txt::intro` is refused, with a hint to map a parser in `[parsers]`.
 
-PARSE-D003 says the guide recommends running a formatter before spottor reads such files; no guide says so yet.
+spottor runs no formatter first (PARSE-D003); the method guide recommends that the user runs one (GUIDE-R009).
 
-- **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [NEED-015](../needs.md#need-015) Any content can be specified, not only code
+- **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [GUIDE-R009](../areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes
 
 ### <a id="parse-r003"></a>PARSE-R003 A Rust symbol by its path
 
@@ -580,7 +580,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) put the question as draft SG-R
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
@@ -617,6 +617,8 @@ It touches:
 **Record.**
 
 The question came from the ruling on parsers per file type (draft SG-RUST-06, 2026-11-25): a file type without a parser is hashed as bytes, which does no harm where a deterministic formatter runs first. nikessel then raised that spottor could run that formatter itself, on the files it checks or on the whole repository. The agent put it the same day as draft SG-RUST-07, with four options: a filter for each file type, a run in place before a check, one command over the repository, or none, with the guide telling the user to run the formatter first, in a hook or in CI.
+
+Built in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). spottor ran no formatter already; the guide did not yet recommend one. The method guide now has a section on files read as bytes, anchored by GUIDE-R009.
 
 - **Refers to:** [PARSE-D001](../areas/PARSE.md#parse-d001) How spottor reads the parts of files in each language; [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs; [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 

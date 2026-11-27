@@ -205,6 +205,23 @@ fn the_guides_say_to_build_a_requirement_in_full() {
     assert!(commands.contains("`--unbuilt TEXT`"), "{commands}");
 }
 
+#[test]
+fn the_method_guide_recommends_a_formatter_for_files_read_as_bytes() {
+    let d = tempfile::tempdir().unwrap();
+    let method = stdout(&spottor(d.path(), &["guide"]));
+    let section = method
+        .split("\n## ")
+        .find(|s| s.starts_with("Files read as bytes"))
+        .expect("a section on files read as bytes");
+    assert!(
+        section.contains("spottor runs no formatter itself"),
+        "{section}"
+    );
+    assert!(section.contains("deterministic"), "{section}");
+    assert!(section.contains("before `spottor check`"), "{section}");
+    assert!(section.contains("`[parsers]`"), "{section}");
+}
+
 /// A part of a guide that a requirement carries out: its opening text (before the first `##`)
 /// or one `##` section, with its heading's slug and its lines (1-based, inclusive).
 struct Part {

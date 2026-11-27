@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A file type nobody wrote a parser for can still be governed, so no content is out of reach (NEED-015).",
-    "overview": "Every extension but `rs` is read as bytes unless the configuration maps it. Such a file can be anchored whole, by a range of lines or by a markdown heading, each hashed as written, so a change of layout drifts it. It has no named parts: a selector such as `notes.txt::intro` is refused, with a hint to map a parser in `[parsers]`.\n\nPARSE-D003 says the guide recommends running a formatter before spottor reads such files; no guide says so yet.",
+    "overview": "Every extension but `rs` is read as bytes unless the configuration maps it. Such a file can be anchored whole, by a range of lines or by a markdown heading, each hashed as written, so a change of layout drifts it. It has no named parts: a selector such as `notes.txt::intro` is refused, with a hint to map a parser in `[parsers]`.\n\nspottor runs no formatter first (PARSE-D003); the method guide recommends that the user runs one (GUIDE-R009).",
     "refs": [
       {
         "item": "PARSE-D003",
@@ -16,6 +16,10 @@
       {
         "item": "NEED-015",
         "revision": "9031084ad30c"
+      },
+      {
+        "item": "GUIDE-R009",
+        "revision": "517e39c3176c"
       }
     ],
     "as_of": {
@@ -86,6 +90,32 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

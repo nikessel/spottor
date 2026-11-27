@@ -55,6 +55,10 @@
     "hash": "d82b2e712a364635973aad2201e8d727a0ef2f13",
     "mode": "autonomous"
   },
+  "guides/method.md#files-read-as-bytes": {
+    "hash": "3b59edf410095ebd618a8aab6deb2ba7aa9db14d",
+    "mode": "autonomous"
+  },
   "guides/method.md#hooks-and-ci": {
     "hash": "11928a3e9c08c765fb163aabe0f43e2d5fd3ce0d",
     "mode": "autonomous"
@@ -2133,6 +2137,10 @@
   },
   "tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets": {
     "hash": "ab650fbfec2a04eee450952f0aee5ef7d80b70f8",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::the_method_guide_recommends_a_formatter_for_files_read_as_bytes": {
+    "hash": "b310bc69de5dbe83edd10f209a3039e760b24827",
     "mode": "autonomous"
   },
   "tests/guide.rs::there_is_a_guide_for_a_finding": {

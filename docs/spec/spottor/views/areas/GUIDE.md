@@ -264,6 +264,33 @@ GUIDE-D001 keeps the guides as markdown files so that spottor's spec governs the
 
 The guides are the files in `guides/`, built in with `include_str!`. A requirement anchors a whole file when it carries all of it, and a heading when a file's sections belong to different requirements, as in the method guide; the method guide's opening text is anchored by its lines. A section is a `##` heading and what follows it; the text before the first `##` is one more. The test reads spottor's own spec and fails on a section no active requirement anchors; it does not check that the requirement is the right one.
 
+### <a id="guide-r009"></a>GUIDE-R009 The guide recommends a formatter for files read as bytes
+
+> spottor SHALL print in the method guide that the user runs a formatter before spottor reads a file as bytes.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
+- **Cites:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes
+- **Terms:** `spottor`
+- **Implemented in:** `guides/method.md#files-read-as-bytes` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_recommends_a_formatter_for_files_read_as_bytes` (autonomous)
+
+**Summary.**
+
+A file read as bytes drifts on a change of layout alone; spottor runs no formatter, so the guide tells the user to run one first (PARSE-D003).
+
+**Overview.**
+
+The method guide's section on files read as bytes says that spottor runs no formatter, and recommends a deterministic one, which always writes the same text for the same content, in the same hook or CI step, before `spottor check`. It names the cost: every author and CI need the same formatter at the same version. Where none fits, it points to a parser in `[parsers]`.
+
+The test checks that the section says this, not that anyone follows it.
+
+- **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-R002](../areas/PARSE.md#parse-r002) Bytes by default
+
 ## Decisions
 
 ### <a id="guide-d001"></a>GUIDE-D001 Where the text of the guides is kept

@@ -139,6 +139,22 @@ spottor render --check
 spottor fmt --check
 ```
 
+## Files read as bytes
+
+spottor reads a file of a type with no parser as bytes: its anchors are hashed as written, so a
+change of layout alone makes them drift. spottor runs no formatter itself. Run a deterministic
+formatter, one that always writes the same text for the same content, before spottor reads such
+files: in the same hook or CI step, before `spottor check`. For example:
+
+```sh
+black -q . && prettier --write . && spottor check --deny-warnings
+```
+
+Every author and CI then need the same formatter at the same version, since a new version that
+lays content out differently makes the anchors drift. Where no formatter fits, map a parser for
+the file type in `[parsers]`: anchors then name parts and are hashed as the parser reads them.
+The Rust parser built in hashes tokens, so a change of layout alone does not drift a Rust part.
+
 ## Reading the spec
 
 `spottor render` writes markdown views beside the spec, in `views/`: an index with counts and what
