@@ -20,7 +20,8 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-use crate::anchor::hash::{ObjectId, blob_id};
+use crate::anchor::content::object_format;
+use crate::anchor::hash::{Format, ObjectId};
 use crate::store::{Config, ConfigError, Repo};
 
 /// What kind of thing a named part is.
@@ -67,9 +68,9 @@ pub struct Part {
 }
 
 impl Part {
-    /// The hash of the part: the blob id of its text.
-    pub fn id(&self) -> ObjectId {
-        blob_id(self.text.as_bytes())
+    /// The hash of the part: the blob id of its text, in an object format.
+    pub fn id(&self, format: Format) -> ObjectId {
+        format.blob(self.text.as_bytes())
     }
 
     /// The path written with `::`.
@@ -269,6 +270,7 @@ type Memo = HashMap<(String, ObjectId), Result<Rc<[Part]>, ParseFailure>>;
 #[derive(Debug)]
 pub struct Session<'a> {
     repo: &'a Repo,
+    format: Format,
     map: ParserMap,
     memo: RefCell<Memo>,
     problems: RefCell<Vec<String>>,
@@ -279,6 +281,7 @@ impl<'a> Session<'a> {
     pub fn new(repo: &'a Repo, map: ParserMap) -> Session<'a> {
         Session {
             repo,
+            format: object_format(repo),
             map,
             memo: RefCell::new(HashMap::new()),
             problems: RefCell::new(Vec::new()),
@@ -297,7 +300,7 @@ impl<'a> Session<'a> {
 
     /// The named parts of a file (path relative to the root), parsed once per content hash.
     pub fn parts(&self, rel: &str, bytes: &[u8]) -> Result<Rc<[Part]>, ParseFailure> {
-        let id = blob_id(bytes);
+        let id = self.format.blob(bytes);
         let parser = self.map.for_path(rel).clone();
         let key = (cache::parser_key(&parser), id);
         if let Some(r) = self.memo.borrow().get(&key) {
@@ -306,6 +309,32 @@ impl<'a> Session<'a> {
         let result = self.parse_uncached(&parser, rel, bytes, id).map(Rc::from);
         self.memo.borrow_mut().insert(key, result.clone());
         result
+    }
+
+    /// The parts of a file with blob id `id`, if this run or the parse cache already has them;
+    /// `None` when the file has to be read and parsed.
+    pub fn cached(&self, rel: &str, id: ObjectId) -> Option<Result<Rc<[Part]>, ParseFailure>> {
+        let parser = self.map.for_path(rel).clone();
+        let key = (cache::parser_key(&parser), id);
+        if let Some(r) = self.memo.borrow().get(&key) {
+            return Some(r.clone());
+        }
+        // Reading the file would not help where there is no parser, or it is refused.
+        let refused = match &parser {
+            Parser::Bytes => Some(ParseFailure::NoParser),
+            Parser::Custom(spec) => custom::ensure_allowed(self.repo, spec).err(),
+            Parser::Builtin(_) => None,
+        };
+        let result: Result<Rc<[Part]>, ParseFailure> = match refused {
+            Some(failure) => Err(failure),
+            None => match cache::Cache::new(self.repo, &parser).get(id) {
+                Ok(Some(parts)) => Ok(Rc::from(parts)),
+                // Not cached, or an entry that does not read: the file is parsed.
+                Ok(None) | Err(_) => return None,
+            },
+        };
+        self.memo.borrow_mut().insert(key, result.clone());
+        Some(result)
     }
 
     fn parse_uncached(

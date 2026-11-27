@@ -73,11 +73,11 @@ A file type nobody wrote a parser for can still be governed, so no content is ou
 
 **Overview.**
 
-Every extension but `rs` is read as bytes unless the configuration maps it. Such a file can be anchored whole, by a range of lines or by a markdown heading, each hashed as written, so a change of layout drifts it. It has no named parts: a selector such as `notes.txt::intro` is refused, with a hint to map a parser in `[parsers]`.
+Every extension but `rs` is read as bytes unless the configuration maps it. Such a file can be anchored whole, by a range of lines or by a markdown heading, each hashed as git stores the file (ANCHOR-R026), so a change of layout drifts it. It has no named parts: a selector such as `notes.txt::intro` is refused, with a hint to map a parser in `[parsers]`.
 
 spottor runs no formatter first (PARSE-D003); the method guide recommends that the user runs one (GUIDE-R009).
 
-- **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [GUIDE-R009](../areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes
+- **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [NEED-015](../needs.md#need-015) Any content can be specified, not only code; [GUIDE-R009](../areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes; [ANCHOR-R026](../areas/ANCHOR.md#anchor-r026) Content as git would store it
 
 ### <a id="parse-r003"></a>PARSE-R003 A Rust symbol by its path
 
@@ -335,7 +335,7 @@ Three failures in a row stop a parser for the rest of the run: an error answer, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code

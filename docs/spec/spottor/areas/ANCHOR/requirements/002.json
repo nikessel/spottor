@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Git's blob hash lets any tool that reads git check an anchored file, and lets spottor find the reviewed content in git's object store for a diff.",
-    "overview": "A directory takes git's tree hash, and a part of a file the blob hash of its selected text. spottor computes SHA-1 itself: it does not apply git's filters (line endings, Git LFS), so a filtered file can hash differently from `git hash-object`, and SHA-256 repositories are not handled. A reviewed hash may be stored as a prefix of 12 to 64 hex digits.",
+    "overview": "A directory takes git's tree hash, and a part of a file the blob hash of its selected text. The content hashed is what git would store, after its filters (ANCHOR-R026), and the hash is in the repository's object format (ANCHOR-R025). A reviewed hash may be stored as a prefix of 12 to 64 hex digits.",
     "refs": [
       {
         "item": "ANCHOR-D002",
@@ -16,11 +16,19 @@
       {
         "item": "NEED-021",
         "revision": "1f035765c9a3"
+      },
+      {
+        "item": "ANCHOR-R026",
+        "revision": "40e410ce1a5c"
+      },
+      {
+        "item": "ANCHOR-R025",
+        "revision": "a6636c0a9b7b"
       }
     ],
     "as_of": {
       "revision": "32deec66c401",
-      "code": "7dba8aba8a70"
+      "code": "39d500bb3cc6"
     }
   },
   "review": {
@@ -115,6 +123,71 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hash each anchored file with the blob hash of git.",
@@ -135,9 +208,9 @@
   ],
   "anchors": {
     "implementation": [
-      "src/anchor/hash.rs::blob_id",
-      "src/anchor/hash.rs::tree_id",
-      "src/anchor/content.rs::<Worktree<'a>>::dir_tree"
+      "src/anchor/content.rs::<Worktree<'a>>::dir_tree",
+      "src/anchor/hash.rs::<Format>::blob",
+      "src/anchor/hash.rs::<Format>::tree"
     ],
     "enforcer": [
       {

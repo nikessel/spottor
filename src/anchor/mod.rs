@@ -11,6 +11,7 @@ pub mod content;
 pub mod drift;
 pub mod govern;
 pub mod hash;
+pub mod index;
 pub mod resolve;
 pub mod selector;
 pub mod which;

@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "050dee597baa065217c2856f20bf0586741147d8",
+    "hash": "66d5d1f6e51eb6d3ef9b339723014d78b607aaab",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -128,11 +128,11 @@
     "mode": "autonomous"
   },
   "spottor.example.toml": {
-    "hash": "dc6d537a3172a640cebc17b9e89298158e739b6a",
+    "hash": "67e2b64fb3c538dcb42c457541a7aad6e316f28e",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
-    "hash": "c7c68280ce4648d224755205de553beab45ee2e4",
+    "hash": "a9412fc6db6784b1d6cfde914b8a7cd14595ea76",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::check_anchor": {
@@ -151,8 +151,20 @@
     "hash": "18943025859bc86f7d6b1ee0ad16b53a439a6cab",
     "mode": "autonomous"
   },
+  "src/anchor/content.rs::<Worktree<'a>>::blobs": {
+    "hash": "75e388bf9cfcf0222b442cd4d2996ad621f102b2",
+    "mode": "autonomous"
+  },
+  "src/anchor/content.rs::<Worktree<'a>>::content": {
+    "hash": "a657ad23046b37eb871f98d63a40cdd61ee7755c",
+    "mode": "autonomous"
+  },
   "src/anchor/content.rs::<Worktree<'a>>::dir_tree": {
-    "hash": "f0e8f04e6852d13c41e7b44783203817c679c195",
+    "hash": "1f1db30bc59eef77b58b597b207dd60551d28623",
+    "mode": "autonomous"
+  },
+  "src/anchor/content.rs::<Worktree<'a>>::hash_files": {
+    "hash": "3521c0ac29aeb657a26991dec06eb707bfd1e6b2",
     "mode": "autonomous"
   },
   "src/anchor/content.rs::<Worktree<'a>>::held_blob": {
@@ -163,16 +175,32 @@
     "hash": "a39e9ee168b32051ae878c05aec3ab72d5616f9a",
     "mode": "autonomous"
   },
+  "src/anchor/content.rs::<Worktree<'a>>::load_hashes": {
+    "hash": "899c0a53d2cadc005498b596acb249eca53407aa",
+    "mode": "autonomous"
+  },
   "src/anchor/content.rs::<Worktree<'a>>::renames": {
     "hash": "2d56618ed18b6acf6cb003bda46a32e28d98b643",
+    "mode": "autonomous"
+  },
+  "src/anchor/content.rs::<Worktree<'a>>::save_index": {
+    "hash": "8349067633c4c00c3023268cbe94143ef6bcf850",
+    "mode": "autonomous"
+  },
+  "src/anchor/content.rs::<Worktree<'a>>::setup": {
+    "hash": "e2440941ff9779046e8d1e507f8248820cc9d46c",
     "mode": "autonomous"
   },
   "src/anchor/content.rs::<Worktree<'a>>::store": {
     "hash": "a82e599a1477f3c4787f86cbf1ad682b2da1dc64",
     "mode": "autonomous"
   },
+  "src/anchor/content.rs::object_format": {
+    "hash": "5c2b711cf7da8827244f1cd462e7d3bc9891832e",
+    "mode": "autonomous"
+  },
   "src/anchor/drift.rs::reviewed_diff": {
-    "hash": "8bc61791b02a0a02d399e39604274abd46c1b4d2",
+    "hash": "72be27799e82f31e792c8dc760f555c67a4841a3",
     "mode": "autonomous"
   },
   "src/anchor/drift.rs::status": {
@@ -211,24 +239,40 @@
     "hash": "7cd9c1b76f76c18e021c5c22e271c41962c08a37",
     "mode": "autonomous"
   },
+  "src/anchor/hash.rs::<Format>::blob": {
+    "hash": "595bf008cd054bc51ada66eb7b8e1ffea2e703c6",
+    "mode": "autonomous"
+  },
+  "src/anchor/hash.rs::<Format>::tree": {
+    "hash": "944d73562afcf104f0ba793706dabdcb4e7c041d",
+    "mode": "autonomous"
+  },
   "src/anchor/hash.rs::<ObjectId>::matches": {
     "hash": "37876b7c53e31eeda38ecc5d719755f854966f34",
     "mode": "autonomous"
   },
-  "src/anchor/hash.rs::blob_id": {
-    "hash": "b29c40208b98efd02e293677e8bde43bb328e489",
+  "src/anchor/hash.rs::Format": {
+    "hash": "198525f80210512fb5bed424b2a10da2b5d1b1db",
     "mode": "autonomous"
   },
   "src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id": {
-    "hash": "dd6966ff4cce23d2422ff7e46fd5ca0e4f1adf08",
+    "hash": "6bc5248083b15c2bd63755facc470f1a57a91794",
     "mode": "autonomous"
   },
   "src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids": {
-    "hash": "dacb340d5977a49e35760080f8a812744dcb001c",
+    "hash": "fddf54d04506a2ae26df03849315cbc472a8e4aa",
     "mode": "autonomous"
   },
-  "src/anchor/hash.rs::tree_id": {
-    "hash": "f3e09277bafbc7df997436039f5f052f15c6c729",
+  "src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_sha256_ids": {
+    "hash": "5ae5ea73ee0eb65791ab23b784bb1e00870d6633",
+    "mode": "autonomous"
+  },
+  "src/anchor/index.rs": {
+    "hash": "1f61786418eec7dac67e82158e0d689ab0cff491",
+    "mode": "autonomous"
+  },
+  "src/anchor/index.rs::tests::an_entry_is_fresh_only_with_the_same_stat_before_the_index_was_written": {
+    "hash": "c1a1a4dc3631bb00c2b55ac57b17d119957ef00d",
     "mode": "autonomous"
   },
   "src/anchor/mod.rs::<BuiltShare>::of": {
@@ -248,11 +292,11 @@
     "mode": "autonomous"
   },
   "src/anchor/resolve.rs::<Resolver<'a>>::relocate": {
-    "hash": "5a4b7fdf712f544909b1c6604e4e975cae728089",
+    "hash": "092b90ed296ff76a1fd6322f4d5500ccc60f93d3",
     "mode": "autonomous"
   },
   "src/anchor/resolve.rs::<Resolver<'a>>::select": {
-    "hash": "e2faf794c2465ec796edf04b12e9d8e75337acc7",
+    "hash": "b1d40037ec20375af1199d6d32f8fd96150c991d",
     "mode": "autonomous"
   },
   "src/anchor/resolve.rs::find_part": {
@@ -460,11 +504,11 @@
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::fix_moved": {
-    "hash": "3a6fc10f2745ba0f1483186bbdd6d35369f84783",
+    "hash": "cc2bb512fab08a90fddc3948e45c8a7ce781cfc6",
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::run": {
-    "hash": "c5d37608c193c0fc174f263940e5104311767bf0",
+    "hash": "50f41e184616559d84dd29393f2e4c5008c856f7",
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::typed": {
@@ -600,7 +644,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/which.rs::run": {
-    "hash": "6932aeed879ad9aab1bb95d63790ddf3c3f23570",
+    "hash": "a23acf18df4f6b34445f7eea86d2debef949bb5b",
     "mode": "autonomous"
   },
   "src/cli/env.rs::<Env>::here": {
@@ -1112,11 +1156,11 @@
     "mode": "autonomous"
   },
   "src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed": {
-    "hash": "56ffbbf7e9000fb978807fe0dc03d2e3db8c8730",
+    "hash": "9e364f8a657189c87b03c853056e1fbf72bfffee",
     "mode": "autonomous"
   },
   "src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again": {
-    "hash": "fd83b49c67c099630b5ac595c4fdbc1f1dbdbeb6",
+    "hash": "18629a14a596359dd8da306fb4a5af6d707876d4",
     "mode": "autonomous"
   },
   "src/parse/cargo.rs::<LintLevel>::denies": {
@@ -1172,7 +1216,7 @@
     "mode": "autonomous"
   },
   "src/parse/mod.rs::<Session<'a>>::parts": {
-    "hash": "2d87780cbca90e27e3a3e05c4f97489c1ddd021d",
+    "hash": "c0e7e0d6c4b2065c2c92073dbf843c297b901d68",
     "mode": "autonomous"
   },
   "src/parse/rust.rs::is_test": {
@@ -2175,6 +2219,34 @@
     "hash": "4089646321a6f25972d2be3dbca98e0888c02268",
     "mode": "autonomous"
   },
+  "tests/hash.rs::a_change_to_gits_attributes_hashes_every_file_again": {
+    "hash": "2e25a0fc85f75aed54417eab65665d5c8e20239a",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters": {
+    "hash": "c20414c71fd3bf999f325d86cf4f4b04debe54a1",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::a_file_that_looks_unchanged_is_not_read_again": {
+    "hash": "47735fb0a30cab22139de2b44404fd5029eb7ab4",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::a_sha256_repository_hashes_files_and_directories_as_git_does": {
+    "hash": "d23c43b91207edb2809257e151d9a17a8249b641",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning": {
+    "hash": "af5ed6bd1444b84691da303d4323677b16223f6a",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::gits_own_index_reads_in_versions_three_and_four": {
+    "hash": "d68230bad052d6699662eadfbcfe68f5728d0306",
+    "mode": "autonomous"
+  },
+  "tests/hash.rs::spottors_index_holds_what_it_hashed_and_git_reads_it": {
+    "hash": "43e620337faea7839e00d2fdc3d147626f1fcca1",
+    "mode": "autonomous"
+  },
   "tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement": {
     "hash": "df72c8ce83e46833669bb6ba1a1593c3bb2a623c",
     "mode": "autonomous"
@@ -2396,7 +2468,7 @@
     "mode": "autonomous"
   },
   "tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json": {
-    "hash": "453ff29450e40f089127c8f4b959fe28c2879640",
+    "hash": "7c7721b7012981a07bedd220694150fd00dd4276",
     "mode": "autonomous"
   },
   "tests/parse.rs::a_custom_parser_is_started_at_most_once_in_a_run": {

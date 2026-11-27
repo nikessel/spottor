@@ -411,7 +411,8 @@ spottor's own state lives in the git directory of the working tree: `.git/spotto
 write lock), `.git/spottor/check-output.*` (long output), `.git/spottor/history/` (a spec read
 out of git for `check --base` or `move --collisions`, removed when the command ends) and
 `.git/spottor/cache/parse/<parser>/<blob id>.json` (what a parser found in a file, by the file's
-blob id; an entry that does not read is reported as a warning and built again). In a linked
+blob id; an entry that does not read is reported as a warning and built again) and
+`.git/spottor/index` (below). In a linked
 worktree, its own git directory. With no git repository, the same files live in `.spottor/` at the
 root: the directory holding the nearest `spottor.toml` (or `.config/spottor.toml`), else the
 directory the command runs in. Only the commands that read history (`check --base`,
@@ -459,6 +460,28 @@ A heading slug is GitHub's: lower case, spaces to `-`, punctuation dropped; a re
 takes `-1`, `-2`. The files are those git lists (tracked and untracked, not ignored), or every
 file but `.git` where there is no git repository; a file's mode (executable, symlink) counts in a
 tree as in git.
+
+**As git would store it.** Every hash is in the repository's object format: SHA-1, or SHA-256 in
+a repository made with `git init --object-format=sha256` (`extensions.objectFormat`), whose ids
+are 64 hex digits. A file is hashed after git's filters, as `git add` would store it: line
+endings, `ident`, a working-tree encoding, a filter driver such as Git LFS. A part of a file
+(lines, a heading, a parsed part) is cut from that content, so a file checked out with CRLF line
+endings hashes as one with LF. Git hashes the files (`git hash-object --stdin-paths`); the
+content of a file its filters change is read back from git's object store. Without git, a file's
+bytes are hashed as they are.
+
+**The index.** A file is read and hashed again only when it no longer looks as it did: its size,
+times, inode and mode, as git's index keeps them. Where git's index has the file looking the
+same, its id is taken from there; else from spottor's own index, `.git/spottor/index`, in git's
+index format (version 2; `GIT_INDEX_FILE=.git/spottor/index git ls-files --stage` lists it),
+which holds each file spottor hashed that git's index did not have. An entry that changed in the
+same tick as the index was written is hashed again, as git does. The index holds a fingerprint
+of what decides git's filters (the object format, `core.autocrlf`, `core.eol`, `filter.*` and
+the other settings of filters, and every attributes file); when it changed, every file is hashed
+again. An index that does not read is built again from the content, with a warning
+(`S006 index-problem`). A part's hash needs no read of its file either: the parse cache holds
+the parts by the file's blob id. The check for spec ids in content still reads every file it
+scans.
 
 **Rust parts.** The path within the file, outermost first: `module::Item`, `Enum::Variant`,
 `Struct::field`, `Trait::method`, and an impl block as `<Type>` or `<Type as Trait>`, its items as

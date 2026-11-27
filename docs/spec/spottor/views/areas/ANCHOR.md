@@ -49,13 +49,13 @@ An **anchor** points a requirement at the content it implements or enforces. Onl
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
 - **Terms:** `anchor`, `blob`, `git`, `spottor`
-- **Implemented in:** `src/anchor/hash.rs::blob_id` (autonomous), `src/anchor/hash.rs::tree_id` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (autonomous)
+- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (autonomous), `src/anchor/hash.rs::<Format>::blob` (autonomous), `src/anchor/hash.rs::<Format>::tree` (autonomous)
 - **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids` (autonomous)
 
 **Summary.**
@@ -64,9 +64,9 @@ Git's blob hash lets any tool that reads git check an anchored file, and lets sp
 
 **Overview.**
 
-A directory takes git's tree hash, and a part of a file the blob hash of its selected text. spottor computes SHA-1 itself: it does not apply git's filters (line endings, Git LFS), so a filtered file can hash differently from `git hash-object`, and SHA-256 repositories are not handled. A reviewed hash may be stored as a prefix of 12 to 64 hex digits.
+A directory takes git's tree hash, and a part of a file the blob hash of its selected text. The content hashed is what git would store, after its filters (ANCHOR-R026), and the hash is in the repository's object format (ANCHOR-R025). A reviewed hash may be stored as a prefix of 12 to 64 hex digits.
 
-- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Refers to:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed; [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-R026](../areas/ANCHOR.md#anchor-r026) Content as git would store it; [ANCHOR-R025](../areas/ANCHOR.md#anchor-r025) The object format of the repository
 
 ### <a id="anchor-r003"></a>ANCHOR-R003 Drift is reported
 
@@ -99,7 +99,7 @@ The reviewed hash is the one in the code record (ANCHOR-D010). A changed anchor 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -149,7 +149,7 @@ The section ends at the next heading of the same or a higher level (`##` ends at
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -249,7 +249,7 @@ Only ids the spec has given count (live, retired, tombstoned or unreadable items
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
@@ -299,7 +299,7 @@ A new file has no items yet, but those of its neighbours are likely the ones a c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -594,6 +594,52 @@ A reader of `show`, an area page or the trace table sees what of a requirement i
 
 `show` prints "Built: in part; not built yet: TEXT" (`build` in JSON); an area page adds "Not built yet" under "Implemented in"; the trace table adds it to the cell of implementation anchors.
 
+### <a id="anchor-r025"></a>ANCHOR-R025 The object format of the repository
+
+> spottor SHALL hash anchored content in the object format of the repository.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Terms:** `anchor`, `content`, `spottor`
+- **Implemented in:** `src/anchor/hash.rs::Format` (autonomous), `src/anchor/content.rs::object_format` (autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_sha256_repository_hashes_files_and_directories_as_git_does` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_sha256_ids` (autonomous)
+
+**Summary.**
+
+A repository made with SHA-256 names its objects with SHA-256, so its anchors hash the same way and git finds each reviewed content in its object store.
+
+**Overview.**
+
+The format is read from `extensions.objectFormat` in the config of the repository's common git directory, the one file git reads it from; with no setting it is SHA-1. A SHA-256 id has 64 hex digits, a SHA-1 id 40. Parts, files and directories hash in that format, and the parse cache is keyed by it. Keys git never reads, such as the fingerprint of a custom parser, stay SHA-1.
+
+### <a id="anchor-r026"></a>ANCHOR-R026 Content as git would store it
+
+> spottor SHALL hash each anchored file as git adds it, after its filters.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [ANCHOR-D002](../areas/ANCHOR.md#anchor-d002) How anchored content is hashed
+- **Terms:** `anchor`, `git`, `spottor`
+- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::blobs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::hash_files` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::content` (autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters` (autonomous)
+
+**Summary.**
+
+A file checked out with CRLF line endings or through Git LFS still has the content git stores, so its anchor matches git and drifts only when that content changes.
+
+**Overview.**
+
+Git hashes the files (`git hash-object --stdin-paths`), applying the line endings, `ident`, working-tree encoding and filter drivers that its settings and attributes call for. A part of a file is cut from that content; where the filters changed the bytes, the content is read back from git's object store. A symlink is hashed by spottor as its target. Where there is no git, a file's bytes are hashed as they are, since no filter can run.
+
 ## Decisions
 
 ### <a id="anchor-d001"></a>ANCHOR-D001 What an anchor selects
@@ -711,7 +757,7 @@ Draft SG-CONT-01 gathered these.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `blob`, `content`, `git`, `spec file`
@@ -759,6 +805,8 @@ F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's 
 Session 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory.
 
 Draft SG-CONT-02 listed these and marked them ruled.
+
+Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says): the repository's object format, SHA-1 or SHA-256 (ANCHOR-R025), and the hash git would store after its filters (ANCHOR-R026). Value judgments by the agent: spottor's own code hashes, with `sha2` for SHA-256, not gix (VIEW-D006 is still open); git itself runs the filters (`git hash-object`), so the hash is exact for every filter, a Git LFS driver included; without git, raw bytes are hashed, since no filter can run.
 
 - **Refers to:** [NEED-021](../needs.md#need-021) A spec is usable without the tool; [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows
 

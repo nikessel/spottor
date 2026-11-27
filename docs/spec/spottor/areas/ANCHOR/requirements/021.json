@@ -10,7 +10,7 @@
     "overview": "`spottor anchor ID --unbuilt TEXT` writes `anchors.unbuilt`, and `--built` clears it. The note stands only beside an implementation anchor: `anchor` refuses it on a requirement with none, and refuses to remove the last implementation anchor while the note is there. It is not part of the meaning, so writing it moves no revision.",
     "as_of": {
       "revision": "6c4d5c1136b4",
-      "code": "a7184101d62c"
+      "code": "660708a5a95a"
     }
   },
   "writes": [
@@ -43,6 +43,32 @@
     {
       "date": "2026-11-27",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

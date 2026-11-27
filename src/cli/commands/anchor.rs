@@ -142,6 +142,7 @@ fn keep(res: &Resolver<'_>, selections: &[Selected]) -> Result<(), AnchorError> 
     for s in selections {
         match &s.content {
             Selection::Blob(b) => res.wt.store("blob", b)?,
+            Selection::File(f) => res.wt.store("blob", &res.wt.content(f.as_str())?)?,
             Selection::Tree(trees) => {
                 for t in trees {
                     res.wt.store("tree", t)?;
@@ -398,7 +399,16 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             }
         }
     }
+    warn_index(&res);
     Ok(0)
+}
+
+/// Write spottor's index of content hashes back; a problem with it only costs time, so it is a
+/// warning.
+pub fn warn_index(res: &Resolver<'_>) {
+    for p in res.wt.save_index() {
+        eprintln!("warning: {p}");
+    }
 }
 
 /// `check --fix`: record the new place of each piece of code whose content is found once
@@ -427,6 +437,7 @@ pub fn fix_moved(
             moves.push((sel.clone(), Selector(to.to_string())));
         }
     }
+    warn_index(&res);
     if moves.is_empty() {
         return Ok(Vec::new());
     }

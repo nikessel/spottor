@@ -121,6 +121,8 @@ codes! {
     LevelFloor = ("S004", "level-cannot-be-lowered", Warn, Free, [Store]);
     /// A file in the spec directory that is no part of the layout.
     StrayFile = ("S005", "stray-file", Warn, Free, [Store]);
+    /// spottor's index of content hashes did not read and was built again, or was not written.
+    IndexProblem = ("S006", "index-problem", Warn, Free, [Store]);
     /// A link to an item that does not exist.
     BrokenLink = ("M001", "broken-link", Deny, Fixed, [Model]);
     /// One id held by two items.

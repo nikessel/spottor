@@ -401,6 +401,10 @@ fn a_custom_parser_is_spoken_to_in_lines_of_json() {
             .expect("record")
             .hash
             .as_str()
-            .starts_with(&spottor::anchor::hash::blob_id(b"def\nmain\n").hex()[..12])
+            .starts_with(
+                &spottor::anchor::hash::Format::Sha1
+                    .blob(b"def\nmain\n")
+                    .hex()[..12]
+            )
     );
 }

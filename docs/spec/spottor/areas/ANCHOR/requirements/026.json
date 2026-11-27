@@ -1,0 +1,111 @@
+{
+  "title": "Content as git would store it",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "A file checked out with CRLF line endings or through Git LFS still has the content git stores, so its anchor matches git and drifts only when that content changes.",
+    "overview": "Git hashes the files (`git hash-object --stdin-paths`), applying the line endings, `ident`, working-tree encoding and filter drivers that its settings and attributes call for. A part of a file is cut from that content; where the filters changed the bytes, the content is read back from git's object store. A symlink is hashed by spottor as its target. Where there is no git, a file's bytes are hashed as they are, since no filter can run.",
+    "as_of": {
+      "revision": "40e410ce1a5c",
+      "code": "9f1715785231"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL hash each anchored file as git adds it, after its filters.",
+  "parents": [
+    {
+      "parent": "NEED-021",
+      "revision": "1f035765c9a3"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/anchor/content.rs::<Worktree<'a>>::blobs",
+      "src/anchor/content.rs::<Worktree<'a>>::hash_files",
+      "src/anchor/content.rs::<Worktree<'a>>::content"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "ANCHOR-D002": {
+        "revision": "ace0cda62f70"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "git": "339d6d987d32",
+      "spottor": "582a21b00904"
+    }
+  }
+}

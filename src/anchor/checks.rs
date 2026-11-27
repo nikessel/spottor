@@ -101,6 +101,9 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     for p in res.session.problems() {
         out.push(Diagnostic::new(Code::ParseCacheProblem, Subject::Spec, p));
     }
+    for p in res.wt.save_index() {
+        out.push(Diagnostic::new(Code::IndexProblem, Subject::Spec, p));
+    }
     out
 }
 

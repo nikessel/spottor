@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use super::CustomSpec;
-use crate::anchor::hash::blob_id;
+use crate::anchor::hash::Format;
 use crate::store::Repo;
 use crate::store::atomic::{WriteError, write_atomic};
 
@@ -109,11 +109,11 @@ pub fn programs(repo: &Repo, spec: &CustomSpec) -> Result<String, TrustError> {
         let p = repo.root.join(word);
         if !Path::new(word).is_absolute() && p.is_file() {
             let bytes = fs::read(&p).map_err(|source| TrustError::Program { path: p, source })?;
-            all.extend_from_slice(blob_id(&bytes).hex().as_bytes());
+            all.extend_from_slice(Format::Sha1.blob(&bytes).hex().as_bytes());
         }
         all.push(b'\n');
     }
-    Ok(blob_id(&all).hex())
+    Ok(Format::Sha1.blob(&all).hex())
 }
 
 fn entry(repo: &Repo, spec: &CustomSpec) -> Result<Allowed, TrustError> {

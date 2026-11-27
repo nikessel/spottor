@@ -9,7 +9,7 @@
     "summary": "Which hash an anchor holds for its content. The hash is what makes drift visible: spottor keeps the hash of the content as it was reviewed, and reports drift when the content hashes differently. The choice decides who else can check the hash and where the reviewed content can be found again.",
     "overview": "An **anchor** ties a requirement to content (a directory, a file or a part of a file) by a selector and a hash. **Drift** is any change to anchored content since it was last reviewed.\n\nA hash of one's own can be fitted to the task: hash tokens, so a reformat is no drift; keep it short. Git's hashes, the blob hash of a file's bytes and the tree hash of a directory, are known to every tool that reads git, and git's object store may already hold the content behind them.\n\nIt touches:\n- the stored form of every anchor's hash;\n- the diff a drift report can show (ANCHOR-D009), which needs the reviewed content found by its hash;\n- the parsers, whose normal form of a Rust part decides which edits drift it;\n- where the reviewed hash is kept: in the committed spec files, or in an index of spottor's own in the git directory.",
     "detail": "**The shapes.**\n\n```text\ngit blob:  sha1(\"blob <len>\\0\" + bytes)       same id as `git hash-object FILE`\ngit tree:  sha1(\"tree <len>\\0\" + entries)     same id as `git rev-parse HEAD:guides`\nown:       blake3(tokens)[..8]                 a fingerprint only spottor knows\n```\n\n**Hard cases.**\n- **A part of a file** has no object in git. A git-style blob hash of the part's bytes still lets spottor store and later find it, but git never made it.\n- **Git's filters** (line endings, `ident`, Git LFS) mean the bytes on disk and the bytes git hashes can differ, so a hash of the file on disk need not equal git's unless the filters are applied.\n- **SHA-256.** Git can run with SHA-256 object ids, and is moving towards it as a default; a tool on git's hashes has to follow.\n- **A reformat.** A blob hash changes on any byte. A token hash ignores formatting, so a reformat is not drift.\n\n**Comparable tools.** toulmin 0.6.0 held its own short blake3 fingerprint over tokens or bytes, in a seal with the requirement's revision. Git LFS and git-annex keep their own ids for content, with git's ids beside them.\n\n**Effort.** Git's hashes need SHA-1 and, later, SHA-256; the gix crates have both. A hash of one's own needs nothing from git.",
-    "record": "F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's hashes where git has them, and what that would take: a part of a file hashed with git's blob algorithm through gix's low-level crates; both SHA-1 and SHA-256, since git is moving to SHA-256; git's filters applied, so a hash equals git's byte for byte.\n\nSession 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory.\n\nDraft SG-CONT-02 listed these and marked them ruled.",
+    "record": "F28 (nikessel, 2026-11-23, refined 2026-11-24) raised whether anchors use git's hashes where git has them, and what that would take: a part of a file hashed with git's blob algorithm through gix's low-level crates; both SHA-1 and SHA-256, since git is moving to SHA-256; git's filters applied, so a hash equals git's byte for byte.\n\nSession 1, batch 6, question 1 (2026-11-24) asked where the reviewed hash lives: in the committed spec files, with spottor's own index holding only current hashes, or both in the index. Question 2 put the index in the git directory.\n\nDraft SG-CONT-02 listed these and marked them ruled.\n\nBuilt in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says): the repository's object format, SHA-1 or SHA-256 (ANCHOR-R025), and the hash git would store after its filters (ANCHOR-R026). Value judgments by the agent: spottor's own code hashes, with `sha2` for SHA-256, not gix (VIEW-D006 is still open); git itself runs the filters (`git hash-object`), so the hash is exact for every filter, a Git LFS driver included; without git, raw bytes are hashed, since no filter can run.",
     "refs": [
       {
         "item": "NEED-021",
@@ -84,6 +84,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

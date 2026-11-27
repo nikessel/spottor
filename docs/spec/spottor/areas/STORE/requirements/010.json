@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The lock is state of one clone; in the git directory it never shows as a change and needs no ignore rule (STORE-D006).",
-    "overview": "The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directory, so two worktrees of one repository lock apart, as their files are apart. The same directory holds the parse cache, the current spec and long output. Outside any git repository the lock is `.spottor/lock` at the root, a case the statement leaves out.",
+    "overview": "The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directory, so two worktrees of one repository lock apart, as their files are apart. The same directory holds the parse cache, the index of content hashes (STORE-R018), the current spec and long output. Outside any git repository the lock is `.spottor/lock` at the root, a case the statement leaves out.",
     "refs": [
       {
         "item": "STORE-D006",
@@ -16,11 +16,15 @@
       {
         "item": "STORE-R002",
         "revision": "3556da30113b"
+      },
+      {
+        "item": "STORE-R018",
+        "revision": "377a45fc9187"
       }
     ],
     "as_of": {
       "revision": "53c4d53aeb92",
-      "code": "cd525aa0cf0e"
+      "code": "1106a79b1390"
     }
   },
   "review": {
@@ -249,6 +253,45 @@
     {
       "date": "2026-11-27",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

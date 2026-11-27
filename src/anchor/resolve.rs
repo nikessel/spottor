@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use super::content::{ContentError, Worktree};
-use super::hash::{ObjectId, blob_id};
+use super::hash::ObjectId;
 use super::selector::{RelPath, Target, slugify};
 use crate::model::kinds::ContentHash;
 use crate::parse::cargo::{CargoError, Lint, LintLevel, lint_level};
@@ -29,6 +29,8 @@ pub struct Selected {
 pub enum Selection {
     /// A blob's bytes.
     Blob(Vec<u8>),
+    /// A whole file, read only when its content is wanted (its hash may come from an index).
+    File(RelPath),
     /// A directory: its tree objects, innermost first.
     Tree(Vec<Vec<u8>>),
 }
@@ -357,7 +359,7 @@ impl<'a> Resolver<'a> {
         }
     }
 
-    fn read_file(&self, file: &RelPath) -> Result<Vec<u8>, ResolveError> {
+    fn exists(&self, file: &RelPath) -> Result<(), ResolveError> {
         if !self.wt.is_file(file.as_str())? {
             return Err(if self.wt.is_dir(file.as_str())? {
                 ResolveError::IsDir(file.to_string())
@@ -365,22 +367,42 @@ impl<'a> Resolver<'a> {
                 ResolveError::Missing(file.to_string())
             });
         }
-        Ok(self.wt.read(file.as_str())?)
+        Ok(())
     }
 
-    fn parts(&self, file: &RelPath, bytes: &[u8]) -> Result<std::rc::Rc<[Part]>, ResolveError> {
-        self.session
-            .parts(file.as_str(), bytes)
-            .map_err(|failure| ResolveError::Unreadable {
-                file: file.to_string(),
-                failure,
-            })
+    /// A file's content as git would store it.
+    fn read_file(&self, file: &RelPath) -> Result<Vec<u8>, ResolveError> {
+        self.exists(file)?;
+        Ok(self.wt.content(file.as_str())?)
+    }
+
+    /// The parts of a file, from the parse cache by the file's blob id where it has them, so
+    /// an unchanged file is not read.
+    fn parts(&self, file: &RelPath) -> Result<std::rc::Rc<[Part]>, ResolveError> {
+        self.exists(file)?;
+        let id = self.wt.blob(file.as_str())?;
+        let parsed = match self.session.cached(file.as_str(), id) {
+            Some(r) => r,
+            None => {
+                let bytes = self.wt.content(file.as_str())?;
+                self.session.parts(file.as_str(), &bytes)
+            }
+        };
+        parsed.map_err(|failure| ResolveError::Unreadable {
+            file: file.to_string(),
+            failure,
+        })
+    }
+
+    /// Whether some bytes hash to a reviewed hash, in the repository's object format.
+    fn hashes_to(&self, bytes: &[u8], reviewed: &ContentHash) -> bool {
+        self.wt.format().blob(bytes).matches(reviewed)
     }
 
     /// What a selector selects now.
     pub fn select(&self, t: &Target) -> Result<Selected, ResolveError> {
         let blob = |bytes: Vec<u8>, lines| Selected {
-            id: blob_id(&bytes),
+            id: self.wt.format().blob(&bytes),
             lines,
             content: Selection::Blob(bytes),
             part: None,
@@ -400,7 +422,16 @@ impl<'a> Resolver<'a> {
                     lint: None,
                 })
             }
-            Target::File(f) => Ok(blob(self.read_file(f)?, None)),
+            Target::File(f) => {
+                self.exists(f)?;
+                Ok(Selected {
+                    id: self.wt.blob(f.as_str())?,
+                    lines: None,
+                    content: Selection::File(f.clone()),
+                    part: None,
+                    lint: None,
+                })
+            }
             Target::Lines { file, first, last } => {
                 let bytes = self.read_file(file)?;
                 let lines = split_lines(&bytes);
@@ -433,11 +464,11 @@ impl<'a> Resolver<'a> {
                 ))
             }
             Target::Part { file, path } => {
-                let bytes = self.read_file(file)?;
                 if let Some(lint) = (file.file_name() == "Cargo.toml")
                     .then(|| Lint::from_path(path))
                     .flatten()
                 {
+                    let bytes = self.read_file(file)?;
                     let text = String::from_utf8_lossy(&bytes);
                     let level = lint_level(&text, &lint)
                         .map_err(|source| ResolveError::Manifest {
@@ -452,7 +483,7 @@ impl<'a> Resolver<'a> {
                     s.lint = Some((lint, level));
                     return Ok(s);
                 }
-                let parts = self.parts(file, &bytes)?;
+                let parts = self.parts(file)?;
                 let p = find_part(&parts, path, file.as_str())?;
                 let mut s = blob(
                     p.text.clone().into_bytes(),
@@ -472,8 +503,7 @@ impl<'a> Resolver<'a> {
                 if !(file.file_name() == "Cargo.toml"
                     && path.first().is_some_and(|p| p == "lints")) =>
             {
-                let bytes = self.read_file(file)?;
-                let parts = self.parts(file, &bytes)?;
+                let parts = self.parts(file)?;
                 let p = find_part(&parts, path, file.as_str())?;
                 Ok(Target::Part {
                     file: file.clone(),
@@ -511,19 +541,18 @@ impl<'a> Resolver<'a> {
         let found: Vec<Target> = match t {
             Target::Dir(_) => Vec::new(),
             Target::File(_) => {
-                let bytes = self.wt.read(here.as_str())?;
-                if blob_id(&bytes).matches(reviewed) && here != *file {
+                if here != *file && self.wt.blob(here.as_str())?.matches(reviewed) {
                     vec![Target::File(here)]
                 } else {
                     Vec::new()
                 }
             }
             Target::Lines { first, last, .. } => {
-                let bytes = self.wt.read(here.as_str())?;
+                let bytes = self.wt.content(here.as_str())?;
                 let lines = split_lines(&bytes);
                 let len = last - first + 1;
                 (0..lines.len().saturating_sub(len - 1))
-                    .filter(|&i| blob_id(&lines[i..i + len].concat()).matches(reviewed))
+                    .filter(|&i| self.hashes_to(&lines[i..i + len].concat(), reviewed))
                     .map(|i| Target::Lines {
                         file: here.clone(),
                         first: i + 1,
@@ -532,12 +561,12 @@ impl<'a> Resolver<'a> {
                     .collect()
             }
             Target::Heading { .. } => {
-                let bytes = self.wt.read(here.as_str())?;
+                let bytes = self.wt.content(here.as_str())?;
                 let text = String::from_utf8_lossy(&bytes);
                 let lines = split_lines(&bytes);
                 sections(&text)
                     .into_iter()
-                    .filter(|s| blob_id(&lines[s.first - 1..s.last].concat()).matches(reviewed))
+                    .filter(|s| self.hashes_to(&lines[s.first - 1..s.last].concat(), reviewed))
                     .map(|s| Target::Heading {
                         file: here.clone(),
                         slug: s.slug,
@@ -545,11 +574,10 @@ impl<'a> Resolver<'a> {
                     .collect()
             }
             Target::Part { .. } => {
-                let bytes = self.wt.read(here.as_str())?;
-                match self.session.parts(here.as_str(), &bytes) {
+                match self.parts(&here) {
                     Ok(parts) => parts
                         .iter()
-                        .filter(|p| p.id().matches(reviewed))
+                        .filter(|p| self.hashes_to(p.text.as_bytes(), reviewed))
                         .map(|p| Target::Part {
                             file: here.clone(),
                             path: p.path.clone(),

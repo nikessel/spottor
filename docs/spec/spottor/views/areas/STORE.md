@@ -278,9 +278,9 @@ The lock is state of one clone; in the git directory it never shows as a change 
 
 **Overview.**
 
-The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directory, so two worktrees of one repository lock apart, as their files are apart. The same directory holds the parse cache, the current spec and long output. Outside any git repository the lock is `.spottor/lock` at the root, a case the statement leaves out.
+The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directory, so two worktrees of one repository lock apart, as their files are apart. The same directory holds the parse cache, the index of content hashes (STORE-R018), the current spec and long output. Outside any git repository the lock is `.spottor/lock` at the root, a case the statement leaves out.
 
-- **Refers to:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches; [STORE-R002](../areas/STORE.md#store-r002) One writer at a time
+- **Refers to:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches; [STORE-R002](../areas/STORE.md#store-r002) One writer at a time; [STORE-R018](../areas/STORE.md#store-r018) An index of content hashes
 
 ### <a id="store-r011"></a>STORE-R011 A file for each item
 
@@ -313,14 +313,14 @@ A live item's file is named by its number: `needs/017.json`, `areas/STORE/requir
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::<Cache>::get` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again` (autonomous), test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again` (autonomous)
+- **Implemented in:** `src/parse/cache.rs::<Cache>::get` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again` (autonomous), test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again` (autonomous), test: `tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning` (autonomous)
 
 **Summary.**
 
@@ -328,9 +328,9 @@ State kept between runs can be cut short or damaged, and it only saves time, so 
 
 **Overview.**
 
-No index exists. The parse cache (STORE-D007) holds the requirement: an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`). The index the statement names is F28's design, spottor's own record of content hashes, which nothing builds; an open question.
+Two stores hold state between runs, and both hold it. The index of content hashes (STORE-R018): when it does not read, it is built again from the content, with a warning (S006 `index-problem`). The parse cache (STORE-D007): an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`).
 
-- **Refers to:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches; [STORE-D007](../areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files
+- **Refers to:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches; [STORE-D007](../areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files; [STORE-R018](../areas/STORE.md#store-r018) An index of content hashes
 
 ### <a id="store-r013"></a>STORE-R013 A cache by content hash
 
@@ -338,7 +338,7 @@ No index exists. The parse cache (STORE-D007) holds the requirement: an entry th
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -460,6 +460,31 @@ Defaults written in one place and coded in another drift (NEED-032), so one file
 The file is `spottor.example.toml`, at the root of spottor's repository. The test loads it as a configuration and compares it with no configuration, section by section and check by check, then checks that every option the code reads is named; an option with no default is commented out and counts once uncommented. `[compare]` is accepted by the loader, read by nothing, and absent from the example. This repository's own `spottor.toml` sets other values on purpose.
 
 - **Refers to:** [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option; [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults
+
+### <a id="store-r018"></a>STORE-R018 An index of content hashes
+
+> WHEN a file looks as it did when spottor last hashed it, spottor SHALL take its hash from an index without reading the file.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
+- **Cites:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
+- **Terms:** `spottor`
+- **Implemented in:** `src/anchor/index.rs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::blobs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::setup` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::save_index` (autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_file_that_looks_unchanged_is_not_read_again` (autonomous), test: `tests/hash.rs::spottors_index_holds_what_it_hashed_and_git_reads_it` (autonomous), test: `tests/hash.rs::a_change_to_gits_attributes_hashes_every_file_again` (autonomous), test: `tests/hash.rs::gits_own_index_reads_in_versions_three_and_four` (autonomous), test: `src/anchor/index.rs::tests::an_entry_is_fresh_only_with_the_same_stat_before_the_index_was_written` (autonomous)
+
+**Summary.**
+
+Most files are unchanged between runs, so their hashes come from an index, as `git status` takes them, and a run on a large repository reads only what changed.
+
+**Overview.**
+
+A file looks the same when its size, times, inode and mode match its entry. Git's own index is tried first; else spottor's own, `.git/spottor/index`, in git's index format (version 2), which holds what spottor hashed that git's index did not. An entry changed in the same tick as its index was written is hashed again. A change to what decides git's filters (object format, filter settings, attributes files) hashes every file again. There is one index per working tree, not per spec: a file's hash is the same for every spec.
+
+- **Refers to:** [STORE-R012](../areas/STORE.md#store-r012) A broken index is built again
 
 ## Decisions
 
@@ -829,10 +854,11 @@ On 2026-11-26 the blind brief RV-STORE-D005 (`docs/drafts/review/02-other-decisi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `live`, `write lock`
+- **Answers:** [STORE-Q004](../areas/STORE.md#store-q004) Whether spottor keeps an index of content hashes (retired)
 
 **Summary.**
 
@@ -877,6 +903,8 @@ user's cache    ~/.cache/spottor/<hash of the root>/lock
 Session 1 batch 5 Q1 (2026-11-24) asked where spottor's own index should live: in the git directory, in the user's cache directory keyed by repository, or in the working tree, ignored. nikessel asked for facts before settling it: how git's index behaves on a clone, and whether other tools keep state there. F28 records those facts.
 
 Draft SG-STOR-03, in the draft spec of 2026-11-25 (EV-006), gathered the lock, the index, the parse cache and the file naming the spec worked on into one place, as a proposal that follows from rulings already made.
+
+The index was built on 2026-11-27, settling STORE-Q004 (STORE-R018). Value judgments by the agent: spottor's own reader and writer of git's index format, not gix; the index holds whole files only, since a part's hash comes from the parse cache by the file's blob id; one index per working tree, not one per spec as the batch 11 follow-up said, since a file's hash is the same for every spec; git's own index is read first and its entry preferred, as F28 asked. On VIEW-R009's test a warm check took 0.72 to 0.75 s, against 0.77 to 0.94 s before: the check for spec ids in content still reads every governed file.
 
 - **Refers to:** [STORE-D002](../areas/STORE.md#store-d002) How a write survives a crash or a second run; [STORE-D007](../areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files; [STORE-R010](../areas/STORE.md#store-r010) The lock is in the git directory; [STORE-R012](../areas/STORE.md#store-r012) A broken index is built again; [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1552,69 +1580,6 @@ Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R011
 
 - **Answer:** open
 
-### <a id="store-q004"></a>STORE-Q004 Whether spottor keeps an index of content hashes
-
-> Should spottor build its own index of content hashes, or should the requirement on a broken index speak of the parse cache?
-
-- **Status:** proposed since 2026-11-26
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-
-**Summary.**
-
-STORE-R012 says an unreadable index is built again from the content. spottor has no index; the parse cache holds the requirement instead. Either the statement and STORE-D006 speak of the cache, or the index that F28 describes is built.
-
-**Overview.**
-
-F28 (nikessel, 2026-11-24) designed **spottor's own index**: where git's index has a hash spottor can trust, use it; else hash the file and keep the hash in an index of spottor's own, in git's index format, which can be built again from the content at any time. Session 1 batch 6 put it in the git directory, and the batch 11 follow-up keyed it by spec.
-
-What exists is the **parse cache** (STORE-D007): each source file's parts, kept by its git blob id under `.git/spottor/cache/parse/`. An entry that does not read is parsed again and rewritten, with a warning (P005). Every run reads and hashes every anchored file; nothing keeps sizes and times to skip unchanged files. STORE-D006's ruling names "the index" too.
-
-**Suggested:** cache. It states what holds and costs no code; the index can come back as a decision of its own when a measured run needs it.
-
-**Why you:** the index is your design, in F28; setting it aside changes what you asked for.
-
-**Detail.**
-
-**What the index would add.** On a repository of 10,000 files with one edit, a run would read one file instead of every anchored one, as `git status` does. It needs a library that writes git's index format (gix-index can), and care with files written in the same tick of the clock as their entry, which git hashes again.
-
-**Speed.** VIEW-R009 asks for a warm check within one second on ten thousand files. Whether reading every anchored file is too slow has not been measured in this work (not run).
-
-```text
-cache   .git/spottor/cache/parse/rust-1/<blob id>.json    the parts of one file
-index   .git/spottor/index                                path -> size, time, blob id
-```
-
-**Record.**
-
-Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R012 among statements that claim more than their decisions, noting that STORE-D006 changes too if the index goes (`least-confident.md`, spec rewordings). The build of 2026-11-25 made the parse cache and no index. No brief was written for it.
-
-- **Refers to:** [STORE-R012](../areas/STORE.md#store-r012) A broken index is built again; [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches; [STORE-D007](../areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files; [NEED-026](../needs.md#need-026) It stays fast on a very large repository; [VIEW-R009](../areas/VIEW.md#view-r009) One second on a repository of ten thousand files
-
-- **Option** `cache`: Reword STORE-R012 to the parse cache, and leave the index out of STORE-D006's ruling.
-  - **Gains:** The spec says what holds; no code; the cache already rebuilds a broken entry.
-  - **Costs:** F28's index is set aside, so every run reads and hashes every anchored file; a changed ruling means a new decision that supersedes STORE-D006.
-  - **Shape** (summary):
-
-    ```text
-    IF an entry of its parse cache does not read, THEN spottor SHALL parse the file again.
-    ```
-
-- **Option** `index`: Build F28's index: the current hashes of content, kept by size and time, built again when it does not read.
-  - **Gains:** STORE-R012 and STORE-D006 hold as written; unchanged files are not read again, which helps a very large repository (NEED-026).
-  - **Costs:** A new dependency and a file format to keep; files written in the same tick to handle; code for a gain nobody has measured.
-  - **Shape** (summary):
-
-    ```text
-    .git/spottor/index   (git's index format: path, size, time, blob id)
-    ```
-
-- **Option** `retire`: Retire STORE-R012, and leave the index out of STORE-D006: a broken cache entry only costs time.
-  - **Gains:** One requirement fewer, for state that only saves time; the warning P005 stays.
-  - **Costs:** Nothing then states that state kept between runs is built again rather than trusted, so a later cache could trust a broken entry unseen.
-
-- **Answer:** open
-
 ### <a id="store-q005"></a>STORE-Q005 When the migration of a spec's format is built
 
 > Should the migration that STORE-D003 rules be built, held as a deferred requirement, or left out of its ruling until a format changes?
@@ -1766,3 +1731,4 @@ The review of tests after the build (2026-11-25, findings 10 and 11) unanchored 
 ## Retired
 
 - <a id="store-d004"></a>STORE-D004 A run covers the specs below it: retired 2026-11-26 (superseded by [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs)
+- <a id="store-q004"></a>STORE-Q004 Whether spottor keeps an index of content hashes: retired 2026-11-27 (answered)

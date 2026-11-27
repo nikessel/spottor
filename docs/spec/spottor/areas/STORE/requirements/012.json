@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "State kept between runs can be cut short or damaged, and it only saves time, so an unreadable entry is built again, never trusted and never fatal.",
-    "overview": "No index exists. The parse cache (STORE-D007) holds the requirement: an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`). The index the statement names is F28's design, spottor's own record of content hashes, which nothing builds; an open question.",
+    "overview": "Two stores hold state between runs, and both hold it. The index of content hashes (STORE-R018): when it does not read, it is built again from the content, with a warning (S006 `index-problem`). The parse cache (STORE-D007): an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`).",
     "refs": [
       {
         "item": "STORE-D006",
@@ -16,11 +16,15 @@
       {
         "item": "STORE-D007",
         "revision": "3b18819fdb4b"
+      },
+      {
+        "item": "STORE-R018",
+        "revision": "377a45fc9187"
       }
     ],
     "as_of": {
       "revision": "e219bfd3276e",
-      "code": "cae5263ed0ac"
+      "code": "542dbbe92594"
     }
   },
   "review": {
@@ -96,6 +100,71 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF its index is unreadable, THEN spottor SHALL build the index again from the content.",
@@ -117,7 +186,8 @@
   "anchors": {
     "implementation": [
       "src/parse/cache.rs::<Cache>::get",
-      "src/parse/mod.rs::<Session<'a>>::parts"
+      "src/parse/mod.rs::<Session<'a>>::parts",
+      "src/anchor/content.rs::<Worktree<'a>>::load_hashes"
     ],
     "enforcer": [
       {
@@ -127,6 +197,10 @@
       {
         "class": "test",
         "selector": "src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again"
+      },
+      {
+        "class": "test",
+        "selector": "tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning"
       }
     ]
   },

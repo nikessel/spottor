@@ -248,7 +248,7 @@ NEED-026 asks that spottor stay fast on a repository with very many files; this 
 
 **Overview.**
 
-The test governs 10,000 files with git, anchors a requirement to each of 100 directories and another to one function in each, and times a warm check in CPU time. It is ignored in a normal test run and run only by name, since its time (0.73 to 0.94 s in a debug build) sits near the limit. 10,000 files is the scale of VIEW-D001's ruling, not of a very large repository; nothing measures more.
+The test governs 10,000 files with git, anchors a requirement to each of 100 directories and another to one function in each, and times a warm check in CPU time. It is ignored in a normal test run and run only by name, since its time sits near the limit: 0.72 to 0.75 s in a debug build on 2026-11-27 with the index of content hashes (STORE-R018), 0.77 to 0.94 s before it. 10,000 files is the scale of VIEW-D001's ruling, not of a very large repository; nothing measures more.
 
 **Detail.**
 
@@ -258,7 +258,7 @@ Draft SG-VIEW-04 set the same bar for a repository of 1,000,000 files with 2,000
 
 The agent wrote it overnight on 2026-11-25, since NEED-026 had no requirement. The tests review found that its test never read the 10,000 files; it was fixed to govern them, then made to run on demand on 2026-11-26.
 
-- **Refers to:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository; [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on
+- **Refers to:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository; [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on; [STORE-R018](../areas/STORE.md#store-r018) An index of content hashes
 
 ### <a id="view-r010"></a>VIEW-R010 The choice after the options
 

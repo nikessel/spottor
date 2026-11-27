@@ -4,7 +4,6 @@
 use std::collections::BTreeSet;
 
 use super::content::ContentError;
-use super::hash::blob_id;
 use super::resolve::{Relocation, ResolveError, Resolver, Selected, Selection};
 use super::selector::Target;
 use crate::model::kinds::ContentHash;
@@ -78,8 +77,17 @@ pub fn reviewed_diff(
     reviewed: &ContentHash,
     now: &Selected,
 ) -> Result<Option<String>, ContentError> {
-    match &now.content {
-        Selection::Blob(bytes) => {
+    let file;
+    let blob = match &now.content {
+        Selection::Blob(bytes) => Some(bytes),
+        Selection::File(f) => {
+            file = res.wt.content(f.as_str())?;
+            Some(&file)
+        }
+        Selection::Tree(_) => None,
+    };
+    match blob {
+        Some(bytes) => {
             let Some(old) = res.wt.held_blob(reviewed.as_str())? else {
                 return Ok(None);
             };
@@ -90,17 +98,15 @@ pub fn reviewed_diff(
             );
             Ok(Some(clip(d)))
         }
-        Selection::Tree(_) => {
+        None => {
             let Some(old) = res.wt.held_tree(reviewed.as_str())? else {
                 return Ok(None);
             };
             let dir = t.path().as_str();
             let mut now_files = std::collections::BTreeMap::new();
-            for f in res.wt.files_under(dir)? {
-                now_files.insert(
-                    f[dir.len() + 1..].to_owned(),
-                    blob_id(&res.wt.read(f)?).hex(),
-                );
+            let under = res.wt.files_under(dir)?;
+            for (f, id) in under.iter().zip(res.wt.blobs(&under)?) {
+                now_files.insert(f[dir.len() + 1..].to_owned(), id.hex());
             }
             let names: BTreeSet<&String> = old.keys().chain(now_files.keys()).collect();
             let mut out = String::new();
@@ -108,7 +114,7 @@ pub fn reviewed_diff(
                 match (old.get(n), now_files.get(n)) {
                     (Some(a), Some(b)) if a != b => {
                         let path = format!("{dir}/{n}");
-                        let new = res.wt.read(&path)?;
+                        let new = res.wt.content(&path)?;
                         match res.wt.held_blob(a)? {
                             Some(o) => out.push_str(&unified(
                                 &path,

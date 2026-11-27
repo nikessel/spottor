@@ -98,6 +98,16 @@ impl Repo {
         }
     }
 
+    /// The git directory every working tree of the repository shares: a linked worktree's
+    /// `commondir`, else its own git directory.
+    pub fn common_dir(&self) -> Option<PathBuf> {
+        let git_dir = self.git_dir.as_ref()?;
+        match fs::read_to_string(git_dir.join("commondir")) {
+            Ok(text) => Some(git_dir.join(text.trim())),
+            Err(_) => Some(git_dir.clone()),
+        }
+    }
+
     /// The write lock.
     pub fn lock_path(&self) -> PathBuf {
         self.state_dir().join("lock")
@@ -195,6 +205,22 @@ mod tests {
         assert_eq!(
             repo.lock_path(),
             PathBuf::from("/elsewhere/.git/worktrees/wt/spottor/lock")
+        );
+    }
+
+    #[test]
+    fn a_linked_worktree_shares_the_common_git_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let own = dir.path().join("main/.git/worktrees/wt");
+        fs::create_dir_all(&own).unwrap();
+        fs::write(own.join("commondir"), "../..\n").unwrap();
+        let root = dir.path().join("wt");
+        fs::create_dir_all(&root).unwrap();
+        fs::write(root.join(".git"), format!("gitdir: {}\n", own.display())).unwrap();
+        let repo = Repo::discover(&root).unwrap();
+        assert_eq!(
+            fs::canonicalize(repo.common_dir().unwrap()).unwrap(),
+            fs::canonicalize(dir.path().join("main/.git")).unwrap()
         );
     }
 }

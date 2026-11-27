@@ -7,7 +7,7 @@ use std::io;
 use std::path::PathBuf;
 
 use super::{Builtin, Parser, Part};
-use crate::anchor::hash::{ObjectId, blob_id};
+use crate::anchor::hash::{Format, ObjectId};
 use crate::store::Repo;
 use crate::store::atomic::{WriteError, write_atomic};
 
@@ -39,7 +39,7 @@ pub fn parser_key(parser: &Parser) -> String {
         Parser::Bytes => "bytes".into(),
         Parser::Builtin(Builtin::Rust) => RUST_FORM.into(),
         Parser::Custom(c) => {
-            let id = blob_id(c.command.join("\0").as_bytes()).hex();
+            let id = Format::Sha1.blob(c.command.join("\0").as_bytes()).hex();
             format!("custom-{}-{}", c.ext, &id[..12])
         }
     }
@@ -119,7 +119,7 @@ mod tests {
         let s = Session::new(&repo, ParserMap::default());
         s.parts("src/a.rs", src).unwrap();
         let cache = Cache::new(&repo, &Parser::Builtin(Builtin::Rust));
-        let entry = cache.path(blob_id(src));
+        let entry = cache.path(Format::Sha1.blob(src));
         assert!(entry.is_file());
         // A planted entry is what a later run reads: it does not parse the file again.
         let planted = vec![Part {
@@ -130,7 +130,7 @@ mod tests {
             test: false,
             text: "x\n".into(),
         }];
-        cache.put(blob_id(src), &planted).unwrap();
+        cache.put(Format::Sha1.blob(src), &planted).unwrap();
         let later = Session::new(&repo, ParserMap::default());
         assert_eq!(&*later.parts("src/a.rs", src).unwrap(), planted.as_slice());
         // Changed content is parsed.
@@ -144,13 +144,13 @@ mod tests {
         let src = b"fn a() {}\n";
         let cache = Cache::new(&repo, &Parser::Builtin(Builtin::Rust));
         fs::create_dir_all(&cache.dir).unwrap();
-        fs::write(cache.path(blob_id(src)), b"{not json").unwrap();
+        fs::write(cache.path(Format::Sha1.blob(src)), b"{not json").unwrap();
         let s = Session::new(&repo, ParserMap::default());
         let parts = s.parts("src/a.rs", src).unwrap();
         assert_eq!(parts[0].path, vec!["a".to_owned()]);
         assert_eq!(s.problems().len(), 1);
         assert_eq!(
-            cache.get(blob_id(src)).unwrap().unwrap()[0].path,
+            cache.get(Format::Sha1.blob(src)).unwrap().unwrap()[0].path,
             vec!["a".to_owned()]
         );
     }

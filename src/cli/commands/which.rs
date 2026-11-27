@@ -83,6 +83,7 @@ pub fn run(env: &Env, args: WhichArgs) -> Result<u8, CliError> {
         let res = resolver(&repo, &config)?;
         let answer =
             which(&loaded.spec, &res, &rel, line).map_err(crate::anchor::AnchorError::from)?;
+        super::anchor::warn_index(&res);
         let at = match line {
             Some(l) => format!("{rel}:{l}"),
             None => rel.to_string(),

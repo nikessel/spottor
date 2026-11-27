@@ -26,6 +26,7 @@ non-canonical = "warn"                   # S002
 newer-format = "deny"                    # S003; cannot be lowered
 level-cannot-be-lowered = "warn"         # S004
 stray-file = "warn"                      # S005
+index-problem = "warn"                   # S006
 broken-link = "deny"                     # M001; cannot be lowered
 id-held-twice = "deny"                   # M002; cannot be lowered
 likelihood-below-high = "deny"           # M003

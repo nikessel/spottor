@@ -239,7 +239,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [STORE-Q001](areas/STORE.md#store-q001) Which directories the walk for specs skips
 - [STORE-Q002](areas/STORE.md#store-q002) What else may sit in a spec directory
 - [STORE-Q003](areas/STORE.md#store-q003) Whether a retired item keeps a file of its own
-- [STORE-Q004](areas/STORE.md#store-q004) Whether spottor keeps an index of content hashes
 - [STORE-Q005](areas/STORE.md#store-q005) When the migration of a spec's format is built
 - [STORE-Q006](areas/STORE.md#store-q006) How spottor treats configuration it does not know
 - [VIEW-Q001](areas/VIEW.md#view-q001) How an id written inside prose is shown in the views
@@ -253,16 +252,16 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 183 | 0 | 2 | 185 |
+| requirement | 0 | 186 | 0 | 2 | 188 |
 | decision | 0 | 142 | 0 | 8 | 150 |
-| question | 36 | 0 | 0 | 0 | 36 |
+| question | 35 | 0 | 0 | 1 | 36 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
 
 ## Areas
 
-- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 24, decisions: 12)
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 26, decisions: 12)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 20)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 9, decisions: 7)
@@ -270,7 +269,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 9)
 - [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 22)
-- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 17, decisions: 10)
+- [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 18, decisions: 10)
 - [VIEW](areas/VIEW.md) Views: The markdown views of a spec that a person reads, and how soon and how stable the output is. (requirements: 13, decisions: 8)
 
 ## Views
