@@ -1,4 +1,5 @@
-//! The diagnostic codes. Each area adds its codes to the table in [`codes!`].
+//! The diagnostic codes. Each area adds its codes to the table in [`codes!`], and a fixture that
+//! triggers each one to `tests/diagnostics.rs`.
 
 use std::fmt;
 

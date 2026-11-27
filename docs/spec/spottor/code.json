@@ -2191,6 +2191,18 @@
     "hash": "0bf4fcdbb1b6a3885c6e238ac0c1fa3dbb881099",
     "mode": "autonomous"
   },
+  "tests/diagnostics.rs::arrange": {
+    "hash": "2c711e8d8a01d253aca49ec7c44422117d131276",
+    "mode": "autonomous"
+  },
+  "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
+    "hash": "7ad62221f5991069eb8e187b0d3e8de0efa08c75",
+    "mode": "autonomous"
+  },
+  "tests/diagnostics.rs::the_spec_every_fixture_starts_from_reports_nothing": {
+    "hash": "7928bd50cbc29b89b1781bad326cfc95fc503212",
+    "mode": "autonomous"
+  },
   "tests/guide.rs::check_help_ends_with_the_rules_of_fix": {
     "hash": "8f6b371bc939ed28c06d1ed1075adb46a7497b87",
     "mode": "autonomous"

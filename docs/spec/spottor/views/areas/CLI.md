@@ -467,6 +467,29 @@ nikessel asked on 2026-11-26 that paths be handled as Cargo does, wherever spott
 
 - **Refers to:** [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs
 
+### <a id="cli-r020"></a>CLI-R020 A fixture for each diagnostic
+
+> spottor SHALL have a test fixture for each diagnostic code, on which the check reports that code.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
+- **Cites:** [CLI-D018](../areas/CLI.md#cli-d018) How each kind of requirement is shown to hold
+- **Terms:** `code`, `diagnostic`, `spottor`, `test`
+- **Implemented in:** `tests/diagnostics.rs::arrange` (autonomous)
+- **Enforced in:** test: `tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it` (autonomous), test: `tests/diagnostics.rs::the_spec_every_fixture_starts_from_reports_nothing` (autonomous)
+
+**Summary.**
+
+Each diagnostic code has a fixture spec that check reports it on, so a code that stops firing fails a test, and a new code needs a fixture to compile.
+
+**Overview.**
+
+The fixtures live in one test file, one arm of a match per code. The match names every code and has no wildcard, so adding a code to the table does not compile until its fixture is written. The test runs `check --format json` through the binary on each fixture, in its own git repository, and fails on each code not reported; a second test checks that the spec every fixture starts from reports nothing. Codes at allow by default, such as V002, are raised by the fixture's own configuration.
+
 ## Decisions
 
 ### <a id="cli-d001"></a>CLI-D001 Which item keeps an id that two branches both gave
@@ -1691,7 +1714,7 @@ Draft SG-AREA-03 (2026-11-25), in the review group of EV-006, written after the 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `diagnostic`, `git`
@@ -1726,6 +1749,8 @@ It touches every area's enforcers, and CI, which runs spottor's own `check` on t
 **Record.**
 
 Drafts SG-VERI-01 to 05 (2026-11-25): a fixture per diagnostic, hashes compared with git's, property tests where there is a law, faults injected between the steps of a write, and spottor checking its own spec. Four were in the auto group of EV-006, and the fault tests in the review group. F35 (2026-11-24) set git's bar for robustness.
+
+Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says). Of the three parts of the choice, two were built already: faults injected between the steps of an atomic write (the tests of src/store/atomic.rs, STORE-R001) and hashes compared with git's own in SHA-1 and SHA-256 repositories (tests/hash.rs, ANCHOR-R025 and ANCHOR-R026). The third, a fixture for each diagnostic, is CLI-R020: before it, two codes (S004 and M010) had no test at all. Snapshot and property tests, which the detail weighed, are not part of the ruling and were not added.
 
 - **Refers to:** [DIM-001](../needs.md#dim-001) Runs cut short; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "The agent writes it unless a title reads wrong to you."

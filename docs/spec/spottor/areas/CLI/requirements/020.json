@@ -1,0 +1,114 @@
+{
+  "title": "A fixture for each diagnostic",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Each diagnostic code has a fixture spec that check reports it on, so a code that stops firing fails a test, and a new code needs a fixture to compile.",
+    "overview": "The fixtures live in one test file, one arm of a match per code. The match names every code and has no wildcard, so adding a code to the table does not compile until its fixture is written. The test runs `check --format json` through the binary on each fixture, in its own git repository, and fails on each code not reported; a second test checks that the spec every fixture starts from reports nothing. Codes at allow by default, such as V002, are raised by the fixture's own configuration.",
+    "as_of": {
+      "revision": "46bcbb051fb5",
+      "code": "5388a949d4dd"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL have a test fixture for each diagnostic code, on which the check reports that code.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "a43d7986195c"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "tests/diagnostics.rs::arrange"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it"
+      },
+      {
+        "class": "test",
+        "selector": "tests/diagnostics.rs::the_spec_every_fixture_starts_from_reports_nothing"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "CLI-D018": {
+        "revision": "8db69cabbc0f"
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "diagnostic": "238b7188ef61",
+      "spottor": "582a21b00904",
+      "test": "9f230da938a1"
+    }
+  }
+}

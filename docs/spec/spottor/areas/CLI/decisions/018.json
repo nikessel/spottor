@@ -9,7 +9,7 @@
     "summary": "How spottor's tests prove its requirements: for each kind of claim, which kind of check. Most requirements are held by tests, so what the tests can show is what the spec can honestly claim.",
     "overview": "An **enforcer** is what shows a requirement holds: construction (the types), analysis (a lint), a test, or inspection by a person. Requirements anchor the tests that enforce them.\n\nSome claims cannot be checked by reading the code:\n- that each diagnostic fires when it should, and not otherwise;\n- that a write cut short leaves every file old or new, never a mix (DIM-001);\n- that spottor's hashes equal git's;\n- that `fmt` keeps meaning, and that a write then a read gives the same item.\n\nIt touches every area's enforcers, and CI, which runs spottor's own `check` on this spec.",
     "detail": "**Scenarios.**\n- A new diagnostic code is added. With a fixture for each code, a spec that triggers it is part of the change; without one, nothing asks for a test.\n- The writer stops between writing a temporary file and renaming it. A fault point between steps lets a test stop there and look at the files.\n- A file's hash must equal what `git hash-object` gives, in SHA-1 and SHA-256 repositories.\n\n**Tools weighed.** Snapshot tests (insta) for output; property tests (proptest) for laws such as `fmt` run twice changing nothing; repositories built with the git command line.\n\n**The other way** is a checklist a person runs before a release.",
-    "record": "Drafts SG-VERI-01 to 05 (2026-11-25): a fixture per diagnostic, hashes compared with git's, property tests where there is a law, faults injected between the steps of a write, and spottor checking its own spec. Four were in the auto group of EV-006, and the fault tests in the review group. F35 (2026-11-24) set git's bar for robustness.",
+    "record": "Drafts SG-VERI-01 to 05 (2026-11-25): a fixture per diagnostic, hashes compared with git's, property tests where there is a law, faults injected between the steps of a write, and spottor checking its own spec. Four were in the auto group of EV-006, and the fault tests in the review group. F35 (2026-11-24) set git's bar for robustness.\n\nBuilt in full on 2026-11-27, after nikessel's answer of that day to batch 1 (build what each ruling says). Of the three parts of the choice, two were built already: faults injected between the steps of an atomic write (the tests of src/store/atomic.rs, STORE-R001) and hashes compared with git's own in SHA-1 and SHA-256 repositories (tests/hash.rs, ANCHOR-R025 and ANCHOR-R026). The third, a fixture for each diagnostic, is CLI-R020: before it, two codes (S004 and M010) had no test at all. Snapshot and property tests, which the detail weighed, are not part of the ruling and were not added.",
     "refs": [
       {
         "item": "DIM-001",
@@ -67,6 +67,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {
