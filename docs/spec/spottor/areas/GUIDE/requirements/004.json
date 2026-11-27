@@ -22,7 +22,7 @@
     ],
     "as_of": {
       "revision": "43ea2fc79c16",
-      "code": "70a931384011"
+      "code": "3872960b00e0"
     }
   },
   "review": {
@@ -139,6 +139,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the help of each command that writes with the rules for what it writes.",
@@ -160,7 +186,8 @@
   "anchors": {
     "implementation": [
       "src/guide/help.rs::with_rules",
-      "src/guide/help.rs::help_of"
+      "src/guide/help.rs::help_of",
+      "guides/commands.md"
     ],
     "enforcer": [
       {

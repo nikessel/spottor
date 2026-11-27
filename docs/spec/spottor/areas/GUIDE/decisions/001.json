@@ -9,7 +9,7 @@
     "summary": "Where the text of spottor's guides is kept: as strings in the source code, or as markdown files built into the binary. The guides are how the rules reach the agent, so a change to them is a change to the product, and this decides whether spottor's own spec can govern them as it governs any other content (F14).",
     "overview": "A **guide** is a text that `spottor guide` prints for an agent or a person: the method guide, one per kind of item, one for the commands, one on context. The rules section of a kind's guide also ends the help of the command that writes that kind (GUIDE-R004).\n\nAn **anchor** ties a requirement to the content that carries it out, by a selector and a hash of that content. When the content changes, the requirement comes back for review. F14 widened anchors from code to any file, documents included, and a selector can name one markdown heading and its section.\n\nIt touches:\n- printing a guide with no repository (GUIDE-R001), which needs the text inside the binary whatever its source;\n- the method guide's part that depends on the configuration (GUIDE-R005);\n- the rule that spec ids appear in no content file (ANCHOR-D007), from which the guides need an exception, since they show ids as examples.",
     "detail": "**Scenario.** Someone rewords the rule in the need guide on how to phrase a statement.\n- Kept as a file, the diff is a few lines of `guides/need.md`, and an anchor on its heading brings back only the requirement that names that section.\n- Kept as a string, the diff is inside a Rust constant. An anchor names the constant or the function that holds it, so any change to any rule in it brings back every requirement anchored there.\n\n**Hard cases.**\n- **Text the compiler does not see.** A file pulled in with `include_str!` fails the build when it is missing, but a missing section or a renamed heading is found only by a test.\n- **Text that depends on the configuration.** The way to disagree is filled into the method guide at run time. A string is built with `format!` beside the code that reads the setting; a file needs a marker that the code replaces.\n- **Reading without the tool.** Markdown files read on GitHub or in an editor; text inside Rust strings carries escapes and line joins.\n\n**Comparable tools.** toulmin 0.6.0 kept its guides as string constants in one Rust file of about 800 lines, joined with `concat!`. rustc keeps the long explanations that `rustc --explain` prints as markdown files built into the compiler (from memory, not checked).",
-    "record": "F14 (nikessel, 2026-11-23): an anchor could point to any file, documents included, and the same day it was widened: an item references content, not code. F2 (2026-11-23) found that toulmin 0.6.0's `guide` failed outside a repository, though its text is static.\n\nDraft SG-GUID-01 (2026-11-25) set the question out, citing F14 and the anchoring of a markdown heading (SG-CONT-03). In the report of that day (EV-006), it was in the group of proposals for nikessel to skim and strike where wrong. No session batch asked it.",
+    "record": "F14 (nikessel, 2026-11-23): an anchor could point to any file, documents included, and the same day it was widened: an item references content, not code. F2 (2026-11-23) found that toulmin 0.6.0's `guide` failed outside a repository, though its text is static.\n\nDraft SG-GUID-01 (2026-11-25) set the question out, citing F14 and the anchoring of a markdown heading (SG-CONT-03). In the report of that day (EV-006), it was in the group of proposals for nikessel to skim and strike where wrong. No session batch asked it.\n\nBuilt in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then GUIDE-R002 anchored the whole `guides/` directory and GUIDE-R003 the whole method guide, so a change to any rule brought both back; now each section is anchored by the requirement it carries out, and GUIDE-R008 holds every section to one.",
     "refs": [
       {
         "item": "NEED-016",
@@ -31,6 +31,10 @@
         "item": "EV-006",
         "revision": "3fa7119e2203",
         "quote": "Silence lets it stand."
+      },
+      {
+        "item": "GUIDE-R008",
+        "revision": "8a0ca018a4b9"
       }
     ],
     "as_of": {
@@ -114,6 +118,32 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

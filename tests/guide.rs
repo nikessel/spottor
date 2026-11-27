@@ -197,7 +197,119 @@ fn the_guides_say_to_build_a_requirement_in_full() {
     assert!(req.contains("Build a requirement in full"), "{req}");
     assert!(req.contains("--unbuilt TEXT"), "{req}");
     let method = stdout(&spottor(d.path(), &["guide"]));
-    assert!(method.contains("Build each requirement in full."), "{method}");
+    assert!(
+        method.contains("Build each requirement in full."),
+        "{method}"
+    );
     let commands = stdout(&spottor(d.path(), &["guide", "commands"]));
     assert!(commands.contains("`--unbuilt TEXT`"), "{commands}");
+}
+
+/// A part of a guide that a requirement carries out: its opening text (before the first `##`)
+/// or one `##` section, with its heading's slug and its lines (1-based, inclusive).
+struct Part {
+    slug: Option<String>,
+    first: usize,
+    last: usize,
+}
+
+/// The opening text (when it holds more than the title) and each `##` section of a guide;
+/// headings inside fenced code are text.
+fn parts(text: &str) -> (Option<String>, Vec<Part>) {
+    use spottor::anchor::selector::slugify;
+    let mut title = None;
+    let mut parts = vec![Part {
+        slug: None,
+        first: 1,
+        last: 0,
+    }];
+    let mut opening_text = false;
+    let mut fenced = false;
+    for (i, line) in text.lines().enumerate() {
+        let n = i + 1;
+        if line.starts_with("```") {
+            fenced = !fenced;
+        }
+        if !fenced && let Some(h) = line.strip_prefix("# ") {
+            title = Some(slugify(h));
+        } else if !fenced && let Some(h) = line.strip_prefix("## ") {
+            parts.push(Part {
+                slug: Some(slugify(h)),
+                first: n,
+                last: n,
+            });
+            continue;
+        } else if parts.len() == 1 && !line.trim().is_empty() {
+            opening_text = true;
+        }
+        if let Some(p) = parts.last_mut() {
+            p.last = n;
+        }
+    }
+    if !opening_text {
+        parts.remove(0);
+    }
+    (title, parts)
+}
+
+#[test]
+fn each_section_of_the_guides_is_anchored_by_a_live_requirement() {
+    use spottor::anchor::selector::Target;
+    use spottor::model::lifecycle::Lifecycle;
+    use spottor::store::load::{Outcome, load};
+
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let Outcome::Loaded(loaded) = load(
+        &root.join("docs/spec/spottor"),
+        Path::new("docs/spec/spottor"),
+    )
+    .unwrap() else {
+        panic!("spottor's own spec does not load");
+    };
+    let anchors: Vec<Target> = loaded
+        .spec
+        .requirements
+        .values()
+        .filter(|r| matches!(r.core.status, Lifecycle::Active { .. }))
+        .flat_map(|r| &r.anchors.implementation)
+        .map(|s| Target::parse(&s.0).unwrap())
+        .collect();
+    let mut guides: Vec<_> = fs::read_dir(root.join("guides"))
+        .unwrap()
+        .map(|e| e.unwrap().file_name().into_string().unwrap())
+        .filter(|n| n.ends_with(".md"))
+        .collect();
+    guides.sort();
+    assert!(!guides.is_empty());
+
+    let mut unanchored = Vec::new();
+    for name in guides {
+        let path = format!("guides/{name}");
+        let text = fs::read_to_string(root.join(&path)).unwrap();
+        let (title, parts) = parts(&text);
+        for part in parts {
+            let anchored = anchors.iter().any(|a| match a {
+                Target::Dir(d) => path.starts_with(&format!("{d}/")),
+                Target::File(f) => f.as_str() == path,
+                Target::Heading { file, slug } => {
+                    file.as_str() == path
+                        && (Some(slug) == part.slug.as_ref() || Some(slug) == title.as_ref())
+                }
+                Target::Lines { file, first, last } => {
+                    file.as_str() == path && *first <= part.last && part.first <= *last
+                }
+                Target::Part { .. } => false,
+            });
+            if !anchored {
+                unanchored.push(match part.slug {
+                    Some(slug) => format!("{path}#{slug}"),
+                    None => format!("{path}:{}-{} (the opening text)", part.first, part.last),
+                });
+            }
+        }
+    }
+    assert!(
+        unanchored.is_empty(),
+        "no live requirement anchors {unanchored:?}"
+    );
 }

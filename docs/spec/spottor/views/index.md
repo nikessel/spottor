@@ -252,7 +252,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 179 | 0 | 2 | 181 |
+| requirement | 0 | 180 | 0 | 2 | 182 |
 | decision | 0 | 142 | 0 | 8 | 150 |
 | question | 36 | 0 | 0 | 0 | 36 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
@@ -264,7 +264,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 24, decisions: 12)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 20)
-- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 7, decisions: 7)
+- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 8, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 9)

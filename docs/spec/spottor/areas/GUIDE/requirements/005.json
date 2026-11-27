@@ -22,7 +22,7 @@
     ],
     "as_of": {
       "revision": "c3ca26477066",
-      "code": "3ea5e9d22a33"
+      "code": "45e3d5761a99"
     }
   },
   "review": {
@@ -137,6 +137,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print in the method guide the way to disagree that the configuration sets.",
@@ -159,7 +185,10 @@
     "implementation": [
       "src/guide/mod.rs::disagree_of",
       "src/guide/mod.rs::method",
-      "src/guide/mod.rs::GuideSection"
+      "src/guide/mod.rs::GuideSection",
+      "guides/method.md#the-way-to-disagree",
+      "guides/disagree-direct.md",
+      "guides/disagree-guided.md"
     ],
     "enforcer": [
       {

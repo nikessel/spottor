@@ -32,7 +32,7 @@
     ],
     "as_of": {
       "revision": "3c0be01d462a",
-      "code": "c14bbb387bf6"
+      "code": "8ab830b098c1"
     }
   },
   "review": {
@@ -201,6 +201,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print the method guide.",
@@ -222,7 +248,15 @@
   "anchors": {
     "implementation": [
       "src/guide/mod.rs::method",
-      "guides/method.md"
+      "guides/method.md:3-7",
+      "guides/method.md#principles-of-a-spec",
+      "guides/method.md#how-an-agent-and-a-human-work-together",
+      "guides/method.md#check-ins",
+      "guides/method.md#how-much-to-ask-at-once",
+      "guides/method.md#review-points-and-deferrals",
+      "guides/method.md#when-spottor-pays-off",
+      "guides/method.md#hooks-and-ci",
+      "guides/method.md#reading-the-spec"
     ],
     "enforcer": [
       {

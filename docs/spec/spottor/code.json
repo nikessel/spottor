@@ -3,8 +3,16 @@
     "hash": "2ddf8cd7755b7cc2d296273494253ba86ea8f781",
     "mode": "autonomous"
   },
-  "guides/": {
-    "hash": "8bcf62dce405a9cc0294e2a51ab3f5ca2ed5af8e",
+  "guides/area.md": {
+    "hash": "b349b20608ff82bc4ce5ca20527a2bd0db0bff8b",
+    "mode": "autonomous"
+  },
+  "guides/assumption.md": {
+    "hash": "a97340aa5587a556522dc8d35c389efa7185d9ff",
+    "mode": "autonomous"
+  },
+  "guides/commands.md": {
+    "hash": "58fb06bbb10bba1d360d7720a6780184531c3e39",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
@@ -15,16 +23,104 @@
     "hash": "e47947ef8794205d1a082c9ecc54aa87af77bbb2",
     "mode": "autonomous"
   },
-  "guides/method.md": {
-    "hash": "7c44d55794ab7f225d2cfa8ba6fa23418998d2ed",
+  "guides/decision.md": {
+    "hash": "78fe99839c9bd3f891eb65c8918cd346cdc457c5",
+    "mode": "autonomous"
+  },
+  "guides/dimension.md": {
+    "hash": "d8566bde1c9b60c47dae686197a55f82678d607b",
+    "mode": "autonomous"
+  },
+  "guides/disagree-direct.md": {
+    "hash": "59651205704e413287e969211b8734b3bb942c6b",
+    "mode": "autonomous"
+  },
+  "guides/disagree-guided.md": {
+    "hash": "047c8b2d111e9e37d5352d169ce91e6c75705b4f",
+    "mode": "autonomous"
+  },
+  "guides/finding.md": {
+    "hash": "a8c095876188065f5398056e2f6aba49c7365c07",
+    "mode": "autonomous"
+  },
+  "guides/group.md": {
+    "hash": "1dba5916f3deba929618cfb9698a4cffba05af9f",
     "mode": "autonomous"
   },
   "guides/method.md#before-building": {
     "hash": "1203e8439a093352a1d8990482a0e5c1770fb90d",
     "mode": "autonomous"
   },
+  "guides/method.md#check-ins": {
+    "hash": "d82b2e712a364635973aad2201e8d727a0ef2f13",
+    "mode": "autonomous"
+  },
+  "guides/method.md#hooks-and-ci": {
+    "hash": "11928a3e9c08c765fb163aabe0f43e2d5fd3ce0d",
+    "mode": "autonomous"
+  },
+  "guides/method.md#how-an-agent-and-a-human-work-together": {
+    "hash": "825704d590c084d50f574a007dc477325d4aa7f2",
+    "mode": "autonomous"
+  },
+  "guides/method.md#how-much-to-ask-at-once": {
+    "hash": "3983051db6fc5f7d5b1e05a2511f5b0c9c0675fc",
+    "mode": "autonomous"
+  },
+  "guides/method.md#principles-of-a-spec": {
+    "hash": "f9a4a5da4e0a8a1cb6da99e2886d2a32b0cbc149",
+    "mode": "autonomous"
+  },
+  "guides/method.md#reading-the-spec": {
+    "hash": "3c3839281b08d52e2f8eac52f5eeae6d7cc3c2d0",
+    "mode": "autonomous"
+  },
+  "guides/method.md#review-points-and-deferrals": {
+    "hash": "86c15068d0410c8c451c4ac88e83aadcaa8cf228",
+    "mode": "autonomous"
+  },
+  "guides/method.md#the-way-to-disagree": {
+    "hash": "cf4a934d2f435fa3961cf5fb69c4edc6766a8beb",
+    "mode": "autonomous"
+  },
+  "guides/method.md#when-spottor-pays-off": {
+    "hash": "73e5f6b58457ce1246b6c6430f1ddf5a94d3edf5",
+    "mode": "autonomous"
+  },
+  "guides/method.md:3-7": {
+    "hash": "ea7eb13c39683e44f17e7e5cc3ef61697b0429b2",
+    "mode": "autonomous"
+  },
+  "guides/need.md": {
+    "hash": "afa94b0f7b6864215635cfad89e131f0ad9ecf5c",
+    "mode": "autonomous"
+  },
+  "guides/non-goal.md": {
+    "hash": "193df63f0ad102e01e73598a57ec18f0381eeec4",
+    "mode": "autonomous"
+  },
+  "guides/question.md": {
+    "hash": "5991eb489a7c958675dd21ad585b233d3af11262",
+    "mode": "autonomous"
+  },
+  "guides/report.md": {
+    "hash": "f1e281c3aabc1adbf093e2055eff16742cade96d",
+    "mode": "autonomous"
+  },
   "guides/requirement.md#building-one": {
     "hash": "1dcf4c2a59fad7b7de00a371a94db3b9b12ad55f",
+    "mode": "autonomous"
+  },
+  "guides/requirement.md#rules-for-writing-one": {
+    "hash": "194aad06eecd7d7d6a0ee2f58da31a5baa0bb48d",
+    "mode": "autonomous"
+  },
+  "guides/requirement.md#what-it-is": {
+    "hash": "e5d09db2cd2f14f27adaa2c44983efcc1c773a54",
+    "mode": "autonomous"
+  },
+  "guides/spike.md": {
+    "hash": "dd2d743850785aa1e82e14c4ad800a4f76c8f1c6",
     "mode": "autonomous"
   },
   "spottor.example.toml": {
@@ -2009,6 +2105,10 @@
   },
   "tests/guide.rs::check_help_ends_with_the_rules_of_fix": {
     "hash": "8f6b371bc939ed28c06d1ed1075adb46a7497b87",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::each_section_of_the_guides_is_anchored_by_a_live_requirement": {
+    "hash": "3f87519f12dc30e700ccf3bd6e8578ea2852455f",
     "mode": "autonomous"
   },
   "tests/guide.rs::guides_print_without_a_repository": {

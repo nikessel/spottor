@@ -29,7 +29,7 @@
     ],
     "as_of": {
       "revision": "3e7a9ad79fed",
-      "code": "f31eb25192a6"
+      "code": "e58feb6c7b22"
     }
   },
   "review": {
@@ -260,6 +260,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide for each kind of item.",
@@ -281,7 +307,19 @@
   "anchors": {
     "implementation": [
       "src/guide/mod.rs::<Topic>::text",
-      "guides/"
+      "guides/need.md",
+      "guides/non-goal.md",
+      "guides/group.md",
+      "guides/dimension.md",
+      "guides/report.md",
+      "guides/decision.md",
+      "guides/question.md",
+      "guides/assumption.md",
+      "guides/spike.md",
+      "guides/area.md",
+      "guides/finding.md",
+      "guides/requirement.md#what-it-is",
+      "guides/requirement.md#rules-for-writing-one"
     ],
     "enforcer": [
       {

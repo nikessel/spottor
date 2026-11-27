@@ -59,7 +59,7 @@ F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, tho
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous), `guides/` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous), `guides/need.md` (autonomous), `guides/non-goal.md` (autonomous), `guides/group.md` (autonomous), `guides/dimension.md` (autonomous), `guides/report.md` (autonomous), `guides/decision.md` (autonomous), `guides/question.md` (autonomous), `guides/assumption.md` (autonomous), `guides/spike.md` (autonomous), `guides/area.md` (autonomous), `guides/finding.md` (autonomous), `guides/requirement.md#what-it-is` (autonomous), `guides/requirement.md#rules-for-writing-one` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind` (autonomous), test: `tests/guide.rs::there_is_a_guide_for_a_finding` (autonomous)
 
 **Summary.**
@@ -92,7 +92,7 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md:3-7` (autonomous), `guides/method.md#principles-of-a-spec` (autonomous), `guides/method.md#how-an-agent-and-a-human-work-together` (autonomous), `guides/method.md#check-ins` (autonomous), `guides/method.md#how-much-to-ask-at-once` (autonomous), `guides/method.md#review-points-and-deferrals` (autonomous), `guides/method.md#when-spottor-pays-off` (autonomous), `guides/method.md#hooks-and-ci` (autonomous), `guides/method.md#reading-the-spec` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (autonomous)
 
 **Summary.**
@@ -113,13 +113,13 @@ The test checks that each section heading is there, not what the section says; w
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/help.rs::with_rules` (autonomous), `src/guide/help.rs::help_of` (autonomous)
+- **Implemented in:** `src/guide/help.rs::with_rules` (autonomous), `src/guide/help.rs::help_of` (autonomous), `guides/commands.md` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules` (autonomous), test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement` (autonomous), test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix` (autonomous)
 
 **Summary.**
@@ -155,13 +155,13 @@ Draft SG-GUID-03 (2026-11-25) asked for `new <kind> --help` to end with the kind
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D019](../areas/AUTO.md#auto-d019) How the way to disagree is kept
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::disagree_of` (autonomous), `src/guide/mod.rs::method` (autonomous), `src/guide/mod.rs::GuideSection` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::disagree_of` (autonomous), `src/guide/mod.rs::method` (autonomous), `src/guide/mod.rs::GuideSection` (autonomous), `guides/method.md#the-way-to-disagree` (autonomous), `guides/disagree-direct.md` (autonomous), `guides/disagree-guided.md` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets` (autonomous)
 
 **Summary.**
@@ -241,13 +241,36 @@ An agent reads the guides before it builds, so the rule to build a requirement i
 
 The requirement guide has a section on building one; the method guide and the rules of `anchor` say the same in a sentence each.
 
+### <a id="guide-r008"></a>GUIDE-R008 Each section of a guide is anchored
+
+> spottor SHALL keep each guide in a markdown file whose every section a live requirement anchors.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
+- **Cites:** [GUIDE-D001](../areas/GUIDE.md#guide-d001) Where the text of the guides is kept
+- **Terms:** `anchor`, `live`, `spottor`
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::each_section_of_the_guides_is_anchored_by_a_live_requirement` (autonomous)
+
+**Summary.**
+
+GUIDE-D001 keeps the guides as markdown files so that spottor's spec governs them by section: a change to one rule brings back only the requirement anchored to it.
+
+**Overview.**
+
+The guides are the files in `guides/`, built in with `include_str!`. A requirement anchors a whole file when it carries all of it, and a heading when a file's sections belong to different requirements, as in the method guide; the method guide's opening text is anchored by its lines. A section is a `##` heading and what follows it; the text before the first `##` is one more. The test reads spottor's own spec and fails on a section no active requirement anchors; it does not check that the requirement is the right one.
+
 ## Decisions
 
 ### <a id="guide-d001"></a>GUIDE-D001 Where the text of the guides is kept
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -286,7 +309,9 @@ F14 (nikessel, 2026-11-23): an anchor could point to any file, documents include
 
 Draft SG-GUID-01 (2026-11-25) set the question out, citing F14 and the anchoring of a markdown heading (SG-CONT-03). In the report of that day (EV-006), it was in the group of proposals for nikessel to skim and strike where wrong. No session batch asked it.
 
-- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [GUIDE-R001](../areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R005](../areas/GUIDE.md#guide-r005) The way to disagree; [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+Built in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then GUIDE-R002 anchored the whole `guides/` directory and GUIDE-R003 the whole method guide, so a change to any rule brought both back; now each section is anchored by the requirement it carries out, and GUIDE-R008 holds every section to one.
+
+- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [GUIDE-R001](../areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R005](../areas/GUIDE.md#guide-r005) The way to disagree; [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings; [GUIDE-R008](../areas/GUIDE.md#guide-r008) Each section of a guide is anchored
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "Silence lets it stand."
 
 **Question.** Where should the text of the guides that spottor prints be kept?
