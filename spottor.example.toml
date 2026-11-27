@@ -78,6 +78,7 @@ bad-content-configuration = "deny"       # C009
 content-unreadable = "deny"              # C010
 code-record-missing = "deny"             # C011
 code-record-orphan = "deny"              # C012
+requirement-partly-built = "warn"        # C013
 unreadable-anchor = "deny"               # P001
 not-a-test = "deny"                      # P002
 lint-not-denied = "deny"                 # P003

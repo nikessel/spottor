@@ -214,7 +214,7 @@ Session 1, question 1 (2026-11-23), nikessel on the problem: "code locks decisio
 - **Last seen by a human:** 2026-11-24
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R013](areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R014](areas/ANCHOR.md#anchor-r014) A weaker enforcer says why; [ANCHOR-R015](areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred; [PARSE-R007](areas/PARSE.md#parse-r007) What counts as a test; [PARSE-R008](areas/PARSE.md#parse-r008) A lint enforcer is denied; [VIEW-R007](areas/VIEW.md#view-r007) A trace table
+- **Refined by:** [ANCHOR-R013](areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R014](areas/ANCHOR.md#anchor-r014) A weaker enforcer says why; [ANCHOR-R015](areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred; [ANCHOR-R021](areas/ANCHOR.md#anchor-r021) Marking a requirement built in part; [ANCHOR-R022](areas/ANCHOR.md#anchor-r022) Built in part is a warning; [ANCHOR-R023](areas/ANCHOR.md#anchor-r023) Built in part is counted apart; [ANCHOR-R024](areas/ANCHOR.md#anchor-r024) What is not built is shown; [GUIDE-R007](areas/GUIDE.md#guide-r007) Build a requirement in full; [PARSE-R007](areas/PARSE.md#parse-r007) What counts as a test; [PARSE-R008](areas/PARSE.md#parse-r008) A lint enforcer is denied; [VIEW-R007](areas/VIEW.md#view-r007) A trace table
 
 **Summary.**
 

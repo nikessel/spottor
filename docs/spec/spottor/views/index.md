@@ -17,6 +17,7 @@
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | nikessel | medium, review 2027-02-18 | nikessel let the agent decide; the guide asks each requirement for a reason of its own, which a shared reason meets only in part. |
+| [ANCHOR-D012](areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked | nikessel | medium, review 2027-01-25 | nikessel asked for a way to mark a requirement that is not built in full and left its design to the agent. |
 | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -95,6 +96,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D008](areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows |
+| 2027-01-25 | taken on behalf of nikessel: comes back | [ANCHOR-D012](areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds |
@@ -250,8 +252,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 174 | 0 | 2 | 176 |
-| decision | 0 | 141 | 0 | 8 | 149 |
+| requirement | 0 | 179 | 0 | 2 | 181 |
+| decision | 0 | 142 | 0 | 8 | 150 |
 | question | 36 | 0 | 0 | 0 | 36 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
@@ -259,10 +261,10 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 ## Areas
 
-- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 20, decisions: 11)
+- [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 24, decisions: 12)
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 19, decisions: 20)
-- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 6, decisions: 7)
+- [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 7, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 26, decisions: 28)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 9)

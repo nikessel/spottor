@@ -119,8 +119,9 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                     "{}",
                     serde_json::json!({
                         "built": s.built,
+                        "partly_built": s.partly,
                         "active": s.active,
-                        "planned": s.active - s.built,
+                        "planned": s.planned(),
                     })
                 ),
             }

@@ -53,7 +53,7 @@ F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, tho
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -86,7 +86,7 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -217,6 +217,29 @@ The test checks that the guide prints with its main sections, and that the metho
 Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.
 
 - **Refers to:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given; [MODEL-D023](../areas/MODEL.md#model-d023) Which items carry an account of why, and where it is kept; [REVIEW-D019](../areas/REVIEW.md#review-d019) How a person's review of an item is held
+
+### <a id="guide-r007"></a>GUIDE-R007 Build a requirement in full
+
+> spottor SHALL print in the requirement guide the rule to build each requirement in full.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
+- **Terms:** `spottor`
+- **Implemented in:** `guides/requirement.md#building-one` (autonomous), `guides/method.md#before-building` (autonomous), `guides/commands.md#anchor` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_guides_say_to_build_a_requirement_in_full` (autonomous)
+
+**Summary.**
+
+An agent reads the guides before it builds, so the rule to build a requirement in full, or to mark what is missing, is where it reads.
+
+**Overview.**
+
+The requirement guide has a section on building one; the method guide and the rules of `anchor` say the same in a sentence each.
 
 ## Decisions
 

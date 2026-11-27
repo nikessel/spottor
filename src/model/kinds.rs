@@ -497,12 +497,20 @@ pub struct Anchors {
     /// Enforcer anchors (tests, lints), each with its class.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub enforcer: Vec<EnforcerAnchor>,
+    /// What of the statement the anchored code does not do yet, when it is built in part.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unbuilt: Option<String>,
 }
 
 impl Anchors {
     /// Whether there is no anchor.
     pub fn is_empty(&self) -> bool {
         self.implementation.is_empty() && self.enforcer.is_empty()
+    }
+
+    /// Whether there is nothing to write: no anchor and no note of what is not built.
+    pub fn is_unset(&self) -> bool {
+        self.is_empty() && self.unbuilt.is_none()
     }
 
     /// Every anchor, with its role.
@@ -570,7 +578,7 @@ pub struct Requirement {
     /// How it is enforced.
     pub enforcers: Vec<Enforcer>,
     /// Where it lives in the content.
-    #[serde(default, skip_serializing_if = "Anchors::is_empty")]
+    #[serde(default, skip_serializing_if = "Anchors::is_unset")]
     pub anchors: Anchors,
     /// What it rests on.
     #[serde(default, skip_serializing_if = "Citations::is_empty")]

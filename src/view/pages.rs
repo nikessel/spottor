@@ -393,6 +393,15 @@ fn anchors(spec: &Spec, a: &[Selector], mode: bool) -> String {
         .join(", ")
 }
 
+/// The implementation anchors of a requirement in the trace table, and what is not built yet.
+fn implemented(spec: &Spec, r: &Requirement) -> String {
+    let a = anchors(spec, &r.anchors.implementation, false);
+    match &r.anchors.unbuilt {
+        Some(missing) => format!("{a}; not built yet: {}", inline(missing)),
+        None => a,
+    }
+}
+
 /// Enforcer anchors: each selector with its class, and the mode of its code when asked for.
 fn enforcer_anchors(spec: &Spec, a: &[EnforcerAnchor], mode: bool) -> String {
     if a.is_empty() {
@@ -989,6 +998,9 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Reverse) {
         "- **Implemented in:** {}",
         anchors(p.spec, &r.anchors.implementation, true)
     ));
+    if let Some(missing) = &r.anchors.unbuilt {
+        p.line(format!("- **Not built yet:** {}", inline(missing)));
+    }
     p.line(format!(
         "- **Enforced in:** {}",
         enforcer_anchors(p.spec, &r.anchors.enforcer, true)
@@ -1256,7 +1268,7 @@ fn trace(spec: &Spec) -> String {
             p.label(&iid),
             text::state(&r.core.status),
             classes.join(", "),
-            anchors(spec, &r.anchors.implementation, false),
+            implemented(spec, r),
             enforcer_anchors(spec, &r.anchors.enforcer, false),
             code_modes(spec, r),
         );

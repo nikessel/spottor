@@ -72,7 +72,7 @@ A reader needs a way in: what the spec holds, how far along it is, and what need
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -179,7 +179,7 @@ A statement reads one way only if a reader can look up each term it uses (NEED-0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -194,13 +194,13 @@ A reader tells built from planned by seeing, for each requirement, what implemen
 
 **Overview.**
 
-`views/trace.md` has one row per live requirement: status, enforcer classes, implementation anchors, enforcer anchors, the code mode of its anchored code, and its stale links (links whose target changed since the link was reviewed). Retired requirements are left out. A code span in a cell keeps its angle brackets, which the fidelity review found escaped.
+`views/trace.md` has one row per live requirement: status, enforcer classes, implementation anchors, enforcer anchors, the code mode of its anchored code, and its stale links (links whose target changed since the link was reviewed). A requirement built in part has `; not built yet: TEXT` after its implementation anchors (ANCHOR-R024). Retired requirements are left out. A code span in a cell keeps its angle brackets, which the fidelity review found escaped.
 
 **Record.**
 
 The code mode column came with the code records on 2026-11-26 (AUTO-D015).
 
-- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded
+- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-R024](../areas/ANCHOR.md#anchor-r024) What is not built is shown
 
 ### <a id="view-r008"></a>VIEW-R008 A warm check within a second
 
@@ -208,7 +208,7 @@ The code mode column came with the code records on 2026-11-26 (AUTO-D015).
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -233,7 +233,7 @@ The test measures CPU time, spottor's and that of the git it runs, not the time 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
@@ -289,7 +289,7 @@ The answer is the ruling, the chosen option and why, the rejected options and wh
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it

@@ -130,6 +130,9 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - Anchor a requirement to the code that implements it once that code exists, and to the strongest
   enforcer there is: construction, then analysis, then a test, then inspection. A weaker class
   names why no stronger one can enforce this requirement in particular (`--why`).
+- Anchor a requirement as built only once the code does all its statement says. When it does part,
+  anchor what exists and add `--unbuilt TEXT`, saying what is missing; clear it with `--built` once
+  the rest is built.
 - After reading a drifted anchor's diff and finding the requirement still met, record it with
   `--review`; if the requirement is no longer met, fix the code instead.
 - `--code-mode` names the mode the code was written at, when it differs from the mode of the write.

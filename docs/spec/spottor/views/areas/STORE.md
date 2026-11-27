@@ -263,7 +263,7 @@ Since STORE-D010 it holds where the run is inside no spec; inside a spec, only t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
@@ -442,7 +442,7 @@ It applies when no spec is around or below the run. With several specs, the run 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A file of text is compared with the defaults in the code, which only a run can do.)
 - **Refines:** [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults

@@ -879,3 +879,131 @@ fn a_selector_typed_in_a_subdirectory_is_read_from_there() {
         text(&o)
     );
 }
+
+#[test]
+fn a_requirement_built_in_part_is_a_warning_until_finished_or_deferred() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&[
+        "--impl",
+        "src/lib.rs",
+        "--unbuilt",
+        "The lock is not taken yet.",
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(text(&o).contains("not built yet: The lock is not taken yet."));
+    assert_eq!(
+        lab.requirement().anchors.unbuilt.as_deref(),
+        Some("The lock is not taken yet.")
+    );
+    let found = lab.with(&[Code::RequirementPartlyBuilt, Code::RequirementNotBuilt]);
+    assert_eq!(codes(&found), vec![Code::RequirementPartlyBuilt]);
+    assert!(found[0].message.contains("The lock is not taken yet."));
+    // A deferral of the build holds it back.
+    let id = lab.req.to_string();
+    lab.ok(&[
+        "defer",
+        &id,
+        "--act",
+        "build",
+        "--until",
+        "2099-01-01",
+        "--reason",
+        "The lock waits on the store.",
+    ]);
+    assert_eq!(lab.with(&[Code::RequirementPartlyBuilt]), vec![]);
+    // Built in full, the note is gone.
+    let o = lab.anchor(&["--built"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.requirement().anchors.unbuilt, None);
+}
+
+#[test]
+fn the_note_of_what_is_not_built_stands_beside_an_implementation_anchor() {
+    let lab = lab_with_content();
+    let o = lab.anchor(&["--unbuilt", "All of it."]);
+    assert!(!o.status.success());
+    assert!(
+        text(&o).contains("no implementation anchor"),
+        "{}",
+        text(&o)
+    );
+    let o = lab.anchor(&["--impl", "src/lib.rs", "--unbuilt", "  "]);
+    assert!(!o.status.success());
+    let o = lab.anchor(&["--built"]);
+    assert!(!o.status.success());
+    assert!(text(&o).contains("nothing to clear"), "{}", text(&o));
+    lab.ok(&[
+        "anchor",
+        &lab.req.to_string(),
+        "--impl",
+        "src/lib.rs",
+        "--unbuilt",
+        "The rest.",
+    ]);
+    // Removing the last implementation anchor would leave the note on nothing.
+    let o = lab.anchor(&["--remove", "src/lib.rs"]);
+    assert!(!o.status.success());
+    assert_eq!(lab.requirement().anchors.implementation.len(), 1);
+    let o = lab.anchor(&["--remove", "src/lib.rs", "--built"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(lab.requirement().anchors.is_unset());
+}
+
+#[test]
+fn the_share_counts_a_requirement_built_in_part_apart() {
+    let lab = lab_with_content();
+    lab.ok(&[
+        "anchor",
+        &lab.req.to_string(),
+        "--impl",
+        "src/lib.rs",
+        "--unbuilt",
+        "The rest.",
+    ]);
+    let out = text(&lab.run(&["check"]));
+    assert!(
+        out.contains("0 of 1 active requirements built (0%), 1 partly built, 0 planned"),
+        "{out}"
+    );
+    let o = lab.run(&["--format", "json", "check"]);
+    let out = String::from_utf8_lossy(&o.stdout);
+    let share: Vec<serde_json::Value> = out
+        .lines()
+        .map(|l| serde_json::from_str::<serde_json::Value>(l).unwrap())
+        .filter(|v| v.get("built").is_some())
+        .collect();
+    assert_eq!(share[0]["partly_built"], 1, "{out}");
+    assert_eq!(share[0]["planned"], 0, "{out}");
+}
+
+#[test]
+fn show_and_the_views_say_what_is_not_built() {
+    let lab = lab_with_content();
+    let id = lab.req.to_string();
+    let out = lab.ok(&["show", &id]);
+    assert!(out.contains("Built: no, planned"), "{out}");
+    lab.ok(&[
+        "anchor",
+        &id,
+        "--impl",
+        "src/lib.rs",
+        "--unbuilt",
+        "The rest.",
+    ]);
+    let out = lab.ok(&["show", &id]);
+    assert!(
+        out.contains("Built: in part; not built yet: The rest."),
+        "{out}"
+    );
+    let json: serde_json::Value =
+        serde_json::from_str(&lab.ok(&["--format", "json", "show", &id])).unwrap();
+    assert_eq!(json["build"]["state"], "partly", "{json}");
+    assert_eq!(json["build"]["unbuilt"], "The rest.", "{json}");
+    lab.ok(&["render"]);
+    let views = lab.fx.spec_dir().join("views");
+    let trace = fs::read_to_string(views.join("trace.md")).unwrap();
+    assert!(trace.contains("not built yet: The rest."), "{trace}");
+    lab.ok(&["anchor", &id, "--built"]);
+    let out = lab.ok(&["show", &id]);
+    assert!(out.contains("Built: yes"), "{out}");
+}

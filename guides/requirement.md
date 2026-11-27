@@ -26,3 +26,14 @@ enforced, and is anchored to the content that implements and enforces it.
 - Set risk relative to the area, and lock-in by how hard it is to undo: `cheap`, `costly` or
   `one_way`.
 - Say how, not why: the why belongs in its parent need or in its context.
+
+## Building one
+
+- Build a requirement in full: the code anchored to it does everything its statement says. A
+  requirement anchored as built while the code does less reads as done and is not.
+- When only part is built, anchor what exists and say what is missing:
+  `spottor anchor ID --impl SELECTOR --unbuilt TEXT`. `check` warns about it
+  (`C013 requirement-partly-built`) until the rest is built and the note cleared with `--built`,
+  or its build is deferred.
+- When the code shows the statement says more than the product needs, amend the statement
+  instead; do not leave a requirement claiming what no code does.

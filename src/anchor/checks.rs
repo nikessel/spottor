@@ -1,13 +1,13 @@
 //! The check of each requirement's anchors: drift, moves, lost content, unreadable files, test and
-//! lint enforcers, reasons of weaker enforcers, active requirements neither built nor deferred,
-//! and code records missing or named by no requirement.
+//! lint enforcers, reasons of weaker enforcers, active requirements neither built nor deferred or
+//! built only in part, and code records missing or named by no requirement.
 
 use std::collections::BTreeMap;
 
 use super::drift::{Status, reviewed_diff, status};
 use super::resolve::{ResolveError, Resolver, Selected};
 use super::selector::Target;
-use super::{build_deferred, resolver};
+use super::{Build, build_deferred, build_of, resolver};
 use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::Spec;
 use crate::model::id::{ItemId, RequirementId};
@@ -39,6 +39,22 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 )
                 .help(format!(
                     "anchor it with `spottor anchor {id} --impl SELECTOR`, or defer its build"
+                ))
+                .about(Act::Build),
+            );
+        }
+        if let (Lifecycle::Active { .. }, Build::Partly(missing)) =
+            (&req.core.status, build_of(req))
+            && !build_deferred(spec, id, ctx.today)
+        {
+            out.push(
+                Diagnostic::new(
+                    Code::RequirementPartlyBuilt,
+                    subject.clone(),
+                    format!("{id} is built in part, and its build is not deferred: not built yet: {missing}"),
+                )
+                .help(format!(
+                    "build the rest and clear the note with `spottor anchor {id} --built`, or defer its build"
                 ))
                 .about(Act::Build),
             );

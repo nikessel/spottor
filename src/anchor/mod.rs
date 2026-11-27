@@ -70,16 +70,39 @@ pub fn build_deferred(spec: &Spec, id: &RequirementId, today: Date) -> bool {
         .is_some()
 }
 
-/// Whether a requirement is built: it has an implementation anchor.
-pub fn is_built(req: &Requirement) -> bool {
-    !req.anchors.implementation.is_empty()
+/// How far a requirement is built.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Build<'a> {
+    /// No implementation anchor: nothing of it is built.
+    Planned,
+    /// Implementation anchors, and a note of what of the statement they do not do yet.
+    Partly(&'a str),
+    /// Implementation anchors and no such note: built in full.
+    Built,
 }
 
-/// The share of built requirements among the active ones.
+/// How far a requirement is built. A note of what is not built counts only beside an
+/// implementation anchor; with none, the requirement is planned.
+pub fn build_of(req: &Requirement) -> Build<'_> {
+    match (&req.anchors.unbuilt, req.anchors.implementation.is_empty()) {
+        (_, true) => Build::Planned,
+        (Some(missing), false) => Build::Partly(missing),
+        (None, false) => Build::Built,
+    }
+}
+
+/// Whether a requirement is built in full.
+pub fn is_built(req: &Requirement) -> bool {
+    build_of(req) == Build::Built
+}
+
+/// How many of the active requirements are built, in full or in part.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BuiltShare {
-    /// Active requirements with an implementation anchor.
+    /// Active requirements built in full.
     pub built: usize,
+    /// Active requirements built in part.
+    pub partly: usize,
     /// Active requirements.
     pub active: usize,
 }
@@ -87,25 +110,42 @@ pub struct BuiltShare {
 impl BuiltShare {
     /// Count a spec.
     pub fn of(spec: &Spec) -> BuiltShare {
-        let active: Vec<&Requirement> = spec
-            .requirements
-            .values()
-            .filter(|r| matches!(r.core.status, Lifecycle::Active { .. }))
-            .collect();
-        BuiltShare {
-            built: active.iter().filter(|r| is_built(r)).count(),
-            active: active.len(),
+        let mut share = BuiltShare {
+            built: 0,
+            partly: 0,
+            active: 0,
+        };
+        for r in spec.requirements.values() {
+            if !matches!(r.core.status, Lifecycle::Active { .. }) {
+                continue;
+            }
+            share.active += 1;
+            match build_of(r) {
+                Build::Built => share.built += 1,
+                Build::Partly(_) => share.partly += 1,
+                Build::Planned => {}
+            }
         }
+        share
     }
 
-    /// `12 of 40 active requirements built (30%)`.
+    /// Active requirements with nothing built.
+    pub fn planned(self) -> usize {
+        self.active - self.built - self.partly
+    }
+
+    /// `12 of 40 active requirements built (30%), 3 partly built, 25 planned`.
     pub fn summary(self) -> String {
         let pct = (self.built * 100).checked_div(self.active).unwrap_or(0);
+        let partly = match self.partly {
+            0 => String::new(),
+            n => format!(", {n} partly built"),
+        };
         format!(
-            "{} of {} active requirements built ({pct}%), {} planned",
+            "{} of {} active requirements built ({pct}%){partly}, {} planned",
             self.built,
             self.active,
-            self.active - self.built
+            self.planned()
         )
     }
 }

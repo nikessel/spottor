@@ -10,7 +10,7 @@
     "overview": "`spottor show ID --blind` leaves out the ruling, the chosen option, the rejected reasons and the reviews, and in JSON also `on_behalf`. The title, the context, the question, the options, the writes and when it comes back stay. On any other kind `--blind` changes nothing.",
     "as_of": {
       "revision": "11280ac151ac",
-      "code": "f3446c16565b"
+      "code": "3105a3657c63"
     }
   },
   "review": {
@@ -82,6 +82,32 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

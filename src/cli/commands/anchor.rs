@@ -1,5 +1,6 @@
 //! `anchor <REQ>`: anchor a requirement to what implements it and what enforces it, remove an
-//! anchor, or record the current content of its anchors as reviewed; and the fix `check --fix`
+//! anchor, record the current content of its anchors as reviewed, or say what of it is not built
+//! yet; and the fix `check --fix`
 //! makes for anchors that moved.
 
 use std::path::Path;
@@ -45,6 +46,13 @@ pub struct AnchorArgs {
     /// Record the current content of every anchor of the requirement as reviewed.
     #[arg(long)]
     pub review: bool,
+    /// Mark the requirement as built in part: say what of its statement the anchored code does not
+    /// do yet. It needs an implementation anchor.
+    #[arg(long, value_name = "TEXT", conflicts_with = "built")]
+    pub unbuilt: Option<String>,
+    /// Clear the note of what is not built: the anchored code does all the statement says.
+    #[arg(long)]
+    pub built: bool,
     #[command(flatten)]
     pub code: CodeModeArg,
 }
@@ -150,12 +158,23 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         && args.enforcer.is_empty()
         && args.remove.is_empty()
         && !args.review
+        && args.unbuilt.is_none()
+        && !args.built
         && args.code.code_mode.is_none()
     {
         return Err(CliError::Usage(
-            "name what to do: --impl, --enforcer, --remove, --review or --code-mode".into(),
+            "name what to do: --impl, --enforcer, --remove, --review, --unbuilt, --built or --code-mode"
+                .into(),
         ));
     }
+    let unbuilt = match args.unbuilt.as_deref().map(str::trim) {
+        Some("") => {
+            return Err(CliError::Usage(
+                "--unbuilt needs a text: what of the statement the code does not do yet".into(),
+            ));
+        }
+        u => u.map(str::to_owned),
+    };
     let id = requirement_id(&args.id)?;
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
@@ -273,6 +292,32 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             named.push((Selector(sel), now.id.content_hash()));
             kept.push(now);
             act = Some(WriteAct::Linked);
+        }
+        match (&unbuilt, args.built, req.anchors.unbuilt.is_some()) {
+            (Some(text), _, _) => {
+                if req.anchors.unbuilt.as_ref() != Some(text) {
+                    req.anchors.unbuilt = Some(text.clone());
+                    report.push(format!("built in part; not built yet: {text}"));
+                    act = act.or(Some(WriteAct::Linked));
+                }
+            }
+            (None, true, true) => {
+                req.anchors.unbuilt = None;
+                report.push("built in full".to_owned());
+                act = act.or(Some(WriteAct::Linked));
+            }
+            (None, true, false) => {
+                return Err(refused(format!(
+                    "{id} is not marked as built in part; nothing to clear"
+                )));
+            }
+            (None, false, _) => {}
+        }
+        // A note of what is not built stands beside code that does the rest.
+        if req.anchors.unbuilt.is_some() && req.anchors.implementation.is_empty() {
+            return Err(refused(format!(
+                "{id} has no implementation anchor, so nothing of it is built: anchor what exists with --impl, or clear the note with --built"
+            )));
         }
         let own: Vec<Selector> = req.anchors.all().map(|(_, s)| s.clone()).collect();
         if args.review {

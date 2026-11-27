@@ -227,6 +227,8 @@ codes! {
     CodeRecordMissing = ("C011", "code-record-missing", Deny, Fixed, [Anchor]);
     /// A record in `code.json` that no requirement names.
     CodeRecordOrphan = ("C012", "code-record-orphan", Deny, Free, [Anchor]);
+    /// An active requirement built in part, whose build is not deferred.
+    RequirementPartlyBuilt = ("C013", "requirement-partly-built", Warn, Free, [Anchor]);
     /// An anchor in a file that cannot be parsed.
     UnreadableAnchor = ("P001", "unreadable-anchor", Deny, Free, [Parse]);
     /// A test enforcer that is not a test function.

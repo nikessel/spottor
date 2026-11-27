@@ -107,6 +107,10 @@ settle a requirement and its grounds first where you can: review the requirement
 reports it cites, and the assumptions under them, before writing the code that carries it out.
 Code built on an unsettled requirement is built twice when the requirement moves.
 
+Build each requirement in full. When the code does only part of one, anchor what exists and say
+what is missing (`spottor anchor ID --unbuilt TEXT`): `check` warns until the rest is built or the
+build is deferred, and the share of built requirements counts it apart.
+
 ## When spottor pays off
 
 spottor pays off when the product will live long, when more than one person or session works on

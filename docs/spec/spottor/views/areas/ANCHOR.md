@@ -24,7 +24,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
@@ -174,7 +174,7 @@ The search covers the same file, or the file it was renamed to, as git finds an 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -324,7 +324,7 @@ A reviewer judges drift by what changed, so the report shows the diff from the r
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -339,9 +339,9 @@ The share of built requirements says how far the code has come against the spec 
 
 **Overview.**
 
-A requirement counts as built once it has an implementation anchor; one with only an enforcer anchor counts as planned, though ANCHOR-R015 is satisfied by it. Retired and proposed requirements are left out. `check` prints the share, such as "171 of 171 active requirements built (100%)".
+A requirement counts as built once it has an implementation anchor and no note of what is not built yet; one with such a note counts as **partly built** and is counted apart (ANCHOR-R023), and one with only an enforcer anchor counts as planned, though ANCHOR-R015 is satisfied by it. Retired and proposed requirements are left out. `check` prints the share, such as "171 of 175 active requirements built (97%), 2 partly built, 2 planned"; the partly built part is left out when there are none.
 
-- **Refers to:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it; [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Refers to:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it; [NEED-007](../needs.md#need-007) A reader can tell built from planned; [ANCHOR-R023](../areas/ANCHOR.md#anchor-r023) Built in part is counted apart
 
 ### <a id="anchor-r014"></a>ANCHOR-R014 A weaker enforcer says why
 
@@ -374,7 +374,7 @@ An **enforcer** is what keeps a requirement true, in classes from construction t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -389,9 +389,9 @@ An active requirement with nothing anchored is not built, and the warning keeps 
 
 **Overview.**
 
-Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts only implementation anchors as built. A **deferral** of the build, held by the requirement or its area until it comes back, holds the warning back. The warning is C008.
+Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts only implementation anchors as built. A **deferral** of the build, held by the requirement or its area until it comes back, holds the warning back. The warning is C008. A requirement anchored but built only in part gets a warning of its own, C013 (ANCHOR-R022), held back by the same deferral.
 
-- **Refers to:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it; [ANCHOR-R013](../areas/ANCHOR.md#anchor-r013) Built against planned
+- **Refers to:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it; [ANCHOR-R013](../areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R022](../areas/ANCHOR.md#anchor-r022) Built in part is a warning
 
 ### <a id="anchor-r016"></a>ANCHOR-R016 Code with no record
 
@@ -424,7 +424,7 @@ It is reported as C011, `code-record-missing`, whose level is fixed: the configu
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -449,7 +449,7 @@ A retired requirement counts as naming its records, so they stay with it. `spott
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -499,6 +499,100 @@ An enforcer naming a shared reason the spec lacks gives no reason at all, as aft
 **Summary.**
 
 A shared reason is written once in the spec and named by many enforcers. Amend adds it in the write that first names it, with no hand edit.
+
+### <a id="anchor-r021"></a>ANCHOR-R021 Marking a requirement built in part
+
+> WHEN an author marks a requirement as built in part, spottor SHALL record what of its statement is not built.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
+- **Terms:** `author`, `spottor`, `statement`
+- **Implemented in:** `src/cli/commands/anchor.rs::run` (autonomous), `src/model/kinds.rs::Anchors` (autonomous), `src/anchor/mod.rs::build_of` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::the_note_of_what_is_not_built_stands_beside_an_implementation_anchor` (autonomous)
+
+**Summary.**
+
+A requirement whose code does part of its statement says in words what is left, beside its anchors, so that it is not read as done.
+
+**Overview.**
+
+`spottor anchor ID --unbuilt TEXT` writes `anchors.unbuilt`, and `--built` clears it. The note stands only beside an implementation anchor: `anchor` refuses it on a requirement with none, and refuses to remove the last implementation anchor while the note is there. It is not part of the meaning, so writing it moves no revision.
+
+### <a id="anchor-r022"></a>ANCHOR-R022 Built in part is a warning
+
+> IF an active requirement is built in part and its build is not deferred, THEN spottor SHALL report a warning.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
+- **Terms:** `defer`, `spottor`
+- **Implemented in:** `src/anchor/checks.rs::anchors` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_requirement_built_in_part_is_a_warning_until_finished_or_deferred` (autonomous)
+
+**Summary.**
+
+A requirement built in part holds a push back under `check --deny-warnings` until the rest is built, or its build is put off with a reason.
+
+**Overview.**
+
+The warning is C013. A deferral of the build, held by the requirement or its area, holds it back, as it does for a requirement with no anchor (ANCHOR-R015).
+
+- **Refers to:** [ANCHOR-R015](../areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred
+
+### <a id="anchor-r023"></a>ANCHOR-R023 Built in part is counted apart
+
+> spottor SHALL count the requirements built in part apart from the built requirements.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
+- **Terms:** `spottor`
+- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (autonomous), `src/cli/commands/check.rs::run` (autonomous), `src/review/points.rs::area_built` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::the_share_counts_a_requirement_built_in_part_apart` (autonomous)
+
+**Summary.**
+
+The share of built requirements counts only those built in full, so that one built in part does not make the code look further along than it is.
+
+**Overview.**
+
+`check` prints "12 of 40 active requirements built (30%), 3 partly built, 25 planned", and in JSON `partly_built` beside `built` and `planned`. An area counts as built, for a deferral that waits on it, only once each of its active requirements is built in full.
+
+### <a id="anchor-r024"></a>ANCHOR-R024 What is not built is shown
+
+> WHERE a requirement is built in part, spottor SHALL show what of it is not built in the views.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
+- **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
+- **Terms:** `spottor`, `view`
+- **Implemented in:** `src/view/show.rs::show` (autonomous), `src/view/show.rs::<Shown>::to_text` (autonomous), `src/view/pages.rs::requirement` (autonomous), `src/view/pages.rs::implemented` (autonomous)
+- **Enforced in:** test: `tests/anchor.rs::show_and_the_views_say_what_is_not_built` (autonomous)
+
+**Summary.**
+
+A reader of `show`, an area page or the trace table sees what of a requirement is still to build, next to what implements it.
+
+**Overview.**
+
+`show` prints "Built: in part; not built yet: TEXT" (`build` in JSON); an area page adds "Not built yet" under "Implemented in"; the trace table adds it to the cell of implementation anchors.
 
 ## Decisions
 
@@ -1507,6 +1601,114 @@ The 151 copies came from the build of 2026-11-25, when every requirement was anc
 - **Rejected:** `inline`. Because: One sentence repeated in most requirements hides the few reasons that are their own.
 - **Rejected:** `particular`. Because: For most requirements the honest reason is the common one, and new words for it would only hide that.
 - **Taken on behalf of:** nikessel (medium, review 2027-02-18): nikessel let the agent decide; the guide asks each requirement for a reason of its own, which a shared reason meets only in part.
+
+</details>
+
+### <a id="anchor-d012"></a>ANCHOR-D012 How a requirement built in part is marked
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Lock-in:** cheap
+- **Terms:** `anchor`, `defer`, `rest`
+
+**Summary.**
+
+How spottor tells a requirement whose code does all its statement says from one whose code does only part. An **anchor** ties a requirement to the code that implements it, and any implementation anchor counts the requirement as built, so a requirement built in part reads as done.
+
+**Overview.**
+
+A requirement is **built** once it has an implementation anchor, and **planned** while it has none; an active requirement with no anchor and no deferral of its build is a warning (ANCHOR-R015), and `check` prints the share of built requirements (ANCHOR-R013). Nothing tells a requirement whose code does all of it from one whose code does a little.
+
+The gap is real in this spec: nine rulings said more than the code held (gix, an index, fixtures per diagnostic), and the area writers found requirements worded wider than their code, in MODEL, REVIEW, CLI, LANG and VIEW.
+
+It touches the requirement file, `anchor`, `check`, the share, the views, the guides, and a **deferral** (an act put off to a point, with a reason).
+
+**Detail.**
+
+**Scenarios.**
+- A requirement says spottor hashes with the repository's object format and git's filters; the code hashes with SHA-1 and no filters. It is anchored, so it counts as built.
+- An agent builds most of a requirement in one session and the rest in the next. Between the two, `check` should say what is left.
+- The rest waits on a question to the human; the gap should stay visible without failing every push.
+
+**What has to hold.** The mark says what is missing, in words; it can be cleared when the rest is built; `check --deny-warnings`, which this project runs before a push, stops on it unless the build is deferred; the share does not count it as built.
+
+**Shapes.**
+
+```json
+"anchors": {"implementation": ["src/anchor/hash.rs"],
+            "unbuilt": "git's filters are not applied."}
+```
+
+```sh
+spottor anchor ANCHOR-R002 --impl src/anchor/hash.rs --unbuilt "git's filters are not applied."
+spottor anchor ANCHOR-R002 --built
+```
+
+**Record.**
+
+Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (rulings that claim more than the code holds): "update the guidance for the tool to say always to fully implement a requirement. Otherwise, we need some way to mark it as partially implemented ... figure out a good place to put it such that we can easily flag requirements that have not been fully written." The options were drawn up then.
+
+- **Refers to:** [ANCHOR-R013](../areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R015](../areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred; [NEED-007](../needs.md#need-007) A reader can tell built from planned
+
+**Question.** How should a requirement be marked when the code anchored to it does only part of what it says?
+
+- **Option** `defer`: A deferral of the build on the anchored requirement, its reason saying what is missing.
+  - **Gains:** No new field: the deferral holds the act, the reason and the point it comes back at.
+  - **Costs:** The requirement still counts as built, and nothing warns once the deferral is gone, so the gap is visible only while it is deferred.
+  - **Shape** (summary):
+
+    ```sh
+    spottor defer ANCHOR-R002 --act build --until 2027-01-25 --reason "git's filters are not applied."
+    ```
+
+- **Option** `narrow`: No mark: narrow the statement to what the anchored code holds, and keep the rest as a finding or a question.
+  - **Gains:** Every requirement says only what holds; nothing new to read or keep.
+  - **Costs:** A ruling then reads as less than its choice, and the rest lives outside the spec's checks.
+  - **Shape** (summary):
+
+    ```text
+    spottor SHALL hash each anchored file with the blob hash of git.   (SHA-1 only)
+    ```
+
+- **Option** `note`: A note on the requirement's anchors saying what is not built; `check` warns until it is cleared or the build is deferred, and the share counts it apart.
+  - **Gains:** The gap is said in words beside the code that exists; a deferral of the build holds it back as it does a requirement with no anchor; nothing else in the item changes.
+  - **Costs:** A field that lives outside the requirement's meaning, so changing it does not bring back what cites the requirement; it is only as true as its author keeps it.
+  - **Shape** (summary):
+
+    ```json
+    "anchors": {"implementation": ["src/x.rs"], "unbuilt": "What is not built yet."}
+    ```
+
+- **Option** `split`: Split the requirement: one for what the anchored code holds, which is built, and a new one for the rest, which is planned.
+  - **Gains:** No new field or status: each requirement is built or planned, and the warning for a planned one covers the rest.
+  - **Costs:** Statements are cut along the line of what code happens to exist; the parts are merged again once all is built; a ruling cited by one requirement is then cited by two.
+  - **Shape** (summary):
+
+    ```text
+    ANCHOR-R002 (built) + ANCHOR-R021 (planned: the rest)
+    ```
+
+- **Option** `status`: A status in the requirement's lifecycle, such as `partial`, between active and built, with a reason.
+  - **Gains:** It shows wherever the status shows, and a filter by status finds every one.
+  - **Costs:** The lifecycle says whether a requirement is in force, not how far its code is; a status change is a write that every view and count of statuses has to learn.
+  - **Shape** (summary):
+
+    ```json
+    "status": {"partial": {"since": "2026-11-27", "unbuilt": "What is not built yet."}}
+    ```
+
+
+<details><summary>The choice, which no human has seen yet</summary>
+
+> A requirement built in part keeps a note on its anchors of what is not built. Check warns about it until the rest is built or its build is deferred.
+
+- **Chosen:** `note`. Because: It says what is missing where the anchors are. The warning holds a push back, with no change to the lifecycle or the statement.
+- **Rejected:** `defer`. Because: The requirement would still count as built, and nothing would warn about what is missing once its deferral came back.
+- **Rejected:** `narrow`. Because: It records the choices as less than they were, and nikessel asked for a mark on what is not built instead.
+- **Rejected:** `split`. Because: A statement is split by the state of the code, and the two are merged again once the rest is built.
+- **Rejected:** `status`. Because: The lifecycle says whether a requirement holds, and a second meaning in it would join two questions in one field.
+- **Taken on behalf of:** nikessel (medium, review 2027-01-25): nikessel asked for a way to mark a requirement that is not built in full and left its design to the agent.
 
 </details>
 

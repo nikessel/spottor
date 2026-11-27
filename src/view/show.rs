@@ -6,6 +6,7 @@ use jiff::civil::Date;
 use serde::Serialize;
 
 use super::text;
+use crate::anchor::{Build, build_of};
 use crate::model::context::{Context, ContextLevel};
 use crate::model::history::WriteRecord;
 use crate::model::id::ItemId;
@@ -207,6 +208,33 @@ pub struct Choice {
     pub rejected: BTreeMap<OptionKey, String>,
 }
 
+/// How far a requirement is built, as `show` prints it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case", tag = "state")]
+pub enum BuildState {
+    /// No implementation anchor.
+    Planned,
+    /// Built in part.
+    Partly {
+        /// What of the statement the code does not do yet.
+        unbuilt: String,
+    },
+    /// Built in full.
+    Built,
+}
+
+impl From<Build<'_>> for BuildState {
+    fn from(b: Build<'_>) -> BuildState {
+        match b {
+            Build::Planned => BuildState::Planned,
+            Build::Partly(missing) => BuildState::Partly {
+                unbuilt: missing.to_owned(),
+            },
+            Build::Built => BuildState::Built,
+        }
+    }
+}
+
 /// Everything `show` prints of one item.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Shown {
@@ -248,6 +276,9 @@ pub struct Shown {
     pub links: Vec<LinkOut>,
     /// The links to it.
     pub linked_from: Vec<LinkIn>,
+    /// How far a requirement is built.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub build: Option<BuildState>,
     /// What comes back, and when.
     pub watches: Vec<Watch>,
     /// Every write, oldest first.
@@ -556,6 +587,10 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
         blind,
         links,
         linked_from,
+        build: match item {
+            ItemRef::Requirement(r) => Some(build_of(r).into()),
+            _ => None,
+        },
         watches: watches(spec, item, today),
         writes: core.writes.clone(),
         id,
@@ -682,6 +717,14 @@ impl Shown {
                 r.by,
                 r.outcome.as_str()
             ));
+        }
+        match &self.build {
+            Some(BuildState::Planned) => line("Built: no, planned".into()),
+            Some(BuildState::Partly { unbuilt }) => {
+                line(format!("Built: in part; not built yet: {unbuilt}"));
+            }
+            Some(BuildState::Built) => line("Built: yes".into()),
+            None => {}
         }
         line("Links:".into());
         if self.links.is_empty() {

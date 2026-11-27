@@ -188,3 +188,16 @@ fn new_requirement_help_ends_with_the_rules_of_a_requirement() {
     assert!(help.trim_end().ends_with(rules), "{help}");
     assert!(help.contains("M005 parent-without-reason"), "{help}");
 }
+
+#[test]
+fn the_guides_say_to_build_a_requirement_in_full() {
+    let d = tempfile::tempdir().unwrap();
+    let req = stdout(&spottor(d.path(), &["guide", "requirement"]));
+    assert!(req.contains("## Building one"), "{req}");
+    assert!(req.contains("Build a requirement in full"), "{req}");
+    assert!(req.contains("--unbuilt TEXT"), "{req}");
+    let method = stdout(&spottor(d.path(), &["guide"]));
+    assert!(method.contains("Build each requirement in full."), "{method}");
+    let commands = stdout(&spottor(d.path(), &["guide", "commands"]));
+    assert!(commands.contains("`--unbuilt TEXT`"), "{commands}");
+}

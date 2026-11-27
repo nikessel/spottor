@@ -7,17 +7,21 @@
   },
   "context": {
     "summary": "A reader tells built from planned by seeing, for each requirement, what implements it and what enforces it (NEED-007).",
-    "overview": "`views/trace.md` has one row per live requirement: status, enforcer classes, implementation anchors, enforcer anchors, the code mode of its anchored code, and its stale links (links whose target changed since the link was reviewed). Retired requirements are left out. A code span in a cell keeps its angle brackets, which the fidelity review found escaped.",
+    "overview": "`views/trace.md` has one row per live requirement: status, enforcer classes, implementation anchors, enforcer anchors, the code mode of its anchored code, and its stale links (links whose target changed since the link was reviewed). A requirement built in part has `; not built yet: TEXT` after its implementation anchors (ANCHOR-R024). Retired requirements are left out. A code span in a cell keeps its angle brackets, which the fidelity review found escaped.",
     "record": "The code mode column came with the code records on 2026-11-26 (AUTO-D015).",
     "refs": [
       {
         "item": "AUTO-D015",
         "revision": "ca35190abd39"
+      },
+      {
+        "item": "ANCHOR-R024",
+        "revision": "bdb59905cb95"
       }
     ],
     "as_of": {
       "revision": "39b642a8ad1e",
-      "code": "8e69c4395ec5"
+      "code": "eee25cb7b5e5"
     }
   },
   "review": {
@@ -143,6 +147,45 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

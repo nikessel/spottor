@@ -146,14 +146,14 @@ pub fn grade_points(item: ItemRef<'_>) -> Vec<&Point> {
     }
 }
 
-/// Whether each requirement in force in an area is built: it has an implementation anchor.
+/// Whether each requirement in force in an area is built in full.
 fn area_built(spec: &Spec, area: &AreaCode) -> bool {
     let mut active = spec
         .requirements
         .iter()
         .filter(|(id, r)| id.area() == area && matches!(r.core.status, Lifecycle::Active { .. }))
         .peekable();
-    active.peek().is_some() && active.all(|(_, r)| !r.anchors.implementation.is_empty())
+    active.peek().is_some() && active.all(|(_, r)| crate::anchor::is_built(r))
 }
 
 /// What a chain of events looks like from one point.

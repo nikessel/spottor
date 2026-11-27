@@ -172,7 +172,10 @@ need, a non-goal or a requirement. Enforcers: `"construction"`, or `{"analysis"|
 {"why_not_stronger": TEXT}}`; TEXT may be `@key`, naming a shared reason in `spec.json`'s `reasons`
 (`C005` when the spec holds no such key). The revision hashes the reason as written, so a new text
 for a shared reason moves no requirement's revision. An anchor names code by its selector alone; an enforcer anchor also
-holds its class. The hash and the code mode are on the code's record in `code.json`. See
+holds its class. `anchors.unbuilt` (optional) says what of the statement the anchored code does not do
+yet; it stands only beside an implementation anchor, and while it is there the requirement counts
+as built in part (`C013 requirement-partly-built`, held back by a deferral of the build). It is not
+part of the requirement's meaning. The hash and the code mode are on the code's record in `code.json`. See
 [Anchors](#anchors-selectors-and-hashes).
 
 **Decision**: core, `question` (in plain words), `options` (OPTIONS), `ruling`, `chosen`

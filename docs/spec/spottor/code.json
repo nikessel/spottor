@@ -1,10 +1,14 @@
 {
   "docs/format.md": {
-    "hash": "7fd24a482a7ffbf4d1c22af315e7c09d0a763a7c",
+    "hash": "2ddf8cd7755b7cc2d296273494253ba86ea8f781",
     "mode": "autonomous"
   },
   "guides/": {
-    "hash": "96146d400fbea0da7d36d0654116c6057a747872",
+    "hash": "8bcf62dce405a9cc0294e2a51ab3f5ca2ed5af8e",
+    "mode": "autonomous"
+  },
+  "guides/commands.md#anchor": {
+    "hash": "9c0e3b60269384b3b7f95181fcabc4f2beb1b691",
     "mode": "autonomous"
   },
   "guides/context.md": {
@@ -12,15 +16,23 @@
     "mode": "autonomous"
   },
   "guides/method.md": {
-    "hash": "eac6083d25b79e1d83ef37f4ddb3ee2d7193bac6",
+    "hash": "7c44d55794ab7f225d2cfa8ba6fa23418998d2ed",
+    "mode": "autonomous"
+  },
+  "guides/method.md#before-building": {
+    "hash": "1203e8439a093352a1d8990482a0e5c1770fb90d",
+    "mode": "autonomous"
+  },
+  "guides/requirement.md#building-one": {
+    "hash": "1dcf4c2a59fad7b7de00a371a94db3b9b12ad55f",
     "mode": "autonomous"
   },
   "spottor.example.toml": {
-    "hash": "c66299e4e9394886cd13c09963276f11b99685eb",
+    "hash": "73137097f4631589cd6aa90664d69cb058b7e4cd",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
-    "hash": "289fa7a5b32bfcc1554e4bf78f6f95d0fc5cfdcc",
+    "hash": "c7c68280ce4648d224755205de553beab45ee2e4",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::check_anchor": {
@@ -120,15 +132,19 @@
     "mode": "autonomous"
   },
   "src/anchor/mod.rs::<BuiltShare>::of": {
-    "hash": "7c4d2a0ea80b81549beedf8144a1a10c48004aa0",
+    "hash": "a11302ccc2c6a404aa87f0f0ce38de505a993565",
     "mode": "autonomous"
   },
   "src/anchor/mod.rs::<BuiltShare>::summary": {
-    "hash": "9c61007bbed205f9375f280dbdc9455294e6ed63",
+    "hash": "acd65582d06b0d173573eff6536644ce9a300f3b",
     "mode": "autonomous"
   },
   "src/anchor/mod.rs::build_deferred": {
     "hash": "728c0fa15b4b41b57b4698cee0d0f04fb9c497ad",
+    "mode": "autonomous"
+  },
+  "src/anchor/mod.rs::build_of": {
+    "hash": "fe4a76d0e68d4695f803a701bab8c38905f4fb6a",
     "mode": "autonomous"
   },
   "src/anchor/resolve.rs::<Resolver<'a>>::relocate": {
@@ -348,7 +364,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::run": {
-    "hash": "6a75b446257fac6e517ae68db1c7406737772772",
+    "hash": "c5d37608c193c0fc174f263940e5104311767bf0",
     "mode": "autonomous"
   },
   "src/cli/commands/anchor.rs::typed": {
@@ -376,7 +392,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/check.rs::run": {
-    "hash": "f9417e7068335ea2435598b3b3c6c009963190d1",
+    "hash": "4b713353c3b814d8a960175159aae7f918e3c285",
     "mode": "autonomous"
   },
   "src/cli/commands/checkin.rs::run": {
@@ -879,6 +895,10 @@
     "hash": "fc8a46ec7510c2de0563bb4c985ea3d14fdf292a",
     "mode": "autonomous"
   },
+  "src/model/kinds.rs::Anchors": {
+    "hash": "ea42804ba4f31b6b912906ec85b7a8e0f31b4da0",
+    "mode": "autonomous"
+  },
   "src/model/kinds.rs::CodeRecord": {
     "hash": "914700a72f071284d8dd56c1821bcf76149034eb",
     "mode": "autonomous"
@@ -1255,6 +1275,10 @@
     "hash": "507a157e6c0d3634568b7e586fea466e263a77dc",
     "mode": "autonomous"
   },
+  "src/review/points.rs::area_built": {
+    "hash": "0ecadf80660725335e94440d62dde20c059773a7",
+    "mode": "autonomous"
+  },
   "src/review/weak.rs::unexplained": {
     "hash": "3fcf8e3e5118c6626041132ec8378553fcabdcd8",
     "mode": "autonomous"
@@ -1431,20 +1455,24 @@
     "hash": "99e42e170c67398ffd609c102e8908a5ece5e02e",
     "mode": "autonomous"
   },
+  "src/view/pages.rs::implemented": {
+    "hash": "8fadea7bbae65b7484ad3c984dfdafcceb09c018",
+    "mode": "autonomous"
+  },
   "src/view/pages.rs::index": {
     "hash": "0af96df87b7154755f1fac1b53108520396c84af",
     "mode": "autonomous"
   },
   "src/view/pages.rs::requirement": {
-    "hash": "294db87985788df719c83df47d067904e01a2dbc",
+    "hash": "3b0eb96293d676137f3917a28873db541b96e516",
     "mode": "autonomous"
   },
   "src/view/pages.rs::trace": {
-    "hash": "cb3c0c38382deae3898cd82b57ab9894acb1b09e",
+    "hash": "30b3962ca880b180f2b106b8572670fc42330558",
     "mode": "autonomous"
   },
   "src/view/show.rs::<Shown>::to_text": {
-    "hash": "9b9da6d8360979c6761a71057fac26a7ee8bfdf4",
+    "hash": "540d21342c84881ee01acf5117f934b231237287",
     "mode": "autonomous"
   },
   "src/view/show.rs::context_to": {
@@ -1460,7 +1488,7 @@
     "mode": "autonomous"
   },
   "src/view/show.rs::show": {
-    "hash": "00ace73032dfc509215f8983774a60eebb6453a0",
+    "hash": "7f7df0c815e8448f2a5ba73027f884bd72f321a9",
     "mode": "autonomous"
   },
   "src/view/step.rs::in_step": {
@@ -1545,6 +1573,10 @@
   },
   "tests/anchor.rs::a_record_no_requirement_names_is_an_error": {
     "hash": "cb437f3bf3140d7095e9b03446c173db7aa880a7",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::a_requirement_built_in_part_is_a_warning_until_finished_or_deferred": {
+    "hash": "8038fb189c4bf65e1526015c5b8c6bacfcc55808",
     "mode": "autonomous"
   },
   "tests/anchor.rs::a_selector_typed_in_a_subdirectory_is_read_from_there": {
@@ -1641,6 +1673,18 @@
   },
   "tests/anchor.rs::linking_code_that_has_a_record_keeps_its_mode": {
     "hash": "a3217506e0e1aa48dd078e0cda63fccffb8bd2ff",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::show_and_the_views_say_what_is_not_built": {
+    "hash": "4a559c4c9a00fc7974f375a927985ef515d3a268",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::the_note_of_what_is_not_built_stands_beside_an_implementation_anchor": {
+    "hash": "753b78228e9a3316635fb43a9d3755936fa8e49b",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::the_share_counts_a_requirement_built_in_part_apart": {
+    "hash": "e9e3a129dabf5796d30afeeaeb665d99ec6e1ad3",
     "mode": "autonomous"
   },
   "tests/anchor.rs::unchanged_content_reports_no_drift": {
@@ -1973,6 +2017,10 @@
   },
   "tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement": {
     "hash": "b4c572671db5ff02b31dd6d6de12bf6ac700561a",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::the_guides_say_to_build_a_requirement_in_full": {
+    "hash": "da7d9b344327cba5bb26f417acfd32d7e3171a5f",
     "mode": "autonomous"
   },
   "tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules": {

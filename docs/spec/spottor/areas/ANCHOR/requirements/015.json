@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "An active requirement with nothing anchored is not built, and the warning keeps that visible until it is built or its build is deferred.",
-    "overview": "Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts only implementation anchors as built. A **deferral** of the build, held by the requirement or its area until it comes back, holds the warning back. The warning is C008.",
+    "overview": "Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts only implementation anchors as built. A **deferral** of the build, held by the requirement or its area until it comes back, holds the warning back. The warning is C008. A requirement anchored but built only in part gets a warning of its own, C013 (ANCHOR-R022), held back by the same deferral.",
     "refs": [
       {
         "item": "ANCHOR-D005",
@@ -16,11 +16,15 @@
       {
         "item": "ANCHOR-R013",
         "revision": "32d029a35d7f"
+      },
+      {
+        "item": "ANCHOR-R022",
+        "revision": "5824c9a5e6e1"
       }
     ],
     "as_of": {
       "revision": "b2e20515c211",
-      "code": "43746aa77f9e"
+      "code": "f7f2cb538030"
     }
   },
   "review": {
@@ -146,6 +150,45 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

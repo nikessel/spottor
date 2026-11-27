@@ -1,0 +1,123 @@
+{
+  "title": "Built in part is counted apart",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "The share of built requirements counts only those built in full, so that one built in part does not make the code look further along than it is.",
+    "overview": "`check` prints \"12 of 40 active requirements built (30%), 3 partly built, 25 planned\", and in JSON `partly_built` beside `built` and `planned`. An area counts as built, for a deferral that waits on it, only once each of its active requirements is built in full.",
+    "as_of": {
+      "revision": "47084c7aea82",
+      "code": "1daeb16e94a0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL count the requirements built in part apart from the built requirements.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "ba1fec8c5ffd"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/anchor/mod.rs::<BuiltShare>::of",
+      "src/anchor/mod.rs::<BuiltShare>::summary",
+      "src/cli/commands/check.rs::run",
+      "src/review/points.rs::area_built"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::the_share_counts_a_requirement_built_in_part_apart"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "ANCHOR-D012": {
+        "revision": "edc0508112df"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

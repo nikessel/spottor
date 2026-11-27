@@ -17,6 +17,7 @@
 | [ANCHOR-D009](areas/ANCHOR.md#anchor-d009) What a drift report shows | Where git holds the reviewed content, the drift report shows the diff from it to the current content. | `diff` | active | nikessel (medium) |
 | [ANCHOR-D010](areas/ANCHOR.md#anchor-d010) How code records are stored and named | The code records of a spec are kept in one file, keyed by selector. | `file` | active |  |
 | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written | A weaker enforcer gives its reason written out, or names a shared reason of the spec by its key. | `shared` | active | nikessel (medium) |
+| [ANCHOR-D012](areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked | A requirement built in part keeps a note on its anchors of what is not built. Check warns about it until the rest is built or its build is deferred. | `note` | active | nikessel (medium) |
 
 ## [AUTO](areas/AUTO.md) Automation
 
