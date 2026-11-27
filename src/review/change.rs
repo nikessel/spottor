@@ -356,6 +356,66 @@ pub fn act_fits(kind: ItemKind, act: Act) -> bool {
     }
 }
 
+/// Drop each deferral that came back of an act that a write carried out, as a review drops it: a
+/// move in the lifecycle decides, and so does an edit of a decision or a question; a requirement
+/// that a write leaves built in full is built, and its area with it once every requirement in
+/// force there is; a requirement created or linked under a parent refines that parent. A deferral
+/// still waiting stays, and a write that defers changes nothing here.
+pub fn clear_acted(spec: &mut Spec, touched: &[Touch], today: Date) {
+    let mut acted: Vec<(DeferTarget, Act)> = Vec::new();
+    for t in touched {
+        let Touch::Item(id, write) = t else {
+            continue;
+        };
+        if *write == WriteAct::Deferred {
+            continue;
+        }
+        let decided = *write == WriteAct::Status
+            || (*write == WriteAct::Amended
+                && matches!(id, ItemId::Decision(_) | ItemId::Question(_)));
+        if decided {
+            acted.push((DeferTarget::Item(id.clone()), Act::Decide));
+        }
+        let ItemId::Requirement(rid) = id else {
+            continue;
+        };
+        let Some(req) = spec.requirements.get(rid) else {
+            continue;
+        };
+        if crate::anchor::is_built(req) {
+            acted.push((DeferTarget::Item(id.clone()), Act::Build));
+            if super::points::area_built(spec, rid.area()) {
+                acted.push((DeferTarget::Area(rid.area().clone()), Act::Build));
+            }
+        }
+        if matches!(write, WriteAct::Created | WriteAct::Linked) {
+            for p in req.parents.ids() {
+                acted.push((DeferTarget::Item(p.clone().into()), Act::Refine));
+            }
+        }
+    }
+    let back: Vec<(DeferTarget, Act)> = {
+        let clock = Clock::new(spec, today);
+        acted
+            .into_iter()
+            .filter(|(target, act)| {
+                super::points::deferrals_of(spec, target)
+                    .iter()
+                    .any(|d| d.act == *act && clock.came(&d.until).is_some())
+            })
+            .collect()
+    };
+    for (target, act) in back {
+        let list = match &target {
+            DeferTarget::Item(id) => spec.core_mut(id).map(|c| &mut c.deferrals),
+            DeferTarget::Area(code) => spec.areas.get_mut(code).map(|e| &mut e.area.deferrals),
+        };
+        if let Some(list) = list {
+            list.retain(|d| d.act != act);
+        }
+    }
+}
+
 /// Check that a point can be waited on now: a date still ahead, a named event declared.
 fn check_point(spec: &Spec, point: &Point, today: Date) -> Result<(), ChangeError> {
     match point {

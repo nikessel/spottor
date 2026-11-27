@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "f35ce9956472740824fe3c5d95be57ccd62b6180",
+    "hash": "050dee597baa065217c2856f20bf0586741147d8",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -12,7 +12,7 @@
     "mode": "autonomous"
   },
   "guides/commands.md": {
-    "hash": "58fb06bbb10bba1d360d7720a6780184531c3e39",
+    "hash": "06ef46870032ce9d7a5c7a7bf664915b2ffe048d",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
@@ -80,7 +80,7 @@
     "mode": "autonomous"
   },
   "guides/method.md#review-points-and-deferrals": {
-    "hash": "86c15068d0410c8c451c4ac88e83aadcaa8cf228",
+    "hash": "7bcee69a6beb4ee2d47a4d472e5f2cf7b442b069",
     "mode": "autonomous"
   },
   "guides/method.md#the-way-to-disagree": {
@@ -128,7 +128,7 @@
     "mode": "autonomous"
   },
   "spottor.example.toml": {
-    "hash": "73137097f4631589cd6aa90664d69cb058b7e4cd",
+    "hash": "dc6d537a3172a640cebc17b9e89298158e739b6a",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -1243,6 +1243,10 @@
     "hash": "9c1028b150957e073d5a995df2cf22761035a436",
     "mode": "autonomous"
   },
+  "src/review/change.rs::clear_acted": {
+    "hash": "d83e5b5c02382e4ee7bafd9b62e9a0c90bf24867",
+    "mode": "autonomous"
+  },
   "src/review/change.rs::defer": {
     "hash": "8e90d19154a559fb5ed7100ef3d6306d65b4ef15",
     "mode": "autonomous"
@@ -1287,6 +1291,10 @@
     "hash": "78608586b44e5490f4a1d00848e15c737f8b50d4",
     "mode": "autonomous"
   },
+  "src/review/checks.rs::overdue_deferrals": {
+    "hash": "b49a772a326caad376d763d714a30193cd5c7fb0",
+    "mode": "autonomous"
+  },
   "src/review/checks.rs::weak_grounds": {
     "hash": "75aff1cdda0172b322f48e68a052752ebe280f1d",
     "mode": "autonomous"
@@ -1300,7 +1308,7 @@
     "mode": "autonomous"
   },
   "src/review/config.rs::ReviewSection": {
-    "hash": "6d2ea42f0412fb1008e0e8de3d6053406636763e",
+    "hash": "41b791ff7754da1d8624918e61a8530b41bc0a74",
     "mode": "autonomous"
   },
   "src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait": {
@@ -1359,6 +1367,10 @@
     "hash": "e46b64d945f6a72bbc315ef211c44f7dfe1a0fdb",
     "mode": "autonomous"
   },
+  "src/review/points.rs::<Came>::on": {
+    "hash": "fde675fad14cd97518c57e404160a17eba6c9530",
+    "mode": "autonomous"
+  },
   "src/review/points.rs::<Clock<'a>>::bounds": {
     "hash": "d04ab8b58015aa426d1444d08b60171d84cccc96",
     "mode": "autonomous"
@@ -1376,7 +1388,11 @@
     "mode": "autonomous"
   },
   "src/review/points.rs::area_built": {
-    "hash": "0ecadf80660725335e94440d62dde20c059773a7",
+    "hash": "6f37f5604d64fe88937e8f03a9a584f419892fc3",
+    "mode": "autonomous"
+  },
+  "src/review/points.rs::happened_on": {
+    "hash": "18529fde9193b6e017da11175253ba6a40f79324",
     "mode": "autonomous"
   },
   "src/review/weak.rs::unexplained": {
@@ -1616,7 +1632,7 @@
     "mode": "autonomous"
   },
   "src/write/mod.rs::<Transaction<'a,Opened>>::apply": {
-    "hash": "0ecc573c8582fc0bd86c64b47656d2015ef0d1ed",
+    "hash": "6ea0885605da70614dea70dd3b1013ea054cb1e0",
     "mode": "autonomous"
   },
   "src/write/mod.rs::Access::DryRun": {
@@ -1741,6 +1757,10 @@
   },
   "tests/anchor.rs::anchoring_an_implementation_records_the_code_mode": {
     "hash": "2a92557507480463e51f977bc9184888f4097f5f",
+    "mode": "autonomous"
+  },
+  "tests/anchor.rs::building_a_requirement_in_full_clears_the_build_deferral_that_came_back": {
+    "hash": "c59af385d796e122f2e77cc1a1fab5b5290da886",
     "mode": "autonomous"
   },
   "tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed": {
@@ -2455,6 +2475,10 @@
     "hash": "eb38b8787a5d31ef4a9459caedf2939f150abed7",
     "mode": "autonomous"
   },
+  "tests/review.rs::a_deferral_back_longer_than_escalate_after_is_an_error": {
+    "hash": "00f5f8abe940a169f2dc35e51f7a00f9df6a5649",
+    "mode": "autonomous"
+  },
   "tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason": {
     "hash": "c79f59d6c4980b0d55b0e1fafcfe78e136dd9ec9",
     "mode": "autonomous"
@@ -2509,6 +2533,10 @@
   },
   "tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due": {
     "hash": "87aa78a941e6f7719ba6ec0647d5e8763b4def8b",
+    "mode": "autonomous"
+  },
+  "tests/review.rs::deciding_or_refining_clears_the_deferral_of_it_that_came_back": {
+    "hash": "157f3403a199f892fa651d888929fa4641edb8c5",
     "mode": "autonomous"
   },
   "tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back": {

@@ -66,6 +66,7 @@ chain-without-backstop = "warn"          # R002
 weak-grounds = "warn"                    # R003
 deferral-reason = "warn"                 # R004
 context-due = "warn"                     # R005
+deferral-overdue = "deny"                # R006
 anchor-drift = "warn"                    # C001
 anchor-moved = "warn"                    # C002
 anchor-lost = "deny"                     # C003
@@ -114,6 +115,8 @@ other_spec = "switch"
 [review]
 # A cited assumption or report graded below this confidence is a weak ground.
 weak_below = "medium"
+# A deferral that came back this long ago and is still there is an error. Unset: never.
+# escalate_after = "2w"
 
 [review.points]
 # The wait before a grade comes back when its author names no point, by confidence.

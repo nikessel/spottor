@@ -203,6 +203,8 @@ codes! {
     /// A context whose item was rephrased, whose anchored code changed, or whose references
     /// changed since it was last written or checked.
     ContextDue = ("R005", "context-due", Warn, Free, [Review]);
+    /// A deferral that came back longer ago than `[review] escalate_after`, not acted on.
+    DeferralOverdue = ("R006", "deferral-overdue", Deny, Free, [Review]);
     /// Anchored content that changed since it was reviewed.
     AnchorDrift = ("C001", "anchor-drift", Warn, Free, [Anchor]);
     /// Anchored content found once at another place.

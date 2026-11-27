@@ -101,11 +101,11 @@ The method guide is what an agent reads before it works on a spec with a human: 
 
 **Overview.**
 
-`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), and when spottor pays off (GUIDE-D004). It points to the guide on context.
+`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), and when spottor pays off (GUIDE-D004). It points to the guide on context.
 
 The test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.
 
-- **Refers to:** [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [GUIDE-D004](../areas/GUIDE.md#guide-d004) Where spottor says when it pays off; [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept; [GUIDE-R006](../areas/GUIDE.md#guide-r006) A guide on context
+- **Refers to:** [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [GUIDE-D004](../areas/GUIDE.md#guide-d004) Where spottor says when it pays off; [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept; [GUIDE-R006](../areas/GUIDE.md#guide-r006) A guide on context; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
 
 ### <a id="guide-r004"></a>GUIDE-R004 The rules at the end of help
 

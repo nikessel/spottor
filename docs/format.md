@@ -87,6 +87,10 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
   text is not empty.
 - `deferrals`: at most one per act (`decide`, `build`, `review`, `refine`); `defer` replaces the
   deferral of the same act. A deferral whose `reason` is empty or blank does not load (`S001`). A deferral of `review` is a snooze of a due review.
+  A write that does the act drops a deferral of it that came back: `status`, or an amended
+  decision or question, decides; a requirement left built in full is built, and so is its area's
+  deferral once every requirement in force there is; a requirement created or linked under a parent
+  refines that parent. A review drops every deferral that came back.
 - `review` (left out when empty): `rephrases` are revision changes the author marked as wording
   only (a citation whose pin leads to the current revision through them is due, marked
   "rephrased"); `notes` are the notes of `spottor review`; `weak_grounds` holds, per cited
@@ -355,6 +359,7 @@ summary = { max = 30 }           # a decision or a question takes half of [conte
 ```toml
 [review]
 weak_below = "medium"        # a cited assumption or report graded below this is a weak ground
+escalate_after = "2w"        # a deferral back this long, not acted on, is an error (off when left out)
 [review.points]              # the wait before a grade comes back when its author names no point
 very_low = "2w"              # built in: very_low 2w, low 4w, medium 12w, high 26w, very_high 52w
 [review.kinds.assumption]    # the same for one kind (need, report, decision, ...), over [review.points]
@@ -362,7 +367,10 @@ low = "1w"
 ```
 
 A due item (`R001 due-for-review`) is a warning; `due-for-review = "deny"` in `[lints]` makes due
-items fail `check`, but never refuses a write (a change makes its citers due by design). An unknown section is an error.
+items fail `check`, but never refuses a write (a change makes its citers due by design). With
+`escalate_after` set, a deferral that came back that long ago or more and is still there is
+`R006 deferral-overdue`, an error; a deferral back by an event whose date the spec does not keep (a
+grade reached, an area built, another deferral gone) never turns. An unknown section is an error.
 
 ```toml
 [govern]

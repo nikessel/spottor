@@ -151,7 +151,7 @@ A chain is bounded when an event in it has a date: a named event's backstop; for
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grounds grow weak in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
@@ -176,7 +176,7 @@ A ground is weak below `[review] weak_below` (medium by default). The wait is a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -191,9 +191,9 @@ A deferral that came back has to be acted on; making its item due keeps it in ev
 
 **Overview.**
 
-A review clears it: it drops each deferral whose point has come, and any deferral of the review itself (a snooze). Deferring the act again replaces the deferral that came back.
+A review clears it: it drops each deferral whose point has come, and any deferral of the review itself (a snooze). Deferring the act again replaces the deferral that came back, and doing the act removes it (REVIEW-R024). With `[review] escalate_after` set, one back for longer is an error (REVIEW-R025).
 
-- **Refers to:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
+- **Refers to:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-R024](../areas/REVIEW.md#review-r024) Doing a deferred act ends its deferral; [REVIEW-R025](../areas/REVIEW.md#review-r025) A deferral back too long is an error
 
 ### <a id="review-r008"></a>REVIEW-R008 A deferred act holds back its warnings
 
@@ -635,6 +635,62 @@ A write through `spottor context`, or `spottor context ID --reviewed`, sets `as_
 ```
 
 - **Refers to:** [REVIEW-D022](../areas/REVIEW.md#review-d022) What brings a context back for another look; [REVIEW-R022](../areas/REVIEW.md#review-r022) A due context
+
+### <a id="review-r024"></a>REVIEW-R024 Doing a deferred act ends its deferral
+
+> WHEN a write does an act whose deferral came back, spottor SHALL remove that deferral.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
+- **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
+- **Terms:** `deferral`, `spottor`
+- **Implemented in:** `src/review/change.rs::clear_acted` (autonomous), `src/write/mod.rs::<Transaction<'a,Opened>>::apply` (autonomous)
+- **Enforced in:** test: `tests/review.rs::deciding_or_refining_clears_the_deferral_of_it_that_came_back` (autonomous), test: `tests/anchor.rs::building_a_requirement_in_full_clears_the_build_deferral_that_came_back` (autonomous)
+
+**Summary.**
+
+A deferral that came back keeps its item due until someone acts on it (REVIEW-D015); doing the act is acting, so it ends the deferral as a review does.
+
+**Overview.**
+
+The acts and the writes that do them: `status`, or an amended decision or question, decides; a write that leaves a requirement built in full builds it, and its area once every requirement in force there is built; a requirement created or linked under a parent refines that parent. Only a deferral that came back goes; one still waiting stays. A review still drops every deferral that came back (REVIEW-R007), and `defer` replaces one.
+
+The pass runs in the write transaction, over what the write touched, so every command gets it.
+
+- **Refers to:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-R007](../areas/REVIEW.md#review-r007) A deferral comes back
+
+### <a id="review-r025"></a>REVIEW-R025 A deferral back too long is an error
+
+> WHERE the configuration sets a wait, spottor SHALL report as an error each deferral that came back at least that wait ago.
+
+- **Status:** active since 2026-11-27
+- **Last seen by a human:** never
+- **Deferred:** build until 2027-01-25: The spec keeps no date for three kinds of event, and no ruling yet says it should.
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
+- **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
+- **Terms:** `deferral`, `spottor`
+- **Implemented in:** `src/review/checks.rs::overdue_deferrals` (autonomous), `src/review/points.rs::<Came>::on` (autonomous), `src/review/points.rs::happened_on` (autonomous), `src/review/config.rs::ReviewSection` (autonomous)
+- **Not built yet:** A deferral back by an event whose date the spec does not keep (a grade reached, an area built, another deferral gone) never turns into an error.
+- **Enforced in:** test: `tests/review.rs::a_deferral_back_longer_than_escalate_after_is_an_error` (autonomous)
+
+**Summary.**
+
+REVIEW-D015 kept escalation as a setting, off by default: a deferral nobody acts on turns from a due warning into an error after a set time.
+
+**Overview.**
+
+`[review] escalate_after = "2w"` sets the wait and turns on `R006 deferral-overdue`, at `deny`: a deferral still there two weeks or more after it came back fails `check`. Left out, nothing turns, since an error would stop an agent working alone until a human acts. The day it came back is the date of its point, the day its named event was fired, or the day an item reached the state it waited on.
+
+A deferral back by an event whose date the spec does not keep (a grade reached, an area built, another deferral gone) never turns.
+
+- **Refers to:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check
 
 ## Decisions
 
@@ -1907,7 +1963,7 @@ Session 2, batch 12, question 2 (2026-11-25) asked it, with three options: any i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `defer`, `deferral`, `due`
@@ -1945,6 +2001,8 @@ It touches REVIEW-R007, how due items weigh on a check (REVIEW-D018), and what e
 F40 (2026-11-25): nothing deferred may be forgotten. F42 (2026-11-25): how strict each check is belongs in one scheme of configuration.
 
 Session 2, batch 12, question 4 (2026-11-25) asked it, with three options: the item is due until someone acts on it or defers it again; the same, and a due item turns from warning to error after a time the configuration sets; or it is reported once and the deferral is gone. The question went unanswered into the agent's draft spec as draft SG-GRND-10.
+
+Built on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then only a review or a new deferral ended a deferral that came back; now doing the act ends it too (REVIEW-R024). The setting the batch kept is `[review] escalate_after`, off by default (REVIEW-R025), built in part: a deferral back by an event whose date the spec does not keep never turns, and that build is deferred to 2027-01-25.
 
 - **Refers to:** [REVIEW-D003](../areas/REVIEW.md#review-d003) How a wait on an event is kept from waiting for good; [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check; [REVIEW-R007](../areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R012](../areas/REVIEW.md#review-r012) Due items in the tally
 

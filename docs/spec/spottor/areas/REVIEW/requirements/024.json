@@ -1,0 +1,123 @@
+{
+  "title": "Doing a deferred act ends its deferral",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "A deferral that came back keeps its item due until someone acts on it (REVIEW-D015); doing the act is acting, so it ends the deferral as a review does.",
+    "overview": "The acts and the writes that do them: `status`, or an amended decision or question, decides; a write that leaves a requirement built in full builds it, and its area once every requirement in force there is built; a requirement created or linked under a parent refines that parent. Only a deferral that came back goes; one still waiting stays. A review still drops every deferral that came back (REVIEW-R007), and `defer` replaces one.\n\nThe pass runs in the write transaction, over what the write touched, so every command gets it.",
+    "refs": [
+      {
+        "item": "REVIEW-D015",
+        "revision": "e6be5ebf66f4"
+      },
+      {
+        "item": "REVIEW-R007",
+        "revision": "f4bb2d2fc57e"
+      }
+    ],
+    "as_of": {
+      "revision": "2c9177d919d5",
+      "code": "59c93cb5f594"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a write does an act whose deferral came back, spottor SHALL remove that deferral.",
+  "parents": [
+    {
+      "parent": "NEED-010",
+      "revision": "bc28f8f24f57"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/review/change.rs::clear_acted",
+      "src/write/mod.rs::<Transaction<'a,Opened>>::apply"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::deciding_or_refining_clears_the_deferral_of_it_that_came_back"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::building_a_requirement_in_full_clears_the_build_deferral_that_came_back"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REVIEW-D015": {
+        "revision": "e6be5ebf66f4"
+      }
+    },
+    "terms": {
+      "deferral": "cc0435d8e814",
+      "spottor": "582a21b00904"
+    }
+  }
+}

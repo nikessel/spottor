@@ -631,6 +631,46 @@ fn an_active_requirement_neither_built_nor_deferred_is_a_warning() {
 }
 
 #[test]
+fn building_a_requirement_in_full_clears_the_build_deferral_that_came_back() {
+    let mut lab = lab_with_content();
+    let mut spec = lab.fx.loaded().spec;
+    let back = || Deferral {
+        act: Act::Build,
+        until: Point::Date(jiff::civil::date(2026, 11, 20)),
+        reason: "The parser comes first.".parse().unwrap(),
+    };
+    spec.requirements
+        .get_mut(&lab.req)
+        .unwrap()
+        .core
+        .deferrals
+        .push(back());
+    let area = lab.req.area().clone();
+    spec.areas
+        .get_mut(&area)
+        .unwrap()
+        .area
+        .deferrals
+        .push(back());
+    lab.fx.spec = spec;
+    lab.fx.save();
+    // Built in part, the build is not done.
+    lab.ok(&[
+        "anchor",
+        &lab.req.to_string(),
+        "--impl",
+        "src/lib.rs",
+        "--unbuilt",
+        "The rest.",
+    ]);
+    assert_eq!(lab.requirement().core.deferrals.len(), 1);
+    lab.ok(&["anchor", &lab.req.to_string(), "--built"]);
+    assert_eq!(lab.requirement().core.deferrals, vec![]);
+    // The area's only requirement is built, so the area's build is done as well.
+    assert_eq!(lab.fx.loaded().spec.areas[&area].area.deferrals, vec![]);
+}
+
+#[test]
 fn content_that_existed_before_the_item_can_be_anchored() {
     let lab = Lab::new();
     lab.write("src/lib.rs", LIB);

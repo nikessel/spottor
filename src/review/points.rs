@@ -50,6 +50,50 @@ impl fmt::Display for Came {
     }
 }
 
+impl Came {
+    /// The date it came, where the spec records one: a date, the day a named event was fired, the
+    /// day an item reached a state or got a verdict. An event the spec keeps no date of (a grade
+    /// reached, an area built, a deferral gone) gives none.
+    pub fn on(&self, spec: &Spec) -> Option<Date> {
+        match self {
+            Came::Date(d) => Some(*d),
+            Came::Happened(e) => happened_on(spec, e),
+            Came::Bound { by, .. } => by.on(spec),
+        }
+    }
+}
+
+/// The day an event that happened happened, where the spec records it.
+fn happened_on(spec: &Spec, e: &Event) -> Option<Date> {
+    use crate::model::kinds::Verdict;
+    match e {
+        Event::Named { name } => spec.file.events.get(name).and_then(|n| n.fired),
+        Event::ReportWritten { report } => spec.reports.get(report).map(|r| r.core.status.since()),
+        Event::Reaches { item, state } => {
+            let i = spec.item(item)?;
+            let status = &i.core().status;
+            let verdict = match i {
+                ItemRef::Assumption(a) => match a.verdict {
+                    Verdict::Confirmed { on } | Verdict::Refuted { on } => Some(on),
+                    Verdict::Open => None,
+                },
+                _ => None,
+            };
+            match state {
+                StateReached::Active | StateReached::Retired | StateReached::Finished => {
+                    Some(status.since())
+                }
+                StateReached::Answered => status.is_retired().then(|| status.since()),
+                StateReached::Confirmed => verdict,
+                StateReached::Refuted => {
+                    verdict.or_else(|| status.is_retired().then(|| status.since()))
+                }
+            }
+        }
+        Event::GradeReaches { .. } | Event::AreaBuilt { .. } | Event::DeferralBack { .. } => None,
+    }
+}
+
 /// An event in words.
 #[derive(Debug, Clone, Copy)]
 pub struct EventText<'a>(pub &'a Event);
@@ -147,7 +191,7 @@ pub fn grade_points(item: ItemRef<'_>) -> Vec<&Point> {
 }
 
 /// Whether each requirement in force in an area is built in full.
-fn area_built(spec: &Spec, area: &AreaCode) -> bool {
+pub fn area_built(spec: &Spec, area: &AreaCode) -> bool {
     let mut active = spec
         .requirements
         .iter()

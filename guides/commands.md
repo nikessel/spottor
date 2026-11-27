@@ -80,6 +80,10 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Defer one act (decide, build, review, refine) to a point, with one sentence on why. To say an item
   is not wanted now, move it to `later` instead.
+- Doing the act ends a deferral of it that came back: a move with `status`, or an edit of a decision
+  or question, decides; anchoring a requirement as built in full builds it, and its area once every
+  requirement in force there is built; a requirement created or linked under a parent refines that
+  parent.
 
 ## fire
 

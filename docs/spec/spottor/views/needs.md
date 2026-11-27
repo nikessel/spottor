@@ -289,7 +289,7 @@ F24, raised by nikessel on 2026-11-23 while correcting the README's story: the t
 - **Last seen by a human:** 2026-11-24
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded
+- **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded; [REVIEW-R024](areas/REVIEW.md#review-r024) Doing a deferred act ends its deferral; [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error
 
 **Summary.**
 

@@ -1,4 +1,5 @@
-//! The review checks: due items, chains without a backstop, weak grounds, deferral reasons.
+//! The review checks: due items, chains without a backstop, weak grounds, deferral reasons, and
+//! deferrals back for longer than `[review] escalate_after`.
 
 use std::path::PathBuf;
 
@@ -17,6 +18,7 @@ pub fn register(r: &mut Registry) {
     r.register("chains-end-in-backstops", chains_end_in_backstops);
     r.register("weak-grounds", weak_grounds);
     r.register("deferral-reasons", deferral_reasons);
+    r.register("overdue-deferrals", overdue_deferrals);
     r.register("context-due", super::context::context_due);
 }
 
@@ -207,6 +209,68 @@ fn deferral_reasons(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 area_path(ctx, code),
                 d,
             ));
+        }
+    }
+    out
+}
+
+/// Each deferral that came back at least `[review] escalate_after` ago and is still there: no one
+/// acted on it, reviewed its item or deferred it again. Off when the setting is left out; a
+/// deferral back by an event of no known date never turns.
+fn overdue_deferrals(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+    let Some(wait) = ctx.config.review.escalate_after else {
+        return Vec::new();
+    };
+    let clock = Clock::new(spec, ctx.today);
+    let overdue = |d: &Deferral| -> Option<jiff::civil::Date> {
+        let on = clock.came(&d.until)?.on(spec)?;
+        // A wait past the last date spottor can hold never ends.
+        let by = super::config::after(on, wait).ok()?;
+        (by <= ctx.today).then_some(on)
+    };
+    let diag = |subject: Subject, path: PathBuf, name: String, d: &Deferral, on| {
+        Diagnostic::new(
+            Code::DeferralOverdue,
+            subject.clone(),
+            format!(
+                "the deferred {} of {subject} came back on {on}, {wait} or more ago (escalate_after)",
+                act_word(d.act)
+            ),
+        )
+        .at(path)
+        .help(format!(
+            "do the {act} (doing it clears the deferral), review it with `spottor review {name} --note TEXT`, or defer it again with `spottor defer {name} --act {act} --until POINT --reason SENTENCE`",
+            act = act_word(d.act)
+        ))
+    };
+    let mut out = Vec::new();
+    for (id, item) in spec.items() {
+        if item.core().status.is_retired() {
+            continue;
+        }
+        for d in &item.core().deferrals {
+            if let Some(on) = overdue(d) {
+                out.push(diag(
+                    Subject::Item(id.clone()),
+                    item_path(ctx, &id),
+                    id.to_string(),
+                    d,
+                    on,
+                ));
+            }
+        }
+    }
+    for (code, e) in &spec.areas {
+        for d in &e.area.deferrals {
+            if let Some(on) = overdue(d) {
+                out.push(diag(
+                    Subject::Area(code.clone()),
+                    area_path(ctx, code),
+                    code.to_string(),
+                    d,
+                    on,
+                ));
+            }
         }
     }
     out

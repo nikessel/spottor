@@ -256,6 +256,8 @@ impl<'a> Transaction<'a, Opened> {
     ) -> Result<Transaction<'a, Changed>, TxError> {
         let mut spec = self.base.loaded.spec.clone();
         let touched = change(&mut spec)?;
+        // Doing an act ends the deferral of it that came back.
+        crate::review::change::clear_acted(&mut spec, &touched, writer.date);
         let mut modes = Vec::new();
         for t in touched {
             // A write or review of an item's text records the revision of each term it uses.

@@ -1,5 +1,5 @@
-//! `[review]` in `spottor.toml`: where grounds turn weak, and the default review point of a grade by
-//! its kind and confidence.
+//! `[review]` in `spottor.toml`: where grounds turn weak, the default review point of a grade by
+//! its kind and confidence, and whether a deferral that came back turns into an error.
 
 use std::collections::BTreeMap;
 
@@ -38,6 +38,7 @@ pub fn after(from: Date, wait: Wait) -> Result<Date, DateOverflow> {
 /// ```toml
 /// [review]
 /// weak_below = "medium"          # grounds graded below this are weak
+/// escalate_after = "2w"          # a deferral back this long is an error (off when left out)
 /// [review.points]                # the wait before a grade comes back, by confidence
 /// low = "4w"
 /// [review.kinds.assumption]      # the same, for one kind
@@ -52,6 +53,8 @@ pub struct ReviewSection {
     pub points: BTreeMap<Confidence, Wait>,
     /// The same, for one kind (over `points`).
     pub kinds: BTreeMap<ItemKind, BTreeMap<Confidence, Wait>>,
+    /// How long a deferral may stay back before it is an error; never when unset.
+    pub escalate_after: Option<Wait>,
 }
 
 impl Default for ReviewSection {
@@ -60,6 +63,7 @@ impl Default for ReviewSection {
             weak_below: Confidence::Medium,
             points: BTreeMap::new(),
             kinds: BTreeMap::new(),
+            escalate_after: None,
         }
     }
 }

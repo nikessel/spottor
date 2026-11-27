@@ -100,6 +100,11 @@ confidence, the sooner. To put off an act (decide, build, review, refine), defer
 and a point; to say an item is not wanted now, move it to `later`. `spottor show ID` says what of
 an item is due today.
 
+A deferral that came back keeps its item due until someone does the act, which ends the deferral,
+reviews the item, or defers the act again. `escalate_after` in `[review]` turns a deferral back for
+longer than that into an error; it is off by default, since an error would stop an agent working
+alone until a human acts.
+
 ## Before building
 
 Code may start on an area before its spec is reviewed: building shows what nobody foresaw. Still,

@@ -7,11 +7,19 @@
   },
   "context": {
     "summary": "A deferral that came back has to be acted on; making its item due keeps it in every `check` until someone does (REVIEW-D015).",
-    "overview": "A review clears it: it drops each deferral whose point has come, and any deferral of the review itself (a snooze). Deferring the act again replaces the deferral that came back.",
+    "overview": "A review clears it: it drops each deferral whose point has come, and any deferral of the review itself (a snooze). Deferring the act again replaces the deferral that came back, and doing the act removes it (REVIEW-R024). With `[review] escalate_after` set, one back for longer is an error (REVIEW-R025).",
     "refs": [
       {
         "item": "REVIEW-D015",
         "revision": "e6be5ebf66f4"
+      },
+      {
+        "item": "REVIEW-R024",
+        "revision": "2c9177d919d5"
+      },
+      {
+        "item": "REVIEW-R025",
+        "revision": "63bf535123a2"
       }
     ],
     "as_of": {
@@ -114,6 +122,45 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
       "act": "context",
       "mode": "autonomous",
       "author": {

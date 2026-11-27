@@ -343,6 +343,60 @@ fn a_deferral_that_came_back_makes_its_item_due_until_acted_on() {
     }
 }
 
+#[test]
+fn a_deferral_back_longer_than_escalate_after_is_an_error() {
+    let (mut fx, ids) = base();
+    let p = named(&mut fx, "second-user", "2027-06-01", Some("2027-02-01"));
+    fx.spec
+        .requirements
+        .get_mut(&ids.req)
+        .unwrap()
+        .core
+        .deferrals = vec![deferral(Act::Build, Point::Date(date("2027-01-25")))];
+    fx.spec.decisions.get_mut(&ids.dec).unwrap().core.deferrals = vec![
+        deferral(Act::Decide, p),
+        // A grade reached has no known date, so it never turns.
+        deferral(
+            Act::Review,
+            Point::Event(Event::GradeReaches {
+                item: ItemId::Assumption(ids.asm.clone()),
+                confidence: spottor::model::grade::Confidence::Low,
+            }),
+        ),
+    ];
+    let overdue = |fx: &Fixture, on: &str| -> Vec<String> {
+        with(&check_on(fx, date(on)), Code::DeferralOverdue)
+            .iter()
+            .map(|d| d.message.clone())
+            .collect()
+    };
+    // Off by default: the item is only due.
+    assert_eq!(overdue(&fx, "2028-01-01"), Vec::<String>::new());
+    fs::write(
+        fx.root().join("spottor.toml"),
+        "[lints]\nlang = \"allow\"\n[review]\nescalate_after = \"2w\"\n",
+    )
+    .unwrap();
+    assert_eq!(overdue(&fx, "2027-02-07"), Vec::<String>::new());
+    let at = overdue(&fx, "2027-02-08");
+    assert_eq!(at.len(), 1, "{at:?}");
+    assert!(
+        at[0].contains("the deferred build of CORE-R001 came back on 2027-01-25, 2w or more ago"),
+        "{at:?}"
+    );
+    let at = overdue(&fx, "2027-02-15");
+    assert_eq!(at.len(), 2, "{at:?}");
+    assert!(
+        at.iter()
+            .any(|m| m.contains("deferred decide of CORE-D001 came back on 2027-02-01")),
+        "{at:?}"
+    );
+    assert_eq!(
+        Code::DeferralOverdue.default_level(),
+        spottor::diag::Level::Deny
+    );
+}
+
 // ---------------------------------------------------------------- events and backstops
 
 #[test]
@@ -957,6 +1011,79 @@ fn deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it() {
     let out = text(&o);
     assert!(out.contains("CORE-R001 is due"), "{out}");
     assert!(out.contains("its deferred review came back"), "{out}");
+}
+
+#[test]
+fn deciding_or_refining_clears_the_deferral_of_it_that_came_back() {
+    let (mut fx, ids) = base();
+    let back = || deferral(Act::Decide, Point::Date(date("2026-12-01")));
+    fx.spec.decisions.get_mut(&ids.dec).unwrap().core.deferrals = vec![back()];
+    fx.spec
+        .requirements
+        .get_mut(&ids.req)
+        .unwrap()
+        .core
+        .deferrals = vec![
+        deferral(Act::Refine, Point::Date(date("2026-12-01"))),
+        // Not back yet: it stays.
+        deferral(Act::Build, Point::Date(date("2027-06-01"))),
+    ];
+    fx.save();
+    let due = |fx: &Fixture| {
+        text(&spottor(
+            &fx.root(),
+            &["check", "--due", "--date", "2026-12-05"],
+        ))
+    };
+    let out = due(&fx);
+    assert!(out.contains("CORE-D001 is due"), "{out}");
+    assert!(out.contains("CORE-R001 is due"), "{out}");
+    let o = spottor(
+        &fx.root(),
+        &["status", "CORE-D001", "active", "--date", "2026-12-05"],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert_eq!(
+        json(&fx, "areas/CORE/decisions/001.json").get("deferrals"),
+        None
+    );
+    let o = spottor(
+        &fx.root(),
+        &[
+            "new",
+            "requirement",
+            "--context",
+            "It is here for the test.",
+            "--area",
+            "CORE",
+            "--title",
+            "R",
+            "--statement",
+            "The tool SHALL do it.",
+            "--parent",
+            "CORE-R001",
+            "--risk",
+            "low",
+            "--lock-in",
+            "cheap",
+            "--enforcer",
+            "test:A type cannot see a file.",
+            "--date",
+            "2026-12-05",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    let r = json(&fx, REQ);
+    let left: Vec<&str> = r["deferrals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| d["act"].as_str().unwrap())
+        .collect();
+    assert_eq!(left, vec!["build"]);
+    let out = due(&fx);
+    assert!(!out.contains("CORE-D001 is due"), "{out}");
+    assert!(!out.contains("its deferred refine came back"), "{out}");
 }
 
 #[test]
