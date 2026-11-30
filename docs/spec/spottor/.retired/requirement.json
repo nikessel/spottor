@@ -1,5 +1,212 @@
 {
   "items": {
+    "AUTO-R010": {
+      "title": "What each mode later cost",
+      "status": {
+        "retired": {
+          "since": "2026-11-30",
+          "cause": {
+            "other": "no report of cost by mode (AUTO-D021)"
+          }
+        }
+      },
+      "context": {
+        "summary": "The cost of each mode is read from how much of what was written at it changed later, so spottor totals that per mode (F45).",
+        "overview": "`spottor stats modes` groups items by the mode of the write that created them and counts how many were amended later, how many were retired (by cause), and the share that changed. Items with no recorded creation are counted apart. An amendment for wording only counts like any other.",
+        "detail": "```text\nmode                    items  amended  retired  changed    code\nautonomous                196        0        3       1%     624\noptions:human_first        96        0        0       0%       0\n```\n\nThe `code` column is AUTO-R023. Every unknown mode counts as one row, `unknown`. Active time per human follows the table.",
+        "refs": [
+          {
+            "item": "AUTO-D013",
+            "revision": "0ce38ac68a5c"
+          },
+          {
+            "item": "AUTO-R023",
+            "revision": "3badc73a8e9b"
+          },
+          {
+            "item": "NEED-003",
+            "revision": "237da1a90ae1"
+          }
+        ],
+        "as_of": {
+          "revision": "e4f0571014e6",
+          "code": "b2455b426325"
+        }
+      },
+      "review": {
+        "rephrases": [
+          {
+            "from": "8a6364cb66c9",
+            "to": "e4f0571014e6"
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "linked",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "statement": "spottor SHALL total the items of each mode with the share that changed later.",
+      "parents": [
+        {
+          "parent": "NEED-003",
+          "revision": "237da1a90ae1"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "cheap",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "@runtime-files"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/auto/stats.rs::costs"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "tests/auto.rs::the_cost_report_totals_items_per_mode_with_the_share_changed"
+          },
+          {
+            "class": "test",
+            "selector": "tests/auto_cli.rs::the_reports_list_on_behalf_decisions_modes_and_active_time"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "AUTO-D013": {
+            "revision": "0ce38ac68a5c"
+          }
+        },
+        "terms": {
+          "mode": "fbf90a8b4ad7",
+          "spottor": "582a21b00904"
+        }
+      }
+    },
     "AUTO-R011": {
       "title": "The code mode",
       "status": {
@@ -139,6 +346,212 @@
           }
         },
         "terms": {
+          "code": "f61ccb9bc58e",
+          "mode": "fbf90a8b4ad7",
+          "spottor": "582a21b00904"
+        }
+      }
+    },
+    "AUTO-R023": {
+      "title": "Code in the totals of modes",
+      "status": {
+        "retired": {
+          "since": "2026-11-30",
+          "cause": {
+            "other": "no report of cost by mode (AUTO-D021)"
+          }
+        }
+      },
+      "context": {
+        "summary": "Code is compared by mode as items are, so the totals of modes count the anchored code of each mode too.",
+        "overview": "The `code` column of `spottor stats modes` counts the records of `code.json` by mode, each piece of code once. It counts every record, those named only by retired requirements included. It counts pieces of code, not lines, and nothing yet measures how much of each later changed.",
+        "refs": [
+          {
+            "item": "AUTO-D015",
+            "revision": "ca35190abd39"
+          },
+          {
+            "item": "AUTO-R010",
+            "revision": "e4f0571014e6"
+          }
+        ],
+        "as_of": {
+          "revision": "3badc73a8e9b",
+          "code": "7a987bfd3a42"
+        }
+      },
+      "review": {
+        "rephrases": [
+          {
+            "from": "8cf226dcaf72",
+            "to": "3badc73a8e9b"
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": {
+            "options": "human_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "statement": "spottor SHALL count the anchored code of each mode in the totals of modes.",
+      "parents": [
+        {
+          "parent": "NEED-003",
+          "revision": "237da1a90ae1"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "cheap",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "@runtime-files"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/auto/stats.rs::costs"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "tests/auto.rs::the_totals_of_modes_count_the_code_of_each_mode"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "AUTO-D015": {
+            "revision": "ca35190abd39"
+          }
+        },
+        "terms": {
+          "anchor": "b7ac93b5cfea",
           "code": "f61ccb9bc58e",
           "mode": "fbf90a8b4ad7",
           "spottor": "582a21b00904"

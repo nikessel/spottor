@@ -301,6 +301,19 @@ fn arrange(wanted: Code) -> Lab {
                 }]
             });
         }
+        Code::UnknownModeUnderCeiling => {
+            lab.fx.spec.file.autonomy.ceiling = Rung::Recommend;
+            with_req(lab, |r| {
+                r.core.writes = vec![WriteRecord {
+                    date: today(),
+                    act: WriteAct::Created,
+                    mode: Mode::Unknown("not recorded".into()),
+                    author: Author::Person {
+                        name: "tester".into(),
+                    },
+                }]
+            });
+        }
         Code::OverlappingPeriods => {
             let mut log = ActivityLog::default();
             log.replace(period("2026-11-25T10:00:00Z", "2026-11-25T11:00:00Z"));

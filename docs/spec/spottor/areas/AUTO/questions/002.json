@@ -80,6 +80,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "question": "Should a write to the vocabulary record a mode and an author, and be held to a ceiling?",
@@ -98,7 +111,7 @@
     },
     "in-file": {
       "summary": "A history inside the vocabulary file: each word carries its own write records, a removed word keeps a record of its removal, and the strictest ceiling of the reading specs holds.",
-      "gain": "The record stays with the word, whichever spec reads it; cost reports can count the words the agent added.",
+      "gain": "The record stays with the word, whichever spec reads it; a study of cost can count the words the agent added.",
       "cost": "A format change to the vocabulary; the file grows, with a record of mode unknown on each existing word; removals need tombstones; a ceiling across specs to define and test.",
       "shapes": [
         {
@@ -111,7 +124,7 @@
     "none": {
       "summary": "No record in the spec: git's history of `words.json` is the record, and AUTO-R001 is reworded to cover writes to a spec.",
       "gain": "Nothing to build and no ceiling across specs; the vocabulary stays the plain shared list its definition describes.",
-      "cost": "An agent under a low ceiling can widen what statements may say, with no mode on record; cost reports cannot count vocabulary changes by mode; F47 gets an exception.",
+      "cost": "An agent under a low ceiling can widen what statements may say, with no mode on record; a study of cost cannot count vocabulary changes by mode; F47 gets an exception.",
       "shapes": [
         {
           "level": "summary",

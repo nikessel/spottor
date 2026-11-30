@@ -419,7 +419,7 @@ Each of the eleven kinds has its own subcommand of `new`, with its own flags. Th
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-028](../needs.md#need-028) Existing content can be specified
@@ -434,9 +434,9 @@ A spec can be written for content that already exists, by anchoring new items to
 
 **Overview.**
 
-`anchor` takes any selector whose content exists, whatever its age. For code with no record yet, `--code-mode` gives the mode it was written at; unset, the record takes the mode of the write, else the setup's default, which may claim a mode nobody wrote the code at. Code of unknown origin (`unknown:WHY`) is refused under any ceiling below `autonomous` (AUTO-Q001).
+`anchor` takes any selector whose content exists, whatever its age. For code with no record yet, `--code-mode` gives the mode it was written at; unset, the record takes the mode of the write, else the setup's default, which may claim a mode nobody wrote the code at. Code of unknown origin (`unknown:WHY`) is reported under any ceiling below `autonomous`, and refused where the lint levels make that an error (AUTO-D022).
 
-- **Refers to:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling
+- **Refers to:** [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling
 
 ### <a id="cli-r019"></a>CLI-R019 A typed path from where spottor runs
 
@@ -473,7 +473,7 @@ nikessel asked on 2026-11-26 that paths be handled as Cargo does, wherever spott
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -1347,7 +1347,7 @@ Draft SG-CLI-08 (2026-11-25), in the later group of EV-006. The same day, nikess
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `spec`
@@ -1360,7 +1360,7 @@ Whether the first release has a flow of its own for writing a spec for code that
 
 toulmin 0.6.0 had an **adoption** flow: it inferred items from existing code and marked them inferred, with commands to confirm them, reject them, and list those still waiting.
 
-Without such a flow, an author writes each item like any other, by hand or through an agent, anchors it to code that already exists (CLI-R018), and the **mode** of the write (how much the agent decided) says how it came about. How that code was written is then not known unless someone says (AUTO-Q001).
+Without such a flow, an author writes each item like any other, by hand or through an agent, anchors it to code that already exists (CLI-R018), and the **mode** of the write (how much the agent decided) says how it came about. How that code was written is then not known unless someone says (AUTO-D022).
 
 It touches NEED-028, the number of commands (CLI-D003), and the mode records of code.
 
@@ -1378,7 +1378,7 @@ It touches NEED-028, the number of commands (CLI-D003), and the mode records of 
 
 Draft SG-CLI-09 (2026-11-25), in the later group of EV-006, which keeps NEED-028 as a need and names what would bring the flow back: a user with an existing code base, or the review of the first release.
 
-- **Refers to:** [NEED-028](../needs.md#need-028) Existing content can be specified; [CLI-D003](../areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut; [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [NEED-028](../needs.md#need-028) Existing content can be specified; [CLI-D003](../areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "put off, with what brings it back."
 
 **Question.** Does the first release have a flow of its own for specifying code that already exists?

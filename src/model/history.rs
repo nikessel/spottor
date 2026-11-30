@@ -85,13 +85,11 @@ impl Mode {
         }
     }
 
-    /// Whether the mode is above a ceiling. An unknown mode is above every ceiling below
-    /// autonomous: a write whose mode is not known is not shown to stay within a lower one.
+    /// Whether the mode is above a ceiling. An unknown mode is above none: where it stands under a
+    /// ceiling below autonomous is `A004 unknown-mode-under-ceiling`, a warning that the levels can
+    /// make an error, and a write that adds an error is refused.
     pub fn is_above(&self, ceiling: Rung) -> bool {
-        match self.rung() {
-            Some(r) => r > ceiling,
-            None => ceiling < Rung::Autonomous,
-        }
+        self.rung().is_some_and(|r| r > ceiling)
     }
 }
 

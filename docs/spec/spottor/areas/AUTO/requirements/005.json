@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A write above its ceiling is refused, so the limit the human set on how far the agent goes holds (F6), rather than being only reported.",
-    "overview": "A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` counts as above every ceiling below `autonomous`; where it should sit is an open question of the review pass (RV-RULE-01).",
+    "overview": "A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` is above no ceiling; under one below `autonomous` it is reported instead (AUTO-D022, AUTO-R027).",
     "detail": "Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spottor new requirement --area STORE --mode autonomous ...`. spottor refuses it, names the ceiling, points to `--mode`, and writes nothing.\n\nThis spec's setup has a ceiling of `autonomous` and no risk binding, so no write in it has been refused for this reason.",
     "refs": [
       {
@@ -25,11 +25,19 @@
       {
         "item": "NEED-002",
         "revision": "3275464c70a9"
+      },
+      {
+        "item": "AUTO-D022",
+        "revision": "b202422ba88f"
+      },
+      {
+        "item": "AUTO-R027",
+        "revision": "ab81f50f2efb"
       }
     ],
     "as_of": {
       "revision": "b520a1f3108e",
-      "code": "a5da9999333b"
+      "code": "33d437cb6cd2"
     }
   },
   "review": {
@@ -183,6 +191,86 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "linked",
+      "mode": {
+        "recommend": "agent_first"
+      },
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.",
@@ -214,10 +302,6 @@
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous"
-      },
-      {
-        "class": "test",
         "selector": "tests/transaction.rs::a_write_above_its_ceiling_is_refused"
       }
     ]
@@ -229,6 +313,9 @@
       },
       "AUTO-D010": {
         "revision": "f21fbc45eb29"
+      },
+      "AUTO-D022": {
+        "revision": "b202422ba88f"
       }
     },
     "terms": {

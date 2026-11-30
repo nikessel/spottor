@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Whether the first release has a flow of its own for writing a spec for code that already exists: items inferred from the code, then confirmed or rejected by a person. NEED-028 asks that an author can specify existing content; this decides how much tooling that gets, and when.",
-    "overview": "toulmin 0.6.0 had an **adoption** flow: it inferred items from existing code and marked them inferred, with commands to confirm them, reject them, and list those still waiting.\n\nWithout such a flow, an author writes each item like any other, by hand or through an agent, anchors it to code that already exists (CLI-R018), and the **mode** of the write (how much the agent decided) says how it came about. How that code was written is then not known unless someone says (AUTO-Q001).\n\nIt touches NEED-028, the number of commands (CLI-D003), and the mode records of code.",
+    "overview": "toulmin 0.6.0 had an **adoption** flow: it inferred items from existing code and marked them inferred, with commands to confirm them, reject them, and list those still waiting.\n\nWithout such a flow, an author writes each item like any other, by hand or through an agent, anchors it to code that already exists (CLI-R018), and the **mode** of the write (how much the agent decided) says how it came about. How that code was written is then not known unless someone says (AUTO-D022).\n\nIt touches NEED-028, the number of commands (CLI-D003), and the mode records of code.",
     "detail": "**Scenario.** A team brings a crate of 50,000 lines with no spec. With a flow, an agent proposes a hundred inferred requirements, and a person confirms or rejects each. Without one, the agent writes them as ordinary items at the mode it works at, and the person reviews them like any others.\n\n**Trade-offs.**\n- A flow marks inferred items apart, so nobody takes a guess for a decision; the mode of each write records part of the same.\n- A flow costs about four commands and a status, and is best designed against a real code base.\n\n**Effort to add later.** A status and a few commands, on top of anchors that already take existing content.",
     "record": "Draft SG-CLI-09 (2026-11-25), in the later group of EV-006, which keeps NEED-028 as a need and names what would bring the flow back: a user with an existing code base, or the review of the first release.",
     "refs": [
@@ -20,8 +20,8 @@
         "revision": "60dfddd01dd5"
       },
       {
-        "item": "AUTO-Q001",
-        "revision": "d4b1cb180656"
+        "item": "AUTO-D022",
+        "revision": "b202422ba88f"
       },
       {
         "item": "EV-006",
@@ -110,6 +110,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

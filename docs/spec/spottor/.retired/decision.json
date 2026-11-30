@@ -747,6 +747,241 @@
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
       }
     },
+    "AUTO-D013": {
+      "title": "Whether spottor compares modes by their later cost",
+      "status": {
+        "retired": {
+          "since": "2026-11-30",
+          "cause": {
+            "superseded_by": "AUTO-D021"
+          }
+        }
+      },
+      "context": {
+        "summary": "Whether spottor itself reports what each **mode** later cost: how much of what was written at each rung needed rework or removal afterwards. It is what F45 asked a mode on every write to make possible.",
+        "overview": "F45 wants an honest record so that, over time, modes can be compared by their cost: how much of what was written at a higher rung had to be revised or deleted, against what was written with more oversight. This project is the first test: close oversight in its first sessions, autonomous work after.\n\nThe record exists either way: every write holds its mode and author (AUTO-D017, AUTO-D018), and the activity log holds the human's time (AUTO-D001). The question is whether spottor turns it into a report, or leaves that to a script.\n\nIt touches the write records, the causes recorded when an item is retired, the code's mode (AUTO-D015) and active time (AUTO-R017).",
+        "detail": "**What could be totalled, per rung.**\n- items created, how many were later amended or retired, and by which cause;\n- code written, and how much of it later changed (this needs a mode per piece of code);\n- the human's active time in the periods in which items were written.\n\n**Hard cases.**\n- The mode is usually chosen by how hard the item is, so a plain comparison is confounded (EV-005). Totals give numbers, not causes.\n- An item amended for its wording only is not a defect.\n- Active time belongs to a human; tying it to a rung needs the periods matched to the writes.\n\n**Comparable measures.** GitClear counts lines changed within two weeks of being written; one study found relative churn predicted defects better than absolute churn. EV-005 marks both as unverified.",
+        "record": "F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that the rest of the spec would be written autonomously and reviewed after. F46, the same day, asked for time to be measured, which such a comparison could use. Draft SG-AUTO-06 (2026-11-25) put the question; session 8 had planned it for a later batch.",
+        "refs": [
+          {
+            "item": "NEED-003",
+            "revision": "237da1a90ae1"
+          },
+          {
+            "item": "EV-005",
+            "revision": "6b94bc838eec",
+            "quote": "the mode is usually chosen by how hard the item is, so the comparison is confounded"
+          },
+          {
+            "item": "AUTO-R010",
+            "revision": "e4f0571014e6"
+          },
+          {
+            "item": "AUTO-R017",
+            "revision": "b29327bf6662"
+          }
+        ],
+        "as_of": {
+          "revision": "0ce38ac68a5c"
+        }
+      },
+      "allow": {
+        "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "status",
+          "mode": {
+            "recommend": "agent_first"
+          },
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "kept"
+            }
+          }
+        }
+      ],
+      "question": "Should spottor itself compare the modes by what they cost later?",
+      "options": {
+        "export": {
+          "summary": "An export of the write records and the log as one table, for analysis in another tool.",
+          "gain": "Any question can be asked with the tools made for it, and the export follows the format so scripts need not.",
+          "cost": "Every comparison still needs work outside spottor, so few are run; the numbers live away from the spec they describe.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor stats export > writes.csv   # date, item, act, mode, author"
+            }
+          ]
+        },
+        "fuller": {
+          "summary": "The report by rung, with the share of each rung's code that changed later, read from git, and the active time split by rung.",
+          "gain": "It answers more of F45 at once: churn of code beside churn of items, and time beside both.",
+          "cost": "Churn walks git history, which is slow; splitting time by rung needs a rule that is a guess; more numbers that invite trust."
+        },
+        "none": {
+          "summary": "No report: the write records and the log are there, and comparisons are made by script or by hand when needed.",
+          "gain": "Nothing to build or maintain; each question gets the analysis it needs, with its own caveats, rather than one fixed table.",
+          "cost": "Each comparison needs a script that reads the format, so few are run, and two scripts can count the same thing differently."
+        },
+        "report": {
+          "summary": "A report by rung: items written, how many were later amended or retired, the code of each mode, and the active time.",
+          "gain": "Anyone can ask with one command, the totals follow the same rules every time, and the numbers sit beside the spec they describe.",
+          "cost": "It fixes one meaning of cost (amended, retired) that may be the wrong one; its numbers invite more trust than a confounded comparison deserves; it has to keep up with the format.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor stats modes   ->   mode  items  amended  retired  changed  code"
+            }
+          ]
+        }
+      },
+      "ruling": "A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human.",
+      "chosen": {
+        "key": "report",
+        "because": "Only a record of each write lets the modes be compared by what they cost, and a report makes that comparison one command."
+      },
+      "rejected": {
+        "export": "Each comparison would still need a script of its own.",
+        "fuller": "Change to code needs a read of the history, and time per rung a guess, and both can follow when a study asks for them.",
+        "none": "The comparison would need a script for each question."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "amend": "994cfd8220c8",
+          "rung": "173051792c4a"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "medium",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
     "AUTO-D014": {
       "title": "How the agent disagrees, and how check-ins are kept",
       "status": {

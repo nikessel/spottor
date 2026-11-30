@@ -37,7 +37,7 @@ impl Limits {
         }
     }
 
-    /// Whether a mode is above the ceiling (an unknown mode is, unless the ceiling is autonomous).
+    /// Whether a mode is above the ceiling (an unknown mode never is; see [`Mode::is_above`]).
     pub fn is_above(&self, mode: &Mode) -> bool {
         mode.is_above(self.resolved.ceiling)
     }

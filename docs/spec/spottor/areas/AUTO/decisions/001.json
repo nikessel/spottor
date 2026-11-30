@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "How spottor learns when the human is working, so that time is measured rather than estimated (NEED-031). Active time feeds the comparison of modes by their later cost, and any check that a write claiming a human took part really had one.",
-    "overview": "An **activity log** (a file of the spec) records **periods**: spans of time in which a human was active. Something has to open and close them.\n\nMost of the human's work leaves no trace. Reading an answer, thinking it over and dictating a reply all happen before any message is sent, and the human often works in several sessions at once. The research on time (EV-005) found that nothing in reach records what the human is looking at.\n\nIt touches:\n- the totals of active time (AUTO-R017) and the cost report (AUTO-D013);\n- whether a write that needs a human waits for an active one (AUTO-D004);\n- what ends a period nobody ends (AUTO-D002).",
+    "overview": "An **activity log** (a file of the spec) records **periods**: spans of time in which a human was active. Something has to open and close them.\n\nMost of the human's work leaves no trace. Reading an answer, thinking it over and dictating a reply all happen before any message is sent, and the human often works in several sessions at once. The research on time (EV-005) found that nothing in reach records what the human is looking at.\n\nIt touches:\n- the totals of active time (AUTO-R017) and any report of cost by mode (AUTO-D021);\n- whether a write that needs a human waits for an active one (AUTO-D004);\n- what ends a period nobody ends (AUTO-D002).",
     "detail": "**The data at hand** (EV-005, three days of this project):\n- Gaps between the end of an agent turn and the next prompt had a median of 11.7 minutes, spread from 10 to 56 minutes with no break between thinking and being away.\n- Depending on the threshold that joins gaps, the same days came out at about 1 to 11 hours.\n- In 11 of 51 gaps the human was writing to another container.\n\n**Comparable tools.**\n- WakaTime joins editor events with a 15-minute timeout; reading without moving the cursor may send nothing.\n- ActivityWatch and RescueTime watch the keyboard, mouse or focused window, and mark the user away after a few minutes.\n- Toggl is a timer the user starts and stops.\n- git-hours infers sessions from the gaps between commits.\n\n**Hard cases.**\n- The human reads a long brief for twenty minutes, then dictates for ten. Only the prompt shows in a transcript.\n- The human forgets. A hand-kept record loses time or invents it until the next action.\n- Two sessions in parallel: inferring from each session's gaps can count one hour twice.",
     "record": "nikessel raised F46 on 2026-11-25, after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent, with some measure of focus, since the human runs several sessions at once. The research on time (EV-005) was gathered the same day for session 2. Draft SG-ACTV-01 lists the item. EV-005 marks some of its tool descriptions as unverified, taken from search summaries.",
     "refs": [
@@ -29,8 +29,8 @@
         "revision": "ce3736739cdf"
       },
       {
-        "item": "AUTO-D013",
-        "revision": "0ce38ac68a5c"
+        "item": "AUTO-D021",
+        "revision": "446002e23dbb"
       }
     ],
     "as_of": {
@@ -123,6 +123,19 @@
     {
       "date": "2026-11-26",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

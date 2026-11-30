@@ -8,7 +8,7 @@
   "context": {
     "summary": "Where spottor records the **mode** that a piece of code was written at: how much the agent decided, as a rung from `facts_only` to `autonomous`. The record feeds the later comparison of each rung against the rework it caused (NEED-003), so it has to give each piece of code one honest answer, including code that several requirements anchor.",
     "overview": "A **mode** records how much the agent decided in a piece of work: `facts_only`, `options`, `recommend` or `autonomous`, or `unknown` with a reason. Every write to an item records one. This decision is about the *code*: where the mode it was written at is kept.\n\nAn **anchor** ties a requirement to the code that implements or enforces it, by a selector such as `src/cli/commands/check.rs::run` and a hash of that code. Spec ids may not appear in source files (ANCHOR-D007), so the record lives in the spec or in git.\n\nThree cases make it hard:\n- **Shared code:** when the question was put, 56 of the 543 anchored selectors were named by more than one requirement, and `check.rs::run` by seven. Each needs one answer.\n- **Mixed authorship:** the agent writes a function, and nikessel later rewrites part of it by hand.\n- **Linking existing code:** anchoring code that already exists to a further requirement says nothing about how that code was written.",
-    "detail": "**What the record is for.** F45 asks whether letting the agent decide more paid off. In outline, the comparison reads:\n\n```text\nfor each piece of anchored code:\n    mode  = the mode it was written at\n    churn = lines changed since it was first built   (from git)\nreport churn per mode, against lines built per mode\n```\n\nIt is only as fine as the record. A mode held more than once for the same code can count it under two rungs; a mode per line can tell nikessel's edit from the agent's.\n\n**What git says.** A commit's author is whoever ran git. Claude Code adds a `Co-Authored-By` trailer, which says an agent took part, not at which rung. Git alone cannot answer the question.\n\n**Comparable tools.** toulmin 0.6.0 held one `code_mode` on each requirement, set when it was built. git-ai, an outside tool, has the agent's harness write line ranges into git notes, saying which lines an agent wrote.\n\n**What else it touches.**\n- AUTO-R011 required that the code mode be recorded.\n- The ceiling: a write whose mode is above the strictest ceiling that reaches it is refused (AUTO-R005, AUTO-R006). Shared code is reached by the ceilings of every requirement that anchors it.\n- `stats modes` totals items by mode (AUTO-R010); code needs the same totals, wherever its mode is held.\n- `check --fix` rewrites a selector when its code moves, so whatever holds the mode has to move with it.",
+    "detail": "**What the record is for.** F45 asks whether letting the agent decide more paid off. In outline, the comparison reads:\n\n```text\nfor each piece of anchored code:\n    mode  = the mode it was written at\n    churn = lines changed since it was first built   (from git)\nreport churn per mode, against lines built per mode\n```\n\nIt is only as fine as the record. A mode held more than once for the same code can count it under two rungs; a mode per line can tell nikessel's edit from the agent's.\n\n**What git says.** A commit's author is whoever ran git. Claude Code adds a `Co-Authored-By` trailer, which says an agent took part, not at which rung. Git alone cannot answer the question.\n\n**Comparable tools.** toulmin 0.6.0 held one `code_mode` on each requirement, set when it was built. git-ai, an outside tool, has the agent's harness write line ranges into git notes, saying which lines an agent wrote.\n\n**What else it touches.**\n- AUTO-R011 required that the code mode be recorded.\n- The ceiling: a write whose mode is above the strictest ceiling that reaches it is refused (AUTO-R005, AUTO-R006). Shared code is reached by the ceilings of every requirement that anchors it.\n- A study of cost totals items by mode (F45); code needs the same totals, wherever its mode is held.\n- `check --fix` rewrites a selector when its code moves, so whatever holds the mode has to move with it.",
     "record": "Session 8, batch 1, question 4 (2026-11-25, draft SG-AUTO-02) asked how code carries its mode, with three options: per requirement, per anchor, or per commit. It was decided as AUTO-D009, which was on the list of the least sure decisions.\n\nOn 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec too thin to review: a one-line context and one rejected option. That led to the design of context itself. The question was put again, as this decision, with the shared-code case spelled out and two further options for holding the mode once per piece of code (`link` and `code`). This decision supersedes AUTO-D009.",
     "refs": [
       {
@@ -134,6 +134,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
       "act": "context",
       "mode": "autonomous",
       "author": {

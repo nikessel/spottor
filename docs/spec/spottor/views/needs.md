@@ -85,7 +85,7 @@ Session 1, question 1 (2026-11-23), nikessel on who the tool is for: "developers
 - **Last seen by a human:** 2026-11-24
 - **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context
+- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R027](areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling
 
 **Summary.**
 
@@ -109,9 +109,9 @@ F1, raised by nikessel at the start of session 1 (2026-11-23): the agent began t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost; [AUTO-R011](areas/AUTO.md#auto-r011) The code mode (retired); [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes; [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost (retired); [AUTO-R011](areas/AUTO.md#auto-r011) The code mode (retired); [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes (retired); [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act
 
 **Summary.**
 
@@ -119,13 +119,13 @@ nikessel wants to know later what the agent decided, in the spec and the code, a
 
 **Overview.**
 
-A **rung** is one step of the ladder of modes, from `facts_only` to `autonomous`, saying how much the agent decided. This need is why every write records a mode, and why each piece of anchored code records one too (AUTO-D015). F45 builds on it the comparison of rungs by how much of what each wrote changed later (AUTO-R010).
+A **rung** is one step of the ladder of modes, from `facts_only` to `autonomous`, saying how much the agent decided. This need is why every write records a mode, and why each piece of anchored code records one too (AUTO-D015). F45 builds on it the comparison of rungs by how much of what each wrote changed later, a study made outside spottor (AUTO-D021).
 
 **Record.**
 
 It came from session 1 (2026-11-23), as N3 of the needs draft, from toulmin 0.6.0's need 026 and F6. F45 (2026-11-25) made the purpose explicit: this project is the first test, with close human oversight in its first sessions and autonomous work after.
 
-- **Refers to:** [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost
+- **Refers to:** [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded; [AUTO-D021](areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 
 ### <a id="need-004"></a>NEED-004 Care matches what is at stake
 
@@ -805,7 +805,7 @@ Session 1, batch 10, question 1 (2026-11-24): toulmin 0.6.0 would not render whi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R012](areas/AUTO.md#auto-r012) A toggle starts a period; [AUTO-R013](areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R014](areas/AUTO.md#auto-r014) Overlapping periods; [AUTO-R015](areas/AUTO.md#auto-r015) Writes need the human; [AUTO-R016](areas/AUTO.md#auto-r016) The current spec; [AUTO-R017](areas/AUTO.md#auto-r017) Active time
 
@@ -817,13 +817,13 @@ The author needs to know how long work on a spec takes, from a record rather tha
 
 A **period** is a time in which a human was active, from a toggle on to a toggle off or a timeout; the **activity log** holds the periods. Working days measure badly, since the human runs several sessions at once. The research found that nothing in reach records reading or thinking (EV-005).
 
-What rests on it: the toggle (AUTO-D001), the timeout (AUTO-D002), active time per spec (AUTO-R017), and the cost of each rung later on (AUTO-R010).
+What rests on it: the toggle (AUTO-D001), the timeout (AUTO-D002), active time per spec (AUTO-R017), and any study of the cost of each rung, made outside spottor (AUTO-D021).
 
 **Record.**
 
 F46, raised by nikessel on 2026-11-25 after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent. nikessel's examples: how long a need takes to settle, how long a requirement takes to build, and whether one should be split. The research (EV-005) was gathered the same day, and the ruling on the toggle followed.
 
-- **Refers to:** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-D001](areas/AUTO.md#auto-d001) How spottor learns when the human is active; [AUTO-D002](areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-R017](areas/AUTO.md#auto-r017) Active time; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost
+- **Refers to:** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-D001](areas/AUTO.md#auto-d001) How spottor learns when the human is active; [AUTO-D002](areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-R017](areas/AUTO.md#auto-r017) Active time; [AUTO-D021](areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 - **Quotes** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn: "Nothing records keyboard or mouse input, which window has focus, or whether a prompt was dictated."
 
 ### <a id="need-032"></a>NEED-032 The documented defaults are the tool's defaults
@@ -1099,7 +1099,7 @@ It covers ISO/IEC/IEEE 29148, the INCOSE guides, NASA's handbook, forum practice
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** medium, review 2027-01-25
 - **Content reviewed at:** `993d5d36d847`
 
@@ -1111,9 +1111,9 @@ How developer time, focus and churn can be measured, and what this project's own
 
 It covers tools that measure time (WakaTime, ActivityWatch, RescueTime, Toggl, git-hours), forecasts from statistics, a worked example over three days of this project's transcripts and commits, ways to attribute time to items, and eight design options, unranked. Items marked unverified come from search summaries.
 
-NEED-031 and the decisions on activity draw on it (AUTO-D001, AUTO-D002, AUTO-D013), though no item links to it.
+NEED-031 and the decisions on activity draw on it (AUTO-D001, AUTO-D002, AUTO-D021), though no item links to it.
 
-- **Refers to:** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn; [NEED-031](needs.md#need-031) Time is measured, not estimated; [AUTO-D001](areas/AUTO.md#auto-d001) How spottor learns when the human is active; [AUTO-D002](areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost
+- **Refers to:** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn; [NEED-031](needs.md#need-031) Time is measured, not estimated; [AUTO-D001](areas/AUTO.md#auto-d001) How spottor learns when the human is active; [AUTO-D002](areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-D021](areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 - **Quotes** [EV-005](needs.md#ev-005) Research: measuring time, focus and churn: "Depending on the rule, the same days come out between about 1 and 11 hours."
 
 ### <a id="ev-006"></a>EV-006 The suggested spec of 2026-11-25, with its rulings

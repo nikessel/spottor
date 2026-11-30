@@ -11,14 +11,13 @@ use spottor::auto::activity::{self, active_time};
 use spottor::auto::ceiling::{CeilingSource, limits};
 use spottor::auto::code_mode::{Recorded, hold_to_ceilings, record_code};
 use spottor::auto::config::Timeout;
-use spottor::auto::stats::{costs, on_behalf};
+use spottor::auto::stats::on_behalf;
 use spottor::diag::{Code, Registry};
 use spottor::model::activity::{ActivityLog, EndCause, Period, PeriodState};
 use spottor::model::grade::Grade;
 use spottor::model::history::{Author, Mode, Order, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
 use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
-use spottor::model::lifecycle::{Lifecycle, RetireCause};
 use spottor::model::link::ParentId;
 use spottor::model::setup::Overrides;
 use spottor::model::{ItemKind, Spec};
@@ -263,37 +262,6 @@ fn decisions_taken_for_a_human_are_listed_least_sure_first() {
 }
 
 #[test]
-fn the_cost_report_totals_items_per_mode_with_the_share_changed() {
-    let mut f = fixture();
-    let g = f.group(902);
-    f.need(902, &[g]);
-    let auto = |act| write(Mode::Autonomous, act);
-    let options = |act| write(Mode::Options(Order::HumanFirst), act);
-    let spec: &mut Spec = &mut f.spec;
-    let r = req();
-    spec.requirements.get_mut(&r).unwrap().core.writes =
-        vec![auto(WriteAct::Created), options(WriteAct::Amended)];
-    let d = AreaId::new(code("CORE"), n(1));
-    spec.decisions.get_mut(&d).unwrap().core.writes = vec![auto(WriteAct::Created)];
-    let need: spottor::model::id::NeedId = "NEED-902".parse().unwrap();
-    let need = spec.needs.get_mut(&need).unwrap();
-    need.core.writes = vec![options(WriteAct::Created), options(WriteAct::Status)];
-    need.core.status = Lifecycle::Retired {
-        since: today(),
-        cause: RetireCause::Deleted,
-    };
-    let c = costs(spec);
-    let a = &c.modes["autonomous"];
-    assert_eq!((a.items, a.amended, a.changed), (2, 1, 1));
-    assert_eq!(a.share_changed(), Some(50));
-    let o = &c.modes["options:human_first"];
-    assert_eq!((o.items, o.retired_total(), o.changed), (1, 1, 1));
-    assert_eq!(o.retired["deleted"], 1);
-    // Groups and the first need were made with no recorded write.
-    assert_eq!(c.unrecorded, 3);
-}
-
-#[test]
 fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     let mut f = fixture();
     f.spec.file.risk_binding = BTreeMap::from([(Risk::High, Rung::Recommend)]);
@@ -346,24 +314,32 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
 }
 
 #[test]
-fn the_totals_of_modes_count_the_code_of_each_mode() {
+fn code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement() {
     let mut f = fixture();
-    for (s, mode) in [
-        ("src/a.rs", Mode::Autonomous),
-        ("src/b.rs", Mode::Autonomous),
-        ("tests/a.rs::t", Mode::FactsOnly),
-        ("old.rs", Mode::Unknown("written before spottor".into())),
-    ] {
-        let record = CodeRecord {
-            hash: ContentHash::parse("0123456789ab").unwrap(),
-            mode,
-        };
-        f.spec.code.insert(Selector(s.into()), record);
-    }
-    let c = costs(&f.spec);
-    assert_eq!(c.code["autonomous"], 2);
-    assert_eq!(c.code["facts_only"], 1);
-    assert_eq!(c.code["unknown"], 1);
+    let sel = Selector("src/a.rs".into());
+    let r = f.spec.requirements.get_mut(&req()).unwrap();
+    r.anchors.implementation.push(sel.clone());
+    let record = CodeRecord {
+        hash: ContentHash::parse("0123456789ab").unwrap(),
+        mode: Mode::Unknown("written before spottor".into()),
+    };
+    f.spec.code.insert(sel.clone(), record);
+    f.save();
+    assert!(
+        !codes(&f.check()).contains(&Code::UnknownModeUnderCeiling),
+        "under an autonomous ceiling"
+    );
+    f.spec.file.autonomy.ceiling = Rung::Recommend;
+    f.save();
+    let found = f.check();
+    let unknown: Vec<_> = found
+        .iter()
+        .filter(|d| d.code == Code::UnknownModeUnderCeiling)
+        .collect();
+    assert_eq!(unknown.len(), 1, "{found:?}");
+    assert!(unknown[0].message.contains("CORE-R001 names src/a.rs"));
+    // The write is not refused for it: the check places it.
+    hold_to_ceilings(&f.spec, [&sel]).unwrap();
 }
 
 fn period(start: &str, state: PeriodState) -> Period {

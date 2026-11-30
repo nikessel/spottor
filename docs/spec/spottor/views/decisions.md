@@ -39,14 +39,16 @@
 | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
 | [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded | A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason. | `field` | active | nikessel (medium) |
 | [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes | A spec states its criticality, an area has risk relative to its spec and an item relative to its area, and risk sets ceilings. | `binding` | active | nikessel (low) |
-| [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | active | nikessel (medium) |
+| [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost (retired) | A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human. | `report` | retired | nikessel (medium) |
 | [AUTO-D014](areas/AUTO.md#auto-d014) How the agent disagrees, and how check-ins are kept (retired) | Disagreement is a setting that the guide reads, and each check-in is recorded, with a reminder after a number of writes. | `setting` | retired | nikessel (low) |
 | [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded | The code mode is a property of the anchored code, held once for each piece of code. | `code` | active |  |
 | [AUTO-D016](areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context | The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous. | `own` | active |  |
-| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | Each write records its mode, and the mode of an item or of a part of it is read from its writes. | `each-write` | active | nikessel (medium) |
-| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice. | `acting-for` | active | nikessel (medium) |
+| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | Each write records its mode, and the mode of an item or of a part of it is read from its writes. | `each-write` | active | nikessel (very_high/virtually_certain) |
+| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice. | `acting-for` | active | nikessel (very_high/virtually_certain) |
 | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | The way to disagree is a setting that the guide reads. | `setting` | active | nikessel (low) |
 | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | Each check-in is recorded in the activity log, and spottor gives a note after a set number of writes above recommend since the last one. | `log` | active | nikessel (low) |
+| [AUTO-D021](areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode | spottor makes no report of what each mode cost later; the write records and the activity log stay for a study made outside it. | `none` | active |  |
+| [AUTO-D022](areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling | Under a ceiling below autonomous, a write of unknown mode is a warning, which the lint levels can make an error that refuses it. | `setting` | active |  |
 
 ## [CLI](areas/CLI.md) Command line
 

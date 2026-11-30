@@ -406,6 +406,11 @@ The ceiling of a write is the strictest of the spec's ceiling, its kind's, the a
 kind's, and `risk_binding` of the area's risk and of the item's own risk (requirements). An item
 whose last content write (created or amended) is above the ceiling in force now, with no review
 after it, is `A001 above-ceiling` (a warning: a ceiling lowered later brings it back for review).
+An unknown mode is above no ceiling. An item whose last content write is at an unknown mode, with
+no review at a known mode after it, or a requirement naming code whose record has an unknown
+mode, is `A004 unknown-mode-under-ceiling` where its ceiling is below `autonomous`: a warning by
+default; set it to `"deny"` in `[lints]` and such a write is refused, as any write that adds an
+error is.
 
 spottor's own state lives in the git directory of the working tree: `.git/spottor/lock` (the
 write lock), `.git/spottor/check-output.*` (long output), `.git/spottor/history/` (a spec read

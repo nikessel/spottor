@@ -176,22 +176,43 @@ fn a_write_above_the_ceiling_is_refused_and_nothing_is_written() {
 }
 
 #[test]
-fn a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous() {
+fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse() {
     let d = repo();
     init(d.path(), "spec", "recommend");
-    let o = new_group(d.path(), &["--mode", "unknown:not recorded"]);
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(text(&o).contains("above its ceiling"), "{}", text(&o));
-    assert!(!d.path().join("spec/groups/001.json").exists());
-
-    let d = repo();
-    init(d.path(), "spec", "autonomous");
     ok(new_group(d.path(), &["--mode", "unknown:not recorded"]));
     let g = json(&d.path().join("spec/groups/001.json"));
     assert_eq!(
         g["writes"][0]["mode"],
         serde_json::json!({"unknown": "not recorded"})
     );
+    let o = spottor(d.path(), &["check"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(text(&o).contains("A004"), "{}", text(&o));
+    // Recording the mode it was written at clears it.
+    ok(spottor(
+        d.path(),
+        &["review", "GROUP-001", "--mode", "options:human_first"],
+    ));
+    let o = ok(spottor(d.path(), &["check"]));
+    assert!(!text(&o).contains("A004"), "{}", text(&o));
+
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    fs::write(
+        d.path().join("spottor.toml"),
+        "[lints]\nunknown-mode-under-ceiling = \"deny\"\n",
+    )
+    .unwrap();
+    let o = new_group(d.path(), &["--mode", "unknown:not recorded"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("A004"), "{}", text(&o));
+    assert!(!d.path().join("spec/groups/001.json").exists());
+
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(new_group(d.path(), &["--mode", "unknown:not recorded"]));
+    let o = ok(spottor(d.path(), &["check"]));
+    assert!(!text(&o).contains("A004"), "{}", text(&o));
 }
 
 #[test]
@@ -437,19 +458,9 @@ fn a_reminder_comes_after_the_configured_writes_above_recommend() {
 }
 
 #[test]
-fn the_reports_list_on_behalf_decisions_modes_and_active_time() {
+fn the_reports_list_on_behalf_decisions_and_active_time() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
-    ok(new_group(d.path(), &["--mode", "autonomous"]));
-    ok(new_group(d.path(), &[]));
-    let o = ok(spottor(d.path(), &["stats", "modes"]));
-    let out = String::from_utf8_lossy(&o.stdout);
-    assert!(
-        out.lines()
-            .any(|l| l.starts_with("autonomous") && l.contains(" 1 ")),
-        "{out}"
-    );
-    assert!(out.lines().any(|l| l.starts_with("options:human_first")));
     config(d.path(), "[activity]\ntimeout = \"2h\"\n");
     ok(spottor(
         d.path(),

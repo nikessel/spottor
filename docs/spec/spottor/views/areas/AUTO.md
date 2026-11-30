@@ -154,15 +154,15 @@ With this setup, `spottor new requirement` with no `--mode` records `autonomous`
 > IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
-- **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds
+- **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling
 - **Terms:** `ceiling`, `mode`, `spottor`
 - **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/auto/ceiling.rs::<Limits>::is_above` (autonomous), `src/model/history.rs::<Mode>::is_above` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written` (autonomous), test: `tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous` (autonomous), test: `tests/transaction.rs::a_write_above_its_ceiling_is_refused` (autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written` (autonomous), test: `tests/transaction.rs::a_write_above_its_ceiling_is_refused` (autonomous)
 
 **Summary.**
 
@@ -170,7 +170,7 @@ A write above its ceiling is refused, so the limit the human set on how far the 
 
 **Overview.**
 
-A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` counts as above every ceiling below `autonomous`; where it should sit is an open question of the review pass (RV-RULE-01).
+A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` is above no ceiling; under one below `autonomous` it is reported instead (AUTO-D022, AUTO-R027).
 
 **Detail.**
 
@@ -178,7 +178,7 @@ Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spotto
 
 This spec's setup has a ceiling of `autonomous` and no risk binding, so no write in it has been refused for this reason.
 
-- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-R027](../areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling
 
 ### <a id="auto-r006"></a>AUTO-R006 The strictest ceiling
 
@@ -274,7 +274,7 @@ It leaves out code records: a code mode above a lowered ceiling is refused only 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -300,41 +300,6 @@ AUTO-D012 low for nikessel, area risk low: Risk is nested
 ```
 
 - **Refers to:** [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
-
-### <a id="auto-r010"></a>AUTO-R010 What each mode later cost
-
-> spottor SHALL total the items of each mode with the share that changed later.
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Risk:** low; **lock-in:** cheap
-- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
-- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
-- **Cites:** [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost
-- **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/auto/stats.rs::costs` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::the_cost_report_totals_items_per_mode_with_the_share_changed` (autonomous), test: `tests/auto_cli.rs::the_reports_list_on_behalf_decisions_modes_and_active_time` (autonomous)
-
-**Summary.**
-
-The cost of each mode is read from how much of what was written at it changed later, so spottor totals that per mode (F45).
-
-**Overview.**
-
-`spottor stats modes` groups items by the mode of the write that created them and counts how many were amended later, how many were retired (by cause), and the share that changed. Items with no recorded creation are counted apart. An amendment for wording only counts like any other.
-
-**Detail.**
-
-```text
-mode                    items  amended  retired  changed    code
-autonomous                196        0        3       1%     624
-options:human_first        96        0        0       0%       0
-```
-
-The `code` column is AUTO-R023. Every unknown mode counts as one row, `unknown`. Active time per human follows the table.
-
-- **Refers to:** [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost; [AUTO-R023](../areas/AUTO.md#auto-r023) Code in the totals of modes; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 
 ### <a id="auto-r012"></a>AUTO-R012 A toggle starts a period
 
@@ -479,15 +444,14 @@ The **current spec** is named in `.git/spottor/current-spec`, local to each clon
 > spottor SHALL total the active time of each spec from the activity log.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
-- **Cites:** [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost
 - **Terms:** `activity log`, `spec`, `spottor`
 - **Implemented in:** `src/auto/activity.rs::active_time` (autonomous), `src/cli/commands/stats.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::active_time_is_totalled_per_human` (autonomous), test: `tests/auto_cli.rs::the_reports_list_on_behalf_decisions_modes_and_active_time` (autonomous)
+- **Enforced in:** test: `tests/auto.rs::active_time_is_totalled_per_human` (autonomous), test: `tests/auto_cli.rs::the_reports_list_on_behalf_decisions_and_active_time` (autonomous)
 
 **Summary.**
 
@@ -495,11 +459,11 @@ Time is measured, not estimated (NEED-031), so spottor adds up the periods of th
 
 **Overview.**
 
-`spottor stats active` totals the periods of the spec's own log, per human; an open period counts up to the report, or to its timeout if sooner. `stats modes` prints them too. AUTO-D013 asks for active time beside the totals by mode.
+`spottor stats active` totals the periods of the spec's own log, per human; an open period counts up to the report, or to its timeout if sooner.
 
-The statement says "of each spec", while the code and its test give each human's time within one spec, and nothing ties time to a rung; an open question of the review pass.
+The statement says "of each spec", while the code and its test give each human's time within one spec; an open question of the review pass.
 
-- **Refers to:** [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost; [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to; [NEED-031](../needs.md#need-031) Time is measured, not estimated
+- **Refers to:** [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to; [NEED-031](../needs.md#need-031) Time is measured, not estimated
 
 ### <a id="auto-r018"></a>AUTO-R018 Check-ins are recorded
 
@@ -651,31 +615,6 @@ It is checked at the anchoring write only: a ceiling lowered later is not checke
 
 - **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 
-### <a id="auto-r023"></a>AUTO-R023 Code in the totals of modes
-
-> spottor SHALL count the anchored code of each mode in the totals of modes.
-
-- **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Risk:** low; **lock-in:** cheap
-- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
-- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
-- **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded
-- **Terms:** `anchor`, `code`, `mode`, `spottor`
-- **Implemented in:** `src/auto/stats.rs::costs` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::the_totals_of_modes_count_the_code_of_each_mode` (autonomous)
-
-**Summary.**
-
-Code is compared by mode as items are, so the totals of modes count the anchored code of each mode too.
-
-**Overview.**
-
-The `code` column of `spottor stats modes` counts the records of `code.json` by mode, each piece of code once. It counts every record, those named only by retired requirements included. It counts pieces of code, not lines, and nothing yet measures how much of each later changed.
-
-- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [AUTO-R010](../areas/AUTO.md#auto-r010) What each mode later cost
-
 ### <a id="auto-r024"></a>AUTO-R024 The default mode of context
 
 > spottor SHALL take the default mode of a write of context from the entry for context in the setup.
@@ -741,7 +680,7 @@ The ceiling is the stricter of the spec's and the area's entries for context, `a
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -756,11 +695,36 @@ A write of context changes nothing the item says, so it gets an act of its own, 
 
 **Overview.**
 
-The act `context` sets these writes apart: the cost report does not count them as amendments, and the check-in count leaves them out.
+The act `context` sets these writes apart: a study of cost need not count them as amendments, and the check-in count leaves them out.
 
 Its enforcer is construction: `context` is a value of the act type, so the act can be recorded. That shows it exists, not that the context command uses it; a test of the command does, but it is not anchored here.
 
 - **Refers to:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-R019](../areas/AUTO.md#auto-r019) A reminder to check in; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+
+### <a id="auto-r027"></a>AUTO-R027 A write of unknown mode under a ceiling
+
+> IF an item or a piece of code is written at an unknown mode under a ceiling below autonomous, THEN spottor SHALL report it.
+
+- **Status:** active since 2026-11-30
+- **Last seen by a human:** never
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Cites:** [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling
+- **Terms:** `ceiling`, `code`, `mode`, `spottor`
+- **Implemented in:** `src/auto/checks.rs::unknown_under_ceiling` (autonomous)
+- **Enforced in:** test: `tests/auto.rs::code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement` (autonomous), test: `tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse` (autonomous)
+
+**Summary.**
+
+Under a ceiling below `autonomous`, a write whose mode nobody knows is shown to a human, rather than refused outright or let through unseen (AUTO-D022).
+
+**Overview.**
+
+`check` reports A004 `unknown-mode-under-ceiling`, a warning by default, for a live item whose last content write is at an unknown mode with no review at a known mode after it, and for a live requirement naming code whose record has an unknown mode. Set to "deny" in `[lints]`, it is an error, and a write that adds it is refused (CLI-R001).
+
+- **Refers to:** [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [CLI-R001](../areas/CLI.md#cli-r001) A write that adds an error; [CLI-R003](../areas/CLI.md#cli-r003) Levels from the configuration
 
 ## Decisions
 
@@ -770,7 +734,7 @@ Its enforcer is construction: `context` is a value of the act type, so the act c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `tool`
@@ -786,7 +750,7 @@ An **activity log** (a file of the spec) records **periods**: spans of time in w
 Most of the human's work leaves no trace. Reading an answer, thinking it over and dictating a reply all happen before any message is sent, and the human often works in several sessions at once. The research on time (EV-005) found that nothing in reach records what the human is looking at.
 
 It touches:
-- the totals of active time (AUTO-R017) and the cost report (AUTO-D013);
+- the totals of active time (AUTO-R017) and any report of cost by mode (AUTO-D021);
 - whether a write that needs a human waits for an active one (AUTO-D004);
 - what ends a period nobody ends (AUTO-D002).
 
@@ -812,7 +776,7 @@ It touches:
 
 nikessel raised F46 on 2026-11-25, after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent, with some measure of focus, since the human runs several sessions at once. The research on time (EV-005) was gathered the same day for session 2. Draft SG-ACTV-01 lists the item. EV-005 marks some of its tool descriptions as unverified, taken from search summaries.
 
-- **Refers to:** [NEED-031](../needs.md#need-031) Time is measured, not estimated; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-D002](../areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-D004](../areas/AUTO.md#auto-d004) Whether a write needs an active human; [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost
+- **Refers to:** [NEED-031](../needs.md#need-031) Time is measured, not estimated; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-D002](../areas/AUTO.md#auto-d002) What ends a period the human forgot to end; [AUTO-D004](../areas/AUTO.md#auto-d004) Whether a write needs an active human; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 - **Quotes** [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn: "Nothing records keyboard or mouse input, which window has focus, or whether a prompt was dictated."
 
 **Question.** How does spottor learn when the human is active?
@@ -866,7 +830,7 @@ nikessel raised F46 on 2026-11-25, after asking how long the spec would take: ti
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `timeout`
@@ -883,7 +847,7 @@ Any rule here trades lost time against invented time:
 - end a period too early, and a long stretch of reading is cut short;
 - end it too late or never, and absence counts as work.
 
-It touches the totals of active time (AUTO-R017), the cost report (AUTO-D013) and the `[activity]` section of the configuration.
+It touches the totals of active time (AUTO-R017), any report of cost by mode (AUTO-D021) and the `[activity]` section of the configuration.
 
 **Detail.**
 
@@ -900,7 +864,7 @@ It touches the totals of active time (AUTO-R017), the cost report (AUTO-D013) an
 
 F46 (2026-11-25) called tracking best effort: people forget, and then get a worse estimate. Session 2, batch 11, question 4 (2026-11-25) asked what to do with a period left open, with three options: cut it at a set limit and mark it as cut; flag it for the human to correct, with the transcripts as a guide; or nothing, leaving the human to fix it by hand. Draft SG-ACTV-02.
 
-- **Refers to:** [AUTO-D001](../areas/AUTO.md#auto-d001) How spottor learns when the human is active; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-R013](../areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R017](../areas/AUTO.md#auto-r017) Active time
+- **Refers to:** [AUTO-D001](../areas/AUTO.md#auto-d001) How spottor learns when the human is active; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-R013](../areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R017](../areas/AUTO.md#auto-r017) Active time; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 - **Quotes** [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn: "Between 10 and 56 min the gaps are spread out, with no natural break that separates "thinking" from "away"."
 
 **Question.** What ends a period that the human forgot to toggle off?
@@ -1247,7 +1211,7 @@ Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with thr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rung`
@@ -1264,7 +1228,7 @@ Two findings shape what is wanted:
 - F3: at `facts_only` every idea with an effect is the human's; the agent may clean up the wording and still raises a suspected error. It no longer means word for word.
 - F45: modes are compared over time by what they later cost, which needs categories few and stable enough to count.
 
-It touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018), the default and ceiling of the setup (AUTO-D010) and the cost report (AUTO-D013).
+It touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018), the default and ceiling of the setup (AUTO-D010) and any report of cost by mode (AUTO-D021).
 
 **Detail.**
 
@@ -1280,7 +1244,7 @@ It touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018),
 
 Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with four options: 0.6.0's values and orders with F3's meaning of `facts_only`; the same with a value for delegation between the top two; two axes in place of a ladder; or fewer values (decided by the human, by the agent, or unknown). Where `options` stops paying off was left to the guide (F25). The facts were F3, F45 and F47.
 
-- **Refers to:** [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Refers to:** [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 
 **Question.** Which rungs should a mode be made of?
 
@@ -1573,94 +1537,13 @@ F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the typ
 
 </details>
 
-### <a id="auto-d013"></a>AUTO-D013 Whether spottor compares modes by their later cost
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `amend`, `rung`
-
-**Summary.**
-
-Whether spottor itself reports what each **mode** later cost: how much of what was written at each rung needed rework or removal afterwards. It is what F45 asked a mode on every write to make possible.
-
-**Overview.**
-
-F45 wants an honest record so that, over time, modes can be compared by their cost: how much of what was written at a higher rung had to be revised or deleted, against what was written with more oversight. This project is the first test: close oversight in its first sessions, autonomous work after.
-
-The record exists either way: every write holds its mode and author (AUTO-D017, AUTO-D018), and the activity log holds the human's time (AUTO-D001). The question is whether spottor turns it into a report, or leaves that to a script.
-
-It touches the write records, the causes recorded when an item is retired, the code's mode (AUTO-D015) and active time (AUTO-R017).
-
-**Detail.**
-
-**What could be totalled, per rung.**
-- items created, how many were later amended or retired, and by which cause;
-- code written, and how much of it later changed (this needs a mode per piece of code);
-- the human's active time in the periods in which items were written.
-
-**Hard cases.**
-- The mode is usually chosen by how hard the item is, so a plain comparison is confounded (EV-005). Totals give numbers, not causes.
-- An item amended for its wording only is not a defect.
-- Active time belongs to a human; tying it to a rung needs the periods matched to the writes.
-
-**Comparable measures.** GitClear counts lines changed within two weeks of being written; one study found relative churn predicted defects better than absolute churn. EV-005 marks both as unverified.
-
-**Record.**
-
-F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that the rest of the spec would be written autonomously and reviewed after. F46, the same day, asked for time to be measured, which such a comparison could use. Draft SG-AUTO-06 (2026-11-25) put the question; session 8 had planned it for a later batch.
-
-- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-R010](../areas/AUTO.md#auto-r010) What each mode later cost; [AUTO-R017](../areas/AUTO.md#auto-r017) Active time
-- **Quotes** [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn: "the mode is usually chosen by how hard the item is, so the comparison is confounded"
-
-**Question.** Should spottor itself compare the modes by what they cost later?
-
-- **Option** `export`: An export of the write records and the log as one table, for analysis in another tool.
-  - **Gains:** Any question can be asked with the tools made for it, and the export follows the format so scripts need not.
-  - **Costs:** Every comparison still needs work outside spottor, so few are run; the numbers live away from the spec they describe.
-  - **Shape** (summary):
-
-    ```text
-    spottor stats export > writes.csv   # date, item, act, mode, author
-    ```
-
-- **Option** `fuller`: The report by rung, with the share of each rung's code that changed later, read from git, and the active time split by rung.
-  - **Gains:** It answers more of F45 at once: churn of code beside churn of items, and time beside both.
-  - **Costs:** Churn walks git history, which is slow; splitting time by rung needs a rule that is a guess; more numbers that invite trust.
-- **Option** `none`: No report: the write records and the log are there, and comparisons are made by script or by hand when needed.
-  - **Gains:** Nothing to build or maintain; each question gets the analysis it needs, with its own caveats, rather than one fixed table.
-  - **Costs:** Each comparison needs a script that reads the format, so few are run, and two scripts can count the same thing differently.
-- **Option** `report`: A report by rung: items written, how many were later amended or retired, the code of each mode, and the active time.
-  - **Gains:** Anyone can ask with one command, the totals follow the same rules every time, and the numbers sit beside the spec they describe.
-  - **Costs:** It fixes one meaning of cost (amended, retired) that may be the wrong one; its numbers invite more trust than a confounded comparison deserves; it has to keep up with the format.
-  - **Shape** (summary):
-
-    ```text
-    spottor stats modes   ->   mode  items  amended  retired  changed  code
-    ```
-
-
-<details><summary>The choice, which no human has seen yet</summary>
-
-> A report totals, for each rung, the items written, how many were amended or retired later, and the active time of the human.
-
-- **Chosen:** `report`. Because: Only a record of each write lets the modes be compared by what they cost, and a report makes that comparison one command.
-- **Rejected:** `export`. Because: Each comparison would still need a script of its own.
-- **Rejected:** `fuller`. Because: Change to code needs a read of the history, and time per rung a guess, and both can follow when a study asks for them.
-- **Rejected:** `none`. Because: The comparison would need a script for each question.
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
-
-</details>
-
 ### <a id="auto-d015"></a>AUTO-D015 Where the mode of code is recorded
 
 > The code mode is a property of the anchored code, held once for each piece of code.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `code`, `mode`
@@ -1700,7 +1583,7 @@ It is only as fine as the record. A mode held more than once for the same code c
 **What else it touches.**
 - AUTO-R011 required that the code mode be recorded.
 - The ceiling: a write whose mode is above the strictest ceiling that reaches it is refused (AUTO-R005, AUTO-R006). Shared code is reached by the ceilings of every requirement that anchors it.
-- `stats modes` totals items by mode (AUTO-R010); code needs the same totals, wherever its mode is held.
+- A study of cost totals items by mode (F45); code needs the same totals, wherever its mode is held.
 - `check --fix` rewrites a selector when its code moves, so whatever holds the mode has to move with it.
 
 **Record.**
@@ -1779,7 +1662,7 @@ On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec to
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** cheap
 - **Terms:** `ceiling`, `context`, `kind`, `setup`
 
@@ -1793,7 +1676,7 @@ Every item holds a **context** (MODEL-D035): what it is, why it exists, what was
 
 The **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.
 
-Whatever rule applies, writes of context show up in the cost report (AUTO-D013), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.
+Whatever rule applies, writes of context show up in any report of cost by mode (AUTO-D021), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.
 
 **Detail.**
 
@@ -1810,7 +1693,7 @@ Whatever rule applies, writes of context show up in the cost report (AUTO-D013),
 
 It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.
 
-- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 
 **Question.** What mode and ceiling govern a write of context?
 
@@ -1853,9 +1736,11 @@ It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/conte
 
 ### <a id="auto-d017"></a>AUTO-D017 What carries a mode
 
+> Each write records its mode, and the mode of an item or of a part of it is read from its writes.
+
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1873,7 +1758,7 @@ Three things could carry it:
 - each part of it: the statement, the rationale, the options of a decision, each link;
 - each change to it, from which the mode of an item or of a part could be read.
 
-Who is recorded beside the mode is a question of its own. This one touches the rungs (AUTO-D007), the cost report (AUTO-D013), every command that writes, and the storage format, which has to hold whatever is picked.
+Who is recorded beside the mode is a question of its own. This one touches the rungs (AUTO-D007), any report of cost by mode (AUTO-D021), every command that writes, and the storage format, which has to hold whatever is picked.
 
 **Detail.**
 
@@ -1888,7 +1773,7 @@ Who is recorded beside the mode is a question of its own. This one touches the r
 
 Session 8, batch 1, question 2 (2026-11-25, draft SG-AUTO-02) asked it, with three options: a mode on the item; on each part (the statement, the rationale, the options of a decision, each link); or on each write. F1, F45 and F47 were the facts. It was first ruled together with who is recorded beside the mode (question 3), as AUTO-D008. On 2026-11-26 nikessel asked for that decision to be split, since its options answered only this half.
 
-- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired)
+- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired)
 
 **Question.** What should carry a mode?
 
@@ -1920,22 +1805,18 @@ Session 8, batch 1, question 2 (2026-11-25, draft SG-AUTO-02) asked it, with thr
     ```
 
 
-<details><summary>The choice, which no human has seen yet</summary>
-
-> Each write records its mode, and the mode of an item or of a part of it is read from its writes.
-
 - **Chosen:** `each-write`. Because: The cost of each mode can only be compared when each version holds the mode it was written at.
 - **Rejected:** `each-part`. Because: A part keeps only its latest mode, and acts such as a review belong to no part.
 - **Rejected:** `item`. Because: Acts such as a review hold choices of their own.
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
-
-</details>
+- **Taken on behalf of:** nikessel (very_high/virtually_certain, review 2027-11-29): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 ### <a id="auto-d018"></a>AUTO-D018 Who is recorded beside a mode
 
+> Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice.
+
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 reviewed at recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`
@@ -2004,17 +1885,11 @@ Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with thr
   - **Gains:** Nothing to fill in and nothing about people to keep; the record stays one field per write.
   - **Costs:** Agents and models cannot be told apart, nor a person's write from an agent's, so a comparison of modes mixes them all.
 
-<details><summary>The choice, which no human has seen yet</summary>
-
-> Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice.
-
 - **Chosen:** `acting-for`. Because: A comparison of modes has to tell each agent and model apart, and a choice the human delegated from one the setup allowed.
 - **Rejected:** `git-author`. Because: git names the person who made the commit, not who made each write.
 - **Rejected:** `mode-author`. Because: A choice the human delegated would look like one the agent made alone.
 - **Rejected:** `mode-only`. Because: A comparison of modes could not tell a person, an agent and a model apart.
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
-
-</details>
+- **Taken on behalf of:** nikessel (very_high/virtually_certain, review 2027-11-29): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 ### <a id="auto-d019"></a>AUTO-D019 How the way to disagree is kept
 
@@ -2168,15 +2043,93 @@ nikessel raised F5 and F7 on 2026-11-23 (session 0). F5 said check-ins are on fo
 
 </details>
 
-## Questions
+### <a id="auto-d021"></a>AUTO-D021 Whether spottor reports the later cost of each mode
 
-### <a id="auto-q001"></a>AUTO-Q001 Where a write of unknown mode stands against a ceiling
+> spottor makes no report of what each mode cost later; the write records and the activity log stay for a study made outside it.
 
-> How should a write of unknown mode compare with a ceiling?
+- **Status:** active since 2026-11-30
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `activity log`, `mode`, `spottor`
 
-- **Status:** proposed since 2026-11-26
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+**Summary.**
+
+Whether spottor itself reports what each **mode** later cost: how much of what was written at each rung needed rework or removal afterwards. It is what F45 asked a mode on every write to make possible.
+
+**Overview.**
+
+F45 wants an honest record so that, over time, modes can be compared by their cost: how much of what was written at a higher rung had to be revised or deleted, against what was written with more oversight. This project is the first test: close oversight in its first sessions, autonomous work after.
+
+The record exists either way: every write holds its mode and author (AUTO-D017, AUTO-D018), and the activity log holds the human's time (AUTO-D001). The question is whether spottor turns it into a report, or leaves that to a script.
+
+It touches the write records, the causes recorded when an item is retired, the code's mode (AUTO-D015) and active time (AUTO-R017).
+
+**Detail.**
+
+**What could be totalled, per rung.**
+- items created, how many were later amended or retired, and by which cause;
+- code written, and how much of it later changed (this needs a mode per piece of code);
+- the human's active time in the periods in which items were written.
+
+**Hard cases.**
+- The mode is usually chosen by how hard the item is, so a plain comparison is confounded (EV-005). Totals give numbers, not causes.
+- An item amended for its wording only is not a defect.
+- Active time belongs to a human; tying it to a rung needs the periods matched to the writes.
+
+**Comparable measures.** GitClear counts lines changed within two weeks of being written; one study found relative churn predicted defects better than absolute churn. EV-005 marks both as unverified.
+
+**Record.**
+
+F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that the rest of the spec would be written autonomously and reviewed after. F46, the same day, asked for time to be measured, which such a comparison could use. Draft SG-AUTO-06 (2026-11-25) put the question.
+
+The agent first took it for nikessel as AUTO-D013 (2026-11-25), which ruled for a report by rung, built as `stats modes` (AUTO-R010, AUTO-R023). nikessel answered it afresh in batch 2 of the queue (2026-11-30), after reading that ruling, and this decision supersedes AUTO-D013.
+
+- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn; [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost (retired); [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D001](../areas/AUTO.md#auto-d001) How spottor learns when the human is active; [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [AUTO-R017](../areas/AUTO.md#auto-r017) Active time
+- **Quotes** [EV-005](../needs.md#ev-005) Research: measuring time, focus and churn: "the mode is usually chosen by how hard the item is, so the comparison is confounded"
+
+**Question.** Should spottor itself compare the modes by what they cost later?
+
+- **Option** `export`: An export of the write records and the log as one table, for analysis in another tool.
+  - **Gains:** Any question can be asked with the tools made for it, and the export follows the format so scripts need not.
+  - **Costs:** Every comparison still needs work outside spottor, so few are run; the numbers live away from the spec they describe.
+  - **Shape** (summary):
+
+    ```text
+    spottor stats export > writes.csv   # date, item, act, mode, author
+    ```
+
+- **Option** `fuller`: The report by rung, with the share of each rung's code that changed later, read from git, and the active time split by rung.
+  - **Gains:** It answers more of F45 at once: churn of code beside churn of items, and time beside both.
+  - **Costs:** Churn walks git history, which is slow; splitting time by rung needs a rule that is a guess; more numbers that invite trust.
+- **Option** `none`: No report: the write records and the log are there, and comparisons are made by script or by hand when needed.
+  - **Gains:** Nothing to build or maintain; each question gets the analysis it needs, with its own caveats, rather than one fixed table.
+  - **Costs:** Each comparison needs a script that reads the format, so few are run, and two scripts can count the same thing differently.
+- **Option** `report`: A report by rung: items written, how many were later amended or retired, the code of each mode, and the active time.
+  - **Gains:** Anyone can ask with one command, the totals follow the same rules every time, and the numbers sit beside the spec they describe.
+  - **Costs:** It fixes one meaning of cost (amended, retired) that may be the wrong one; its numbers invite more trust than a confounded comparison deserves; it has to keep up with the format.
+  - **Shape** (summary):
+
+    ```text
+    spottor stats modes   ->   mode  items  amended  retired  changed  code
+    ```
+
+
+- **Chosen:** `none`. Because: nikessel wants no study of spottor's own history yet, and a report can be added once one is wanted.
+- **Rejected:** `export`. Because: It serves the same study of spottor's own history, which waits until someone asks for it.
+- **Rejected:** `fuller`. Because: It reports more than any other option, and the study it serves waits until someone asks for it.
+- **Rejected:** `report`. Because: It studies spottor's own history, which waits until someone asks for it.
+
+### <a id="auto-d022"></a>AUTO-D022 Where a write of unknown mode stands against a ceiling
+
+> Under a ceiling below autonomous, a write of unknown mode is a warning, which the lint levels can make an error that refuses it.
+
+- **Status:** active since 2026-11-30
+- **Last seen by a human:** 2026-11-30
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Lock-in:** costly
+- **Terms:** `ceiling`, `lint level`, `mode`
+- **Answers:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling (retired)
 
 **Summary.**
 
@@ -2186,31 +2139,31 @@ A write may record its mode as `unknown:WHY` when nobody can say how much the ag
 
 A **mode** records how much the agent decided: the rungs `facts_only`, `options`, `recommend`, `autonomous`, or `unknown` with a reason. A **ceiling** is the highest rung a write may take; spottor refuses a write above it (AUTO-R005). AUTO-D007 lists `unknown` but does not place it.
 
-spottor ranks `unknown` above every ceiling below `autonomous` (`Mode::is_above`). Such a write is refused under any lower ceiling, `init` refuses an unknown default under one, and A001 reports an item last written as unknown once a lower ceiling covers it. The types review found that `unknown` passed every ceiling, and the fix placed it there.
-
 Where it comes from: history from toulmin 0.6.0; a session nobody recorded; existing code anchored to a requirement, whose mode nobody knows (CLI-R018).
 
-**Suggested:** above. It keeps the refusal F6 asked for with no loophole, and keeps `unknown` for history and for autonomous specs.
-
-**Why you:** it decides whether an honest "I don't know" can be written under a ceiling, a rule about your record, with a costly lock-in.
+The lint levels of the configuration make each check a warning or an error (CLI-R003), and a write that adds an error is refused (CLI-R001).
 
 **Detail.**
 
 **Scenario.** The area `STORE` has risk high, and a risk binding caps it at `options`. An agent runs `spottor new requirement --area STORE ... --mode unknown:"pairing, not recorded"`. Is the write recorded, recorded with a warning, or refused?
 
-**Code of unknown origin.** Anchoring code written before spottor with `spottor anchor REQ --impl src/x.rs::f --code-mode unknown:"written before spottor"` is refused under any ceiling below `autonomous`, since the code record is held to the ceiling of each requirement that names it (AUTO-R022). Under such a ceiling, the only way to anchor it is to pick a rung.
+**Code of unknown origin.** Code written before spottor is anchored with `spottor anchor REQ --impl src/x.rs::f --code-mode unknown:"written before spottor"`. The code record is held to the ceiling of each requirement that names it (AUTO-R022), so the placement decides whether such code can be anchored as unknown.
 
-**In this spec.** The ceiling is `autonomous` and there is no risk binding, so every `unknown` write would pass here; none exists. The placeholder `unknown: not built yet`, once given to a requirement with no code, is gone with the code records.
+**In this spec.** The ceiling is `autonomous` and there is no risk binding, so every `unknown` write would pass here; none exists.
 
-**The cost study.** F45's totals count every unknown mode as one row, so each unknown write is one the comparison cannot use.
+**A study of cost.** A comparison of modes by their cost cannot use a write of unknown mode.
 
-**Effort to change.** `warn` is one comparison in `Mode::is_above` and a warning code. `history-only` splits the mode type, which changes the `--mode` parser and the write path.
+**Effort.** `warn` is one comparison in `Mode::is_above` and a warning code; `setting` adds its lint level. `history-only` splits the mode type, which changes the `--mode` parser and the write path.
 
 **Record.**
 
-Found by the review pass after the build (2026-11-25): the types review saw that `unknown` was below every ceiling, so `--mode unknown:x` got past all of them. The agent fixed it in code the same day, ranking `unknown` above every ceiling below `autonomous`, and left the placement to nikessel as RV-RULE-01, naming the history-only rule as the alternative (`docs/drafts/review/03-rulings-a.md`). toulmin 0.6.0 gave a warning (M02) for an unknown mode wherever a ceiling held, so `--deny-warnings` failed until someone said how the item was written.
+Found by the review pass after the build (2026-11-25): the types review saw that `unknown` was below every ceiling, so `--mode unknown:x` got past all of them. The agent fixed it in code the same day, ranking `unknown` above every ceiling below `autonomous`, and put the placement to nikessel as RV-RULE-01, later AUTO-Q001. toulmin 0.6.0 gave a warning (M02) for an unknown mode wherever a ceiling held.
 
-- **Refers to:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R022](../areas/AUTO.md#auto-r022) The code mode under every ceiling; [CLI-R018](../areas/CLI.md#cli-r018) Existing content can be anchored
+nikessel answered it in batch 2 of the queue (2026-11-30), after reading the agent's case for `above`, and added the option `setting`.
+
+- **Refers to:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling (retired); [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R022](../areas/AUTO.md#auto-r022) The code mode under every ceiling; [CLI-R018](../areas/CLI.md#cli-r018) Existing content can be anchored; [CLI-R001](../areas/CLI.md#cli-r001) A write that adds an error; [CLI-R003](../areas/CLI.md#cli-r003) Levels from the configuration
+
+**Question.** How should a write of unknown mode compare with a ceiling?
 
 - **Option** `above`: `unknown` counts as above every ceiling below `autonomous`: refused under any lower ceiling, accepted where the ceiling is `autonomous`.
   - **Gains:** One rule closes the loophole and keeps `unknown` for history and for autonomous specs; nothing to split in the types.
@@ -2237,6 +2190,16 @@ Found by the review pass after the build (2026-11-25): the types review saw that
     enum Mode { Rung(WriteMode), Unknown(String) }   // read from history only
     ```
 
+- **Option** `setting`: As `warn` by default; set to "deny" in `[lints]`, the warning becomes an error, so such a write is refused.
+  - **Gains:** An honest "not known" can be written by default, and a spec that wants the refusal of F6 turns it on with one line.
+  - **Costs:** Two behaviours to explain and test; in a spec left at the default, a warning is the only guard, as with `warn`.
+  - **Shape** (summary):
+
+    ```toml
+    [lints]
+    unknown-mode-under-ceiling = "deny"   # A004: such a write is refused
+    ```
+
 - **Option** `warn`: The write goes through, and `check` warns while an unknown mode sits under a lower ceiling, as 0.6.0 did.
   - **Gains:** The record stays honest and nothing is blocked; a human sees the warning and records the real mode later.
   - **Costs:** A warning is the only guard: in a spec that lets warnings pass, an agent steps past any ceiling by writing `unknown`, which is not the refusal F6 asks for.
@@ -2247,7 +2210,12 @@ Found by the review pass after the build (2026-11-25): the types review saw that
     ```
 
 
-- **Answer:** open
+- **Chosen:** `setting`. Because: An honest "not known" stays possible by default, and a spec that wants the refusal sets one line.
+- **Rejected:** `above`. Because: Under a lower ceiling, an honest "not known" could not be written at all.
+- **Rejected:** `history-only`. Because: Someone who does not know would have to record a guess as fact.
+- **Rejected:** `warn`. Because: A warning alone gives no spec the refusal that a ceiling is for.
+
+## Questions
 
 ### <a id="auto-q002"></a>AUTO-Q002 Writes to the shared vocabulary and the record of modes
 
@@ -2255,7 +2223,7 @@ Found by the review pass after the build (2026-11-25): the types review saw that
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -2295,7 +2263,7 @@ Found by the fidelity review of the build (finding 21), 2026-11-25, and left ope
     ```
 
 - **Option** `in-file`: A history inside the vocabulary file: each word carries its own write records, a removed word keeps a record of its removal, and the strictest ceiling of the reading specs holds.
-  - **Gains:** The record stays with the word, whichever spec reads it; cost reports can count the words the agent added.
+  - **Gains:** The record stays with the word, whichever spec reads it; a study of cost can count the words the agent added.
   - **Costs:** A format change to the vocabulary; the file grows, with a record of mode unknown on each existing word; removals need tombstones; a ceiling across specs to define and test.
   - **Shape** (summary):
 
@@ -2305,7 +2273,7 @@ Found by the fidelity review of the build (finding 21), 2026-11-25, and left ope
 
 - **Option** `none`: No record in the spec: git's history of `words.json` is the record, and AUTO-R001 is reworded to cover writes to a spec.
   - **Gains:** Nothing to build and no ceiling across specs; the vocabulary stays the plain shared list its definition describes.
-  - **Costs:** An agent under a low ceiling can widen what statements may say, with no mode on record; cost reports cannot count vocabulary changes by mode; F47 gets an exception.
+  - **Costs:** An agent under a low ceiling can widen what statements may say, with no mode on record; a study of cost cannot count vocabulary changes by mode; F47 gets an exception.
   - **Shape** (summary):
 
     ```text
@@ -2321,7 +2289,7 @@ Found by the fidelity review of the build (finding 21), 2026-11-25, and left ope
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
@@ -2331,7 +2299,7 @@ When the last live requirement stops naming a piece of code, its **code record**
 
 A **code record** is an entry of `code.json`, keyed by selector, holding the hash and the mode of one anchored piece of code (AUTO-D015, ANCHOR-D010).
 
-`spottor anchor REQ --remove SEL` drops the record once no requirement, live or retired, names it. A record named only by retired requirements stays, and `stats modes` counts it. This spec holds five such records; the code of one of them, `record_code_mode`, no longer exists.
+`spottor anchor REQ --remove SEL` drops the record once no requirement, live or retired, names it. A record named only by retired requirements stays. This spec holds five such records; the code of one of them, `record_code_mode`, no longer exists.
 
 The removal write records its own mode, not the mode of the code it removed, so once the record goes, the mode of that code is gone from the spec.
 
@@ -2341,7 +2309,7 @@ The removal write records its own mode, not the mode of the code it removed, so 
 
 **Detail.**
 
-**Scenario.** An agent builds a CLI requirement at `autonomous`. nikessel deletes that code to rewrite it by hand and removes the anchor. With `drop`, the record goes and nothing in the spec says autonomous code was thrown away. With `live`, the same. With `keep`, the record stays, marked removed, and the cost report can count it.
+**Scenario.** An agent builds a CLI requirement at `autonomous`. nikessel deletes that code to rewrite it by hand and removes the anchor. With `drop`, the record goes and nothing in the spec says autonomous code was thrown away. With `live`, the same. With `keep`, the record stays, marked removed, and a study of cost can count it.
 
 **What remains of the old finding.** RV-FMT-06 was about the code mode held on each requirement, with a placeholder `unknown: not built yet` before it was built. Code modes moved to code records, so a requirement with no code holds no mode and shows "none". What remains is the record of code that is no longer named.
 
@@ -2351,7 +2319,7 @@ The removal write records its own mode, not the mode of the code it removed, so 
 
 RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-25), in `docs/drafts/review/05-format.md`. On 2026-11-26 code modes moved to code records (AUTO-D015, ANCHOR-D010), which removed the placeholder and the field it was about. This question is what of the finding holds after that move.
 
-- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R023](../areas/AUTO.md#auto-r023) Code in the totals of modes
+- **Refers to:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded; [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named; [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code
 
 - **Option** `drop`: The record goes once no requirement, live or retired, names it; a record named only by retired requirements stays.
   - **Gains:** No change; `code.json` holds only code some requirement names, and nothing extra to explain.
@@ -2363,8 +2331,8 @@ RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-
     ```
 
 - **Option** `keep`: A record is never dropped; when no live requirement names it, it is marked removed with a date, kept out of the live totals, and counted as removed code.
-  - **Gains:** The mode of every piece of code ever anchored survives, so the cost report can count removed code by its mode.
-  - **Costs:** A format change to `code.json`; the file only grows; C012 and the code column of `stats modes` have to tell removed records apart.
+  - **Gains:** The mode of every piece of code ever anchored survives, so a study of cost can count removed code by its mode.
+  - **Costs:** A format change to `code.json`; the file only grows; C012 has to tell removed records apart.
   - **Shape** (summary):
 
     ```json
@@ -2372,7 +2340,7 @@ RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-
     ```
 
 - **Option** `live`: The record goes once no live requirement names it, so retiring the last requirement that names some code drops its record too.
-  - **Gains:** `code.json` holds only code that live requirements stand behind, and the code column of `stats modes` counts only that.
+  - **Gains:** `code.json` holds only code that live requirements stand behind, so it says what code the spec still claims.
   - **Costs:** The mode of removed code is lost in every case; retiring a requirement drops the records only it named; C012 changes meaning.
   - **Shape** (summary):
 
@@ -2449,11 +2417,11 @@ Listed by the fidelity review of the build (2026-11-25) under "Statements that c
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 **Summary.**
 
-AUTO-R017 says spottor totals the active time of each spec, but spottor totals each human's time within the one spec it runs on, and the decision it cites asked for active time beside the totals by rung.
+AUTO-R017 says spottor totals the active time of each spec, but spottor totals each human's time within the one spec it runs on, and nothing ties time to a rung.
 
 **Overview.**
 
@@ -2461,9 +2429,9 @@ Active time is the sum of the periods in the activity log, where a **period** is
 
 AUTO-R017: "spottor SHALL total the active time of each spec from the activity log." `spottor stats active` prints each human's total from the log of the spec it runs on; its test is named `active_time_is_totalled_per_human`. There is no total across humans, and no total across specs.
 
-AUTO-R017 cites AUTO-D013, which totals per rung "the active time of the human". Its draft, SG-AUTO-06, wanted the human's time in the periods in which items of each rung were written; nothing ties time to a rung.
+AUTO-R017 cited AUTO-D013, which totalled per rung "the active time of the human", as SG-AUTO-06 drafted it. AUTO-D021 superseded it: spottor makes no report of cost by mode, so nothing ties time to a rung.
 
-**Suggested:** human. It is what the code does, and with one human per spec it equals the spec's total; time per rung can follow when the cost study needs it.
+**Suggested:** human. It is what the code does, and with one human per spec it equals the spec's total; time per rung belongs to a study of cost, which AUTO-D021 leaves out of spottor.
 
 **Why you:** it decides what the time measure of F46 reports, and rewording a requirement is yours to approve.
 
@@ -2471,11 +2439,11 @@ AUTO-R017 cites AUTO-D013, which totals per rung "the active time of the human".
 
 Listed by the fidelity review of the build (2026-11-25) under "Statements that claim more than their decisions" in `least-confident.md`. No brief was written for it. This spec has no activity log yet, so the report has never run on real periods here.
 
-- **Refers to:** [AUTO-R017](../areas/AUTO.md#auto-r017) Active time; [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost; [NEED-031](../needs.md#need-031) Time is measured, not estimated
+- **Refers to:** [AUTO-R017](../areas/AUTO.md#auto-r017) Active time; [AUTO-D013](../areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost (retired); [NEED-031](../needs.md#need-031) Time is measured, not estimated; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
 
 - **Option** `human`: Reword AUTO-R017 to the active time of each human in a spec.
   - **Gains:** The statement matches the code and its test; nothing to build.
-  - **Costs:** AUTO-D013's active time per rung stays unbuilt, so the cost report shows time beside the table, not split by it.
+  - **Costs:** Time per rung stays unbuilt, so a study of cost has to split the time itself.
   - **Shape** (summary):
 
     ```text
@@ -2483,13 +2451,14 @@ Listed by the fidelity review of the build (2026-11-25) under "Statements that c
     ```
 
 - **Option** `rung`: Total active time per rung: the time of the periods in which writes of each mode were made, as SG-AUTO-06 drafted.
-  - **Gains:** The cost report can set time against modes, which F45 and F46 together ask for.
-  - **Costs:** A period holds writes of several modes, so its time has to be split by a rule that is a guess; more code and a test; the totals invite more trust than they deserve.
+  - **Gains:** A study of cost can set time against modes, which F45 and F46 together ask for.
+  - **Costs:** A period holds writes of several modes, so its time has to be split by a rule that is a guess; more code and a test; it reports by mode, which AUTO-D021 leaves out.
   - **Shape** (summary):
 
     ```text
-    mode                    items  amended  retired  changed  code  active
-    options:human_first        96        0        0       0%     0  14h05m
+    spottor stats active --by-rung
+    mode                 active
+    options:human_first  14h05m
     ```
 
 - **Option** `spec`: Keep the wording, and add the spec's total, all humans together, to `stats active`.
@@ -2573,7 +2542,11 @@ Listed by the fidelity review of the build (2026-11-25) under "Decisions no code
 
 ## Retired
 
+- <a id="auto-r010"></a>AUTO-R010 What each mode later cost: retired 2026-11-30 (no report of cost by mode (AUTO-D021))
 - <a id="auto-r011"></a>AUTO-R011 The code mode: retired 2026-11-26 (superseded by [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code)
+- <a id="auto-r023"></a>AUTO-R023 Code in the totals of modes: retired 2026-11-30 (no report of cost by mode (AUTO-D021))
 - <a id="auto-d008"></a>AUTO-D008 What carries a mode, and who is recorded beside it: retired 2026-11-26 (split into AUTO-D017 and AUTO-D018)
 - <a id="auto-d009"></a>AUTO-D009 Code carries its mode for each requirement: retired 2026-11-26 (superseded by [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded)
+- <a id="auto-d013"></a>AUTO-D013 Whether spottor compares modes by their later cost: retired 2026-11-30 (superseded by [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode)
 - <a id="auto-d014"></a>AUTO-D014 How the agent disagrees, and how check-ins are kept: retired 2026-11-26 (split into AUTO-D019 and AUTO-D020)
+- <a id="auto-q001"></a>AUTO-Q001 Where a write of unknown mode stands against a ceiling: retired 2026-11-30 (answered)

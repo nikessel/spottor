@@ -165,6 +165,8 @@ codes! {
     OverlappingPeriods = ("A002", "overlapping-periods", Warn, Free, [Auto]);
     /// The `[activity]` configuration does not read.
     ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);
+    /// An item last written, or code anchored, at an unknown mode under a ceiling below autonomous.
+    UnknownModeUnderCeiling = ("A004", "unknown-mode-under-ceiling", Warn, Free, [Auto]);
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
     /// A statement or sentence longer than the spec's word limit.

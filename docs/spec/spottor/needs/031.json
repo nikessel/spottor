@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The author needs to know how long work on a spec takes, from a record rather than a guess. Neither the human's nor the agent's estimate is a good answer.",
-    "overview": "A **period** is a time in which a human was active, from a toggle on to a toggle off or a timeout; the **activity log** holds the periods. Working days measure badly, since the human runs several sessions at once. The research found that nothing in reach records reading or thinking (EV-005).\n\nWhat rests on it: the toggle (AUTO-D001), the timeout (AUTO-D002), active time per spec (AUTO-R017), and the cost of each rung later on (AUTO-R010).",
+    "overview": "A **period** is a time in which a human was active, from a toggle on to a toggle off or a timeout; the **activity log** holds the periods. Working days measure badly, since the human runs several sessions at once. The research found that nothing in reach records reading or thinking (EV-005).\n\nWhat rests on it: the toggle (AUTO-D001), the timeout (AUTO-D002), active time per spec (AUTO-R017), and any study of the cost of each rung, made outside spottor (AUTO-D021).",
     "record": "F46, raised by nikessel on 2026-11-25 after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent. nikessel's examples: how long a need takes to settle, how long a requirement takes to build, and whether one should be split. The research (EV-005) was gathered the same day, and the ruling on the toggle followed.",
     "refs": [
       {
@@ -28,8 +28,8 @@
         "revision": "b29327bf6662"
       },
       {
-        "item": "AUTO-R010",
-        "revision": "e4f0571014e6"
+        "item": "AUTO-D021",
+        "revision": "446002e23dbb"
       }
     ],
     "as_of": {
@@ -75,6 +75,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
       "act": "context",
       "mode": "autonomous",
       "author": {

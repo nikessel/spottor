@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "66d5d1f6e51eb6d3ef9b339723014d78b607aaab",
+    "hash": "a8fe86c92e242f57f47b6762c783269d31204f0c",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -128,7 +128,7 @@
     "mode": "autonomous"
   },
   "spottor.example.toml": {
-    "hash": "67e2b64fb3c538dcb42c457541a7aad6e316f28e",
+    "hash": "0ac296c18849d9a6fca4551b229a452a805d5465",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -411,6 +411,10 @@
     "hash": "451fa5b6ccc46da87ae6b31f1bd4488e0b8aa175",
     "mode": "autonomous"
   },
+  "src/auto/checks.rs::unknown_under_ceiling": {
+    "hash": "94b38c05b7e6da964c67bce1935f364aa12c08cc",
+    "mode": "autonomous"
+  },
   "src/auto/code_mode.rs::CodeModeArg": {
     "hash": "1d4c5d7f024b22d2b22732a5661aec3a61d1c54d",
     "mode": "autonomous"
@@ -624,7 +628,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/stats.rs::run": {
-    "hash": "8a3af683ce122d026eb0480b2f7190c5df593252",
+    "hash": "ef9525bd7b537b970935655a6458900e3172af72",
     "mode": "autonomous"
   },
   "src/cli/commands/status.rs::StatusArgs::cause": {
@@ -1044,7 +1048,7 @@
     "mode": "autonomous"
   },
   "src/model/history.rs::<Mode>::is_above": {
-    "hash": "078be4d6c182dd1280859be763973bba66a34846",
+    "hash": "59dee1409e51723833bf48e76863b696b7909fb9",
     "mode": "autonomous"
   },
   "src/model/history.rs::Author::Agent": {
@@ -1899,6 +1903,10 @@
     "hash": "4c5bb5ecc09a7158cc21b173a62954f4e078379f",
     "mode": "autonomous"
   },
+  "tests/auto.rs::code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement": {
+    "hash": "8344bf5cec94638620a9460ff8ca25cad3dbc6fb",
+    "mode": "autonomous"
+  },
   "tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first": {
     "hash": "c417efbf36b1ff30707f0045d58038c2dd256cde",
     "mode": "autonomous"
@@ -1959,8 +1967,8 @@
     "hash": "64e281674cab885518d596b7786f565feed27176",
     "mode": "autonomous"
   },
-  "tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous": {
-    "hash": "92b56b7b166e5222d33f284935ff01265778fa8f",
+  "tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse": {
+    "hash": "c786c5a63ed2e9e4b68a745c47fb261ffcac60d4",
     "mode": "autonomous"
   },
   "tests/auto_cli.rs::a_write_records_its_mode_and_its_author": {
@@ -1993,6 +2001,10 @@
   },
   "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level": {
     "hash": "4c33e794ec4fd8335ce702f1e773af87dd096587",
+    "mode": "autonomous"
+  },
+  "tests/auto_cli.rs::the_reports_list_on_behalf_decisions_and_active_time": {
+    "hash": "9f91ce32be9226ec62b20f3511c3dab283e3d569",
     "mode": "autonomous"
   },
   "tests/auto_cli.rs::the_reports_list_on_behalf_decisions_modes_and_active_time": {
@@ -2192,7 +2204,7 @@
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "2c711e8d8a01d253aca49ec7c44422117d131276",
+    "hash": "46ee10f04b0da07931028055c720d5c33b72c97e",
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {

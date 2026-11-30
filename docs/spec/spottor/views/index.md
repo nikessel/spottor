@@ -22,9 +22,6 @@
 | [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D006](areas/CLI.md#cli-d006) How the level of each diagnostic is set | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [CLI-D009](areas/CLI.md#cli-d009) The name of the command that rewords an item | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -82,6 +79,8 @@
 | [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on | nikessel | high/likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47). |
 | [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 | [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
+| [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | nikessel | very_high/virtually_certain, review 2027-11-29 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | nikessel | very_high/virtually_certain, review 2027-11-29 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 
 ### Coming back, earliest first
 
@@ -102,9 +101,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D011](areas/AUTO.md#auto-d011) How a decision taken for a human is recorded |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D013](areas/AUTO.md#auto-d013) Whether spottor compares modes by their later cost |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [CLI-D003](areas/CLI.md#cli-d003) How many commands spottor has, and how they are cut |
@@ -206,6 +202,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D005](areas/VIEW.md#view-d005) What the output of a run may depend on |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [VIEW-D006](areas/VIEW.md#view-d006) Which crates spottor may depend on |
 | 2027-02-18 | taken on behalf of nikessel: comes back | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written |
+| 2027-11-29 | taken on behalf of nikessel: comes back | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode |
+| 2027-11-29 | taken on behalf of nikessel: comes back | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode |
 
 ### Open questions
 
@@ -213,7 +211,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [ANCHOR-Q002](areas/ANCHOR.md#anchor-q002) When a listed enforcer class with no anchor is reported
 - [ANCHOR-Q003](areas/ANCHOR.md#anchor-q003) How the reviewed content behind a drift diff is kept
 - [ANCHOR-Q004](areas/ANCHOR.md#anchor-q004) What ANCHOR-R001 promises an author can anchor
-- [AUTO-Q001](areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling
 - [AUTO-Q002](areas/AUTO.md#auto-q002) Writes to the shared vocabulary and the record of modes
 - [AUTO-Q003](areas/AUTO.md#auto-q003) The record of code that no live requirement names
 - [AUTO-Q004](areas/AUTO.md#auto-q004) Which overlapping periods are reported, and on what decision
@@ -256,9 +253,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 188 | 0 | 2 | 190 |
-| decision | 0 | 157 | 0 | 23 | 180 |
-| question | 37 | 0 | 0 | 2 | 39 |
+| requirement | 0 | 187 | 0 | 4 | 191 |
+| decision | 0 | 158 | 0 | 24 | 182 |
+| question | 36 | 0 | 0 | 3 | 39 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
@@ -266,7 +263,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 ## Areas
 
 - [ANCHOR](areas/ANCHOR.md) Governed content: Anchors from items to content, the hashes that show drift, governed directories, and the way from a file to its items. (requirements: 26, decisions: 14)
-- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 25, decisions: 17)
+- [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 24, decisions: 18)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 21)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 9, decisions: 7)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)

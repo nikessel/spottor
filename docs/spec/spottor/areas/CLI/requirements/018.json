@@ -7,11 +7,11 @@
   },
   "context": {
     "summary": "A spec can be written for content that already exists, by anchoring new items to it (NEED-028), with no adoption flow of its own (CLI-D014).",
-    "overview": "`anchor` takes any selector whose content exists, whatever its age. For code with no record yet, `--code-mode` gives the mode it was written at; unset, the record takes the mode of the write, else the setup's default, which may claim a mode nobody wrote the code at. Code of unknown origin (`unknown:WHY`) is refused under any ceiling below `autonomous` (AUTO-Q001).",
+    "overview": "`anchor` takes any selector whose content exists, whatever its age. For code with no record yet, `--code-mode` gives the mode it was written at; unset, the record takes the mode of the write, else the setup's default, which may claim a mode nobody wrote the code at. Code of unknown origin (`unknown:WHY`) is reported under any ceiling below `autonomous`, and refused where the lint levels make that an error (AUTO-D022).",
     "refs": [
       {
-        "item": "AUTO-Q001",
-        "revision": "d4b1cb180656"
+        "item": "AUTO-D022",
+        "revision": "b202422ba88f"
       }
     ],
     "as_of": {
@@ -220,6 +220,19 @@
     },
     {
       "date": "2026-11-27",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
       "act": "context",
       "mode": "autonomous",
       "author": {
