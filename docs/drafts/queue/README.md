@@ -76,3 +76,29 @@ waiting for nikessel.
    **Answer (nikessel, 2026-11-27):** A, after batches 2 to 5. The agent re-derives each Suggested
    from those answers, settles the low-risk ones for nikessel, and asks again about any that is not
    low risk. Batches 6 to 9 are marked the agent's (`"settled_by": "agent"`) and moved to the end.
+
+## Batch 2: what a write records about who decided
+
+nikessel answered in chat on 2026-11-30, after reading the agent's choice or Suggested on each; the
+spec records each ruling at `recommend:agent_first` for nikessel. Applied in code/spottor 9464dd0,
+except AUTO-D007. The batch is not marked applied until AUTO-D007 is settled.
+
+1. **AUTO-D007, which rungs a mode is made of.**
+   **Answer (nikessel, 2026-11-30):** not a grid of axes: an enum in which only the possible states
+   can be written, with nothing stored twice (a review stays the record of "seen after"). It should
+   also record whether the human asked for more detail or discussion, and whether they saw the
+   recommendation before answering and then took it or chose otherwise. The purpose is
+   accountability: tracing an issue back to the decision, who made it, and how it went through.
+   The agent puts the enum's shape to nikessel as one decide item before building it.
+   **Ruling on the viewer:** nikessel cannot reveal a recommendation in the viewer on their own;
+   asking to see recommendations first is a change of policy, made in the conversation so the
+   agent records it.
+2. **AUTO-D017, what carries a mode.** **Answer:** each write, agreed. Reviewed for nikessel.
+3. **AUTO-D018, who is recorded beside a mode.** **Answer:** the agent's acting-for stays, agreed.
+   Reviewed for nikessel.
+4. **AUTO-Q001, where a write of unknown mode stands against a ceiling.** **Answer:** a warning by
+   default, and a configuration option that makes it an error. Built as A004
+   `unknown-mode-under-ceiling`; AUTO-D022 answers it with the new option `setting`, AUTO-R027.
+5. **AUTO-D013, whether spottor compares modes by their later cost.** **Answer:** no: spottor
+   does not analyse its own history for now; easy to add later. AUTO-D021 (`none`) supersedes it;
+   `stats modes` is gone, and AUTO-R010 and AUTO-R023 retire.
