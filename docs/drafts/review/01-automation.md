@@ -343,7 +343,7 @@ wherever a ceiling applies; the alternative is to refuse `unknown` for new write
 for history. Changing the rungs is costly: every write in every item file (about 300 items here)
 stores a mode, and the parser, the ceilings, the check-in count and the cost report all read it.
 - code: `src/model/history.rs`, `src/auto/ceiling.rs::<Limits>::mode_of`, `src/model/setup.rs::<AutonomySetup>::resolve`, `src/auto/ceiling.rs::<Limits>::is_above`, `src/model/history.rs::<Mode>::is_above`, `src/write/mod.rs::record`
-- tests: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written`, `tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous`, `tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind`
+- tests: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written`, `tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse`, `tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind`
 
 ## RV-AUTO-D008. What carries a mode, and who is recorded beside it
 - about: AUTO-D008, AUTO-R001, AUTO-R002, AUTO-R003

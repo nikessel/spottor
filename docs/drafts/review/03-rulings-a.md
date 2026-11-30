@@ -75,7 +75,7 @@ for this choice. The rungs decision it fills in was taken for nikessel at medium
 Moving to B means one comparison in `Mode::is_above` plus a new warning code. Moving to A means
 splitting the mode type, which changes the CLI's `--mode` parser and the write path.
 - code: `src/model/history.rs::<Mode>::is_above`, `src/auto/ceiling.rs::<Limits>::is_above`, `src/write/mod.rs::record`, `src/auto/checks.rs::above_ceiling`, `src/cli/commands/init.rs::run`, `src/auto/code_mode.rs::record_code_mode`
-- tests: `tests/auto_cli.rs::a_write_of_unknown_mode_is_above_every_ceiling_below_autonomous`
+- tests: `tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse`
 
 ## RV-RULE-02. Whether a delegated decision's grade and a need's group-link grade bring citers back
 - about: REVIEW-R002, REVIEW-D004
