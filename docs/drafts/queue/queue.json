@@ -26,11 +26,12 @@
       "mode": "think",
       "why": "The record of modes is what spottor exists for, and what a second project leans on first. Four of these five are costly to undo, and you have seen none of them.",
       "entries": [
-        { "id": "AUTO-D007", "why": "The rungs every write is graded on; every count and every ceiling uses them. Medium confidence, costly." },
-        { "id": "AUTO-D017", "why": "Whether the mode sits on each write or on the item: it shapes every file. Medium confidence, costly." },
-        { "id": "AUTO-D018", "why": "Who is recorded beside a mode, and whether a choice you handed over is told apart. Medium confidence, costly." },
-        { "id": "AUTO-Q001", "why": "Where \"unknown\" stands against a ceiling: a loophole, or no honest \"not known\". Costly." },
-        { "id": "AUTO-D013", "why": "Whether spottor itself compares the modes by what they cost later, the measure F45 asks for. Medium confidence, costly." }
+        { "id": "AUTO-D007", "why": "The rungs every write is graded on; every count and every ceiling uses them. Medium confidence, costly.", "answered": {"date": "2026-11-30", "text": "Not a grid of axes: an enum in which only the possible states can be written, with nothing stored twice. It also records whether you asked for more or discussed it, and whether you saw the recommendation before answering and then took it or chose otherwise. Its shape is entry 6 of this batch."} },
+        { "id": "AUTO-D017", "why": "Whether the mode sits on each write or on the item: it shapes every file. Medium confidence, costly.", "answered": {"date": "2026-11-30", "text": "Each write carries its mode, as the agent chose."} },
+        { "id": "AUTO-D018", "why": "Who is recorded beside a mode, and whether a choice you handed over is told apart. Medium confidence, costly.", "answered": {"date": "2026-11-30", "text": "The agent's acting-for stays, as the agent chose."} },
+        { "id": "AUTO-Q001", "why": "Where \"unknown\" stands against a ceiling: a loophole, or no honest \"not known\". Costly.", "answered": {"date": "2026-11-30", "text": "A warning by default, and a setting that makes it an error. Built as A004 `unknown-mode-under-ceiling` (AUTO-D022, AUTO-R027)."} },
+        { "id": "AUTO-D013", "why": "Whether spottor itself compares the modes by what they cost later, the measure F45 asks for. Medium confidence, costly.", "answered": {"date": "2026-11-30", "text": "No: spottor does not analyse its own history for now; easy to add later. AUTO-D021 (`none`) supersedes it."} },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the shape of a mode (AUTO-D007)", "n": 1, "title": "The shape of a mode: which values a write can record", "why": "Your answer to entry 1 asked for an enum of only the possible states; this is its shape. Every write carries it, so it is costly to change later." }
       ]
     },
     {

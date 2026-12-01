@@ -54,6 +54,8 @@ The agent applies a batch's answers in the spec, then sets `"applied": "<date>"`
 still to come when an answer changes them. A batch with `"settled_by": "agent"` is the agent's to settle once the
 batches in its `after` are applied; the viewer shows it as the agent's and does not count it as
 waiting for nikessel.
+An entry answered in the conversation instead of the viewer carries `"answered": {"date", "text"}`;
+the viewer shows it as answered, with that text, and reveals what the agent chose or suggests.
 
 ## For nikessel to decide
 
@@ -102,3 +104,58 @@ except AUTO-D007. The batch is not marked applied until AUTO-D007 is settled.
 5. **AUTO-D013, whether spottor compares modes by their later cost.** **Answer:** no: spottor
    does not analyse its own history for now; easy to add later. AUTO-D021 (`none`) supersedes it;
    `stats modes` is gone, and AUTO-R010 and AUTO-R023 retire.
+
+### For nikessel to decide: the shape of a mode (AUTO-D007)
+
+Put to nikessel in chat on 2026-11-30 and shown in batch 2 as its sixth entry. Nothing is built
+until it is answered.
+
+1. **The shape of a mode.** nikessel's ruling on AUTO-D007 asked for an enum in which only the
+   possible states can be written, with nothing stored twice. Working it through showed three
+   things. What the human saw before answering is already in the order: `agent_first` means they
+   saw the agent's view first. The outcome depends on what they were shown: "took the pick" exists
+   only where there was a pick, and "kept my own answer" only if they answered first, so each kind
+   of question gets its own outcomes. And delegation on the author (AUTO-D018) is itself a grid
+   with values stored twice: `facts_only` with a delegated author can be written today but cannot
+   happen, and `autonomous` with `kept` contradicts itself.
+
+   The values a write could record (the arrows read "then"):
+
+   ```
+   autonomous                             setup let the agent choose; you had not seen it
+   delegated                              you saw it → told the agent "you decide"
+   facts_only                             your idea; the agent gave facts only
+   options:agent_first:picked|own         saw options, no pick → chose one | answered your own way
+   options:human_first:kept|switched      answered first → saw options → kept yours | took one
+   recommend:agent_first:took|other|own   saw the agent's pick first → took it | another option | your own
+   recommend:human_first:kept|took|other  answered first → saw the pick → kept yours | took it | another
+   +discussed                             on any value you saw: you asked for more or argued first
+   unknown:WHY
+   before:OLD                             old records only (the old ladder value kept); no new write
+   ```
+
+   The ceiling still compares the prefix: facts_only < options < recommend < autonomous, with
+   delegated counted as autonomous. A "seen after" stays a review.
+
+   **Question:** which shape should a write's mode take?
+   - A. **The enum above, with delegation folded in.** The author keeps `acting_for` and loses its
+     `delegation` field, which amends AUTO-D018. Cost: 22 values plus unknown and before, so a
+     count spreads thin unless rolled up by prefix; a setup default can only be `autonomous`,
+     because any write you answered has to name its outcome; every write record migrates to
+     `before:OLD`.
+   - B. **The same enum, with delegation left on the author** (AUTO-D018 as it is), and a check
+     that refuses the impossible pairs. Cost: one fact sits in two places, and the type no longer
+     guarantees the constraint.
+   - C. **The ladder plus an outcome field** (human, agent or unknown), the agent's proposal from
+     earlier on 2026-11-30. Cost: a grid with impossible pairs, such as `facts_only` with outcome
+     agent; no record of discussion; "took the pick" cannot be told from "took another option".
+
+   **Suggested:** A. Only A makes the impossible states impossible to write, which is what the
+   ruling asked for, and it also removes the contradiction in AUTO-D018.
+
+   **Why you:** every write carries this value, the migration is costly, and A changes AUTO-D018,
+   which you confirmed on 2026-11-30.
+
+   Once built, batch 2 is recorded as: AUTO-D017 and AUTO-D018 `recommend:agent_first:took`;
+   AUTO-Q001 `recommend:agent_first:own`; AUTO-D013 `recommend:agent_first:other` (the item had
+   `report`, nikessel chose `none`); this item at the same prefix.
