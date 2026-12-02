@@ -360,5 +360,10 @@ item: its prose is one escaped JSON line, hard to read in a file and in a diff.
    "rendering the markdown is not a perfect solution" either. The spec viewer will be open-sourced,
    and the documentation says that an agent can live-code intuitive ways to visualize a spec. The
    agent records the review of STORE-D001 and writes the passage, without naming the viewer until
-   it is published. Still open: whether the views stay committed, and how and when the viewer is
-   published.
+   it is published.
+
+   **Ruling (nikessel, 2026-12-02, in chat):** "Don't commit generated files in general." The
+   views leave the repository (VIEW-R003 retires), and the agent audits it for other generated
+   files. The viewer goes into a private repository that nikessel creates, under spottor's licence
+   (MIT OR Apache-2.0), made reusable for any spottor spec: no paths of this machine, and the
+   drafts and queue pages optional.
