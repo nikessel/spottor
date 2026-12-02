@@ -179,8 +179,8 @@ until it is answered.
    - The agent's own wording writes are recorded at `autonomous`, not `delegated`, since nikessel
      did not see them. Old agent writes stay `before:autonomous+delegated`.
    - `--default-mode` now has one legal value; the setting could be dropped later.
-   - Code comments may not name spec ids (check C007 `spec-id-in-content`), so the code says "old record" where it would
-     name AUTO-D023.
+   - Code comments may not name spec ids (check C007 `spec-id-in-content`), so the code says "old
+     record" where it would name AUTO-D023.
    - **Open, for a later decide item:** a person who writes without `--mode` records `autonomous`,
      the only default, which says the setup let the agent choose: wrong for a person writing alone.
      The old ladder had the same flaw, hidden by this spec's `options:human_first` default. Possible
