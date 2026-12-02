@@ -1,17 +1,16 @@
-//! Views: the markdown pages rendered from a spec and committed beside it (area VIEW), and
-//! `show`, one item in a terminal or as JSON.
+//! Views: the markdown pages rendered from a spec on request (area VIEW), and `show`, one item
+//! in a terminal or as JSON.
 //!
-//! The views live in `<spec>/views/`. They are a pure function of the spec: the same spec gives
-//! the same bytes, and nothing in them depends on today's date, so committed views stay in step
-//! until the spec changes. Once the directory exists, every write through the transaction
-//! rewrites the views it changes, and `check` reports a view that is out of step.
+//! `render` writes the views into `<spec>/views/`, with a `.gitignore` that keeps them out of git:
+//! they are generated, so they are not committed. They are a pure function of the spec: the same
+//! spec gives the same bytes, and nothing in them depends on today's date.
 
+mod disk;
 pub mod pages;
 pub mod show;
-mod step;
 pub mod text;
 
-pub use step::{ViewChange, ViewError, changes, committed, in_step, sync};
+pub use disk::{ViewChange, ViewError, changes, written};
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -20,6 +19,13 @@ use crate::model::Spec;
 
 /// The directory of the views, in the spec directory.
 pub const VIEWS_DIR: &str = "views";
+
+/// The ignore file `render` writes in the views directory, relative to the spec directory.
+pub const IGNORE_FILE: &str = "views/.gitignore";
+
+/// What the ignore file holds: git ignores every file of the directory, itself included.
+pub const IGNORE_TEXT: &str =
+    "# Written by `spottor render`. The views are generated, so git ignores them.\n*\n";
 
 /// Every view of a spec, as bytes, by path relative to the spec directory.
 #[derive(Debug, Clone, PartialEq, Eq)]

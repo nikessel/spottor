@@ -7,10 +7,10 @@
   },
   "context": {
     "summary": "A hook or a CI step reads the exit code before any text, so a check that fails must end with its own code.",
-    "overview": "`check` exits 1 when any diagnostic is at the deny level after the configuration, `--deny-warnings` and the level of due items (`due-for-review = \"deny\"`) are applied. `lint-text`, `render --check` and `fmt --check` give 1 when they find something too. Which code a write turned down by the rules, a spec that does not read, and no spec should give is an open question.",
+    "overview": "`check` exits 1 when any diagnostic is at the deny level after the configuration, `--deny-warnings` and the level of due items (`due-for-review = \"deny\"`) are applied. `lint-text` and `fmt --check` give 1 when they find something too. Which code a write turned down by the rules, a spec that does not read, and no spec should give is an open question.",
     "as_of": {
       "revision": "59bba48d20f4",
-      "code": "2ae604a0bf78"
+      "code": "c0c7e44c7c57"
     }
   },
   "review": {
@@ -187,6 +187,42 @@
     {
       "date": "2026-12-02",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

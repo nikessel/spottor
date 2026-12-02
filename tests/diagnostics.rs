@@ -527,13 +527,6 @@ fn arrange(wanted: Code) -> Lab {
                 }
             }
         }
-        Code::ViewOutOfStep => {
-            lab.ok(&["render"]);
-            let index = lab.fx.spec_dir().join("views/index.md");
-            let edited = fs::read_to_string(&index).unwrap() + "\nedited by hand\n";
-            fs::write(&index, edited).unwrap();
-        }
-        Code::ViewsNotRendered => config(lab, "[lints]\nviews-not-rendered = \"warn\"\n"),
     }
     owned
 }

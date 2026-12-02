@@ -143,7 +143,7 @@ pub enum CliError {
     /// The vocabulary cannot be read.
     #[error(transparent)]
     Vocabulary(#[from] crate::lang::vocab::VocabularyError),
-    /// The committed views could not be read.
+    /// The views on disk could not be read.
     #[error(transparent)]
     View(#[from] crate::view::ViewError),
     /// An item cannot be shown.

@@ -6,12 +6,12 @@
     }
   },
   "context": {
-    "summary": "Committed views are checked against a fresh render (VIEW-R003), which only works if the same spec always renders to the same bytes.",
+    "summary": "A reader who renders twice, or a test, expects the same pages from the same spec, so the same spec always renders to the same bytes.",
     "overview": "The views depend on the spec alone: items are listed in id order, and nothing in a page depends on the date, although VIEW-D005 would allow it as an input. The test renders twice through the library and compares the bytes, then renders through the binary and checks the result again with a date five years later.",
     "refs": [
       {
-        "item": "VIEW-R003",
-        "revision": "625a78e899a0"
+        "item": "VIEW-D009",
+        "revision": "54fd5ef96d14"
       },
       {
         "item": "VIEW-D005",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "7177c2520b67",
-      "code": "d453cd04aaf6"
+      "code": "371054ba07e6"
     }
   },
   "review": {
@@ -117,6 +117,42 @@
     {
       "date": "2026-12-02",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

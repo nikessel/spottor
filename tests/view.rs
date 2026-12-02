@@ -1,4 +1,4 @@
-//! The markdown views, `render`, the check that keeps committed views in step, and `show`.
+//! The markdown views, `render`, and `show`.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
 
 mod fixtures;
@@ -159,10 +159,11 @@ fn the_same_spec_gives_the_same_views() {
     // Through the binary, on two different dates: the views do not depend on the date.
     let o = spottor(&f.root(), &["render", "--date", "2026-11-25"]);
     assert!(o.status.success(), "{}", text(&o));
-    let first: BTreeMap<_, _> = spottor::view::committed(&f.spec_dir()).unwrap().unwrap();
-    let o = spottor(&f.root(), &["render", "--check", "--date", "2031-01-01"]);
-    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
-    let again = spottor::view::committed(&f.spec_dir()).unwrap().unwrap();
+    let first = spottor::view::written(&f.spec_dir()).unwrap();
+    let o = spottor(&f.root(), &["render", "--date", "2031-01-01"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(!text(&o).contains("rendered"), "{}", text(&o));
+    let again = spottor::view::written(&f.spec_dir()).unwrap();
     assert_eq!(first, again);
 }
 
@@ -284,92 +285,40 @@ fn rendered() -> Fixture {
 }
 
 #[test]
-fn views_in_step_are_no_error() {
-    let f = rendered();
-    let o = spottor(&f.root(), &["check", "--deny-warnings"]);
-    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
-}
-
-#[test]
-fn a_committed_view_that_differs_is_an_error() {
-    let f = rendered();
-    let index = f.spec_dir().join("views/index.md");
-    let edited = fs::read_to_string(&index).unwrap() + "\nedited by hand\n";
-    fs::write(&index, edited).unwrap();
-    let o = spottor(&f.root(), &["check"]);
-    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
-    assert!(text(&o).contains("V001"), "{}", text(&o));
-    assert!(text(&o).contains("spec/views/index.md"), "{}", text(&o));
-}
-
-#[test]
-fn a_missing_view_and_a_view_of_no_area_are_errors() {
-    let f = rendered();
-    fs::remove_file(f.spec_dir().join("views/trace.md")).unwrap();
-    fs::write(f.spec_dir().join("views/areas/GONE.md"), "# GONE\n").unwrap();
-    let o = spottor(&f.root(), &["check"]);
-    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
-    let t = text(&o);
-    assert!(t.contains("spec/views/trace.md is missing"), "{t}");
-    assert!(
-        t.contains("spec/views/areas/GONE.md is no view of this spec"),
-        "{t}"
-    );
-    let o = spottor(&f.root(), &["render"]);
-    assert!(o.status.success(), "{}", text(&o));
-    assert!(!f.spec_dir().join("views/areas/GONE.md").exists());
-    let o = spottor(&f.root(), &["check"]);
-    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
-}
-
-#[test]
-fn a_spec_without_views_is_not_reported_unless_asked() {
+fn render_writes_the_views_where_git_ignores_them() {
     let f = sample();
     f.save();
-    let o = spottor(&f.root(), &["check", "--deny-warnings"]);
-    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
-    fs::write(
-        f.root().join("spottor.toml"),
-        "[lints]\nlang = \"allow\"\nviews-not-rendered = \"deny\"\n",
-    )
-    .unwrap();
-    let o = spottor(&f.root(), &["check"]);
-    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
-    assert!(text(&o).contains("V002"), "{}", text(&o));
+    fs::remove_dir(f.root().join(".git")).unwrap();
+    let git = |args: &[&str]| {
+        let o = Command::new("git")
+            .args(args)
+            .current_dir(f.root())
+            .output()
+            .expect("run git");
+        assert!(o.status.success(), "{}", text(&o));
+        String::from_utf8(o.stdout).unwrap()
+    };
+    git(&["init", "--quiet"]);
+    let o = spottor(&f.root(), &["render"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(f.spec_dir().join("views/index.md").is_file());
+    let untracked = git(&["status", "--porcelain", "--untracked-files=all"]);
+    assert!(!untracked.contains("views/"), "{untracked}");
+    assert!(untracked.contains("spec/spec.json"), "{untracked}");
 }
 
 #[test]
-fn a_write_keeps_the_views_in_step() {
+fn render_removes_a_view_of_no_area() {
     let f = rendered();
-    let o = spottor(
-        &f.root(),
-        &[
-            "new",
-            "requirement",
-            "--area",
-            "AUX",
-            "--title",
-            "Another",
-            "--statement",
-            "The tool SHALL do more.",
-            "--parent",
-            "NEED-001",
-            "--risk",
-            "low",
-            "--lock-in",
-            "cheap",
-            "--enforcer",
-            "construction",
-            "--date",
-            "2026-11-25",
-        ],
-    );
+    fs::write(f.spec_dir().join("views/areas/GONE.md"), "# GONE\n").unwrap();
+    let o = spottor(&f.root(), &["render"]);
     assert!(o.status.success(), "{}", text(&o));
-    assert!(text(&o).contains("spec/views/areas/AUX.md"), "{}", text(&o));
-    let aux = fs::read_to_string(f.spec_dir().join("views/areas/AUX.md")).unwrap();
-    assert!(aux.contains("AUX-R002 Another"), "{aux}");
-    let o = spottor(&f.root(), &["check"]);
-    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(
+        text(&o).contains("removed spec/views/areas/GONE.md"),
+        "{}",
+        text(&o)
+    );
+    assert!(!f.spec_dir().join("views/areas/GONE.md").exists());
 }
 
 #[test]
@@ -384,8 +333,6 @@ fn render_dry_run_shows_the_diff_and_writes_nothing() {
         text(&o)
     );
     assert!(!f.spec_dir().join("views").exists());
-    let o = spottor(&f.root(), &["render", "--check"]);
-    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
 }
 
 #[test]

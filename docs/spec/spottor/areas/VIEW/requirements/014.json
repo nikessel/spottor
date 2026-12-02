@@ -1,0 +1,117 @@
+{
+  "title": "Views kept out of git",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "The views are generated, so they are kept out of git (VIEW-D009); `render` writes the ignore file itself, so no project has to.",
+    "overview": "`render` writes `views/.gitignore` beside the views, holding `*`, so that git ignores every file of the directory, the ignore file included. It writes the file again if it is missing or was changed. A write through the transaction and `check` leave the views alone.\n\nThe test renders a spec in a fresh git repository and checks that git lists none of the views as untracked, while it still lists the spec's own files.",
+    "refs": [
+      {
+        "item": "VIEW-D009",
+        "revision": "54fd5ef96d14"
+      },
+      {
+        "item": "VIEW-R005",
+        "revision": "7177c2520b67"
+      }
+    ],
+    "as_of": {
+      "revision": "d93931b80669",
+      "code": "32e3e03c11df"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN spottor writes the views of a spec, spottor SHALL write a file beside them that makes git ignore them.",
+  "parents": [
+    {
+      "parent": "NEED-029",
+      "revision": "a365d9861c9a"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/render.rs::run",
+      "src/view/mod.rs::IGNORE_TEXT"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/view.rs::render_writes_the_views_where_git_ignores_them"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "VIEW-D009": {
+        "revision": "54fd5ef96d14"
+      }
+    },
+    "terms": {
+      "git": "339d6d987d32",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904",
+      "view": "b7ff42c75f24"
+    }
+  }
+}

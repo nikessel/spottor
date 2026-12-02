@@ -76,9 +76,6 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             Outcome::Unreadable(_) => None,
         };
         diags.extend(findings(&outcome, &registry, env, &shown, &config, &repo));
-        if let Outcome::Loaded(l) = &outcome {
-            diags.extend(crate::view::in_step(&l.spec, &dir, &shown)?);
-        }
         if let Some(b) = &base {
             let current = match &outcome {
                 Outcome::Loaded(l) => Some(&l.spec),
@@ -158,8 +155,7 @@ fn findings(
 
 /// The keys (code and subject) of what the spec held at the base commit, each item followed to
 /// the id it holds now, so a finding that only moved with its item is not new. The spec at the
-/// base is checked against the base's own tree (its anchors, its views); the configuration is
-/// today's.
+/// base is checked against the base's own tree (its anchors); the configuration is today's.
 fn known_at(
     base: &Base,
     shown: &std::path::Path,
@@ -177,9 +173,6 @@ fn known_at(
     let outcome = load(&dir, shown)?;
     let mut old = config.lints.floor_warnings();
     old.extend(findings(&outcome, registry, env, shown, config, repo));
-    if let Outcome::Loaded(l) = &outcome {
-        old.extend(crate::view::in_step(&l.spec, &dir, shown)?);
-    }
     Ok(old
         .into_iter()
         .map(|d| {

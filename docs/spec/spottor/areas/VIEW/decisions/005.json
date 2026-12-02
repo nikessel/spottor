@@ -9,7 +9,7 @@
     "summary": "What spottor's views and diagnostics may depend on besides the spec, and how the date enters. Committed views are compared with a fresh render (VIEW-D003), while a review date falls due by the calendar, so the two pull against each other.",
     "overview": "A **diagnostic** is a finding of `check`, with a code and a level. A run reads the spec, its configuration, the anchored content and git. Other things can leak into its output: the clock, the order in which a directory lists its files, the order of a hash map, the environment.\n\nThe date matters on its own. A **review point** brings an item back for review on a date (REVIEW), so a check's diagnostics change from one day to the next with no change to the files.\n\nIt touches:\n- VIEW-D003: a committed view can be compared with a fresh render only if the same spec gives the same bytes;\n- WONT-002: no network access;\n- tests, which need runs they can repeat;\n- every review point set by date.",
     "detail": "**Scenario.** A decision's review point is 2027-01-25. `check` passes in CI on 2027-01-24 and warns on 2027-01-25, with no commit in between; with warnings denied, the pipeline fails on a date.\n\n**Hard cases.**\n- A page that says when it was rendered changes on every render, so it is never in step.\n- A repository nobody commits to: if the date came from git, a review point there would never fall due, which is when a claim goes stale unnoticed.\n- Time zones: the same moment is two dates in two places, so a date has to be taken in one zone.\n- Maps and directory listings: their order differs between runs or machines unless sorted.\n\n**Shapes.** A date given on the command line, the only outside input:\n\n```text\nspottor check --date 2026-11-25\n```\n\n**Comparable tools.** Reproducible builds read the time from `SOURCE_DATE_EPOCH` so the same source gives the same bytes.",
-    "record": "Session 1, batch 8, question 1 (2026-11-24) set the non-goal \"nothing that is not deterministic\" against claims that fall due, with three options: the date of the run as an input like the files, read from the clock and settable so a run can be repeated; the date of the last commit; or due claims left out of `check`, in a command of their own. Question 2 asked whether determinism belongs in the non-goal or in a requirement. The same day, nikessel narrowed the non-goal (F33) from \"nothing that is not deterministic\" to \"nothing potentially unreliable\", and it became WONT-002, no network access.\n\nSG-VIEW-05 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to write alone, took up the views and diagnostics.",
+    "record": "Session 1, batch 8, question 1 (2026-11-24) set the non-goal \"nothing that is not deterministic\" against claims that fall due, with three options: the date of the run as an input like the files, read from the clock and settable so a run can be repeated; the date of the last commit; or due claims left out of `check`, in a command of their own. Question 2 asked whether determinism belongs in the non-goal or in a requirement. The same day, nikessel narrowed the non-goal (F33) from \"nothing that is not deterministic\" to \"nothing potentially unreliable\", and it became WONT-002, no network access.\n\nSG-VIEW-05 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to write alone, took up the views and diagnostics.\n\nVIEW-D009 (2026-12-02) took the views out of git, so no committed view is compared with a fresh render; the ruling still makes runs and tests repeatable.",
     "refs": [
       {
         "item": "VIEW-D003",
@@ -22,6 +22,10 @@
       {
         "item": "EV-006",
         "revision": "31ec2adc70ab"
+      },
+      {
+        "item": "VIEW-D009",
+        "revision": "54fd5ef96d14"
       }
     ],
     "as_of": {
@@ -101,6 +105,18 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

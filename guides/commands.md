@@ -9,8 +9,7 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Set the autonomy setup first: a ceiling (the default mode is `autonomous`). No item can be
   written before it.
-- Commit what `init` writes. Run `spottor render` once to keep markdown views beside the spec;
-  from then on every write keeps them in step.
+- Commit what `init` writes.
 
 ## new
 
@@ -118,8 +117,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## render
 
-- `render` writes the markdown views from the spec; commit them with the spec. Never edit a view by
-  hand: the next write or render overwrites it, and `check` reports it as out of step.
+- `render` writes the markdown views from the spec, with a `.gitignore` that keeps them out of git;
+  never commit them. Never edit a view by hand: the next render overwrites it.
 
 ## active
 

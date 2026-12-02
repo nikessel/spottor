@@ -1,6 +1,4 @@
-//! `render`: write the markdown views of the specs a run covers.
-
-use std::collections::BTreeMap;
+//! `render`: write the markdown views of the specs a run covers, where git ignores them.
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
@@ -8,28 +6,22 @@ use crate::diag::EXIT_DENIED;
 use crate::store::LockGuard;
 use crate::store::atomic::{remove, write_atomic};
 use crate::store::load::{Outcome, load};
-use crate::view::{self, Views};
+use crate::view::{self, IGNORE_FILE, IGNORE_TEXT, ViewChange, Views};
 use crate::write::diff::unified;
 
 /// Arguments of `render`.
 #[derive(Debug, clap::Args)]
-pub struct RenderArgs {
-    /// Write nothing: list the views out of step, and exit 1 if there are any.
-    #[arg(long)]
-    pub check: bool,
-}
+pub struct RenderArgs {}
 
 /// Run `render`.
-pub fn run(env: &Env, args: RenderArgs) -> Result<u8, CliError> {
+pub fn run(env: &Env, _args: RenderArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
-    let writes = !args.check && env.run == Run::Write;
-    let _lock = if writes {
+    let _lock = if env.run == Run::Write {
         Some(LockGuard::acquire(&repo.lock_path())?)
     } else {
         None
     };
     let specs = env.some_specs(&repo)?;
-    let mut out_of_step = 0usize;
     let mut unreadable = false;
     for dir in specs {
         let shown = repo.relative(&dir).to_owned();
@@ -50,18 +42,18 @@ pub fn run(env: &Env, args: RenderArgs) -> Result<u8, CliError> {
                 shown.display()
             );
         }
-        let views = Views::of(&loaded.spec);
-        let changes = match view::committed(&dir)? {
-            Some(committed) => view::changes(&views, &committed),
-            None => view::changes(&views, &BTreeMap::new()),
-        };
+        let mut changes = view::changes(&Views::of(&loaded.spec), &view::written(&dir)?);
+        let ignore = dir.join(IGNORE_FILE);
+        let old = std::fs::read(&ignore).ok();
+        if old.as_deref() != Some(IGNORE_TEXT.as_bytes()) {
+            changes.push(ViewChange {
+                path: IGNORE_FILE.into(),
+                old,
+                new: Some(IGNORE_TEXT.as_bytes().to_vec()),
+            });
+        }
         for change in changes {
-            out_of_step += 1;
             let path = shown.join(&change.path);
-            if args.check {
-                println!("{}", path.display());
-                continue;
-            }
             if env.run == Run::DryRun {
                 let text = |b: &Option<Vec<u8>>| {
                     b.as_ref().map(|b| String::from_utf8_lossy(b).into_owned())
@@ -88,9 +80,5 @@ pub fn run(env: &Env, args: RenderArgs) -> Result<u8, CliError> {
             }
         }
     }
-    Ok(if unreadable || (args.check && out_of_step > 0) {
-        EXIT_DENIED
-    } else {
-        0
-    })
+    Ok(if unreadable { EXIT_DENIED } else { 0 })
 }

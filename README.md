@@ -12,8 +12,12 @@ cargo remote build
 ./target/host/debug/spottor check --deny-warnings
 ```
 
-The markdown views of the spec are rendered under
-[`docs/spec/spottor/views`](docs/spec/spottor/views) (`spottor render`).
+To read the spec as markdown, render its views locally; they land in `docs/spec/spottor/views`,
+which git ignores:
+
+```sh
+./target/host/debug/spottor render
+```
 
 ## Run it through an agent
 

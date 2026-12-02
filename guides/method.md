@@ -158,7 +158,6 @@ it. A pre-push hook, as `.git/hooks/pre-push`:
 #!/bin/sh
 set -e
 spottor check --deny-warnings
-spottor render --check
 spottor fmt --check
 ```
 
@@ -166,7 +165,6 @@ A CI step, for any CI that runs shell commands:
 
 ```sh
 spottor check --deny-warnings
-spottor render --check
 spottor fmt --check
 ```
 
@@ -189,10 +187,10 @@ The Rust parser built in hashes tokens, so a change of layout alone does not dri
 ## Reading the spec
 
 `spottor render` writes markdown views beside the spec, in `views/`: an index with counts and what
-needs attention, a page per area, the needs, the decisions, the dictionary and a trace table. Once
-the views exist, every write keeps them in step and `check` reports a view that is not. Commit them
-with the spec, so the spec reads without the tool. `spottor show ID` prints one item with its links
-both ways, its writes and its waits; `--format json` gives the same for a program.
+needs attention, a page per area, the needs, the decisions, the dictionary and a trace table. They
+are generated, so they are not committed: `render` writes a `.gitignore` that keeps them out of
+git, and you run it again whenever you want them up to date. `spottor show ID` prints one item
+with its links both ways, its writes and its waits; `--format json` gives the same for a program.
 
 A spec is JSON, one file per item, so that any program can read it without spottor, and so can a
 viewer your agent writes for you. Ask your agent for the view you want, such as a page per area, a

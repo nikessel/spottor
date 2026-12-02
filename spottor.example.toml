@@ -17,9 +17,9 @@ limit = 200
 
 [lints]
 # The level of each check: "allow", "warn" or "deny". A key is a code (M015), a name
-# (missing-context) or a group (model, store, review, lang, anchor, parse, auto, view, strict,
-# pedantic); a code's own entry beats its groups, so a group set here changes only the codes whose
-# lines you leave out. A group has no level of its own until set.
+# (missing-context) or a group (model, store, review, lang, anchor, parse, auto, strict, pedantic);
+# a code's own entry beats its groups, so a group set here changes only the codes whose lines you
+# leave out. A group has no level of its own until set.
 # model = "warn"
 malformed-file = "deny"                  # S001; cannot be lowered
 non-canonical = "warn"                   # S002
@@ -88,8 +88,6 @@ not-a-test = "deny"                      # P002
 lint-not-denied = "deny"                 # P003
 parser-not-allowed = "deny"              # P004
 parse-cache-problem = "warn"             # P005
-view-out-of-step = "deny"                # V001
-views-not-rendered = "allow"             # V002
 
 [govern]
 # The directories whose every file an item governs or a rule excludes. Unset: none.

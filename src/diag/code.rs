@@ -22,8 +22,6 @@ pub enum Group {
     Auto,
     /// Parsers.
     Parse,
-    /// Views.
-    View,
     /// Checks a strict project turns on.
     Strict,
     /// Checks only the pedantic want.
@@ -41,14 +39,13 @@ impl Group {
             Group::Anchor => "anchor",
             Group::Auto => "auto",
             Group::Parse => "parse",
-            Group::View => "view",
             Group::Strict => "strict",
             Group::Pedantic => "pedantic",
         }
     }
 
     /// Every group.
-    pub const ALL: [Group; 10] = [
+    pub const ALL: [Group; 9] = [
         Group::Model,
         Group::Store,
         Group::Review,
@@ -56,7 +53,6 @@ impl Group {
         Group::Anchor,
         Group::Auto,
         Group::Parse,
-        Group::View,
         Group::Strict,
         Group::Pedantic,
     ];
@@ -248,10 +244,6 @@ codes! {
     ParserNotAllowed = ("P004", "parser-not-allowed", Deny, Free, [Parse]);
     /// A parse cache entry that was unreadable or unwritable.
     ParseCacheProblem = ("P005", "parse-cache-problem", Warn, Free, [Parse]);
-    /// A committed view that differs from what `render` would write.
-    ViewOutOfStep = ("V001", "view-out-of-step", Deny, Free, [View]);
-    /// A spec with no views directory (allowed unless a project asks for views).
-    ViewsNotRendered = ("V002", "views-not-rendered", Allow, Free, [View, Strict]);
 }
 
 impl fmt::Display for Code {
