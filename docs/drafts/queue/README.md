@@ -188,3 +188,87 @@ until it is answered.
      that a person who writes by hand names the mode with `--mode`. Built in code/spottor a1b61cf:
      the method guide's section "Who runs spottor", the readme's "Run it through an agent",
      GUIDE-D009 (`options:agent_first:own`) and GUIDE-R010.
+
+## Batch 3: the shape of a spec
+
+nikessel answered in chat on 2026-12-02 (the recording of a fuller answer in the viewer was lost).
+The decisions were shown blind and the two questions with their Suggested. Entry 4 is still open:
+nikessel asked for research and the agent's recommendation, put below as a decide item.
+
+1. **STORE-D005, where each item's file sits.** **Answer:** by kind, "definitely": the agent's
+   choice, picked blind (`options:agent_first:picked`).
+2. **MODEL-Q001, requirements of the whole spec.** **Answer:** area only, the Suggested
+   (`recommend:agent_first:took`). nikessel expects some duplication between areas, small in
+   practice, and asked for objections: the agent has none. A requirement about the whole tool,
+   such as its speed, sits in the area whose behaviour it bounds, and other areas cite it. It
+   confirms MODEL-D016's ruling that requirements always belong to an area.
+3. **MODEL-Q002, whether an area has a lifecycle.** **Answer:** a container only, the Suggested
+   (`recommend:agent_first:took`). MODEL-D001 is reworded so that an area is not a kind of item.
+4. **LANG-D005, the shape of a need.** **Answer:** not decided: nikessel sees pros and cons in
+   every option and likes none clearly, and asked for online research, the pros and cons, and the
+   agent's recommendation. Put below.
+5. **LANG-D004, which subjects a requirement may name.** **Answer:** nikessel's own
+   (`options:agent_first:own`), between `declared` and `per-area`: `spec.json` at the root, which
+   is required, declares the spec's subjects; each area may declare its own too; a requirement
+   names a subject of its own area or of the root. The agent reads "a spec JSON per area" as the
+   area's existing `area.json`, and builds no check that the subject fits the requirement's level
+   (INCOSE's rule R3 in `per-area`), since the answer did not ask for it.
+
+### For nikessel to decide: the shape of a need (LANG-D005)
+
+Put to nikessel in chat on 2026-12-02, after batch 3's entry 4.
+
+A need's sentence today has a requirement's shape: `spottor SHALL let <a user> <act>`. The four
+options in LANG-D005 were: keep that; the user as subject in the present tense (`An author sees
+...`); a user story (`As an author, I want ..., so that ...`); or one free sentence.
+
+What the research adds. INCOSE's Guide to Writing Requirements (v4, 2023) and its Needs and
+Requirements Manual give needs a pattern of their own: `The <stakeholders> need the <entity> to
+<response>`. A need never says `shall`, so it cannot be taken for a requirement, and it is written
+from the stakeholder's side without saying how the need is met (SEBoK, "Stakeholder Needs
+Definition"). The guide's rules apply to both, some only recommended for needs and compulsory for
+requirements. Hull, Jackson and Dick's `<stakeholder> shall be able to <capability>` is the older
+form, but it keeps `shall`. Job stories (`When ..., I want to ..., so I can ...`) and Ulwick's
+outcome statements (`Minimize the time it takes to ...`) serve product discovery: the first is
+longer than a user story and as much a wish, and the second only fits a need about time or
+likelihood (NEED-002, the human sets how far the agent goes, has neither).
+
+Sources: [SEBoK, Stakeholder Needs Definition](https://sebokwiki.org/wiki/Stakeholder_Needs_Definition);
+[INCOSE GtWR v3.1](https://moodle.insa-toulouse.fr/pluginfile.php/121422/mod_folder/content/0/INCOSE_RWG_Guide_to_Writing_Requirements_V3.1_041822.pdf)
+(the need pattern); [INCOSE webinar on GtWR v4](https://www.incose.org/wp-content/uploads/2026/01/webinar_168_wheatcraft_guide_to_writing_requirements_version_4.pdf)
+(rules per need or requirement); [job stories](https://www.scrumexpert.com/knowledge/using-job-stories-instead-of-user-stories/);
+[Ulwick's outcome statements](https://strategyn.com/jobs-to-be-done-template/).
+
+1. **The shape of a need's statement.**
+
+   **Question:** in what shape is a need's statement written?
+   - A. **Keep the requirement's shape** (LANG-D005 as the agent decided it). `spottor SHALL let an
+     author see how much of each item the agent wrote, to judge and compare the parts later.`
+     Cost: a need reads as a requirement, so F15's line between why and how rests on the reader;
+     "spottor SHALL report drift" stays writable.
+   - B. **The user as subject, present tense.** `An author sees how much of each item the agent
+     wrote, to judge and compare the parts later.` Cost: it reads as a fact rather than a need, and
+     strains where the user does not act: `An author never sees a check pass on a spec file that
+     spottor read wrong or only in part.`
+   - C. **A user story.** Cost: about a third longer, so the 25-word limit binds; first person; "I
+     want" is a wish, harder to judge as met.
+   - D. **One free sentence.** Cost: nothing checks that a need names a user or stays about why,
+     so mechanism creeps back in (F15).
+   - E. **The stakeholder needs the product to (INCOSE).** `An author needs spottor to show how
+     much of each item the agent wrote, to judge and compare the parts later.` `An author needs
+     spottor never to pass a check on a spec file that it read wrong or only in part.` The
+     stakeholder is the subject and is checked against the declared user groups, as entry 5 checks
+     a requirement's subject; the product is named; there is no `SHALL`. Cost: one more sentence
+     pattern to parse and teach; all 32 needs are reworded with their meaning kept, and the 171
+     requirements under them come back for a short review; with one main group, most needs start
+     "An author needs spottor to", which repeats as "As a user" does in stories; the users named
+     today ("a reader", "a builder", "the human") become a declared group or are reworded.
+
+   **Suggested:** E. It keeps what each other option gets right: the user's side from B and C,
+   checks from A, and a short sentence, and it avoids their faults. The need names who needs it, so
+   it reads well where the user does not act (NEED-020), and with no `SHALL` it can never be read
+   as a requirement, which is the line F15 drew. It is also the form the standard uses, which a
+   reader from systems engineering already knows.
+
+   **Why you:** every spec writes needs first, a change later rewords all of them and reviews every
+   requirement, and the answer decides how F15, your ruling, is kept.
