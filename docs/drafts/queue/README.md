@@ -214,6 +214,25 @@ nikessel asked for research and the agent's recommendation, put below as a decid
    area's existing `area.json`, and builds no check that the subject fits the requirement's level
    (INCOSE's rule R3 in `per-area`), since the answer did not ask for it.
 
+Entries 1, 2, 3 and 5 are built in code/spottor 6002d0c (spec) and 28195a5 (code), on
+2026-12-02. STORE-D005 is reviewed for nikessel. MODEL-D039 answers MODEL-Q001 and MODEL-D040
+answers MODEL-Q002, and both questions retire as answered. MODEL-D001's ruling now lists eleven
+kinds and says an area is not one. LANG-D010 supersedes LANG-D004 and adds nikessel's option
+`spec-and-area`. LANG-R004 is reworded so that a subject must be declared for the whole spec or
+for the requirement's own area. LANG-R014 is new: an area's `subjects` in `area.json` hold only for
+its own requirements.
+
+Found while building it, for nikessel:
+- A dictionary term of kind system still declares a subject, so there are two ways to declare one.
+  It was kept, so as not to remove behaviour unasked.
+- No check warns when the same subject is declared both for the root and for an area.
+- No command adds subjects; `spec.json` and `area.json` are edited by hand, as `spec.json` was
+  before.
+- MODEL-D001 still counts "finding" as a kind, though a finding has no state either, the same gap
+  that MODEL-Q002 closed for areas.
+- LANG-D005 got two context writes at `autonomous` that replace its reference to LANG-D004 with
+  LANG-D010. The second changed nothing but is still on the record.
+
 ### For nikessel to decide: the shape of a need (LANG-D005)
 
 Put to nikessel in chat on 2026-12-02, after batch 3's entry 4.
