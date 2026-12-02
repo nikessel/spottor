@@ -355,3 +355,10 @@ item: its prose is one escaped JSON line, hard to read in a file and in a diff.
    statement, question or ruling as a quote; the prose fields under fixed `##` headings; then one
    `json` block under `## Record` with every structured field. Cost, beyond B's: a folder on GitHub
    lists files by number (`001.md`), not by title, so nothing lists a whole area at a glance.
+
+   **Answer (nikessel, 2026-12-02, in chat):** keep JSON (`recommend:agent_first:other+discussed`):
+   "rendering the markdown is not a perfect solution" either. The spec viewer will be open-sourced,
+   and the documentation says that an agent can live-code intuitive ways to visualize a spec. The
+   agent records the review of STORE-D001 and writes the passage, without naming the viewer until
+   it is published. Still open: whether the views stay committed, and how and when the viewer is
+   published.

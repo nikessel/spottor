@@ -48,7 +48,7 @@
         { "id": "LANG-D004", "why": "Which subjects a requirement may name, and whether spottor checks them. Medium confidence, costly.", "answered": {"date": "2026-12-02", "text": "Your own: spec.json at the root (required) declares the subjects, each area may declare its own in area.json, and a requirement names a subject of its own area or of the root."} },
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the shape of a need (LANG-D005)", "n": 1, "title": "The shape of a need's statement, after research", "answered": {"date": "2026-12-02", "text": "E: the stakeholder needs the product to (\"An author needs spottor to ...\"). Built after batch 3's other answers."},
           "why": "Your answer to entry 4 asked for research, the pros and cons and the agent's recommendation. Every spec writes needs first, so a change later rewords them all." },
-        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the format of an item's file (STORE-D001)", "n": 1, "title": "The format of an item's file: JSON, or markdown with a JSON block",
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the format of an item's file (STORE-D001)", "n": 1, "title": "The format of an item's file: JSON, or markdown with a JSON block", "answered": {"date": "2026-12-02", "text": "Keep JSON. The spec viewer will be open-sourced, and the docs say that an agent can live-code intuitive ways to visualize a spec."},
           "why": "You raised it in chat: reading the spec on GitHub. It reverses a decision of yours that is one-way to undo." }
       ]
     },
