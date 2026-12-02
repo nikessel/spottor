@@ -6,7 +6,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 
 - **Risk:** low
 - **May depend on:** [MODEL](../areas/MODEL.md) Item model, [STORE](../areas/STORE.md) Storage
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ Anchors from items to content, the hashes that show drift, governed directories,
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D013](../areas/ANCHOR.md#anchor-d013) What an anchor selects
 - **Terms:** `anchor`, `author`, `content file`, `spottor`
-- **Implemented in:** `src/anchor/selector.rs::Target` (autonomous), `src/anchor/resolve.rs::<Resolver<'a>>::select` (autonomous), `src/cli/commands/anchor.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol` (autonomous), test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error` (autonomous), test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back` (autonomous), test: `src/anchor/selector.rs::tests::bad_selectors_are_refused` (autonomous), test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with` (autonomous)
+- **Implemented in:** `src/anchor/selector.rs::Target` (before:autonomous), `src/anchor/resolve.rs::<Resolver<'a>>::select` (before:autonomous), `src/cli/commands/anchor.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol` (before:autonomous), test: `tests/anchor.rs::a_stored_selector_that_does_not_parse_is_an_error` (before:autonomous), test: `src/anchor/selector.rs::tests::each_kind_of_selector_parses_and_prints_back` (before:autonomous), test: `src/anchor/selector.rs::tests::bad_selectors_are_refused` (before:autonomous), test: `tests/anchor.rs::an_anchor_is_removed_by_the_selector_it_was_added_with` (before:autonomous)
 
 **Summary.**
 
@@ -49,14 +49,14 @@ An **anchor** points a requirement at the content it implements or enforces. Onl
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `blob`, `git`, `spottor`
-- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (autonomous), `src/anchor/hash.rs::<Format>::blob` (autonomous), `src/anchor/hash.rs::<Format>::tree` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids` (autonomous)
+- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::dir_tree` (before:autonomous), `src/anchor/hash.rs::<Format>::blob` (before:autonomous), `src/anchor/hash.rs::<Format>::tree` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_file_is_hashed_as_gits_blob_and_a_directory_as_gits_tree` (before:autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_ids` (before:autonomous)
 
 **Summary.**
 
@@ -74,14 +74,14 @@ A directory takes git's tree hash, and a part of a file the blob hash of its sel
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/checks.rs::check_anchor` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed` (autonomous)
+- **Implemented in:** `src/anchor/drift.rs::status` (before:autonomous), `src/anchor/checks.rs::check_anchor` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::changed_content_is_reported_as_drift_until_reviewed` (before:autonomous)
 
 **Summary.**
 
@@ -99,14 +99,14 @@ The reviewed hash is the one in the code record (ANCHOR-D010). A changed anchor 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content; [ANCHOR-D016](../areas/ANCHOR.md#anchor-d016) Where the reviewed hash of an anchor is kept
 - **Terms:** `anchor`, `content`, `drift`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::status` (autonomous), `src/anchor/hash.rs::<ObjectId>::matches` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift` (autonomous), test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id` (autonomous)
+- **Implemented in:** `src/anchor/drift.rs::status` (before:autonomous), `src/anchor/hash.rs::<ObjectId>::matches` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::unchanged_content_reports_no_drift` (before:autonomous), test: `src/anchor/hash.rs::tests::a_reviewed_prefix_matches_its_id` (before:autonomous)
 
 **Summary.**
 
@@ -124,14 +124,14 @@ A stored prefix of the hash matches any full hash that starts with it.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [ANCHOR-D004](../areas/ANCHOR.md#anchor-d004) What a heading anchor selects
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/anchor/resolve.rs::sections` (autonomous), `src/anchor/selector.rs::slugify` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_heading_section_ends_before_the_next_heading_of_its_level` (autonomous), test: `src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it` (autonomous)
+- **Implemented in:** `src/anchor/resolve.rs::sections` (before:autonomous), `src/anchor/selector.rs::slugify` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_heading_section_ends_before_the_next_heading_of_its_level` (before:autonomous), test: `src/anchor/selector.rs::tests::a_heading_slug_is_made_as_github_makes_it` (before:autonomous)
 
 **Summary.**
 
@@ -149,14 +149,14 @@ The section ends at the next heading of the same or a higher level (`##` ends at
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/anchor/resolve.rs::<Resolver<'a>>::relocate` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::renames` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (autonomous), test: `tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess` (autonomous), test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved` (autonomous), test: `tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost` (autonomous)
+- **Implemented in:** `src/anchor/resolve.rs::<Resolver<'a>>::relocate` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::renames` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (before:autonomous), test: `tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess` (before:autonomous), test: `tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved` (before:autonomous), test: `tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost` (before:autonomous)
 
 **Summary.**
 
@@ -174,14 +174,14 @@ The search covers the same file, or the file it was renamed to, as git finds an 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D003](../areas/ANCHOR.md#anchor-d003) What happens when an anchored range no longer matches
 - **Terms:** `anchor`, `author`, `spottor`
-- **Implemented in:** `src/cli/commands/anchor.rs::fix_moved` (autonomous), `src/cli/commands/check.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (autonomous), test: `tests/anchor.rs::fix_moves_the_anchors_of_one_spec_when_another_does_not_read` (autonomous)
+- **Implemented in:** `src/cli/commands/anchor.rs::fix_moved` (before:autonomous), `src/cli/commands/check.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place` (before:autonomous), test: `tests/anchor.rs::fix_moves_the_anchors_of_one_spec_when_another_does_not_read` (before:autonomous)
 
 **Summary.**
 
@@ -199,14 +199,14 @@ The fix rewrites the key of the code record and every live requirement that name
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-013](../needs.md#need-013) Nothing goes unspecified unnoticed
 - **Cites:** [ANCHOR-D006](../areas/ANCHOR.md#anchor-d006) How a spec says which content must be governed
 - **Terms:** `content file`, `govern`, `spottor`
-- **Implemented in:** `src/anchor/govern.rs::check` (autonomous), `src/anchor/govern.rs::scan` (autonomous), `src/anchor/govern.rs::<GovernSection>::from_config` (autonomous), `src/anchor/govern.rs::pattern_matches` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning` (autonomous), test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error` (autonomous), test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error` (autonomous), test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs` (autonomous), test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files` (autonomous)
+- **Implemented in:** `src/anchor/govern.rs::check` (before:autonomous), `src/anchor/govern.rs::scan` (before:autonomous), `src/anchor/govern.rs::<GovernSection>::from_config` (before:autonomous), `src/anchor/govern.rs::pattern_matches` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_ungoverned_file_in_a_governed_directory_is_a_warning` (before:autonomous), test: `tests/anchor.rs::an_exclusion_without_a_reason_is_an_error` (before:autonomous), test: `tests/anchor.rs::a_content_configuration_that_does_not_read_is_an_error` (before:autonomous), test: `src/anchor/govern.rs::tests::patterns_match_paths_and_globs` (before:autonomous), test: `tests/anchor.rs::a_governed_directory_named_from_the_root_with_a_dot_governs_its_files` (before:autonomous)
 
 **Summary.**
 
@@ -224,14 +224,14 @@ The directories are `[govern] dirs` in `spottor.toml`, and the exclusions `[gove
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D007](../areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id
 - **Terms:** `content file`, `id`, `spec`, `spottor`
-- **Implemented in:** `src/anchor/govern.rs::ids_in` (autonomous), `src/anchor/govern.rs::given_ids` (autonomous), `src/anchor/govern.rs::scan` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error` (autonomous), test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids` (autonomous), test: `tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned` (autonomous)
+- **Implemented in:** `src/anchor/govern.rs::ids_in` (before:autonomous), `src/anchor/govern.rs::given_ids` (before:autonomous), `src/anchor/govern.rs::scan` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_spec_id_in_a_content_file_is_an_error` (before:autonomous), test: `src/anchor/govern.rs::tests::only_ids_the_spec_has_given_count_as_spec_ids` (before:autonomous), test: `tests/anchor.rs::a_content_file_that_does_not_read_is_reported_and_the_rest_still_scanned` (before:autonomous)
 
 **Summary.**
 
@@ -249,14 +249,14 @@ Only ids the spec has given count (live, retired, tombstoned or unreadable items
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D008](../areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items
 - **Terms:** `govern`, `spottor`
-- **Implemented in:** `src/anchor/which.rs::which` (autonomous), `src/anchor/which.rs::governing` (autonomous), `src/cli/commands/which.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_that_govern_a_file_or_a_line` (autonomous)
+- **Implemented in:** `src/anchor/which.rs::which` (before:autonomous), `src/anchor/which.rs::governing` (before:autonomous), `src/cli/commands/which.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_that_govern_a_file_or_a_line` (before:autonomous)
 
 **Summary.**
 
@@ -274,14 +274,14 @@ Spec ids are kept out of content, so `spottor which FILE` is the way from a file
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
 - **Cites:** [ANCHOR-D008](../areas/ANCHOR.md#anchor-d008) How a person gets from a file to its items
 - **Terms:** `govern`, `spottor`
-- **Implemented in:** `src/anchor/which.rs::which` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs` (autonomous)
+- **Implemented in:** `src/anchor/which.rs::which` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::which_lists_the_items_beside_a_file_none_governs` (before:autonomous)
 
 **Summary.**
 
@@ -299,14 +299,14 @@ A new file has no items yet, but those of its neighbours are likely the ones a c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D009](../areas/ANCHOR.md#anchor-d009) What a drift report shows
 - **Terms:** `anchor`, `content`, `drift`, `git`, `spottor`
-- **Implemented in:** `src/anchor/drift.rs::reviewed_diff` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_blob` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_tree` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::store` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content` (autonomous)
+- **Implemented in:** `src/anchor/drift.rs::reviewed_diff` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_blob` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::held_tree` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::store` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_drift_shows_the_diff_from_the_reviewed_content` (before:autonomous)
 
 **Summary.**
 
@@ -324,14 +324,14 @@ A reviewer judges drift by what changed, so the report shows the diff from the r
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
 - **Terms:** `spottor`
-- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (autonomous), `src/cli/commands/check.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::check_reports_the_share_of_built_requirements` (autonomous)
+- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (before:autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (before:autonomous), `src/cli/commands/check.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::check_reports_the_share_of_built_requirements` (before:autonomous)
 
 **Summary.**
 
@@ -349,14 +349,14 @@ A requirement counts as built once it has an implementation anchor and no note o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
 - **Terms:** `construction`, `enforcer`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::reasons` (autonomous), `src/cli/commands/anchor.rs::ensure_enforcer` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error` (autonomous), test: `tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::reasons` (before:autonomous), `src/cli/commands/anchor.rs::ensure_enforcer` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_without_a_reason_is_an_error` (before:autonomous), test: `tests/anchor.rs::an_enforcer_anchor_of_a_class_the_requirement_does_not_list_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -374,14 +374,14 @@ An **enforcer** is what keeps a requirement true, in classes from construction t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
 - **Terms:** `anchor`, `deferral`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::anchors` (autonomous), `src/anchor/mod.rs::build_deferred` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::anchors` (before:autonomous), `src/anchor/mod.rs::build_deferred` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_active_requirement_neither_built_nor_deferred_is_a_warning` (before:autonomous)
 
 **Summary.**
 
@@ -399,14 +399,14 @@ Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts on
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named
 - **Terms:** `code`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::records` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::code_with_no_record_is_an_error` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::records` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::code_with_no_record_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -424,14 +424,14 @@ It is reported as C011, `code-record-missing`, whose level is fixed: the configu
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [ANCHOR-D010](../areas/ANCHOR.md#anchor-d010) How code records are stored and named
 - **Terms:** `code record`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::records` (autonomous), `src/cli/commands/anchor.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_record_no_requirement_names_is_an_error` (autonomous), test: `tests/anchor.rs::a_record_is_dropped_once_no_requirement_names_it` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::records` (before:autonomous), `src/cli/commands/anchor.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_record_no_requirement_names_is_an_error` (before:autonomous), test: `tests/anchor.rs::a_record_is_dropped_once_no_requirement_names_it` (before:autonomous)
 
 **Summary.**
 
@@ -449,14 +449,14 @@ A retired requirement counts as naming its records, so they stay with it. `spott
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [ANCHOR-D011](../areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written
 - **Terms:** `enforcer`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::requirement` (autonomous)
-- **Enforced in:** test: `tests/view.rs::an_enforcer_naming_a_shared_reason_shows_its_text` (autonomous)
+- **Implemented in:** `src/view/pages.rs::requirement` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::an_enforcer_naming_a_shared_reason_shows_its_text` (before:autonomous)
 
 **Summary.**
 
@@ -468,14 +468,14 @@ A weaker enforcer may name a reason the spec holds once. A reader needs the reas
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [ANCHOR-D011](../areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written
 - **Terms:** `enforcer`, `spec`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::reasons` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::reasons` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds` (before:autonomous)
 
 **Summary.**
 
@@ -487,14 +487,14 @@ An enforcer naming a shared reason the spec lacks gives no reason at all, as aft
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [ANCHOR-D011](../areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written
 - **Terms:** `amend`, `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/amend.rs::reword_reason` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names` (autonomous)
+- **Implemented in:** `src/cli/commands/amend.rs::reword_reason` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names` (before:autonomous)
 
 **Summary.**
 
@@ -506,14 +506,14 @@ A shared reason is written once in the spec and named by many enforcers. Amend a
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
 - **Terms:** `author`, `spottor`, `statement`
-- **Implemented in:** `src/cli/commands/anchor.rs::run` (autonomous), `src/model/kinds.rs::Anchors` (autonomous), `src/anchor/mod.rs::build_of` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::the_note_of_what_is_not_built_stands_beside_an_implementation_anchor` (autonomous)
+- **Implemented in:** `src/cli/commands/anchor.rs::run` (before:autonomous), `src/model/kinds.rs::Anchors` (before:autonomous), `src/anchor/mod.rs::build_of` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::the_note_of_what_is_not_built_stands_beside_an_implementation_anchor` (before:autonomous)
 
 **Summary.**
 
@@ -529,14 +529,14 @@ A requirement whose code does part of its statement says in words what is left, 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/anchor/checks.rs::anchors` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_requirement_built_in_part_is_a_warning_until_finished_or_deferred` (autonomous)
+- **Implemented in:** `src/anchor/checks.rs::anchors` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_requirement_built_in_part_is_a_warning_until_finished_or_deferred` (before:autonomous)
 
 **Summary.**
 
@@ -554,14 +554,14 @@ The warning is C013. A deferral of the build, held by the requirement or its are
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
 - **Terms:** `spottor`
-- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (autonomous), `src/cli/commands/check.rs::run` (autonomous), `src/review/points.rs::area_built` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::the_share_counts_a_requirement_built_in_part_apart` (autonomous)
+- **Implemented in:** `src/anchor/mod.rs::<BuiltShare>::of` (before:autonomous), `src/anchor/mod.rs::<BuiltShare>::summary` (before:autonomous), `src/cli/commands/check.rs::run` (before:autonomous), `src/review/points.rs::area_built` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::the_share_counts_a_requirement_built_in_part_apart` (before:autonomous)
 
 **Summary.**
 
@@ -577,14 +577,14 @@ The share of built requirements counts only those built in full, so that one bui
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
 - **Terms:** `spottor`, `view`
-- **Implemented in:** `src/view/show.rs::show` (autonomous), `src/view/show.rs::<Shown>::to_text` (autonomous), `src/view/pages.rs::requirement` (autonomous), `src/view/pages.rs::implemented` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::show_and_the_views_say_what_is_not_built` (autonomous)
+- **Implemented in:** `src/view/show.rs::show` (before:autonomous), `src/view/show.rs::<Shown>::to_text` (before:autonomous), `src/view/pages.rs::requirement` (before:autonomous), `src/view/pages.rs::implemented` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::show_and_the_views_say_what_is_not_built` (before:autonomous)
 
 **Summary.**
 
@@ -600,14 +600,14 @@ A reader of `show`, an area page or the trace table sees what of a requirement i
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `content`, `spottor`
-- **Implemented in:** `src/anchor/hash.rs::Format` (autonomous), `src/anchor/content.rs::object_format` (autonomous)
-- **Enforced in:** test: `tests/hash.rs::a_sha256_repository_hashes_files_and_directories_as_git_does` (autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_sha256_ids` (autonomous)
+- **Implemented in:** `src/anchor/hash.rs::Format` (before:autonomous), `src/anchor/content.rs::object_format` (before:autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_sha256_repository_hashes_files_and_directories_as_git_does` (before:autonomous), test: `src/anchor/hash.rs::tests::the_empty_blob_and_tree_have_gits_sha256_ids` (before:autonomous)
 
 **Summary.**
 
@@ -623,14 +623,14 @@ The format is read from `extensions.objectFormat` in the config of the repositor
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [ANCHOR-D015](../areas/ANCHOR.md#anchor-d015) Which hash an anchor holds for its content
 - **Terms:** `anchor`, `git`, `spottor`
-- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::blobs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::hash_files` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::content` (autonomous)
-- **Enforced in:** test: `tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters` (autonomous)
+- **Implemented in:** `src/anchor/content.rs::<Worktree<'a>>::blobs` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::hash_files` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::content` (before:autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_file_is_hashed_as_git_stores_it_after_its_filters` (before:autonomous)
 
 **Summary.**
 
@@ -648,7 +648,7 @@ Git hashes the files (`git hash-object --stdin-paths`), applying the line ending
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -737,7 +737,7 @@ The points raised with them: recording a new start line is a write, which `check
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -821,7 +821,7 @@ F14 (nikessel, 2026-11-23) gave the example of a privacy policy in markdown as c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `construction`
@@ -922,7 +922,7 @@ Draft SG-CONT-05 kept this from toulmin 0.6.0, minus its measurement classes, wh
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `govern`, `spec`
@@ -1011,7 +1011,7 @@ F19 (nikessel, 2026-11-23): any directory, with configuration that cascades. Ses
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `id`, `spec`
@@ -1111,7 +1111,7 @@ The review pass after the build found that the scan reads fewer files than "a co
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `govern`
@@ -1200,7 +1200,7 @@ toulmin 0.6.0 had `which`. Draft SG-CONT-08 proposed `which FILE[:LINE]`, with n
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `drift`, `git`
@@ -1289,7 +1289,7 @@ Draft SG-CONT-09 raised the question, marked for review, noting that the reviewe
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `code record`, `selector`, `spec`
 
@@ -1370,7 +1370,7 @@ Written for the design of context (2026-11-26), after nikessel ruled that the co
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [ANCHOR-D005](../areas/ANCHOR.md#anchor-d005) How a requirement records what implements and enforces it
 - **Terms:** `enforcer`, `spec`
@@ -1464,7 +1464,7 @@ The 151 copies came from the build of 2026-11-25, when every requirement was anc
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `anchor`, `defer`, `rest`
 
@@ -1574,7 +1574,7 @@ Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (ru
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -1676,7 +1676,7 @@ It was first ruled together with how an item's anchors combine, as ANCHOR-D001, 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -1753,7 +1753,7 @@ It was first ruled together with what an anchor selects, as ANCHOR-D001, and spl
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `blob`, `content`, `git`
@@ -1819,7 +1819,7 @@ It was first ruled together with where the reviewed hash is kept, as ANCHOR-D002
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `spec file`
@@ -1889,7 +1889,7 @@ It was first ruled together with which hash an anchor holds, as ANCHOR-D002, and
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1961,7 +1961,7 @@ Found by the fidelity review after the build (2026-11-25): the decision says any
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2026,7 +2026,7 @@ Found by the invalid-states review after the build (2026-11-25, finding 11): a l
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2111,7 +2111,7 @@ Found by the fidelity review after the build (2026-11-25, finding 31): a directo
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

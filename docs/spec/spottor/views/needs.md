@@ -10,7 +10,7 @@
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Needs:** [NEED-001](needs.md#need-001) A developer can explain the product and defend it; [NEED-002](needs.md#need-002) The human decides how far the agent goes; [NEED-003](needs.md#need-003) Later, one can tell what the agent wrote; [NEED-004](needs.md#need-004) Care matches what is at stake; [NEED-005](needs.md#need-005) The human keeps knowing what was built; [NEED-006](needs.md#need-006) Decisions come before the content that carries them out; [NEED-007](needs.md#need-007) A reader can tell built from planned; [NEED-008](needs.md#need-008) A reader knows how far to trust each item; [NEED-009](needs.md#need-009) A commitment is never on unstated weak grounds; [NEED-010](needs.md#need-010) A claim that no content can show false comes back for review; [NEED-011](needs.md#need-011) A builder adds nothing unwanted; [NEED-012](needs.md#need-012) The spec and the content it governs stay in step; [NEED-013](needs.md#need-013) Nothing goes unspecified unnoticed; [NEED-014](needs.md#need-014) Whoever changes content finds the spec about it; [NEED-015](needs.md#need-015) Any content can be specified, not only code; [NEED-016](needs.md#need-016) Items are written right the first time; [NEED-017](needs.md#need-017) Each statement reads one way; [NEED-018](needs.md#need-018) A citation stays correct; [NEED-019](needs.md#need-019) The spec holds what matters now, without losing what came before; [NEED-020](needs.md#need-020) A check never passes on a misread file; [NEED-021](needs.md#need-021) A spec is usable without the tool; [NEED-022](needs.md#need-022) It fits any repository's layout; [NEED-023](needs.md#need-023) An upgrade never silently breaks a spec; [NEED-024](needs.md#need-024) A newer spec is read when nothing breaks; [NEED-025](needs.md#need-025) It is fast enough to run on every edit; [NEED-026](needs.md#need-026) It stays fast on a very large repository; [NEED-027](needs.md#need-027) It does not flood its caller; [NEED-028](needs.md#need-028) Existing content can be specified; [NEED-029](needs.md#need-029) A person reads the whole spec; [NEED-030](needs.md#need-030) A run cut short never breaks a spec; [NEED-031](needs.md#need-031) Time is measured, not estimated; [NEED-032](needs.md#need-032) The documented defaults are the tool's defaults
 
 **Summary.**
@@ -33,7 +33,7 @@ F39, raised by nikessel in session 2, batch 3 (2026-11-24). In batch 4 (2026-11-
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -57,7 +57,7 @@ Session 2, batch 5, question 2 (2026-11-25): nikessel named two groups, the auth
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [GUIDE-R006](areas/GUIDE.md#guide-r006) A guide on context; [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected (retired); [MODEL-R017](areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R019](areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](areas/MODEL.md#model-r020) A missing part of a context; [MODEL-R021](areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](areas/MODEL.md#model-r022) What a level counts; [MODEL-R025](areas/MODEL.md#model-r025) Context on command; [MODEL-R026](areas/MODEL.md#model-r026) Options on command; [MODEL-R027](areas/MODEL.md#model-r027) Every option chosen or rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral; [VIEW-R010](areas/VIEW.md#view-r010) The choice after the options; [VIEW-R011](areas/VIEW.md#view-r011) A decision shown blind
 
@@ -83,9 +83,9 @@ Session 1, question 1 (2026-11-23), nikessel on who the tool is for: "developers
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R027](areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling
+- **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R027](areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling; [AUTO-R029](areas/AUTO.md#auto-r029) The default mode is autonomous
 
 **Summary.**
 
@@ -109,9 +109,9 @@ F1, raised by nikessel at the start of session 1 (2026-11-23): the agent began t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost (retired); [AUTO-R011](areas/AUTO.md#auto-r011) The code mode (retired); [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes (retired); [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act
+- **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost (retired); [AUTO-R011](areas/AUTO.md#auto-r011) The code mode (retired); [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes (retired); [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act; [AUTO-R028](areas/AUTO.md#auto-r028) Only a possible mode; [AUTO-R030](areas/AUTO.md#auto-r030) An old mode is not written again
 
 **Summary.**
 
@@ -133,7 +133,7 @@ It came from session 1 (2026-11-23), as N3 of the needs draft, from toulmin 0.6.
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R006](areas/AUTO.md#auto-r006) The strictest ceiling
 
@@ -159,7 +159,7 @@ F6, from session 0 (2026-11-23), where nikessel asked that risk be tagged relati
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R003](areas/GUIDE.md#guide-r003) The method guide; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-R018](areas/REVIEW.md#review-r018) A review joins the context; [REVIEW-R019](areas/REVIEW.md#review-r019) A review only for the person acted for; [REVIEW-R020](areas/REVIEW.md#review-r020) When a human last saw it; [REVIEW-R021](areas/REVIEW.md#review-r021) Changed since a human saw it
 
@@ -186,7 +186,7 @@ F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R015](areas/MODEL.md#model-r015) A one-way requirement rests on a decision
 
@@ -212,7 +212,7 @@ Session 1, question 1 (2026-11-23), nikessel on the problem: "code locks decisio
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R013](areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R014](areas/ANCHOR.md#anchor-r014) A weaker enforcer says why; [ANCHOR-R015](areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred; [ANCHOR-R021](areas/ANCHOR.md#anchor-r021) Marking a requirement built in part; [ANCHOR-R022](areas/ANCHOR.md#anchor-r022) Built in part is a warning; [ANCHOR-R023](areas/ANCHOR.md#anchor-r023) Built in part is counted apart; [ANCHOR-R024](areas/ANCHOR.md#anchor-r024) What is not built is shown; [GUIDE-R007](areas/GUIDE.md#guide-r007) Build a requirement in full; [PARSE-R007](areas/PARSE.md#parse-r007) What counts as a test; [PARSE-R008](areas/PARSE.md#parse-r008) A lint enforcer is denied; [VIEW-R007](areas/VIEW.md#view-r007) A trace table
 
@@ -237,7 +237,7 @@ Session 1 (2026-11-23), N7 of the needs draft, joining toulmin 0.6.0's needs 013
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R001](areas/MODEL.md#model-r001) No likelihood below high confidence; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
@@ -263,7 +263,7 @@ Session 1 (2026-11-23), N8 of the needs draft, from toulmin 0.6.0's need 004 (sh
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R006](areas/REVIEW.md#review-r006) Weak grounds wait or say why
 
@@ -287,7 +287,7 @@ F24, raised by nikessel on 2026-11-23 while correcting the README's story: the t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded; [REVIEW-R024](areas/REVIEW.md#review-r024) Doing a deferred act ends its deferral; [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error
 
@@ -319,7 +319,7 @@ Session 1 (2026-11-23), N10 of the needs draft, from toulmin 0.6.0's need 006 (r
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R016](areas/MODEL.md#model-r016) A non-goal names its guards
 
@@ -343,7 +343,7 @@ F16 (2026-11-23), on reading toulmin 0.6.0's seventeen non-goals: the agent had 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R003](areas/ANCHOR.md#anchor-r003) Drift is reported; [ANCHOR-R004](areas/ANCHOR.md#anchor-r004) No change, no drift; [ANCHOR-R006](areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](areas/ANCHOR.md#anchor-r007) Fix records the new place; [ANCHOR-R012](areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-R016](areas/ANCHOR.md#anchor-r016) Code with no record; [ANCHOR-R017](areas/ANCHOR.md#anchor-r017) A record no requirement names; [PARSE-R004](areas/PARSE.md#parse-r004) A formatter run is never drift; [PARSE-R005](areas/PARSE.md#parse-r005) Comments never drift; [REVIEW-R022](areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](areas/REVIEW.md#review-r023) What a context explains
 
@@ -369,7 +369,7 @@ Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R008](areas/ANCHOR.md#anchor-r008) Ungoverned files are warnings
 
@@ -393,7 +393,7 @@ Session 1 (2026-11-23), N14 of the needs draft, from toulmin 0.6.0's need 016 (s
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R009](areas/ANCHOR.md#anchor-r009) No spec id in content; [ANCHOR-R010](areas/ANCHOR.md#anchor-r010) From a file to its items; [ANCHOR-R011](areas/ANCHOR.md#anchor-r011) From a file to its neighbours
 
@@ -417,7 +417,7 @@ Session 1 (2026-11-23), N15 of the needs draft, from toulmin 0.6.0's need 018 (l
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [GUIDE-R009](areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
 
@@ -441,7 +441,7 @@ Session 1, question 1 (2026-11-23), nikessel: "In principle an anchor can point 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R020](areas/ANCHOR.md#anchor-r020) Amend adds a shared reason; [CLI-R001](areas/CLI.md#cli-r001) A write that adds an error; [CLI-R002](areas/CLI.md#cli-r002) A dry run; [CLI-R017](areas/CLI.md#cli-r017) A subcommand for each kind; [CLI-R020](areas/CLI.md#cli-r020) A fixture for each diagnostic; [GUIDE-R001](areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R002](areas/GUIDE.md#guide-r002) A guide for each kind; [GUIDE-R004](areas/GUIDE.md#guide-r004) The rules at the end of help; [GUIDE-R008](areas/GUIDE.md#guide-r008) Each section of a guide is anchored; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-R003](areas/LANG.md#lang-r003) The pattern of a requirement; [LANG-R011](areas/LANG.md#lang-r011) One text checked alone; [MODEL-R003](areas/MODEL.md#model-r003) No cycle of parents; [MODEL-R004](areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](areas/MODEL.md#model-r005) Citations follow the area dependencies
 
@@ -465,7 +465,7 @@ Session 1 (2026-11-23), N17 of the needs draft, from toulmin 0.6.0's need 007 (s
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
 
@@ -489,7 +489,7 @@ Session 1 (2026-11-23), N18 of the needs draft, from toulmin 0.6.0's need 008 (o
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R019](areas/ANCHOR.md#anchor-r019) A shared reason the spec lacks; [CLI-R009](areas/CLI.md#cli-r009) Move to another area; [CLI-R010](areas/CLI.md#cli-r010) Mentions follow a new id; [CLI-R011](areas/CLI.md#cli-r011) An old id still leads to its item; [CLI-R012](areas/CLI.md#cli-r012) A collision takes the next id; [CLI-R013](areas/CLI.md#cli-r013) Amend keeps the id; [CLI-R014](areas/CLI.md#cli-r014) The main branch is found; [LANG-R009](areas/LANG.md#lang-r009) A new definition brings users back; [MODEL-R007](areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](areas/MODEL.md#model-r008) No id held twice; [MODEL-R009](areas/MODEL.md#model-r009) No broken link; [MODEL-R018](areas/MODEL.md#model-r018) A change of context keeps the revision; [MODEL-R023](areas/MODEL.md#model-r023) A reference to no item; [MODEL-R024](areas/MODEL.md#model-r024) A lost quote; [REVIEW-R001](areas/REVIEW.md#review-r001) A changed citation is due; [REVIEW-R013](areas/REVIEW.md#review-r013) A review records the revisions; [REVIEW-R014](areas/REVIEW.md#review-r014) A rephrase is marked
 
@@ -513,7 +513,7 @@ Session 1 (2026-11-23), N19 of the needs draft, from toulmin 0.6.0's need 002 (a
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R010](areas/MODEL.md#model-r010) One lifecycle; [MODEL-R011](areas/MODEL.md#model-r011) Retired items leave the main files; [MODEL-R012](areas/MODEL.md#model-r012) A cause for each retired item; [REVIEW-R004](areas/REVIEW.md#review-r004) Every deferral comes back; [REVIEW-R008](areas/REVIEW.md#review-r008) A deferred act holds back its warnings; [REVIEW-R016](areas/REVIEW.md#review-r016) A deferred area defers its items
 
@@ -537,7 +537,7 @@ F10 (2026-11-23): toulmin 0.6.0 never deleted an item, and withdrawn and superse
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [PARSE-R006](areas/PARSE.md#parse-r006) A file that does not parse; [STORE-R004](areas/STORE.md#store-r004) A malformed file is never loaded
 
@@ -561,7 +561,7 @@ Session 1 (2026-11-23), N21 of the needs draft, from toulmin 0.6.0's need 012 (t
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [ANCHOR-R025](areas/ANCHOR.md#anchor-r025) The object format of the repository; [ANCHOR-R026](areas/ANCHOR.md#anchor-r026) Content as git would store it; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
 
@@ -585,7 +585,7 @@ Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (a
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git; [CLI-R019](areas/CLI.md#cli-r019) A typed path from where spottor runs; [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-R009](areas/STORE.md#store-r009) Each spec below the run; [STORE-R010](areas/STORE.md#store-r010) The lock is in the git directory; [STORE-R015](areas/STORE.md#store-r015) The spec around the run; [STORE-R016](areas/STORE.md#store-r016) The only spec
 
@@ -613,7 +613,7 @@ Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (a
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused
 
@@ -637,7 +637,7 @@ Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R014](areas/STORE.md#store-r014) A newer format with the same first number is read
 
@@ -661,7 +661,7 @@ Session 1, batch 5, question 4 (2026-11-24): nikessel chose neither a format ver
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R006](areas/CLI.md#cli-r006) Exit code for a denied check; [CLI-R007](areas/CLI.md#cli-r007) Exit code for a failed run; [PARSE-R009](areas/PARSE.md#parse-r009) A custom parser runs once; [PARSE-R011](areas/PARSE.md#parse-r011) A failing parser is stopped; [STORE-R013](areas/STORE.md#store-r013) A cache by content hash; [VIEW-R008](areas/VIEW.md#view-r008) A warm check within a second
 
@@ -685,7 +685,7 @@ F12 (2026-11-23): toulmin 0.6.0's README claimed about 150 ms per check, but in 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R018](areas/STORE.md#store-r018) An index of content hashes; [VIEW-R009](areas/VIEW.md#view-r009) One second on a repository of ten thousand files
 
@@ -709,7 +709,7 @@ Session 1, batch 7, question 1 (2026-11-24, F33): among the non-goals the agent 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit; [VIEW-R012](areas/VIEW.md#view-r012) Shown to a level
 
@@ -733,7 +733,7 @@ F22 (2026-11-23): Claude Code already saves long tool output to a file and gives
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R018](areas/CLI.md#cli-r018) Existing content can be anchored
 
@@ -757,7 +757,7 @@ Session 1 (2026-11-23), N27 of the needs draft, from toulmin 0.6.0's need 027 (a
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R018](areas/ANCHOR.md#anchor-r018) A shared reason is shown; [MODEL-R028](areas/MODEL.md#model-r028) One graph of items and links; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views
 
@@ -781,7 +781,7 @@ Session 1 (2026-11-23), N28 of the needs draft, from toulmin 0.6.0's need 022 (r
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R001](areas/STORE.md#store-r001) Atomic writes; [STORE-R002](areas/STORE.md#store-r002) One writer at a time; [STORE-R003](areas/STORE.md#store-r003) A stale lock is reported; [STORE-R012](areas/STORE.md#store-r012) A broken index is built again
 
@@ -805,7 +805,7 @@ Session 1, batch 10, question 1 (2026-11-24): toulmin 0.6.0 would not render whi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R012](areas/AUTO.md#auto-r012) A toggle starts a period; [AUTO-R013](areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R014](areas/AUTO.md#auto-r014) Overlapping periods; [AUTO-R015](areas/AUTO.md#auto-r015) Writes need the human; [AUTO-R016](areas/AUTO.md#auto-r016) The current spec; [AUTO-R017](areas/AUTO.md#auto-r017) Active time
 
@@ -832,7 +832,7 @@ F46, raised by nikessel on 2026-11-25 after asking how long the spec would take:
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R017](areas/STORE.md#store-r017) An example configuration
 
@@ -864,7 +864,7 @@ nikessel, round 1 of the context design (2026-11-26, context-writing.md): an exa
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -889,7 +889,7 @@ F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverse
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -915,7 +915,7 @@ Session 1, batch 7, question 1 (2026-11-24): of the agent's four proposed non-go
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Kind:** fault
 - **Degrees, mildest first:** whole run; cut run
 
@@ -953,7 +953,7 @@ Session 1, batch 10 (2026-11-24): toulmin 0.6.0 would not render the spec while 
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Kind:** load
 - **Degrees, mildest first:** lone run; concurrent run
 
@@ -987,7 +987,7 @@ Session 1, batch 10 (2026-11-24), with DIM-001. In the session 2 check-in the sa
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Kind:** fault
 - **Degrees, mildest first:** well-formed file; malformed file
 
@@ -1017,7 +1017,7 @@ Session 1, batch 10 (2026-11-24), with DIM-001. The agent's option to exclude ev
 
 - **Status:** active since 2026-11-23
 - **Last seen by a human:** 2026-11-23
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** high, review 2027-01-25
 - **Content reviewed at:** `3657294cb18d`
 
@@ -1037,7 +1037,7 @@ It was read from 0.6.0's README, its guides and its own spec, and groups the 27 
 
 - **Status:** active since 2026-11-23
 - **Last seen by a human:** 2026-11-23
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** high, review 2027-01-25
 - **Content reviewed at:** `9dc24d300e56`
 
@@ -1057,7 +1057,7 @@ It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in p
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** high, review 2027-01-25
 - **Content reviewed at:** `f5a79e005099`
 
@@ -1078,7 +1078,7 @@ It was read from 0.6.0's guides, its help, its model types and its own spec, and
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** medium, review 2027-01-25
 - **Content reviewed at:** `49c17a0c189d`
 
@@ -1099,7 +1099,7 @@ It covers ISO/IEC/IEEE 29148, the INCOSE guides, NASA's handbook, forum practice
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** medium, review 2027-01-25
 - **Content reviewed at:** `993d5d36d847`
 
@@ -1122,7 +1122,7 @@ NEED-031 and the decisions on activity draw on it (AUTO-D001, AUTO-D002, AUTO-D0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** medium, review 2027-01-25
 - **Content reviewed at:** `5be20d3a3ae0`
 

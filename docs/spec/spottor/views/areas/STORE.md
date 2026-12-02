@@ -6,7 +6,7 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Risk:** low
 - **May depend on:** [MODEL](../areas/MODEL.md) Item model
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ How a spec is held in files, read, written, locked and configured.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) How a write survives a crash or a second run
 - **Terms:** `spec file`, `spottor`
-- **Implemented in:** `src/store/atomic.rs::write_atomic` (autonomous), `src/store/atomic.rs::write_with` (autonomous)
-- **Enforced in:** test: `src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file` (autonomous), test: `src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file` (autonomous), test: `src/store/atomic.rs::tests::a_whole_write_replaces_the_file` (autonomous)
+- **Implemented in:** `src/store/atomic.rs::write_atomic` (before:autonomous), `src/store/atomic.rs::write_with` (before:autonomous)
+- **Enforced in:** test: `src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file` (before:autonomous), test: `src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file` (before:autonomous), test: `src/store/atomic.rs::tests::a_whole_write_replaces_the_file` (before:autonomous)
 
 **Summary.**
 
@@ -53,14 +53,14 @@ A run killed before it removes its temporary file leaves it behind. Inside a kin
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) How a write survives a crash or a second run
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (autonomous)
-- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock` (autonomous), test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once` (autonomous), test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale` (autonomous)
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (before:autonomous)
+- **Enforced in:** test: `src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock` (before:autonomous), test: `tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once` (before:autonomous), test: `src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale` (before:autonomous)
 
 **Summary.**
 
@@ -78,14 +78,14 @@ There is one lock for the whole repository (STORE-R010), so a write to one spec 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D002](../areas/STORE.md#store-d002) How a write survives a crash or a second run
 - **Terms:** `spottor`, `write lock`
-- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (autonomous)
-- **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it` (autonomous)
+- **Implemented in:** `src/store/lock.rs::<LockGuard>::acquire` (before:autonomous)
+- **Enforced in:** test: `src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it` (before:autonomous)
 
 **Summary.**
 
@@ -103,14 +103,14 @@ The lock holds its holder's process id. On Linux, spottor looks for that process
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
 - **Cites:** [STORE-D008](../areas/STORE.md#store-d008) Whether spec files may be edited by hand
 - **Terms:** `spec file`, `spottor`
-- **Implemented in:** `src/store/load.rs::<Reader<'_>>::parse` (autonomous), `src/store/load.rs::unknown_fields` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads` (autonomous), test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed` (autonomous), test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed` (autonomous), test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused` (autonomous), test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read` (autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (autonomous), test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it` (autonomous)
+- **Implemented in:** `src/store/load.rs::<Reader<'_>>::parse` (before:autonomous), `src/store/load.rs::unknown_fields` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads` (before:autonomous), test: `tests/store.rs::a_file_with_an_unknown_field_is_malformed` (before:autonomous), test: `tests/store.rs::a_file_of_the_wrong_shape_is_malformed` (before:autonomous), test: `tests/commands.rs::a_write_that_would_change_a_file_that_does_not_read_is_refused` (before:autonomous), test: `tests/commands.rs::fmt_keeps_the_dictionary_of_an_area_whose_area_file_does_not_read` (before:autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (before:autonomous), test: `tests/model_checks.rs::a_file_a_raw_check_stops_is_also_malformed_so_allowing_the_check_cannot_hide_it` (before:autonomous)
 
 **Summary.**
 
@@ -128,14 +128,14 @@ Malformed means not UTF-8, not JSON, a wrong shape, an unknown field, or a rule 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in
 - **Terms:** `canonical form`, `spec file`, `spottor`
-- **Implemented in:** `src/store/load.rs::canonical_diagnostics` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically` (autonomous), test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (autonomous)
+- **Implemented in:** `src/store/load.rs::canonical_diagnostics` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_non_canonical_file_is_reported_until_rewritten_canonically` (before:autonomous), test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (before:autonomous)
 
 **Summary.**
 
@@ -153,14 +153,14 @@ spottor renders the spec it loaded and compares the bytes with each file on disk
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in
 - **Terms:** `author`, `canonical form`, `spec file`, `spottor`
-- **Implemented in:** `src/cli/commands/fmt.rs::run` (autonomous), `src/store/canonical.rs::to_canonical` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (autonomous), test: `tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline` (autonomous)
+- **Implemented in:** `src/cli/commands/fmt.rs::run` (before:autonomous), `src/store/canonical.rs::to_canonical` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::a_non_canonical_file_is_a_warning_and_fmt_rewrites_it` (before:autonomous), test: `tests/store.rs::canonical_files_have_two_space_indent_and_a_final_newline` (before:autonomous)
 
 **Summary.**
 
@@ -178,14 +178,14 @@ After a hand edit or a merge, an author needs one command that puts every spec f
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-023](../needs.md#need-023) An upgrade never silently breaks a spec
 - **Cites:** [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/load.rs::load` (autonomous), `src/store/load.rs::written_version` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message` (autonomous)
+- **Implemented in:** `src/store/load.rs::load` (before:autonomous), `src/store/load.rs::written_version` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message` (before:autonomous)
 
 **Summary.**
 
@@ -203,14 +203,14 @@ A binary that reads a format it does not know could misread a spec (NEED-023), s
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D009](../areas/STORE.md#store-d009) How the configuration is found and combined
 - **Terms:** `spottor`
-- **Implemented in:** `src/store/config.rs::<Config>::load` (autonomous), `src/store/config.rs::merge` (autonomous)
-- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key` (autonomous), test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both` (autonomous), test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec` (autonomous)
+- **Implemented in:** `src/store/config.rs::<Config>::load` (before:autonomous), `src/store/config.rs::merge` (before:autonomous)
+- **Enforced in:** test: `src/store/config.rs::tests::nearer_files_override_key_by_key` (before:autonomous), test: `src/store/config.rs::tests::the_root_file_may_live_in_dot_config_but_not_both` (before:autonomous), test: `tests/cli.rs::the_nearer_configuration_applies_whatever_path_names_the_spec` (before:autonomous)
 
 **Summary.**
 
@@ -238,14 +238,14 @@ An unknown section or key in any of the files stops the run with an error naming
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::<Repo>::find_specs` (autonomous)
-- **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start` (autonomous)
+- **Implemented in:** `src/store/repo.rs::<Repo>::find_specs` (before:autonomous)
+- **Enforced in:** test: `src/store/repo.rs::tests::specs_are_found_at_or_below_the_start` (before:autonomous)
 
 **Summary.**
 
@@ -263,14 +263,14 @@ Since STORE-D010 it holds where the run is inside no spec; inside a spec, only t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
 - **Terms:** `git`, `spottor`, `write lock`
-- **Implemented in:** `src/store/repo.rs::<Repo>::state_dir` (autonomous), `docs/format.md` (autonomous), `src/store/repo.rs::<Repo>::lock_path` (autonomous), `src/store/repo.rs::<Repo>::discover` (autonomous)
-- **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir` (autonomous)
+- **Implemented in:** `src/store/repo.rs::<Repo>::state_dir` (before:autonomous), `docs/format.md` (before:autonomous), `src/store/repo.rs::<Repo>::lock_path` (before:autonomous), `src/store/repo.rs::<Repo>::discover` (before:autonomous)
+- **Enforced in:** test: `src/store/repo.rs::tests::a_linked_worktree_uses_its_own_git_dir` (before:autonomous)
 
 **Summary.**
 
@@ -288,14 +288,14 @@ The lock is `<git dir>/spottor/lock`. A linked worktree uses its own git directo
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [STORE-D005](../areas/STORE.md#store-d005) Where each item's file sits in a spec
 - **Terms:** `spottor`
-- **Implemented in:** `src/store/layout.rs::item_path` (autonomous), `src/store/save.rs::render` (autonomous)
-- **Enforced in:** test: `src/store/layout.rs::tests::items_live_where_the_layout_says` (autonomous)
+- **Implemented in:** `src/store/layout.rs::item_path` (before:autonomous), `src/store/save.rs::render` (before:autonomous)
+- **Enforced in:** test: `src/store/layout.rs::tests::items_live_where_the_layout_says` (before:autonomous)
 
 **Summary.**
 
@@ -313,14 +313,14 @@ A live item's file is named by its number: `needs/017.json`, `areas/STORE/requir
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-030](../needs.md#need-030) A run cut short never breaks a spec
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::<Cache>::get` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again` (autonomous), test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again` (autonomous), test: `tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning` (autonomous)
+- **Implemented in:** `src/parse/cache.rs::<Cache>::get` (before:autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again` (before:autonomous), test: `src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again` (before:autonomous), test: `tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning` (before:autonomous)
 
 **Summary.**
 
@@ -338,14 +338,14 @@ Two stores hold state between runs, and both hold it. The index of content hashe
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [STORE-D007](../areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files
 - **Terms:** `content`, `spottor`
-- **Implemented in:** `src/parse/cache.rs::Cache` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
-- **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed` (autonomous)
+- **Implemented in:** `src/parse/cache.rs::Cache` (before:autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (before:autonomous)
+- **Enforced in:** test: `src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed` (before:autonomous)
 
 **Summary.**
 
@@ -363,14 +363,14 @@ It covers content files read by a parser: the built-in Rust parser or a custom p
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-024](../needs.md#need-024) A newer spec is read when nothing breaks
 - **Cites:** [STORE-D012](../areas/STORE.md#store-d012) How a spec records the format it is written in
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility` (autonomous), `src/store/load.rs::load` (autonomous), `src/write/mod.rs::TxError::NewerFormat` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields` (autonomous), test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written` (autonomous)
+- **Implemented in:** `src/model/setup.rs::<FormatVersion>::compatibility` (before:autonomous), `src/store/load.rs::load` (before:autonomous), `src/write/mod.rs::TxError::NewerFormat` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields` (before:autonomous), test: `tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written` (before:autonomous)
 
 **Summary.**
 
@@ -392,14 +392,14 @@ One of five requirements written on 2026-11-25 for needs that had none (`least-c
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::<Repo>::spec_around` (autonomous), `src/cli/env.rs::<Env>::specs` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two` (autonomous), test: `src/store/repo.rs::tests::the_spec_around_a_directory_is_found_no_higher_than_the_root` (autonomous)
+- **Implemented in:** `src/store/repo.rs::<Repo>::spec_around` (before:autonomous), `src/cli/env.rs::<Env>::specs` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two` (before:autonomous), test: `src/store/repo.rs::tests::the_spec_around_a_directory_is_found_no_higher_than_the_root` (before:autonomous)
 
 **Summary.**
 
@@ -417,14 +417,14 @@ The spec around a directory is the nearest directory at or above it that holds `
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [STORE-D010](../areas/STORE.md#store-d010) Which spec a run uses, given where it runs
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/cli/env.rs::<Env>::specs` (autonomous), `src/cli/env.rs::<Env>::some_specs` (autonomous)
-- **Enforced in:** test: `tests/store.rs::a_run_with_no_spec_around_or_below_uses_the_only_spec` (autonomous)
+- **Implemented in:** `src/cli/env.rs::<Env>::specs` (before:autonomous), `src/cli/env.rs::<Env>::some_specs` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::a_run_with_no_spec_around_or_below_uses_the_only_spec` (before:autonomous)
 
 **Summary.**
 
@@ -442,14 +442,14 @@ It applies when no spec is around or below the run. With several specs, the run 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A file of text is compared with the defaults in the code, which only a run can do.)
 - **Refines:** [NEED-032](../needs.md#need-032) The documented defaults are the tool's defaults
 - **Cites:** [STORE-D011](../areas/STORE.md#store-d011) Where a user reads the default of every option
 - **Terms:** `spottor`
-- **Implemented in:** `spottor.example.toml` (autonomous)
-- **Enforced in:** test: `tests/store.rs::the_example_configuration_sets_every_option_to_its_default` (autonomous)
+- **Implemented in:** `spottor.example.toml` (before:autonomous)
+- **Enforced in:** test: `tests/store.rs::the_example_configuration_sets_every_option_to_its_default` (before:autonomous)
 
 **Summary.**
 
@@ -467,14 +467,14 @@ The file is `spottor.example.toml`, at the root of spottor's repository. The tes
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
 - **Cites:** [STORE-D006](../areas/STORE.md#store-d006) Where spottor keeps its lock and caches
 - **Terms:** `spottor`
-- **Implemented in:** `src/anchor/index.rs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::blobs` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::setup` (autonomous), `src/anchor/content.rs::<Worktree<'a>>::save_index` (autonomous)
-- **Enforced in:** test: `tests/hash.rs::a_file_that_looks_unchanged_is_not_read_again` (autonomous), test: `tests/hash.rs::spottors_index_holds_what_it_hashed_and_git_reads_it` (autonomous), test: `tests/hash.rs::a_change_to_gits_attributes_hashes_every_file_again` (autonomous), test: `tests/hash.rs::gits_own_index_reads_in_versions_three_and_four` (autonomous), test: `src/anchor/index.rs::tests::an_entry_is_fresh_only_with_the_same_stat_before_the_index_was_written` (autonomous)
+- **Implemented in:** `src/anchor/index.rs` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::blobs` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::load_hashes` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::setup` (before:autonomous), `src/anchor/content.rs::<Worktree<'a>>::save_index` (before:autonomous)
+- **Enforced in:** test: `tests/hash.rs::a_file_that_looks_unchanged_is_not_read_again` (before:autonomous), test: `tests/hash.rs::spottors_index_holds_what_it_hashed_and_git_reads_it` (before:autonomous), test: `tests/hash.rs::a_change_to_gits_attributes_hashes_every_file_again` (before:autonomous), test: `tests/hash.rs::gits_own_index_reads_in_versions_three_and_four` (before:autonomous), test: `src/anchor/index.rs::tests::an_entry_is_fresh_only_with_the_same_stat_before_the_index_was_written` (before:autonomous)
 
 **Summary.**
 
@@ -494,7 +494,7 @@ A file looks the same when its size, times, inode and mode match its entry. Git'
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `canonical form`
@@ -580,7 +580,7 @@ Draft SG-STOR-01, in the draft spec of 2026-11-25 (EV-006), put the question to 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -665,7 +665,7 @@ The decision was written from F35 into the draft spec of 2026-11-25 (EV-006).
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `kind`, `spec`
@@ -755,7 +755,7 @@ On 2026-11-26 the blind brief RV-STORE-D005 (`docs/drafts/review/02-other-decisi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 linked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `live`, `write lock`
@@ -854,7 +854,7 @@ The index was built on 2026-11-27, settling STORE-Q004 (STORE-R018). Value judgm
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`
@@ -932,7 +932,7 @@ Draft SG-STOR-04, in the draft spec of 2026-11-25 (EV-006), proposed the answer 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec file`
@@ -1005,7 +1005,7 @@ Draft SG-STOR-05, in the draft spec of 2026-11-25 (EV-006), proposed an answer a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1093,7 +1093,7 @@ Draft SG-STOR-06, in the draft spec of 2026-11-25 (EV-006), listed the sections 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `spec`
 
@@ -1179,7 +1179,7 @@ The question was put again in the design of context (`docs/drafts/context-writin
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `code`, `spottor`, `test`
 
@@ -1272,7 +1272,7 @@ It came up in the design of context, round 1 (2026-11-26), while the defaults of
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
@@ -1358,7 +1358,7 @@ It was first ruled together with how a spec moves to a newer format, as STORE-D0
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
@@ -1421,7 +1421,7 @@ It was first ruled together with how a spec records its format, as STORE-D003, a
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1495,7 +1495,7 @@ The fidelity review after the build (2026-11-25, finding 32) found the rule in `
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1572,7 +1572,7 @@ The error-handling review after the build (2026-11-25, finding 14) found that un
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1634,7 +1634,7 @@ Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R011
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1711,7 +1711,7 @@ Found by the fidelity review after the build (2026-11-25), as an extra to findin
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

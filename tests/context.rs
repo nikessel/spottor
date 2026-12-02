@@ -101,7 +101,7 @@ fn spec_in(dir: &Path) {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
             "autonomous",
         ],
@@ -499,19 +499,23 @@ fn a_write_of_context_takes_its_mode_from_the_setup_entry_for_context() {
     let d = tempfile::tempdir().unwrap();
     let dir = d.path();
     spec_in(dir);
-    // The spec's default is not autonomous; the default of context is.
+    // Every default is autonomous (AUTO-D023), so what the entry for context decides shows under a
+    // lower ceiling of the kind: a write naming no mode gets the default of context and its
+    // ceiling, not the kind's.
+    let path = dir.join("spec/spec.json");
+    let mut spec: Value = serde_json::from_str(&read(dir, "spec/spec.json")).unwrap();
+    spec["autonomy"]["ceiling"] = "recommend".into();
+    fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
     levels(dir, Who::Agent, DAY2, "CORE-R001");
     let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
     let last = writes.as_array().unwrap().last().unwrap().clone();
     assert_eq!(last["mode"], "autonomous");
-    context_setup(
-        dir,
-        serde_json::json!({"default": {"options": "agent_first"}}),
-    );
-    levels(dir, Who::Agent, DAY2, "CORE-R001");
+    context_setup(dir, serde_json::json!({"default": "autonomous"}));
+    levels(dir, Who::Agent, DAY3, "CORE-R001");
     let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
     let last = writes.as_array().unwrap().last().unwrap().clone();
-    assert_eq!(last["mode"], serde_json::json!({"options": "agent_first"}));
+    assert_eq!(last["mode"], "autonomous");
+    assert_eq!(last["date"], DAY3);
 }
 
 #[test]
@@ -519,10 +523,7 @@ fn a_write_of_context_above_its_ceiling_is_refused() {
     let d = tempfile::tempdir().unwrap();
     let dir = d.path();
     spec_in(dir);
-    context_setup(
-        dir,
-        serde_json::json!({"default": {"options": "agent_first"}, "ceiling": "options"}),
-    );
+    context_setup(dir, serde_json::json!({"ceiling": "options"}));
     let before = read(dir, "spec/areas/CORE/requirements/001.json");
     let out = refused(
         dir,
@@ -539,11 +540,25 @@ fn a_write_of_context_above_its_ceiling_is_refused() {
     );
     assert!(out.contains("ceiling"), "{out}");
     assert_eq!(read(dir, "spec/areas/CORE/requirements/001.json"), before);
-    ok(
+    // Naming no mode is the default, autonomous, which is above it too.
+    refused(
         dir,
         Who::Agent,
         DAY2,
         &["context", "CORE-R001", "--summary", "New."],
+    );
+    ok(
+        dir,
+        Who::Agent,
+        DAY2,
+        &[
+            "context",
+            "CORE-R001",
+            "--summary",
+            "New.",
+            "--mode",
+            "options:agent_first:picked",
+        ],
     );
 }
 
@@ -588,6 +603,12 @@ fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
             "costly",
             "--mode",
             "autonomous",
+            "--on-behalf-of",
+            "tester",
+            "--on-behalf-grade",
+            "medium@2027-01-25",
+            "--on-behalf-why",
+            "TOML was named earlier.",
         ],
     );
     ok(dir, Who::Person, DAY2, &["render"]);

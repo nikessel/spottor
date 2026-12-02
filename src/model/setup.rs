@@ -252,12 +252,30 @@ pub enum Condition {
     Excluded(Reason),
 }
 
+/// The mode a write gets where it names none. Only `autonomous`: a write a human
+/// answered names what they saw and answered, which no default can know.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+#[serde(rename_all = "snake_case")]
+pub enum DefaultMode {
+    /// The agent chose; no human saw it.
+    #[default]
+    Autonomous,
+}
+
+impl From<DefaultMode> for Mode {
+    fn from(d: DefaultMode) -> Mode {
+        match d {
+            DefaultMode::Autonomous => Mode::Autonomous,
+        }
+    }
+}
+
 /// An override of the default rung and the ceiling.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Overrides {
     /// The default mode where a write names none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default: Option<Mode>,
+    pub default: Option<DefaultMode>,
     /// The highest rung a write may take.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ceiling: Option<Rung>,
@@ -274,7 +292,7 @@ impl Overrides {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AutonomySetup {
     /// The default mode.
-    pub default: Mode,
+    pub default: DefaultMode,
     /// The ceiling.
     pub ceiling: Rung,
     /// Per-kind overrides.
@@ -291,7 +309,7 @@ pub struct AutonomySetup {
 pub struct AreaAutonomy {
     /// The default mode and ceiling for the area.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default: Option<Mode>,
+    pub default: Option<DefaultMode>,
     /// The area's ceiling.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ceiling: Option<Rung>,
@@ -327,26 +345,29 @@ impl AutonomySetup {
         let spec_kind = kind.and_then(|k| self.kinds.get(&k));
         let area_kind = area.zip(kind).and_then(|(a, k)| a.kinds.get(&k));
         let layers: [Option<&Overrides>; 2] = [spec_kind, area_kind];
-        let mut default = self.default.clone();
+        let mut default = self.default;
         let mut ceiling = self.ceiling;
-        if let Some(d) = spec_kind.and_then(|o| o.default.clone()) {
+        if let Some(d) = spec_kind.and_then(|o| o.default) {
             default = d;
         }
         if let Some(a) = area {
-            if let Some(d) = a.default.clone() {
+            if let Some(d) = a.default {
                 default = d;
             }
             if let Some(c) = a.ceiling {
                 ceiling = ceiling.min(c);
             }
         }
-        if let Some(d) = area_kind.and_then(|o| o.default.clone()) {
+        if let Some(d) = area_kind.and_then(|o| o.default) {
             default = d;
         }
         for c in layers.into_iter().flatten().filter_map(|o| o.ceiling) {
             ceiling = ceiling.min(c);
         }
-        Resolved { default, ceiling }
+        Resolved {
+            default: default.into(),
+            ceiling,
+        }
     }
 
     /// Resolve for a write of context, in an area or spec-wide: the area's entry for context, else
@@ -355,15 +376,18 @@ impl AutonomySetup {
     pub fn resolve_context(&self, area: Option<&AreaAutonomy>) -> Resolved {
         let area = area.map(|a| &a.context);
         let default = area
-            .and_then(|a| a.default.clone())
-            .or_else(|| self.context.default.clone())
-            .unwrap_or(Mode::Autonomous);
+            .and_then(|a| a.default)
+            .or(self.context.default)
+            .unwrap_or_default();
         let ceiling = [self.context.ceiling, area.and_then(|a| a.ceiling)]
             .into_iter()
             .flatten()
             .min()
             .unwrap_or(Rung::Autonomous);
-        Resolved { default, ceiling }
+        Resolved {
+            default: default.into(),
+            ceiling,
+        }
     }
 }
 
@@ -449,12 +473,11 @@ pub struct Area {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::history::Order;
 
     #[test]
     fn the_strictest_ceiling_and_the_nearest_default_hold() {
         let mut spec = AutonomySetup {
-            default: Mode::Autonomous,
+            default: DefaultMode::Autonomous,
             ceiling: Rung::Autonomous,
             kinds: BTreeMap::new(),
             context: Default::default(),
@@ -467,16 +490,34 @@ mod tests {
             },
         );
         let area = AreaAutonomy {
-            default: Some(Mode::Options(Order::HumanFirst)),
+            default: Some(DefaultMode::Autonomous),
             ceiling: Some(Rung::Autonomous),
             kinds: BTreeMap::new(),
             context: Default::default(),
         };
         let r = spec.resolve(Some(ItemKind::Decision), Some(&area));
         assert_eq!(r.ceiling, Rung::Recommend);
-        assert_eq!(r.default, Mode::Options(Order::HumanFirst));
+        assert_eq!(r.default, Mode::Autonomous);
         let r = spec.resolve(Some(ItemKind::Need), None);
         assert_eq!((r.default, r.ceiling), (Mode::Autonomous, Rung::Autonomous));
+    }
+
+    #[test]
+    fn a_default_mode_can_only_be_autonomous() {
+        let read = |d: &str| {
+            serde_json::from_str::<AutonomySetup>(&format!(
+                r#"{{"default": "{d}", "ceiling": "autonomous"}}"#
+            ))
+        };
+        assert_eq!(read("autonomous").unwrap().default, DefaultMode::Autonomous);
+        for other in [
+            "recommend:agent_first:took",
+            "delegated",
+            "unknown:x",
+            "facts_only",
+        ] {
+            assert!(read(other).is_err(), "{other}");
+        }
     }
 
     #[test]

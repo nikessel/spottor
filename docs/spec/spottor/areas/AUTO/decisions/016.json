@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Which **mode** (how much the agent decided) and **ceiling** (the highest rung allowed) apply when someone writes the context of an item: the explanation of what it is and why. Every item gets a context written in full, so this rule decides who writes most of the words in a spec.",
-    "overview": "Every item holds a **context** (MODEL-D035): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.\n\nThe **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.\n\nWhatever rule applies, writes of context show up in any report of cost by mode (AUTO-D021), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.",
+    "overview": "Every item holds a **context** (MODEL-D035): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.\n\nThe **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). When this was asked, this spec's default was `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.\n\nWhatever rule applies, writes of context show up in any report of cost by mode (AUTO-D021), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.",
     "detail": "**Scenarios.**\n- A spec at `options:human_first` for every kind, with 300 items. The agent is asked to write their context. Under the kind's mode, each of 300 contexts waits for the human to choose among drafts.\n- A project where the human wants to write the explanation of every decision themselves, because writing it is how they think it through.\n- An agent rewrites the context of a decision the human ruled. Is that a choice of its own, or a clerical act?\n\n**What context shapes.** It changes nothing an item says, but it shapes what a human reads before deciding: a decision's levels are shown blind, before its answer (VIEW-D007). A context that leans toward one option leans the human with it, whoever wrote it.\n\n**Layering.** A setting for context could sit at the spec, at each area, or at each kind, as the item's own setup does.",
     "record": "It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.",
     "refs": [
@@ -42,6 +42,10 @@
       {
         "item": "AUTO-D021",
         "revision": "446002e23dbb"
+      },
+      {
+        "item": "AUTO-D023",
+        "revision": "104606677de7"
       }
     ],
     "as_of": {
@@ -52,134 +56,132 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:human_first",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:human_first",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-27",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-30",
       "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }

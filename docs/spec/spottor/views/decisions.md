@@ -33,7 +33,7 @@
 | [AUTO-D004](areas/AUTO.md#auto-d004) Whether a write needs an active human | While tracking is enforced and no human is active, a write at a mode other than autonomous is refused or given a warning. | `enforce` | active |  |
 | [AUTO-D005](areas/AUTO.md#auto-d005) Which spec active time belongs to | A file in the git directory names the current spec, and a write to another spec is refused or switches it. | `file` | active |  |
 | [AUTO-D006](areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec | Automation is an area of its own, and the item model holds only the place for the mode and the author of each write. | `area` | active | nikessel (medium) |
-| [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | active | nikessel (medium) |
+| [AUTO-D007](areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired) | The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first. | `ladder` | retired | nikessel (medium) |
 | [AUTO-D008](areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired) | Each write records its mode, its author, and for an agent the human it wrote for and whether that human delegated the choice. | `each-write` | retired | nikessel (medium) |
 | [AUTO-D009](areas/AUTO.md#auto-d009) Code carries its mode for each requirement (retired) | The code of a requirement carries one mode, declared when it is built. | `requirement` | retired | nikessel (low) |
 | [AUTO-D010](areas/AUTO.md#auto-d010) What the autonomy setup holds | The setup holds a default rung and a ceiling for the spec, which an area or a kind may change, and the strictest ceiling holds. | `default-ceiling` | active | nikessel (medium) |
@@ -44,11 +44,12 @@
 | [AUTO-D015](areas/AUTO.md#auto-d015) Where the mode of code is recorded | The code mode is a property of the anchored code, held once for each piece of code. | `code` | active |  |
 | [AUTO-D016](areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context | The autonomy setup holds a default and a ceiling for writes of context, apart from those of the kind, and the default is autonomous. | `own` | active |  |
 | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | Each write records its mode, and the mode of an item or of a part of it is read from its writes. | `each-write` | active | nikessel (very_high/virtually_certain) |
-| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice. | `acting-for` | active | nikessel (very_high/virtually_certain) |
+| [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | Each write records its author, and for an agent the human it wrote for. | `acting-for` | active | nikessel (very_high/virtually_certain) |
 | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | The way to disagree is a setting that the guide reads. | `setting` | active | nikessel (low) |
 | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | Each check-in is recorded in the activity log, and spottor gives a note after a set number of writes above recommend since the last one. | `log` | active | nikessel (low) |
 | [AUTO-D021](areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode | spottor makes no report of what each mode cost later; the write records and the activity log stay for a study made outside it. | `none` | active |  |
 | [AUTO-D022](areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling | Under a ceiling below autonomous, a write of unknown mode is a warning, which the lint levels can make an error that refuses it. | `setting` | active |  |
+| [AUTO-D023](areas/AUTO.md#auto-d023) What a mode records | A mode is one value that says what the human saw and how they answered; writes made before keep their old value, marked as old. | `enum` | active |  |
 
 ## [CLI](areas/CLI.md) Command line
 

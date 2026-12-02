@@ -6,7 +6,7 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 
 - **Risk:** low
 - **May depend on:** [ANCHOR](../areas/ANCHOR.md) Governed content, [AUTO](../areas/AUTO.md) Automation, [LANG](../areas/LANG.md) Controlled language, [MODEL](../areas/MODEL.md) Item model, [PARSE](../areas/PARSE.md) Parsers, [REVIEW](../areas/REVIEW.md) Review, [STORE](../areas/STORE.md) Storage, [VIEW](../areas/VIEW.md) Views
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ The commands, their output and exit codes, the levels of diagnostics, and the wa
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error
 - **Terms:** `spottor`
-- **Implemented in:** `src/write/mod.rs::<Transaction<'a,Changed>>::check` (autonomous), `src/cli/output.rs::print_refusal` (autonomous)
-- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written` (autonomous), test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write` (autonomous), test: `tests/lang.rs::a_write_that_adds_a_language_error_is_refused` (autonomous), test: `tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused` (autonomous)
+- **Implemented in:** `src/write/mod.rs::<Transaction<'a,Changed>>::check` (before:autonomous), `src/cli/output.rs::print_refusal` (before:autonomous)
+- **Enforced in:** test: `tests/transaction.rs::a_write_that_adds_an_error_is_refused_and_nothing_is_written` (before:autonomous), test: `tests/transaction.rs::an_error_already_there_does_not_block_another_write` (before:autonomous), test: `tests/lang.rs::a_write_that_adds_a_language_error_is_refused` (before:autonomous), test: `tests/transaction.rs::a_second_error_with_the_code_and_subject_of_one_already_there_is_refused` (before:autonomous)
 
 **Summary.**
 
@@ -49,14 +49,14 @@ An error is a diagnostic at the deny level after the configuration's levels (CLI
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D004](../areas/CLI.md#cli-d004) What happens to a write that would add an error
 - **Terms:** `author`, `spottor`
-- **Implemented in:** `src/cli/commands/active.rs::save` (autonomous), `src/cli/commands/apply.rs::transact` (autonomous), `src/write/mod.rs::Access::DryRun` (autonomous), `src/write/diff.rs::unified` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing` (autonomous), test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing` (autonomous), test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing` (autonomous), test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added` (autonomous), test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null` (autonomous), test: `tests/review.rs::a_dry_run_review_writes_nothing` (autonomous), test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it` (autonomous)
+- **Implemented in:** `src/cli/commands/active.rs::save` (before:autonomous), `src/cli/commands/apply.rs::transact` (before:autonomous), `src/write/mod.rs::Access::DryRun` (before:autonomous), `src/write/diff.rs::unified` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_dry_run_toggle_shows_the_log_diff_and_writes_nothing` (before:autonomous), test: `tests/cli.rs::dry_run_prints_the_diff_and_writes_nothing` (before:autonomous), test: `tests/transaction.rs::a_dry_run_shows_the_diff_and_writes_nothing` (before:autonomous), test: `src/write/diff.rs::tests::a_changed_line_shows_as_removed_and_added` (before:autonomous), test: `src/write/diff.rs::tests::a_new_file_diffs_from_dev_null` (before:autonomous), test: `tests/review.rs::a_dry_run_review_writes_nothing` (before:autonomous), test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it` (before:autonomous)
 
 **Summary.**
 
@@ -72,14 +72,14 @@ An author, or an agent, sees what a write would change before it happens, as a d
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D006](../areas/CLI.md#cli-d006) How the level of each diagnostic is set
 - **Terms:** `diagnostic`, `lint level`, `spottor`
-- **Implemented in:** `src/diag/levels.rs::Levels` (autonomous), `src/model/allow.rs::<Allows>::insert` (autonomous), `src/diag/registry.rs::allowed` (autonomous)
-- **Enforced in:** test: `src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group` (autonomous), test: `src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so` (autonomous), test: `src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused` (autonomous), test: `tests/cli.rs::a_lint_level_from_the_configuration_applies` (autonomous), test: `tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read` (autonomous), test: `src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed` (autonomous)
+- **Implemented in:** `src/diag/levels.rs::Levels` (before:autonomous), `src/model/allow.rs::<Allows>::insert` (before:autonomous), `src/diag/registry.rs::allowed` (before:autonomous)
+- **Enforced in:** test: `src/diag/levels.rs::tests::a_level_is_set_by_code_name_or_group` (before:autonomous), test: `src/diag/levels.rs::tests::a_fixed_code_is_not_lowered_and_says_so` (before:autonomous), test: `src/diag/levels.rs::tests::unknown_keys_and_levels_are_refused` (before:autonomous), test: `tests/cli.rs::a_lint_level_from_the_configuration_applies` (before:autonomous), test: `tests/model_checks.rs::an_item_that_allows_a_code_that_always_stays_an_error_does_not_read` (before:autonomous), test: `src/model/allow.rs::tests::a_code_that_always_stays_an_error_is_not_allowed` (before:autonomous)
 
 **Summary.**
 
@@ -95,14 +95,14 @@ Each project sets how strict each check is, so one spottor serves a strict proje
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D021](../areas/CLI.md#cli-d021) What spottor does with output too long for its caller
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/output.rs::print_diagnostics` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (autonomous)
+- **Implemented in:** `src/cli/output.rs::print_diagnostics` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (before:autonomous)
 
 **Summary.**
 
@@ -118,14 +118,14 @@ Over `[output] limit` lines (200 by default), the output goes to `check-output.t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [CLI-D020](../areas/CLI.md#cli-d020) Whether spottor prints JSON for programs as well as text for people
 - **Terms:** `author`, `diagnostic`, `spottor`
-- **Implemented in:** `src/diag/render.rs::render` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::json_output_is_one_object_per_line` (autonomous), test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (autonomous)
+- **Implemented in:** `src/diag/render.rs::render` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::json_output_is_one_object_per_line` (before:autonomous), test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (before:autonomous)
 
 **Summary.**
 
@@ -141,14 +141,14 @@ Hooks, CI and other programs read diagnostics without parsing text meant for peo
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says
 - **Terms:** `diagnostic`, `spottor`, `status`
-- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::deny_warnings_fails_on_a_warning` (autonomous), test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (autonomous), test: `tests/review.rs::the_configuration_decides_whether_due_items_fail_the_gate` (autonomous)
+- **Implemented in:** `src/cli/commands/check.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::deny_warnings_fails_on_a_warning` (before:autonomous), test: `tests/cli.rs::output_over_the_limit_goes_to_a_file` (before:autonomous), test: `tests/review.rs::the_configuration_decides_whether_due_items_fail_the_gate` (before:autonomous)
 
 **Summary.**
 
@@ -164,14 +164,14 @@ A hook or a CI step reads the exit code before any text, so a check that fails m
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [CLI-D008](../areas/CLI.md#cli-d008) What a command's exit code says
 - **Terms:** `spottor`, `status`
-- **Implemented in:** `src/main.rs::main` (autonomous), `src/cli/mod.rs::report_error` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::init_refuses_without_the_autonomy_setup` (autonomous)
+- **Implemented in:** `src/main.rs::main` (before:autonomous), `src/cli/mod.rs::report_error` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::init_refuses_without_the_autonomy_setup` (before:autonomous)
 
 **Summary.**
 
@@ -187,14 +187,14 @@ Bad arguments (clap's own exit), a configuration error, a held lock, a failing g
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [CLI-D011](../areas/CLI.md#cli-d011) Which errors a check against a base commit reports
 - **Terms:** `base commit`, `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous), `src/cli/commands/check.rs::known_at` (autonomous), `src/cli/git.rs::<Git>::export` (autonomous), `src/cli/git.rs::<Git>::snapshot` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new` (autonomous), test: `src/cli/git.rs::tests::batch_output_splits_into_each_blob` (autonomous), test: `tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base` (autonomous)
+- **Implemented in:** `src/cli/commands/check.rs::run` (before:autonomous), `src/cli/commands/check.rs::known_at` (before:autonomous), `src/cli/git.rs::<Git>::export` (before:autonomous), `src/cli/git.rs::<Git>::snapshot` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new` (before:autonomous), test: `src/cli/git.rs::tests::batch_output_splits_into_each_blob` (before:autonomous), test: `tests/anchor.rs::check_against_a_base_reports_an_anchor_lost_since_the_base` (before:autonomous)
 
 **Summary.**
 
@@ -210,14 +210,14 @@ A pull request should fail for what it broke, not for errors older than it (F20)
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id
 - **Terms:** `author`, `id`, `spottor`
-- **Implemented in:** `src/cli/commands/move_item.rs::run` (autonomous), `src/cli/commands/move_item.rs::new_id` (autonomous), `src/cli/rename.rs::rename` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::move_gives_the_item_the_next_id_of_the_other_area` (autonomous)
+- **Implemented in:** `src/cli/commands/move_item.rs::run` (before:autonomous), `src/cli/commands/move_item.rs::new_id` (before:autonomous), `src/cli/rename.rs::rename` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::move_gives_the_item_the_next_id_of_the_other_area` (before:autonomous)
 
 **Summary.**
 
@@ -233,14 +233,14 @@ Areas get split and items get filed in the wrong place; moving one must not brea
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/cli/rename.rs::rename` (autonomous), `src/cli/rename.rs::rewrite` (autonomous), `src/write/mod.rs::moved_with` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::a_move_rewrites_each_mention_of_the_old_id` (autonomous), test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new` (autonomous)
+- **Implemented in:** `src/cli/rename.rs::rename` (before:autonomous), `src/cli/rename.rs::rewrite` (before:autonomous), `src/write/mod.rs::moved_with` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::a_move_rewrites_each_mention_of_the_old_id` (before:autonomous), test: `tests/commands.rs::check_against_a_base_reports_only_the_errors_that_are_new` (before:autonomous)
 
 **Summary.**
 
@@ -256,14 +256,14 @@ A move rewrites every JSON string or key that is exactly the old id, in items, a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D010](../areas/CLI.md#cli-d010) What a move does to an item's id
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::<Spec>::resolve` (autonomous), `src/cli/commands/apply.rs::current` (autonomous), `src/cli/commands/apply.rs::current_of` (autonomous), `src/cli/commands/apply.rs::current_target` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now` (autonomous), test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item` (autonomous), test: `tests/view.rs::an_old_id_leads_to_the_item_it_moved_to` (autonomous)
+- **Implemented in:** `src/model/spec.rs::<Spec>::resolve` (before:autonomous), `src/cli/commands/apply.rs::current` (before:autonomous), `src/cli/commands/apply.rs::current_of` (before:autonomous), `src/cli/commands/apply.rs::current_target` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::an_old_id_still_leads_to_the_item_that_holds_it_now` (before:autonomous), test: `tests/commands.rs::an_erased_id_or_a_loop_of_moves_leads_to_no_item` (before:autonomous), test: `tests/view.rs::an_old_id_leads_to_the_item_it_moved_to` (before:autonomous)
 
 **Summary.**
 
@@ -279,14 +279,14 @@ An id cited before a move, in a commit, a document or a person's memory, must st
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/cli/commands/move_item.rs::collisions` (autonomous), `src/cli/commands/move_item.rs::free_id` (autonomous), `src/cli/commands/move_item.rs::same_item` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::an_item_of_a_merged_branch_whose_id_collides_takes_the_next_free_id` (autonomous)
+- **Implemented in:** `src/cli/commands/move_item.rs::collisions` (before:autonomous), `src/cli/commands/move_item.rs::free_id` (before:autonomous), `src/cli/commands/move_item.rs::same_item` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::an_item_of_a_merged_branch_whose_id_collides_takes_the_next_free_id` (before:autonomous)
 
 **Summary.**
 
@@ -304,14 +304,14 @@ git reports the common case as an add/add conflict, since each item is a file na
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D009](../areas/CLI.md#cli-d009) The name of the command that rewords an item
 - **Terms:** `amend`, `author`, `id`, `spottor`
-- **Implemented in:** `src/cli/commands/amend.rs::amend` (autonomous), `src/cli/commands/amend.rs::main_text` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::amend_rewords_an_item_and_keeps_its_id` (autonomous)
+- **Implemented in:** `src/cli/commands/amend.rs::amend` (before:autonomous), `src/cli/commands/amend.rs::main_text` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::amend_rewords_an_item_and_keeps_its_id` (before:autonomous)
 
 **Summary.**
 
@@ -327,14 +327,14 @@ A rewording or an addition must not cost an item its id, while a change of meani
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [CLI-D023](../areas/CLI.md#cli-d023) Which item keeps an id that two branches both give
 - **Terms:** `main branch`, `spottor`
-- **Implemented in:** `src/cli/git.rs::<Git>::main_branch` (autonomous), `src/cli/commands/init.rs::main_branch` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master` (autonomous)
+- **Implemented in:** `src/cli/git.rs::<Git>::main_branch` (before:autonomous), `src/cli/commands/init.rs::main_branch` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::the_main_branch_is_found_from_origin_head_then_main_then_master` (before:autonomous)
 
 **Summary.**
 
@@ -350,14 +350,14 @@ Which branch's ids are final must be found without asking a remote, the same way
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D012](../areas/CLI.md#cli-d012) What spottor needs git for
 - **Terms:** `git`, `spec`, `spottor`
-- **Implemented in:** `src/store/repo.rs::<Repo>::discover` (autonomous), `src/store/repo.rs::<Repo>::state_dir` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::a_spec_outside_any_git_repository_is_checked` (autonomous), test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git` (autonomous)
+- **Implemented in:** `src/store/repo.rs::<Repo>::discover` (before:autonomous), `src/store/repo.rs::<Repo>::state_dir` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::a_spec_outside_any_git_repository_is_checked` (before:autonomous), test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git` (before:autonomous)
 
 **Summary.**
 
@@ -373,14 +373,14 @@ With no `.git` at or above the directory, a `spottor.toml` marks the root; with 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D012](../areas/CLI.md#cli-d012) What spottor needs git for
 - **Terms:** `git`, `spottor`
-- **Implemented in:** `src/cli/git.rs::<Git>::of` (autonomous), `src/cli/git.rs::GitError::Absent` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git` (autonomous)
+- **Implemented in:** `src/cli/git.rs::<Git>::of` (before:autonomous), `src/cli/git.rs::GitError::Absent` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::a_command_that_needs_history_says_it_needs_git` (before:autonomous)
 
 **Summary.**
 
@@ -396,14 +396,14 @@ Two commands need history: `check --base` and `move --collisions`. Outside a git
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D005](../areas/CLI.md#cli-d005) How the command that creates items takes the fields of each kind
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/cli/commands/new.rs::NewCommand` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::a_flag_of_another_kind_is_refused_before_the_command_runs` (autonomous), test: `tests/cli.rs::a_flag_the_kind_does_not_have_is_refused_before_anything_runs` (autonomous)
+- **Implemented in:** `src/cli/commands/new.rs::NewCommand` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::a_flag_of_another_kind_is_refused_before_the_command_runs` (before:autonomous), test: `tests/cli.rs::a_flag_the_kind_does_not_have_is_refused_before_anything_runs` (before:autonomous)
 
 **Summary.**
 
@@ -419,14 +419,14 @@ Each of the eleven kinds has its own subcommand of `new`, with its own flags. Th
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-028](../needs.md#need-028) Existing content can be specified
 - **Cites:** [CLI-D014](../areas/CLI.md#cli-d014) When spottor supports writing a spec for code that already exists
 - **Terms:** `anchor`, `author`, `content`, `spottor`
-- **Implemented in:** `src/cli/commands/anchor.rs::run` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::content_that_existed_before_the_item_can_be_anchored` (autonomous)
+- **Implemented in:** `src/cli/commands/anchor.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::content_that_existed_before_the_item_can_be_anchored` (before:autonomous)
 
 **Summary.**
 
@@ -444,14 +444,14 @@ A spec can be written for content that already exists, by anchoring new items to
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-022](../needs.md#need-022) It fits any repository's layout
 - **Cites:** [CLI-D019](../areas/CLI.md#cli-d019) Where a path typed on the command line is read from
 - **Terms:** `selector`, `spottor`
-- **Implemented in:** `src/anchor/selector.rs::rebase` (autonomous), `src/cli/commands/anchor.rs::typed` (autonomous), `src/cli/env.rs::<Env>::here` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::a_selector_typed_in_a_subdirectory_is_read_from_there` (autonomous), test: `src/anchor/selector.rs::tests::a_typed_selector_is_read_from_where_it_was_typed` (autonomous)
+- **Implemented in:** `src/anchor/selector.rs::rebase` (before:autonomous), `src/cli/commands/anchor.rs::typed` (before:autonomous), `src/cli/env.rs::<Env>::here` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::a_selector_typed_in_a_subdirectory_is_read_from_there` (before:autonomous), test: `src/anchor/selector.rs::tests::a_typed_selector_is_read_from_where_it_was_typed` (before:autonomous)
 
 **Summary.**
 
@@ -473,14 +473,14 @@ nikessel asked on 2026-11-26 that paths be handled as Cargo does, wherever spott
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [CLI-D018](../areas/CLI.md#cli-d018) How each kind of requirement is shown to hold
 - **Terms:** `code`, `diagnostic`, `spottor`, `test`
-- **Implemented in:** `tests/diagnostics.rs::arrange` (autonomous)
-- **Enforced in:** test: `tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it` (autonomous), test: `tests/diagnostics.rs::the_spec_every_fixture_starts_from_reports_nothing` (autonomous)
+- **Implemented in:** `tests/diagnostics.rs::arrange` (before:autonomous)
+- **Enforced in:** test: `tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it` (before:autonomous), test: `tests/diagnostics.rs::the_spec_every_fixture_starts_from_reports_nothing` (before:autonomous)
 
 **Summary.**
 
@@ -498,7 +498,7 @@ The fixtures live in one test file, one arm of a match per code. The match names
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `converter`, `spec`, `spottor`, `toulmin`
@@ -578,7 +578,7 @@ Draft SG-BOOT-02 (2026-11-25) put this to nikessel as a question to decide, sinc
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `tool`
@@ -665,7 +665,7 @@ On 2026-11-26 the blind brief RV-CLI-D003 set out three ways to cut the commands
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -735,7 +735,7 @@ Draft SG-CLI-02 (2026-11-25), in the auto group of EV-006: proposals that follow
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `kind`
@@ -804,7 +804,7 @@ Draft SG-CLI-03 (2026-11-25), in the auto group of EV-006, following MODEL-D002 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `code`, `diagnostic`
@@ -894,7 +894,7 @@ F42 (nikessel, session 2, batch 7, 2026-11-25): several rules end in "refused or
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -964,7 +964,7 @@ Draft SG-CLI-06 (2026-11-25), in the auto group of EV-006. No session batch aske
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `amend`
@@ -1053,7 +1053,7 @@ F18 (nikessel, 2026-11-23, on old need 002) decided that `edit` is replaced by a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`
@@ -1125,7 +1125,7 @@ F10 (nikessel, 2026-11-23): an item can be deleted, its id is never reused, and 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `base commit`, `code`
@@ -1191,7 +1191,7 @@ F20 (2026-11-23): toulmin 0.6.0 turned down a spec rename because the errors the
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `git`, `spec`, `tool`
@@ -1258,7 +1258,7 @@ F28 (nikessel, 2026-11-23, refined 2026-11-24): anchors use git's hashes, SHA-1 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
@@ -1347,7 +1347,7 @@ Draft SG-CLI-08 (2026-11-25), in the later group of EV-006. The same day, nikess
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `spec`
@@ -1416,7 +1416,7 @@ Draft SG-CLI-09 (2026-11-25), in the later group of EV-006, which keeps NEED-028
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `spottor`, `toulmin`
@@ -1491,7 +1491,7 @@ Draft SG-BOOT-01 (2026-11-25), in the review group of EV-006, set out the order 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`, `toulmin`
@@ -1558,7 +1558,7 @@ Draft SG-BOOT-03 (2026-11-25), in the auto group of EV-006, following the ruling
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1623,7 +1623,7 @@ Draft SG-AREA-03 (2026-11-25), in the review group of EV-006, written after the 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `diagnostic`, `git`
@@ -1695,7 +1695,7 @@ Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (bui
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `spottor`
 
@@ -1756,7 +1756,7 @@ The question came up on 2026-11-26, when spottor was made to run from any direct
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `diagnostic`
@@ -1834,7 +1834,7 @@ Writing the context of CLI-D007 on 2026-11-26 showed it answered two questions: 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`
@@ -1903,7 +1903,7 @@ Writing the context of CLI-D007 on 2026-11-26 showed it answered two questions: 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`
@@ -1965,7 +1965,7 @@ It was first ruled together with which item keeps a clashing id, as CLI-D001, an
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `id`, `main branch`
@@ -2022,7 +2022,7 @@ It was first ruled together with whether ids are kept from clashing at all, as C
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2105,7 +2105,7 @@ Found by the fidelity review after the build (2026-11-25): the requirement says 
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2187,7 +2187,7 @@ Found by the fidelity review after the build (2026-11-25): the decision says the
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2268,7 +2268,7 @@ Found by the fidelity review after the build (2026-11-25, finding 34): the decis
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

@@ -6,26 +6,30 @@
     }
   },
   "context": {
-    "summary": "A write that names no mode still records one, the setup's default, so no write goes unrecorded and the agent's usual rung is the one the human set.",
-    "overview": "The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024).",
-    "detail": "```json\n\"autonomy\": {\"default\": {\"options\": \"human_first\"}, \"ceiling\": \"autonomous\",\n             \"kinds\": {\"requirement\": {\"default\": \"autonomous\"}}}\n```\n\nWith this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` records `options:human_first`.",
+    "summary": "A write that names no mode still records one, the setup's default, so no write goes unrecorded.",
+    "overview": "The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024). Every default is `autonomous` (AUTO-R029): a write a human answered names what they saw and answered.",
+    "detail": "```json\n\"autonomy\": {\"default\": \"autonomous\", \"ceiling\": \"autonomous\",\n             \"kinds\": {\"decision\": {\"ceiling\": \"recommend\"}}}\n```\n\nWith this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` with none is refused, its default being above its ceiling (AUTO-R005); it names its own, as `--mode recommend:agent_first:took`.",
     "refs": [
       {
         "item": "AUTO-D010",
         "revision": "f21fbc45eb29"
       },
       {
-        "item": "AUTO-D007",
-        "revision": "591c159a1c6c"
+        "item": "AUTO-D023",
+        "revision": "104606677de7"
       },
       {
         "item": "NEED-002",
         "revision": "3275464c70a9"
+      },
+      {
+        "item": "AUTO-R029",
+        "revision": "86405733eccc"
       }
     ],
     "as_of": {
       "revision": "f50258a5f6ed",
-      "code": "e09391766599"
+      "code": "244e2c74055e"
     }
   },
   "review": {
@@ -40,91 +44,144 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-25",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -163,11 +220,11 @@
   },
   "cites": {
     "decisions": {
-      "AUTO-D007": {
-        "revision": "591c159a1c6c"
-      },
       "AUTO-D010": {
         "revision": "f21fbc45eb29"
+      },
+      "AUTO-D023": {
+        "revision": "104606677de7"
       }
     },
     "terms": {

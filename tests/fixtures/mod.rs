@@ -10,7 +10,7 @@ use spottor::diag::{Ctx, Diagnostic, Registry};
 use spottor::model::Spec;
 use spottor::model::context::ChoiceOption;
 use spottor::model::grade::Grade;
-use spottor::model::history::{Mode, Order, Rung};
+use spottor::model::history::{Mode, Rung};
 use spottor::model::id::{
     AreaCode, AreaId, DecisionId, GroupId, ItemId, NeedId, Number, QuestionId, RequirementId,
     SpecId,
@@ -23,7 +23,7 @@ use spottor::model::link::{
     Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin,
 };
 use spottor::model::setup::{
-    Area, AutonomySetup, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
+    Area, AutonomySetup, DefaultMode, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
 };
 use spottor::model::spec::AreaEntry;
 use spottor::store::load::{Loaded, Outcome, load};
@@ -46,6 +46,11 @@ pub fn option(summary: &str) -> ChoiceOption {
 }
 
 /// The date every fixture uses.
+/// A mode from its text.
+pub fn mode(s: &str) -> Mode {
+    s.parse().unwrap()
+}
+
 pub fn today() -> Date {
     Date::constant(2026, 11, 25)
 }
@@ -79,7 +84,7 @@ pub fn spec_file() -> SpecFile {
         reasons: BTreeMap::new(),
         events: BTreeMap::new(),
         autonomy: AutonomySetup {
-            default: Mode::Options(Order::HumanFirst),
+            default: DefaultMode::Autonomous,
             ceiling: Rung::Autonomous,
             kinds: BTreeMap::new(),
             context: Default::default(),

@@ -8,7 +8,7 @@ use jiff::civil::Date;
 
 use super::{Cli, CliError};
 use crate::diag::Format;
-use crate::model::history::{Author, Delegation, Mode};
+use crate::model::history::{Answer, Author, Mode};
 use crate::store::{Config, Repo};
 use crate::write::Writer;
 
@@ -47,7 +47,6 @@ pub struct Env {
     pub format: OutputFormat,
     mode: Option<Mode>,
     for_human: Option<String>,
-    delegation: Delegation,
     author: Option<String>,
 }
 
@@ -72,11 +71,6 @@ impl Env {
             format: cli.format,
             mode: cli.mode.clone(),
             for_human: cli.for_human.clone(),
-            delegation: if cli.delegated {
-                Delegation::Delegated
-            } else {
-                Delegation::Kept
-            },
             author: cli.author.clone(),
         })
     }
@@ -185,7 +179,6 @@ impl Env {
                     name: name.to_owned(),
                     model: model.to_owned(),
                     acting_for,
-                    delegation: self.delegation,
                 }
             }
             Err(std::env::VarError::NotUnicode(agent)) => {
@@ -195,9 +188,16 @@ impl Env {
                 )));
             }
             Err(std::env::VarError::NotPresent) => {
-                if self.for_human.is_some() || self.delegation == Delegation::Delegated {
+                let delegated = matches!(
+                    self.mode,
+                    Some(Mode::Seen {
+                        answer: Answer::Delegated,
+                        ..
+                    })
+                );
+                if self.for_human.is_some() || delegated {
                     return Err(CliError::Usage(
-                        "--for and --delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),
+                        "--for and the mode delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),
                     ));
                 }
                 Author::Person {

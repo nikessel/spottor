@@ -5,7 +5,7 @@ mod fixtures;
 
 use fixtures::{Fixture, code, n, today};
 use spottor::diag::{Code, Registry};
-use spottor::model::history::{Author, Delegation, Mode, Rung, WriteAct};
+use spottor::model::history::{Author, Mode, Rung, WriteAct};
 use spottor::model::id::{AreaId, ItemId};
 use spottor::model::link::ParentId;
 use spottor::store::{Config, LockGuard};
@@ -19,7 +19,6 @@ fn writer(mode: Option<Mode>) -> Writer {
             name: "claude".into(),
             model: "test".into(),
             acting_for: "nikessel".into(),
-            delegation: Delegation::Delegated,
         },
     }
 }
@@ -165,12 +164,29 @@ fn a_write_records_date_act_mode_and_author() {
     assert_eq!(writes.len(), 1);
     assert_eq!(writes[0].act, WriteAct::Amended);
     assert_eq!(
-        writes[0].mode, spec.file.autonomy.default,
+        writes[0].mode,
+        spec.file.autonomy.default.into(),
         "no mode named: the setup's default"
     );
     assert!(
-        matches!(&writes[0].author, Author::Agent { acting_for, delegation: Delegation::Delegated, .. } if acting_for == "nikessel")
+        matches!(&writes[0].author, Author::Agent { acting_for, .. } if acting_for == "nikessel")
     );
+}
+
+#[test]
+fn a_write_naming_the_mode_of_an_old_record_is_refused() {
+    let f = fixture();
+    let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
+    let registry = Registry::standard();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let r: ItemId = "CORE-R001".parse().unwrap();
+    let old: Mode = "before:recommend:agent_first".parse().unwrap();
+    let err = tx
+        .apply(&writer(Some(old)), |_| {
+            Ok(vec![Touch::Item(r, WriteAct::Amended)])
+        })
+        .unwrap_err();
+    assert!(matches!(err, TxError::OldMode { .. }), "{err}");
 }
 
 #[test]

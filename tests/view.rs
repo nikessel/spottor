@@ -8,7 +8,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use fixtures::{Fixture, code, n, today};
+use fixtures::{Fixture, code, mode, n, today};
 use spottor::model::dictionary::{Term, TermKind, TermStatus};
 use spottor::model::history::Mode;
 use spottor::model::id::{AreaId, ItemId};
@@ -226,7 +226,7 @@ fn the_trace_table_lists_each_requirement_with_its_anchors() {
     let id = AreaId::new(code("CORE"), n(1));
     for (s, mode) in [
         ("src/model/checks.rs", Mode::Autonomous),
-        ("tests/model.rs::a_cycle", Mode::FactsOnly),
+        ("tests/model.rs::a_cycle", mode("facts_only")),
     ] {
         let record = CodeRecord {
             hash: ContentHash::parse("0123456789ab").unwrap(),

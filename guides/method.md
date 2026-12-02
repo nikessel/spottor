@@ -30,22 +30,30 @@ before writing one. `spottor guide context` says how to write the context every 
 
 ## How an agent and a human work together
 
-Each write records its **mode**, its **author**, and for an agent the human it acted for and
-whether that human delegated the choice. The mode is a rung of the ladder:
+Each write records its **mode**, its **author**, and for an agent the human it acted for. The
+mode says what the human saw and how they answered, so an issue can be traced back to who decided
+and how. Its prefix is a rung of the ladder:
 
 - `facts_only`: every idea with an effect is the human's. The agent gives facts, cleans up wording
   and fixes transcription errors, and proposes nothing of its own. It still raises a suspected
   error.
-- `options:ORDER`: the agent lays out the options with their costs; the human chooses.
-  `human_first` means the human answers before seeing the agent's view; `agent_first` means the
-  agent's view comes first.
-- `recommend:ORDER`: as `options`, with the agent's recommendation and why.
-- `autonomous`: the agent chooses and records why.
+- `options:ORDER:OUTCOME`: the agent lays out the options with their costs; the human chooses.
+  `human_first` means the human answers before seeing the agent's view (then `kept` their answer
+  or `switched` to an option); `agent_first` means the agent's view comes first (then the human
+  `picked` an option or answered their `own` way).
+- `recommend:ORDER:OUTCOME`: as `options`, with the agent's recommendation and why. Seen first,
+  the human `took` it, chose an `other` option or their `own`; answered first, they `kept` their
+  answer, `took` the pick or chose an `other` option.
+- `delegated`: the human saw the question and told the agent to decide.
+- `autonomous`: the setup let the agent choose; no human saw it. The agent records why.
 - `unknown:WHY`: the mode is not known, for example for work converted from another tool.
 
-The spec sets a default mode and a ceiling, for the spec and per area and kind; the strictest
-ceiling holds, and a write above it is refused. Name a mode with `--mode` only when the write
-differs from the default.
+Add `+discussed` to any mode but `autonomous` when the human asked for more or argued before
+answering. Records written before this shape hold `before:OLD`, the old value; no write names it.
+
+The spec sets a ceiling, for the spec and per area and kind; the strictest ceiling holds, and a
+write above it is refused (`delegated` counts as `autonomous`). The default mode is `autonomous`,
+so a write a human answered names its mode with `--mode`.
 
 - **After the human answers an `options` question,** the agent says what it would have recommended
   and whether the answer changed its view. If it still differs, it says why, and says plainly if it
@@ -59,8 +67,8 @@ differs from the default.
   where picking from a list teaches as much as producing one, and where a wrong pick is cheap to
   change. There, give the options first. A name that carries design is a design question; a name
   with none is not.
-- **Deciding on a human's behalf.** When the agent decides for a human (because the human
-  delegated it, or is away), the decision records `on_behalf`: whom it was taken for, a grade of how
+- **Deciding on a human's behalf.** When the agent decides for a human (at `delegated`, or at
+  `autonomous` while the human is away), the decision records `on_behalf`: whom it was taken for, a grade of how
   sure the agent is that the human would have chosen the same, and one sentence on why. The index
   of the views lists these decisions least sure first, so the human's review starts where it
   matters.

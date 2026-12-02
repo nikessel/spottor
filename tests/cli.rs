@@ -49,9 +49,9 @@ fn init(dir: &Path) {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
-            "recommend",
+            "autonomous",
         ],
     );
     assert!(o.status.success(), "{}", text(&o));

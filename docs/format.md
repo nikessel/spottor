@@ -13,7 +13,7 @@ reference; this page says how they look on disk.
   field makes the whole file unread (`S001 malformed-file`, always an error); the rest of the spec
   still loads, and the file's id is never given out again while the file exists.
 - **Enums** are `snake_case`. A unit variant is a string (`"cheap"`); a variant with data is an
-  object with one key (`{"options": "human_first"}`, `{"proposed": {"since": "2026-11-25"}}`).
+  object with one key (`{"proposed": {"since": "2026-11-25"}}`).
 - **Dates** are `YYYY-MM-DD`.
 - **Ids:** spec-wide `NEED-NNN` (need), `WONT-NNN` (non-goal), `DIM-NNN` (dimension),
   `GROUP-NNN` (user group), `EV-NNN` (spec-wide report); in an area `AREA-RNNN` (requirement),
@@ -77,7 +77,7 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
 "review": {"rephrases": [{"from": "0123456789ab", "to": "ba9876543210"}],
            "notes": [{"date": "2026-11-25", "note": "The new ruling still holds."}],
            "weak_grounds": {"CORE-A001": "One sentence on why the item goes ahead."}},
-"writes": [{"date": "2026-11-25", "act": "created", "mode": {"options": "human_first"},
+"writes": [{"date": "2026-11-25", "act": "created", "mode": "options:human_first:kept",
             "author": {"person": {"name": "nikessel"}}}]
 ```
 
@@ -109,11 +109,19 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
   is `R005 context-due`. None of it is part of the revision.
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
   `moved`, `setup`, `context` (a write of the context or of the options alone).
-- **Mode:** `"facts_only"`, `{"options": "agent_first"|"human_first"}`,
-  `{"recommend": "agent_first"|"human_first"}`, `"autonomous"`, `{"unknown": "why"}`.
-  A **rung** (a ceiling) is `facts_only`, `options`, `recommend` or `autonomous`.
-- **Author:** `{"person": {"name"}}` or
-  `{"agent": {"name", "model", "acting_for", "delegation": "delegated"|"kept"}}`.
+- **Mode:** one string, naming what the human saw and how they answered:
+  `"autonomous"` (the setup let the agent choose), `"delegated"` (the human told the agent to
+  decide), `"facts_only"`, `"options:agent_first:picked|own"`,
+  `"options:human_first:kept|switched"`, `"recommend:agent_first:took|other|own"`,
+  `"recommend:human_first:kept|took|other"`, each but `autonomous` with `+discussed` where the
+  human asked for more or argued first (`"recommend:agent_first:took+discussed"`);
+  `"unknown:why"`; and `"before:OLD"` for a record written before, which no new write may name
+  (`OLD` a value of the old ladder: `facts_only`, `options:ORDER`, `recommend:ORDER` or
+  `autonomous`, with `+delegated` where the agent's author recorded the choice as delegated). Any
+  other string does not load (`S001`). A **rung** (a ceiling) is `facts_only`, `options`,
+  `recommend` or `autonomous`; a mode's rung is its prefix, `delegated` counting as `autonomous`
+  and `before:OLD` as `OLD`'s.
+- **Author:** `{"person": {"name"}}` or `{"agent": {"name", "model", "acting_for"}}`.
 - **Grade:** `{"confidence": C, "likelihood": L, "review": POINT}`; `likelihood` only when C is
   `high` or `very_high` (else the file does not load: `M003 likelihood-below-high`). C:
   `very_low`, `low`, `medium`, `high`, `very_high`. L: `exceptionally_unlikely`, `very_unlikely`,
@@ -240,7 +248,7 @@ left (the id was provisional and is the main branch's item's).
   "reasons": {"no-files": "The area reads and writes no files …"},
   "events": {"second-user": {"how_you_will_know": "A second user opens an issue.",
                              "backstop": "2027-06-01", "fired": "2027-02-01"}},
-  "autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous",
+  "autonomy": {"default": "autonomous", "ceiling": "autonomous",
                "kinds": {"decision": {"ceiling": "recommend"}},
                "context": {"default": "autonomous", "ceiling": "autonomous"}},
   "risk_binding": {"high": "recommend", "critical": "options"},
@@ -253,7 +261,9 @@ left (the id was provisional and is the main branch's item's).
 with `S003 newer-format`. A newer minor only adds fields: the build reads the spec, skipping the
 fields it does not know, and refuses to write it (and `fmt` leaves it as it is). Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
-`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy.context` (and the same
+`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. A default mode can only be
+`autonomous`: a write a human answered names what they saw and answered, which no default knows.
+`autonomy.context` (and the same
 in an area) sets the default and the ceiling of a write of context, apart from the kinds and the
 risk binding: the area's entry, else the spec's, else `autonomous`.
 

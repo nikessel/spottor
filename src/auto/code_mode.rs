@@ -14,7 +14,7 @@ use super::ceiling::limits;
 pub struct CodeModeArg {
     /// The mode the code was written at; new code defaults to the mode of the write, else the
     /// setup's default, and code that already has a record keeps its mode.
-    #[arg(long, value_name = "MODE")]
+    #[arg(long, value_name = "MODE", value_parser = crate::model::history::new_mode)]
     pub code_mode: Option<Mode>,
 }
 

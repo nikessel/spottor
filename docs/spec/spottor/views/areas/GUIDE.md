@@ -6,7 +6,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Risk:** low
 - **May depend on:** [ANCHOR](../areas/ANCHOR.md) Governed content, [AUTO](../areas/AUTO.md) Automation, [CLI](../areas/CLI.md) Command line, [LANG](../areas/LANG.md) Controlled language, [MODEL](../areas/MODEL.md) Item model, [PARSE](../areas/PARSE.md) Parsers, [REVIEW](../areas/REVIEW.md) Review, [STORE](../areas/STORE.md) Storage, [VIEW](../areas/VIEW.md) Views
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D001](../areas/GUIDE.md#guide-d001) Where the text of the guides is kept
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/guide.rs::run` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::guides_print_without_a_repository` (autonomous)
+- **Implemented in:** `src/cli/commands/guide.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::guides_print_without_a_repository` (before:autonomous)
 
 **Summary.**
 
@@ -53,14 +53,14 @@ F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, tho
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous), `guides/need.md` (autonomous), `guides/non-goal.md` (autonomous), `guides/group.md` (autonomous), `guides/dimension.md` (autonomous), `guides/report.md` (autonomous), `guides/decision.md` (autonomous), `guides/question.md` (autonomous), `guides/assumption.md` (autonomous), `guides/spike.md` (autonomous), `guides/area.md` (autonomous), `guides/finding.md` (autonomous), `guides/requirement.md#what-it-is` (autonomous), `guides/requirement.md#rules-for-writing-one` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind` (autonomous), test: `tests/guide.rs::there_is_a_guide_for_a_finding` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (before:autonomous), `guides/need.md` (before:autonomous), `guides/non-goal.md` (before:autonomous), `guides/group.md` (before:autonomous), `guides/dimension.md` (before:autonomous), `guides/report.md` (before:autonomous), `guides/decision.md` (before:autonomous), `guides/question.md` (before:autonomous), `guides/assumption.md` (before:autonomous), `guides/spike.md` (before:autonomous), `guides/area.md` (before:autonomous), `guides/finding.md` (before:autonomous), `guides/requirement.md#what-it-is` (before:autonomous), `guides/requirement.md#rules-for-writing-one` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_for_each_kind` (before:autonomous), test: `tests/guide.rs::there_is_a_guide_for_a_finding` (before:autonomous)
 
 **Summary.**
 
@@ -86,14 +86,14 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::method` (autonomous), `guides/method.md:3-7` (autonomous), `guides/method.md#principles-of-a-spec` (autonomous), `guides/method.md#how-an-agent-and-a-human-work-together` (autonomous), `guides/method.md#check-ins` (autonomous), `guides/method.md#how-much-to-ask-at-once` (autonomous), `guides/method.md#review-points-and-deferrals` (autonomous), `guides/method.md#when-spottor-pays-off` (autonomous), `guides/method.md#hooks-and-ci` (autonomous), `guides/method.md#reading-the-spec` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::method` (before:autonomous), `guides/method.md:3-7` (before:autonomous), `guides/method.md#principles-of-a-spec` (before:autonomous), `guides/method.md#how-an-agent-and-a-human-work-together` (before:autonomous), `guides/method.md#check-ins` (before:autonomous), `guides/method.md#how-much-to-ask-at-once` (before:autonomous), `guides/method.md#review-points-and-deferrals` (before:autonomous), `guides/method.md#when-spottor-pays-off` (before:autonomous), `guides/method.md#hooks-and-ci` (before:autonomous), `guides/method.md#reading-the-spec` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (before:autonomous)
 
 **Summary.**
 
@@ -113,14 +113,14 @@ The test checks that each section heading is there, not what the section says; w
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/help.rs::with_rules` (autonomous), `src/guide/help.rs::help_of` (autonomous), `guides/commands.md` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules` (autonomous), test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement` (autonomous), test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix` (autonomous)
+- **Implemented in:** `src/guide/help.rs::with_rules` (before:autonomous), `src/guide/help.rs::help_of` (before:autonomous), `guides/commands.md` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_help_of_each_command_that_writes_ends_with_its_rules` (before:autonomous), test: `tests/guide.rs::new_requirement_help_ends_with_the_rules_of_a_requirement` (before:autonomous), test: `tests/guide.rs::check_help_ends_with_the_rules_of_fix` (before:autonomous)
 
 **Summary.**
 
@@ -155,14 +155,14 @@ Draft SG-GUID-03 (2026-11-25) asked for `new <kind> --help` to end with the kind
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D019](../areas/AUTO.md#auto-d019) How the way to disagree is kept
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::disagree_of` (autonomous), `src/guide/mod.rs::method` (autonomous), `src/guide/mod.rs::GuideSection` (autonomous), `guides/method.md#the-way-to-disagree` (autonomous), `guides/disagree-direct.md` (autonomous), `guides/disagree-guided.md` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::disagree_of` (before:autonomous), `src/guide/mod.rs::method` (before:autonomous), `src/guide/mod.rs::GuideSection` (before:autonomous), `guides/method.md#the-way-to-disagree` (before:autonomous), `guides/disagree-direct.md` (before:autonomous), `guides/disagree-guided.md` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets` (before:autonomous)
 
 **Summary.**
 
@@ -193,14 +193,14 @@ This repository's `spottor.toml` set no way to disagree until commit ea89c8c (20
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [GUIDE-D006](../areas/GUIDE.md#guide-d006) Where the rules for writing context are given
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `guides/context.md` (autonomous), `src/guide/mod.rs::Topic` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_on_writing_context` (autonomous)
+- **Implemented in:** `guides/context.md` (before:autonomous), `src/guide/mod.rs::Topic` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::there_is_a_guide_on_writing_context` (before:autonomous)
 
 **Summary.**
 
@@ -224,14 +224,14 @@ Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [ANCHOR-D012](../areas/ANCHOR.md#anchor-d012) How a requirement built in part is marked
 - **Terms:** `spottor`
-- **Implemented in:** `guides/requirement.md#building-one` (autonomous), `guides/method.md#before-building` (autonomous), `guides/commands.md#anchor` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::the_guides_say_to_build_a_requirement_in_full` (autonomous)
+- **Implemented in:** `guides/requirement.md#building-one` (before:autonomous), `guides/method.md#before-building` (before:autonomous), `guides/commands.md#anchor` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_guides_say_to_build_a_requirement_in_full` (before:autonomous)
 
 **Summary.**
 
@@ -247,14 +247,14 @@ The requirement guide has a section on building one; the method guide and the ru
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [GUIDE-D001](../areas/GUIDE.md#guide-d001) Where the text of the guides is kept
 - **Terms:** `anchor`, `live`, `spottor`
-- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::each_section_of_the_guides_is_anchored_by_a_live_requirement` (autonomous)
+- **Implemented in:** `src/guide/mod.rs::<Topic>::text` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::each_section_of_the_guides_is_anchored_by_a_live_requirement` (before:autonomous)
 
 **Summary.**
 
@@ -270,14 +270,14 @@ The guides are the files in `guides/`, built in with `include_str!`. A requireme
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes
 - **Terms:** `spottor`
-- **Implemented in:** `guides/method.md#files-read-as-bytes` (autonomous)
-- **Enforced in:** test: `tests/guide.rs::the_method_guide_recommends_a_formatter_for_files_read_as_bytes` (autonomous)
+- **Implemented in:** `guides/method.md#files-read-as-bytes` (before:autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_recommends_a_formatter_for_files_read_as_bytes` (before:autonomous)
 
 **Summary.**
 
@@ -297,7 +297,7 @@ The test checks that the section says this, not that anyone follows it.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -382,7 +382,7 @@ Built in full on 2026-11-27, when nikessel asked for each ruling to be built (ba
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `kind`
@@ -453,7 +453,7 @@ Draft SG-GUID-03 (2026-11-25) set it out, with each rule that a check enforces n
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`
@@ -558,7 +558,7 @@ Batch 2, question 5 (2026-11-23) asked whether the audience is a non-goal, with 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -633,7 +633,7 @@ nikessel raised F7 in session 0 (2026-11-23), together with the research above. 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `context`, `spottor`
 
@@ -708,7 +708,7 @@ The design of context began on 2026-11-26, when nikessel found the spec of AUTO-
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -787,7 +787,7 @@ Draft SG-GUID-02 (2026-11-25) gathered them, together with where the rules of ho
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 

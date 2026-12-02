@@ -6,7 +6,7 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 
 - **Risk:** low
 - **May depend on:** [ANCHOR](../areas/ANCHOR.md) Governed content, [MODEL](../areas/MODEL.md) Item model, [STORE](../areas/STORE.md) Storage
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ How each type of content file is read: as bytes, by the built-in Rust parser, or
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language; [PARSE-D013](../areas/PARSE.md#parse-d013) What picks the parser of a file
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config` (autonomous), `src/parse/mod.rs::<ParserMap>::for_path` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to` (autonomous), test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again` (autonomous)
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::from_config` (before:autonomous), `src/parse/mod.rs::<ParserMap>::for_path` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_file_is_read_with_the_parser_its_extension_maps_to` (before:autonomous), test: `tests/parse.rs::a_changed_parser_program_parses_each_file_again` (before:autonomous)
 
 **Summary.**
 
@@ -58,14 +58,14 @@ txt = "bytes"                                                           # also t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-D012](../areas/PARSE.md#parse-d012) How spottor reads the parts of files in each language
 - **Terms:** `content file`, `parser`, `spottor`
-- **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path` (autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes` (autonomous)
+- **Implemented in:** `src/parse/mod.rs::<ParserMap>::for_path` (before:autonomous), `src/parse/mod.rs::<Session<'a>>::parts` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_file_with_no_parser_is_read_as_bytes` (before:autonomous)
 
 **Summary.**
 
@@ -85,14 +85,14 @@ spottor runs no formatter first (PARSE-D003); the method guide recommends that t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files
 - **Terms:** `spottor`
-- **Implemented in:** `src/parse/rust.rs::parts` (autonomous), `src/parse/rust.rs::merge_same_paths` (autonomous), `src/anchor/resolve.rs::find_part` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file` (autonomous), test: `src/parse/rust.rs::tests::each_named_part_is_found_by_its_path` (autonomous), test: `src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part` (autonomous)
+- **Implemented in:** `src/parse/rust.rs::parts` (before:autonomous), `src/parse/rust.rs::merge_same_paths` (before:autonomous), `src/anchor/resolve.rs::find_part` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file` (before:autonomous), test: `src/parse/rust.rs::tests::each_named_part_is_found_by_its_path` (before:autonomous), test: `src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part` (before:autonomous)
 
 **Summary.**
 
@@ -121,14 +121,14 @@ src/store/lock.rs::Kind::Shared            an enum variant
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift
 - **Terms:** `drift`, `spottor`
-- **Implemented in:** `src/parse/tokens.rs::normalize` (autonomous), `src/parse/tokens.rs::render` (autonomous), `src/parse/tokens.rs::fixed_text` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_formatter_run_is_never_drift` (autonomous), test: `src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count` (autonomous)
+- **Implemented in:** `src/parse/tokens.rs::normalize` (before:autonomous), `src/parse/tokens.rs::render` (before:autonomous), `src/parse/tokens.rs::fixed_text` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_formatter_run_is_never_drift` (before:autonomous), test: `src/parse/tokens.rs::tests::what_rustfmt_adds_does_not_count` (before:autonomous)
 
 **Summary.**
 
@@ -160,14 +160,14 @@ fn f() -> u8 {
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [PARSE-D002](../areas/PARSE.md#parse-d002) What change to a Rust part counts as drift
 - **Terms:** `drift`, `spottor`
-- **Implemented in:** `src/parse/tokens.rs::lex` (autonomous), `src/parse/tokens.rs::fixed_text` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_comment_change_is_never_drift` (autonomous), test: `tests/parse.rs::a_lint_level_change_on_a_symbol_is_never_drift` (autonomous), test: `src/parse/tokens.rs::tests::layout_comments_and_docs_do_not_count` (autonomous), test: `src/parse/tokens.rs::tests::lint_levels_do_not_count_but_other_attributes_do` (autonomous), test: `src/parse/tokens.rs::tests::a_change_of_meaning_counts` (autonomous)
+- **Implemented in:** `src/parse/tokens.rs::lex` (before:autonomous), `src/parse/tokens.rs::fixed_text` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_comment_change_is_never_drift` (before:autonomous), test: `tests/parse.rs::a_lint_level_change_on_a_symbol_is_never_drift` (before:autonomous), test: `src/parse/tokens.rs::tests::layout_comments_and_docs_do_not_count` (before:autonomous), test: `src/parse/tokens.rs::tests::lint_levels_do_not_count_but_other_attributes_do` (before:autonomous), test: `src/parse/tokens.rs::tests::a_change_of_meaning_counts` (before:autonomous)
 
 **Summary.**
 
@@ -185,14 +185,14 @@ Comments are not tokens, so they never enter the fixed form. Doc comments are le
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-020](../needs.md#need-020) A check never passes on a misread file
 - **Cites:** [PARSE-D005](../areas/PARSE.md#parse-d005) What reads Rust files
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/parse/rust.rs::parts` (autonomous), `src/anchor/checks.rs::check_anchor` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_rust_file_that_does_not_parse_makes_its_anchors_unreadable` (autonomous), test: `src/parse/rust.rs::tests::a_file_that_does_not_parse_is_an_error_with_its_line` (autonomous)
+- **Implemented in:** `src/parse/rust.rs::parts` (before:autonomous), `src/anchor/checks.rs::check_anchor` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_rust_file_that_does_not_parse_makes_its_anchors_unreadable` (before:autonomous), test: `src/parse/rust.rs::tests::a_file_that_does_not_parse_is_an_error_with_its_line` (before:autonomous)
 
 **Summary.**
 
@@ -210,14 +210,14 @@ A Rust file that does not parse has no parts to compare, so its anchors are repo
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [PARSE-D004](../areas/PARSE.md#parse-d004) How spottor tells test code from product code; [PARSE-D008](../areas/PARSE.md#parse-d008) What a Rust part must be to count as a test enforcer
 - **Terms:** `spottor`, `test`
-- **Implemented in:** `src/parse/rust.rs::is_test` (autonomous), `src/anchor/checks.rs::enforcer_kind` (autonomous), `src/cli/commands/anchor.rs::check_enforcer` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test` (autonomous), test: `src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test` (autonomous)
+- **Implemented in:** `src/parse/rust.rs::is_test` (before:autonomous), `src/anchor/checks.rs::enforcer_kind` (before:autonomous), `src/cli/commands/anchor.rs::check_enforcer` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test` (before:autonomous), test: `src/parse/rust.rs::tests::a_test_is_a_function_whose_attribute_ends_in_test` (before:autonomous)
 
 **Summary.**
 
@@ -235,14 +235,14 @@ The rule holds for a test enforcer that names a part: it has to be a function wh
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [PARSE-D009](../areas/PARSE.md#parse-d009) Where a lint must be denied to count as an enforcer
 - **Terms:** `enforcer`, `manifest`, `spottor`
-- **Implemented in:** `src/parse/cargo.rs::lint_level` (autonomous), `src/parse/cargo.rs::<LintLevel>::denies` (autonomous), `src/anchor/checks.rs::enforcer_kind` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error` (autonomous), test: `src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints` (autonomous)
+- **Implemented in:** `src/parse/cargo.rs::lint_level` (before:autonomous), `src/parse/cargo.rs::<LintLevel>::denies` (before:autonomous), `src/anchor/checks.rs::enforcer_kind` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error` (before:autonomous), test: `src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints` (before:autonomous)
 
 **Summary.**
 
@@ -260,14 +260,14 @@ spottor reads the level from the root manifest's `[lints]`, then `[workspace.lin
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::parts` (autonomous), `src/parse/custom.rs::PARSERS` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_started_at_most_once_in_a_run` (autonomous)
+- **Implemented in:** `src/parse/custom.rs::parts` (before:autonomous), `src/parse/custom.rs::PARSERS` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_started_at_most_once_in_a_run` (before:autonomous)
 
 **Summary.**
 
@@ -285,14 +285,14 @@ A run is one process of spottor. Each parser, by repository and command, starts 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D011](../areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/trust.rs::is_allowed` (autonomous), `src/parse/trust.rs::allow` (autonomous), `src/parse/custom.rs::ensure_allowed` (autonomous), `src/cli/commands/allow_parser.rs::run` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it` (autonomous)
+- **Implemented in:** `src/parse/trust.rs::is_allowed` (before:autonomous), `src/parse/trust.rs::allow` (before:autonomous), `src/parse/custom.rs::ensure_allowed` (before:autonomous), `src/cli/commands/allow_parser.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_runs_only_once_the_user_allowed_it` (before:autonomous)
 
 **Summary.**
 
@@ -310,14 +310,14 @@ Checking a cloned repository must never run its code unasked, so a custom parser
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::parts` (autonomous), `src/parse/custom.rs::FAILURES_TO_STOP` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped` (autonomous)
+- **Implemented in:** `src/parse/custom.rs::parts` (before:autonomous), `src/parse/custom.rs::FAILURES_TO_STOP` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped` (before:autonomous)
 
 **Summary.**
 
@@ -335,14 +335,14 @@ Three failures in a row stop a parser for the rest of the run: an error answer, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
 - **Cites:** [PARSE-D010](../areas/PARSE.md#parse-d010) How long a process of a custom parser lives
 - **Terms:** `custom parser`, `spottor`
-- **Implemented in:** `src/parse/custom.rs::start` (autonomous), `src/parse/custom.rs::ask` (autonomous), `src/parse/custom.rs::send` (autonomous), `src/parse/custom.rs::receive` (autonomous)
-- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json` (autonomous)
+- **Implemented in:** `src/parse/custom.rs::start` (before:autonomous), `src/parse/custom.rs::ask` (before:autonomous), `src/parse/custom.rs::send` (before:autonomous), `src/parse/custom.rs::receive` (before:autonomous)
+- **Enforced in:** test: `tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json` (before:autonomous)
 
 **Summary.**
 
@@ -374,7 +374,7 @@ The spike's protocol also had a `lints` request; version 1 leaves it out, so a l
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `drift`, `lint level`
@@ -472,7 +472,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) put the question as draft SG-R
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`
@@ -565,7 +565,7 @@ Built in full on 2026-11-27, when nikessel asked for each ruling to be built (ba
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `test`, `tool`
@@ -653,7 +653,7 @@ The plan for spottor named the module and `cfg` logic of 0.6.0 as the strained p
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `parser`
@@ -725,7 +725,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-04,
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `enforcer`, `test`
@@ -799,7 +799,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-05,
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `enforcer`, `manifest`
@@ -885,7 +885,7 @@ The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-05,
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `custom parser`, `rest`, `spottor`
@@ -974,7 +974,7 @@ PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), wi
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `custom parser`, `spottor`
@@ -1048,7 +1048,7 @@ PARSE-D007 is on the list of the least sure decisions (`least-confident.md`), wi
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `parser`, `spottor`
@@ -1119,7 +1119,7 @@ It was first ruled together with what picks the parser of a file, as PARSE-D001,
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `parser`
@@ -1202,7 +1202,7 @@ It was first ruled together with how spottor reads the parts of files, as PARSE-
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1278,7 +1278,7 @@ The fidelity review after the build (2026-11-25, finding 18) noted that with a c
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

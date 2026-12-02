@@ -133,9 +133,9 @@ fn spec_in(dir: &Path) {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
-            "recommend",
+            "autonomous",
         ],
     );
     allow_lang(dir);
@@ -388,7 +388,7 @@ fn every_kind_is_created_through_the_transaction_with_its_writer() {
         let f = read(dir, rel);
         assert!(f.contains("\"act\": \"created\""), "{rel}: {f}");
         assert!(f.contains("\"name\": \"tester\""), "{rel}: {f}");
-        assert!(f.contains("\"human_first\""), "{rel}: {f}");
+        assert!(f.contains("\"mode\": \"autonomous\""), "{rel}: {f}");
     }
     let report = read(dir, "spec/areas/CORE/reports/001.json");
     assert!(report.contains("\"file\": \"timing.md\""), "{report}");
@@ -940,9 +940,9 @@ fn the_main_branch_is_found_from_origin_head_then_main_then_master() {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
-            "recommend",
+            "autonomous",
         ],
     );
     let config = Config::load(&repo, &dir.join("spec")).unwrap();

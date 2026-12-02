@@ -6,7 +6,7 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 
 - **Risk:** low
 - **May depend on:** [MODEL](../areas/MODEL.md) Item model, [REVIEW](../areas/REVIEW.md) Review, [STORE](../areas/STORE.md) Storage
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ How much the agent decides: modes on each write, the autonomy setup and its ceil
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D006](../areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec; [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode
 - **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/auto/ceiling.rs::<Limits>::mode_of` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author` (autonomous), test: `tests/transaction.rs::a_write_records_date_act_mode_and_author` (autonomous)
+- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/auto/ceiling.rs::<Limits>::mode_of` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author` (before:autonomous), test: `tests/transaction.rs::a_write_records_date_act_mode_and_author` (before:autonomous)
 
 **Summary.**
 
@@ -47,9 +47,8 @@ It leaves out the vocabulary: `word add` and `word remove` change `words.json` w
 
 ```json
 "writes": [
-  {"date": "2026-11-25", "act": "created", "mode": "autonomous",
-   "author": {"agent": {"name": "claude", "model": "claude-opus-5-5",
-                        "acting_for": "nikessel", "delegation": "delegated"}}}
+  {"date": "2026-12-02", "act": "created", "mode": "recommend:agent_first:took+discussed",
+   "author": {"agent": {"name": "claude", "model": "claude-opus-5-5", "acting_for": "nikessel"}}}
 ]
 ```
 
@@ -63,14 +62,14 @@ The acts are `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D006](../areas/AUTO.md#auto-d006) Where the rules of autonomy sit in the spec; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode
 - **Terms:** `author`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/cli/env.rs::<Env>::writer` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author` (autonomous), test: `tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person` (autonomous)
+- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/cli/env.rs::<Env>::writer` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_records_its_mode_and_its_author` (before:autonomous), test: `tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person` (before:autonomous)
 
 **Summary.**
 
@@ -84,8 +83,7 @@ The **author** is a person, named by `--author` or else by git's `user.name`, or
 
 ```json
 "author": {"person": {"name": "nikessel"}}
-"author": {"agent": {"name": "claude", "model": "claude-opus-5-5",
-                     "acting_for": "nikessel", "delegation": "kept"}}
+"author": {"agent": {"name": "claude", "model": "claude-opus-5-5", "acting_for": "nikessel"}}
 ```
 
 - **Refers to:** [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-R003](../areas/AUTO.md#auto-r003) The human an agent wrote for
@@ -96,14 +94,14 @@ The **author** is a person, named by `--author` or else by git's `user.name`, or
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/env.rs::<Env>::writer` (autonomous), `src/model/history.rs::Author::Agent` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::an_agent_write_records_the_human_it_wrote_for` (autonomous)
+- **Implemented in:** `src/cli/env.rs::<Env>::writer` (before:autonomous), `src/model/history.rs::Author::Agent` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::an_agent_write_records_the_human_it_wrote_for` (before:autonomous)
 
 **Summary.**
 
@@ -111,58 +109,58 @@ An agent's write names the human it worked for, so that a choice the human hande
 
 **Overview.**
 
-With `SPOTTOR_AGENT` set, a write needs `--for NAME`; `--delegated` marks that the human handed this choice to the agent, and without it the delegation is `kept`. Delegation is recorded on the write, not as a rung of its own (AUTO-D007, AUTO-D018).
+With `SPOTTOR_AGENT` set, a write needs `--for NAME`; that the human handed the choice over is the mode `delegated`, which only an agent's write can take (AUTO-D023). The author holds whom the agent wrote for, and nothing more (AUTO-D018).
 
-- **Refers to:** [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R002](../areas/AUTO.md#auto-r002) The author of each write
+- **Refers to:** [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R002](../areas/AUTO.md#auto-r002) The author of each write
 
 ### <a id="auto-r004"></a>AUTO-R004 The default mode
 
 > WHERE a write names no mode, spottor SHALL record the default mode of the setup.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
-- **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds
+- **Cites:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
 - **Terms:** `mode`, `setup`, `spottor`
-- **Implemented in:** `src/auto/ceiling.rs::<Limits>::mode_of` (autonomous), `src/model/setup.rs::<AutonomySetup>::resolve` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup` (autonomous), test: `tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind` (autonomous)
+- **Implemented in:** `src/auto/ceiling.rs::<Limits>::mode_of` (before:autonomous), `src/model/setup.rs::<AutonomySetup>::resolve` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup` (before:autonomous), test: `tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind` (before:autonomous)
 
 **Summary.**
 
-A write that names no mode still records one, the setup's default, so no write goes unrecorded and the agent's usual rung is the one the human set.
+A write that names no mode still records one, the setup's default, so no write goes unrecorded.
 
 **Overview.**
 
-The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024).
+The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024). Every default is `autonomous` (AUTO-R029): a write a human answered names what they saw and answered.
 
 **Detail.**
 
 ```json
-"autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous",
-             "kinds": {"requirement": {"default": "autonomous"}}}
+"autonomy": {"default": "autonomous", "ceiling": "autonomous",
+             "kinds": {"decision": {"ceiling": "recommend"}}}
 ```
 
-With this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` records `options:human_first`.
+With this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` with none is refused, its default being above its ceiling (AUTO-R005); it names its own, as `--mode recommend:agent_first:took`.
 
-- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous
 
 ### <a id="auto-r005"></a>AUTO-R005 The ceiling refuses
 
 > IF a write records a mode above its ceiling, THEN spottor SHALL refuse the write.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
-- **Cites:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling
+- **Cites:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
 - **Terms:** `ceiling`, `mode`, `spottor`
-- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/auto/ceiling.rs::<Limits>::is_above` (autonomous), `src/model/history.rs::<Mode>::is_above` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written` (autonomous), test: `tests/transaction.rs::a_write_above_its_ceiling_is_refused` (autonomous)
+- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/auto/ceiling.rs::<Limits>::is_above` (before:autonomous), `src/model/history.rs::<Mode>::is_above` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_above_the_ceiling_is_refused_and_nothing_is_written` (before:autonomous), test: `tests/transaction.rs::a_write_above_its_ceiling_is_refused` (before:autonomous)
 
 **Summary.**
 
@@ -178,7 +176,7 @@ Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spotto
 
 This spec's setup has a ceiling of `autonomous` and no risk binding, so no write in it has been refused for this reason.
 
-- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-R027](../areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling
+- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R006](../areas/AUTO.md#auto-r006) The strictest ceiling; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-R027](../areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling
 
 ### <a id="auto-r006"></a>AUTO-R006 The strictest ceiling
 
@@ -186,14 +184,14 @@ This spec's setup has a ceiling of `autonomous` and no risk binding, so no write
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-004](../needs.md#need-004) Care matches what is at stake
 - **Cites:** [AUTO-D012](../areas/AUTO.md#auto-d012) What risk changes
 - **Terms:** `ceiling`, `spottor`
-- **Implemented in:** `src/auto/ceiling.rs::limits` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling` (autonomous), test: `src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold` (autonomous)
+- **Implemented in:** `src/auto/ceiling.rs::limits` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling` (before:autonomous), test: `src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold` (before:autonomous)
 
 **Summary.**
 
@@ -208,7 +206,7 @@ No command sets the risk binding; only a hand edit of `spec.json` does, and this
 **Detail.**
 
 ```json
-"autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous"},
+"autonomy": {"default": "autonomous", "ceiling": "autonomous"},
 "risk_binding": {"high": "options", "critical": "facts_only"}
 ```
 
@@ -222,14 +220,14 @@ With this, a requirement of risk `high` in an area of risk `low` gets the ceilin
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds
 - **Terms:** `mode`, `setup`, `spec`, `spottor`
-- **Implemented in:** `src/model/setup.rs::SpecFile::autonomy` (autonomous), `src/cli/commands/init.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::no_item_is_created_before_the_setup_holds_a_default_mode` (autonomous), test: `tests/cli.rs::init_refuses_without_the_autonomy_setup` (autonomous)
+- **Implemented in:** `src/model/setup.rs::SpecFile::autonomy` (before:autonomous), `src/cli/commands/init.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::no_item_is_created_before_the_setup_holds_a_default_mode` (before:autonomous), test: `tests/cli.rs::init_refuses_without_the_autonomy_setup` (before:autonomous)
 
 **Summary.**
 
@@ -237,9 +235,9 @@ A spec gets its autonomy setup before its first item, so the agent knows how far
 
 **Overview.**
 
-`init` refuses to start a spec without `--default-mode` and `--ceiling`, and refuses a default above the ceiling. `autonomy` is a required field of `spec.json`, so a spec without it does not load: the rule is held by construction as well as by its tests.
+`init` refuses to start a spec without `--default-mode` and `--ceiling`, whose default can only be `autonomous` (AUTO-R029). `autonomy` is a required field of `spec.json`, so a spec without it does not load: the rule is held by construction as well as by its tests.
 
-- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Refers to:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous
 
 ### <a id="auto-r008"></a>AUTO-R008 A lowered ceiling
 
@@ -247,14 +245,14 @@ A spec gets its autonomy setup before its first item, so the agent knows how far
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds
 - **Terms:** `ceiling`, `review`, `spottor`
-- **Implemented in:** `src/auto/checks.rs::above_ceiling` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed` (autonomous)
+- **Implemented in:** `src/auto/checks.rs::above_ceiling` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed` (before:autonomous)
 
 **Summary.**
 
@@ -274,14 +272,14 @@ It leaves out code records: a code mode above a lowered ceiling is refused only 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded
 - **Terms:** `spottor`
-- **Implemented in:** `src/auto/stats.rs::on_behalf` (autonomous), `src/cli/commands/stats.rs::run` (autonomous), `src/cli/commands/new.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first` (autonomous), test: `tests/auto_cli.rs::a_delegated_decision_of_an_agent_names_whom_it_was_for` (autonomous)
+- **Implemented in:** `src/auto/stats.rs::on_behalf` (before:autonomous), `src/cli/commands/stats.rs::run` (before:autonomous), `src/cli/commands/new.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first` (before:autonomous), test: `tests/auto_cli.rs::a_delegated_decision_of_an_agent_names_whom_it_was_for` (before:autonomous)
 
 **Summary.**
 
@@ -289,7 +287,7 @@ The decisions an agent took for a human are where a review starts, so spottor li
 
 **Overview.**
 
-`spottor stats on-behalf` lists the live decisions that hold an `on_behalf` field, ordered by confidence, then likelihood, then the riskier area first. `spottor new decision` refuses a delegated decision by an agent unless it gives `--on-behalf-of`, `--on-behalf-grade` and `--on-behalf-why` together.
+`spottor stats on-behalf` lists the live decisions that hold an `on_behalf` field, ordered by confidence, then likelihood, then the riskier area first. `spottor new decision` refuses an agent's decision at `delegated` or `autonomous`, where the agent chose for the human, unless it gives `--on-behalf-of`, `--on-behalf-grade` and `--on-behalf-why` together.
 
 **Detail.**
 
@@ -299,7 +297,7 @@ AUTO-D012 low for nikessel, area risk low: Risk is nested
 66 decision(s) taken for a human
 ```
 
-- **Refers to:** [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Refers to:** [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
 
 ### <a id="auto-r012"></a>AUTO-R012 A toggle starts a period
 
@@ -307,14 +305,14 @@ AUTO-D012 low for nikessel, area risk low: Risk is nested
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D001](../areas/AUTO.md#auto-d001) How spottor learns when the human is active
 - **Terms:** `activity log`, `period`, `spottor`
-- **Implemented in:** `src/auto/activity.rs::toggle_on` (autonomous), `src/auto/activity.rs::toggle_off` (autonomous), `src/cli/commands/active.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::toggling_on_starts_a_period_and_off_ends_it` (autonomous), test: `src/auto/activity.rs::tests::toggling_on_while_active_resets_the_timeout` (autonomous)
+- **Implemented in:** `src/auto/activity.rs::toggle_on` (before:autonomous), `src/auto/activity.rs::toggle_off` (before:autonomous), `src/cli/commands/active.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::toggling_on_starts_a_period_and_off_ends_it` (before:autonomous), test: `src/auto/activity.rs::tests::toggling_on_while_active_resets_the_timeout` (before:autonomous)
 
 **Summary.**
 
@@ -341,14 +339,14 @@ Only the human can say when they are working, so a toggle the human makes opens 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D002](../areas/AUTO.md#auto-d002) What ends a period the human forgot to end
 - **Terms:** `period`, `spottor`, `timeout`
-- **Implemented in:** `src/auto/activity.rs::as_of` (autonomous), `src/auto/activity.rs::end_timed_out` (autonomous), `src/auto/config.rs::Timeout` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::a_period_past_the_timeout_ends_as_timed_out` (autonomous), test: `tests/auto_cli.rs::a_forgotten_period_ends_as_timed_out_at_the_next_toggle` (autonomous), test: `src/auto/config.rs::tests::timeouts_read_in_minutes_or_hours_or_off` (autonomous)
+- **Implemented in:** `src/auto/activity.rs::as_of` (before:autonomous), `src/auto/activity.rs::end_timed_out` (before:autonomous), `src/auto/config.rs::Timeout` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::a_period_past_the_timeout_ends_as_timed_out` (before:autonomous), test: `tests/auto_cli.rs::a_forgotten_period_ends_as_timed_out_at_the_next_toggle` (before:autonomous), test: `src/auto/config.rs::tests::timeouts_read_in_minutes_or_hours_or_off` (before:autonomous)
 
 **Summary.**
 
@@ -366,14 +364,14 @@ The timeout is `[activity] timeout`: minutes (`30m`), hours (`2h`) or `off`; 30 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D003](../areas/AUTO.md#auto-d003) How the activity log is kept in git
 - **Terms:** `activity log`, `period`, `spottor`
-- **Implemented in:** `src/auto/activity.rs::overlaps` (autonomous), `src/auto/checks.rs::activity_log` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::overlapping_periods_of_one_human_are_reported` (autonomous), test: `tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level` (autonomous)
+- **Implemented in:** `src/auto/activity.rs::overlaps` (before:autonomous), `src/auto/checks.rs::activity_log` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::overlapping_periods_of_one_human_are_reported` (before:autonomous), test: `tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level` (before:autonomous)
 
 **Summary.**
 
@@ -395,14 +393,14 @@ The rule is nikessel's, from the batch 11 follow-up (2026-11-25): logs from seve
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D004](../areas/AUTO.md#auto-d004) Whether a write needs an active human
 - **Terms:** `mode`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::<TxState>::applied` (autonomous), `src/auto/config.rs::Enforce` (autonomous), `src/auto/activity.rs::active_humans` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced` (autonomous), test: `tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured` (autonomous), test: `tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active` (autonomous)
+- **Implemented in:** `src/auto/mod.rs::<TxState>::applied` (before:autonomous), `src/auto/config.rs::Enforce` (before:autonomous), `src/auto/activity.rs::active_humans` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced` (before:autonomous), test: `tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured` (before:autonomous), test: `tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active` (before:autonomous)
 
 **Summary.**
 
@@ -420,14 +418,14 @@ A mode below autonomous claims a human took part, so where the configuration ask
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Cites:** [AUTO-D005](../areas/AUTO.md#auto-d005) Which spec active time belongs to
 - **Terms:** `current spec`, `spec`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::<TxState>::open` (autonomous), `src/auto/mod.rs::<TxState>::committed` (autonomous), `src/auto/activity.rs::switch_to` (autonomous), `src/auto/activity.rs::current_spec` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_write_to_another_spec_is_refused_where_configured` (autonomous), test: `tests/auto_cli.rs::a_write_to_another_spec_switches_to_it_by_default` (autonomous)
+- **Implemented in:** `src/auto/mod.rs::<TxState>::open` (before:autonomous), `src/auto/mod.rs::<TxState>::committed` (before:autonomous), `src/auto/activity.rs::switch_to` (before:autonomous), `src/auto/activity.rs::current_spec` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_write_to_another_spec_is_refused_where_configured` (before:autonomous), test: `tests/auto_cli.rs::a_write_to_another_spec_switches_to_it_by_default` (before:autonomous)
 
 **Summary.**
 
@@ -445,13 +443,13 @@ The **current spec** is named in `.git/spottor/current-spec`, local to each clon
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
 - **Terms:** `activity log`, `spec`, `spottor`
-- **Implemented in:** `src/auto/activity.rs::active_time` (autonomous), `src/cli/commands/stats.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::active_time_is_totalled_per_human` (autonomous), test: `tests/auto_cli.rs::the_reports_list_on_behalf_decisions_and_active_time` (autonomous)
+- **Implemented in:** `src/auto/activity.rs::active_time` (before:autonomous), `src/cli/commands/stats.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::active_time_is_totalled_per_human` (before:autonomous), test: `tests/auto_cli.rs::the_reports_list_on_behalf_decisions_and_active_time` (before:autonomous)
 
 **Summary.**
 
@@ -471,14 +469,14 @@ The statement says "of each spec", while the code and its test give each human's
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept
 - **Terms:** `activity log`, `check-in`, `spottor`
-- **Implemented in:** `src/auto/activity.rs::checkin` (autonomous), `src/cli/commands/checkin.rs::run` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_checkin_is_recorded_in_the_log` (autonomous)
+- **Implemented in:** `src/auto/activity.rs::checkin` (before:autonomous), `src/cli/commands/checkin.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_checkin_is_recorded_in_the_log` (before:autonomous)
 
 **Summary.**
 
@@ -503,14 +501,14 @@ A check-in leaves a trail, so its time and author go into the activity log, and 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept
 - **Terms:** `author`, `check-in`, `spottor`
-- **Implemented in:** `src/auto/mod.rs::<TxState>::checked` (autonomous), `src/auto/activity.rs::since_checkin` (autonomous), `src/auto/config.rs::ActivitySection` (autonomous)
-- **Enforced in:** test: `tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend` (autonomous)
+- **Implemented in:** `src/auto/mod.rs::<TxState>::checked` (before:autonomous), `src/auto/activity.rs::since_checkin` (before:autonomous), `src/auto/config.rs::ActivitySection` (before:autonomous)
+- **Enforced in:** test: `tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend` (before:autonomous)
 
 **Summary.**
 
@@ -532,14 +530,14 @@ Only `autonomous` is above `recommend`; an `unknown` mode does not count. The co
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded
 - **Terms:** `anchor`, `code`, `mode`, `spottor`
-- **Implemented in:** `src/auto/code_mode.rs::record_code` (autonomous), `src/model/kinds.rs::CodeRecord` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::code_that_two_requirements_anchor_has_one_record` (autonomous)
+- **Implemented in:** `src/auto/code_mode.rs::record_code` (before:autonomous), `src/model/kinds.rs::CodeRecord` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::code_that_two_requirements_anchor_has_one_record` (before:autonomous)
 
 **Summary.**
 
@@ -565,14 +563,14 @@ A record named by no requirement is an error (C012), and so is a requirement tha
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded
 - **Terms:** `anchor`, `code`, `mode`, `spottor`
-- **Implemented in:** `src/auto/code_mode.rs::record_code` (autonomous)
-- **Enforced in:** test: `tests/anchor.rs::linking_code_that_has_a_record_keeps_its_mode` (autonomous)
+- **Implemented in:** `src/auto/code_mode.rs::record_code` (before:autonomous)
+- **Enforced in:** test: `tests/anchor.rs::linking_code_that_has_a_record_keeps_its_mode` (before:autonomous)
 
 **Summary.**
 
@@ -594,14 +592,14 @@ From a bug met on 2026-11-26 (commit ea89c8c): anchoring code without a code mod
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded
 - **Terms:** `anchor`, `ceiling`, `code`, `mode`, `spottor`
-- **Implemented in:** `src/auto/code_mode.rs::hold_to_ceilings` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling` (autonomous)
+- **Implemented in:** `src/auto/code_mode.rs::hold_to_ceilings` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling` (before:autonomous)
 
 **Summary.**
 
@@ -621,14 +619,14 @@ It is checked at the anchoring write only: a ceiling lowered later is not checke
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context
 - **Terms:** `context`, `mode`, `setup`, `spottor`
-- **Implemented in:** `src/model/setup.rs::<AutonomySetup>::resolve_context` (autonomous), `src/auto/ceiling.rs::limits` (autonomous)
-- **Enforced in:** test: `tests/context.rs::a_write_of_context_takes_its_mode_from_the_setup_entry_for_context` (autonomous)
+- **Implemented in:** `src/model/setup.rs::<AutonomySetup>::resolve_context` (before:autonomous), `src/auto/ceiling.rs::limits` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::a_write_of_context_takes_its_mode_from_the_setup_entry_for_context` (before:autonomous)
 
 **Summary.**
 
@@ -636,18 +634,18 @@ Context explains an item rather than deciding it, so a write of context takes it
 
 **Overview.**
 
-The default is the area's entry for context, else the spec's, else `autonomous`. The kind's setup and the risk binding do not reach it. This spec sets no entry, so its writes of context default to `autonomous` while its items default to `options:human_first`.
+The default is the area's entry for context, else the spec's, else `autonomous`. The kind's setup and the risk binding do not reach it. Every default is `autonomous` (AUTO-R029), so the entry for context matters for its ceiling (AUTO-R025).
 
 **Detail.**
 
 ```json
-"autonomy": {"default": {"options": "human_first"}, "ceiling": "autonomous",
-             "context": {"default": {"recommend": "agent_first"}, "ceiling": "recommend"}}
+"autonomy": {"default": "autonomous", "ceiling": "autonomous",
+             "context": {"default": "autonomous", "ceiling": "recommend"}}
 ```
 
 `spottor context` and `spottor options` are writes of context.
 
-- **Refers to:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Refers to:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous
 
 ### <a id="auto-r025"></a>AUTO-R025 The ceiling of context
 
@@ -655,14 +653,14 @@ The default is the area's entry for context, else the spec's, else `autonomous`.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context
 - **Terms:** `ceiling`, `context`, `mode`, `spottor`
-- **Implemented in:** `src/model/setup.rs::<AutonomySetup>::resolve_context` (autonomous), `src/auto/ceiling.rs::limits` (autonomous)
-- **Enforced in:** test: `tests/context.rs::a_write_of_context_above_its_ceiling_is_refused` (autonomous)
+- **Implemented in:** `src/model/setup.rs::<AutonomySetup>::resolve_context` (before:autonomous), `src/auto/ceiling.rs::limits` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::a_write_of_context_above_its_ceiling_is_refused` (before:autonomous)
 
 **Summary.**
 
@@ -680,14 +678,14 @@ The ceiling is the stricter of the spec's and the area's entries for context, `a
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
 - **Cites:** [AUTO-D016](../areas/AUTO.md#auto-d016) Which mode and ceiling govern a write of context
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/model/history.rs::WriteAct` (autonomous)
-- **Enforced in:** construction: `src/model/history.rs::WriteAct` (autonomous)
+- **Implemented in:** `src/model/history.rs::WriteAct` (before:autonomous)
+- **Enforced in:** construction: `src/model/history.rs::WriteAct` (before:autonomous)
 
 **Summary.**
 
@@ -707,14 +705,14 @@ Its enforcer is construction: `context` is a value of the act type, so the act c
 
 - **Status:** active since 2026-11-30
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
 - **Cites:** [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling
 - **Terms:** `ceiling`, `code`, `mode`, `spottor`
-- **Implemented in:** `src/auto/checks.rs::unknown_under_ceiling` (autonomous)
-- **Enforced in:** test: `tests/auto.rs::code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement` (autonomous), test: `tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse` (autonomous)
+- **Implemented in:** `src/auto/checks.rs::unknown_under_ceiling` (before:autonomous)
+- **Enforced in:** test: `tests/auto.rs::code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement` (before:autonomous), test: `tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse` (before:autonomous)
 
 **Summary.**
 
@@ -726,6 +724,81 @@ Under a ceiling below `autonomous`, a write whose mode nobody knows is shown to 
 
 - **Refers to:** [AUTO-D022](../areas/AUTO.md#auto-d022) Where a write of unknown mode stands against a ceiling; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [CLI-R001](../areas/CLI.md#cli-r001) A write that adds an error; [CLI-R003](../areas/CLI.md#cli-r003) Levels from the configuration
 
+### <a id="auto-r028"></a>AUTO-R028 Only a possible mode
+
+> IF a mode names an outcome that does not follow from its order and rung, THEN spottor SHALL refuse it.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
+- **Terms:** `mode`, `rung`, `spottor`
+- **Implemented in:** `src/model/history.rs::Mode` (autonomous), `src/model/history.rs::<Mode as FromStr>::from_str` (autonomous)
+- **Enforced in:** test: `src/model/history.rs::tests::only_the_states_that_can_happen_parse` (autonomous), test: `src/model/history.rs::tests::every_answer_parses_from_its_own_text_with_and_without_discussion` (autonomous), test: `tests/auto_cli.rs::a_mode_names_what_the_human_saw_and_answered_and_nothing_else` (autonomous)
+
+**Summary.**
+
+A mode says what the human saw and how they answered, so a value that could not have happened, such as `options:agent_first:kept`, is not recorded (AUTO-D023).
+
+**Overview.**
+
+Each order has its own outcomes: `options:agent_first` is `picked` or `own`, `options:human_first` is `kept` or `switched`, `recommend:agent_first` is `took`, `other` or `own`, and `recommend:human_first` is `kept`, `took` or `other`. `+discussed` goes on any of them, on `delegated` and on `facts_only`, never on `autonomous`. Any other value is refused on `--mode`, and a file that holds one does not load (S001).
+
+- **Refers to:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R001](../areas/AUTO.md#auto-r001) The mode of each write
+
+### <a id="auto-r029"></a>AUTO-R029 The default mode is autonomous
+
+> IF a setup names a default mode other than autonomous, THEN spottor SHALL refuse it.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
+- **Cites:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
+- **Terms:** `mode`, `setup`, `spottor`
+- **Implemented in:** `src/model/setup.rs::DefaultMode` (autonomous)
+- **Enforced in:** test: `src/model/setup.rs::tests::a_default_mode_can_only_be_autonomous` (autonomous)
+
+**Summary.**
+
+A write a human answered names what they saw and answered, which no setup can know ahead, so the only default is `autonomous` (AUTO-D023).
+
+**Overview.**
+
+`init --default-mode` takes only `autonomous`, and a `default` of another value in the setup of the spec, an area, a kind or context makes the file not load. Under a ceiling below `autonomous`, a write that names no mode is refused (AUTO-R005), so it names its own.
+
+- **Refers to:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R004](../areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](../areas/AUTO.md#auto-r007) The setup comes first
+
+### <a id="auto-r030"></a>AUTO-R030 An old mode is not written again
+
+> IF a write names the mode of an old record, THEN spottor SHALL refuse the write.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
+- **Terms:** `mode`, `spottor`
+- **Implemented in:** `src/write/mod.rs::record` (autonomous), `src/model/history.rs::new_mode` (autonomous)
+- **Enforced in:** test: `tests/transaction.rs::a_write_naming_the_mode_of_an_old_record_is_refused` (autonomous)
+
+**Summary.**
+
+Records from before modes held an outcome keep their old value as `before:OLD`; a new write says what the human saw and answered, so names no old value (AUTO-D023).
+
+**Overview.**
+
+`--mode before:...` is refused on the command line, and a write whose mode is `before:OLD` is refused before anything is written. The old values are `facts_only`, `options:ORDER`, `recommend:ORDER` and `autonomous`, with `+delegated` where the author recorded the choice as delegated.
+
+- **Refers to:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R001](../areas/AUTO.md#auto-r001) The mode of each write
+
 ## Decisions
 
 ### <a id="auto-d001"></a>AUTO-D001 How spottor learns when the human is active
@@ -734,7 +807,7 @@ Under a ceiling below `autonomous`, a write whose mode nobody knows is shown to 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `tool`
@@ -830,7 +903,7 @@ nikessel raised F46 on 2026-11-25, after asking how long the spec would take: ti
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `timeout`
@@ -914,7 +987,7 @@ F46 (2026-11-25) called tracking best effort: people forget, and then get a wors
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `activity log`, `period`, `spec`
@@ -1007,7 +1080,7 @@ F46 (2026-11-25) asked for the log to be in git, but designed so that it does no
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1068,7 +1141,7 @@ F46 (2026-11-25) asked that tracking be configurable, off or on, and called it b
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `current spec`, `git`, `spec`
@@ -1131,7 +1204,7 @@ Session 2, batch 11, question 2 (2026-11-25) asked whether active is one state o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `mode`
@@ -1207,101 +1280,11 @@ Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with thr
 
 </details>
 
-### <a id="auto-d007"></a>AUTO-D007 Which rungs a mode is made of
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Lock-in:** costly
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Terms:** `rung`
-
-**Summary.**
-
-Which steps a **mode** is made of. A mode records how much the agent decided in a write, and every write records one, so these steps are the units in which every later count and comparison of autonomy is made.
-
-**Overview.**
-
-A **rung** is one step of a ladder of modes. toulmin 0.6.0, the tool spottor replaces, had `facts_only`, `options`, `recommend` and `autonomous`, plus `unknown:WHY` for work whose rung nobody knows. `options` and `recommend` also carried an order, `agent_first` or `human_first`: who speaks first.
-
-Two findings shape what is wanted:
-- F3: at `facts_only` every idea with an effect is the human's; the agent may clean up the wording and still raises a suspected error. It no longer means word for word.
-- F45: modes are compared over time by what they later cost, which needs categories few and stable enough to count.
-
-It touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018), the default and ceiling of the setup (AUTO-D010) and any report of cost by mode (AUTO-D021).
-
-**Detail.**
-
-**Delegation.** At any rung, the human may hand one choice to the agent: "you decide this one". That differs from `autonomous`, where the human may never have seen the question. It can be a value of its own, or a fact recorded beside the mode.
-
-**When the human saw it.** An item written at `autonomous` and read by the human the next day differs from one never read. That can be part of the value, or a review recorded elsewhere.
-
-**Where unknown sits.** `unknown` says no rung is known. A ceiling check has to place it: below every ceiling lets any write past by claiming not to know; above every ceiling lets no honest "not known" through.
-
-**Counting.** A cost study splits its counts by value. Two orders on two rungs already make six values; every added value or axis divides the same small number of items further.
-
-**Record.**
-
-Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with four options: 0.6.0's values and orders with F3's meaning of `facts_only`; the same with a value for delegation between the top two; two axes in place of a ladder; or fewer values (decided by the human, by the agent, or unknown). Where `options` stops paying off was left to the guide (F25). The facts were F3, F45 and F47.
-
-- **Refers to:** [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
-
-**Question.** Which rungs should a mode be made of?
-
-- **Option** `axes`: Two measures in place of a ladder: who had the idea (the human, the agent offering, the agent choosing) and when the human saw it (before, after, not yet).
-  - **Gains:** Each write says what happened; the old steps become names for points on a grid, and delegation fits as one point.
-  - **Costs:** More to learn and to give on each write; a ceiling compares points on a grid, not steps; counts split into up to nine cells.
-  - **Shape** (summary):
-
-    ```text
-    idea: human | agent offers | agent chooses    x    seen: before | after | not yet
-    ```
-
-- **Option** `delegated`: The same ladder with one more rung, `delegated`, between the top two: the human saw the question and asked the agent to decide it.
-  - **Gains:** A choice the human handed over is told apart from one the human never saw, in every count by rung, with no extra field.
-  - **Costs:** Delegation says who asked, not how much the agent decided, so one ladder mixes two measures; a delegated choice at `options` has no value to take.
-  - **Shape** (summary):
-
-    ```text
-    facts_only < options < recommend < delegated < autonomous
-    ```
-
-- **Option** `fewer`: Fewer rungs: decided by the human, decided by the agent, or unknown; how the human was asked is left to the guide.
-  - **Gains:** Three values are the easiest to give and to count, and a cost study gets the largest groups.
-  - **Costs:** Offering options and recommending one fall together, though the human's part differs; F3's `facts_only` has no place; 0.6.0's records map onto it with loss.
-  - **Shape** (summary):
-
-    ```text
-    human | agent | unknown:WHY
-    ```
-
-- **Option** `ladder`: 0.6.0's ladder kept, with F3's meaning of `facts_only`: four steps in order, `unknown` with a reason, and an order on the middle two.
-  - **Gains:** Already learnt over two sessions; few, stable categories suit a cost study; each write names one value that a ceiling compares directly.
-  - **Costs:** Delegation and when the human saw the work have no place in the value, so they are recorded elsewhere or lost; where `unknown` sits against a ceiling is left open.
-  - **Shape** (summary):
-
-    ```text
-    facts_only < options:ORDER < recommend:ORDER < autonomous    (+ unknown:WHY)
-    ```
-
-
-<details><summary>The choice, which no human has seen yet</summary>
-
-> The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.
-
-- **Chosen:** `ladder`. Because: It carried two sessions without strain, and a study of cost needs few stable rungs.
-- **Rejected:** `axes`. Because: More to learn, and no case yet needs it.
-- **Rejected:** `delegated`. Because: Who asked belongs to the author of the write, not to the rung.
-- **Rejected:** `fewer`. Because: It loses how much the human took part, which a comparison of modes is about.
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
-
-</details>
-
 ### <a id="auto-d010"></a>AUTO-D010 What the autonomy setup holds
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `kind`, `rung`, `setup`, `spec`
@@ -1337,7 +1320,7 @@ It touches `init`, every write (AUTO-R004, AUTO-R005), and risk (AUTO-D012), whi
 
 F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: the global default, and the areas or kinds that differ. F6 (2026-11-24) asked that spottor refuse a write the setup does not allow. F8 asked that defaults and levels change over time. Session 8, batch 1, question 5 (2026-11-25, draft SG-AUTO-03) offered a ceiling per scope; a default and a ceiling per scope; or both, with kinds as scopes too. Risk as a scope was left to a later batch.
 
-- **Refers to:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D012](../areas/AUTO.md#auto-d012) What risk changes; [AUTO-R004](../areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](../areas/AUTO.md#auto-r007) The setup comes first
+- **Refers to:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired); [AUTO-D012](../areas/AUTO.md#auto-d012) What risk changes; [AUTO-R004](../areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](../areas/AUTO.md#auto-r007) The setup comes first
 
 **Question.** What does the setup of autonomy hold?
 
@@ -1382,7 +1365,7 @@ F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `grade`
@@ -1452,7 +1435,7 @@ F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `criticality`, `spec`
@@ -1543,7 +1526,7 @@ F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the typ
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `code`, `mode`
@@ -1662,7 +1645,7 @@ On 2026-11-26 nikessel read its blind brief, RV-AUTO-D009, and found the spec to
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `ceiling`, `context`, `kind`, `setup`
 
@@ -1674,7 +1657,7 @@ Which **mode** (how much the agent decided) and **ceiling** (the highest rung al
 
 Every item holds a **context** (MODEL-D035): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.
 
-The **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). In this spec the default is `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.
+The **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). When this was asked, this spec's default was `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.
 
 Whatever rule applies, writes of context show up in any report of cost by mode (AUTO-D021), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.
 
@@ -1693,7 +1676,7 @@ Whatever rule applies, writes of context show up in any report of cost by mode (
 
 It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.
 
-- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode
+- **Refers to:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first; [AUTO-R024](../areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](../areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R026](../areas/AUTO.md#auto-r026) A write of context is its own act; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
 
 **Question.** What mode and ceiling govern a write of context?
 
@@ -1740,7 +1723,7 @@ It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/conte
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1773,7 +1756,7 @@ Who is recorded beside the mode is a question of its own. This one touches the r
 
 Session 8, batch 1, question 2 (2026-11-25, draft SG-AUTO-02) asked it, with three options: a mode on the item; on each part (the statement, the rationale, the options of a decision, each link); or on each write. F1, F45 and F47 were the facts. It was first ruled together with who is recorded beside the mode (question 3), as AUTO-D008. On 2026-11-26 nikessel asked for that decision to be split, since its options answered only this half.
 
-- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired)
+- **Refers to:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired); [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired)
 
 **Question.** What should carry a mode?
 
@@ -1812,11 +1795,11 @@ Session 8, batch 1, question 2 (2026-11-25, draft SG-AUTO-02) asked it, with thr
 
 ### <a id="auto-d018"></a>AUTO-D018 Who is recorded beside a mode
 
-> Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice.
+> Each write records its author, and for an agent the human it wrote for.
 
 - **Status:** active since 2026-11-26
-- **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 reviewed at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`
@@ -1849,7 +1832,9 @@ It touches every command that writes, the rungs (AUTO-D007), where delegation co
 
 Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with three options: the mode alone; the mode and an author; or both, plus the human an agent worked for and whether that human delegated the choice. F45 and F47 were the facts. It was first ruled together with what carries a mode, as AUTO-D008, and split from it on 2026-11-26 at nikessel's request. Reading the author from git was added as an option then; the pilot of context had found it weighed but missing.
 
-- **Refers to:** [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired); [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+AUTO-D023 (2026-12-02) moved delegation into the mode, as `delegated`, and the ruling dropped it from the author.
+
+- **Refers to:** [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired); [AUTO-D011](../areas/AUTO.md#auto-d011) How a decision taken for a human is recorded; [AUTO-D008](../areas/AUTO.md#auto-d008) What carries a mode, and who is recorded beside it (retired); [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records
 
 **Question.** Who should a write record beside its mode?
 
@@ -1895,7 +1880,7 @@ Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with thr
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1964,7 +1949,7 @@ nikessel raised F4 and F7 on 2026-11-23 (session 0). Draft SG-AUTO-07 (2026-11-2
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `activity log`, `check-in`, `spottor`
@@ -2049,7 +2034,7 @@ nikessel raised F5 and F7 on 2026-11-23 (session 0). F5 said check-ins are on fo
 
 - **Status:** active since 2026-11-30
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `activity log`, `mode`, `spottor`
 
@@ -2126,7 +2111,7 @@ The agent first took it for nikessel as AUTO-D013 (2026-11-25), which ruled for 
 
 - **Status:** active since 2026-11-30
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `ceiling`, `lint level`, `mode`
 - **Answers:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling (retired)
@@ -2161,7 +2146,7 @@ Found by the review pass after the build (2026-11-25): the types review saw that
 
 nikessel answered it in batch 2 of the queue (2026-11-30), after reading the agent's case for `above`, and added the option `setting`.
 
-- **Refers to:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling (retired); [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of; [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R022](../areas/AUTO.md#auto-r022) The code mode under every ceiling; [CLI-R018](../areas/CLI.md#cli-r018) Existing content can be anchored; [CLI-R001](../areas/CLI.md#cli-r001) A write that adds an error; [CLI-R003](../areas/CLI.md#cli-r003) Levels from the configuration
+- **Refers to:** [AUTO-Q001](../areas/AUTO.md#auto-q001) Where a write of unknown mode stands against a ceiling (retired); [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired); [AUTO-R005](../areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R022](../areas/AUTO.md#auto-r022) The code mode under every ceiling; [CLI-R018](../areas/CLI.md#cli-r018) Existing content can be anchored; [CLI-R001](../areas/CLI.md#cli-r001) A write that adds an error; [CLI-R003](../areas/CLI.md#cli-r003) Levels from the configuration
 
 **Question.** How should a write of unknown mode compare with a ceiling?
 
@@ -2215,6 +2200,91 @@ nikessel answered it in batch 2 of the queue (2026-11-30), after reading the age
 - **Rejected:** `history-only`. Because: Someone who does not know would have to record a guess as fact.
 - **Rejected:** `warn`. Because: A warning alone gives no spec the refusal that a ceiling is for.
 
+### <a id="auto-d023"></a>AUTO-D023 What a mode records
+
+> A mode is one value that says what the human saw and how they answered; writes made before keep their old value, marked as old.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Terms:** `mode`
+
+**Summary.**
+
+The shape of a **mode**, the value each write records about how far a human took part in it. It is how an issue is traced back to the decision behind it, who made that decision, and how it went through.
+
+**Overview.**
+
+A **rung** is a step of the ladder `facts_only` &lt; `options` &lt; `recommend` &lt; `autonomous` (AUTO-D007). `options` and `recommend` carry an order, `agent_first` or `human_first`: whose view comes first. A ceiling compares rungs (AUTO-D010).
+
+Answering AUTO-D007 again on 2026-11-30, nikessel asked for an enum in which only the possible states can be written, with nothing stored twice. It should also record whether the human asked for more or argued first, and whether they took the agent's pick or chose otherwise.
+
+Beside the mode, the author records whom an agent wrote for and whether the human handed the choice over (AUTO-D018).
+
+It touches every write (AUTO-D017), the setup's default (AUTO-D010) and every record already written.
+
+**Detail.**
+
+**What the order already says.** `agent_first` means the human saw the agent's view before answering, so "saw it first" needs no field of its own.
+
+**Outcomes depend on what was shown.** "Took the pick" exists only where there was a pick, and "kept my own answer" only where the human answered first. Each kind of question has its own outcomes.
+
+**Delegation is a grid.** Held on the author, delegation pairs with every rung: `facts_only` with a delegated author can be written but cannot happen, and `autonomous` with `kept` contradicts itself.
+
+**A default.** A write a human answered has to name its outcome, which no setup can know ahead.
+
+**Seen after.** A human who reads an item later is recorded by a review (REVIEW-D031), not by the mode.
+
+**Old records.** Writes made earlier hold no outcome. They can keep their old value, marked as old, or have one guessed.
+
+**Counting.** Every added value divides the same small number of items further; a count can roll values up by their prefix.
+
+**Record.**
+
+nikessel answered AUTO-D007 afresh in batch 2 of the queue (2026-11-30): not a grid of axes but an enum, for accountability. The agent worked the shape through and put the three options to nikessel in chat the same day, with A as its pick; nikessel took A on 2026-12-02.
+
+The item put to nikessel counted 22 values; the enum has 25, 13 and the 12 of them with `+discussed`. Every write before it was migrated to `before:OLD`, except the writes of batch 2's answers, which got their outcomes.
+
+- **Refers to:** [AUTO-D007](../areas/AUTO.md#auto-d007) Which rungs a mode is made of (retired); [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [AUTO-D017](../areas/AUTO.md#auto-d017) What carries a mode; [AUTO-D010](../areas/AUTO.md#auto-d010) What the autonomy setup holds; [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+
+**Question.** Which shape should a write's mode take?
+
+- **Option** `enum`: One value per write naming what the human saw and how they answered: outcomes per order under `options` and `recommend`, `delegated` apart from `autonomous`, `+discussed` on any value a human saw. The author loses its delegation.
+  - **Gains:** Only states that can happen can be written, nothing is stored twice, and a trace from an issue to who decided reads one value.
+  - **Costs:** 25 values plus unknown and old ones spread a count thin unless rolled up by prefix; a setup default can only be `autonomous`; every write record migrates.
+  - **Shape** (summary):
+
+    ```text
+    autonomous                             setup let the agent choose; you had not seen it
+    delegated                              you saw it, then told the agent "you decide"
+    facts_only                             your idea; the agent gave facts only
+    options:agent_first:picked|own         saw options, no pick; chose one | answered your own way
+    options:human_first:kept|switched      answered first, saw options; kept yours | took one
+    recommend:agent_first:took|other|own   saw the agent's pick first; took it | another option | your own
+    recommend:human_first:kept|took|other  answered first, saw the pick; kept yours | took it | another
+    +discussed                             on any value you saw: you asked for more or argued first
+    unknown:WHY
+    before:OLD                             old records only (the old ladder value kept); no new write
+    ```
+
+- **Option** `enum-author`: The same values, with delegation left on the author as AUTO-D018 rules, and a check that refuses the pairs that cannot happen.
+  - **Gains:** AUTO-D018 stands as confirmed on 2026-11-30, and the author keeps its shape, so fewer records change.
+  - **Costs:** One fact sits in two places, and only the check, not the type, rules out a delegated `facts_only`; a count must read two fields.
+- **Option** `ladder-outcome`: The old ladder kept, plus a field saying whose answer was taken: the human's, the agent's, or unknown.
+  - **Gains:** The least change: every old record stays valid and gains one field, and counts by rung keep their groups.
+  - **Costs:** A grid with impossible pairs, such as `facts_only` with the agent's answer; no record of discussion; taking the pick looks like taking another option.
+  - **Shape** (summary):
+
+    ```json
+    "mode": {"recommend": "agent_first"}, "outcome": "human"
+    ```
+
+
+- **Chosen:** `enum`. Because: Only its type rules out every impossible state, as the answer on AUTO-D007 asked, and `autonomous` with `kept` goes away.
+- **Rejected:** `enum-author`. Because: It stores one fact twice, which the answer on AUTO-D007 asked not to do.
+- **Rejected:** `ladder-outcome`. Because: It lets impossible states be written, and cannot tell whether the human took the agent's choice.
+
 ## Questions
 
 ### <a id="auto-q002"></a>AUTO-Q002 Writes to the shared vocabulary and the record of modes
@@ -2223,7 +2293,7 @@ nikessel answered it in batch 2 of the queue (2026-11-30), after reading the age
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2289,7 +2359,7 @@ Found by the fidelity review of the build (finding 21), 2026-11-25, and left ope
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2357,7 +2427,7 @@ RV-FMT-06 came from the invalid-states review of the build (finding 10, 2026-11-
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2417,7 +2487,7 @@ Listed by the fidelity review of the build (2026-11-25) under "Statements that c
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2480,7 +2550,7 @@ Listed by the fidelity review of the build (2026-11-25) under "Statements that c
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2545,6 +2615,7 @@ Listed by the fidelity review of the build (2026-11-25) under "Decisions no code
 - <a id="auto-r010"></a>AUTO-R010 What each mode later cost: retired 2026-11-30 (no report of cost by mode (AUTO-D021))
 - <a id="auto-r011"></a>AUTO-R011 The code mode: retired 2026-11-26 (superseded by [AUTO-R020](../areas/AUTO.md#auto-r020) The mode of each piece of code)
 - <a id="auto-r023"></a>AUTO-R023 Code in the totals of modes: retired 2026-11-30 (no report of cost by mode (AUTO-D021))
+- <a id="auto-d007"></a>AUTO-D007 Which rungs a mode is made of: retired 2026-12-02 (superseded by [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records)
 - <a id="auto-d008"></a>AUTO-D008 What carries a mode, and who is recorded beside it: retired 2026-11-26 (split into AUTO-D017 and AUTO-D018)
 - <a id="auto-d009"></a>AUTO-D009 Code carries its mode for each requirement: retired 2026-11-26 (superseded by [AUTO-D015](../areas/AUTO.md#auto-d015) Where the mode of code is recorded)
 - <a id="auto-d013"></a>AUTO-D013 Whether spottor compares modes by their later cost: retired 2026-11-30 (superseded by [AUTO-D021](../areas/AUTO.md#auto-d021) Whether spottor reports the later cost of each mode)

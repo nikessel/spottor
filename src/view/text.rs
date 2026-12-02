@@ -1,6 +1,6 @@
 //! Words for the model's values, as the views and `show` print them.
 
-use crate::model::history::{Author, Delegation, WriteAct};
+use crate::model::history::{Author, WriteAct};
 use crate::model::id::ItemId;
 use crate::model::kinds::{DimensionKind, Enforcer, LockIn, Risk, Verdict};
 use crate::model::lifecycle::{Lifecycle, RetireCause};
@@ -160,14 +160,7 @@ pub fn author(a: &Author) -> String {
             name,
             model,
             acting_for,
-            delegation,
-        } => {
-            let d = match delegation {
-                Delegation::Delegated => ", delegated",
-                Delegation::Kept => "",
-            };
-            format!("{name} ({model}) for {acting_for}{d}")
-        }
+        } => format!("{name} ({model}) for {acting_for}"),
     }
 }
 

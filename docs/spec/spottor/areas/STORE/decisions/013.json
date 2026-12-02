@@ -40,43 +40,36 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": {
-        "recommend": "agent_first"
-      },
+      "mode": "before:recommend:agent_first",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": {
-        "recommend": "agent_first"
-      },
+      "mode": "before:recommend:agent_first",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-27",
       "act": "context",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }

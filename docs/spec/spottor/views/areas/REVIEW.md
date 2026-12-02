@@ -6,7 +6,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 
 - **Risk:** low
 - **May depend on:** [MODEL](../areas/MODEL.md) Item model
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back
 - **Terms:** `cite`, `due`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause` (autonomous), `src/review/due.rs::causes` (autonomous), `src/review/due.rs::due` (autonomous), `src/review/checks.rs::due_items` (autonomous), `src/store/load.rs::report_markdown` (autonomous), `src/review/change.rs::review_item` (autonomous), `src/review/due.rs::pinned` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due` (autonomous), test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due` (autonomous), test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due` (autonomous), test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due` (autonomous), test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due` (autonomous)
+- **Implemented in:** `src/review/due.rs::link_cause` (before:autonomous), `src/review/due.rs::causes` (before:autonomous), `src/review/due.rs::due` (before:autonomous), `src/review/checks.rs::due_items` (before:autonomous), `src/store/load.rs::report_markdown` (before:autonomous), `src/review/change.rs::review_item` (before:autonomous), `src/review/due.rs::pinned` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_changed_citation_makes_the_citing_item_due` (before:autonomous), test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due` (before:autonomous), test: `tests/review.rs::a_spec_whose_pins_are_current_has_nothing_due` (before:autonomous), test: `tests/commands.rs::an_edited_report_is_due_and_its_review_makes_each_citer_due` (before:autonomous), test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due` (before:autonomous)
 
 **Summary.**
 
@@ -49,14 +49,14 @@ A **revision** is a hash of the fields that carry an item's meaning; a **due** i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grades change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [REVIEW-D004](../areas/REVIEW.md#review-d004) Which changes to a cited item bring its citing items back
 - **Terms:** `cite`, `due`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/due.rs::link_cause` (autonomous), `src/model/grade.rs::<Assessment>::fell_from` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due` (autonomous), test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall` (autonomous), test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due` (autonomous), test: `tests/review.rs::a_risen_grade_brings_nothing_back` (autonomous), test: `tests/review.rs::a_report_grade_is_not_part_of_its_revision` (autonomous)
+- **Implemented in:** `src/review/due.rs::link_cause` (before:autonomous), `src/model/grade.rs::<Assessment>::fell_from` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_fallen_grade_makes_the_citing_item_due` (before:autonomous), test: `src/model/grade.rs::tests::a_fall_in_either_measure_is_a_fall` (before:autonomous), test: `tests/review.rs::a_citation_of_a_graded_item_that_pins_no_grade_is_due` (before:autonomous), test: `tests/review.rs::a_risen_grade_brings_nothing_back` (before:autonomous), test: `tests/review.rs::a_report_grade_is_not_part_of_its_revision` (before:autonomous)
 
 **Summary.**
 
@@ -76,14 +76,14 @@ The grade is not part of the item's revision, so a rise brings nothing back; a l
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D005](../areas/REVIEW.md#review-d005) Which grades have a review point
 - **Terms:** `grade`, `review`, `spottor`
-- **Implemented in:** `src/model/grade.rs::Grade` (autonomous), `src/review/due.rs::causes` (autonomous)
-- **Enforced in:** construction: `src/model/grade.rs::Grade` (autonomous), test: `tests/review.rs::a_grade_does_not_load_without_its_review_point` (autonomous)
+- **Implemented in:** `src/model/grade.rs::Grade` (before:autonomous), `src/review/due.rs::causes` (before:autonomous)
+- **Enforced in:** construction: `src/model/grade.rs::Grade` (before:autonomous), test: `tests/review.rs::a_grade_does_not_load_without_its_review_point` (before:autonomous)
 
 **Summary.**
 
@@ -101,14 +101,14 @@ Assumptions, reports and each link from a need to a user group hold a grade, and
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D008](../areas/REVIEW.md#review-d008) How a deferral relates to the later state; [REVIEW-D024](../areas/REVIEW.md#review-d024) How long a deferral waits
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/model/point.rs::Deferral` (autonomous)
-- **Enforced in:** construction: `src/model/point.rs::Deferral` (autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (autonomous)
+- **Implemented in:** `src/model/point.rs::Deferral` (before:autonomous)
+- **Enforced in:** construction: `src/model/point.rs::Deferral` (before:autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (before:autonomous)
 
 **Summary.**
 
@@ -126,14 +126,14 @@ The point is a date or an event, and a chain of events ends in a backstop (REVIE
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A chain is a property of the events of the whole spec, which no type can rule out.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D025](../areas/REVIEW.md#review-d025) Where the bound of a wait sits; [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending` (autonomous), `src/review/checks.rs::chains_end_in_backstops` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported` (autonomous), test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event` (autonomous), test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on` (autonomous)
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::ending` (before:autonomous), `src/review/checks.rs::chains_end_in_backstops` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_chain_without_a_backstop_is_reported` (before:autonomous), test: `tests/review.rs::a_cycle_of_events_is_reported_through_each_event` (before:autonomous), test: `tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on` (before:autonomous)
 
 **Summary.**
 
@@ -151,14 +151,14 @@ A chain is bounded when an event in it has a date: a named event's backstop; for
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grounds grow weak in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
 - **Cites:** [REVIEW-D010](../areas/REVIEW.md#review-d010) Which kinds of grounds an item can rest on; [REVIEW-D027](../areas/REVIEW.md#review-d027) Whether spottor checks items that rest on weak grounds; [REVIEW-D028](../areas/REVIEW.md#review-d028) Which kinds the weak-grounds check covers
 - **Terms:** `grounds`, `rest`, `spottor`
-- **Implemented in:** `src/review/weak.rs::unexplained` (autonomous), `src/review/checks.rs::weak_grounds` (autonomous), `src/review/config.rs::ReviewSection` (autonomous)
-- **Enforced in:** test: `tests/review.rs::weak_grounds_wait_or_say_why` (autonomous), test: `tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level` (autonomous)
+- **Implemented in:** `src/review/weak.rs::unexplained` (before:autonomous), `src/review/checks.rs::weak_grounds` (before:autonomous), `src/review/config.rs::ReviewSection` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::weak_grounds_wait_or_say_why` (before:autonomous), test: `tests/review.rs::the_configuration_sets_where_grounds_turn_weak_and_their_level` (before:autonomous)
 
 **Summary.**
 
@@ -176,14 +176,14 @@ A ground is weak below `[review] weak_below` (medium by default). The wait is a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
 - **Terms:** `deferral`, `due`, `review`, `spottor`
-- **Implemented in:** `src/review/due.rs::causes` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_deferral_that_came_back_makes_its_item_due_until_acted_on` (autonomous), test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (autonomous)
+- **Implemented in:** `src/review/due.rs::causes` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferral_that_came_back_makes_its_item_due_until_acted_on` (before:autonomous), test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (before:autonomous)
 
 **Summary.**
 
@@ -201,14 +201,14 @@ A review clears it: it drops each deferral whose point has come, and any deferra
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D016](../areas/REVIEW.md#review-d016) What check reports about an act while it is deferred
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::held_back` (autonomous), `src/review/deferral.rs::deferred` (autonomous), `src/diag/registry.rs::<Registry>::run` (autonomous), `src/diag/mod.rs::<Diagnostic>::about` (autonomous), `src/auto/checks.rs::above_ceiling` (autonomous), `src/lang/check.rs::term_records` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other` (autonomous), test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due` (autonomous), test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed` (autonomous)
+- **Implemented in:** `src/review/deferral.rs::held_back` (before:autonomous), `src/review/deferral.rs::deferred` (before:autonomous), `src/diag/registry.rs::<Registry>::run` (before:autonomous), `src/diag/mod.rs::<Diagnostic>::about` (before:autonomous), `src/auto/checks.rs::above_ceiling` (before:autonomous), `src/lang/check.rs::term_records` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferred_act_holds_back_its_warnings_and_no_other` (before:autonomous), test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due` (before:autonomous), test: `tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed` (before:autonomous)
 
 **Summary.**
 
@@ -226,14 +226,14 @@ Only warnings about the deferred act are held back, whether the item's own act o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D002](../areas/REVIEW.md#review-d002) Whether waits share one kind of event; [REVIEW-D009](../areas/REVIEW.md#review-d009) Which events a wait can name
 - **Terms:** `due`, `named event`, `review`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::happened` (autonomous), `src/review/change.rs::fire` (autonomous), `src/cli/commands/fire.rs::run` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it` (autonomous), test: `tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back` (autonomous)
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::happened` (before:autonomous), `src/review/change.rs::fire` (before:autonomous), `src/cli/commands/fire.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_fired_event_brings_back_each_item_waiting_on_it` (before:autonomous), test: `tests/review.rs::defer_declares_a_named_event_and_fire_brings_its_waits_back` (before:autonomous)
 
 **Summary.**
 
@@ -258,14 +258,14 @@ A named event is a trigger only a person sees; firing it by hand is how spottor 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D026](../areas/REVIEW.md#review-d026) What counts as a backstop at the end of a chain
 - **Terms:** `backstop`, `event`, `spottor`
-- **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds` (autonomous), `src/review/points.rs::<Clock<'a>>::came` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes` (autonomous)
+- **Implemented in:** `src/review/points.rs::<Clock<'a>>::bounds` (before:autonomous), `src/review/points.rs::<Clock<'a>>::came` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_backstop_fires_its_event_when_its_date_passes` (before:autonomous)
 
 **Summary.**
 
@@ -283,14 +283,14 @@ An event comes when it happens, or when one of its bounds comes: a named event's
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [REVIEW-D017](../areas/REVIEW.md#review-d017) What a deferral records
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/model/point.rs::Deferral` (autonomous), `src/review/change.rs::defer` (autonomous), `src/review/checks.rs::deferral_reasons` (autonomous), `src/review/checks.rs::one_sentence` (autonomous)
-- **Enforced in:** construction: `src/model/point.rs::Deferral` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (autonomous)
+- **Implemented in:** `src/model/point.rs::Deferral` (before:autonomous), `src/review/change.rs::defer` (before:autonomous), `src/review/checks.rs::deferral_reasons` (before:autonomous), `src/review/checks.rs::one_sentence` (before:autonomous)
+- **Enforced in:** construction: `src/model/point.rs::Deferral` (before:autonomous), construction: `src/model/text.rs::NonEmptyText` (before:autonomous), test: `tests/review.rs::a_deferral_does_not_load_without_its_point_or_its_reason` (before:autonomous)
 
 **Summary.**
 
@@ -308,14 +308,14 @@ Whoever meets a deferral later needs to know why the work waits, to judge whethe
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D018](../areas/REVIEW.md#review-d018) How due items weigh on a check
 - **Terms:** `due`, `spottor`
-- **Implemented in:** `src/diag/render.rs::<Tally>::of` (autonomous), `src/diag/render.rs::<Tally>::summary` (autonomous)
-- **Enforced in:** test: `tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due` (autonomous)
+- **Implemented in:** `src/diag/render.rs::<Tally>::of` (before:autonomous), `src/diag/render.rs::<Tally>::summary` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::check_counts_due_items_in_its_tally_and_lists_them_alone_with_due` (before:autonomous)
 
 **Summary.**
 
@@ -333,14 +333,14 @@ The last line reads `2 errors, 5 warnings, 3 due for review`, and leaves the due
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link; [REVIEW-D012](../areas/REVIEW.md#review-d012) How many commands record a review
 - **Terms:** `author`, `cite`, `review`, `revision`, `spottor`
-- **Implemented in:** `src/review/change.rs::review` (autonomous), `src/review/change.rs::repin` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
-- **Enforced in:** test: `tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note` (autonomous), test: `tests/review.rs::review_only_one_link_leaves_the_others_due` (autonomous)
+- **Implemented in:** `src/review/change.rs::review` (before:autonomous), `src/review/change.rs::repin` (before:autonomous), `src/cli/commands/review.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::review_records_the_current_revision_of_each_citation_and_a_note` (before:autonomous), test: `tests/review.rs::review_only_one_link_leaves_the_others_due` (before:autonomous)
 
 **Summary.**
 
@@ -358,14 +358,14 @@ Recording the revisions a review read is what stops the reviewed item's citation
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [REVIEW-D011](../areas/REVIEW.md#review-d011) Whether a rephrase brings citing items back
 - **Terms:** `citation`, `cite`, `due`, `spottor`
-- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased` (autonomous), `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase` (autonomous), `src/review/due.rs::current` (autonomous), `src/cli/commands/amend.rs::mark_rephrase` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation` (autonomous), test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now` (autonomous), test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase` (autonomous), test: `tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased` (autonomous)
+- **Implemented in:** `src/model/reviewlog.rs::<ReviewLog>::rephrased` (before:autonomous), `src/model/reviewlog.rs::<ReviewLog>::mark_rephrase` (before:autonomous), `src/review/due.rs::current` (before:autonomous), `src/cli/commands/amend.rs::mark_rephrase` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_rephrase_is_marked_on_the_due_citation` (before:autonomous), test: `src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now` (before:autonomous), test: `src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase` (before:autonomous), test: `tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased` (before:autonomous)
 
 **Summary.**
 
@@ -387,14 +387,14 @@ F18 (2026-11-23) left open whether items citing a rephrased item are told. `--wo
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D013](../areas/REVIEW.md#review-d013) Where review points come from
 - **Terms:** `author`, `confidence`, `grade`, `review`, `spottor`
-- **Implemented in:** `src/review/config.rs::<ReviewSection>::default_point` (autonomous), `src/review/config.rs::<ReviewSection>::wait` (autonomous), `src/review/change.rs::set_grades` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (autonomous), test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on` (autonomous), test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait` (autonomous), test: `tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (autonomous)
+- **Implemented in:** `src/review/config.rs::<ReviewSection>::default_point` (before:autonomous), `src/review/config.rs::<ReviewSection>::wait` (before:autonomous), `src/review/change.rs::set_grades` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (before:autonomous), test: `tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on` (before:autonomous), test: `src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait` (before:autonomous), test: `tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one` (before:autonomous)
 
 **Summary.**
 
@@ -412,14 +412,14 @@ The wait comes from the kind's entry in `[review.kinds]`, else `[review.points]`
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to
 - **Terms:** `defer`, `spottor`
-- **Implemented in:** `src/review/deferral.rs::deferred` (autonomous), `src/review/deferral.rs::area_deferred` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_deferred_area_defers_each_of_its_items` (autonomous)
+- **Implemented in:** `src/review/deferral.rs::deferred` (before:autonomous), `src/review/deferral.rs::area_deferred` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferred_area_defers_each_of_its_items` (before:autonomous)
 
 **Summary.**
 
@@ -445,14 +445,14 @@ The deferral is kept in the area's `area.json`, in `deferrals`, with the same sh
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D014](../areas/REVIEW.md#review-d014) What a deferral can apply to
 - **Terms:** `author`, `defer`, `deferral`, `due`, `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::defer` (autonomous), `src/cli/commands/defer.rs::run` (autonomous)
-- **Enforced in:** test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (autonomous)
+- **Implemented in:** `src/review/change.rs::defer` (before:autonomous), `src/cli/commands/defer.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::deferring_a_due_review_is_recorded_in_the_item_and_snoozes_it` (before:autonomous)
 
 **Summary.**
 
@@ -470,14 +470,14 @@ Putting off a due review is the most common deferral; recording it keeps a revie
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D030](../areas/REVIEW.md#review-d030) How a person's review of an item is held
 - **Terms:** `context`, `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::review_item` (autonomous), `src/cli/commands/review.rs::run` (autonomous)
-- **Enforced in:** test: `tests/context.rs::a_persons_review_joins_the_context` (autonomous)
+- **Implemented in:** `src/review/change.rs::review_item` (before:autonomous), `src/cli/commands/review.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::a_persons_review_joins_the_context` (before:autonomous)
 
 **Summary.**
 
@@ -502,14 +502,14 @@ A person's feedback is what ends an item being taken without a human (REVIEW-D02
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D020](../areas/REVIEW.md#review-d020) Who records the review a person gives
 - **Terms:** `review`, `spottor`
-- **Implemented in:** `src/review/change.rs::review_by` (autonomous)
-- **Enforced in:** test: `tests/context.rs::an_agent_records_a_review_only_for_the_person_it_acts_for` (autonomous)
+- **Implemented in:** `src/review/change.rs::review_by` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::an_agent_records_a_review_only_for_the_person_it_acts_for` (before:autonomous)
 
 **Summary.**
 
@@ -527,14 +527,14 @@ The person is taken from the write's author: an agent records a review only for 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D031](../areas/REVIEW.md#review-d031) What counts as a human having seen an item
 - **Terms:** `spottor`
-- **Implemented in:** `src/review/context.rs::seen` (autonomous), `src/view/pages.rs::<Page<'a>>::core_facts` (autonomous), `src/view/show.rs::<Shown>::to_text` (autonomous)
-- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous), test: `src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen` (autonomous)
+- **Implemented in:** `src/review/context.rs::seen` (before:autonomous), `src/view/pages.rs::<Page<'a>>::core_facts` (before:autonomous), `src/view/show.rs::<Shown>::to_text` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (before:autonomous), test: `tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen` (before:autonomous), test: `src/review/context.rs::tests::an_item_only_an_agent_wrote_alone_was_never_seen` (before:autonomous)
 
 **Summary.**
 
@@ -552,14 +552,14 @@ How much context the viewer and the agent show depends on how long ago a human l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [REVIEW-D032](../areas/REVIEW.md#review-d032) How a change by the agent alone after a human saw an item counts
 - **Terms:** `spottor`
-- **Implemented in:** `src/review/context.rs::seen` (autonomous)
-- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (autonomous), test: `src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked` (autonomous)
+- **Implemented in:** `src/review/context.rs::seen` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since` (before:autonomous), test: `src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked` (before:autonomous)
 
 **Summary.**
 
@@ -581,14 +581,14 @@ Round 3, question 4 of the design of context (2026-11-26) asked how such a chang
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) What brings a context back for another look
 - **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `spottor`
-- **Implemented in:** `src/review/context.rs::due_reasons` (autonomous), `src/review/context.rs::context_due` (autonomous), `src/model/context.rs::code_pin` (autonomous)
-- **Enforced in:** test: `tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes` (autonomous)
+- **Implemented in:** `src/review/context.rs::due_reasons` (before:autonomous), `src/review/context.rs::context_due` (before:autonomous), `src/model/context.rs::code_pin` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::a_context_is_due_once_its_item_is_rephrased_its_code_changes_or_a_reference_changes` (before:autonomous)
 
 **Summary.**
 
@@ -610,14 +610,14 @@ A code record is shared, so reviewing it for one requirement brings back the con
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
 - **Cites:** [REVIEW-D022](../areas/REVIEW.md#review-d022) What brings a context back for another look
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs::write_context` (autonomous), `src/model/context.rs::as_of_now` (autonomous)
-- **Enforced in:** test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (autonomous), test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous)
+- **Implemented in:** `src/cli/commands/context.rs::write_context` (before:autonomous), `src/model/context.rs::as_of_now` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (before:autonomous), test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (before:autonomous)
 
 **Summary.**
 
@@ -642,14 +642,14 @@ A write through `spottor context`, or `spottor context ID --reviewed`, sets `as_
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/review/change.rs::clear_acted` (autonomous), `src/write/mod.rs::<Transaction<'a,Opened>>::apply` (autonomous)
-- **Enforced in:** test: `tests/review.rs::deciding_or_refining_clears_the_deferral_of_it_that_came_back` (autonomous), test: `tests/anchor.rs::building_a_requirement_in_full_clears_the_build_deferral_that_came_back` (autonomous)
+- **Implemented in:** `src/review/change.rs::clear_acted` (before:autonomous), `src/write/mod.rs::<Transaction<'a,Opened>>::apply` (before:autonomous)
+- **Enforced in:** test: `tests/review.rs::deciding_or_refining_clears_the_deferral_of_it_that_came_back` (before:autonomous), test: `tests/anchor.rs::building_a_requirement_in_full_clears_the_build_deferral_that_came_back` (before:autonomous)
 
 **Summary.**
 
@@ -670,15 +670,15 @@ The pass runs in the write transaction, over what the write touched, so every co
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
 - **Deferred:** build until 2027-01-25: The spec keeps no date for three kinds of event, and no ruling yet says it should.
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
 - **Cites:** [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
 - **Terms:** `deferral`, `spottor`
-- **Implemented in:** `src/review/checks.rs::overdue_deferrals` (autonomous), `src/review/points.rs::<Came>::on` (autonomous), `src/review/points.rs::happened_on` (autonomous), `src/review/config.rs::ReviewSection` (autonomous)
+- **Implemented in:** `src/review/checks.rs::overdue_deferrals` (before:autonomous), `src/review/points.rs::<Came>::on` (before:autonomous), `src/review/points.rs::happened_on` (before:autonomous), `src/review/config.rs::ReviewSection` (before:autonomous)
 - **Not built yet:** A deferral back by an event whose date the spec does not keep (a grade reached, an area built, another deferral gone) never turns into an error.
-- **Enforced in:** test: `tests/review.rs::a_deferral_back_longer_than_escalate_after_is_an_error` (autonomous)
+- **Enforced in:** test: `tests/review.rs::a_deferral_back_longer_than_escalate_after_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -700,7 +700,7 @@ A deferral back by an event whose date the spec does not keep (a grade reached, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `event`
@@ -775,7 +775,7 @@ No batch put this as its own question. It came up in session 2, batch 6, questio
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `cite`, `grade`, `review`
@@ -866,7 +866,7 @@ Built in full on 2026-11-27, when nikessel asked for each ruling to be built (ba
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`, `review`
@@ -950,7 +950,7 @@ Session 2, batch 7, question 7 (2026-11-25) asked which grades get a review poin
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `grounds`, `review`, `spec`, `spottor`
@@ -1032,7 +1032,7 @@ Session 2, batch 5, question 3 (2026-11-25) asked, beside what can be deferred, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `deferral`
@@ -1116,7 +1116,7 @@ Facts given with the batch: 0.6.0 gave every proposed item a date to come back f
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `backstop`, `named event`, `spec`, `tool`
@@ -1204,7 +1204,7 @@ toulmin 0.6.0 brought an assumption back at a date, when a named spike concluded
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rest`, `spec`
@@ -1297,7 +1297,7 @@ Session 2, batch 1, question 1 (2026-11-24) asked which kinds of item to keep, m
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `cite`, `due`, `revision`
@@ -1385,7 +1385,7 @@ F18 (2026-11-23) found that toulmin 0.6.0 rewrote an item in place under the sam
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rest`, `review`, `revision`
@@ -1470,7 +1470,7 @@ No session batch asked it. Draft SG-GRND-04 of the agent's draft spec of 2026-11
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `confidence`, `kind`, `review`
@@ -1566,7 +1566,7 @@ Session 2, batch 7, question 7 (2026-11-25) asked whether every grade has a revi
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `defer`, `deferral`, `due`, `review`
@@ -1652,7 +1652,7 @@ Session 2, batch 12, question 2 (2026-11-25) asked it, with three options: any i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `defer`, `deferral`, `due`
@@ -1741,7 +1741,7 @@ Built on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `defer`
@@ -1828,7 +1828,7 @@ Session 2, batch 12, question 5 (2026-11-25) asked it, with three options: shown
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `deferral`, `mode`
@@ -1915,7 +1915,7 @@ F47 (2026-11-25, with batch 10): every kind of choice carries a mode, and attrib
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `due`
@@ -2016,7 +2016,7 @@ Session 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any du
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `review`
 
@@ -2097,7 +2097,7 @@ It came from the design of context on 2026-11-26 (`docs/drafts/context-writing.m
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `anchor`, `code`, `context`, `due`, `reference`, `revision`
 
@@ -2188,7 +2188,7 @@ Decision-context batch 1, question 4 (2026-11-26): nikessel answered that contex
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `defer`, `deferral`
@@ -2258,7 +2258,7 @@ It was first ruled together with how long a deferral waits, as REVIEW-D001, and 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `author`, `deferral`, `event`
@@ -2324,7 +2324,7 @@ It was first ruled together with which parts of a spec can wait, as REVIEW-D001,
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `backstop`, `event`
@@ -2400,7 +2400,7 @@ It was first ruled together with what ends a chain, as REVIEW-D003, and split fr
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `backstop`, `review`
@@ -2467,7 +2467,7 @@ It was first ruled together with where the bound of a wait sits, as REVIEW-D003,
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grounds`
@@ -2527,7 +2527,7 @@ It was first ruled together with which kinds the check covers, as REVIEW-D006, a
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grounds`, `kind`
@@ -2590,7 +2590,7 @@ It was first ruled together with whether the check exists, as REVIEW-D006, and s
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `review`
 
@@ -2657,7 +2657,7 @@ It was first ruled together with how a review is held, as REVIEW-D019, and split
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`, `review`
 
@@ -2722,7 +2722,7 @@ It was first ruled together with what counts as taken without a human, as REVIEW
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `review`
 
@@ -2793,7 +2793,7 @@ It was first ruled together with how a later change by the agent counts, as REVI
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 
 **Summary.**
@@ -2851,7 +2851,7 @@ It was first ruled together with what counts as a human having seen an item, as 
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2935,7 +2935,7 @@ nikessel ruled in session 2, batch 7 (2026-11-25) that an item comes back when t
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3011,7 +3011,7 @@ nikessel ruled in session 2, batch 7, question 6 (2026-11-25) that an item on we
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3084,7 +3084,7 @@ The record of nikessel's answer to session 2, batch 7, question 6 (2026-11-25) r
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3169,7 +3169,7 @@ F40 and session 2, batches 5 and 6 (2026-11-25) set that nothing deferred may be
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3244,7 +3244,7 @@ as-is:  (nothing)
 - **Status:** proposed since 2026-11-27
 - **Last seen by a human:** 2026-11-27
 - **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
-- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 deferred at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3306,7 +3306,7 @@ It was first held with the other two questions of batch 8 as REVIEW-Q001, and sp
 - **Status:** proposed since 2026-11-27
 - **Last seen by a human:** 2026-11-27
 - **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
-- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 deferred at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3362,7 +3362,7 @@ It was first held with the other two questions of batch 8 as REVIEW-Q001, and sp
 - **Status:** proposed since 2026-11-27
 - **Last seen by a human:** 2026-11-27
 - **Deferred:** decide until 2027-01-25: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder.
-- **Last write:** 2026-11-27 deferred at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 deferred at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

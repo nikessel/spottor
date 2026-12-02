@@ -114,14 +114,13 @@ pub fn context_due(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
 mod tests {
     use super::*;
     use crate::model::context::{ContextReview, ReviewOutcome};
-    use crate::model::history::{Delegation, Mode, Order};
+    use crate::model::history::{Answer, Mode, PickFirst};
 
     fn agent() -> Author {
         Author::Agent {
             name: "claude".into(),
             model: "m".into(),
             acting_for: "ann".into(),
-            delegation: Delegation::Delegated,
         }
     }
 
@@ -164,7 +163,7 @@ mod tests {
         core.writes.push(write(
             4,
             WriteAct::Amended,
-            Mode::Recommend(Order::AgentFirst),
+            Mode::seen(Answer::RecommendAgentFirst(PickFirst::Took)),
             agent(),
         ));
         let s = seen(&core);

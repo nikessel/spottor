@@ -6,7 +6,7 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 
 - **Risk:** low
 - **May depend on:** [MODEL](../areas/MODEL.md) Item model
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ The words a statement may use, the shapes of statements by kind, and the checks 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D002](../areas/LANG.md#lang-d002) Which words a statement may use; [LANG-D009](../areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone
 - **Terms:** `dictionary`, `spottor`, `statement`, `vocabulary`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown` (autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::new` (autonomous), `src/lang/check.rs::check` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error` (autonomous), test: `tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words` (autonomous), test: `tests/lang.rs::an_unreadable_vocabulary_is_an_error` (autonomous), test: `src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words` (autonomous), test: `src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word` (autonomous), test: `tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown` (before:autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::new` (before:autonomous), `src/lang/check.rs::check` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error` (before:autonomous), test: `tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words` (before:autonomous), test: `tests/lang.rs::an_unreadable_vocabulary_is_an_error` (before:autonomous), test: `src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words` (before:autonomous), test: `src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word` (before:autonomous), test: `tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words` (before:autonomous)
 
 **Summary.**
 
@@ -57,14 +57,14 @@ When the vocabulary file does not read, L014 reports it, and unknown words are h
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held
 - **Terms:** `spec`, `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::count` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::sentences` (autonomous), `src/lang/check.rs::limits` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_statement_over_the_word_limit_is_an_error` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::count` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::sentences` (before:autonomous), `src/lang/check.rs::limits` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_statement_over_the_word_limit_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -80,14 +80,14 @@ Every token but punctuation counts, ids, numbers and code spans included. A requ
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/ears.rs::parse` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::statement` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error` (autonomous), test: `src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject` (autonomous), test: `src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why` (autonomous)
+- **Implemented in:** `src/lang/ears.rs::parse` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::statement` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error` (before:autonomous), test: `src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject` (before:autonomous), test: `src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why` (before:autonomous)
 
 **Summary.**
 
@@ -105,14 +105,14 @@ The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, \| IF <co
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D004](../areas/LANG.md#lang-d004) Which subjects a requirement may name
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject` (autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::is_system` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject` (before:autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::is_system` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -130,14 +130,14 @@ The declared subjects: the product, by its name in `spec.json` (`subjects.produc
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D006](../areas/LANG.md#lang-d006) How a response that joins two acts is reported
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::acts` (autonomous), `src/model/allow.rs::Allows` (autonomous), `src/diag/registry.rs::<Registry>::run` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it` (autonomous), test: `src/model/allow.rs::tests::an_allow_reads_by_id_or_name_and_writes_by_id` (autonomous), test: `src/model/allow.rs::tests::an_unknown_code_or_an_empty_reason_does_not_read` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::acts` (before:autonomous), `src/model/allow.rs::Allows` (before:autonomous), `src/diag/registry.rs::<Registry>::run` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it` (before:autonomous), test: `src/model/allow.rs::tests::an_allow_reads_by_id_or_name_and_writes_by_id` (before:autonomous), test: `src/model/allow.rs::tests::an_unknown_code_or_an_empty_reason_does_not_read` (before:autonomous)
 
 **Summary.**
 
@@ -153,14 +153,14 @@ It reads the response, after `SHALL`, for "and" or "or" outside a phrase of a te
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held
 - **Terms:** `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (autonomous), `src/lang/builtin.rs::MODAL_WORDS` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_modal_word_in_a_statement_is_an_error` (autonomous), test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (before:autonomous), `src/lang/builtin.rs::MODAL_WORDS` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_modal_word_in_a_statement_is_an_error` (before:autonomous), test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported` (before:autonomous)
 
 **Summary.**
 
@@ -182,14 +182,14 @@ In a non-goal's or an assumption's statement, `MUST` in upper case is reported a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held; [MODEL-D008](../areas/MODEL.md#model-d008) Whether a parent requirement may be broad
 - **Terms:** `spottor`, `statement`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (autonomous), `src/lang/builtin.rs::VAGUE_WORDS` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning` (autonomous), test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::word` (before:autonomous), `src/lang/builtin.rs::VAGUE_WORDS` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_vague_word_in_a_statement_is_a_warning` (before:autonomous), test: `tests/commands.rs::a_modal_or_vague_word_in_a_non_goal_or_an_assumption_is_reported` (before:autonomous)
 
 **Summary.**
 
@@ -205,14 +205,14 @@ The list is built in: adequate, appropriate, efficient, fast, flexible, robust, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D002](../areas/LANG.md#lang-d002) Which words a statement may use
 - **Terms:** `spottor`, `term`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::entry` (autonomous), `src/lang/lexicon.rs::<TermRef<'_>>::replacement` (autonomous), `src/cli/commands/term.rs::run` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement` (autonomous), test: `tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::entry` (before:autonomous), `src/lang/lexicon.rs::<TermRef<'_>>::replacement` (before:autonomous), `src/cli/commands/term.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement` (before:autonomous), test: `tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement` (before:autonomous)
 
 **Summary.**
 
@@ -232,14 +232,14 @@ Five texts are never read: a non-goal's guards, the reason of a later parent, a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [LANG-D008](../areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it
 - **Terms:** `due`, `review`, `spottor`, `term`
-- **Implemented in:** `src/lang/terms.rs::record_terms` (autonomous), `src/lang/terms.rs::stale_terms` (autonomous), `src/lang/check.rs::term_records` (autonomous), `src/write/mod.rs::<Transaction<'a,Opened>>::apply` (autonomous), `src/review/due.rs::current` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due` (autonomous), test: `tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due` (autonomous), test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due` (autonomous), test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due` (autonomous)
+- **Implemented in:** `src/lang/terms.rs::record_terms` (before:autonomous), `src/lang/terms.rs::stale_terms` (before:autonomous), `src/lang/check.rs::term_records` (before:autonomous), `src/write/mod.rs::<Transaction<'a,Opened>>::apply` (before:autonomous), `src/review/due.rs::current` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_new_definition_makes_each_item_using_the_term_due` (before:autonomous), test: `tests/lang.rs::a_term_redefined_through_the_command_makes_its_users_due` (before:autonomous), test: `tests/review.rs::a_changed_term_makes_each_item_using_it_due` (before:autonomous), test: `tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due` (before:autonomous)
 
 **Summary.**
 
@@ -269,14 +269,14 @@ A decision keeps them in `grounds.terms`, a need or a non-goal in `terms`.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D001](../areas/LANG.md#lang-d001) Which terms the texts of an area read
 - **Terms:** `spottor`, `term`
-- **Implemented in:** `src/lang/lexicon.rs::Lexicon::elsewhere` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_term_only_another_area_defines_is_an_error` (autonomous)
+- **Implemented in:** `src/lang/lexicon.rs::Lexicon::elsewhere` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::unknown` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_term_only_another_area_defines_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -296,13 +296,13 @@ It finds another area's term word by word, and only for a word no list holds: a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Terms:** `author`, `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/lint_text.rs::run` (autonomous), `src/lang/text.rs::analyse` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::lint_text_checks_one_text_and_writes_nothing` (autonomous)
+- **Implemented in:** `src/cli/commands/lint_text.rs::run` (before:autonomous), `src/lang/text.rs::analyse` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::lint_text_checks_one_text_and_writes_nothing` (before:autonomous)
 
 **Summary.**
 
@@ -318,14 +318,14 @@ An author, usually an agent, can test a sentence before writing it, rather than 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D003](../areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning
 - **Terms:** `spec`, `spottor`, `term`
-- **Implemented in:** `src/lang/lexicon.rs::<Lexicon<'a>>::new` (autonomous), `src/lang/builtin.rs::terms` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_spec_may_define_a_built_in_term_again` (autonomous), test: `src/lang/builtin.rs::tests::the_kinds_of_item_are_built_in_terms` (autonomous)
+- **Implemented in:** `src/lang/lexicon.rs::<Lexicon<'a>>::new` (before:autonomous), `src/lang/builtin.rs::terms` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_spec_may_define_a_built_in_term_again` (before:autonomous), test: `src/lang/builtin.rs::tests::the_kinds_of_item_are_built_in_terms` (before:autonomous)
 
 **Summary.**
 
@@ -345,14 +345,14 @@ Items do not record built-in terms, so once a spec defines one again, each item 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D007](../areas/LANG.md#lang-d007) How the length and the wording of a statement are held
 - **Terms:** `spottor`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords` (autonomous), `src/lang/token.rs::<Keyword>::is_normative` (autonomous)
-- **Enforced in:** test: `tests/lang.rs::a_normative_keyword_in_prose_is_a_warning` (autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::keywords` (before:autonomous), `src/lang/token.rs::<Keyword>::is_normative` (before:autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_normative_keyword_in_prose_is_a_warning` (before:autonomous)
 
 **Summary.**
 
@@ -372,7 +372,7 @@ Five texts are never read: a non-goal's guards, the reason of a later parent, a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `term`
@@ -457,7 +457,7 @@ Draft SG-LANG-02 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `statement`, `term`, `vocabulary`
@@ -554,7 +554,7 @@ Draft SG-LANG-01 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`, `term`
@@ -625,7 +625,7 @@ Draft SG-LANG-03 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `term`
@@ -738,7 +738,7 @@ Draft SG-LANG-04 of the draft spec (EV-006, 2026-11-25) put the question, and it
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -841,7 +841,7 @@ Draft SG-LANG-05 of the draft spec (EV-006, 2026-11-25) put the question, and it
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -906,7 +906,7 @@ Draft SG-LANG-06 of the draft spec (EV-006, 2026-11-25) put it, as a rule of 0.6
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`
@@ -977,7 +977,7 @@ Draft SG-LANG-07 of the draft spec (EV-006, 2026-11-25) put it, drawing on 0.6.0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `due`, `revision`, `term`
@@ -1056,7 +1056,7 @@ Draft SG-LANG-08 of the draft spec (EV-006, 2026-11-25) put it, as REVIEW-D004 a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`, `tool`
@@ -1119,7 +1119,7 @@ Session 1, batch 1, question 3 (2026-11-23) listed "natural languages other than
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1192,7 +1192,7 @@ Found by the fidelity review of the build (finding 17, 2026-11-25): a redefined 
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -1275,7 +1275,7 @@ Found by the fidelity review of the build (finding 44, 2026-11-25, rated low). L
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

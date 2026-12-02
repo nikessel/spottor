@@ -7,7 +7,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## init
 
-- Set the autonomy setup first: a default mode and a ceiling. No item can be written before it.
+- Set the autonomy setup first: a ceiling (the default mode is `autonomous`). No item can be
+  written before it.
 - Commit what `init` writes. Run `spottor render` once to keep markdown views beside the spec;
   from then on every write keeps them in step.
 

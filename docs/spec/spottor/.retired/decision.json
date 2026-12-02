@@ -49,84 +49,72 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -240,97 +228,84 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -388,6 +363,262 @@
         }
       }
     },
+    "AUTO-D007": {
+      "title": "Which rungs a mode is made of",
+      "status": {
+        "retired": {
+          "since": "2026-12-02",
+          "cause": {
+            "superseded_by": "AUTO-D023"
+          }
+        }
+      },
+      "context": {
+        "summary": "Which steps a **mode** is made of. A mode records how much the agent decided in a write, and every write records one, so these steps are the units in which every later count and comparison of autonomy is made.",
+        "overview": "A **rung** is one step of a ladder of modes. toulmin 0.6.0, the tool spottor replaces, had `facts_only`, `options`, `recommend` and `autonomous`, plus `unknown:WHY` for work whose rung nobody knows. `options` and `recommend` also carried an order, `agent_first` or `human_first`: who speaks first.\n\nTwo findings shape what is wanted:\n- F3: at `facts_only` every idea with an effect is the human's; the agent may clean up the wording and still raises a suspected error. It no longer means word for word.\n- F45: modes are compared over time by what they later cost, which needs categories few and stable enough to count.\n\nIt touches every write (AUTO-D017), who is recorded beside the mode (AUTO-D018), the default and ceiling of the setup (AUTO-D010) and any report of cost by mode (AUTO-D021).",
+        "detail": "**Delegation.** At any rung, the human may hand one choice to the agent: \"you decide this one\". That differs from `autonomous`, where the human may never have seen the question. It can be a value of its own, or a fact recorded beside the mode.\n\n**When the human saw it.** An item written at `autonomous` and read by the human the next day differs from one never read. That can be part of the value, or a review recorded elsewhere.\n\n**Where unknown sits.** `unknown` says no rung is known. A ceiling check has to place it: below every ceiling lets any write past by claiming not to know; above every ceiling lets no honest \"not known\" through.\n\n**Counting.** A cost study splits its counts by value. Two orders on two rungs already make six values; every added value or axis divides the same small number of items further.",
+        "record": "Session 8, batch 1, question 1 (2026-11-25, draft SG-AUTO-01) asked it, with four options: 0.6.0's values and orders with F3's meaning of `facts_only`; the same with a value for delegation between the top two; two axes in place of a ladder; or fewer values (decided by the human, by the agent, or unknown). Where `options` stops paying off was left to the guide (F25). The facts were F3, F45 and F47.",
+        "refs": [
+          {
+            "item": "AUTO-D017",
+            "revision": "e43f922551aa"
+          },
+          {
+            "item": "AUTO-D018",
+            "revision": "25a5b1b92ea8"
+          },
+          {
+            "item": "AUTO-D010",
+            "revision": "f21fbc45eb29"
+          },
+          {
+            "item": "AUTO-R005",
+            "revision": "b520a1f3108e"
+          },
+          {
+            "item": "NEED-003",
+            "revision": "237da1a90ae1"
+          },
+          {
+            "item": "AUTO-D021",
+            "revision": "446002e23dbb"
+          }
+        ],
+        "as_of": {
+          "revision": "591c159a1c6c"
+        }
+      },
+      "allow": {
+        "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "status",
+          "mode": "recommend:agent_first:took+discussed",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Which rungs should a mode be made of?",
+      "options": {
+        "axes": {
+          "summary": "Two measures in place of a ladder: who had the idea (the human, the agent offering, the agent choosing) and when the human saw it (before, after, not yet).",
+          "gain": "Each write says what happened; the old steps become names for points on a grid, and delegation fits as one point.",
+          "cost": "More to learn and to give on each write; a ceiling compares points on a grid, not steps; counts split into up to nine cells.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "idea: human | agent offers | agent chooses    x    seen: before | after | not yet"
+            }
+          ]
+        },
+        "delegated": {
+          "summary": "The same ladder with one more rung, `delegated`, between the top two: the human saw the question and asked the agent to decide it.",
+          "gain": "A choice the human handed over is told apart from one the human never saw, in every count by rung, with no extra field.",
+          "cost": "Delegation says who asked, not how much the agent decided, so one ladder mixes two measures; a delegated choice at `options` has no value to take.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "facts_only < options < recommend < delegated < autonomous"
+            }
+          ]
+        },
+        "fewer": {
+          "summary": "Fewer rungs: decided by the human, decided by the agent, or unknown; how the human was asked is left to the guide.",
+          "gain": "Three values are the easiest to give and to count, and a cost study gets the largest groups.",
+          "cost": "Offering options and recommending one fall together, though the human's part differs; F3's `facts_only` has no place; 0.6.0's records map onto it with loss.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "human | agent | unknown:WHY"
+            }
+          ]
+        },
+        "ladder": {
+          "summary": "0.6.0's ladder kept, with F3's meaning of `facts_only`: four steps in order, `unknown` with a reason, and an order on the middle two.",
+          "gain": "Already learnt over two sessions; few, stable categories suit a cost study; each write names one value that a ceiling compares directly.",
+          "cost": "Delegation and when the human saw the work have no place in the value, so they are recorded elsewhere or lost; where `unknown` sits against a ceiling is left open.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "facts_only < options:ORDER < recommend:ORDER < autonomous    (+ unknown:WHY)"
+            }
+          ]
+        }
+      },
+      "ruling": "The rungs are facts only, options, recommend, autonomous and unknown, with the order agent first or human first.",
+      "chosen": {
+        "key": "ladder",
+        "because": "It carried two sessions without strain, and a study of cost needs few stable rungs."
+      },
+      "rejected": {
+        "axes": "More to learn, and no case yet needs it.",
+        "delegated": "Who asked belongs to the author of the write, not to the rung.",
+        "fewer": "It loses how much the human took part, which a comparison of modes is about."
+      },
+      "lock_in": "costly",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "rung": "173051792c4a"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "medium",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
     "AUTO-D008": {
       "title": "What carries a mode, and who is recorded beside it",
       "status": {
@@ -440,121 +671,108 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -653,54 +871,48 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -792,119 +1004,108 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-30",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "recommend:agent_first:other",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1023,108 +1224,96 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1248,97 +1437,84 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1437,39 +1613,36 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1532,39 +1705,36 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1646,9 +1816,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -1658,9 +1826,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -1670,54 +1836,48 @@
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -1871,9 +2031,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -1883,9 +2041,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -1895,67 +2051,60 @@
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2081,9 +2230,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2093,9 +2240,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2105,67 +2250,60 @@
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2289,84 +2427,72 @@
         {
           "date": "2026-11-26",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2468,84 +2594,72 @@
         {
           "date": "2026-11-26",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2686,84 +2800,72 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2874,52 +2976,48 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -2988,39 +3086,36 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -3123,9 +3218,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3135,9 +3228,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3147,67 +3238,60 @@
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -3332,9 +3416,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3344,9 +3426,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3356,54 +3436,48 @@
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -3539,9 +3613,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3551,9 +3623,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3563,67 +3633,60 @@
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -3754,84 +3817,72 @@
         {
           "date": "2026-11-26",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -3962,71 +4013,60 @@
         {
           "date": "2026-11-26",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -4139,97 +4179,84 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "context",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "amended",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-27",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }
@@ -4334,58 +4361,48 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": {
-            "recommend": "agent_first"
-          },
+          "mode": "before:recommend:agent_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-25",
           "act": "reviewed",
-          "mode": "autonomous",
+          "mode": "before:autonomous+delegated",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "delegated"
+              "acting_for": "nikessel"
             }
           }
         },
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": {
-            "options": "human_first"
-          },
+          "mode": "before:options:human_first",
           "author": {
             "agent": {
               "name": "claude",
               "model": "claude-opus-5-5",
-              "acting_for": "nikessel",
-              "delegation": "kept"
+              "acting_for": "nikessel"
             }
           }
         }

@@ -690,7 +690,10 @@ fn anchoring_an_implementation_records_the_code_mode() {
     let o = lab.anchor(&["--impl", "src/util/more.rs", "--code-mode", "facts_only"]);
     assert!(o.status.success(), "{}", text(&o));
     let mode = |sel: &str| lab.record(sel).expect("record").mode;
-    assert_eq!(mode("src/util/more.rs"), Mode::FactsOnly);
+    assert_eq!(
+        mode("src/util/more.rs"),
+        "facts_only".parse::<Mode>().unwrap()
+    );
     let o = lab.anchor(&["--code-mode", "unknown:written before spottor"]);
     assert!(o.status.success(), "{}", text(&o));
     assert_eq!(
@@ -734,7 +737,7 @@ fn linking_code_that_has_a_record_keeps_its_mode() {
     );
     assert_eq!(
         lab.record("src/util/more.rs").unwrap().mode,
-        Mode::FactsOnly
+        "facts_only".parse::<Mode>().unwrap()
     );
     // Declared, it changes, for every requirement that names the code.
     let o = lab.anchor_of(&other, &["--code-mode", "autonomous"]);

@@ -9,7 +9,7 @@
     "summary": "Whom a write names beside its **mode** (how much the agent decided): nobody, its author, or also the human an agent worked for. A comparison of modes by their later cost (F45) is only fair if it can tell people, agents and models apart.",
     "overview": "Each write records its mode (AUTO-D017). Beside it could stand:\n- nobody: the mode alone;\n- an **author**: a person, or an agent by name and model;\n- for an agent, also the human it worked for, and whether that human handed this choice over (**delegation**).\n\nThe names could be held on the write, or read from git's author of the commit that holds it.\n\nIt touches every command that writes, the rungs (AUTO-D007), where delegation could also sit, and the list of decisions taken for a human (AUTO-D011).",
     "detail": "**Scenarios.**\n- One human runs several agents and models over months. A comparison by mode is fair only if it can tell them apart.\n- nikessel hands one choice to the agent: \"you decide this one\". The write is at `autonomous` either way; only a record of delegation tells it from a choice the setup allowed.\n- A person commits an agent's work, or one commit holds the writes of two agents. git's author names whoever ran git.\n\n**What can be filled in for free.** A person's name comes from git's `user.name` or a flag; an agent's from an environment variable its harness sets. Whom the agent works for, and whether this choice was handed over, only the agent can say.",
-    "record": "Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with three options: the mode alone; the mode and an author; or both, plus the human an agent worked for and whether that human delegated the choice. F45 and F47 were the facts. It was first ruled together with what carries a mode, as AUTO-D008, and split from it on 2026-11-26 at nikessel's request. Reading the author from git was added as an option then; the pilot of context had found it weighed but missing.",
+    "record": "Session 8, batch 1, question 3 (2026-11-25, draft SG-AUTO-02) asked it, with three options: the mode alone; the mode and an author; or both, plus the human an agent worked for and whether that human delegated the choice. F45 and F47 were the facts. It was first ruled together with what carries a mode, as AUTO-D008, and split from it on 2026-11-26 at nikessel's request. Reading the author from git was added as an option then; the pilot of context had found it weighed but missing.\n\nAUTO-D023 (2026-12-02) moved delegation into the mode, as `delegated`, and the ruling dropped it from the author.",
     "refs": [
       {
         "item": "AUTO-D017",
@@ -30,10 +30,14 @@
       {
         "item": "NEED-003",
         "revision": "237da1a90ae1"
+      },
+      {
+        "item": "AUTO-D023",
+        "revision": "104606677de7"
       }
     ],
     "as_of": {
-      "revision": "25a5b1b92ea8"
+      "revision": "e76ca993b129"
     }
   },
   "review": {
@@ -48,41 +52,60 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-30",
       "act": "reviewed",
-      "mode": {
-        "recommend": "agent_first"
-      },
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -131,7 +154,7 @@
       "cost": "Agents and models cannot be told apart, nor a person's write from an agent's, so a comparison of modes mixes them all."
     }
   },
-  "ruling": "Each write records its author, and for an agent the human it wrote for and whether that human delegated the choice.",
+  "ruling": "Each write records its author, and for an agent the human it wrote for.",
   "chosen": {
     "key": "acting-for",
     "because": "A comparison of modes has to tell each agent and model apart, and a choice the human delegated from one the setup allowed."

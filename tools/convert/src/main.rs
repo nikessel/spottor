@@ -25,7 +25,7 @@ use spottor::model::Spec;
 use spottor::model::context::{ChoiceOption, Context};
 use spottor::model::dictionary::{Dictionary, Term, TermKind, TermStatus, Vocabulary};
 use spottor::model::grade::{Assessment, Confidence, Grade, Likelihood};
-use spottor::model::history::{Author, Delegation, Mode, Order, Rung, WriteAct, WriteRecord};
+use spottor::model::history::{Author, Ladder, Mode, Order, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{
     AreaCode, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId, Number,
     QuestionId, ReportId, RequirementId, SpecId,
@@ -39,7 +39,7 @@ use spottor::model::link::{Citations, FirstParent, GroupLink, ParentId, Parents,
 use spottor::model::point::{Act, Deferral, Point};
 use spottor::model::revision::Revision;
 use spottor::model::setup::{
-    Area, AreaAutonomy, AutonomySetup, Condition, CoreAnswer, CoreDimension, Criticality,
+    Area, AreaAutonomy, AutonomySetup, DefaultMode, Condition, CoreAnswer, CoreDimension, Criticality,
     FORMAT_VERSION, FormatRecord, Reason, ReasonKey, Settings, SpecFile, Subjects,
 };
 use spottor::model::spec::AreaEntry;
@@ -256,27 +256,32 @@ impl Ctx {
         }
     }
 
-    fn mode(&self, origin: Origin) -> Mode {
+    /// The value on the old ladder, which a converted record keeps as `before:OLD`.
+    fn ladder(&self, origin: Origin) -> Ladder {
         match origin {
-            Origin::Baseline => Mode::Options(Order::HumanFirst),
-            Origin::Human => Mode::Recommend(Order::AgentFirst),
-            Origin::Agent => Mode::Autonomous,
+            Origin::Baseline => Ladder::Options(Order::HumanFirst),
+            Origin::Human => Ladder::Recommend(Order::AgentFirst),
+            Origin::Agent => Ladder::Autonomous,
+        }
+    }
+
+    fn mode(&self, origin: Origin) -> Mode {
+        Mode::Before {
+            old: self.ladder(origin),
+            delegated: matches!(origin, Origin::Agent),
         }
     }
 
     fn write(&self, origin: Origin, date: Date, act: WriteAct) -> WriteRecord {
-        let agent = |delegation| Author::Agent {
-            name: self.extra.agent.name.clone(),
-            model: self.extra.agent.model.clone(),
-            acting_for: self.extra.human.clone(),
-            delegation,
-        };
         let author = match origin {
             Origin::Baseline => Author::Person {
                 name: self.extra.human.clone(),
             },
-            Origin::Human => agent(Delegation::Kept),
-            Origin::Agent => agent(Delegation::Delegated),
+            Origin::Human | Origin::Agent => Author::Agent {
+                name: self.extra.agent.name.clone(),
+                model: self.extra.agent.model.clone(),
+                acting_for: self.extra.human.clone(),
+            },
         };
         WriteRecord {
             date,
@@ -1190,13 +1195,14 @@ impl Converter {
                 cites.terms.insert(TermName(t.clone()), placeholder());
             }
             let origin = self.origin(&ids, &path)?;
-            let want = self.ctx.mode(origin);
+            let want = self.ctx.ladder(origin);
             let had = match &old.spec_mode {
-                old::Mode::Options(o) => Mode::Options(from_value("order", json!(o))?),
-                old::Mode::Autonomous => Mode::Autonomous,
-                old::Mode::Unknown { reason } => Mode::Unknown(reason.clone()),
+                old::Mode::Options(o) => Ok(Ladder::Options(from_value("order", json!(o))?)),
+                old::Mode::Autonomous => Ok(Ladder::Autonomous),
+                old::Mode::Unknown { reason } => Err(format!("unknown:{reason}")),
             };
-            if had != want {
+            if had != Ok(want) {
+                let had = had.map_or_else(|u| u, |l| l.to_string());
                 self.ctx
                     .notes
                     .mode_mismatches
@@ -1639,7 +1645,7 @@ fn run() -> Result<(), Error> {
             reasons: BTreeMap::new(),
             events: BTreeMap::new(),
             autonomy: AutonomySetup {
-                default: Mode::Autonomous,
+                default: DefaultMode::Autonomous,
                 ceiling: Rung::Autonomous,
                 kinds: BTreeMap::new(),
                 context: Default::default(),

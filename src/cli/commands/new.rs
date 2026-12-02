@@ -15,7 +15,7 @@ use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
 use crate::model::context::{ChoiceOption, ContextLevel};
-use crate::model::history::{Author, Delegation, WriteAct};
+use crate::model::history::{Author, Rung, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
     QuestionId, ReportId, SpecId, SpikeId,
@@ -695,19 +695,24 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     ));
                 }
             };
-            // A choice a human handed to an agent is listed by `stats on-behalf`, so it says
-            // whom it was for, how sure the agent is, and why.
-            if let Author::Agent {
-                acting_for,
-                delegation: Delegation::Delegated,
-                ..
-            } = &writer.author
+            // A choice an agent took for a human, handed over (`delegated`) or let by the setup
+            // (`autonomous`), is listed by `stats on-behalf`, so it says whom it was for, how sure
+            // the agent is, and why.
+            let mode = writer.mode.clone().unwrap_or_else(|| {
+                let area = spec.areas.get(&a.area).map(|e| &e.area.autonomy);
+                spec.file
+                    .autonomy
+                    .resolve(Some(ItemKind::Decision), area)
+                    .default
+            });
+            if let Author::Agent { acting_for, .. } = &writer.author
+                && mode.rung() == Some(Rung::Autonomous)
                 && on_behalf.is_none()
             {
                 return Err(usage(format!(
-                    "{acting_for} delegated this decision: say how sure you are that they would \
-                     choose it with --on-behalf-of {acting_for}, --on-behalf-grade and \
-                     --on-behalf-why"
+                    "{acting_for} did not choose this decision (mode {mode}): say how sure you are \
+                     that they would choose it with --on-behalf-of {acting_for}, \
+                     --on-behalf-grade and --on-behalf-why"
                 )));
             }
             let id: DecisionId = AreaId::new(

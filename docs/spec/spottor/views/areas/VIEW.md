@@ -6,7 +6,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 
 - **Risk:** low
 - **May depend on:** [ANCHOR](../areas/ANCHOR.md) Governed content, [AUTO](../areas/AUTO.md) Automation, [LANG](../areas/LANG.md) Controlled language, [MODEL](../areas/MODEL.md) Item model, [PARSE](../areas/PARSE.md) Parsers, [REVIEW](../areas/REVIEW.md) Review, [STORE](../areas/STORE.md) Storage
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -24,14 +24,14 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D002](../areas/VIEW.md#view-d002) In what form a person reads a spec; [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of
 - **Terms:** `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::area` (autonomous)
-- **Enforced in:** test: `tests/view.rs::a_page_is_written_for_each_area` (autonomous)
+- **Implemented in:** `src/view/pages.rs::area` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::a_page_is_written_for_each_area` (before:autonomous)
 
 **Summary.**
 
@@ -49,14 +49,14 @@ A person reads a spec one area at a time, so each area gets a page holding its i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/view/pages.rs::index` (autonomous)
-- **Enforced in:** test: `tests/view.rs::the_index_counts_each_kind_by_state` (autonomous)
+- **Implemented in:** `src/view/pages.rs::index` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::the_index_counts_each_kind_by_state` (before:autonomous)
 
 **Summary.**
 
@@ -72,14 +72,14 @@ A reader needs a way in: what the spec holds, how far along it is, and what need
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
 - **Cites:** [VIEW-D003](../areas/VIEW.md#view-d003) Whether the rendered views are kept in git
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/step.rs::in_step` (autonomous), `src/cli/commands/check.rs::run` (autonomous), `src/write/mod.rs::<Transaction<'a,Changed>>::check` (autonomous)
-- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error` (autonomous), test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors` (autonomous), test: `tests/view.rs::a_write_keeps_the_views_in_step` (autonomous), test: `tests/view.rs::views_in_step_are_no_error` (autonomous)
+- **Implemented in:** `src/view/step.rs::in_step` (before:autonomous), `src/cli/commands/check.rs::run` (before:autonomous), `src/write/mod.rs::<Transaction<'a,Changed>>::check` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::a_committed_view_that_differs_is_an_error` (before:autonomous), test: `tests/view.rs::a_missing_view_and_a_view_of_no_area_are_errors` (before:autonomous), test: `tests/view.rs::a_write_keeps_the_views_in_step` (before:autonomous), test: `tests/view.rs::views_in_step_are_no_error` (before:autonomous)
 
 **Summary.**
 
@@ -101,14 +101,14 @@ A hand edit to an item's JSON leaves its page behind until `spottor render` runs
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of
 - **Terms:** `id`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::<Page<'a>>::label` (autonomous)
-- **Enforced in:** test: `tests/view.rs::each_id_in_a_view_is_shown_with_its_title` (autonomous)
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::label` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::each_id_in_a_view_is_shown_with_its_title` (before:autonomous)
 
 **Summary.**
 
@@ -131,14 +131,14 @@ Every link field (parents, citations, grounds, a context's references) is shown 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on
 - **Terms:** `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/mod.rs::<Views>::of` (autonomous)
-- **Enforced in:** test: `tests/view.rs::the_same_spec_gives_the_same_views` (autonomous)
+- **Implemented in:** `src/view/mod.rs::<Views>::of` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::the_same_spec_gives_the_same_views` (before:autonomous)
 
 **Summary.**
 
@@ -156,14 +156,14 @@ The views depend on the spec alone: items are listed in id order, and nothing in
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of
 - **Terms:** `dictionary`, `spec`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::dictionary` (autonomous)
-- **Enforced in:** test: `tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area` (autonomous)
+- **Implemented in:** `src/view/pages.rs::dictionary` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area` (before:autonomous)
 
 **Summary.**
 
@@ -179,14 +179,14 @@ A statement reads one way only if a reader can look up each term it uses (NEED-0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
 - **Cites:** [VIEW-D004](../areas/VIEW.md#view-d004) Which pages the views are made of
 - **Terms:** `anchor`, `spottor`
-- **Implemented in:** `src/view/pages.rs::trace` (autonomous)
-- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors` (autonomous), test: `tests/view.rs::the_trace_table_names_a_stale_link` (autonomous), test: `src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none` (autonomous)
+- **Implemented in:** `src/view/pages.rs::trace` (before:autonomous)
+- **Enforced in:** test: `tests/view.rs::the_trace_table_lists_each_requirement_with_its_anchors` (before:autonomous), test: `tests/view.rs::the_trace_table_names_a_stale_link` (before:autonomous), test: `src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none` (before:autonomous)
 
 **Summary.**
 
@@ -208,14 +208,14 @@ The code mode column came with the code records on 2026-11-26 (AUTO-D015).
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
 - **Cites:** [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous)
-- **Enforced in:** test: `tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second` (autonomous)
+- **Implemented in:** `src/cli/commands/check.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/speed.rs::a_warm_check_of_a_spec_of_500_items_takes_under_a_second` (before:autonomous)
 
 **Summary.**
 
@@ -233,14 +233,14 @@ The test measures CPU time, spottor's and that of the git it runs, not the time 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
 - **Cites:** [VIEW-D001](../areas/VIEW.md#view-d001) How fast a check has to be; [VIEW-D006](../areas/VIEW.md#view-d006) Which crates spottor may depend on
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/check.rs::run` (autonomous)
-- **Enforced in:** test: `tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second` (autonomous)
+- **Implemented in:** `src/cli/commands/check.rs::run` (before:autonomous)
+- **Enforced in:** test: `tests/speed.rs::a_warm_check_in_a_repository_of_10000_files_takes_under_a_second` (before:autonomous)
 
 **Summary.**
 
@@ -266,14 +266,14 @@ The agent wrote it overnight on 2026-11-25, since NEED-026 had no requirement. T
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first
 - **Terms:** `spottor`
-- **Implemented in:** `src/view/pages.rs::decision` (autonomous)
-- **Enforced in:** test: `tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options` (autonomous)
+- **Implemented in:** `src/view/pages.rs::decision` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options` (before:autonomous)
 
 **Summary.**
 
@@ -289,14 +289,14 @@ The answer is the ruling, the chosen option and why, the rejected options and wh
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [VIEW-D007](../areas/VIEW.md#view-d007) What a decision shows first
 - **Terms:** `spottor`
-- **Implemented in:** `src/view/show.rs::show` (autonomous), `src/view/show.rs::cut` (autonomous)
-- **Enforced in:** test: `tests/context.rs::a_decision_shown_blind_leaves_out_its_choice` (autonomous)
+- **Implemented in:** `src/view/show.rs::show` (before:autonomous), `src/view/show.rs::cut` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::a_decision_shown_blind_leaves_out_its_choice` (before:autonomous)
 
 **Summary.**
 
@@ -312,14 +312,14 @@ An agent bringing a decision to a person, or a viewer, asks for it without the a
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/view/show.rs::context_to` (autonomous), `src/view/show.rs::options_to` (autonomous)
-- **Enforced in:** test: `tests/context.rs::an_item_is_shown_to_the_level_asked_for` (autonomous)
+- **Implemented in:** `src/view/show.rs::context_to` (before:autonomous), `src/view/show.rs::options_to` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::an_item_is_shown_to_the_level_asked_for` (before:autonomous)
 
 **Summary.**
 
@@ -335,14 +335,14 @@ An agent brings up only the depth a person needs (NEED-027), so `show` takes a l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [VIEW-D008](../areas/VIEW.md#view-d008) How deep a context is shown, and who picks
 - **Terms:** `context`, `spottor`, `view`
-- **Implemented in:** `src/view/pages.rs::<Page<'a>>::context` (autonomous)
-- **Enforced in:** test: `tests/context.rs::the_views_print_every_level_of_a_context` (autonomous)
+- **Implemented in:** `src/view/pages.rs::<Page<'a>>::context` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::the_views_print_every_level_of_a_context` (before:autonomous)
 
 **Summary.**
 
@@ -360,7 +360,7 @@ Each item's entry prints its levels in order under their names, then its referen
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
@@ -442,7 +442,7 @@ The question came up overnight in the draft spec of 2026-11-25 (EV-006), as SG-V
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`, `view`
@@ -535,7 +535,7 @@ The question was taken up the same night as SG-VIEW-01 in the draft spec (EV-006
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `view`
@@ -611,7 +611,7 @@ SG-VIEW-02 in the draft spec of 2026-11-25 (EV-006) named both options: commit `
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `id`, `view`
@@ -698,7 +698,7 @@ SG-VIEW-03 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to wr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content`, `diagnostic`, `spec`, `view`
@@ -795,7 +795,7 @@ SG-VIEW-05 in the draft spec of 2026-11-25 (EV-006), triaged for the agent to wr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `code`
@@ -901,7 +901,7 @@ Earlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `context`, `review`
 
@@ -990,7 +990,7 @@ The design of context was then agreed in three rounds on the same day (`docs/dra
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on
 - **Terms:** `view`
@@ -1077,7 +1077,7 @@ In decision context batch 1, question 4 (2026-11-26), nikessel said the interfac
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

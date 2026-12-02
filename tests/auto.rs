@@ -15,16 +15,16 @@ use spottor::auto::stats::on_behalf;
 use spottor::diag::{Code, Registry};
 use spottor::model::activity::{ActivityLog, EndCause, Period, PeriodState};
 use spottor::model::grade::Grade;
-use spottor::model::history::{Author, Mode, Order, Rung, WriteAct, WriteRecord};
+use spottor::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
 use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
 use spottor::model::link::ParentId;
-use spottor::model::setup::Overrides;
+use spottor::model::setup::{DefaultMode, Overrides};
 use spottor::model::{ItemKind, Spec};
 use spottor::store::Config;
 use spottor::write::{Touch, Transaction, TxError, Writer};
 
-use fixtures::{Fixture, code, codes, n, today};
+use fixtures::{Fixture, code, codes, mode, n, today};
 
 fn person(mode: Option<Mode>) -> Writer {
     Writer {
@@ -96,7 +96,7 @@ fn a_write_naming_no_mode_records_the_default_of_its_kind() {
     f.spec.file.autonomy.kinds.insert(
         ItemKind::Decision,
         Overrides {
-            default: Some(Mode::Recommend(Order::AgentFirst)),
+            default: Some(DefaultMode::Autonomous),
             ceiling: None,
         },
     );
@@ -116,7 +116,7 @@ fn a_write_naming_no_mode_records_the_default_of_its_kind() {
     .unwrap();
     let spec = f.loaded().spec;
     let writes = &spec.item(&d).unwrap().core().writes;
-    assert_eq!(writes[0].mode, Mode::Recommend(Order::AgentFirst));
+    assert_eq!(writes[0].mode, Mode::Autonomous);
 }
 
 #[test]
@@ -134,7 +134,7 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
     );
     assert_eq!(l.resolved.ceiling, Rung::Options);
     assert_eq!(l.source, CeilingSource::ItemRisk(Risk::Critical));
-    let err = amend_requirement(&f, Mode::Recommend(Order::HumanFirst)).unwrap_err();
+    let err = amend_requirement(&f, mode("recommend:human_first:kept")).unwrap_err();
     assert!(
         matches!(
             err,
@@ -145,7 +145,7 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
         ),
         "{err}"
     );
-    amend_requirement(&f, Mode::Options(Order::HumanFirst)).unwrap();
+    amend_requirement(&f, mode("options:human_first:kept")).unwrap();
 
     // A looser risk on the item does not lift the stricter ceiling of its area.
     let mut f = fixture();
@@ -193,7 +193,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
     // Lowering the ceiling is a write like any other: reported, not refused.
     let (config, registry) = open(&f);
     let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
-    tx.apply(&person(Some(Mode::FactsOnly)), |spec| {
+    tx.apply(&person(Some(mode("facts_only"))), |spec| {
         spec.file.autonomy.ceiling = Rung::Recommend;
         Ok(vec![Touch::Setup(WriteAct::Setup)])
     })
@@ -230,7 +230,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
     f2.spec.file.autonomy.ceiling = Rung::Recommend;
     f2.spec.requirements.get_mut(&req()).unwrap().core.writes = vec![
         write(Mode::Autonomous, WriteAct::Created),
-        write(Mode::Recommend(Order::HumanFirst), WriteAct::Reviewed),
+        write(mode("recommend:human_first:kept"), WriteAct::Reviewed),
     ];
     f2.save();
     assert!(!codes(&f2.check()).contains(&Code::AboveCeiling));
@@ -275,7 +275,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
         r.anchors.implementation.push(sel(s));
     };
     name(&mut f.spec, "src/a.rs");
-    let declared = Mode::Recommend(Order::AgentFirst);
+    let declared = mode("recommend:agent_first:took");
     let r = record_code(
         &mut f.spec,
         &req(),
@@ -290,12 +290,12 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     f.save();
     assert_eq!(
         f.loaded().spec.code[&sel("src/a.rs")].mode,
-        Mode::Recommend(Order::AgentFirst)
+        mode("recommend:agent_first:took")
     );
     let mut spec = f.loaded().spec;
     // Linking again without a mode keeps the record's; declaring one changes it.
     let r = record_code(&mut spec, &req(), &sel("src/a.rs"), hash.clone(), None, &w);
-    assert_eq!(r, Recorded::Kept(Mode::Recommend(Order::AgentFirst)));
+    assert_eq!(r, Recorded::Kept(mode("recommend:agent_first:took")));
     let r = record_code(
         &mut spec,
         &req(),
@@ -310,7 +310,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     // New code with no mode declared: the setup's default.
     name(&mut spec, "src/b.rs");
     let r = record_code(&mut spec, &req(), &sel("src/b.rs"), hash, None, &w);
-    assert_eq!(r, Recorded::New(spec.file.autonomy.default.clone()));
+    assert_eq!(r, Recorded::New(spec.file.autonomy.default.into()));
 }
 
 #[test]

@@ -47,7 +47,7 @@ fn repo() -> tempfile::TempDir {
     d
 }
 
-/// A spec at `dir` with default mode options:human_first and the given ceiling.
+/// A spec at `dir` with default mode autonomous and the given ceiling, set up by the tester alone.
 fn init(root: &Path, dir: &str, ceiling: &str) {
     ok(spottor(
         root,
@@ -57,12 +57,17 @@ fn init(root: &Path, dir: &str, ceiling: &str) {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
             ceiling,
+            "--mode",
+            "facts_only",
         ],
     ));
 }
+
+/// The mode of a write a human answered: one that needs a human to be active.
+const ANSWERED: &[&str] = &["--mode", "options:human_first:kept"];
 
 fn new_group(root: &Path, extra: &[&str]) -> Output {
     let mut args = vec![
@@ -91,10 +96,13 @@ fn config(root: &Path, text: &str) {
 fn a_write_records_its_mode_and_its_author() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
-    ok(new_group(d.path(), &["--mode", "recommend:agent_first"]));
+    ok(new_group(
+        d.path(),
+        &["--mode", "recommend:agent_first:other+discussed"],
+    ));
     let g = json(&d.path().join("spec/groups/001.json"));
     let w = &g["writes"][0];
-    assert_eq!(w["mode"], serde_json::json!({"recommend": "agent_first"}));
+    assert_eq!(w["mode"], "recommend:agent_first:other+discussed");
     assert_eq!(
         w["author"],
         serde_json::json!({"person": {"name": "tester"}})
@@ -116,7 +124,8 @@ fn an_agent_write_records_the_human_it_wrote_for() {
             "People who build it.",
             "--for",
             "nikessel",
-            "--delegated",
+            "--mode",
+            "delegated",
         ],
         Some("claude/claude-opus-5-5"),
     );
@@ -125,8 +134,10 @@ fn an_agent_write_records_the_human_it_wrote_for() {
     assert_eq!(
         g["writes"][0]["author"],
         serde_json::json!({"agent": {"name": "claude", "model": "claude-opus-5-5",
-                                     "acting_for": "nikessel", "delegation": "delegated"}})
+                                     "acting_for": "nikessel"}})
     );
+    // Whether the human handed the choice over is in the mode, not beside the author.
+    assert_eq!(g["writes"][0]["mode"], "delegated");
 }
 
 #[test]
@@ -156,13 +167,52 @@ fn an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person() {
 #[test]
 fn a_write_naming_no_mode_records_the_default_of_the_setup() {
     let d = repo();
-    init(d.path(), "spec", "recommend");
+    init(d.path(), "spec", "autonomous");
     ok(new_group(d.path(), &[]));
     let g = json(&d.path().join("spec/groups/001.json"));
-    assert_eq!(
-        g["writes"][0]["mode"],
-        serde_json::json!({"options": "human_first"})
+    assert_eq!(g["writes"][0]["mode"], "autonomous");
+
+    // The default is autonomous, so under a lower ceiling a write names its own mode.
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let o = new_group(d.path(), &[]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("above its ceiling"), "{}", text(&o));
+}
+
+#[test]
+fn a_mode_names_what_the_human_saw_and_answered_and_nothing_else() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    for bad in [
+        "recommend:agent_first",
+        "options:agent_first:kept",
+        "autonomous+discussed",
+        "before:recommend:agent_first",
+    ] {
+        let o = new_group(d.path(), &["--mode", bad]);
+        assert_eq!(o.status.code(), Some(2), "{bad}: {}", text(&o));
+        assert!(!d.path().join("spec/groups/001.json").exists(), "{bad}");
+    }
+    // A default other than autonomous cannot be set.
+    let o = spottor(
+        d.path(),
+        &[
+            "init",
+            "other",
+            "--title",
+            "Other",
+            "--default-mode",
+            "options:human_first",
+            "--ceiling",
+            "autonomous",
+        ],
     );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    // Only an agent's write can be delegated.
+    let o = new_group(d.path(), &["--mode", "delegated"]);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("SPOTTOR_AGENT"), "{}", text(&o));
 }
 
 #[test]
@@ -181,17 +231,14 @@ fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_ref
     init(d.path(), "spec", "recommend");
     ok(new_group(d.path(), &["--mode", "unknown:not recorded"]));
     let g = json(&d.path().join("spec/groups/001.json"));
-    assert_eq!(
-        g["writes"][0]["mode"],
-        serde_json::json!({"unknown": "not recorded"})
-    );
+    assert_eq!(g["writes"][0]["mode"], "unknown:not recorded");
     let o = spottor(d.path(), &["check"]);
     assert!(o.status.success(), "{}", text(&o));
     assert!(text(&o).contains("A004"), "{}", text(&o));
     // Recording the mode it was written at clears it.
     ok(spottor(
         d.path(),
-        &["review", "GROUP-001", "--mode", "options:human_first"],
+        &["review", "GROUP-001", "--mode", "options:human_first:kept"],
     ));
     let o = ok(spottor(d.path(), &["check"]));
     assert!(!text(&o).contains("A004"), "{}", text(&o));
@@ -343,9 +390,9 @@ fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     // Not enforced: the write goes ahead.
-    ok(new_group(d.path(), &[]));
+    ok(new_group(d.path(), ANSWERED));
     config(d.path(), "[activity]\nenforce = \"refuse\"\n");
-    let o = new_group(d.path(), &[]);
+    let o = new_group(d.path(), ANSWERED);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     assert!(text(&o).contains("no human is active"), "{}", text(&o));
     assert!(!d.path().join("spec/groups/002.json").exists());
@@ -354,7 +401,7 @@ fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
     // Reads are never held back.
     ok(spottor(d.path(), &["check"]));
     ok(spottor(d.path(), &["active", "on"]));
-    ok(new_group(d.path(), &[]));
+    ok(new_group(d.path(), ANSWERED));
     assert!(d.path().join("spec/groups/003.json").exists());
 }
 
@@ -366,7 +413,7 @@ fn a_human_whose_period_timed_out_is_not_active() {
     let log = "{\"period\":{\"human\":\"tester\",\"start\":\"2020-01-01T10:00:00Z\",\"state\":{\"open\":{\"renewed\":\"2020-01-01T10:00:00Z\"}}}}\n";
     fs::write(d.path().join("spec/activity.log"), log).unwrap();
     config(d.path(), "[activity]\nenforce = \"refuse\"\n");
-    let o = new_group(d.path(), &[]);
+    let o = new_group(d.path(), ANSWERED);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     assert!(text(&o).contains("no human is active"), "{}", text(&o));
     assert!(!d.path().join("spec/groups/001.json").exists());
@@ -377,7 +424,7 @@ fn a_write_while_no_human_is_active_is_warned_where_configured() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     config(d.path(), "[activity]\nenforce = \"warn\"\n");
-    let o = ok(new_group(d.path(), &[]));
+    let o = ok(new_group(d.path(), ANSWERED));
     assert!(
         String::from_utf8_lossy(&o.stderr).contains("warning: no human is active"),
         "{}",
@@ -448,7 +495,10 @@ fn a_reminder_comes_after_the_configured_writes_above_recommend() {
     let reminded = |o: &Output| String::from_utf8_lossy(&o.stderr).contains("check in");
     let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
     assert!(!reminded(&o), "{}", text(&o));
-    let o = ok(new_group(d.path(), &["--mode", "recommend:agent_first"]));
+    let o = ok(new_group(
+        d.path(),
+        &["--mode", "recommend:agent_first:took"],
+    ));
     assert!(!reminded(&o), "recommend is not above recommend");
     let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
     assert!(reminded(&o), "{}", text(&o));
@@ -534,21 +584,23 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
             "Any program reads it.",
             "--lock-in",
             "costly",
-            "--mode",
-            "autonomous",
             "--for",
             "nikessel",
-            "--delegated",
         ];
         args.extend_from_slice(extra);
         run(d.path(), &args, Some("claude/claude-opus-5-5"))
     };
     // Taken for a human without saying how sure: refused, so it is never missing from the list.
-    let o = decision(&[]);
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(text(&o).contains("--on-behalf-of"), "{}", text(&o));
-    assert!(!d.path().join("spec/areas/CORE/decisions/001.json").exists());
+    // That holds for a choice handed over and for one the setup let the agent take (the default).
+    for mode in [&["--mode", "delegated"][..], &["--mode", "autonomous"], &[]] {
+        let o = decision(mode);
+        assert_eq!(o.status.code(), Some(2), "{mode:?}: {}", text(&o));
+        assert!(text(&o).contains("--on-behalf-of"), "{}", text(&o));
+        assert!(!d.path().join("spec/areas/CORE/decisions/001.json").exists());
+    }
     ok(decision(&[
+        "--mode",
+        "delegated",
         "--on-behalf-of",
         "nikessel",
         "--on-behalf-grade",
@@ -562,4 +614,6 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
         out.contains("1 decision(s)") && out.contains("CORE-D001"),
         "{out}"
     );
+    // A decision the human answered is theirs: no grade on their behalf.
+    ok(decision(&["--mode", "recommend:agent_first:took"]));
 }

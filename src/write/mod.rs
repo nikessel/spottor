@@ -92,6 +92,16 @@ pub enum TxError {
         /// The ceiling.
         ceiling: Rung,
     },
+    /// A write naming the mode of an old record.
+    #[error(
+        "the write to {target} names {mode}, the mode of an old record; name its own mode with --mode"
+    )]
+    OldMode {
+        /// What was written.
+        target: String,
+        /// The mode.
+        mode: Mode,
+    },
     /// Automation refused the write (the activity it needs, the current spec).
     #[error(transparent)]
     Auto(#[from] crate::auto::AutoError),
@@ -285,6 +295,9 @@ fn record(spec: &mut Spec, writer: &Writer, touch: &Touch) -> Result<Mode, TxErr
     };
     let limits = crate::auto::ceiling::limits(spec, touch);
     let mode = limits.mode_of(writer.mode.as_ref());
+    if !mode.is_new() {
+        return Err(TxError::OldMode { target, mode });
+    }
     if limits.is_above(&mode) {
         return Err(TxError::AboveCeiling {
             target,

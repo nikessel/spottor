@@ -481,7 +481,7 @@ fn repo() -> tempfile::TempDir {
             "--title",
             "Demo",
             "--default-mode",
-            "options:human_first",
+            "autonomous",
             "--ceiling",
             "autonomous",
         ],

@@ -5,7 +5,7 @@
 The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on.
 
 - **Risk:** low
-- **Autonomy:** default options:human_first, ceiling autonomous
+- **Autonomy:** default autonomous, ceiling autonomous
 
 ## Conditions
 
@@ -23,14 +23,14 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The grade is read from a spec file at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D012](../areas/MODEL.md#model-d012) At which confidence a likelihood may be given; [MODEL-D013](../areas/MODEL.md#model-d013) Which items and links carry a grade; [MODEL-D014](../areas/MODEL.md#model-d014) Whether a graded claim may be left ungraded; [MODEL-D030](../areas/MODEL.md#model-d030) Which measures a graded claim carries
 - **Terms:** `confidence`, `grade`, `spottor`
-- **Implemented in:** `src/model/grade.rs::RawAssessment` (autonomous), `src/model/grade.rs::likelihoods_below_high` (autonomous), `src/store/load.rs::<Reader<'_>>::raw_checks` (autonomous)
-- **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read` (autonomous), test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade` (autonomous), test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded` (autonomous), test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error` (autonomous)
+- **Implemented in:** `src/model/grade.rs::RawAssessment` (before:autonomous), `src/model/grade.rs::likelihoods_below_high` (before:autonomous), `src/store/load.rs::<Reader<'_>>::raw_checks` (before:autonomous)
+- **Enforced in:** test: `src/model/grade.rs::tests::a_likelihood_below_high_confidence_does_not_read` (before:autonomous), test: `src/model/grade.rs::tests::raw_scan_finds_a_nested_bad_grade` (before:autonomous), test: `tests/model_checks.rs::a_likelihood_below_high_confidence_is_an_error_and_the_file_is_not_loaded` (before:autonomous), test: `tests/model_checks.rs::a_likelihood_at_high_confidence_is_no_error` (before:autonomous)
 
 **Summary.**
 
@@ -49,14 +49,14 @@ It covers every grade wherever it sits: an assumption, a report, a need's link t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D007](../areas/MODEL.md#model-d007) Which parent links carry a reason
 - **Terms:** `parent`, `spottor`
-- **Implemented in:** `src/model/link.rs::Parents` (autonomous), `src/model/link.rs::parents_without_reason` (autonomous)
-- **Enforced in:** construction: `src/model/link.rs::Parents` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), construction: `src/model/link.rs::LaterParent` (autonomous), test: `tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error` (autonomous), test: `tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error` (autonomous)
+- **Implemented in:** `src/model/link.rs::Parents` (before:autonomous), `src/model/link.rs::parents_without_reason` (before:autonomous)
+- **Enforced in:** construction: `src/model/link.rs::Parents` (before:autonomous), construction: `src/model/text.rs::NonEmptyText` (before:autonomous), construction: `src/model/link.rs::LaterParent` (before:autonomous), test: `tests/model_checks.rs::a_later_parent_without_a_reason_is_an_error` (before:autonomous), test: `tests/model_checks.rs::a_later_parent_with_an_empty_or_blank_reason_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -74,14 +74,14 @@ The reason is part of the later link's type and may not be blank, so a file with
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A cycle is a property of the whole graph, which no type can rule out.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D006](../areas/MODEL.md#model-d006) How many parents a requirement may refine; [MODEL-D010](../areas/MODEL.md#model-d010) What code holds the graph of items and links
 - **Terms:** `parent`, `spottor`
-- **Implemented in:** `src/model/checks.rs::parent_cycles` (autonomous), `src/model/graph.rs::<Graph>::parent_cycles` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item` (autonomous), test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle` (autonomous), test: `src/model/graph.rs::tests::only_parent_links_make_a_cycle` (autonomous)
+- **Implemented in:** `src/model/checks.rs::parent_cycles` (before:autonomous), `src/model/graph.rs::<Graph>::parent_cycles` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_cycle_of_parents_is_an_error_naming_each_item` (before:autonomous), test: `tests/model_checks.rs::a_chain_of_parents_is_no_cycle` (before:autonomous), test: `src/model/graph.rs::tests::only_parent_links_make_a_cycle` (before:autonomous)
 
 **Summary.**
 
@@ -99,14 +99,14 @@ Only links from a requirement to a parent requirement can loop: needs and non-go
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The spec files on disk decide whether an area exists, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D016](../areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec; [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/cli/commands/new.rs::area_exists` (autonomous), `src/model/checks.rs::requirements_in_areas` (autonomous)
-- **Enforced in:** test: `tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one` (autonomous), test: `tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one` (autonomous), test: `tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error` (autonomous)
+- **Implemented in:** `src/cli/commands/new.rs::area_exists` (before:autonomous), `src/model/checks.rs::requirements_in_areas` (before:autonomous)
+- **Enforced in:** test: `tests/cli.rs::a_requirement_before_any_area_is_refused_with_how_to_add_one` (before:autonomous), test: `tests/model_checks.rs::a_requirement_with_no_area_is_an_error_saying_how_to_add_one` (before:autonomous), test: `tests/model_checks.rs::a_requirement_in_an_existing_area_is_no_error` (before:autonomous)
 
 **Summary.**
 
@@ -124,14 +124,14 @@ Every requirement belongs to an area (MODEL-D016), and a spec starts with work f
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The areas and their dependencies are data of a spec, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
 - **Cites:** [MODEL-D018](../areas/MODEL.md#model-d018) Which links between areas are checked
 - **Terms:** `cite`, `spottor`
-- **Implemented in:** `src/model/checks.rs::citations_across_areas` (autonomous), `src/model/checks.rs::area_dependencies` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error` (autonomous), test: `tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error` (autonomous)
+- **Implemented in:** `src/model/checks.rs::citations_across_areas` (before:autonomous), `src/model/checks.rs::area_dependencies` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error` (before:autonomous), test: `tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error` (before:autonomous)
 
 **Summary.**
 
@@ -149,14 +149,14 @@ It covers every pinned link: parents, cited decisions, assumptions and reports. 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D032](../areas/MODEL.md#model-d032) Where the grade of a need is held
 - **Terms:** `grade`, `spottor`
-- **Implemented in:** `src/model/kinds.rs::Need::serves` (autonomous), `src/model/link.rs::group_links_without_grade` (autonomous)
-- **Enforced in:** construction: `src/model/link.rs::GroupLink` (autonomous), test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade` (autonomous), test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error` (autonomous)
+- **Implemented in:** `src/model/kinds.rs::Need::serves` (before:autonomous), `src/model/link.rs::group_links_without_grade` (before:autonomous)
+- **Enforced in:** construction: `src/model/link.rs::GroupLink` (before:autonomous), test: `tests/commands.rs::a_need_links_a_group_only_with_a_grade` (before:autonomous), test: `tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -174,14 +174,14 @@ One need can be certain for the author and weak for open-source users (MODEL-D03
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) How a retired item records why it retired
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/model/spec.rs::<Spec>::next_number` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move` (autonomous), test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids` (autonomous), test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read` (autonomous)
+- **Implemented in:** `src/model/spec.rs::<Spec>::next_number` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::an_id_given_once_is_not_given_again_after_a_move` (before:autonomous), test: `tests/model_checks.rs::the_next_number_counts_retired_moved_and_unreadable_ids` (before:autonomous), test: `tests/commands.rs::no_id_is_given_while_the_retired_file_of_its_kind_does_not_read` (before:autonomous)
 
 **Summary.**
 
@@ -203,13 +203,13 @@ From the agent's proposals on ids colliding across branches (SG-IDEN-02, 2026-11
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Terms:** `id`, `spottor`
-- **Implemented in:** `src/store/load.rs::retired` (autonomous), `src/store/load.rs::retired_keys_twice` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error` (autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (autonomous), test: `tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept` (autonomous)
+- **Implemented in:** `src/store/load.rs::retired` (before:autonomous), `src/store/load.rs::retired_keys_twice` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::an_id_held_twice_is_an_error` (before:autonomous), test: `tests/commands.rs::fmt_keeps_a_retired_item_whose_id_is_also_live` (before:autonomous), test: `tests/commands.rs::an_id_written_twice_in_a_retired_file_is_an_error_and_the_file_is_kept` (before:autonomous)
 
 **Summary.**
 
@@ -227,14 +227,14 @@ Git reports the common case itself, since each live item is a file named by its 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D009](../areas/MODEL.md#model-d009) Which file holds a link
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/checks.rs::broken_links` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error` (autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (autonomous), test: `tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link` (autonomous), test: `tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link` (autonomous)
+- **Implemented in:** `src/model/checks.rs::broken_links` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_link_to_a_missing_item_is_an_error` (before:autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (before:autonomous), test: `tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link` (before:autonomous), test: `tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link` (before:autonomous), test: `tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link` (before:autonomous), test: `tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link` (before:autonomous), test: `tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link` (before:autonomous)
 
 **Summary.**
 
@@ -252,14 +252,14 @@ It covers every link an item holds: parents, cited decisions, assumptions and re
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D019](../areas/MODEL.md#model-d019) How the spec holds a report; [MODEL-D033](../areas/MODEL.md#model-d033) How a finding is kept until it is done with
 - **Terms:** `lifecycle`, `spottor`
-- **Implemented in:** `src/model/lifecycle.rs::Lifecycle` (autonomous)
-- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle` (autonomous)
+- **Implemented in:** `src/model/lifecycle.rs::Lifecycle` (before:autonomous)
+- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle` (before:autonomous)
 
 **Summary.**
 
@@ -277,14 +277,14 @@ The lifecycle is a single field of the shared part of every item's type, so an i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D004](../areas/MODEL.md#model-d004) Which items leave the main files
 - **Terms:** `kind`, `spottor`
-- **Implemented in:** `src/cli/commands/status.rs::set` (autonomous), `src/store/save.rs::render` (autonomous), `src/store/save.rs::RetiredFile` (autonomous), `src/store/layout.rs::retired_path` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause` (autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (autonomous)
+- **Implemented in:** `src/cli/commands/status.rs::set` (before:autonomous), `src/store/save.rs::render` (before:autonomous), `src/store/save.rs::RetiredFile` (before:autonomous), `src/store/layout.rs::retired_path` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::retiring_moves_the_item_to_the_retired_file_with_its_cause` (before:autonomous), test: `tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken` (before:autonomous)
 
 **Summary.**
 
@@ -310,14 +310,14 @@ spottor status MODEL-Q001 retired --cause answered
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
 - **Cites:** [MODEL-D005](../areas/MODEL.md#model-d005) How a retired item records why it retired
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/status.rs::StatusArgs::cause` (autonomous), `src/cli/commands/status.rs::check_cause` (autonomous), `src/model/lifecycle.rs::Lifecycle::Retired` (autonomous), `src/model/lifecycle.rs::RetireCause` (autonomous)
-- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired` (autonomous), construction: `src/model/text.rs::NonEmptyText` (autonomous), test: `tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load` (autonomous)
+- **Implemented in:** `src/cli/commands/status.rs::StatusArgs::cause` (before:autonomous), `src/cli/commands/status.rs::check_cause` (before:autonomous), `src/model/lifecycle.rs::Lifecycle::Retired` (before:autonomous), `src/model/lifecycle.rs::RetireCause` (before:autonomous)
+- **Enforced in:** construction: `src/model/lifecycle.rs::Lifecycle::Retired` (before:autonomous), construction: `src/model/text.rs::NonEmptyText` (before:autonomous), test: `tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load` (before:autonomous)
 
 **Summary.**
 
@@ -335,14 +335,14 @@ Why an item left force is part of the record: for a reader who finds it, and for
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
 - **Cites:** [MODEL-D022](../areas/MODEL.md#model-d022) Which groups of users this spec names; [MODEL-D031](../areas/MODEL.md#model-d031) Where a need names the users it serves
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/checks.rs::needs_serve_groups` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_need_without_a_group_is_a_warning` (autonomous)
+- **Implemented in:** `src/model/checks.rs::needs_serve_groups` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_need_without_a_group_is_a_warning` (before:autonomous)
 
 **Summary.**
 
@@ -360,13 +360,13 @@ It is a warning, not an error, so a need can be written before its groups are se
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-006](../needs.md#need-006) Decisions come before the content that carries them out
 - **Terms:** `cite`, `one-way`, `spottor`
-- **Implemented in:** `src/model/checks.rs::one_way_rest_on_decisions` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision` (autonomous)
+- **Implemented in:** `src/model/checks.rs::one_way_rest_on_decisions` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision` (before:autonomous)
 
 **Summary.**
 
@@ -388,13 +388,13 @@ Written by the agent on 2026-11-25, because NEED-006 had no requirement of its o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-011](../needs.md#need-011) A builder adds nothing unwanted
 - **Terms:** `guard`, `spottor`
-- **Implemented in:** `src/model/kinds.rs::NonGoal::guards` (autonomous), `src/model/checks.rs::non_goals_name_guards` (autonomous)
-- **Enforced in:** test: `tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning` (autonomous)
+- **Implemented in:** `src/model/kinds.rs::NonGoal::guards` (before:autonomous), `src/model/checks.rs::non_goals_name_guards` (before:autonomous)
+- **Enforced in:** test: `tests/commands.rs::a_non_goal_that_names_no_guard_is_a_warning` (before:autonomous)
 
 **Summary.**
 
@@ -416,14 +416,14 @@ Written by the agent on 2026-11-25 for NEED-011, which had no requirement. The s
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context; [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/model/context.rs::Context` (autonomous)
-- **Enforced in:** construction: `src/model/kinds.rs::Core` (autonomous)
+- **Implemented in:** `src/model/context.rs::Context` (before:autonomous)
+- **Enforced in:** construction: `src/model/kinds.rs::Core` (before:autonomous)
 
 **Summary.**
 
@@ -452,14 +452,14 @@ A context holds four levels of text, references pinned at a revision, the review
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `revision`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs::write_context` (autonomous), `src/cli/commands/options.rs::write_options` (autonomous)
-- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::options_are_written_on_command` (autonomous)
+- **Implemented in:** `src/cli/commands/context.rs::write_context` (before:autonomous), `src/cli/commands/options.rs::write_options` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (before:autonomous), test: `tests/context.rs::options_are_written_on_command` (before:autonomous)
 
 **Summary.**
 
@@ -479,14 +479,14 @@ The other way round: when the revision changes, the context is due for another l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer
 - **Terms:** `spottor`
-- **Implemented in:** `src/model/kinds.rs::Decision` (autonomous)
-- **Enforced in:** construction: `src/model/kinds.rs::Decision` (autonomous)
+- **Implemented in:** `src/model/kinds.rs::Decision` (before:autonomous)
+- **Enforced in:** construction: `src/model/kinds.rs::Decision` (before:autonomous)
 
 **Summary.**
 
@@ -513,14 +513,14 @@ A decision holds `question` and `options` (each with summary, gain, cost and sha
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D035](../areas/MODEL.md#model-d035) Which items carry a context
 - **Terms:** `context`, `diagnostic`, `kind`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::missing_context` (autonomous), `src/model/context_checks.rs::missing_parts` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level` (autonomous)
+- **Implemented in:** `src/model/context_checks.rs::missing_context` (before:autonomous), `src/model/context_checks.rs::missing_parts` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::an_item_without_a_summary_lacks_context_at_the_configured_level` (before:autonomous)
 
 **Summary.**
 
@@ -538,14 +538,14 @@ Every live item needs a summary. A decision also needs its question, at least tw
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D025](../areas/MODEL.md#model-d025) How the text of a context is divided; [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for; [MODEL-D038](../areas/MODEL.md#model-d038) What bounds the other kinds take by default
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_length` (autonomous), `src/model/context_config.rs::ContextSection` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning` (autonomous), test: `src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says` (autonomous)
+- **Implemented in:** `src/model/context_checks.rs::context_length` (before:autonomous), `src/model/context_config.rs::ContextSection` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_level_longer_than_its_maximum_or_shorter_than_its_minimum_is_a_warning` (before:autonomous), test: `src/model/context_config.rs::tests::other_kinds_take_half_unless_their_own_entry_says` (before:autonomous)
 
 **Summary.**
 
@@ -563,14 +563,14 @@ Each level is counted on its own. The bound comes from the kind's own `[context.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D037](../areas/MODEL.md#model-d037) What the bounds on the length of a context are set for
 - **Terms:** `code`, `spottor`
-- **Implemented in:** `src/model/context.rs::word_count` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::code_blocks_do_not_count_toward_a_level` (autonomous), test: `src/model/context.rs::tests::code_blocks_and_bare_symbols_are_not_words` (autonomous)
+- **Implemented in:** `src/model/context.rs::word_count` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::code_blocks_do_not_count_toward_a_level` (before:autonomous), test: `src/model/context.rs::tests::code_blocks_and_bare_symbols_are_not_words` (before:autonomous)
 
 **Summary.**
 
@@ -592,14 +592,14 @@ A fence that is never closed leaves the rest of the level uncounted.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) How a context points into a report
 - **Terms:** `reference`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_refs` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_reference_to_no_item_is_an_error` (autonomous)
+- **Implemented in:** `src/model/context_checks.rs::context_refs` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_reference_to_no_item_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -617,14 +617,14 @@ A retired item still exists, so a reference to it passes. For an id that was ren
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
 - **Cites:** [MODEL-D028](../areas/MODEL.md#model-d028) How a context points into a report
 - **Terms:** `quote`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::context_refs` (autonomous), `src/model/context_checks.rs::report_text` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_quote_the_report_no_longer_holds_is_an_error` (autonomous)
+- **Implemented in:** `src/model/context_checks.rs::context_refs` (before:autonomous), `src/model/context_checks.rs::report_text` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_quote_the_report_no_longer_holds_is_an_error` (before:autonomous)
 
 **Summary.**
 
@@ -642,14 +642,14 @@ The quote must appear in the report's markdown once runs of whitespace are squee
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D036](../areas/MODEL.md#model-d036) Where the context of an item is kept
 - **Terms:** `context`, `spottor`
-- **Implemented in:** `src/cli/commands/context.rs` (autonomous)
-- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (autonomous), test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (autonomous)
+- **Implemented in:** `src/cli/commands/context.rs` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act` (before:autonomous), test: `tests/context.rs::marking_a_context_reviewed_records_what_it_explains_now` (before:autonomous)
 
 **Summary.**
 
@@ -667,14 +667,14 @@ Writing context through spottor pins each reference, records the write as its ow
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer
 - **Terms:** `spottor`
-- **Implemented in:** `src/cli/commands/options.rs` (autonomous)
-- **Enforced in:** test: `tests/context.rs::options_are_written_on_command` (autonomous)
+- **Implemented in:** `src/cli/commands/options.rs` (before:autonomous)
+- **Enforced in:** test: `tests/context.rs::options_are_written_on_command` (before:autonomous)
 
 **Summary.**
 
@@ -692,14 +692,14 @@ Only decisions and questions hold options; `spottor options` refuses any other k
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
 - **Cites:** [MODEL-D024](../areas/MODEL.md#model-d024) How a decision holds its options against its answer
 - **Terms:** `diagnostic`, `spottor`
-- **Implemented in:** `src/model/context_checks.rs::missing_parts` (autonomous)
-- **Enforced in:** test: `tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context` (autonomous), test: `tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context` (autonomous)
+- **Implemented in:** `src/model/context_checks.rs::missing_parts` (before:autonomous)
+- **Enforced in:** test: `tests/model_checks.rs::a_decision_option_neither_chosen_nor_rejected_lacks_context` (before:autonomous), test: `tests/model_checks.rs::a_decision_without_a_reason_to_reject_an_option_lacks_context` (before:autonomous)
 
 **Summary.**
 
@@ -721,14 +721,14 @@ Written on 2026-11-26 with the context design; MODEL-R014 was retired the same d
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
 - **Cites:** [MODEL-D010](../areas/MODEL.md#model-d010) What code holds the graph of items and links
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/model/graph.rs` (autonomous), `src/view/show.rs::show` (autonomous), `src/view/pages.rs::render_all` (autonomous)
-- **Enforced in:** test: `src/model/graph.rs::tests::the_links_to_an_item_read_in_the_order_they_were_added` (autonomous), test: `tests/view.rs::show_prints_an_item_with_its_links_both_ways_and_its_writes` (autonomous)
+- **Implemented in:** `src/model/graph.rs` (before:autonomous), `src/view/show.rs::show` (before:autonomous), `src/view/pages.rs::render_all` (before:autonomous)
+- **Enforced in:** test: `src/model/graph.rs::tests::the_links_to_an_item_read_in_the_order_they_were_added` (before:autonomous), test: `tests/view.rs::show_prints_an_item_with_its_links_both_ways_and_its_writes` (before:autonomous)
 
 **Summary.**
 
@@ -748,7 +748,7 @@ The graph is petgraph's, built from the items whenever a spec is read: items are
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `kind`
@@ -852,7 +852,7 @@ Before settling, nikessel asked how the kinds relate to one another and how a sp
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `kind`
@@ -937,7 +937,7 @@ Session 2, batch 1, question 5 (2026-11-24) asked whether items are one generic 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `kind`, `lifecycle`
@@ -1029,7 +1029,7 @@ Session 2, batch 1, question 2 (2026-11-24) asked whether every kind shares a li
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 
@@ -1121,7 +1121,7 @@ nikessel asked on 2026-11-23 that retired items leave the main files for hidden 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 
@@ -1201,7 +1201,7 @@ F10 (2026-11-23) asked that every retirement record a reason, with retired items
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [EV-004](../needs.md#ev-004) Research: one parent or several
 - **Terms:** `parent`
@@ -1288,7 +1288,7 @@ Session 2, batch 1, question 4 (2026-11-24) asked what a parent is and what leve
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-004](../needs.md#ev-004) Research: one parent or several
 - **Terms:** `parent`
@@ -1384,7 +1384,7 @@ After batch 1 allowed several parents, session 2, batch 2, question 1 (2026-11-2
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `parent`
@@ -1447,7 +1447,7 @@ Session 2, batch 1, question 4 (2026-11-24) asked what a parent is and what leve
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `cite`, `revision`
@@ -1531,7 +1531,7 @@ Session 2, batch 2, question 3 (2026-11-24) asked which item holds a link, with 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `petgraph`
@@ -1597,7 +1597,7 @@ Built in full on 2026-11-27, after nikessel's answer of that day to batch 1 (bui
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `confidence`
@@ -1700,7 +1700,7 @@ Batch 5 of session 2 gave the open-source group "low confidence and low likeliho
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`, `spec`, `statement`
@@ -1792,7 +1792,7 @@ Session 2, batch 6, question 3 (2026-11-25) asked where grades sit, with three o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `confidence`, `kind`
@@ -1861,7 +1861,7 @@ Session 2, batch 7 (2026-11-25) set out the agent's design of grades in the type
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `spec`
@@ -1941,7 +1941,7 @@ Session 2, batch 3, question 2 (2026-11-24) asked what an area holds and where a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `spec`
@@ -2019,7 +2019,7 @@ Session 2, batch 4, question 6 (2026-11-25), after batch 3 had settled that requ
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `cite`
@@ -2085,7 +2085,7 @@ Session 2, batch 3, question 2 (2026-11-24) proposed, as part of one option, tha
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `id`, `review`, `status`
@@ -2158,7 +2158,7 @@ Session 2, batch 3, question 3 (2026-11-24) asked how evidence is held, with thr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [MODEL-A001](../areas/MODEL.md#model-a001) Only the author uses spottor
 - **Terms:** `review`, `spottor`
@@ -2225,7 +2225,7 @@ Session 2, batch 10 (2026-11-25) set up the two areas before their first item: a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-001](../needs.md#ev-001) Briefing 1: needs, users, non-goals, systems; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `spec`, `tool`
@@ -2298,7 +2298,7 @@ F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 
 **Summary.**
@@ -2368,7 +2368,7 @@ The first batch on decision context, question 5 (2026-11-26), asked whether the 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`
 
@@ -2449,7 +2449,7 @@ The first batch on decision context, question 2 (2026-11-26), asked what the con
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `code`, `context`
 
@@ -2522,7 +2522,7 @@ The first draft of the context design (commit f6c6373, 2026-11-26) gave each opt
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `pin`, `reference`
 
@@ -2600,7 +2600,7 @@ The first draft of the context design (commit f6c6373, 2026-11-26) held referenc
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`
@@ -2672,7 +2672,7 @@ It was first ruled together with which measures a claim carries, as MODEL-D011, 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `confidence`, `grade`, `measure`
@@ -2740,7 +2740,7 @@ It was first ruled together with what scale a grade uses, as MODEL-D011, and spl
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `kind`
@@ -2809,7 +2809,7 @@ It was first ruled together with where a need's grade sits, as MODEL-D015, and s
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`
@@ -2865,7 +2865,7 @@ It was first ruled together with where a need names its users, as MODEL-D015, an
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `git`
@@ -2931,7 +2931,7 @@ It was first ruled together with whether a finding has an id, as MODEL-D020, and
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `id`
@@ -2987,7 +2987,7 @@ It was first ruled together with how a finding is kept, as MODEL-D020, and split
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`
 
@@ -3047,7 +3047,7 @@ It was first ruled together with where the context is kept, as MODEL-D023, and s
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`, `reference`, `review`
 
@@ -3106,7 +3106,7 @@ It was first ruled together with which items carry a context, as MODEL-D023, and
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `kind`
 
@@ -3178,7 +3178,7 @@ It was first ruled together with the default bounds of the other kinds, as MODEL
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `kind`
 
@@ -3243,7 +3243,7 @@ It was first ruled together with what the bounds attach to, as MODEL-D026, and s
 
 - **Status:** proposed since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3311,7 +3311,7 @@ Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3380,7 +3380,7 @@ In session 2, batch 1, question 1 (2026-11-24), one option said areas group item
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3453,7 +3453,7 @@ The invalid-states review after the build (findings 12 and 13, 2026-11-25) found
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -3535,7 +3535,7 @@ Added in code on 2026-11-25 (commit e9948ed), from the types review, with tests 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
 - **Grade:** high/very_likely, review 2026-12-25
 - **Signpost:** A user who depends on spottor for a spec where a bug costs users or data.
 - **Verdict:** open
