@@ -41,7 +41,6 @@
 | [REVIEW-D013](areas/REVIEW.md#review-d013) Where review points come from | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D014](areas/REVIEW.md#review-d014) What a deferral can apply to | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [REVIEW-D016](areas/REVIEW.md#review-d016) What check reports about an act while it is deferred | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [STORE-D009](areas/STORE.md#store-d009) How the configuration is found and combined | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [VIEW-D003](areas/VIEW.md#view-d003) Whether the rendered views are kept in git | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -80,6 +79,7 @@
 | [MODEL-D022](areas/MODEL.md#model-d022) Which groups of users this spec names | nikessel | very_high/very_likely, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with very-high confidence that nikessel agrees (F47). |
 | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode | nikessel | very_high/virtually_certain, review 2027-11-29 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode | nikessel | very_high/virtually_certain, review 2027-11-29 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
+| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | nikessel | very_high/virtually_certain, review 2027-12-01 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 
 ### Coming back, earliest first
 
@@ -189,7 +189,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q008](areas/REVIEW.md#review-q008) What a due item in another area blocks |
 | 2027-01-25 | decide deferred: Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder. | [REVIEW-Q009](areas/REVIEW.md#review-q009) How spottor knows which areas are in focus |
 | 2027-01-25 | build deferred: The spec keeps no date for three kinds of event, and no ruling yet says it should. | [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand |
@@ -202,6 +201,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-02-18 | taken on behalf of nikessel: comes back | [ANCHOR-D011](areas/ANCHOR.md#anchor-d011) Where the reason of a weaker enforcer is written |
 | 2027-11-29 | taken on behalf of nikessel: comes back | [AUTO-D017](areas/AUTO.md#auto-d017) What carries a mode |
 | 2027-11-29 | taken on behalf of nikessel: comes back | [AUTO-D018](areas/AUTO.md#auto-d018) Who is recorded beside a mode |
+| 2027-12-01 | taken on behalf of nikessel: comes back | [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec |
 
 ### Open questions
 
@@ -221,8 +221,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [LANG-Q001](areas/LANG.md#lang-q001) Which kinds of item record the terms they use
 - [LANG-Q002](areas/LANG.md#lang-q002) Which texts of a spec the language check reads
 - [LANG-Q003](areas/LANG.md#lang-q003) How a term of another area made of several words is caught
-- [MODEL-Q001](areas/MODEL.md#model-q001) Requirements of the whole spec
-- [MODEL-Q002](areas/MODEL.md#model-q002) Whether an area has a lifecycle
 - [MODEL-Q003](areas/MODEL.md#model-q003) How spottor guards values that no requirement names
 - [MODEL-Q004](areas/MODEL.md#model-q004) Where the link between a decision and the question it answers is held
 - [PARSE-Q001](areas/PARSE.md#parse-q001) What a test enforcer is in a language read by a custom parser
@@ -252,8 +250,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
 | requirement | 0 | 191 | 0 | 4 | 195 |
-| decision | 0 | 159 | 0 | 25 | 184 |
-| question | 36 | 0 | 0 | 3 | 39 |
+| decision | 0 | 161 | 0 | 25 | 186 |
+| question | 34 | 0 | 0 | 5 | 39 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
 | term | | | | | 83 |
@@ -265,7 +263,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 21)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 10, decisions: 8)
 - [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
-- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 33)
+- [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 35)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 10)
 - [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 27)
 - [STORE](areas/STORE.md) Storage: How a spec is held in files, read, written, locked and configured. (requirements: 18, decisions: 11)

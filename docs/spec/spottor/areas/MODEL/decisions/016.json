@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Which kinds of item live in an **area**, and which belong to the whole spec. The split decides where an author files each item, which words its text is read against, and which links between the parts of a spec can be checked.",
-    "overview": "An **area** is one part of a spec, such as MODEL or STORE. It has its own requirements, its own words where it needs them (F38), and a list of the areas it may depend on. An item in an area carries the area's code in its id (`MODEL-R001`); a spec-wide one does not (`NEED-001`).\n\nSome items are about one part: a requirement on how files are stored. Some are about the whole: a need, which a user states without caring which part meets it, or the choice of which areas to make. Others can go either way: an assumption under a need, a question that spans two parts.\n\nIt touches the ids, the check on links between areas (MODEL-D018), how a spec gets its first area (MODEL-D017), the words an area reads (F38), and the open question whether a requirement can belong to the whole spec (MODEL-Q001).",
+    "overview": "An **area** is one part of a spec, such as MODEL or STORE. It has its own requirements, its own words where it needs them (F38), and a list of the areas it may depend on. An item in an area carries the area's code in its id (`MODEL-R001`); a spec-wide one does not (`NEED-001`).\n\nSome items are about one part: a requirement on how files are stored. Some are about the whole: a need, which a user states without caring which part meets it, or the choice of which areas to make. Others can go either way: an assumption under a need, a question that spans two parts.\n\nIt touches the ids, the check on links between areas (MODEL-D018), how a spec gets its first area (MODEL-D017), the words an area reads (F38), and whether a requirement can belong to the whole spec, which MODEL-D039 answered no.",
     "detail": "**Scenarios.**\n- The decision on which areas to make. No area exists before it, so it cannot sit in one.\n- An assumption under a need, \"agents run commands in parallel\". F34 notes it need not sit in an area; an assumption under a requirement probably sits in the requirement's area.\n- A spike that answers a question on storage. It goes where the question goes.\n\n**Hard cases.**\n- An item that starts vague and becomes specific has to move, and a move changes its id.\n- If the author decides, two authors file the same kind of item in different places.\n\n**Comparable tools.**\n- toulmin 0.6.0 put requirements, decisions, assumptions, questions and spikes each in one area, and needs, non-goals and dimensions in the spec as a whole (EV-003).\n- Doorstop groups items into documents that form a tree; every item sits in exactly one document.",
     "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds and where an assumption lives, with four options: as 0.6.0; areas hold requirements only; area or spec-wide by the author's call, with some kinds fixed; or no areas, with the subject of each item (session 1) grouping them. It came with F34, which said the assumption under a need need not sit in an area. The item also carries a second option, every item in an area, written when the ruling became an item.",
     "refs": [
@@ -20,8 +20,8 @@
         "revision": "c60598f05dde"
       },
       {
-        "item": "MODEL-Q001",
-        "revision": "a08595a19474"
+        "item": "MODEL-D039",
+        "revision": "c384568bc312"
       },
       {
         "item": "EV-003",
@@ -37,6 +37,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "nikessel kept the rule that a requirement always belongs to an area on 2026-12-02, in batch 3 of the queue, by answering MODEL-Q001 (MODEL-D039)."
       }
     ]
   },
@@ -101,6 +105,30 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

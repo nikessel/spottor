@@ -99,7 +99,7 @@ Only links from a requirement to a parent requirement can loop: needs and non-go
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The spec files on disk decide whether an area exists, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -116,7 +116,7 @@ Every requirement belongs to an area (MODEL-D016), and a spec starts with work f
 
 `spottor new requirement` refuses an area that does not exist, whether or not other areas do, and the message gives the command that makes one: `spottor new area CODE --name NAME --purpose TEXT --risk low`. A requirement whose area is missing after a hand edit is reported by `check` with the same help.
 
-- **Refers to:** [MODEL-D016](../areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec; [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-Q001](../areas/MODEL.md#model-q001) Requirements of the whole spec
+- **Refers to:** [MODEL-D016](../areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec; [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-D039](../areas/MODEL.md#model-d039) Requirements of the whole spec
 
 ### <a id="model-r005"></a>MODEL-R005 Citations follow the area dependencies
 
@@ -252,7 +252,7 @@ It covers every link an item holds: parents, cited decisions, assumptions and re
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -267,9 +267,9 @@ Every kind shares one lifecycle (MODEL-D003): proposed, active, later, or retire
 
 **Overview.**
 
-The lifecycle is a single field of the shared part of every item's type, so an item cannot be in two states or in none. It holds for the ten kinds stored as items. An area and a finding have no state: an area is a directory with its setup, and findings are lines in a file. MODEL-D001 counts both among the twelve kinds; the code does not give them a state.
+The lifecycle is a single field of the shared part of every item's type, so an item cannot be in two states or in none. It holds for the ten kinds stored as items. An area is not an item but a directory with its setup that groups items (MODEL-D040), so it has no state. A finding has none either: findings are lines in a file, though MODEL-D001 counts them among the kinds.
 
-- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds
+- **Refers to:** [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-D040](../areas/MODEL.md#model-d040) Whether an area has a lifecycle
 
 ### <a id="model-r011"></a>MODEL-R011 Retired items leave the main files
 
@@ -744,11 +744,11 @@ The graph is petgraph's, built from the items whenever a spec is read: items are
 
 ### <a id="model-d001"></a>MODEL-D001 Which kinds of item a spec holds
 
-> The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area.
+> The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding and dimension; an area is not one.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `kind`
@@ -789,7 +789,9 @@ Session 2, batch 1, question 1 (2026-11-24) asked which kinds of item exist, wit
 
 Before settling, nikessel asked how the kinds relate to one another and how a spike differs from a measurement, and the question ran over three rounds the same day. Later questions of session 2 weighed reports (batch 3, question 3), user groups (batch 4, question 3) and loose findings (batch 5, question 5) as kinds, and batch 3, question 2 asked what an area holds. Dimensions were left to session 7.
 
-- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle
+MODEL-D040 (2026-12-02) answered MODEL-Q002: an area groups items and is not one. The ruling was reworded from twelve kinds to eleven the same day.
+
+- **Refers to:** [EV-003](../needs.md#ev-003) Briefing 2: the item model; [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle; [MODEL-D040](../areas/MODEL.md#model-d040) Whether an area has a lifecycle
 - **Quotes** [EV-003](../needs.md#ev-003) Briefing 2: the item model: "`src/item.rs` alone has 13 ten-armed matches."
 
 **Question.** Which kinds of item does a spec hold?
@@ -852,7 +854,7 @@ Before settling, nikessel asked how the kinds relate to one another and how a sp
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `code`, `kind`
@@ -1860,8 +1862,8 @@ Session 2, batch 7 (2026-11-25) set out the agent's design of grades in the type
 > Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `spec`
@@ -1876,7 +1878,7 @@ An **area** is one part of a spec, such as MODEL or STORE. It has its own requir
 
 Some items are about one part: a requirement on how files are stored. Some are about the whole: a need, which a user states without caring which part meets it, or the choice of which areas to make. Others can go either way: an assumption under a need, a question that spans two parts.
 
-It touches the ids, the check on links between areas (MODEL-D018), how a spec gets its first area (MODEL-D017), the words an area reads (F38), and the open question whether a requirement can belong to the whole spec (MODEL-Q001).
+It touches the ids, the check on links between areas (MODEL-D018), how a spec gets its first area (MODEL-D017), the words an area reads (F38), and whether a requirement can belong to the whole spec, which MODEL-D039 answered no.
 
 **Detail.**
 
@@ -1897,7 +1899,7 @@ It touches the ids, the check on links between areas (MODEL-D018), how a spec ge
 
 Session 2, batch 3, question 2 (2026-11-24) asked what an area holds and where an assumption lives, with four options: as 0.6.0; areas hold requirements only; area or spec-wide by the author's call, with some kinds fixed; or no areas, with the subject of each item (session 1) grouping them. It came with F34, which said the assumption under a need need not sit in an area. The item also carries a second option, every item in an area, written when the ruling became an item.
 
-- **Refers to:** [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-D018](../areas/MODEL.md#model-d018) Which links between areas are checked; [MODEL-Q001](../areas/MODEL.md#model-q001) Requirements of the whole spec; [EV-003](../needs.md#ev-003) Briefing 2: the item model
+- **Refers to:** [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-D018](../areas/MODEL.md#model-d018) Which links between areas are checked; [MODEL-D039](../areas/MODEL.md#model-d039) Requirements of the whole spec; [EV-003](../needs.md#ev-003) Briefing 2: the item model
 
 **Question.** Which kinds of item belong to an area, and which belong to the whole spec?
 
@@ -2085,7 +2087,7 @@ Session 2, batch 3, question 2 (2026-11-24) proposed, as part of one option, tha
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `id`, `review`, `status`
@@ -2740,7 +2742,7 @@ It was first ruled together with what scale a grade uses, as MODEL-D011, and spl
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `kind`
@@ -3235,15 +3237,15 @@ It was first ruled together with what the bounds attach to, as MODEL-D026, and s
 - **Rejected:** `per-kind`. Because: Eight sets of numbers would be set before any content showed what fits.
 - **Rejected:** `requirements-half`. Because: The limit would no longer signal the other kinds when they do too much.
 
-## Questions
+### <a id="model-d039"></a>MODEL-D039 Requirements of the whole spec
 
-### <a id="model-q001"></a>MODEL-Q001 Requirements of the whole spec
+> Every requirement belongs to an area, a requirement about the whole product included.
 
-> Can a requirement belong to the whole spec, outside every area?
-
-- **Status:** proposed since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Answers:** [MODEL-Q001](../areas/MODEL.md#model-q001) Requirements of the whole spec (retired)
 
 **Summary.**
 
@@ -3253,11 +3255,7 @@ Every requirement belongs to an area, and its id carries the area's code. Some r
 
 An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.
 
-spottor gives every requirement an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. Decisions and questions are also always in an area in the code, though MODEL-D016 lets them be either.
-
-**Suggested:** area-only. Each of the 171 requirements in this spec sits in an area, and a second id form for requirements is hard to take back once items cite it.
-
-**Why you:** you raised it and are unsure of your own rule (MODEL-D016); the answer changes the id grammar or confirms a ruling you made.
+Every requirement has an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. MODEL-D016 lets decisions and questions be either.
 
 **Detail.**
 
@@ -3271,9 +3269,13 @@ spottor gives every requirement an id of the form `AREA-R001`, and `new requirem
 
 **Record.**
 
-Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area. At the check-in after batch 8 (2026-11-25), nikessel added to the answer on the first requirement that they are not highly confident spec-wide requirements should be ruled out: the rule stands for now and may be revised. nikessel raised this question then.
+Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area (MODEL-D016). At the check-in after batch 8 (2026-11-25), nikessel added that they were not highly confident spec-wide requirements should be ruled out, and raised MODEL-Q001.
 
-- **Refers to:** [MODEL-D016](../areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec; [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-R004](../areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](../areas/MODEL.md#model-r005) Citations follow the area dependencies; [VIEW-R009](../areas/VIEW.md#view-r009) One second on a repository of ten thousand files
+nikessel answered it in batch 3 of the queue (2026-12-02), after reading the agent's case for `area-only`: some requirements will repeat across areas, and in practice few. The answer keeps the rule of MODEL-D016.
+
+- **Refers to:** [MODEL-Q001](../areas/MODEL.md#model-q001) Requirements of the whole spec (retired); [MODEL-D016](../areas/MODEL.md#model-d016) Which kinds of item sit in an area, and which in the whole spec; [MODEL-D017](../areas/MODEL.md#model-d017) How a spec gets its first area; [MODEL-R004](../areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](../areas/MODEL.md#model-r005) Citations follow the area dependencies; [VIEW-R009](../areas/VIEW.md#view-r009) One second on a repository of ten thousand files
+
+**Question.** Can a requirement belong to the whole spec, outside every area?
 
 - **Option** `area-only`: Every requirement belongs to an area. A requirement about the whole tool goes to the area that does most of the work, or to an area made for such goals.
   - **Gains:** One id form and one set of rules for words, ceilings and citations; nothing to change.
@@ -3303,29 +3305,30 @@ Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's
     ```
 
 
-- **Answer:** open
+- **Chosen:** `area-only`. Because: One id form and one set of rules hold for every requirement, and the few requirements that repeat across areas cost little.
+- **Rejected:** `shared-area`. Because: It adds a setting and a rule to the citation check that few requirements would use.
+- **Rejected:** `spec-wide`. Because: A second id form is hard to take back once items cite it.
 
-### <a id="model-q002"></a>MODEL-Q002 Whether an area has a lifecycle
+### <a id="model-d040"></a>MODEL-D040 Whether an area has a lifecycle
 
-> Is an area an item that goes through the lifecycle, or a group whose items do?
+> An area groups items and is not an item, so it has no state in the lifecycle.
 
-- **Status:** proposed since 2026-11-26
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 created at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `lifecycle`
+- **Answers:** [MODEL-Q002](../areas/MODEL.md#model-q002) Whether an area has a lifecycle (retired)
 
 **Summary.**
 
-MODEL-D001 counts the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.
+MODEL-D001 counted the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.
 
 **Overview.**
 
 An **area** splits a spec into parts (MODEL, LANG, VIEW, ...). Its file `areas/CODE/area.json` holds its name, purpose, the areas it may depend on, risk, autonomy setup, dimension checklist, deferrals and write records. The **lifecycle** is the set of states every item goes through: proposed, active, later, and retired with a cause (MODEL-D003).
 
-spottor's `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. "Not yet" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.
-
-**Suggested:** container. It matches what spottor and 0.6.0 do, and keeps an area what F38 asked for: a way to split the spec and own its words.
-
-**Why you:** both ways change something you ruled: the container rewords MODEL-D001, whose lock-in is costly; a lifecycle changes the format.
+The `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. "Not yet" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.
 
 **Detail.**
 
@@ -3340,9 +3343,13 @@ spottor's `Area` type has no lifecycle field, and the ten item kinds in the code
 
 **Record.**
 
-In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counts the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03 (`docs/drafts/review/05-format.md`). Checked against the code on 2026-11-26: it still holds. Findings, also among the twelve kinds, have no state either.
+In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counted the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03, later MODEL-Q002.
 
-- **Refers to:** [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-R010](../areas/MODEL.md#model-r010) One lifecycle; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle
+nikessel answered it in batch 3 of the queue (2026-12-02), after reading the agent's case for `container`. MODEL-D001's ruling was reworded to eleven kinds the same day.
+
+- **Refers to:** [MODEL-Q002](../areas/MODEL.md#model-q002) Whether an area has a lifecycle (retired); [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [MODEL-R010](../areas/MODEL.md#model-r010) One lifecycle; [MODEL-D003](../areas/MODEL.md#model-d003) Whether every kind shares a lifecycle
+
+**Question.** Is an area an item that goes through the lifecycle, or a group whose items do?
 
 - **Option** `container`: An area is a container, not an item: MODEL-D001 is reworded to the kinds of item plus areas that group them, and MODEL-R010 then covers every item.
   - **Gains:** No format or code change, and an area stays a way to split the spec and hold its words, not a claim to review.
@@ -3372,7 +3379,11 @@ In session 2, batch 1, question 1 (2026-11-24), one option said areas group item
     ```
 
 
-- **Answer:** open
+- **Chosen:** `container`. Because: An area stays a way to split the spec and own its words, with no format change.
+- **Rejected:** `derived`. Because: A state read from the items says nothing of a new area, or of one with no items left.
+- **Rejected:** `lifecycle`. Because: It changes every area file and adds rules that tie an area's state to its items.
+
+## Questions
 
 ### <a id="model-q003"></a>MODEL-Q003 How spottor guards values that no requirement names
 
@@ -3563,3 +3574,5 @@ Session 2, batch 10, question 2 (2026-11-25): nikessel set the risk of the first
 - <a id="model-d020"></a>MODEL-D020 How a finding is kept, and whether it has an id: retired 2026-11-27 (split into MODEL-D033 and MODEL-D034)
 - <a id="model-d023"></a>MODEL-D023 Which items carry an account of why, and where it is kept: retired 2026-11-27 (split into MODEL-D035 and MODEL-D036)
 - <a id="model-d026"></a>MODEL-D026 How the length of a context is bounded: retired 2026-11-27 (split into MODEL-D037 and MODEL-D038)
+- <a id="model-q001"></a>MODEL-Q001 Requirements of the whole spec: retired 2026-12-02 (answered)
+- <a id="model-q002"></a>MODEL-Q002 Whether an area has a lifecycle: retired 2026-12-02 (answered)

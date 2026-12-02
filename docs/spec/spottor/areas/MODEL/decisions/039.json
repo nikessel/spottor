@@ -1,16 +1,20 @@
 {
   "title": "Requirements of the whole spec",
   "status": {
-    "proposed": {
-      "since": "2026-11-25"
+    "active": {
+      "since": "2026-12-02"
     }
   },
   "context": {
     "summary": "Every requirement belongs to an area, and its id carries the area's code. Some requirements concern the whole tool rather than one part, such as how fast it runs. The question is whether such a requirement may belong to the spec itself, outside every area.",
-    "overview": "An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.\n\nspottor gives every requirement an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. Decisions and questions are also always in an area in the code, though MODEL-D016 lets them be either.\n\n**Suggested:** area-only. Each of the 171 requirements in this spec sits in an area, and a second id form for requirements is hard to take back once items cite it.\n\n**Why you:** you raised it and are unsure of your own rule (MODEL-D016); the answer changes the id grammar or confirms a ruling you made.",
+    "overview": "An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.\n\nEvery requirement has an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. MODEL-D016 lets decisions and questions be either.",
     "detail": "**Scenario.** VIEW-R009 says a warm check of a repository of ten thousand files finishes within one second. It refines NEED-026, about speed on a very large repository. Speed is a property of the whole tool: loading (STORE), anchors (ANCHOR), the language checks (LANG). It sits in VIEW. Under `area-only` it stays there, or moves to an area made for cross-cutting goals; under `spec-wide` it becomes `REQ-001`; under `shared-area` it moves to an area every other area may depend on.\n\n**Hard cases.**\n- *Words.* A spec-wide requirement can use only the spec's own terms, not an area's.\n- *Ceiling and risk.* An area sets them; a spec-wide requirement takes the spec's.\n- *Citations.* A spec-wide item may be cited from anywhere; a requirement that many areas rest on then bypasses the dependency lists.\n- *Code.* Anchors and the `built` event are per area; a spec-wide requirement needs a rule for when it counts as built.",
-    "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area. At the check-in after batch 8 (2026-11-25), nikessel added to the answer on the first requirement that they are not highly confident spec-wide requirements should be ruled out: the rule stands for now and may be revised. nikessel raised this question then.",
+    "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area (MODEL-D016). At the check-in after batch 8 (2026-11-25), nikessel added that they were not highly confident spec-wide requirements should be ruled out, and raised MODEL-Q001.\n\nnikessel answered it in batch 3 of the queue (2026-12-02), after reading the agent's case for `area-only`: some requirements will repeat across areas, and in practice few. The answer keeps the rule of MODEL-D016.",
     "refs": [
+      {
+        "item": "MODEL-Q001",
+        "revision": "9b641b0afcaa"
+      },
       {
         "item": "MODEL-D016",
         "revision": "9c56b0141f93"
@@ -33,24 +37,14 @@
       }
     ],
     "as_of": {
-      "revision": "a08595a19474"
+      "revision": "c384568bc312"
     }
   },
   "writes": [
     {
-      "date": "2026-11-25",
+      "date": "2026-12-02",
       "act": "created",
-      "mode": "before:options:human_first",
-      "author": {
-        "person": {
-          "name": "nikessel"
-        }
-      }
-    },
-    {
-      "date": "2026-11-26",
-      "act": "amended",
-      "mode": "before:autonomous+delegated",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
@@ -60,9 +54,9 @@
       }
     },
     {
-      "date": "2026-11-26",
-      "act": "context",
-      "mode": "before:autonomous+delegated",
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
@@ -72,9 +66,9 @@
       }
     },
     {
-      "date": "2026-11-26",
+      "date": "2026-12-02",
       "act": "context",
-      "mode": "before:autonomous+delegated",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
@@ -122,5 +116,16 @@
         }
       ]
     }
-  }
+  },
+  "ruling": "Every requirement belongs to an area, a requirement about the whole product included.",
+  "chosen": {
+    "key": "area-only",
+    "because": "One id form and one set of rules hold for every requirement, and the few requirements that repeat across areas cost little."
+  },
+  "rejected": {
+    "shared-area": "It adds a setting and a rule to the citation check that few requirements would use.",
+    "spec-wide": "A second id form is hard to take back once items cite it."
+  },
+  "lock_in": "cheap",
+  "answers": "MODEL-Q001"
 }

@@ -663,9 +663,11 @@ The decision was written from F35 into the draft spec of 2026-11-25 (EV-006).
 
 ### <a id="store-d005"></a>STORE-D005 Where each item's file sits in a spec
 
+> A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
+
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 reviewed at options:agent_first:picked by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `kind`, `spec`
@@ -740,16 +742,10 @@ On 2026-11-26 the blind brief RV-STORE-D005 (`docs/drafts/review/02-other-decisi
     ```
 
 
-<details><summary>The choice, which no human has seen yet</summary>
-
-> A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items.
-
 - **Chosen:** `by-kind`. Because: A reader gets to an item from its id alone.
 - **Rejected:** `by-area`. Because: Kinds would then share one directory, and the option came up only after the layout was set.
 - **Rejected:** `flat`. Because: A large spec would then be hard to browse.
-- **Taken on behalf of:** nikessel (medium, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
-
-</details>
+- **Taken on behalf of:** nikessel (very_high/virtually_certain, review 2027-12-01): The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47).
 
 ### <a id="store-d006"></a>STORE-D006 Where spottor keeps its lock and caches
 

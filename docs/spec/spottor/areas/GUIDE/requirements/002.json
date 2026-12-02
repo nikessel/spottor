@@ -16,7 +16,7 @@
       },
       {
         "item": "MODEL-D001",
-        "revision": "e01ac96036bd"
+        "revision": "dc168ec5ba2f"
       },
       {
         "item": "GUIDE-R004",
@@ -43,6 +43,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "MODEL-D001 no longer counts the area as a kind (MODEL-D040), which the context already said; the requirement holds as written."
       }
     ]
   },
@@ -262,6 +266,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide for each kind of item.",
@@ -314,7 +342,7 @@
         "revision": "fa8f10bcd0ae"
       },
       "MODEL-D001": {
-        "revision": "e01ac96036bd"
+        "revision": "dc168ec5ba2f"
       }
     },
     "terms": {

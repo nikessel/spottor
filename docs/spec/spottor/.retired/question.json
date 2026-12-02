@@ -157,6 +157,272 @@
         "decision": "AUTO-D022"
       }
     },
+    "MODEL-Q001": {
+      "title": "Requirements of the whole spec",
+      "status": {
+        "retired": {
+          "since": "2026-12-02",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "Every requirement belongs to an area, and its id carries the area's code. Some requirements concern the whole tool rather than one part, such as how fast it runs. The question is whether such a requirement may belong to the spec itself, outside every area.",
+        "overview": "An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.\n\nspottor gives every requirement an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. Decisions and questions are also always in an area in the code, though MODEL-D016 lets them be either.\n\n**Suggested:** area-only. Each of the 171 requirements in this spec sits in an area, and a second id form for requirements is hard to take back once items cite it.\n\n**Why you:** you raised it and are unsure of your own rule (MODEL-D016); the answer changes the id grammar or confirms a ruling you made.",
+        "detail": "**Scenario.** VIEW-R009 says a warm check of a repository of ten thousand files finishes within one second. It refines NEED-026, about speed on a very large repository. Speed is a property of the whole tool: loading (STORE), anchors (ANCHOR), the language checks (LANG). It sits in VIEW. Under `area-only` it stays there, or moves to an area made for cross-cutting goals; under `spec-wide` it becomes `REQ-001`; under `shared-area` it moves to an area every other area may depend on.\n\n**Hard cases.**\n- *Words.* A spec-wide requirement can use only the spec's own terms, not an area's.\n- *Ceiling and risk.* An area sets them; a spec-wide requirement takes the spec's.\n- *Citations.* A spec-wide item may be cited from anywhere; a requirement that many areas rest on then bypasses the dependency lists.\n- *Code.* Anchors and the `built` event are per area; a spec-wide requirement needs a rule for when it counts as built.",
+        "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area. At the check-in after batch 8 (2026-11-25), nikessel added to the answer on the first requirement that they are not highly confident spec-wide requirements should be ruled out: the rule stands for now and may be revised. nikessel raised this question then.",
+        "refs": [
+          {
+            "item": "MODEL-D016",
+            "revision": "9c56b0141f93"
+          },
+          {
+            "item": "MODEL-D017",
+            "revision": "12f55c87b715"
+          },
+          {
+            "item": "MODEL-R004",
+            "revision": "c5ab4b414c1c"
+          },
+          {
+            "item": "MODEL-R005",
+            "revision": "7a9d2d018a77"
+          },
+          {
+            "item": "VIEW-R009",
+            "revision": "c05312fa9130"
+          }
+        ],
+        "as_of": {
+          "revision": "a08595a19474"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:options:human_first",
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "linked",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "status",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Can a requirement belong to the whole spec, outside every area?",
+      "options": {
+        "area-only": {
+          "summary": "Every requirement belongs to an area. A requirement about the whole tool goes to the area that does most of the work, or to an area made for such goals.",
+          "gain": "One id form and one set of rules for words, ceilings and citations; nothing to change.",
+          "cost": "A requirement about the whole tool sits in one part, or in an area that exists only to hold it, which has no words or code of its own.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW-R009   (stays in VIEW)"
+            }
+          ]
+        },
+        "shared-area": {
+          "summary": "Every requirement stays in an area, and an area may be marked shared: every other area may depend on it without listing it.",
+          "gain": "Requirements about the whole tool have a home with one id form, and no dependency list grows to name it.",
+          "cost": "A new setting on areas and a rule in the citation check; the shared area still needs a code, words and a ceiling.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "areas/CORE/area.json: {\"name\": \"Core\", \"shared\": true, ...}"
+            }
+          ]
+        },
+        "spec-wide": {
+          "summary": "A requirement may belong to the spec: it has an id with no area code, uses the spec's words and setup, and may be cited from any area.",
+          "gain": "A requirement about the whole tool says so in its id and sits with the needs it refines.",
+          "cost": "A second id form, rules for its words, ceiling and built state, and a path around the area dependency lists.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor new requirement --spec-wide ...   ->   REQ-001"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "MODEL-D039"
+      }
+    },
+    "MODEL-Q002": {
+      "title": "Whether an area has a lifecycle",
+      "status": {
+        "retired": {
+          "since": "2026-12-02",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "MODEL-D001 counts the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.",
+        "overview": "An **area** splits a spec into parts (MODEL, LANG, VIEW, ...). Its file `areas/CODE/area.json` holds its name, purpose, the areas it may depend on, risk, autonomy setup, dimension checklist, deferrals and write records. The **lifecycle** is the set of states every item goes through: proposed, active, later, and retired with a cause (MODEL-D003).\n\nspottor's `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. \"Not yet\" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.\n\n**Suggested:** container. It matches what spottor and 0.6.0 do, and keeps an area what F38 asked for: a way to split the spec and own its words.\n\n**Why you:** both ways change something you ruled: the container rewords MODEL-D001, whose lock-in is costly; a lifecycle changes the format.",
+        "detail": "**Scenario, an area that goes.** Suppose spottor drops its views, so VIEW goes. Each of its items retires with a cause. `areas/VIEW/area.json` stays, with nothing saying the area is done; other areas may still list it in `may_depend_on`; the event `VIEW:built`, which fires once every active requirement of the area is built, never fires, because none is left.\n\n**Scenario, an area that comes.** An agent runs `spottor new area`. An item it made would stay proposed until a human accepts it; an area is in force at once.\n\n**Effort.**\n- *container:* reword MODEL-D001 to eleven kinds plus areas; no code.\n- *lifecycle:* a `status` on `Area`, the converter, `status` extended to areas, and checks that tie an area's state to its items' (an active requirement in a retired area). The `later` state overlaps area deferrals.\n- *derived:* a function over the items, read by views and the `built` event; MODEL-D001 still reworded.",
+        "record": "In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counts the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03 (`docs/drafts/review/05-format.md`). Checked against the code on 2026-11-26: it still holds. Findings, also among the twelve kinds, have no state either.",
+        "refs": [
+          {
+            "item": "MODEL-D001",
+            "revision": "e01ac96036bd"
+          },
+          {
+            "item": "MODEL-R010",
+            "revision": "f89a833c7ba9"
+          },
+          {
+            "item": "MODEL-D003",
+            "revision": "00ca5ba6e873"
+          }
+        ],
+        "as_of": {
+          "revision": "dfdd59e462bf"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "linked",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "status",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Is an area an item that goes through the lifecycle, or a group whose items do?",
+      "options": {
+        "container": {
+          "summary": "An area is a container, not an item: MODEL-D001 is reworded to the kinds of item plus areas that group them, and MODEL-R010 then covers every item.",
+          "gain": "No format or code change, and an area stays a way to split the spec and hold its words, not a claim to review.",
+          "cost": "A costly ruling is reworded; an area an agent makes has no proposed state; an emptied area stays until someone removes it.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "MODEL-D001: \"... and dimension; an area groups items and is not one.\""
+            }
+          ]
+        },
+        "derived": {
+          "summary": "No field: spottor shows an area as retired when every item in it is retired, and as proposed while every item is proposed.",
+          "gain": "No format change, and the state shown can never disagree with the items.",
+          "cost": "An empty new area has no state; an area cannot be retired on purpose while one item lives; MODEL-D001 still needs rewording.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW: retired (all 14 items retired)"
+            }
+          ]
+        },
+        "lifecycle": {
+          "summary": "Areas share the lifecycle: `area.json` gains a `status`, moved by `spottor status`, and a retired area needs all its items retired.",
+          "gain": "MODEL-D001 and MODEL-R010 hold as written; a human accepts the areas an agent proposes; views can hide retired areas.",
+          "cost": "A format change to every `area.json`, rules tying an area's state to its items', and a later state that overlaps area deferrals.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "areas/VIEW/area.json: {\"name\": \"Views\", \"status\": {\"retired\": {\"cause\": \"deleted\"}}, ...}"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "MODEL-D040"
+      }
+    },
     "REVIEW-Q001": {
       "title": "Due items from other areas",
       "status": {

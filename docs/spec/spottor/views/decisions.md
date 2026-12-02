@@ -111,7 +111,7 @@
 
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
-| [MODEL-D001](areas/MODEL.md#model-d001) Which kinds of item a spec holds | The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area. | `twelve` | active |  |
+| [MODEL-D001](areas/MODEL.md#model-d001) Which kinds of item a spec holds | The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding and dimension; an area is not one. | `twelve` | active |  |
 | [MODEL-D002](areas/MODEL.md#model-d002) How the code represents each kind of item and link | Each kind of item, and each kind of link, has its own type in the code. | `own-type` | active |  |
 | [MODEL-D003](areas/MODEL.md#model-d003) Whether every kind shares a lifecycle | Every kind shares one lifecycle, and a state that only one kind has is held as data beside it. | `one` | active |  |
 | [MODEL-D004](areas/MODEL.md#model-d004) Which items leave the main files | An item is hidden from the main files once a reader no longer needs to see it as the project moves on. | `reader-test` | active |  |
@@ -149,6 +149,8 @@
 | [MODEL-D036](areas/MODEL.md#model-d036) Where the context of an item is kept | The context of an item is kept in its file, outside its meaning, in levels with references and reviews. | `core` | active |  |
 | [MODEL-D037](areas/MODEL.md#model-d037) What the bounds on the length of a context are set for | The configuration bounds the words each level adds for each kind, with no minimum by default. | `level-kind` | active |  |
 | [MODEL-D038](areas/MODEL.md#model-d038) What bounds the other kinds take by default | A kind other than a decision or a question takes half of each default maximum of a decision. | `half` | active |  |
+| [MODEL-D039](areas/MODEL.md#model-d039) Requirements of the whole spec | Every requirement belongs to an area, a requirement about the whole product included. | `area-only` | active |  |
+| [MODEL-D040](areas/MODEL.md#model-d040) Whether an area has a lifecycle | An area groups items and is not an item, so it has no state in the lifecycle. | `container` | active |  |
 
 ## [PARSE](areas/PARSE.md) Parsers
 
@@ -213,7 +215,7 @@
 | [STORE-D002](areas/STORE.md#store-d002) How a write survives a crash or a second run | Each file is written beside the old one, synced, and renamed over it, under a lock that refuses a second writer. | `git` | active |  |
 | [STORE-D003](areas/STORE.md#store-d003) How a spec records its format and moves to a newer one (retired) | A spec records the version of its format, and a check with the fix flag moves it to the version of the binary. | `record` | retired |  |
 | [STORE-D004](areas/STORE.md#store-d004) A run covers the specs below it (retired) | A repository may hold several specs, and a run covers each spec at or below the directory where it runs. | `below` | retired |  |
-| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (medium) |
+| [STORE-D005](areas/STORE.md#store-d005) Where each item's file sits in a spec | A spec is a directory with its settings, its dictionary, a directory for each kind and area, and a file of retired items. | `by-kind` | active | nikessel (very_high/virtually_certain) |
 | [STORE-D006](areas/STORE.md#store-d006) Where spottor keeps its lock and caches | The write lock, the index and the caches live in a directory of their own inside the git directory. | `git-dir` | active | nikessel (high/likely) |
 | [STORE-D007](areas/STORE.md#store-d007) How a run avoids repeating work on unchanged files | Each parsed file is cached by its content hash, so a run parses again only what changed. | `hash` | active | nikessel (high/likely) |
 | [STORE-D008](areas/STORE.md#store-d008) Whether spec files may be edited by hand | A spec file may be edited by hand, and the check reports what a hand edit got wrong. | `allowed` | active | nikessel (medium) |

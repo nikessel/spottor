@@ -735,7 +735,7 @@ Draft SG-CLI-02 (2026-11-25), in the auto group of EV-006: proposals that follow
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `kind`
@@ -746,7 +746,7 @@ How the command that creates items takes the fields that differ by kind: a need 
 
 **Overview.**
 
-spottor has eleven kinds of item, each its own type (MODEL-D002): need, group, area, requirement, decision, non-goal, dimension, question, assumption, spike and report. Each holds different fields.
+`new` makes ten kinds of item, each its own type (MODEL-D002): need, group, requirement, decision, non-goal, dimension, question, assumption, spike and report; and areas, which group items (MODEL-D040). Each holds different fields.
 
 toulmin 0.6.0's `edit` took every flag for every kind, and refused at run time the flags a kind lacks.
 
@@ -766,7 +766,7 @@ It touches `--help`, which an agent reads to learn what a kind takes, the guide 
 
 Draft SG-CLI-03 (2026-11-25), in the auto group of EV-006, following MODEL-D002 (one type for each kind). It named the strain of 0.6.0's `edit` as the reason to look at it.
 
-- **Refers to:** [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [CLI-D009](../areas/CLI.md#cli-d009) The name of the command that rewords an item; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [MODEL-D002](../areas/MODEL.md#model-d002) How the code represents each kind of item and link; [CLI-D009](../areas/CLI.md#cli-d009) The name of the command that rewords an item; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings; [MODEL-D040](../areas/MODEL.md#model-d040) Whether an area has a lifecycle
 - **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "The agent writes it unless a title reads wrong to you."
 
 **Question.** How does the command for new items take the fields that differ by kind?

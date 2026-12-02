@@ -1,19 +1,23 @@
 {
   "title": "Whether an area has a lifecycle",
   "status": {
-    "proposed": {
-      "since": "2026-11-26"
+    "active": {
+      "since": "2026-12-02"
     }
   },
   "context": {
-    "summary": "MODEL-D001 counts the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.",
-    "overview": "An **area** splits a spec into parts (MODEL, LANG, VIEW, ...). Its file `areas/CODE/area.json` holds its name, purpose, the areas it may depend on, risk, autonomy setup, dimension checklist, deferrals and write records. The **lifecycle** is the set of states every item goes through: proposed, active, later, and retired with a cause (MODEL-D003).\n\nspottor's `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. \"Not yet\" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.\n\n**Suggested:** container. It matches what spottor and 0.6.0 do, and keeps an area what F38 asked for: a way to split the spec and own its words.\n\n**Why you:** both ways change something you ruled: the container rewords MODEL-D001, whose lock-in is costly; a lifecycle changes the format.",
+    "summary": "MODEL-D001 counted the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.",
+    "overview": "An **area** splits a spec into parts (MODEL, LANG, VIEW, ...). Its file `areas/CODE/area.json` holds its name, purpose, the areas it may depend on, risk, autonomy setup, dimension checklist, deferrals and write records. The **lifecycle** is the set of states every item goes through: proposed, active, later, and retired with a cause (MODEL-D003).\n\nThe `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. \"Not yet\" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.",
     "detail": "**Scenario, an area that goes.** Suppose spottor drops its views, so VIEW goes. Each of its items retires with a cause. `areas/VIEW/area.json` stays, with nothing saying the area is done; other areas may still list it in `may_depend_on`; the event `VIEW:built`, which fires once every active requirement of the area is built, never fires, because none is left.\n\n**Scenario, an area that comes.** An agent runs `spottor new area`. An item it made would stay proposed until a human accepts it; an area is in force at once.\n\n**Effort.**\n- *container:* reword MODEL-D001 to eleven kinds plus areas; no code.\n- *lifecycle:* a `status` on `Area`, the converter, `status` extended to areas, and checks that tie an area's state to its items' (an active requirement in a retired area). The `later` state overlaps area deferrals.\n- *derived:* a function over the items, read by views and the `built` event; MODEL-D001 still reworded.",
-    "record": "In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counts the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03 (`docs/drafts/review/05-format.md`). Checked against the code on 2026-11-26: it still holds. Findings, also among the twelve kinds, have no state either.",
+    "record": "In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counted the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03, later MODEL-Q002.\n\nnikessel answered it in batch 3 of the queue (2026-12-02), after reading the agent's case for `container`. MODEL-D001's ruling was reworded to eleven kinds the same day.",
     "refs": [
       {
+        "item": "MODEL-Q002",
+        "revision": "468f18ca3831"
+      },
+      {
         "item": "MODEL-D001",
-        "revision": "e01ac96036bd"
+        "revision": "dc168ec5ba2f"
       },
       {
         "item": "MODEL-R010",
@@ -25,14 +29,38 @@
       }
     ],
     "as_of": {
-      "revision": "dfdd59e462bf"
+      "revision": "f8792a587d2e"
     }
   },
   "writes": [
     {
-      "date": "2026-11-26",
+      "date": "2026-12-02",
       "act": "created",
-      "mode": "before:autonomous+delegated",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
@@ -80,5 +108,21 @@
         }
       ]
     }
-  }
+  },
+  "ruling": "An area groups items and is not an item, so it has no state in the lifecycle.",
+  "chosen": {
+    "key": "container",
+    "because": "An area stays a way to split the spec and own its words, with no format change."
+  },
+  "rejected": {
+    "derived": "A state read from the items says nothing of a new area, or of one with no items left.",
+    "lifecycle": "It changes every area file and adds rules that tie an area's state to its items."
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "terms": {
+      "lifecycle": "967c06ea3f2b"
+    }
+  },
+  "answers": "MODEL-Q002"
 }
