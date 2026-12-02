@@ -92,6 +92,7 @@
 | [GUIDE-D007](areas/GUIDE.md#guide-d007) What form the method guide takes | The method guide gives principles, not lists of cases. | `principles` | active | nikessel (high) |
 | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept | The method guide holds the rules of how an agent and a human work together. | `guide` | active | nikessel (high) |
 | [GUIDE-D009](areas/GUIDE.md#guide-d009) An agent runs spottor | spottor is run by an agent. The guides say that a write by hand can leave a wrong record, and that a person who writes by hand names its mode. | `say-agent-runs-it` | active |  |
+| [GUIDE-D010](areas/GUIDE.md#guide-d010) A spec is read through any viewer | A spec stays JSON. The guides say that any program can read it, and that an agent can write a viewer for a person on request. | `agent-viewer` | active |  |
 
 ## [LANG](areas/LANG.md) Controlled language
 

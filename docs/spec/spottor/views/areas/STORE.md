@@ -493,8 +493,8 @@ A file looks the same when its size, times, inode and mode match its entry. Git'
 > Each item is a JSON file of its own, in canonical form.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 reviewed at recommend:agent_first:other+discussed by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `canonical form`

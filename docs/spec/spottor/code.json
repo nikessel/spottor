@@ -76,8 +76,8 @@
     "mode": "before:autonomous"
   },
   "guides/method.md#reading-the-spec": {
-    "hash": "3c3839281b08d52e2f8eac52f5eeae6d7cc3c2d0",
-    "mode": "before:autonomous"
+    "hash": "62bcce94dc7d4cb733f661e905b60ee5fecacf1d",
+    "mode": "autonomous"
   },
   "guides/method.md#review-points-and-deferrals": {
     "hash": "7bcee69a6beb4ee2d47a4d472e5f2cf7b442b069",
@@ -2313,6 +2313,10 @@
   },
   "tests/guide.rs::the_method_guide_says_an_agent_runs_spottor_and_a_person_names_the_mode": {
     "hash": "a2553ee62643bb43e8f4566f36233e68d46bcb5c",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::the_method_guide_says_any_program_or_a_viewer_an_agent_writes_can_read_a_spec": {
+    "hash": "7d318dc05cae71d498fb93bab7c79478cb643f0d",
     "mode": "autonomous"
   },
   "tests/guide.rs::there_is_a_guide_for_a_finding": {

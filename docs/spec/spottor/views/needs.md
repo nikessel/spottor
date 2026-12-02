@@ -563,7 +563,7 @@ Session 1 (2026-11-23), N21 of the needs draft, from toulmin 0.6.0's need 012 (t
 - **Last seen by a human:** 2026-11-24; an agent changed it alone since
 - **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [ANCHOR-R025](areas/ANCHOR.md#anchor-r025) The object format of the repository; [ANCHOR-R026](areas/ANCHOR.md#anchor-r026) Content as git would store it; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
+- **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [ANCHOR-R025](areas/ANCHOR.md#anchor-r025) The object format of the repository; [ANCHOR-R026](areas/ANCHOR.md#anchor-r026) Content as git would store it; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [GUIDE-R011](areas/GUIDE.md#guide-r011) The method guide says an agent can write a viewer; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
 
 **Summary.**
 

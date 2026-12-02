@@ -48,6 +48,14 @@
       "revision": "fd3866835796"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "nikessel kept JSON on 2026-12-02 in batch 3 of the queue, after weighing markdown with a JSON block, which the agent had suggested on seeing the cost of committed views. JSON lets any program, or a viewer an agent writes on request, show the spec."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -113,6 +121,18 @@
       "date": "2026-12-02",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "recommend:agent_first:other+discussed",
       "author": {
         "agent": {
           "name": "claude",

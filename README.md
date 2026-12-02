@@ -25,6 +25,14 @@ and you ran is recorded as yours alone. If you do run it by hand, name the mode 
 `--mode`, as `--mode facts_only` for an idea that was yours alone. `spottor guide` gives the rest,
 in "Who runs spottor".
 
+## Read it your way
+
+A spec is JSON, one file per item, so that any program can read it without spottor. You are not
+bound to the views spottor renders: ask your agent for a way to see the spec that suits you, such
+as a page per area, a graph of what rests on what, or the open questions first, and it can write
+that viewer for you on the spot.
+<!-- Link the spec viewer here once it is published. -->
+
 ## The name
 
 A spotter has two jobs, and spottor does both.

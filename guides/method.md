@@ -193,3 +193,8 @@ needs attention, a page per area, the needs, the decisions, the dictionary and a
 the views exist, every write keeps them in step and `check` reports a view that is not. Commit them
 with the spec, so the spec reads without the tool. `spottor show ID` prints one item with its links
 both ways, its writes and its waits; `--format json` gives the same for a program.
+
+A spec is JSON, one file per item, so that any program can read it without spottor, and so can a
+viewer your agent writes for you. Ask your agent for the view you want, such as a page per area, a
+graph of what rests on what, or the open questions first, and it can write that viewer while you
+watch, from the spec's files and from `spottor show ID --format json`.

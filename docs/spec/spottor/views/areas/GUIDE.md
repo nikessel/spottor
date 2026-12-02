@@ -86,13 +86,13 @@ The need guide and the check of a need's pattern (LANG-R015) teach the same form
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
 - **Cites:** [CLI-D013](../areas/CLI.md#cli-d013) Whether spottor installs git hooks; [GUIDE-D005](../areas/GUIDE.md#guide-d005) How the amount the agent asks at once is set; [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [REVIEW-D007](../areas/REVIEW.md#review-d007) Whether code can start before the spec is reviewed
 - **Terms:** `spottor`
-- **Implemented in:** `src/guide/mod.rs::method` (before:autonomous), `guides/method.md:3-7` (before:autonomous), `guides/method.md#principles-of-a-spec` (before:autonomous), `guides/method.md#how-an-agent-and-a-human-work-together` (before:autonomous), `guides/method.md#check-ins` (before:autonomous), `guides/method.md#how-much-to-ask-at-once` (before:autonomous), `guides/method.md#review-points-and-deferrals` (before:autonomous), `guides/method.md#when-spottor-pays-off` (before:autonomous), `guides/method.md#hooks-and-ci` (before:autonomous), `guides/method.md#reading-the-spec` (before:autonomous)
+- **Implemented in:** `src/guide/mod.rs::method` (before:autonomous), `guides/method.md:3-7` (before:autonomous), `guides/method.md#principles-of-a-spec` (before:autonomous), `guides/method.md#how-an-agent-and-a-human-work-together` (before:autonomous), `guides/method.md#check-ins` (before:autonomous), `guides/method.md#how-much-to-ask-at-once` (before:autonomous), `guides/method.md#review-points-and-deferrals` (before:autonomous), `guides/method.md#when-spottor-pays-off` (before:autonomous), `guides/method.md#hooks-and-ci` (before:autonomous), `guides/method.md#reading-the-spec` (autonomous)
 - **Enforced in:** test: `tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work` (before:autonomous)
 
 **Summary.**
@@ -101,11 +101,11 @@ The method guide is what an agent reads before it works on a spec with a human: 
 
 **Overview.**
 
-`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), and when spottor pays off (GUIDE-D004). It points to the guide on context.
+`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), when spottor pays off (GUIDE-D004), and reading a spec through any viewer (GUIDE-D010). It points to the guide on context.
 
 The test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.
 
-- **Refers to:** [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [GUIDE-D004](../areas/GUIDE.md#guide-d004) Where spottor says when it pays off; [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept; [GUIDE-R006](../areas/GUIDE.md#guide-r006) A guide on context; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back
+- **Refers to:** [GUIDE-D007](../areas/GUIDE.md#guide-d007) What form the method guide takes; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [GUIDE-D004](../areas/GUIDE.md#guide-d004) Where spottor says when it pays off; [AUTO-D020](../areas/AUTO.md#auto-d020) How check-ins are kept; [GUIDE-R006](../areas/GUIDE.md#guide-r006) A guide on context; [REVIEW-D015](../areas/REVIEW.md#review-d015) What happens when a deferral comes back; [GUIDE-D010](../areas/GUIDE.md#guide-d010) A spec is read through any viewer
 
 ### <a id="guide-r004"></a>GUIDE-R004 The rules at the end of help
 
@@ -317,6 +317,33 @@ The method guide's section "Who runs spottor" says that an agent runs spottor, a
 The test checks that the section says this, not that anyone follows it.
 
 - **Refers to:** [GUIDE-D009](../areas/GUIDE.md#guide-d009) An agent runs spottor; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous
+
+### <a id="guide-r011"></a>GUIDE-R011 The method guide says an agent can write a viewer
+
+> spottor SHALL print in the method guide that an agent is able to write a viewer of a spec.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
+- **Cites:** [GUIDE-D010](../areas/GUIDE.md#guide-d010) A spec is read through any viewer
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `guides/method.md#reading-the-spec` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_says_any_program_or_a_viewer_an_agent_writes_can_read_a_spec` (autonomous)
+
+**Summary.**
+
+A spec is JSON so that any program can read it, and the method guide says an agent can write a viewer of it for a person on request (GUIDE-D010).
+
+**Overview.**
+
+The method guide's section "Reading the spec" says that a spec is JSON, one file per item, so that any program can read it without spottor, and so can a viewer an agent writes. It tells a person to ask their agent for the view they want, from the spec's files and from `spottor show ID --format json`. The readme says the same in "Read it your way", and holds a place for the link to a spec viewer once one is published.
+
+The test checks that the section says this, not that any viewer works.
+
+- **Refers to:** [GUIDE-D010](../areas/GUIDE.md#guide-d010) A spec is read through any viewer; [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in; [NEED-021](../needs.md#need-021) A spec is usable without the tool
 
 ## Decisions
 
@@ -937,6 +964,58 @@ After building AUTO-D023, the agent told nikessel that a person writing with no 
 - **Chosen:** `say-agent-runs-it`. Because: spottor is built to be run by an agent. The fix belongs where a person learns to use it, with no new rule in the setup.
 - **Rejected:** `author-default`. Because: It adds a setting to the format for a case the guides can stop.
 - **Rejected:** `person-default`. Because: It records a mode no one named, and is wrong whenever an agent took part.
+
+### <a id="guide-d010"></a>GUIDE-D010 A spec is read through any viewer
+
+> A spec stays JSON. The guides say that any program can read it, and that an agent can write a viewer for a person on request.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 status at options:agent_first:own by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `spec`
+
+**Summary.**
+
+How a person reads a spec whose items are JSON files, and what the guides tell them about it.
+
+**Overview.**
+
+Each item is a JSON file of its own (STORE-D001). Its prose is one escaped line, hard to read in a file or a diff. `spottor render` writes markdown views of the whole spec, and `spottor show` prints one item.
+
+The views were the way to read the spec on GitHub, which meant keeping them in the repository. Markdown item files would let GitHub show each item, at the cost of two formats in one file.
+
+nikessel kept JSON, and asked that the guides say a viewer for a spec is a program an agent writes on request.
+
+**Detail.**
+
+**Why JSON helps here.** Any language reads JSON with no parser of spottor's, so a viewer needs only the files and `spottor show ID --format json` for the links both ways (NEED-021).
+
+**What a person without an agent has.** `spottor render` and `spottor show` still print the spec, so no reader is left without a way in.
+
+**Where the link goes.** A spec viewer is to be published; the readme holds a place for its link, which stays empty until it is.
+
+**Record.**
+
+On seeing the directory of a spec, nikessel raised that the spec ought to read well on GitHub, and that markdown would do it. The agent laid out four formats of an item's file in batch 3 of the queue and first chose JSON with the views; after nikessel remarked that this means committing generated files, it chose markdown with a JSON block and no committed views. nikessel answered in chat on 2026-12-02 in their own way: keep JSON, since rendering the markdown is not a perfect solution either; the spec viewer will be open-sourced; and the documentation says that an agent can live-code ways to see a spec.
+
+- **Refers to:** [STORE-D001](../areas/STORE.md#store-d001) The format each item is written in; [NEED-021](../needs.md#need-021) A spec is usable without the tool; [VIEW-R003](../areas/VIEW.md#view-r003) Views in step; [GUIDE-D009](../areas/GUIDE.md#guide-d009) An agent runs spottor
+
+**Question.** How does a person read a spec in the form they want, when the items are JSON files?
+
+- **Option** `agent-viewer`: The items stay JSON, and the readme and the method guide say that any program can read a spec and that an agent can write a viewer of it on request.
+  - **Gains:** No change to the format or the code; each person sees the spec in the way that suits them, and nothing generated is kept in the repository for reading.
+  - **Costs:** A person reading on GitHub with no agent and no spottor sees raw JSON.
+- **Option** `markdown-items`: Each item is a markdown file, its prose under fixed headings and its fields in one JSON block, so that GitHub shows each item.
+  - **Gains:** A single item reads well in a file and in a diff on GitHub.
+  - **Costs:** Two formats in one file, a splitter for every program that reads it, and a rewrite of every item file; a folder still lists items by number, not by title.
+- **Option** `views`: The items stay JSON, and the markdown views are kept in the repository as the way to read the spec on GitHub.
+  - **Gains:** A person reads the whole spec on GitHub, one page per area, with no tool at all.
+  - **Costs:** Generated files in the repository: each change shows twice in a pull request, and two branches that touch one area clash in its view.
+
+- **Chosen:** `agent-viewer`. Because: It keeps one format that every program reads, and leaves how a spec is shown to whoever reads it.
+- **Rejected:** `markdown-items`. Because: Markdown items do not fix the reading of a spec either, and they cost every read and write.
+- **Rejected:** `views`. Because: It keeps files that spottor writes in the repository, which nikessel ruled out.
 
 ## Retired
 
