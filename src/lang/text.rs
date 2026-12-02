@@ -323,7 +323,7 @@ impl<'a> Scan<'_, 'a, '_> {
                     Code::UndeclaredSubject,
                     format!("`{shown}` is not a subject the spec declares"),
                     format!(
-                        "name one of: {}; or declare a system as a term of kind system",
+                        "name one of: {}; or declare a system in `spec.json` (`subjects.systems`), in the `area.json` of the requirement's area (`subjects`), or as a term of kind system",
                         known.join(", ")
                     ),
                 );

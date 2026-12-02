@@ -274,6 +274,7 @@ risk binding: the area's entry, else the spec's, else `autonomous`.
   "name": "Item model",
   "purpose": "The kinds of item and their types …",
   "may_depend_on": ["REVIEW"],
+  "subjects": ["index"],
   "risk": "low",
   "autonomy": {"default": "autonomous", "ceiling": "autonomous", "kinds": {}},
   "conditions": {"DIM-001": {"excluded": "@no-files"}, "DIM-002": "applies"},
@@ -283,8 +284,10 @@ risk binding: the area's entry, else the spec's, else `autonomous`.
 ```
 
 An item cites an item of another area only when its own area lists that area in `may_depend_on`
-(`M007`). The resolved default mode of a write is the most specific layer that sets one (area
-kind, area, spec kind, spec); its ceiling is the strictest of them.
+(`M007`). `subjects` names systems that the requirements of this area alone may name as their
+subject, beside the product and the systems of `spec.json` (`L004`). The resolved default mode of
+a write is the most specific layer that sets one (area kind, area, spec kind, spec); its ceiling is
+the strictest of them.
 
 ## `dictionary.json`
 

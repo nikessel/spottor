@@ -7,11 +7,11 @@
   },
   "context": {
     "summary": "What requirement standards and tools say about the subject of a requirement, and what toulmin 0.6.0 enforced, gathered for session 1, question 4.",
-    "overview": "It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in practice, and lists the axes the question spans: one subject or one per level or area, the form of the subject, a fixed rule or a setting, and what is checked. The decision on the subject of a requirement rests on it (LANG-D004).",
+    "overview": "It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in practice, and lists the axes the question spans: one subject or one per level or area, the form of the subject, a fixed rule or a setting, and what is checked. The decision on the subject of a requirement rests on it (LANG-D010).",
     "refs": [
       {
-        "item": "LANG-D004",
-        "revision": "98d7d5fbe8b4"
+        "item": "LANG-D010",
+        "revision": "c8c5b74bd122"
       }
     ],
     "as_of": {
@@ -33,6 +33,30 @@
       "date": "2026-11-26",
       "act": "context",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

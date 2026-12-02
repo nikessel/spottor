@@ -7,16 +7,20 @@
   },
   "context": {
     "summary": "A subject the spec has not declared may be a second name for a part, so a reader could take one part for two.",
-    "overview": "The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no \"the\"; and each system, listed in `subjects.systems` or defined as a term of kind system, written as \"the <system>\". \"the spottor\" is refused with a hint to drop \"the\". The error lists what is declared. This spec declares no systems. A need that names a system gets L012, a warning that asks for the product.",
+    "overview": "The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no \"the\"; and each system, written as \"the <system>\", that `spec.json` lists in `subjects.systems`, that the requirement's own `area.json` lists in `subjects` (LANG-R014), or that a dictionary the requirement reads defines as a term of kind system. A system that only another area declares is not a subject here. \"the spottor\" is refused with a hint to drop \"the\". The error lists what is declared and where to declare more. A need that names a system gets L012, a warning that asks for the product.",
     "refs": [
       {
-        "item": "LANG-D004",
-        "revision": "98d7d5fbe8b4"
+        "item": "LANG-D010",
+        "revision": "c8c5b74bd122"
+      },
+      {
+        "item": "LANG-R014",
+        "revision": "4556dedec6e1"
       }
     ],
     "as_of": {
-      "revision": "5eac3ec52e2a",
-      "code": "d404674b1b3a"
+      "revision": "bf5bf17ab26f",
+      "code": "a2a725d637d3"
     }
   },
   "review": {
@@ -105,9 +109,117 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "unlinked",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "IF the subject of a requirement is not a subject that its spec declares, THEN spottor SHALL report an error.",
+  "statement": "IF the subject of a requirement is declared neither for the whole spec nor for its own area, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-017",
@@ -132,13 +244,17 @@
       {
         "class": "test",
         "selector": "tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_subject_an_area_declares_holds_in_that_area_alone"
       }
     ]
   },
   "cites": {
     "decisions": {
-      "LANG-D004": {
-        "revision": "98d7d5fbe8b4"
+      "LANG-D010": {
+        "revision": "c8c5b74bd122"
       }
     },
     "terms": {

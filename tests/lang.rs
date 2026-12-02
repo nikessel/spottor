@@ -211,6 +211,30 @@ fn a_subject_the_spec_does_not_declare_is_an_error() {
 }
 
 #[test]
+fn a_subject_an_area_declares_holds_in_that_area_alone() {
+    let (mut f, need) = base();
+    f.spec.areas.get_mut(&code("OTHER")).unwrap().area.subjects = vec!["ledger".into()];
+    let r = requirement(&mut f, need, "the ledger SHALL do it.");
+    // Declared by another area: an error, as if nothing declared it.
+    assert!(lang_codes(&f).contains(&Code::UndeclaredSubject));
+    // Declared by its own area, in `area.json`.
+    f.spec.areas.get_mut(&code("CORE")).unwrap().area.subjects = vec!["ledger".into()];
+    assert_eq!(lang_codes(&f), vec![]);
+    // A subject the area does not declare is an error that lists the area's and the spec's.
+    f.spec.file.subjects.systems = vec!["index".into()];
+    f.spec.requirements.get_mut(&r).unwrap().statement = "the spike SHALL do it.".into();
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UndeclaredSubject]
+    );
+    let help = found[0].help.as_deref().unwrap();
+    for name in ["fixture", "the index", "the ledger", "area.json"] {
+        assert!(help.contains(name), "{name}: {help}");
+    }
+}
+
+#[test]
 fn a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it() {
     let (mut f, need) = base();
     let r = requirement(&mut f, need, "fixture SHALL do it and do it again.");

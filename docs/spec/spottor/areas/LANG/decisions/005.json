@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A **need** says why something matters to a user group; a **requirement** says how the product meets it. The question is the grammar of a need's one sentence. It decides which checks a need gets, what an agent writes the first time (NEED-016), and whether a reader can tell a need from a requirement at a glance.",
-    "overview": "A need is spec-wide (`NEED-017`) and serves one or more **user groups** (here GROUP-001, the author, and GROUP-002, open-source users). A requirement belongs to an area, refines a need, and is anchored to code. F15 drew the line: a need says why something matters to a user, a requirement says how the tool meets it.\n\n**EARS** (Easy Approach to Requirements Syntax, Rolls-Royce, 2009) is the template requirements follow: optional clauses (WHERE, WHILE, WHEN, IF ... THEN), then `<subject> SHALL <response>`.\n\nThe **controlled language** checks every statement: known words, at most 25 words in this spec, and no modal word but `SHALL` (\"can\", \"should\" and \"would\" are refused).\n\nIt touches the subject rule (LANG-D004), the guide on needs, the 32 needs of this spec, and the 171 requirements under them, which come back for a short review if the needs are reworded.",
+    "overview": "A need is spec-wide (`NEED-017`) and serves one or more **user groups** (here GROUP-001, the author, and GROUP-002, open-source users). A requirement belongs to an area, refines a need, and is anchored to code. F15 drew the line: a need says why something matters to a user, a requirement says how the tool meets it.\n\n**EARS** (Easy Approach to Requirements Syntax, Rolls-Royce, 2009) is the template requirements follow: optional clauses (WHERE, WHILE, WHEN, IF ... THEN), then `<subject> SHALL <response>`.\n\nThe **controlled language** checks every statement: known words, at most 25 words in this spec, and no modal word but `SHALL` (\"can\", \"should\" and \"would\" are refused).\n\nIt touches the subject rule (LANG-D010), the guide on needs, the 32 needs of this spec, and the 171 requirements under them, which come back for a short review if the needs are reworded.",
     "detail": "**Two real needs** are written each way in the options' shapes: NEED-003 (what the agent wrote) and NEED-020 (a misread file).\n\n**History of the needs.** They were first written with toulmin 0.6.0, whose check forced its `The tool SHALL ...` form on them. Their titles were written freely and read from the user's side (\"A reader can tell built from planned\").\n\n**Hard cases.**\n- A need with no natural actor: NEED-020 is about a check that does not pass on a misread file.\n- A need that joins several parts of one aim. Under 0.6.0, which read needs as requirements, 17 needs carried an allow of its warning on joined acts.\n- The users the needs name (\"a reader\", \"a builder\", \"a developer\") are not the two declared groups.\n- The 25-word limit bites on a longer form.\n\n**Comparable forms.** The agile user story puts the why in the sentence. EARS itself, by its authors' account, suits high-level stakeholder requirements best (EV-002).",
     "record": "F15 (nikessel, 2026-11-23, on reading the old needs in full): the old need 001 said only that the tool reports drift, which nobody could act on. A need says why something matters to a user; a requirement says how the tool meets it.\n\nThe agent's second draft of the needs (session 1, 2026-11-23) wrote each as `spottor SHALL let <a user> <act>`, marked as a draft form (F13), with titles from the user's side. Batch 9, question 1 (2026-11-24) kept 0.6.0's `The tool SHALL ...` as a stopgap until spottor could check its own spec.\n\nDraft SG-LANG-05 of the draft spec (EV-006, 2026-11-25) put the question, and its index listed it for nikessel's closer look. The blind brief RV-LANG-D005 (2026-11-26) put four shapes, each with NEED-003 and NEED-020 written in it.",
     "refs": [
@@ -24,8 +24,8 @@
         "revision": "a60fd6d8a04f"
       },
       {
-        "item": "LANG-D004",
-        "revision": "98d7d5fbe8b4"
+        "item": "LANG-D010",
+        "revision": "c8c5b74bd122"
       },
       {
         "item": "EV-002",
@@ -98,6 +98,30 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

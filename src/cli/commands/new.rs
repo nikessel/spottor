@@ -594,6 +594,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 name: a.name.clone(),
                 purpose: a.purpose.clone(),
                 may_depend_on: a.may_depend_on.iter().cloned().collect::<BTreeSet<_>>(),
+                subjects: Vec::new(),
                 risk: a.risk,
                 autonomy: Default::default(),
                 conditions: BTreeMap::new(),

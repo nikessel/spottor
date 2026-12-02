@@ -9,8 +9,10 @@ enforced, and is anchored to the content that implements and enforces it.
 ## Rules for writing one
 
 - Write one EARS sentence: `[WHERE ...] [WHILE ...] [WHEN ...] [IF ... THEN] <subject> SHALL
-  <response>`, with one act in the response. The subject is the product by its proper name, or a
-  system the dictionary names.
+  <response>`, with one act in the response. The subject is the product by its proper name, or
+  "the <system>" for a system that `spec.json` declares, that the requirement's own area declares
+  in its `area.json`, or that a dictionary it reads names as a term of kind system
+  (`L004 undeclared-subject`).
 - Refine at least one parent. The first parent needs no reason; each later one says why the
   requirement also refines it (`M005 parent-without-reason`). Parents never form a cycle
   (`M004 parent-cycle`).

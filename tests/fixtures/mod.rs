@@ -123,6 +123,7 @@ impl Fixture {
             name: c.to_lowercase(),
             purpose: "A fixture area.".into(),
             may_depend_on: deps.iter().map(|d| code(d)).collect::<BTreeSet<_>>(),
+            subjects: Vec::new(),
             risk: Risk::Low,
             autonomy: Default::default(),
             conditions: BTreeMap::new(),

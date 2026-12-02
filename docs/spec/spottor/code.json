@@ -1,10 +1,10 @@
 {
   "docs/format.md": {
-    "hash": "49ebbf402cb713510699f964da1b2c5b976443cf",
+    "hash": "89a9f49c843a1a20724d5aa49f412eab25be243a",
     "mode": "before:autonomous"
   },
   "guides/area.md": {
-    "hash": "b349b20608ff82bc4ce5ca20527a2bd0db0bff8b",
+    "hash": "cf8b2a57930d66610a90cde4228887d2625d4697",
     "mode": "before:autonomous"
   },
   "guides/assumption.md": {
@@ -120,7 +120,7 @@
     "mode": "before:autonomous"
   },
   "guides/requirement.md#rules-for-writing-one": {
-    "hash": "194aad06eecd7d7d6a0ee2f58da31a5baa0bb48d",
+    "hash": "6d214c53c64436aa152e107491b6526fa3f987f0",
     "mode": "before:autonomous"
   },
   "guides/requirement.md#what-it-is": {
@@ -616,7 +616,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/commands/new.rs::run": {
-    "hash": "6ed2857a726a43adbe7cddc817ded87b6fdf5b67",
+    "hash": "1e45514c20c466dc8691d6c311fe7f344f64dc19",
     "mode": "before:autonomous"
   },
   "src/cli/commands/options.rs": {
@@ -828,8 +828,8 @@
     "mode": "before:autonomous"
   },
   "src/lang/lexicon.rs::<Lexicon<'a>>::new": {
-    "hash": "df195b38729e0343b2313d81bf0b9a86e09ed4a8",
-    "mode": "before:autonomous"
+    "hash": "7ec125f0e5bf5367aa4bd482072111ab373f3352",
+    "mode": "autonomous"
   },
   "src/lang/lexicon.rs::<TermRef<'_>>::replacement": {
     "hash": "af54ac75f545a3977de1cb982c29ea3babbd1018",
@@ -872,7 +872,7 @@
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::subject": {
-    "hash": "eb2b213af33e11c0d4c23a02b35ae2fba140ce9d",
+    "hash": "42cd1a1a5abf7347eaceb372461580e80dc29ab9",
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown": {
@@ -2366,6 +2366,10 @@
   "tests/lang.rs::a_statement_over_the_word_limit_is_an_error": {
     "hash": "40b753c7dc1381bc184f0ebc5b44a582a82a5b0e",
     "mode": "before:autonomous"
+  },
+  "tests/lang.rs::a_subject_an_area_declares_holds_in_that_area_alone": {
+    "hash": "41f21c4ea4539af87ecb7a4d82b53a17479a5386",
+    "mode": "autonomous"
   },
   "tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error": {
     "hash": "cb5b14e7e21e70cc9e8ebcb279097d2e8381fcf0",

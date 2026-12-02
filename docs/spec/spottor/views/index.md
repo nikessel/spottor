@@ -32,7 +32,6 @@
 | [CLI-D021](areas/CLI.md#cli-d021) What spottor does with output too long for its caller | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of CLI-D007; it split CLI-D007 on 2026-11-26. |
 | [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
-| [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [PARSE-D010](areas/PARSE.md#parse-d010) How long a process of a custom parser lives | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
 | [PARSE-D011](areas/PARSE.md#parse-d011) Whether the user must allow a custom parser before it runs | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26. |
@@ -132,7 +131,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) Which words a statement may use |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D006](areas/LANG.md#lang-d006) How a response that joins two acts is reported |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held |
@@ -249,8 +247,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
 | report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 191 | 0 | 4 | 195 |
-| decision | 0 | 161 | 0 | 25 | 186 |
+| requirement | 0 | 192 | 0 | 4 | 196 |
+| decision | 0 | 161 | 0 | 26 | 187 |
 | question | 34 | 0 | 0 | 5 | 39 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
@@ -262,7 +260,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 27, decisions: 18)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 21)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 10, decisions: 8)
-- [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 13, decisions: 9)
+- [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 14, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 35)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 10)
 - [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 27)

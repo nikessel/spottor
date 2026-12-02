@@ -454,6 +454,9 @@ pub struct Area {
     /// The areas its items may cite.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub may_depend_on: BTreeSet<AreaCode>,
+    /// Systems its requirements may name besides the spec's, written as in `spec.json`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub subjects: Vec<String>,
     /// Risk relative to the spec.
     pub risk: Risk,
     /// The area's autonomy setup.

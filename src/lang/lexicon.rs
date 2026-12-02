@@ -142,7 +142,17 @@ impl<'a> Lexicon<'a> {
             lex.add(w, Entry::Word);
         }
         lex.add(&spec.file.subjects.product, Entry::Word);
-        for s in &spec.file.subjects.systems {
+        let own = match scope {
+            Scope::Area(code) => spec.areas.get(code).map(|e| &e.area.subjects),
+            _ => None,
+        };
+        for s in spec
+            .file
+            .subjects
+            .systems
+            .iter()
+            .chain(own.into_iter().flatten())
+        {
             lex.add(s, Entry::Word);
             lex.systems.insert(split(s));
         }

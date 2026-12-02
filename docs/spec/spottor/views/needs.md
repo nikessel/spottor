@@ -465,9 +465,9 @@ Session 1 (2026-11-23), N17 of the needs draft, from toulmin 0.6.0's need 007 (s
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
+- **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [LANG-R014](areas/LANG.md#lang-r014) Subjects of an area; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
 
 **Summary.**
 
@@ -1037,7 +1037,7 @@ It was read from 0.6.0's README, its guides and its own spec, and groups the 27 
 
 - **Status:** active since 2026-11-23
 - **Last seen by a human:** 2026-11-23
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Grade:** high, review 2027-01-25
 - **Content reviewed at:** `9dc24d300e56`
 
@@ -1047,9 +1047,9 @@ What requirement standards and tools say about the subject of a requirement, and
 
 **Overview.**
 
-It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in practice, and lists the axes the question spans: one subject or one per level or area, the form of the subject, a fixed rule or a setting, and what is checked. The decision on the subject of a requirement rests on it (LANG-D004).
+It draws on EARS, the INCOSE guide's rule R3, Ivy Hooks, GEARS and projects in practice, and lists the axes the question spans: one subject or one per level or area, the form of the subject, a fixed rule or a setting, and what is checked. The decision on the subject of a requirement rests on it (LANG-D010).
 
-- **Refers to:** [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name
+- **Refers to:** [LANG-D010](areas/LANG.md#lang-d010) Which subjects a requirement may name
 
 ### <a id="ev-003"></a>EV-003 Briefing 2: the item model
 
