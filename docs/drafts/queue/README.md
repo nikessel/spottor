@@ -341,3 +341,17 @@ item: its prose is one escaped JSON line, hard to read in a file and in a diff.
    item files by hand, which GUIDE-D009 says a person does not do.
 
    **Why you:** you raised it, and it reverses a decision of yours whose lock-in is one-way.
+
+   **Remark (nikessel, 2026-12-02, in chat):** reading the spec through the views means committing
+   generated files to the repository, which is messy. The agent agrees that it had weighed this too
+   lightly. Committed views put every change in a pull request twice, and two branches that touch
+   one area conflict in its view, which only a fresh render resolves. Publishing the views from CI
+   (GitHub Pages) avoids committing them, but then the spec is read on a separate site, not in the
+   repository or in a pull request.
+
+   **Suggested, revised:** B, with the views no longer committed (`spottor render` and the viewer
+   still write them on demand; VIEW-R003 retires). To make an item file read well on GitHub, the
+   human parts come first and the JSON block last: the id and title as the `#` heading; the
+   statement, question or ruling as a quote; the prose fields under fixed `##` headings; then one
+   `json` block under `## Record` with every structured field. Cost, beyond B's: a folder on GitHub
+   lists files by number (`001.md`), not by title, so nothing lists a whole area at a glance.
