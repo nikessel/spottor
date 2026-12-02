@@ -272,3 +272,53 @@ Sources: [SEBoK, Stakeholder Needs Definition](https://sebokwiki.org/wiki/Stakeh
 
    **Why you:** every spec writes needs first, a change later rewords all of them and reviews every
    requirement, and the answer decides how F15, your ruling, is kept.
+
+   **Answer (nikessel, 2026-12-02, in chat):** E, the stakeholder needs the product to
+   (`recommend:agent_first:took+discussed`). Built after batch 3's other answers, since both
+   change the language checks.
+
+### For nikessel to decide: the format of an item's file (STORE-D001)
+
+Raised by nikessel in chat on 2026-12-02, on seeing the directory of a spec: the spec should be
+readable on GitHub, and markdown would do that. Their idea: markdown files whose structured fields
+sit in a JSON block, with ordinary headings and text that spottor also parses.
+
+STORE-D001 (2026-11-25, nikessel at `recommend:agent_first`) made each item a JSON file in
+canonical form; it rejected markdown because two formats share one file and a hand edit can break
+either. Its lock-in is one-way, but no compatibility on disk is owed before the first release
+(WONT-001), so a change now costs only the work.
+
+What already exists: `spottor render` writes markdown views under `docs/spec/spottor/views/` (an
+index, the needs, the decisions, the dictionary, a trace, and one document per area, 22,658 lines
+for this spec), and the check reports an error when a committed view differs from what spottor
+would write (VIEW-R003). The repository's readme links them. So the spec can be read on GitHub
+today, one document per area, with links between items and with what only spottor computes (last
+seen by a human, the code that implements each requirement). What the views do not fix is the raw
+item: its prose is one escaped JSON line, hard to read in a file and in a diff.
+
+1. **The format of an item's file.**
+
+   **Question:** what format is the file of each item written in?
+   - A. **JSON, as now, with the views as the way to read the spec.** A pull request also shows
+     the view's change as markdown, which GitHub renders as a rich diff. Cost: the raw item stays
+     hard to read; each change shows twice in a pull request (the item and the view).
+   - B. **Markdown with a JSON block.** One fenced `json` block at the top holds the structured
+     fields; each long prose field (summary, overview, detail, record, ...) follows under a fixed
+     `##` heading. spottor writes it in one canonical form and refuses an unknown, missing or
+     misordered heading. Cost: two parsers in one file, and other programs need a splitter to read
+     it (NEED-021); the storage layer, the converter, every fixture and all 458 files change;
+     options, rulings and write records stay in the JSON block, so a decision file is still mostly
+     JSON; a paragraph moved under the wrong heading is still a valid file.
+   - C. **JSON for the fields, and a markdown file beside it for the prose.** Cost: two files per
+     item, so an item can be half written or half renamed; a person reading on GitHub opens two
+     files.
+   - D. **Markdown with YAML front matter,** which GitHub shows as a table. Cost: as B, plus YAML's
+     traps (a bare `no` reads as false) and a nested record that renders as an unreadable table.
+
+   **Suggested:** A, with a link at the top of the spec's directory to the views, so that a person
+   browsing GitHub lands on them. The views already give what B aims at, and more: a whole area as
+   one document with links, and what only spottor computes. B moves its cost onto every read and
+   write and still leaves a decision mostly JSON. B is worth it if you mean to read or edit single
+   item files by hand, which GUIDE-D009 says a person does not do.
+
+   **Why you:** you raised it, and it reverses a decision of yours whose lock-in is one-way.
