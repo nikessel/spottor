@@ -294,7 +294,21 @@ Sources: [SEBoK, Stakeholder Needs Definition](https://sebokwiki.org/wiki/Stakeh
 
    **Answer (nikessel, 2026-12-02, in chat):** E, the stakeholder needs the product to
    (`recommend:agent_first:took+discussed`). Built after batch 3's other answers, since both
-   change the language checks.
+   change the language checks: code/spottor 91720fd. LANG-D011 supersedes LANG-D005, keeps its
+   four options and adds `stakeholder-needs`; its grounds are EV-006 and EV-007, a new report of
+   the research above. A need is now the optional EARS clauses, then `<user group> need(s)
+   <subject> [never | not] to <response>.`, with no `SHALL`: L016 `not-a-need-pattern` refuses
+   another shape, L012 becomes `undeclared-stakeholder` (the group must be one the spec declares),
+   and the subject is the product or a declared system (L004). LANG-R015, LANG-R016 and LANG-R017
+   are new, each with tests that failed before the change; LANG-R005 now holds needs to one act
+   too. The need guide, docs/format.md and the help of `new need` describe the new shape.
+
+   Found while building it, for nikessel:
+   - All 32 needs are reworded with their meaning kept. Six named another user (a developer, the
+     human twice, a reader twice, a user); they now name the author, and no group was added.
+   - 192 requirements whose parent need was reworded came back for review. The agent reviewed them
+     by script at `autonomous`, each with a note, not one by one, and marked 174 contexts current.
+     Read a sample if you want the check the review stood for.
 
 ### For nikessel to decide: the format of an item's file (STORE-D001)
 
@@ -360,10 +374,50 @@ item: its prose is one escaped JSON line, hard to read in a file and in a diff.
    "rendering the markdown is not a perfect solution" either. The spec viewer will be open-sourced,
    and the documentation says that an agent can live-code intuitive ways to visualize a spec. The
    agent records the review of STORE-D001 and writes the passage, without naming the viewer until
-   it is published.
+   it is published. Built in code/spottor 160fca8: STORE-D001 is reviewed at that mode, noting that
+   markdown with a JSON block was weighed and declined; GUIDE-D010 (`options:agent_first:own`)
+   says a spec stays JSON, that any program can read it and that an agent can write a viewer on
+   request, and GUIDE-R011 puts that in the method guide's "Reading the spec", with a test. The
+   readme's "Read it your way" holds a hidden place for the viewer's link, filled once the viewer
+   is public.
 
    **Ruling (nikessel, 2026-12-02, in chat):** "Don't commit generated files in general." The
    views leave the repository (VIEW-R003 retires), and the agent audits it for other generated
    files. The viewer goes into a private repository that nikessel creates, under spottor's licence
    (MIT OR Apache-2.0), made reusable for any spottor spec: no paths of this machine, and the
    drafts and queue pages optional.
+
+   Built in code/spottor bd4b004. VIEW-D009 (`options:agent_first:own`) records the rule and
+   supersedes VIEW-D003; its other options were committed views and views in a build directory.
+   VIEW-R003 retires, with what only kept committed views fresh: V001 `view-out-of-step`, V002
+   `views-not-rendered` and their group, `render --check`, and the rewrite of the views in every
+   write. VIEW-R014 is new: `render` writes `views/.gitignore` holding `*`, so git ignores the
+   views in any repository, with a test. `docs/spec/spottor/views/` is no longer tracked; the
+   readme says how to render the views locally, and the guides, docs/format.md and
+   spottor.example.toml no longer say to commit them. The contexts of VIEW-R005, NEED-021,
+   CLI-R006, CLI-D013 and VIEW-D005 are reworded.
+
+   The audit for other generated files:
+   - `docs/spec/spottor/views/*.md`: written by `render`, so out of git.
+   - `docs/spec/spottor/code.json`: hashes recorded at each review, which cannot be derived again,
+     so kept.
+   - The items, `.retired/*.json`, `words.json` and `dictionary.json`: written by spottor, but they
+     are the source of truth, so kept.
+   - `tools/convert/data/overnight.json`: written by a script, but from inputs outside the
+     repository, and the converter reads it, so kept. Yours to rule on if the converter's input
+     should leave too.
+   - `Cargo.lock` and `tools/convert/Cargo.lock`: written by cargo, and committed by Rust's
+     convention for programs, so kept. Yours to rule on.
+   - The reports under `docs/spec/spottor/reports/` and the drafts: written by the agent, not by a
+     tool, so kept.
+   - spottor's parse cache sits under `.git/spottor`, never in the tree.
+
+   The viewer is made reusable for any spottor spec (no paths of this machine; drafts, queue and
+   comments optional; a made-up fixture spec; a readme for outsiders; LICENSE-MIT and
+   LICENSE-APACHE) and pushed to nikessel/spotter-viewer as
+   [PR #1](https://github.com/nikessel/spotter-viewer/pull/1), joined to the repository's initial
+   commit. Its history still holds this machine's paths and the old fixture, which is fine while
+   private; squash it before the repository goes public. The repository is spelt "spotter", the
+   tool "spottor".
+
+Batch 3 is applied, 2026-12-02.
