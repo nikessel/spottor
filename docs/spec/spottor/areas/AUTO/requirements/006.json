@@ -20,7 +20,7 @@
       },
       {
         "item": "NEED-004",
-        "revision": "739fd22e885f"
+        "revision": "bca72e6ac1c6"
       }
     ],
     "as_of": {
@@ -33,6 +33,12 @@
       {
         "from": "1cc3474d68f4",
         "to": "03e1f50345d6"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-004 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -192,13 +198,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each write to the strictest ceiling that reaches it.",
   "parents": [
     {
       "parent": "NEED-004",
-      "revision": "739fd22e885f"
+      "revision": "bca72e6ac1c6"
     }
   ],
   "risk": "low",

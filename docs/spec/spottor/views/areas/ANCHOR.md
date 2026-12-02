@@ -24,7 +24,7 @@ Anchors from items to content, the hashes that show drift, governed directories,
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
@@ -49,7 +49,7 @@ An **anchor** points a requirement at the content it implements or enforces. Onl
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** one-way
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -74,7 +74,7 @@ A directory takes git's tree hash, and a part of a file the blob hash of its sel
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -99,7 +99,7 @@ The reviewed hash is the one in the code record (ANCHOR-D010). A changed anchor 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -124,7 +124,7 @@ A stored prefix of the hash matches any full hash that starts with it.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
@@ -149,7 +149,7 @@ The section ends at the next heading of the same or a higher level (`##` ends at
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -174,7 +174,7 @@ The search covers the same file, or the file it was renamed to, as git finds an 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -199,7 +199,7 @@ The fix rewrites the key of the code record and every live requirement that name
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-013](../needs.md#need-013) Nothing goes unspecified unnoticed
@@ -224,7 +224,7 @@ The directories are `[govern] dirs` in `spottor.toml`, and the exclusions `[gove
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
@@ -249,7 +249,7 @@ Only ids the spec has given count (live, retired, tombstoned or unreadable items
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
@@ -274,7 +274,7 @@ Spec ids are kept out of content, so `spottor which FILE` is the way from a file
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-014](../needs.md#need-014) Whoever changes content finds the spec about it
@@ -299,7 +299,7 @@ A new file has no items yet, but those of its neighbours are likely the ones a c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -324,7 +324,7 @@ A reviewer judges drift by what changed, so the report shows the diff from the r
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -349,7 +349,7 @@ A requirement counts as built once it has an implementation anchor and no note o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -374,7 +374,7 @@ An **enforcer** is what keeps a requirement true, in classes from construction t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -399,7 +399,7 @@ Any anchor satisfies it, an enforcer alone included, while ANCHOR-R013 counts on
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -424,7 +424,7 @@ It is reported as C011, `code-record-missing`, whose level is fixed: the configu
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -449,7 +449,7 @@ A retired requirement counts as naming its records, so they stay with it. `spott
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -468,7 +468,7 @@ A weaker enforcer may name a reason the spec holds once. A reader needs the reas
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -487,7 +487,7 @@ An enforcer naming a shared reason the spec lacks gives no reason at all, as aft
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -506,7 +506,7 @@ A shared reason is written once in the spec and named by many enforcers. Amend a
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -529,7 +529,7 @@ A requirement whose code does part of its statement says in words what is left, 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -554,7 +554,7 @@ The warning is C013. A deferral of the build, held by the requirement or its are
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -577,7 +577,7 @@ The share of built requirements counts only those built in full, so that one bui
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -600,7 +600,7 @@ A reader of `show`, an area page or the trace table sees what of a requirement i
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -623,7 +623,7 @@ The format is read from `extensions.objectFormat` in the config of the repositor
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -821,7 +821,7 @@ F14 (nikessel, 2026-11-23) gave the example of a privacy policy in markdown as c
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `construction`
@@ -922,7 +922,7 @@ Draft SG-CONT-05 kept this from toulmin 0.6.0, minus its measurement classes, wh
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `govern`, `spec`
@@ -1011,7 +1011,7 @@ F19 (nikessel, 2026-11-23): any directory, with configuration that cascades. Ses
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `content file`, `id`, `spec`
@@ -1111,7 +1111,7 @@ The review pass after the build found that the scan reads fewer files than "a co
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `govern`
@@ -1289,7 +1289,7 @@ Draft SG-CONT-09 raised the question, marked for review, noting that the reviewe
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `code record`, `selector`, `spec`
 
@@ -1464,7 +1464,7 @@ The 151 copies came from the build of 2026-11-25, when every requirement was anc
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `anchor`, `defer`, `rest`
 
@@ -1574,7 +1574,7 @@ Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (ru
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -1753,7 +1753,7 @@ It was first ruled together with what an anchor selects, as ANCHOR-D001, and spl
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** one-way
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `blob`, `content`, `git`

@@ -124,7 +124,7 @@ fn ids_numbers_code_and_quoted_literals_are_not_words() {
 #[test]
 fn a_statement_over_the_word_limit_is_an_error() {
     let (mut f, need) = base();
-    f.spec.file.settings.word_limit = 5;
+    f.spec.file.settings.word_limit = 8;
     requirement(&mut f, need, "fixture SHALL do it.");
     assert_eq!(lang_codes(&f), vec![]);
     f.spec.file.settings.word_limit = 3;
@@ -154,18 +154,100 @@ fn a_requirement_off_the_pattern_of_a_requirement_is_an_error() {
     assert_eq!(lang_codes(&f), vec![]);
 }
 
-#[test]
-fn a_need_keeps_the_pattern_of_a_requirement_with_the_product_as_subject() {
+/// The fixture with its need's statement set.
+fn need_says(statement: &str) -> (Fixture, NeedId) {
     let mut f = Fixture::new();
     let g = f.group(901);
     let need = f.need(901, &[g]);
-    f.spec.needs.get_mut(&need).unwrap().statement = "It is so.".into();
-    assert_eq!(lang_codes(&f), vec![Code::NotRequirementPattern]);
-    f.spec.file.subjects.systems = vec!["tool".into()];
-    f.spec.needs.get_mut(&need).unwrap().statement = "The tool SHALL do it.".into();
-    assert_eq!(lang_codes(&f), vec![Code::NeedSubjectNotProduct]);
-    f.spec.needs.get_mut(&need).unwrap().statement = "fixture SHALL do it.".into();
+    f.spec.needs.get_mut(&need).unwrap().statement = statement.into();
+    (f, need)
+}
+
+#[test]
+fn a_need_says_which_group_needs_its_subject_to_do_what() {
+    for ok in [
+        "A group 901 needs fixture to do it.",
+        "The group 901 needs fixture never to do it.",
+        "WHEN a need is so, group 901 need fixture not to do it.",
+        "WHERE it is so, IF it is not, THEN a group 901 needs fixture to do it.",
+    ] {
+        let (f, _) = need_says(ok);
+        assert_eq!(lang_codes(&f), vec![], "{ok}");
+    }
+    for (bad, why) in [
+        ("It is so.", "`need` or `needs`"),
+        ("fixture SHALL do it.", "no SHALL"),
+        ("A group 901 needs fixture SHALL do it.", "no SHALL"),
+        ("A group 901 needs fixture do it.", "`to`"),
+        (
+            "A group 901 needs fixture to do it WHEN it is so.",
+            "before the user group",
+        ),
+    ] {
+        let (f, _) = need_says(bad);
+        let found = lang(&f);
+        assert_eq!(
+            found.iter().map(|d| d.code).collect::<Vec<_>>(),
+            vec![Code::NotNeedPattern],
+            "{bad}"
+        );
+        assert!(found[0].message.contains(why), "{bad}: {found:?}");
+    }
+}
+
+#[test]
+fn a_need_names_a_user_group_the_spec_declares() {
+    let (mut f, need) = need_says("A spike needs fixture to do it.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UndeclaredStakeholder]
+    );
+    assert!(found[0].message.contains("`A spike`"), "{found:?}");
+    assert!(
+        found[0].help.as_deref().unwrap().contains("group 901"),
+        "{found:?}"
+    );
+    // A retired group is no longer declared.
+    f.spec.needs.get_mut(&need).unwrap().statement = "A group 901 needs fixture to do it.".into();
     assert_eq!(lang_codes(&f), vec![]);
+    let g = *f.spec.groups.keys().next().unwrap();
+    f.spec.groups.get_mut(&g).unwrap().core.status =
+        serde_json::from_str(r#"{"retired": {"since": "2026-12-01", "cause": "deleted"}}"#)
+            .unwrap();
+    f.save();
+    // Saving writes the retired file; the live one is left to remove.
+    fs::remove_file(f.root().join("spec/groups/901.json")).unwrap();
+    let codes: Vec<Code> = f.check().iter().map(|d| d.code).collect();
+    assert!(codes.contains(&Code::UndeclaredStakeholder), "{codes:?}");
+}
+
+#[test]
+fn a_need_names_the_product_or_a_declared_system_as_its_subject() {
+    let (mut f, need) = need_says("A group 901 needs the spike to do it.");
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UndeclaredSubject]
+    );
+    assert!(
+        found[0].help.as_deref().unwrap().contains("fixture"),
+        "{found:?}"
+    );
+    f.spec.file.subjects.systems = vec!["spike".into()];
+    assert_eq!(lang_codes(&f), vec![]);
+    f.spec.needs.get_mut(&need).unwrap().statement =
+        "A group 901 needs the fixture to do it.".into();
+    let found = lang(&f);
+    assert_eq!(
+        found.iter().map(|d| d.code).collect::<Vec<_>>(),
+        vec![Code::UndeclaredSubject]
+    );
+    assert_eq!(
+        found[0].help.as_deref(),
+        Some("write `fixture`"),
+        "{found:?}"
+    );
 }
 
 #[test]
@@ -253,6 +335,10 @@ fn a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it() {
         .insert(Code::JoinedActs, "The two are one aim.".into())
         .unwrap();
     assert_eq!(lang_codes(&f), vec![]);
+    // A need's response, what follows `to`, is held to one act as well.
+    f.spec.needs.get_mut(&need).unwrap().statement =
+        "A group 901 needs fixture to do it and do it again.".into();
+    assert_eq!(lang_codes(&f), vec![Code::JoinedActs]);
 }
 
 #[test]
@@ -551,7 +637,7 @@ fn repo() -> tempfile::TempDir {
             "--title",
             "N",
             "--statement",
-            "Demo SHALL do it.",
+            "An author needs Demo to do it.",
             "--serves",
             "GROUP-001=high/likely@2027-01-25",
         ],

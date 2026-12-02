@@ -24,7 +24,7 @@ What brings an item back for review: a changed revision, a fallen grade or an ev
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Revisions change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -49,7 +49,7 @@ A **revision** is a hash of the fields that carry an item's meaning; a **due** i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grades change in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -76,7 +76,7 @@ The grade is not part of the item's revision, so a rise brings nothing back; a l
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -101,7 +101,7 @@ Assumptions, reports and each link from a need to a user group hold a grade, and
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -126,7 +126,7 @@ The point is a date or an event, and a chain of events ends in a backstop (REVIE
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A chain is a property of the events of the whole spec, which no type can rule out.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -151,7 +151,7 @@ A chain is bounded when an event in it has a date: a named event's backstop; for
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (Grounds grow weak in spec files between runs, which the compiler cannot see.)
 - **Refines:** [NEED-009](../needs.md#need-009) A commitment is never on unstated weak grounds
@@ -176,7 +176,7 @@ A ground is weak below `[review] weak_below` (medium by default). The wait is a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -201,7 +201,7 @@ A review clears it: it drops each deferral whose point has come, and any deferra
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -226,7 +226,7 @@ Only warnings about the deferred act are held back, whether the item's own act o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -258,7 +258,7 @@ A named event is a trigger only a person sees; firing it by hand is how spottor 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -283,7 +283,7 @@ An event comes when it happens, or when one of its bounds comes: a named event's
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -308,7 +308,7 @@ Whoever meets a deferral later needs to know why the work waits, to judge whethe
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -333,7 +333,7 @@ The last line reads `2 errors, 5 warnings, 3 due for review`, and leaves the due
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -358,7 +358,7 @@ Recording the revisions a review read is what stops the reviewed item's citation
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -387,7 +387,7 @@ F18 (2026-11-23) left open whether items citing a rephrased item are told. `--wo
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -412,7 +412,7 @@ The wait comes from the kind's entry in `[review.kinds]`, else `[review.points]`
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -445,7 +445,7 @@ The deferral is kept in the area's `area.json`, in `deferrals`, with the same sh
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -470,7 +470,7 @@ Putting off a due review is the most common deferral; recording it keeps a revie
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -502,7 +502,7 @@ A person's feedback is what ends an item being taken without a human (REVIEW-D02
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -527,7 +527,7 @@ The person is taken from the write's author: an agent records a review only for 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -552,7 +552,7 @@ How much context the viewer and the agent show depends on how long ago a human l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -581,7 +581,7 @@ Round 3, question 4 of the design of context (2026-11-26) asked how such a chang
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -610,7 +610,7 @@ A code record is shared, so reviewing it for one requirement brings back the con
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-012](../needs.md#need-012) The spec and the content it governs stay in step
@@ -642,7 +642,7 @@ A write through `spottor context`, or `spottor context ID --reviewed`, sets `as_
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -670,7 +670,7 @@ The pass runs in the write transaction, over what the write touched, so every co
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
 - **Deferred:** build until 2027-01-25: The spec keeps no date for three kinds of event, and no ruling yet says it should.
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-010](../needs.md#need-010) A claim that no content can show false comes back for review
@@ -1385,7 +1385,7 @@ F18 (2026-11-23) found that toulmin 0.6.0 rewrote an item in place under the sam
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `rest`, `review`, `revision`
@@ -1470,7 +1470,7 @@ No session batch asked it. Draft SG-GRND-04 of the agent's draft spec of 2026-11
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `author`, `confidence`, `kind`, `review`
@@ -2590,7 +2590,7 @@ It was first ruled together with whether the check exists, as REVIEW-D006, and s
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `review`
 
@@ -2657,7 +2657,7 @@ It was first ruled together with how a review is held, as REVIEW-D019, and split
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`, `review`
 
@@ -2851,7 +2851,7 @@ It was first ruled together with what counts as a human having seen an item, as 
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

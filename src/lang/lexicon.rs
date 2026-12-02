@@ -85,6 +85,8 @@ pub struct Lexicon<'a> {
     product: Vec<String>,
     /// The systems a statement may name as its subject, in words.
     systems: BTreeSet<Vec<String>>,
+    /// The user groups a need may name, in words without a leading article.
+    groups: BTreeSet<Vec<String>>,
 }
 
 /// Each form a term may be written in: its name, then its inflections.
@@ -111,6 +113,21 @@ fn split(form: &str) -> Vec<String> {
     form.split_whitespace().map(str::to_owned).collect()
 }
 
+/// The words of a name of a user group as a need compares them: without a leading `a`, `an` or
+/// `the`, and with its first word uncapitalised.
+pub fn group_words(words: &[String]) -> Vec<String> {
+    let plain = |w: &String| uncapitalised(w).unwrap_or_else(|| w.clone());
+    let rest = match words.first().map(plain).as_deref() {
+        Some("a" | "an" | "the") => &words[1..],
+        _ => words,
+    };
+    let mut out = rest.to_vec();
+    if let Some(first) = out.first_mut() {
+        *first = plain(first);
+    }
+    out
+}
+
 /// The word with its first letter in lower case, when it is capitalised as at the start of a
 /// sentence (`The`, `A`); `None` for a word all in capitals (`JSON`) or already lower case.
 pub fn uncapitalised(word: &str) -> Option<String> {
@@ -134,6 +151,7 @@ impl<'a> Lexicon<'a> {
             elsewhere: HashMap::new(),
             product: split(&spec.file.subjects.product),
             systems: BTreeSet::new(),
+            groups: BTreeSet::new(),
         };
         for w in vocabulary.iter().flat_map(|v| v.words.iter()) {
             lex.add(w, Entry::Word);
@@ -155,6 +173,14 @@ impl<'a> Lexicon<'a> {
         {
             lex.add(s, Entry::Word);
             lex.systems.insert(split(s));
+        }
+        for group in spec.groups.values() {
+            if group.core.status.is_retired() {
+                continue;
+            }
+            let words = group_words(&split(&group.core.title));
+            lex.add(&words.join(" "), Entry::Word);
+            lex.groups.insert(words);
         }
         lex.terms(builtin::terms(), Home::Builtin);
         lex.terms(&spec.dictionary, Home::Spec);
@@ -259,6 +285,16 @@ impl<'a> Lexicon<'a> {
     /// Whether these words name a system the spec declares.
     pub fn is_system(&self, words: &[String]) -> bool {
         self.systems.contains(words)
+    }
+
+    /// Whether these words, compared as [`group_words`] does, name a user group the spec declares.
+    pub fn is_group(&self, words: &[String]) -> bool {
+        self.groups.contains(&group_words(words))
+    }
+
+    /// The user groups a need may name, for messages.
+    pub fn groups(&self) -> impl Iterator<Item = String> + '_ {
+        self.groups.iter().map(|w| w.join(" "))
     }
 
     /// The systems a statement may name, for messages.

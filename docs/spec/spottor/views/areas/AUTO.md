@@ -62,7 +62,7 @@ The acts are `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -94,7 +94,7 @@ The **author** is a person, named by `--author` or else by git's `user.name`, or
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -245,7 +245,7 @@ A spec gets its autonomy setup before its first item, so the agent knows how far
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -305,7 +305,7 @@ AUTO-D012 low for nikessel, area risk low: Risk is nested
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -339,7 +339,7 @@ Only the human can say when they are working, so a toggle the human makes opens 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -364,7 +364,7 @@ The timeout is `[activity] timeout`: minutes (`30m`), hours (`2h`) or `off`; 30 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -393,7 +393,7 @@ The rule is nikessel's, from the batch 11 follow-up (2026-11-25): logs from seve
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -418,7 +418,7 @@ A mode below autonomous claims a human took part, so where the configuration ask
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -443,7 +443,7 @@ The **current spec** is named in `.git/spottor/current-spec`, local to each clon
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-031](../needs.md#need-031) Time is measured, not estimated
@@ -469,7 +469,7 @@ The statement says "of each spec", while the code and its test give each human's
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -530,7 +530,7 @@ Only `autonomous` is above `recommend`; an `unknown` mode does not count. The co
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -563,7 +563,7 @@ A record named by no requirement is an error (C012), and so is a requirement tha
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -653,7 +653,7 @@ The default is the area's entry for context, else the spec's, else `autonomous`.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -678,7 +678,7 @@ The ceiling is the stricter of the spec's and the area's entries for context, `a
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -705,7 +705,7 @@ Its enforcer is construction: `context` is a value of the act type, so the act c
 
 - **Status:** active since 2026-11-30
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -730,7 +730,7 @@ Under a ceiling below `autonomous`, a write whose mode nobody knows is shown to 
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -755,7 +755,7 @@ Each order has its own outcomes: `options:agent_first` is `picked` or `own`, `op
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-002](../needs.md#need-002) The human decides how far the agent goes
@@ -780,7 +780,7 @@ A write a human answered names what they saw and answered, which no setup can kn
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -807,7 +807,7 @@ Records from before modes held an outcome keep their old value as `before:OLD`; 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `period`, `tool`
@@ -1080,7 +1080,7 @@ F46 (2026-11-25) asked for the log to be in git, but designed so that it does no
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1284,7 +1284,7 @@ Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with thr
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `kind`, `rung`, `setup`, `spec`
@@ -1365,7 +1365,7 @@ F1 (2026-11-23) asked that the first thing settled on any spec be its autonomy: 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `grade`
@@ -1435,7 +1435,7 @@ F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `ceiling`, `criticality`, `spec`
@@ -1526,7 +1526,7 @@ F6 (2026-11-23) asked for nested risk, and for modes and risk to stay in the typ
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`, `code`, `mode`
@@ -1723,7 +1723,7 @@ It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/conte
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-30
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `mode`
@@ -1880,7 +1880,7 @@ AUTO-D023 (2026-12-02) moved delegation into the mode, as `delegated`, and the r
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1949,7 +1949,7 @@ nikessel raised F4 and F7 on 2026-11-23 (session 0). Draft SG-AUTO-07 (2026-11-2
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `activity log`, `check-in`, `spottor`
@@ -2293,7 +2293,7 @@ The item put to nikessel counted 22 values; the enum has 25, 13 and the 12 of th
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -2487,7 +2487,7 @@ Listed by the fidelity review of the build (2026-11-25) under "Statements that c
 
 - **Status:** proposed since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 

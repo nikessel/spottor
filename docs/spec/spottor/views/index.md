@@ -11,7 +11,6 @@
 | [AUTO-D012](areas/AUTO.md#auto-d012) What risk changes | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D019](areas/AUTO.md#auto-d019) How the way to disagree is kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [AUTO-D020](areas/AUTO.md#auto-d020) How check-ins are kept | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
-| [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement | nikessel | low, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47). |
 | [ANCHOR-D004](areas/ANCHOR.md#anchor-d004) What a heading anchor selects | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D006](areas/ANCHOR.md#anchor-d006) How a spec says which content must be governed | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
 | [ANCHOR-D007](areas/ANCHOR.md#anchor-d007) Whether content files may name spec items by id | nikessel | medium, review 2027-01-25 | The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47). |
@@ -123,6 +122,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | grade comes back | [EV-004](needs.md#ev-004) Research: one parent or several |
 | 2027-01-25 | grade comes back | [EV-005](needs.md#ev-005) Research: measuring time, focus and churn |
 | 2027-01-25 | grade comes back | [EV-006](needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings |
+| 2027-01-25 | grade comes back | [EV-007](needs.md#ev-007) Research: the shape of a need's statement |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D001](areas/GUIDE.md#guide-d001) Where the text of the guides is kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D003](areas/GUIDE.md#guide-d003) How the rules for each kind of item are given |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D004](areas/GUIDE.md#guide-d004) Where spottor says when it pays off |
@@ -131,7 +131,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-01-25 | taken on behalf of nikessel: comes back | [GUIDE-D008](areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D002](areas/LANG.md#lang-d002) Which words a statement may use |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning |
-| 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D006](areas/LANG.md#lang-d006) How a response that joins two acts is reported |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held |
 | 2027-01-25 | taken on behalf of nikessel: comes back | [LANG-D008](areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it |
@@ -246,9 +245,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | non-goal | 0 | 2 | 0 | 0 | 2 |
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 3 | 0 | 0 | 3 |
-| report | 0 | 6 | 0 | 0 | 6 |
-| requirement | 0 | 192 | 0 | 4 | 196 |
-| decision | 0 | 161 | 0 | 26 | 187 |
+| report | 1 | 6 | 0 | 0 | 7 |
+| requirement | 0 | 195 | 0 | 4 | 199 |
+| decision | 0 | 161 | 0 | 27 | 188 |
 | question | 34 | 0 | 0 | 5 | 39 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 0 | 0 |
@@ -260,7 +259,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 - [AUTO](areas/AUTO.md) Automation: How much the agent decides: modes on each write, the autonomy setup and its ceilings, risk, the activity log, check-ins and what autonomy later costs. (requirements: 27, decisions: 18)
 - [CLI](areas/CLI.md) Command line: The commands, their output and exit codes, the levels of diagnostics, and the way a spec moves between branches and areas. (requirements: 20, decisions: 21)
 - [GUIDE](areas/GUIDE.md) Guidance: The guides that the binary prints, and what they tell an agent or a person to do. (requirements: 10, decisions: 8)
-- [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 14, decisions: 9)
+- [LANG](areas/LANG.md) Controlled language: The words a statement may use, the shapes of statements by kind, and the checks of each text against them. (requirements: 17, decisions: 9)
 - [MODEL](areas/MODEL.md) Item model: The kinds of item and their types, the links between them, the one lifecycle, user groups, and the grades of the statements the spec relies on. (requirements: 27, decisions: 35)
 - [PARSE](areas/PARSE.md) Parsers: How each type of content file is read: as bytes, by the built-in Rust parser, or by a custom parser. (requirements: 12, decisions: 10)
 - [REVIEW](areas/REVIEW.md) Review: What brings an item back for review: a changed revision, a fallen grade or an event that fires; waits, chains, backstops and when an item is due. (requirements: 25, decisions: 27)

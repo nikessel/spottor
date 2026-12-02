@@ -12,7 +12,7 @@
     "refs": [
       {
         "item": "NEED-011",
-        "revision": "123d632420a7"
+        "revision": "e0b729a8c0b6"
       },
       {
         "item": "WONT-001",
@@ -33,6 +33,12 @@
       {
         "from": "32d3584dd9eb",
         "to": "ea90ad4fc43e"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-011 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -120,13 +126,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a non-goal names no guard, THEN spottor SHALL report a warning.",
   "parents": [
     {
       "parent": "NEED-011",
-      "revision": "123d632420a7"
+      "revision": "e0b729a8c0b6"
     }
   ],
   "risk": "low",

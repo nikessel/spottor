@@ -7,16 +7,16 @@
   },
   "context": {
     "summary": "A requirement in one fixed pattern says when it applies, who acts and what is done, so every requirement reads the same way.",
-    "overview": "The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <subject> SHALL [NOT] <response>.` One sentence, one `SHALL`, the clauses in that order, each at most once and closed by a comma. A need's statement is held to the same pattern (LANG-D005). The error says what is wrong: no `SHALL`, a clause out of order, or a clause after `SHALL`.",
+    "overview": "The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <subject> SHALL [NOT] <response>.` One sentence, one `SHALL`, the clauses in that order, each at most once and closed by a comma. A need has a pattern of its own (LANG-R015). The error says what is wrong: no `SHALL`, a clause out of order, or a clause after `SHALL`.",
     "refs": [
       {
-        "item": "LANG-D005",
-        "revision": "b98475879de9"
+        "item": "LANG-R015",
+        "revision": "222a10c1c411"
       }
     ],
     "as_of": {
       "revision": "307d930b0f6d",
-      "code": "9894adac4496"
+      "code": "96d534826775"
     }
   },
   "review": {
@@ -24,6 +24,12 @@
       {
         "from": "1a94a0114c30",
         "to": "307d930b0f6d"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -99,13 +105,73 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a requirement does not follow the pattern of a requirement, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-016",
-      "revision": "a43d7986195c"
+      "revision": "cb047a18ae72"
     }
   ],
   "risk": "low",
@@ -138,11 +204,6 @@
     ]
   },
   "cites": {
-    "decisions": {
-      "LANG-D005": {
-        "revision": "b98475879de9"
-      }
-    },
     "terms": {
       "spottor": "582a21b00904"
     }

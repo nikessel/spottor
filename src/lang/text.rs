@@ -1,9 +1,10 @@
 //! Checking one text against the language of its scope.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::Range;
 
 use super::builtin::{MODAL_WORDS, VAGUE_WORDS};
-use super::ears::{self, Shape};
+use super::ears::{self, NeedShape};
 use super::lexicon::{Entry, Lexicon, TermRef, uncapitalised};
 use super::token::{Keyword, Token, TokenKind, tokenize};
 use crate::diag::Code;
@@ -14,7 +15,8 @@ use crate::model::link::TermName;
 pub enum TextKind {
     /// A requirement's statement: every word, the length, the pattern and its subject.
     Requirement,
-    /// A need's statement: as a requirement's, with the product as its subject.
+    /// A need's statement: every word, the length, the pattern of a need, its user group and its
+    /// subject.
     Need,
     /// A ruling: every word and the length of each sentence.
     Ruling,
@@ -77,6 +79,8 @@ struct Scan<'l, 'a, 't> {
     kind: TextKind,
     /// Tokens that belong to a phrase of a term, after its first word.
     in_phrase: BTreeSet<usize>,
+    /// The verb `need` or `needs` of a need, which is grammar and not a use of a term.
+    pivot: Option<usize>,
     out: Analysis<'a>,
 }
 
@@ -93,12 +97,19 @@ pub fn analyse<'a>(
         tokens: &tokens,
         kind,
         in_phrase: BTreeSet::new(),
+        pivot: None,
         out: Analysis::default(),
     };
+    let need = (kind == TextKind::Need).then(|| ears::parse_need(&tokens));
+    scan.pivot = need.as_ref().and_then(|n| n.as_ref().ok()).map(|n| n.pivot);
     scan.keywords();
     scan.words();
     if kind.is_statement() {
-        scan.statement(limits);
+        scan.length(limits);
+        match need {
+            Some(need) => scan.need(need),
+            None => scan.statement(),
+        }
     } else if matches!(kind, TextKind::Ruling | TextKind::Statement) {
         scan.sentences(limits);
     }
@@ -148,6 +159,7 @@ impl<'a> Scan<'_, 'a, '_> {
         while i < self.tokens.len() {
             let t = self.tokens[i];
             i += match t.kind {
+                TokenKind::Word if self.pivot == Some(i) => 1,
                 TokenKind::Word => self.word(i),
                 _ => 1,
             };
@@ -242,7 +254,7 @@ impl<'a> Scan<'_, 'a, '_> {
         tokens.iter().filter(|t| t.counts()).count()
     }
 
-    fn statement(&mut self, limits: Limits) {
+    fn length(&mut self, limits: Limits) {
         let n = Self::count(self.tokens);
         if n > limits.word_limit {
             self.add(
@@ -254,10 +266,13 @@ impl<'a> Scan<'_, 'a, '_> {
                 "split it into two, or say it in fewer words",
             );
         }
+    }
+
+    fn statement(&mut self) {
         match ears::parse(self.tokens) {
             Ok(shape) => {
-                self.subject(&shape);
-                self.acts(&shape);
+                self.subject(shape.subject.clone());
+                self.acts(shape.response.clone());
             }
             Err(e) => self.add(
                 Code::NotRequirementPattern,
@@ -267,8 +282,51 @@ impl<'a> Scan<'_, 'a, '_> {
         }
     }
 
-    fn subject(&mut self, shape: &Shape) {
-        let tokens = &self.tokens[shape.subject.clone()];
+    fn need(&mut self, need: Result<NeedShape, ears::ShapeError>) {
+        match need {
+            Ok(shape) => {
+                self.stakeholder(shape.stakeholder.clone());
+                self.subject(shape.subject.clone());
+                self.acts(shape.response.clone());
+            }
+            Err(e) => self.add(
+                Code::NotNeedPattern,
+                format!("{e}"),
+                "write [WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <user group> needs <subject> [never | not] to <response>.",
+            ),
+        }
+    }
+
+    fn stakeholder(&mut self, range: Range<usize>) {
+        let tokens = &self.tokens[range];
+        let words: Option<Vec<String>> = tokens
+            .iter()
+            .map(|t| {
+                matches!(t.kind, TokenKind::Word | TokenKind::Number).then(|| t.text.to_owned())
+            })
+            .collect();
+        if words.is_some_and(|w| self.lexicon.is_group(&w)) {
+            return;
+        }
+        let shown = tokens.iter().map(|t| t.text).collect::<Vec<_>>().join(" ");
+        let groups: Vec<String> = self.lexicon.groups().collect();
+        let help = if groups.is_empty() {
+            "declare the group with `spottor new group`".to_owned()
+        } else {
+            format!(
+                "name one of: {}, with `a`, `an` or `the` before it as reads best; or declare the group with `spottor new group`",
+                groups.join(", ")
+            )
+        };
+        self.add(
+            Code::UndeclaredStakeholder,
+            format!("`{shown}` is not a user group the spec declares"),
+            help,
+        );
+    }
+
+    fn subject(&mut self, range: Range<usize>) {
+        let tokens = &self.tokens[range];
         let shown = tokens.iter().map(|t| t.text).collect::<Vec<_>>().join(" ");
         let mut words: Vec<String> = Vec::new();
         for t in tokens {
@@ -302,17 +360,14 @@ impl<'a> Scan<'_, 'a, '_> {
         };
         let product_name = product.join(" ");
         match declared {
-            Some(true) => {}
-            Some(false) if self.kind == TextKind::Need => self.add(
-                Code::NeedSubjectNotProduct,
-                format!("the subject of a need is the product, and this one is `{shown}`"),
-                format!("write `{product_name} SHALL let <a user> <act>`"),
-            ),
-            Some(false) => {}
+            Some(_) => {}
             None if the && is_product(rest) => self.add(
                 Code::UndeclaredSubject,
                 format!("`{shown}`: the product is named by its name alone"),
-                format!("write `{product_name} SHALL`"),
+                match self.kind {
+                    TextKind::Need => format!("write `{product_name}`"),
+                    _ => format!("write `{product_name} SHALL`"),
+                },
             ),
             None => {
                 let systems: Vec<String> =
@@ -331,8 +386,8 @@ impl<'a> Scan<'_, 'a, '_> {
         }
     }
 
-    fn acts(&mut self, shape: &Shape) {
-        let joined = shape.response.clone().find_map(|i| {
+    fn acts(&mut self, mut response: Range<usize>) {
+        let joined = response.find_map(|i| {
             let t = self.tokens[i];
             let joins = t.kind == TokenKind::Word
                 && !self.in_phrase.contains(&i)

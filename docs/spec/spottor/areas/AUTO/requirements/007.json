@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-002",
-        "revision": "3275464c70a9"
+        "revision": "16bf48036a45"
       },
       {
         "item": "AUTO-R029",
@@ -38,6 +38,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-002 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -221,13 +225,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL refuse the first item of a spec until its setup holds a default mode.",
   "parents": [
     {
       "parent": "NEED-002",
-      "revision": "3275464c70a9"
+      "revision": "16bf48036a45"
     }
   ],
   "risk": "low",

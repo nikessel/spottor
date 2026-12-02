@@ -16,7 +16,7 @@
       },
       {
         "item": "NEED-031",
-        "revision": "b640f8db0c8b"
+        "revision": "c15b7e8e6aca"
       }
     ],
     "as_of": {
@@ -29,6 +29,12 @@
       {
         "from": "1c2e1de83457",
         "to": "d38e2863272b"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -116,13 +122,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a human toggles activity on, spottor SHALL start a period in the activity log.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "b640f8db0c8b"
+      "revision": "c15b7e8e6aca"
     }
   ],
   "risk": "low",

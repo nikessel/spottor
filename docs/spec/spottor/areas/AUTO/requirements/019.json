@@ -20,7 +20,7 @@
       },
       {
         "item": "NEED-005",
-        "revision": "2606992683cf"
+        "revision": "0c841235da99"
       }
     ],
     "as_of": {
@@ -39,6 +39,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -198,13 +202,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "2606992683cf"
+      "revision": "0c841235da99"
     }
   ],
   "risk": "low",

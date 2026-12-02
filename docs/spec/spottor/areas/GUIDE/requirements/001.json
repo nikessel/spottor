@@ -30,6 +30,12 @@
         "from": "f8245b3fd273",
         "to": "52349d3fedf2"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -92,13 +98,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print each guide without a repository.",
   "parents": [
     {
       "parent": "NEED-016",
-      "revision": "a43d7986195c"
+      "revision": "cb047a18ae72"
     }
   ],
   "risk": "low",

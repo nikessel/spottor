@@ -15,13 +15,21 @@
       },
       {
         "item": "NEED-032",
-        "revision": "f71c2f7e0d2a"
+        "revision": "4d6e476abfef"
       }
     ],
     "as_of": {
       "revision": "bbda0478d78f",
-      "code": "0241b1afb74c"
+      "code": "b71cc6b60c1f"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-032 (naming the author where it named a user) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
   },
   "writes": [
     {
@@ -179,13 +187,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL ship an example configuration that sets every option to the value it takes when not set.",
   "parents": [
     {
       "parent": "NEED-032",
-      "revision": "f71c2f7e0d2a"
+      "revision": "4d6e476abfef"
     }
   ],
   "risk": "low",

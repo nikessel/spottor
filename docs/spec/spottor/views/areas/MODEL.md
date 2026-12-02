@@ -23,7 +23,7 @@ The kinds of item and their types, the links between them, the one lifecycle, us
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The grade is read from a spec file at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -49,7 +49,7 @@ It covers every grade wherever it sits: an assumption, a report, a need's link t
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -74,7 +74,7 @@ The reason is part of the later link's type and may not be blank, so a file with
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (A cycle is a property of the whole graph, which no type can rule out.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -99,7 +99,7 @@ Only links from a requirement to a parent requirement can loop: needs and non-go
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The spec files on disk decide whether an area exists, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -124,7 +124,7 @@ Every requirement belongs to an area (MODEL-D016), and a spec starts with work f
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The areas and their dependencies are data of a spec, which the compiler cannot see.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -149,7 +149,7 @@ It covers every pinned link: parents, cited decisions, assumptions and reports. 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -174,7 +174,7 @@ One need can be certain for the author and weak for open-source users (MODEL-D03
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -203,7 +203,7 @@ From the agent's proposals on ids colliding across branches (SG-IDEN-02, 2026-11
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -227,7 +227,7 @@ Git reports the common case itself, since each live item is a file named by its 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -277,7 +277,7 @@ The lifecycle is a single field of the shared part of every item's type, so an i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -310,7 +310,7 @@ spottor status MODEL-Q001 retired --cause answered
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction; test (The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see.)
 - **Refines:** [NEED-019](../needs.md#need-019) The spec holds what matters now, without losing what came before
@@ -335,7 +335,7 @@ Why an item left force is part of the record: for a reader who finds it, and for
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-008](../needs.md#need-008) A reader knows how far to trust each item
@@ -360,7 +360,7 @@ It is a warning, not an error, so a need can be written before its groups are se
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-006](../needs.md#need-006) Decisions come before the content that carries them out
@@ -388,7 +388,7 @@ Written by the agent on 2026-11-25, because NEED-006 had no requirement of its o
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-011](../needs.md#need-011) A builder adds nothing unwanted
@@ -416,7 +416,7 @@ Written by the agent on 2026-11-25 for NEED-011, which had no requirement. The s
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -452,7 +452,7 @@ A context holds four levels of text, references pinned at a revision, the review
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -479,7 +479,7 @@ The other way round: when the revision changes, the context is due for another l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -513,7 +513,7 @@ A decision holds `question` and `options` (each with summary, gain, cost and sha
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -538,7 +538,7 @@ Every live item needs a summary. A decision also needs its question, at least tw
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -563,7 +563,7 @@ Each level is counted on its own. The bound comes from the kind's own `[context.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -592,7 +592,7 @@ A fence that is never closed leaves the rest of the level uncounted.
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -617,7 +617,7 @@ A retired item still exists, so a reference to it passes. For an id that was ren
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -642,7 +642,7 @@ The quote must appear in the report's markdown once runs of whitespace are squee
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 unlinked at before:recommend:agent_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -667,7 +667,7 @@ Writing context through spottor pins each reference, records the write as its ow
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -692,7 +692,7 @@ Only decisions and questions hold options; `spottor options` refuses any other k
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -721,7 +721,7 @@ Written on 2026-11-26 with the context design; MODEL-R014 was retired the same d
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -1031,7 +1031,7 @@ Session 2, batch 1, question 2 (2026-11-24) asked whether every kind shares a li
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 
@@ -2300,7 +2300,7 @@ F39 came from session 2, batch 3 (2026-11-24). Batch 5, question 2 (2026-11-25) 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 
 **Summary.**
@@ -2811,7 +2811,7 @@ It was first ruled together with where a need's grade sits, as MODEL-D015, and s
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 status at before:options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-003](../needs.md#ev-003) Briefing 2: the item model
 - **Terms:** `grade`
@@ -2989,7 +2989,7 @@ It was first ruled together with how a finding is kept, as MODEL-D020, and split
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** 2026-11-27
-- **Last write:** 2026-11-27 context at before:options:human_first by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Terms:** `context`
 

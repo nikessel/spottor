@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-012",
-        "revision": "6537d467ba39"
+        "revision": "7bd07b858d4c"
       }
     ],
     "as_of": {
@@ -28,6 +28,12 @@
       {
         "from": "b20d020c15e0",
         "to": "e0517e3afe86"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-012 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -91,13 +97,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a requirement names code that has no record, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-012",
-      "revision": "6537d467ba39"
+      "revision": "7bd07b858d4c"
     }
   ],
   "risk": "low",

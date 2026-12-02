@@ -28,8 +28,16 @@
       }
     ],
     "as_of": {
-      "revision": "0cc9b06f8158"
+      "revision": "f5d1af312ddd"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "0cc9b06f8158",
+        "to": "f5d1af312ddd"
+      }
+    ]
   },
   "writes": [
     {
@@ -53,9 +61,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL give its caller no more output than the caller is able to use.",
+  "statement": "An author needs spottor to give its caller no more output than the caller is able to use.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -68,6 +100,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "spottor": "582a21b00904"
   }
 }

@@ -16,13 +16,19 @@
       }
     ],
     "as_of": {
-      "revision": "51689bdb2463"
+      "revision": "7ced4d5891ea"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "51689bdb2463",
+        "to": "7ced4d5891ea"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -64,9 +70,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.",
+  "statement": "An author needs spottor to let them take a decision only on a solid basis, or with the risk accepted on the record.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

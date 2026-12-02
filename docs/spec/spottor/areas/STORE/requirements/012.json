@@ -33,6 +33,12 @@
         "from": "a360efb6cef6",
         "to": "e219bfd3276e"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-030 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -155,13 +161,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF its index is unreadable, THEN spottor SHALL build the index again from the content.",
   "parents": [
     {
       "parent": "NEED-030",
-      "revision": "e331e1c5aea3"
+      "revision": "0360f5ff596e"
     }
   ],
   "risk": "low",

@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-015",
-        "revision": "9031084ad30c"
+        "revision": "5a6ed905e685"
       },
       {
         "item": "GUIDE-R009",
@@ -36,6 +36,12 @@
       {
         "from": "2d0faff5e8a9",
         "to": "49db56d0d3b9"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-015 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -183,13 +189,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each content file with no mapped parser as bytes.",
   "parents": [
     {
       "parent": "NEED-015",
-      "revision": "9031084ad30c"
+      "revision": "5a6ed905e685"
     }
   ],
   "risk": "low",

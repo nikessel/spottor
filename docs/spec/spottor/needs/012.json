@@ -12,7 +12,7 @@
     "refs": [
       {
         "item": "NEED-010",
-        "revision": "bc28f8f24f57"
+        "revision": "1842c96a3c97"
       },
       {
         "item": "ANCHOR-D015",
@@ -32,11 +32,19 @@
       }
     ],
     "as_of": {
-      "revision": "6537d467ba39"
+      "revision": "7bd07b858d4c"
     }
   },
   "allow": {
     "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "6537d467ba39",
+        "to": "7bd07b858d4c"
+      }
+    ]
   },
   "writes": [
     {
@@ -72,9 +80,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.",
+  "statement": "An author needs spottor to report where an item and the content it governs went apart, and nothing where the governed content did not change.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -87,6 +119,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "content": "89683d3d6729",
     "govern": "396801383ff8",
     "spottor": "582a21b00904"

@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "7d0fa2ae1544",
-      "code": "caf37c66a703"
+      "code": "56f8a11ed7a9"
     }
   },
   "review": {
@@ -28,6 +28,12 @@
       {
         "from": "87f23d45b2f4",
         "to": "7d0fa2ae1544"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-008 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -127,13 +133,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a need serves no user group, THEN spottor SHALL report a warning.",
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d4e459284a5e"
+      "revision": "67d4b602cd78"
     }
   ],
   "risk": "low",

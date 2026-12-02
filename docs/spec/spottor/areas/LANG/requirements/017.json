@@ -1,0 +1,118 @@
+{
+  "title": "The subject of a need",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "A need names what it needs to act, the product or a declared system, as a requirement names its subject (LANG-D011).",
+    "overview": "The subject is the words between \"needs\" and \"to\". It is read as a requirement's subject (LANG-R004): the product by its name alone, or \"the <system>\" for a system that `spec.json` declares or a dictionary defines as a term of kind system. A need is spec-wide, so a system that only an area declares is not one here. Otherwise the need gets L004.",
+    "refs": [
+      {
+        "item": "LANG-D011",
+        "revision": "035aa842198b"
+      },
+      {
+        "item": "LANG-R004",
+        "revision": "bf5bf17ab26f"
+      },
+      {
+        "item": "LANG-D010",
+        "revision": "c8c5b74bd122"
+      }
+    ],
+    "as_of": {
+      "revision": "a01c5b6f2af4",
+      "code": "5b0784e850a0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF the subject of a need is neither the product nor a system the spec declares, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-017",
+      "revision": "d20653be7816"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::subject"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_need_names_the_product_or_a_declared_system_as_its_subject"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "LANG-D011": {
+        "revision": "035aa842198b"
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

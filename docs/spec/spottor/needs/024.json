@@ -20,10 +20,16 @@
       }
     ],
     "as_of": {
-      "revision": "d6fa3766d6a6"
+      "revision": "f2105814dbec"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "d6fa3766d6a6",
+        "to": "f2105814dbec"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -65,9 +71,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let a binary read a spec written by a newer version when no breaking format change is between them.",
+  "statement": "An author needs spottor to let a binary read a spec written by a newer version when no breaking format change is between them.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -80,6 +110,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"
   }

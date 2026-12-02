@@ -24,7 +24,7 @@ The markdown views of a spec that a person reads, and how soon and how stable th
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -49,7 +49,7 @@ A person reads a spec one area at a time, so each area gets a page holding its i
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -72,7 +72,7 @@ A reader needs a way in: what the spec holds, how far along it is, and what need
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-021](../needs.md#need-021) A spec is usable without the tool
@@ -101,7 +101,7 @@ A hand edit to an item's JSON leaves its page behind until `spottor render` runs
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -131,7 +131,7 @@ Every link field (parents, citations, grounds, a context's references) is shown 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -156,7 +156,7 @@ The views depend on the spec alone: items are listed in id order, and nothing in
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -179,7 +179,7 @@ A statement reads one way only if a reader can look up each term it uses (NEED-0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -208,7 +208,7 @@ The code mode column came with the code records on 2026-11-26 (AUTO-D015).
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-025](../needs.md#need-025) It is fast enough to run on every edit
@@ -233,7 +233,7 @@ The test measures CPU time, spottor's and that of the git it runs, not the time 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (A speed is a property of a run, where the compiler does not reach.)
 - **Refines:** [NEED-026](../needs.md#need-026) It stays fast on a very large repository
@@ -266,7 +266,7 @@ The agent wrote it overnight on 2026-11-25, since NEED-026 had no requirement. T
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -289,7 +289,7 @@ The answer is the ruling, the chosen option and why, the rejected options and wh
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -312,7 +312,7 @@ An agent bringing a decision to a person, or a viewer, asks for it without the a
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-027](../needs.md#need-027) It does not flood its caller
@@ -335,7 +335,7 @@ An agent brings up only the depth a person needs (NEED-027), so `show` takes a l
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-029](../needs.md#need-029) A person reads the whole spec
@@ -360,7 +360,7 @@ Each item's entry prints its levels in order under their names, then its referen
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25; an agent changed it alone since
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`
@@ -442,7 +442,7 @@ The question came up overnight in the draft spec of 2026-11-25 (EV-006), as SG-V
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `tool`, `view`
@@ -535,7 +535,7 @@ The question was taken up the same night as SG-VIEW-01 in the draft spec (EV-006
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `view`
@@ -611,7 +611,7 @@ SG-VIEW-02 in the draft spec of 2026-11-25 (EV-006) named both options: commit `
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `id`, `view`
@@ -901,7 +901,7 @@ Earlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through 
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `context`, `review`
 
@@ -990,7 +990,7 @@ The design of context was then agreed in three rounds on the same day (`docs/dra
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [VIEW-D005](../areas/VIEW.md#view-d005) What the output of a run may depend on
 - **Terms:** `view`

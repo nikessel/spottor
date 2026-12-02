@@ -24,7 +24,7 @@ The guides that the binary prints, and what they tell an agent or a person to do
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -76,9 +76,9 @@ It leaves out whether the rules are right or complete. The tests check that each
 
 The anchor is the whole `guides/` directory, so a change to any guide, the method guide included, brings this requirement back.
 
-The need guide tells authors not to write a need as "The tool SHALL ...", while check L012 asks for "spottor SHALL let &lt;a user&gt; &lt;act&gt;". The two disagree; the review brief on LANG-D005 notes that one of them must change.
+The need guide and the check of a need's pattern (LANG-R015) teach the same form, `<user group> needs <subject> to <response>` (LANG-D011).
 
-- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
+- **Refers to:** [GUIDE-D003](../areas/GUIDE.md#guide-d003) How the rules for each kind of item are given; [MODEL-D001](../areas/MODEL.md#model-d001) Which kinds of item a spec holds; [GUIDE-R004](../areas/GUIDE.md#guide-r004) The rules at the end of help; [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [LANG-R015](../areas/LANG.md#lang-r015) The pattern of a need
 
 ### <a id="guide-r003"></a>GUIDE-R003 The method guide
 
@@ -86,7 +86,7 @@ The need guide tells authors not to write a need as "The tool SHALL ...", while 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -113,7 +113,7 @@ The test checks that each section heading is there, not what the section says; w
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -155,7 +155,7 @@ Draft SG-GUID-03 (2026-11-25) asked for `new <kind> --help` to end with the kind
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-005](../needs.md#need-005) The human keeps knowing what was built
@@ -193,7 +193,7 @@ This repository's `spottor.toml` set no way to disagree until commit ea89c8c (20
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-001](../needs.md#need-001) A developer can explain the product and defend it
@@ -224,7 +224,7 @@ Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which 
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-007](../needs.md#need-007) A reader can tell built from planned
@@ -247,7 +247,7 @@ The requirement guide has a section on building one; the method guide and the ru
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -270,7 +270,7 @@ The guides are the files in `guides/`, built in with `include_str!`. A requireme
 
 - **Status:** active since 2026-11-27
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-015](../needs.md#need-015) Any content can be specified, not only code
@@ -297,7 +297,7 @@ The test checks that the section says this, not that anyone follows it.
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
@@ -324,7 +324,7 @@ The test checks that the section says this, not that anyone follows it.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `anchor`
@@ -480,7 +480,7 @@ Draft SG-GUID-03 (2026-11-25) set it out, with each rule that a check enforces n
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spottor`
@@ -735,7 +735,7 @@ The design of context began on 2026-11-26, when nikessel found the spec of AUTO-
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -814,7 +814,7 @@ Draft SG-GUID-02 (2026-11-25) gathered them, together with where the rules of ho
 
 - **Status:** active since 2026-11-26
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 status at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -892,7 +892,7 @@ Draft SG-GUID-02 (2026-11-25) gathered the rule with the form of the method guid
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** 2026-12-02
-- **Last write:** 2026-12-02 status at options:agent_first:own by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Terms:** `mode`, `spottor`
 

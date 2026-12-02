@@ -32,13 +32,19 @@
       }
     ],
     "as_of": {
-      "revision": "1f035765c9a3"
+      "revision": "c3a9073b5d74"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "1f035765c9a3",
+        "to": "c3a9073b5d74"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -92,9 +98,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let other programs and people read a spec without spottor.",
+  "statement": "An author needs spottor to let other programs and people read a spec without spottor.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -107,6 +137,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"
   }

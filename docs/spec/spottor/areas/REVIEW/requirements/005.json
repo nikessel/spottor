@@ -23,6 +23,14 @@
       "code": "ea4a943d8e91"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -115,13 +123,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a chain of events does not end in a backstop, THEN spottor SHALL report it at the level that the configuration sets.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "bc28f8f24f57"
+      "revision": "1842c96a3c97"
     }
   ],
   "risk": "low",

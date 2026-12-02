@@ -30,6 +30,12 @@
         "from": "ce1acf0e5d6c",
         "to": "db33bffe605f"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -152,13 +158,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL show whether an agent changed an item at autonomous after a human last saw it.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "2606992683cf"
+      "revision": "0c841235da99"
     }
   ],
   "risk": "low",

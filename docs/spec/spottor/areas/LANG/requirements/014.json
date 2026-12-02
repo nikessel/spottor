@@ -20,8 +20,16 @@
     ],
     "as_of": {
       "revision": "4556dedec6e1",
-      "code": "e2d36f980a0f"
+      "code": "4ef507ca310a"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-017 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
   },
   "writes": [
     {
@@ -95,13 +103,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE an area declares subjects in its `area.json`, spottor SHALL accept them as subjects of the requirements of that area.",
   "parents": [
     {
       "parent": "NEED-017",
-      "revision": "3cb0deae007c"
+      "revision": "d20653be7816"
     }
   ],
   "risk": "low",

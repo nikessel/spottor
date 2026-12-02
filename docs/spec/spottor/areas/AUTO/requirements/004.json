@@ -20,7 +20,7 @@
       },
       {
         "item": "NEED-002",
-        "revision": "3275464c70a9"
+        "revision": "16bf48036a45"
       },
       {
         "item": "AUTO-R029",
@@ -37,6 +37,12 @@
       {
         "from": "2d5d07c77559",
         "to": "f50258a5f6ed"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-002 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -184,13 +190,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE a write names no mode, spottor SHALL record the default mode of the setup.",
   "parents": [
     {
       "parent": "NEED-002",
-      "revision": "3275464c70a9"
+      "revision": "16bf48036a45"
     }
   ],
   "risk": "low",

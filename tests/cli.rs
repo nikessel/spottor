@@ -134,7 +134,7 @@ fn need_requirement_and_decision_are_created_through_the_transaction() {
             "--title",
             "N",
             "--statement",
-            "Demo SHALL do it.",
+            "An author needs Demo to do it.",
             "--serves",
             &format!("{}=high/likely@2027-01-25", first("GROUP")),
         ],

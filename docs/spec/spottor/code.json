@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "89a9f49c843a1a20724d5aa49f412eab25be243a",
+    "hash": "97a9ff941cc514d72f5cf3be34db63d1dd921971",
     "mode": "before:autonomous"
   },
   "guides/area.md": {
@@ -100,7 +100,7 @@
     "mode": "before:autonomous"
   },
   "guides/need.md": {
-    "hash": "afa94b0f7b6864215635cfad89e131f0ad9ecf5c",
+    "hash": "aa1a5cc6ad79edf252226637a6fde8452b9b7d21",
     "mode": "before:autonomous"
   },
   "guides/non-goal.md": {
@@ -132,7 +132,7 @@
     "mode": "before:autonomous"
   },
   "spottor.example.toml": {
-    "hash": "0ac296c18849d9a6fca4551b229a452a805d5465",
+    "hash": "c10c811e6d99c35771a16a9f3545218f88e81411",
     "mode": "before:autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -812,23 +812,39 @@
     "mode": "before:autonomous"
   },
   "src/lang/ears.rs::parse": {
-    "hash": "6583d50b21f4d7a09dfc814ec4d186f4cd8c4d15",
+    "hash": "de5ca612d984779087449cc6d09cdaf73373e179",
     "mode": "before:autonomous"
+  },
+  "src/lang/ears.rs::parse_need": {
+    "hash": "c055e8291ec4df91bc704b12f5b0ce9278cc5c56",
+    "mode": "autonomous"
+  },
+  "src/lang/ears.rs::tests::a_need_off_the_pattern_is_refused_with_why": {
+    "hash": "da8f6fab8deecfc2c2989b48f2df5f0b23ee2848",
+    "mode": "autonomous"
   },
   "src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why": {
     "hash": "9dd67008d01eb9278f846c999f4b7cfa3f094877",
     "mode": "before:autonomous"
   },
+  "src/lang/ears.rs::tests::each_legal_need_parses_with_its_group_and_subject": {
+    "hash": "edee6ab4cc13747dc061087b703bd50c7ee12535",
+    "mode": "autonomous"
+  },
   "src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject": {
     "hash": "6dcac0b5ccf09f8278d66a8fa546cf6a8e7e452b",
     "mode": "before:autonomous"
+  },
+  "src/lang/lexicon.rs::<Lexicon<'a>>::is_group": {
+    "hash": "6433315c7c623a5c1009b877a7157bb6ef469158",
+    "mode": "autonomous"
   },
   "src/lang/lexicon.rs::<Lexicon<'a>>::is_system": {
     "hash": "9a03d6014a19ede087c902bfe97cf7cd5493f79e",
     "mode": "before:autonomous"
   },
   "src/lang/lexicon.rs::<Lexicon<'a>>::new": {
-    "hash": "7ec125f0e5bf5367aa4bd482072111ab373f3352",
+    "hash": "eb3b48956eb3a2c414175a5779b4227f222e7577",
     "mode": "autonomous"
   },
   "src/lang/lexicon.rs::<TermRef<'_>>::replacement": {
@@ -848,7 +864,7 @@
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::acts": {
-    "hash": "1a6770794fc9d388a4f412a7e3e39d35d90365a5",
+    "hash": "a67365928b086f1595ff6be8c9cb1dc07f1af34f",
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::count": {
@@ -863,17 +879,25 @@
     "hash": "3fdabbbba62d62b2c1b51011b06e2b249d068916",
     "mode": "before:autonomous"
   },
+  "src/lang/text.rs::<Scan<'_,'a,'_>>::need": {
+    "hash": "2d6b774ebe600054a2242530a2ab123a3b768b4e",
+    "mode": "autonomous"
+  },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::sentences": {
     "hash": "e9fda7c5eebdeea7f4ec05b5fe558072acb12377",
     "mode": "before:autonomous"
   },
+  "src/lang/text.rs::<Scan<'_,'a,'_>>::stakeholder": {
+    "hash": "f578c24dd298de45c9f119f69b740f9a978e68f6",
+    "mode": "autonomous"
+  },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::statement": {
-    "hash": "1260af049355c47d9c6dedb69cd2bb25ee08af87",
+    "hash": "8dafde2316737b9655362303f311f1bcddbd0199",
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::subject": {
-    "hash": "42cd1a1a5abf7347eaceb372461580e80dc29ab9",
-    "mode": "before:autonomous"
+    "hash": "01639659a655c80634c416d9eaf9e49e1deec85d",
+    "mode": "autonomous"
   },
   "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown": {
     "hash": "2d09f526472d812fe344c56ae2409b274810fccb",
@@ -884,7 +908,7 @@
     "mode": "before:autonomous"
   },
   "src/lang/text.rs::analyse": {
-    "hash": "a5e231e72c308286a20852525b1a60e1abf95241",
+    "hash": "348c8fc9ce0a600154e4d5f98912f3a3f325b421",
     "mode": "before:autonomous"
   },
   "src/lang/token.rs::<Keyword>::is_normative": {
@@ -2240,7 +2264,7 @@
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "46ee10f04b0da07931028055c720d5c33b72c97e",
+    "hash": "e6cc817f01605638494777e9b5608ce6eb39e34f",
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
@@ -2339,6 +2363,18 @@
     "hash": "bf809dcf2a0e13c1267406d13ac127cacfdcc6a7",
     "mode": "before:autonomous"
   },
+  "tests/lang.rs::a_need_names_a_user_group_the_spec_declares": {
+    "hash": "874553444373548705600d0068e86063c2bbb002",
+    "mode": "autonomous"
+  },
+  "tests/lang.rs::a_need_names_the_product_or_a_declared_system_as_its_subject": {
+    "hash": "534e989aad3e651d8256811528d1b78880d5cbe3",
+    "mode": "autonomous"
+  },
+  "tests/lang.rs::a_need_says_which_group_needs_its_subject_to_do_what": {
+    "hash": "dce619382a956270f0209113303afa8ee17e435b",
+    "mode": "autonomous"
+  },
   "tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due": {
     "hash": "bc177667796f2540bab441d4da79231347b64347",
     "mode": "before:autonomous"
@@ -2356,7 +2392,7 @@
     "mode": "before:autonomous"
   },
   "tests/lang.rs::a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it": {
-    "hash": "606d81c2483b61c8d6ba08c6e69852085529cad5",
+    "hash": "c76a290122345523168445cfd44eae90153181bd",
     "mode": "before:autonomous"
   },
   "tests/lang.rs::a_spec_may_define_a_built_in_term_again": {
@@ -2364,7 +2400,7 @@
     "mode": "before:autonomous"
   },
   "tests/lang.rs::a_statement_over_the_word_limit_is_an_error": {
-    "hash": "40b753c7dc1381bc184f0ebc5b44a582a82a5b0e",
+    "hash": "119c1635f208bf2d02455deb0c2a8c6971178735",
     "mode": "before:autonomous"
   },
   "tests/lang.rs::a_subject_an_area_declares_holds_in_that_area_alone": {
@@ -2484,7 +2520,7 @@
     "mode": "before:autonomous"
   },
   "tests/model_checks.rs::a_need_without_a_group_is_a_warning": {
-    "hash": "7c63a9954e44566e11dd522b025be93dcfafd5d5",
+    "hash": "58359c364da7eb1987f3853ceac0f6c215d7ce24",
     "mode": "before:autonomous"
   },
   "tests/model_checks.rs::a_one_way_requirement_rests_on_an_accepted_decision": {

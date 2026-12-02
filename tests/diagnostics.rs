@@ -161,7 +161,7 @@ fn period(start: &str, end: &str) -> Period {
 const BAD_GRADE_NEED: &str = r#"{
   "title": "need",
   "status": {"proposed": {"since": "2026-11-25"}},
-  "statement": "fixture SHALL do it.",
+  "statement": "A group 901 needs fixture to do it.",
   "serves": {"GROUP-901": {"revision": "000000000000", "grade": {"confidence": "medium", "likelihood": "likely", "review": {"date": "2027-01-01"}}}}
 }"#;
 
@@ -349,10 +349,10 @@ fn arrange(wanted: Code) -> Lab {
             statement(lab, "fixture SHALL do the ledgers.");
         }
         Code::NormativeInProse => with_req(lab, |r| r.core.context.summary = "It MUST be so.".into()),
-        Code::NeedSubjectNotProduct => {
-            lab.fx.spec.file.subjects.systems = vec!["tool".into()];
+        Code::UndeclaredStakeholder => {
             let need: NeedId = "NEED-901".parse().unwrap();
-            lab.fx.spec.needs.get_mut(&need).unwrap().statement = "The tool SHALL do it.".into();
+            lab.fx.spec.needs.get_mut(&need).unwrap().statement =
+                "A spike needs fixture to do it.".into();
             lab.fx.save();
         }
         Code::UnrecordedTerm => {
@@ -364,6 +364,11 @@ fn arrange(wanted: Code) -> Lab {
             lab.write("words.json", "{\"words\": 3}");
         }
         Code::UnknownReplacement => deprecate(lab, "tome"),
+        Code::NotNeedPattern => {
+            let need: NeedId = "NEED-901".parse().unwrap();
+            lab.fx.spec.needs.get_mut(&need).unwrap().statement = "fixture SHALL do it.".into();
+            lab.fx.save();
+        }
         Code::DueForReview => with_req(lab, |r| {
             r.core.deferrals.push(deferral(Act::Review, past(), "It waits for the first users."))
         }),

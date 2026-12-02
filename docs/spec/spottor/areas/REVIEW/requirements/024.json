@@ -23,6 +23,14 @@
       "code": "59c93cb5f594"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-27",
@@ -71,13 +79,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a write does an act whose deferral came back, spottor SHALL remove that deferral.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "bc28f8f24f57"
+      "revision": "1842c96a3c97"
     }
   ],
   "risk": "low",

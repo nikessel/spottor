@@ -57,7 +57,7 @@ When the vocabulary file does not read, L014 reports it, and unknown words are h
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -80,11 +80,10 @@ Every token but punctuation counts, ids, numbers and code spans included. A requ
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
-- **Cites:** [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
 - **Terms:** `spottor`
 - **Implemented in:** `src/lang/ears.rs::parse` (before:autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::statement` (before:autonomous)
 - **Enforced in:** test: `tests/lang.rs::a_requirement_off_the_pattern_of_a_requirement_is_an_error` (before:autonomous), test: `src/lang/ears.rs::tests::each_legal_pattern_parses_with_its_subject` (before:autonomous), test: `src/lang/ears.rs::tests::a_statement_off_the_pattern_is_refused_with_why` (before:autonomous)
@@ -95,9 +94,9 @@ A requirement in one fixed pattern says when it applies, who acts and what is do
 
 **Overview.**
 
-The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, \| IF <condition>, THEN] <subject> SHALL [NOT] <response>.` One sentence, one `SHALL`, the clauses in that order, each at most once and closed by a comma. A need's statement is held to the same pattern (LANG-D005). The error says what is wrong: no `SHALL`, a clause out of order, or a clause after `SHALL`.
+The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, \| IF <condition>, THEN] <subject> SHALL [NOT] <response>.` One sentence, one `SHALL`, the clauses in that order, each at most once and closed by a comma. A need has a pattern of its own (LANG-R015). The error says what is wrong: no `SHALL`, a clause out of order, or a clause after `SHALL`.
 
-- **Refers to:** [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement
+- **Refers to:** [LANG-R015](../areas/LANG.md#lang-r015) The pattern of a need
 
 ### <a id="lang-r004"></a>LANG-R004 A declared subject
 
@@ -111,7 +110,7 @@ The pattern, EARS: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, \| IF <co
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
 - **Cites:** [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name
 - **Terms:** `spec`, `spottor`
-- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject` (before:autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::is_system` (before:autonomous)
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject` (autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::is_system` (before:autonomous)
 - **Enforced in:** test: `tests/lang.rs::a_subject_the_spec_does_not_declare_is_an_error` (before:autonomous), test: `tests/lang.rs::a_subject_an_area_declares_holds_in_that_area_alone` (autonomous)
 
 **Summary.**
@@ -120,17 +119,17 @@ A subject the spec has not declared may be a second name for a part, so a reader
 
 **Overview.**
 
-The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no "the"; and each system, written as "the &lt;system&gt;", that `spec.json` lists in `subjects.systems`, that the requirement's own `area.json` lists in `subjects` (LANG-R014), or that a dictionary the requirement reads defines as a term of kind system. A system that only another area declares is not a subject here. "the spottor" is refused with a hint to drop "the". The error lists what is declared and where to declare more. A need that names a system gets L012, a warning that asks for the product.
+The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no "the"; and each system, written as "the &lt;system&gt;", that `spec.json` lists in `subjects.systems`, that the requirement's own `area.json` lists in `subjects` (LANG-R014), or that a dictionary the requirement reads defines as a term of kind system. A system that only another area declares is not a subject here. "the spottor" is refused with a hint to drop "the". The error lists what is declared and where to declare more. A need's subject is read the same way (LANG-R017).
 
-- **Refers to:** [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name; [LANG-R014](../areas/LANG.md#lang-r014) Subjects of an area
+- **Refers to:** [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name; [LANG-R014](../areas/LANG.md#lang-r014) Subjects of an area; [LANG-R017](../areas/LANG.md#lang-r017) The subject of a need
 
 ### <a id="lang-r005"></a>LANG-R005 One act for each response
 
-> IF the response of a requirement joins two acts, THEN spottor SHALL report a warning.
+> IF the response of a requirement or of a need joins two acts, THEN spottor SHALL report a warning.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -153,7 +152,7 @@ It reads the response, after `SHALL`, for "and" or "or" outside a phrase of a te
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -182,7 +181,7 @@ In a non-goal's or an assumption's statement, `MUST` in upper case is reported a
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -205,7 +204,7 @@ The list is built in: adequate, appropriate, efficient, fast, flexible, robust, 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -232,7 +231,7 @@ Five texts are never read: a non-goal's guards, the reason of a later parent, a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-018](../needs.md#need-018) A citation stays correct
@@ -269,7 +268,7 @@ A decision keeps them in `grounds.terms`, a need or a non-goal in `terms`.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -296,7 +295,7 @@ It finds another area's term word by word, and only for a word no list holds: a 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
@@ -345,7 +344,7 @@ Items do not record built-in terms, so once a spec defines one again, each item 
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-26; an agent changed it alone since
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
 - **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
@@ -388,6 +387,81 @@ A part that one area alone talks about is declared beside the requirements that 
 `area.json` takes `subjects`, a list of systems written as in `spec.json`. A requirement of that area may name each as "the &lt;system&gt;"; a requirement of another area may not, and gets L004 (LANG-R004). A system that requirements of several areas name goes in `spec.json`.
 
 - **Refers to:** [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name; [LANG-R004](../areas/LANG.md#lang-r004) A declared subject
+
+### <a id="lang-r015"></a>LANG-R015 The pattern of a need
+
+> IF a need does not follow the pattern of a need, THEN spottor SHALL report an error.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-016](../needs.md#need-016) Items are written right the first time
+- **Cites:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement
+- **Terms:** `spottor`
+- **Implemented in:** `src/lang/ears.rs::parse_need` (autonomous), `src/lang/text.rs::<Scan<'_,'a,'_>>::need` (autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_need_says_which_group_needs_its_subject_to_do_what` (autonomous), test: `src/lang/ears.rs::tests::each_legal_need_parses_with_its_group_and_subject` (autonomous), test: `src/lang/ears.rs::tests::a_need_off_the_pattern_is_refused_with_why` (autonomous)
+
+**Summary.**
+
+A need has a pattern of its own, apart from a requirement's, so a reader never takes one for the other (LANG-D011).
+
+**Overview.**
+
+The pattern: `[WHERE <feature>,] [WHILE <state>,] [WHEN <event>, \| IF <condition>, THEN] <user group> needs <subject> [never \| not] to <response>.` "need" serves a group named in the plural. One sentence, with no `SHALL`. The verb is the first "need" or "needs" that the clauses before it allow, so a clause may name a need. Off the pattern, a need gets L016, which says what is missing.
+
+- **Refers to:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [LANG-R003](../areas/LANG.md#lang-r003) The pattern of a requirement
+
+### <a id="lang-r016"></a>LANG-R016 The user group of a need
+
+> IF the user group a need names is not a user group the spec declares, THEN spottor SHALL report an error.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
+- **Cites:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::stakeholder` (autonomous), `src/lang/lexicon.rs::<Lexicon<'a>>::is_group` (autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_need_names_a_user_group_the_spec_declares` (autonomous)
+
+**Summary.**
+
+A need names who needs it with the name of one of the spec's user groups, so a need and the groups it serves share one set of names (LANG-D011).
+
+**Overview.**
+
+The user group is the words before "needs". They name a group that is not retired when they equal its title, each without a leading "a", "an" or "the", and with the first letter in either case: "An author" names "The author". Otherwise the need gets L012, whose help lists the groups. Renaming a group rewords the needs that name it. The check does not ask that the group be one the need serves.
+
+- **Refers to:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [GROUP-001](../needs.md#group-001) The author
+
+### <a id="lang-r017"></a>LANG-R017 The subject of a need
+
+> IF the subject of a need is neither the product nor a system the spec declares, THEN spottor SHALL report an error.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-017](../needs.md#need-017) Each statement reads one way
+- **Cites:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement
+- **Terms:** `spec`, `spottor`
+- **Implemented in:** `src/lang/text.rs::<Scan<'_,'a,'_>>::subject` (autonomous)
+- **Enforced in:** test: `tests/lang.rs::a_need_names_the_product_or_a_declared_system_as_its_subject` (autonomous)
+
+**Summary.**
+
+A need names what it needs to act, the product or a declared system, as a requirement names its subject (LANG-D011).
+
+**Overview.**
+
+The subject is the words between "needs" and "to". It is read as a requirement's subject (LANG-R004): the product by its name alone, or "the &lt;system&gt;" for a system that `spec.json` declares or a dictionary defines as a term of kind system. A need is spec-wide, so a system that only an area declares is not one here. Otherwise the need gets L004.
+
+- **Refers to:** [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [LANG-R004](../areas/LANG.md#lang-r004) A declared subject; [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name
 
 ## Decisions
 
@@ -482,7 +556,7 @@ Draft SG-LANG-02 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `dictionary`, `statement`, `term`, `vocabulary`
@@ -579,7 +653,7 @@ Draft SG-LANG-01 of the draft spec (EV-006, 2026-11-25) put the question.
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`, `term`
@@ -646,114 +720,11 @@ Draft SG-LANG-03 of the draft spec (EV-006, 2026-11-25) put the question.
 
 </details>
 
-### <a id="lang-d005"></a>LANG-D005 The shape of a need's statement
-
-- **Status:** active since 2026-11-25
-- **Last seen by a human:** never
-- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Lock-in:** costly
-- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-
-**Summary.**
-
-A **need** says why something matters to a user group; a **requirement** says how the product meets it. The question is the grammar of a need's one sentence. It decides which checks a need gets, what an agent writes the first time (NEED-016), and whether a reader can tell a need from a requirement at a glance.
-
-**Overview.**
-
-A need is spec-wide (`NEED-017`) and serves one or more **user groups** (here GROUP-001, the author, and GROUP-002, open-source users). A requirement belongs to an area, refines a need, and is anchored to code. F15 drew the line: a need says why something matters to a user, a requirement says how the tool meets it.
-
-**EARS** (Easy Approach to Requirements Syntax, Rolls-Royce, 2009) is the template requirements follow: optional clauses (WHERE, WHILE, WHEN, IF ... THEN), then `<subject> SHALL <response>`.
-
-The **controlled language** checks every statement: known words, at most 25 words in this spec, and no modal word but `SHALL` ("can", "should" and "would" are refused).
-
-It touches the subject rule (LANG-D010), the guide on needs, the 32 needs of this spec, and the 171 requirements under them, which come back for a short review if the needs are reworded.
-
-**Detail.**
-
-**Two real needs** are written each way in the options' shapes: NEED-003 (what the agent wrote) and NEED-020 (a misread file).
-
-**History of the needs.** They were first written with toulmin 0.6.0, whose check forced its `The tool SHALL ...` form on them. Their titles were written freely and read from the user's side ("A reader can tell built from planned").
-
-**Hard cases.**
-- A need with no natural actor: NEED-020 is about a check that does not pass on a misread file.
-- A need that joins several parts of one aim. Under 0.6.0, which read needs as requirements, 17 needs carried an allow of its warning on joined acts.
-- The users the needs name ("a reader", "a builder", "a developer") are not the two declared groups.
-- The 25-word limit bites on a longer form.
-
-**Comparable forms.** The agile user story puts the why in the sentence. EARS itself, by its authors' account, suits high-level stakeholder requirements best (EV-002).
-
-**Record.**
-
-F15 (nikessel, 2026-11-23, on reading the old needs in full): the old need 001 said only that the tool reports drift, which nobody could act on. A need says why something matters to a user; a requirement says how the tool meets it.
-
-The agent's second draft of the needs (session 1, 2026-11-23) wrote each as `spottor SHALL let <a user> <act>`, marked as a draft form (F13), with titles from the user's side. Batch 9, question 1 (2026-11-24) kept 0.6.0's `The tool SHALL ...` as a stopgap until spottor could check its own spec.
-
-Draft SG-LANG-05 of the draft spec (EV-006, 2026-11-25) put the question, and its index listed it for nikessel's closer look. The blind brief RV-LANG-D005 (2026-11-26) put four shapes, each with NEED-003 and NEED-020 written in it.
-
-- **Refers to:** [NEED-016](../needs.md#need-016) Items are written right the first time; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [NEED-020](../needs.md#need-020) A check never passes on a misread file; [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name; [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
-- **Quotes** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement: "say it suits high-level stakeholder requirements best."
-- **Quotes** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "a need says why something matters to a user group, so it is written as a ruling-strength sentence naming the group"
-
-**Question.** In what shape should the statement of a need be written?
-
-- **Option** `free`: One free sentence, checked like a decision's ruling: known words, length, no modal; no pattern and no fixed subject.
-  - **Gains:** The author picks the clearest wording, the why fits in the sentence, and no further pattern is built.
-  - **Costs:** Nothing checks that a need names a user or stays about why, so mechanism can creep back in (F15); needs read unlike each other.
-  - **Shape** (summary):
-
-    ```text
-    NEED-003: How much of each item the agent wrote stays visible to an author, who judges and compares the parts later.
-    NEED-020: A check that passes has read every spec file whole and right.
-    ```
-
-- **Option** `group`: The user as the subject, `<a user> <does something>`, in the present tense, since "can" is a refused modal; the subject is checked against declared users.
-  - **Gains:** It reads from the user's side, as the titles do, and cannot be taken for a requirement; it puts F15's line into the grammar.
-  - **Costs:** A second pattern to build and teach; the users the needs name are not the two declared groups, so they are declared or the check is loosened; a need with no natural actor (NEED-020) reads strained.
-  - **Shape** (summary):
-
-    ```text
-    NEED-003: An author sees how much of each item the agent wrote, to judge and compare the parts later.
-    NEED-020: An author never sees a check pass on a spec file that spottor read wrong or only in part.
-    ```
-
-- **Option** `keep`: The shape of a requirement: EARS with the product as subject, and `let <a user> <act>` where a user acts.
-  - **Gains:** One grammar and one parser for needs and requirements, with every check of the language; needs on the product's side fit as easily as those on the user's.
-  - **Costs:** A need looks like a requirement, so the line between why and how rests on the reader and the guide; a vague need such as "spottor SHALL report drift" stays writable.
-  - **Shape** (summary):
-
-    ```text
-    NEED-003: spottor SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.
-    NEED-020: spottor SHALL NOT pass a check on a spec file that it read wrong or only in part.
-    ```
-
-- **Option** `story`: A user story, the agile form: "As a &lt;group&gt;, I want &lt;goal&gt;, so that &lt;reason&gt;".
-  - **Gains:** The why is part of the sentence, and the group is named and checkable against the groups; most developers know the form.
-  - **Costs:** Longer, so the 25-word limit bites; a third pattern, in the first person; "want" states a wish, which is harder to judge as met.
-  - **Shape** (summary):
-
-    ```text
-    NEED-003: As an author, I want to see how much of each item the agent wrote, so that I judge and compare the parts later.
-    NEED-020: As an author, I want no check to pass on a misread spec file, so that a passing check means the spec was read whole.
-    ```
-
-
-<details><summary>The choice, which no human has seen yet</summary>
-
-> Needs keep the shape of a requirement, with the product as the subject that lets a user act.
-
-- **Chosen:** `keep`. Because: No ruling asked for a change, and a different shape rewrites every need.
-- **Rejected:** `free`. Because: Every need would be written again, and nothing would then check that a need names a user or stays about why.
-- **Rejected:** `group`. Because: It rewrites each need, which nikessel has not asked for. The agent put this option first, with an example that the check on modal words refuses.
-- **Rejected:** `story`. Because: It is longer, so the limit of words binds sooner, and what a user wants is harder to test.
-- **Taken on behalf of:** nikessel (low, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47).
-
-</details>
-
 ### <a id="lang-d006"></a>LANG-D006 How a response that joins two acts is reported
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -763,7 +734,7 @@ A requirement's **response** is what follows `SHALL`. One that joins two acts wi
 
 **Overview.**
 
-It applies to the statements of requirements, and of needs where they take a requirement's shape (LANG-D005). An **allow** is an entry on an item that names a diagnostic code and the reason it does not apply there.
+It applies to the responses of requirements, and of needs: what follows "to" (LANG-D011). An **allow** is an entry on an item that names a diagnostic code and the reason it does not apply there.
 
 The hard part: "and" and "or" do not always join acts. "Each file and directory", or "read or written", can name one aim. A check that reads words, not meaning, cannot tell these apart.
 
@@ -781,7 +752,7 @@ It touches LANG-R005, the allows on items, and NEED-017 (each statement reads on
 
 Draft SG-LANG-06 of the draft spec (EV-006, 2026-11-25) put it, as a rule of 0.6.0. No session asked it.
 
-- **Refers to:** [LANG-R005](../areas/LANG.md#lang-r005) One act for each response; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement; [NEED-017](../needs.md#need-017) Each statement reads one way; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [LANG-R005](../areas/LANG.md#lang-r005) One act for each response; [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [NEED-017](../needs.md#need-017) Each statement reads one way; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
 **Question.** How should spottor report a response that joins two acts?
 
@@ -818,7 +789,7 @@ Draft SG-LANG-06 of the draft spec (EV-006, 2026-11-25) put it, as a rule of 0.6
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `spec`, `statement`
@@ -889,7 +860,7 @@ Draft SG-LANG-07 of the draft spec (EV-006, 2026-11-25) put it, drawing on 0.6.0
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** never
-- **Last write:** 2026-11-26 amended at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** cheap
 - **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Terms:** `due`, `revision`, `term`
@@ -1029,7 +1000,7 @@ Session 1, batch 1, question 3 (2026-11-23) listed "natural languages other than
 
 - **Status:** active since 2026-12-02
 - **Last seen by a human:** 2026-12-02
-- **Last write:** 2026-12-02 linked at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** costly
 - **Grounds:** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 
@@ -1044,7 +1015,7 @@ In "spottor SHALL hold each item in a file of its own", the subject is spottor, 
 Session 1 settled the form (see the record): the product by its proper name with no "the", or a system, subsystem or area, as fits the requirement. What is left is how subjects are declared and checked.
 
 It touches:
-- the shape of a need's statement, whose subject is also read (LANG-D005);
+- the shape of a need's statement, whose subject is also read (LANG-D011);
 - the dictionary, where a system may be a term;
 - every requirement of this spec: all 171 name spottor, so they stay valid under every option.
 
@@ -1077,7 +1048,7 @@ Draft SG-LANG-04 of the draft spec (EV-006, 2026-11-25) put the question, and it
 
 The agent first took it for nikessel as LANG-D004 (2026-11-25), which ruled for `declared`. nikessel answered it afresh in batch 3 of the queue (2026-12-02), shown the options without the agent's choice, with an option of their own: `spec-and-area`. This decision supersedes LANG-D004.
 
-- **Refers to:** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement; [LANG-D004](../areas/LANG.md#lang-d004) Which subjects a requirement may name (retired); [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Refers to:** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement; [LANG-D004](../areas/LANG.md#lang-d004) Which subjects a requirement may name (retired); [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-002](../needs.md#ev-002) Briefing 1b: the subject of a requirement: "GEARS, a 2025 offshoot aimed at specs for AI coding, generalises the slot to any noun: system, component, service, agent, function or artifact."
 
 **Question.** Which subjects may a requirement name, and does spottor check them?
@@ -1149,6 +1120,117 @@ The agent first took it for nikessel as LANG-D004 (2026-11-25), which ruled for 
 - **Rejected:** `free`. Because: Two names for one part could then go unseen.
 - **Rejected:** `per-area`. Because: It asks the most of an author, and a part that several areas name would be declared in each.
 - **Rejected:** `product`. Because: It allows less than the answer of session 1, which lets a requirement name a system as its subject.
+
+### <a id="lang-d011"></a>LANG-D011 The shape of a need's statement
+
+> A need names a declared user group, then `needs`, the product or a declared system, `to` and its response, and has no `SHALL`.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** costly
+- **Grounds:** [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings; [EV-007](../needs.md#ev-007) Research: the shape of a need's statement
+
+**Summary.**
+
+A **need** says why something matters to a user group; a **requirement** says how the product meets it. The question is the grammar of a need's one sentence. It decides which checks a need gets, what an agent writes the first time (NEED-016), and whether a reader can tell a need from a requirement at a glance.
+
+**Overview.**
+
+A need is spec-wide (`NEED-017`) and serves one or more **user groups** (here GROUP-001, the author, and GROUP-002, open-source users). A requirement belongs to an area, refines a need, and is anchored to code. F15 drew the line: a need says why something matters to a user, a requirement says how the tool meets it.
+
+**EARS** is the template requirements follow: optional clauses (WHERE, WHILE, WHEN, IF ... THEN), then `<subject> SHALL <response>`. The **controlled language** checks every statement: known words, at most 25 words in this spec, and no modal word but `SHALL`.
+
+The **systems-engineering standard** (INCOSE's guide to writing requirements, EV-007) gives needs a pattern of their own, `The <stakeholders> need the <entity> to <response>`, with no "shall", so a need is never read as a requirement.
+
+It touches the subject rule (LANG-D010), the guide on needs, the 32 needs of this spec, and the requirements under them, which come back for a short review if the needs are reworded.
+
+**Detail.**
+
+**Two real needs** are written each way in the options' shapes: NEED-003 (what the agent wrote) and NEED-020 (a misread file).
+
+**History of the needs.** They were first written with toulmin 0.6.0, whose check forced its `The tool SHALL ...` form on them. Their titles were written freely and read from the user's side ("A reader can tell built from planned").
+
+**Hard cases.**
+- A need with no natural actor: NEED-020 is about a check that does not pass on a misread file.
+- A need that joins several parts of one aim. Under 0.6.0, which read needs as requirements, 17 needs carried an allow of its warning on joined acts.
+- The users the needs name ("a reader", "a builder", "a developer") are not the two declared groups.
+- The 25-word limit bites on a longer form.
+- With one main group, most needs start the same way, as "As a user" does in stories.
+
+**Other forms** (EV-007). The older stakeholder form, `<stakeholder> shall be able to <capability>` (Hull, Jackson and Dick), names the user but keeps "shall". Job stories (`When ..., I want to ..., so I can ...`) are longer than user stories and as much a wish. Outcome statements (`Minimize the time it takes to ...`) fit only a need about time or likelihood.
+
+**Record.**
+
+F15 (nikessel, 2026-11-23, on reading the old needs in full): the old need 001 said only that the tool reports drift, which nobody could act on. A need says why something matters to a user; a requirement says how the tool meets it.
+
+The agent's second draft of the needs (session 1, 2026-11-23) wrote each as `spottor SHALL let <a user> <act>`, marked as a draft form (F13). Batch 9, question 1 (2026-11-24) kept 0.6.0's `The tool SHALL ...` as a stopgap until spottor could check its own spec.
+
+Draft SG-LANG-05 of the draft spec (EV-006, 2026-11-25) put the question, and its index listed it for nikessel's closer look. The blind brief RV-LANG-D005 (2026-11-26) put four shapes, each with NEED-003 and NEED-020 written in it. The agent first took it for nikessel as LANG-D005 (2026-11-25), which ruled for `keep`.
+
+Batch 3 of the queue (2026-12-02) put the four options to nikessel. They saw pros and cons in each, clearly liked none, and asked for research online, more discussion, and the agent's view. The agent gathered EV-007 and put the question again in chat on 2026-12-02 with a fifth option, `stakeholder-needs`, which it put first; nikessel took it. This decision supersedes LANG-D005.
+
+- **Refers to:** [EV-007](../needs.md#ev-007) Research: the shape of a need's statement; [LANG-D005](../areas/LANG.md#lang-d005) The shape of a need's statement (retired); [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name; [NEED-016](../needs.md#need-016) Items are written right the first time; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote; [NEED-020](../needs.md#need-020) A check never passes on a misread file; [EV-006](../needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
+- **Quotes** [EV-007](../needs.md#ev-007) Research: the shape of a need's statement: "To tell them from requirements, need statements do not include "shall" or another word that marks a requirement."
+
+**Question.** In what shape should the statement of a need be written?
+
+- **Option** `free`: One free sentence, checked like a decision's ruling: known words, length, no modal; no pattern and no fixed subject.
+  - **Gains:** The author picks the clearest wording, the why fits in the sentence, and no further pattern is built.
+  - **Costs:** Nothing checks that a need names a user or stays about why, so mechanism can creep back in (F15); needs read unlike each other.
+  - **Shape** (summary):
+
+    ```text
+    NEED-003: How much of each item the agent wrote stays visible to an author, who judges and compares the parts later.
+    NEED-020: A check that passes has read every spec file whole and right.
+    ```
+
+- **Option** `group`: The user as the subject, `<a user> <does something>`, in the present tense, since "can" is a refused modal; the subject is checked against declared users.
+  - **Gains:** It reads from the user's side, as the titles do, and cannot be taken for a requirement; it puts F15's line into the grammar.
+  - **Costs:** A second pattern to build and teach; it reads as a fact rather than a need; a need with no natural actor (NEED-020) reads strained.
+  - **Shape** (summary):
+
+    ```text
+    NEED-003: An author sees how much of each item the agent wrote, to judge and compare the parts later.
+    NEED-020: An author never sees a check pass on a spec file that spottor read wrong or only in part.
+    ```
+
+- **Option** `keep`: The shape of a requirement: EARS with the product as subject, and `let <a user> <act>` where a user acts.
+  - **Gains:** One grammar and one parser for needs and requirements, with every check of the language; needs on the product's side fit as easily as those on the user's.
+  - **Costs:** A need looks like a requirement, so the line between why and how rests on the reader and the guide; a vague need such as "spottor SHALL report drift" stays writable.
+  - **Shape** (summary):
+
+    ```text
+    NEED-003: spottor SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.
+    NEED-020: spottor SHALL NOT pass a check on a spec file that it read wrong or only in part.
+    ```
+
+- **Option** `stakeholder-needs`: The standard's need pattern: the optional clauses of EARS, then `<user group> needs <subject> to <response>`, or `never to` and `not to`; the group is checked against the declared groups, the subject as a requirement's, and there is no `SHALL`.
+  - **Gains:** It names who needs what, from the user's side, and reads well where the user does not act; with no `SHALL` it is never read as a requirement; a reader from systems engineering knows it.
+  - **Costs:** One more pattern to parse and teach; every need is reworded and the requirements under them reviewed; most needs start "An author needs spottor to"; renaming a group rewords its needs.
+  - **Shape** (summary):
+
+    ```text
+    NEED-003: An author needs spottor to show how much of each item the agent wrote, to judge and compare the parts later.
+    NEED-020: An author needs spottor never to pass a check on a spec file that it read wrong or only in part.
+    ```
+
+- **Option** `story`: A user story, the agile form: "As a &lt;group&gt;, I want &lt;goal&gt;, so that &lt;reason&gt;".
+  - **Gains:** The why is part of the sentence, and the group is named and checkable against the groups; most developers know the form.
+  - **Costs:** Longer, so the 25-word limit bites; a third pattern, in the first person; "want" states a wish, which is harder to judge as met.
+  - **Shape** (summary):
+
+    ```text
+    NEED-003: As an author, I want to see how much of each item the agent wrote, so that I judge and compare the parts later.
+    NEED-020: As an author, I want no check to pass on a misread spec file, so that a passing check means the spec was read whole.
+    ```
+
+
+- **Chosen:** `stakeholder-needs`. Because: It names who needs what with no `SHALL`, so a need is never read as a requirement, and it is the form of the standard.
+- **Rejected:** `free`. Because: Nothing would then check that a need names a user or stays about why.
+- **Rejected:** `group`. Because: It reads as a fact rather than a need, and it strains where the user does not act.
+- **Rejected:** `keep`. Because: A need would still read as a requirement, so the line between why and how would rest on the reader.
+- **Rejected:** `story`. Because: It is about a third longer, so the limit of words binds sooner, and what a user wants is harder to test.
 
 ## Questions
 
@@ -1371,3 +1453,4 @@ Found by the fidelity review of the build (finding 45, 2026-11-25, rated low). L
 ## Retired
 
 - <a id="lang-d004"></a>LANG-D004 Which subjects a requirement may name: retired 2026-12-02 (superseded by [LANG-D010](../areas/LANG.md#lang-d010) Which subjects a requirement may name)
+- <a id="lang-d005"></a>LANG-D005 The shape of a need's statement: retired 2026-12-02 (superseded by [LANG-D011](../areas/LANG.md#lang-d011) The shape of a need's statement)

@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-025",
-        "revision": "3ae2637a2478"
+        "revision": "b4131ea53dc9"
       }
     ],
     "as_of": {
@@ -28,6 +28,12 @@
       {
         "from": "839809ddd443",
         "to": "c928143a736a"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-025 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -115,13 +121,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a custom parser fails on several files in a row, THEN spottor SHALL stop it for the run.",
   "parents": [
     {
       "parent": "NEED-025",
-      "revision": "3ae2637a2478"
+      "revision": "b4131ea53dc9"
     }
   ],
   "risk": "low",

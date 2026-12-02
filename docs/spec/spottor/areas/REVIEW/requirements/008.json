@@ -25,6 +25,12 @@
         "from": "6646e6c1a48e",
         "to": "5ad58d72a6c8"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-019 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -159,13 +165,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHILE an act of an item is deferred, spottor SHALL hold back the warnings about that act.",
   "parents": [
     {
       "parent": "NEED-019",
-      "revision": "362943b56330"
+      "revision": "39503b5e78b4"
     }
   ],
   "risk": "low",

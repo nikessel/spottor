@@ -10,7 +10,7 @@
     "overview": "`spottor lint-text TEXT` reads the text as a requirement's statement by default, or `--as need|ruling|statement|definition|prose`, in the spec's scope or an area's (`--area`). It reads the dictionaries and the vocabulary, writes nothing, and exits 1 on an error.",
     "as_of": {
       "revision": "4617c0346fbf",
-      "code": "ba349f081fe9"
+      "code": "71f55285ae0c"
     }
   },
   "review": {
@@ -24,6 +24,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -111,13 +115,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author check one text against the language of a spec without a write.",
   "parents": [
     {
       "parent": "NEED-016",
-      "revision": "a43d7986195c"
+      "revision": "cb047a18ae72"
     }
   ],
   "risk": "low",

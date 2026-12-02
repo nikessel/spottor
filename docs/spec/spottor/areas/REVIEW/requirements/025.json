@@ -32,6 +32,14 @@
       "reason": "The spec keeps no date for three kinds of event, and no ruling yet says it should."
     }
   ],
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-27",
@@ -104,13 +112,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE the configuration sets a wait, spottor SHALL report as an error each deferral that came back at least that wait ago.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "bc28f8f24f57"
+      "revision": "1842c96a3c97"
     }
   ],
   "risk": "low",

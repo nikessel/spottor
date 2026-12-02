@@ -101,12 +101,13 @@
 | [LANG-D002](areas/LANG.md#lang-d002) Which words a statement may use | Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository. | `both` | active | nikessel (high/likely) |
 | [LANG-D003](areas/LANG.md#lang-d003) Whether a spec can give a built-in term its own meaning | A spec can give a built-in term its own definition, recorded as its own, so that its statements read by that meaning. | `override` | active | nikessel (medium) |
 | [LANG-D004](areas/LANG.md#lang-d004) Which subjects a requirement may name (retired) | A spec declares its subjects, the product by its name and each system as a term, and each requirement names one of them. | `declared` | retired | nikessel (medium) |
-| [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement | Needs keep the shape of a requirement, with the product as the subject that lets a user act. | `keep` | active | nikessel (low) |
+| [LANG-D005](areas/LANG.md#lang-d005) The shape of a need's statement (retired) | Needs keep the shape of a requirement, with the product as the subject that lets a user act. | `keep` | retired | nikessel (low) |
 | [LANG-D006](areas/LANG.md#lang-d006) How a response that joins two acts is reported | A response that joins acts is a warning, unless an allow on the item gives the reason. | `warn` | active | nikessel (high/likely) |
 | [LANG-D007](areas/LANG.md#lang-d007) How the length and the wording of a statement are held | A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning. | `checked` | active | nikessel (high/likely) |
 | [LANG-D008](areas/LANG.md#lang-d008) What a new definition of a term does to the items that use it | Each item records the revision of each term it uses, and a new definition makes those items due. | `due` | active | nikessel (high/likely) |
 | [LANG-D009](areas/LANG.md#lang-d009) Whether a non-goal says that the check of statements reads English alone | The tool checks statements in English only, and the spec holds no non-goal for it. | `english` | active | nikessel (medium) |
 | [LANG-D010](areas/LANG.md#lang-d010) Which subjects a requirement may name | `spec.json` names the subjects of every area, each `area.json` adds the subjects of its own area, and a requirement names one of them. | `spec-and-area` | active |  |
+| [LANG-D011](areas/LANG.md#lang-d011) The shape of a need's statement | A need names a declared user group, then `needs`, the product or a declared system, `to` and its response, and has no `SHALL`. | `stakeholder-needs` | active |  |
 
 ## [MODEL](areas/MODEL.md) Item model
 

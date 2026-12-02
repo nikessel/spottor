@@ -28,17 +28,23 @@
       },
       {
         "item": "NEED-024",
-        "revision": "d6fa3766d6a6"
+        "revision": "f2105814dbec"
       }
     ],
     "as_of": {
-      "revision": "6107ae7991c3"
+      "revision": "f39839dd5cec"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "6107ae7991c3",
+        "to": "f39839dd5cec"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -92,9 +98,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let an author upgrade spottor without breaking or losing a spec unnoticed.",
+  "statement": "An author needs spottor to let them upgrade spottor without breaking or losing a spec unnoticed.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

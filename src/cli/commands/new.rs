@@ -201,7 +201,7 @@ pub struct NeedArgs {
     /// A short title.
     #[arg(long)]
     pub title: String,
-    /// The statement.
+    /// The statement: `<user group> needs <subject> to <response>`, after any EARS clauses.
     #[arg(long)]
     pub statement: String,
     /// A group served, with the link's grade: `GROUP-NNN=high/likely@2027-01-25`.

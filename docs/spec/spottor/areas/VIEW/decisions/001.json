@@ -13,11 +13,11 @@
     "refs": [
       {
         "item": "NEED-025",
-        "revision": "3ae2637a2478"
+        "revision": "b4131ea53dc9"
       },
       {
         "item": "NEED-026",
-        "revision": "400c2afa8e2a"
+        "revision": "dac40c3ac5dd"
       },
       {
         "item": "STORE-D006",
@@ -121,6 +121,18 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

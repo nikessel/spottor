@@ -23,6 +23,14 @@
       "code": "9f1c3bc9d681"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-008 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -127,13 +135,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a grade in each link from a need to a user group.",
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d4e459284a5e"
+      "revision": "67d4b602cd78"
     }
   ],
   "risk": "low",

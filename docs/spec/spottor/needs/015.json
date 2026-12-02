@@ -24,13 +24,19 @@
       }
     ],
     "as_of": {
-      "revision": "9031084ad30c"
+      "revision": "5a6ed905e685"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "9031084ad30c",
+        "to": "5a6ed905e685"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -84,9 +90,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let an author govern any content, whether code, a document or any other file.",
+  "statement": "An author needs spottor to let them govern any content, whether code, a document or any other file.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

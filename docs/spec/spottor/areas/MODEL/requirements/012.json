@@ -19,6 +19,14 @@
       "code": "109db65cd104"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-019 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -103,13 +111,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a cause in each retired item.",
   "parents": [
     {
       "parent": "NEED-019",
-      "revision": "362943b56330"
+      "revision": "39503b5e78b4"
     }
   ],
   "risk": "low",

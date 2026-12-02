@@ -4,6 +4,12 @@
 //! [WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <subject> SHALL [NOT] <response>.
 //! ```
 //!
+//! and the pattern of a need, with the same clauses:
+//!
+//! ```text
+//! [WHERE <feature>,] [WHILE <state>,] [WHEN <event>, | IF <condition>, THEN] <user group> need[s] <subject> [never | not] to <response>.
+//! ```
+//!
 //! Only the skeleton is parsed here; the words inside each part are the lexicon's business.
 
 use std::ops::Range;
@@ -20,6 +26,23 @@ pub struct Shape {
     /// `SHALL NOT`.
     pub negated: bool,
     /// What follows the modal, up to the full stop.
+    pub response: Range<usize>,
+}
+
+/// The parts of a need, as ranges of its tokens.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NeedShape {
+    /// Each clause: its keyword and its words (without the closing comma).
+    pub clauses: Vec<(Keyword, Range<usize>)>,
+    /// The user group that needs.
+    pub stakeholder: Range<usize>,
+    /// The word `need` or `needs`.
+    pub pivot: usize,
+    /// What the group needs to act: the product or a system.
+    pub subject: Range<usize>,
+    /// `never to` or `not to`.
+    pub negated: bool,
+    /// What follows `to`, up to the full stop.
     pub response: Range<usize>,
 }
 
@@ -66,6 +89,29 @@ pub enum ShapeError {
     /// IF without THEN, or THEN without IF.
     #[error("IF goes with THEN: IF <condition>, THEN <subject> SHALL <response>.")]
     IfThen,
+    /// A need with SHALL: a need is not an obligation.
+    #[error("a need says what a user group needs, not what SHALL be: it has no SHALL")]
+    ShallInNeed,
+    /// A need without `need` or `needs`.
+    #[error("a need says who needs what with `need` or `needs`, and this one has neither")]
+    NoNeed,
+    /// Nothing before `need`.
+    #[error("nothing names who needs: the user group is missing")]
+    NoStakeholder,
+    /// No `to` after `need`.
+    #[error("a need says what its subject is to do with `to`, and this one has none")]
+    NoTo,
+    /// Nothing between `need` and `to`.
+    #[error("nothing names what is needed to act: the subject is missing")]
+    NoNeedSubject,
+    /// Nothing after `to`.
+    #[error("nothing follows `to`: the response is missing")]
+    NoNeedResponse,
+    /// A clause keyword after `need`: the condition belongs before the user group.
+    #[error(
+        "{0} follows the need: a clause goes before the user group, as `{0} ..., <user group> needs ...`"
+    )]
+    ClauseInNeed(&'static str),
 }
 
 fn rank(k: Keyword) -> Option<u8> {
@@ -78,8 +124,8 @@ fn rank(k: Keyword) -> Option<u8> {
     }
 }
 
-/// Parse the skeleton of a statement.
-pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
+/// The full stop that ends a one-sentence statement.
+fn sentence(tokens: &[Token<'_>]) -> Result<usize, ShapeError> {
     let last = match tokens.last() {
         Some(t) if t.is_punct('.') => tokens.len() - 1,
         _ => return Err(ShapeError::NoFullStop),
@@ -90,28 +136,22 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
     }) {
         return Err(ShapeError::NotOneSentence(c));
     }
-    let shalls: Vec<usize> = (0..last)
-        .filter(|&i| tokens[i].is_keyword(Keyword::Shall))
-        .collect();
-    let shall = match shalls.as_slice() {
-        [] => return Err(ShapeError::NoShall),
-        [one] => *one,
-        many => return Err(ShapeError::ManyShall(many.len())),
-    };
-    let negated = tokens
-        .get(shall + 1)
-        .is_some_and(|t| t.is_keyword(Keyword::Not));
-    let response = (shall + 1 + usize::from(negated))..last;
-    if response.is_empty() {
-        return Err(ShapeError::NoResponse);
-    }
-    if let Some(k) = tokens[response.clone()].iter().find_map(|t| match t.kind {
+    Ok(last)
+}
+
+/// The first clause keyword among `range`, if any.
+fn clause_in(tokens: &[Token<'_>], range: Range<usize>) -> Option<Keyword> {
+    tokens[range].iter().find_map(|t| match t.kind {
         TokenKind::Keyword(k) if rank(k).is_some() => Some(k),
         _ => None,
-    }) {
-        return Err(ShapeError::ClauseInResponse(k.text()));
-    }
-    let keys: Vec<(usize, Keyword)> = (0..shall)
+    })
+}
+
+/// The clauses before `pivot`, and the words between the last clause and `pivot`.
+type Lead = (Vec<(Keyword, Range<usize>)>, Range<usize>);
+
+fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
+    let keys: Vec<(usize, Keyword)> = (0..pivot)
         .filter_map(|i| match tokens[i].kind {
             TokenKind::Keyword(k) if rank(k).is_some() => Some((i, k)),
             _ => None,
@@ -119,7 +159,7 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
         .collect();
     let mut clauses = Vec::new();
     let subject = match keys.first() {
-        None => 0..shall,
+        None => 0..pivot,
         Some((first, _)) if *first != 0 => return Err(ShapeError::Preamble),
         Some(_) => {
             let mut prev: Option<Keyword> = None;
@@ -131,7 +171,7 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
                 if (k == Keyword::Then) != (prev == Some(Keyword::If)) {
                     return Err(ShapeError::IfThen);
                 }
-                let end = keys.get(n + 1).map_or(shall, |(next, _)| *next);
+                let end = keys.get(n + 1).map_or(pivot, |(next, _)| *next);
                 let body = (at + 1)..end;
                 let is_last = n + 1 == keys.len();
                 if k == Keyword::Then {
@@ -169,11 +209,88 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
             subject.ok_or(ShapeError::NoSubject)?
         }
     };
+    Ok((clauses, subject))
+}
+
+/// Parse the skeleton of a statement.
+pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
+    let last = sentence(tokens)?;
+    let shalls: Vec<usize> = (0..last)
+        .filter(|&i| tokens[i].is_keyword(Keyword::Shall))
+        .collect();
+    let shall = match shalls.as_slice() {
+        [] => return Err(ShapeError::NoShall),
+        [one] => *one,
+        many => return Err(ShapeError::ManyShall(many.len())),
+    };
+    let negated = tokens
+        .get(shall + 1)
+        .is_some_and(|t| t.is_keyword(Keyword::Not));
+    let response = (shall + 1 + usize::from(negated))..last;
+    if response.is_empty() {
+        return Err(ShapeError::NoResponse);
+    }
+    if let Some(k) = clause_in(tokens, response.clone()) {
+        return Err(ShapeError::ClauseInResponse(k.text()));
+    }
+    let (clauses, subject) = lead(tokens, shall)?;
     if subject.is_empty() {
         return Err(ShapeError::NoSubject);
     }
     Ok(Shape {
         clauses,
+        subject,
+        negated,
+        response,
+    })
+}
+
+/// Parse the skeleton of a need. The verb is the first `need` or `needs` that the clauses
+/// before it allow, so a clause may name a need: `WHEN a need changes, an author needs ...`.
+pub fn parse_need(tokens: &[Token<'_>]) -> Result<NeedShape, ShapeError> {
+    let last = sentence(tokens)?;
+    if tokens[..last].iter().any(|t| t.is_keyword(Keyword::Shall)) {
+        return Err(ShapeError::ShallInNeed);
+    }
+    let pivots = (0..last).filter(|&i| {
+        tokens[i].kind == TokenKind::Word && matches!(tokens[i].text, "need" | "needs")
+    });
+    let mut error = ShapeError::NoNeed;
+    for pivot in pivots {
+        match need_at(tokens, pivot, last) {
+            Ok(shape) => return Ok(shape),
+            Err(e) => error = e,
+        }
+    }
+    Err(error)
+}
+
+fn need_at(tokens: &[Token<'_>], pivot: usize, last: usize) -> Result<NeedShape, ShapeError> {
+    let (clauses, stakeholder) = lead(tokens, pivot)?;
+    if stakeholder.is_empty() {
+        return Err(ShapeError::NoStakeholder);
+    }
+    if let Some(k) = clause_in(tokens, (pivot + 1)..last) {
+        return Err(ShapeError::ClauseInNeed(k.text()));
+    }
+    let to = ((pivot + 1)..last)
+        .find(|&i| tokens[i].kind == TokenKind::Word && tokens[i].text == "to")
+        .ok_or(ShapeError::NoTo)?;
+    let negated = to > pivot + 1
+        && tokens[to - 1].kind == TokenKind::Word
+        && matches!(tokens[to - 1].text, "never" | "not");
+    let subject = (pivot + 1)..(to - usize::from(negated));
+    if subject.is_empty() {
+        return Err(ShapeError::NoNeedSubject);
+    }
+    let response = (to + 1)..last;
+    if response.is_empty() {
+        return Err(ShapeError::NoNeedResponse);
+    }
+    Ok(NeedShape {
+        clauses,
+        stakeholder,
+        pivot,
         subject,
         negated,
         response,
@@ -221,6 +338,96 @@ mod tests {
         ];
         for (text, clauses, subject) in ok {
             assert_eq!(parsed(text), Ok((clauses, subject.to_owned())), "{text}");
+        }
+    }
+
+    fn need(text: &str) -> Result<(Vec<&'static str>, String, String, bool), ShapeError> {
+        let tokens = tokenize(text);
+        let shape = parse_need(&tokens)?;
+        let words = |r: Range<usize>| {
+            tokens[r]
+                .iter()
+                .map(|t| t.text)
+                .collect::<Vec<_>>()
+                .join(" ")
+        };
+        Ok((
+            shape.clauses.iter().map(|(k, _)| k.text()).collect(),
+            words(shape.stakeholder),
+            words(shape.subject),
+            shape.negated,
+        ))
+    }
+
+    #[test]
+    fn each_legal_need_parses_with_its_group_and_subject() {
+        let ok = [
+            ("An author needs x to act.", vec![], "An author", "x", false),
+            (
+                "Users need the tool to act.",
+                vec![],
+                "Users",
+                "the tool",
+                false,
+            ),
+            (
+                "An author needs x never to act.",
+                vec![],
+                "An author",
+                "x",
+                true,
+            ),
+            (
+                "An author needs x not to act.",
+                vec![],
+                "An author",
+                "x",
+                true,
+            ),
+            (
+                "WHEN a need changes, an author needs x to act.",
+                vec!["WHEN"],
+                "an author",
+                "x",
+                false,
+            ),
+            (
+                "WHERE a, IF b, THEN users need x to act on each need.",
+                vec!["WHERE", "IF"],
+                "users",
+                "x",
+                false,
+            ),
+        ];
+        for (text, clauses, group, subject, negated) in ok {
+            assert_eq!(
+                need(text),
+                Ok((clauses, group.to_owned(), subject.to_owned(), negated)),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_need_off_the_pattern_is_refused_with_why() {
+        let bad = [
+            ("An author needs x to act", ShapeError::NoFullStop),
+            ("x SHALL act.", ShapeError::ShallInNeed),
+            ("An author needs x SHALL act.", ShapeError::ShallInNeed),
+            ("An author wants x to act.", ShapeError::NoNeed),
+            ("needs x to act.", ShapeError::NoStakeholder),
+            ("An author needs x acting.", ShapeError::NoTo),
+            ("An author needs to act.", ShapeError::NoNeedSubject),
+            ("An author needs x not to.", ShapeError::NoNeedResponse),
+            (
+                "An author needs x to act WHEN a b.",
+                ShapeError::ClauseInNeed("WHEN"),
+            ),
+            ("IF a, an author needs x to act.", ShapeError::IfThen),
+            ("so WHEN a, users need x to act.", ShapeError::Preamble),
+        ];
+        for (text, err) in bad {
+            assert_eq!(need(text), Err(err), "{text}");
         }
     }
 

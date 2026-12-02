@@ -30,6 +30,12 @@
         "from": "1920f4709221",
         "to": "5eac5d394cab"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-012 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -116,13 +122,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a context is written or marked reviewed, spottor SHALL record what it now explains.",
   "parents": [
     {
       "parent": "NEED-012",
-      "revision": "6537d467ba39"
+      "revision": "7bd07b858d4c"
     }
   ],
   "risk": "low",

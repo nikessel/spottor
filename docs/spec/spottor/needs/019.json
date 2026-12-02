@@ -24,13 +24,19 @@
       }
     ],
     "as_of": {
-      "revision": "362943b56330"
+      "revision": "39503b5e78b4"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "362943b56330",
+        "to": "39503b5e78b4"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -72,9 +78,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL keep the main spec to what is live, and keep what was retired.",
+  "statement": "An author needs spottor to keep the main spec to what is live, and keep what was retired.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -87,6 +117,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "live": "0c3973a5bfcd",
     "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"

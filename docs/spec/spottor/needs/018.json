@@ -24,10 +24,16 @@
       }
     ],
     "as_of": {
-      "revision": "aaf6a3b9b770"
+      "revision": "43e258787ae8"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "aaf6a3b9b770",
+        "to": "43e258787ae8"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -69,9 +75,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL keep each citation of an item leading to what it meant when it was made.",
+  "statement": "An author needs spottor to keep each citation of an item leading to what it meant when it was made.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -84,6 +114,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "citation": "0d1c17b60d87",
     "spottor": "582a21b00904"
   }

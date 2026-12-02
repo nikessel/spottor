@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-014",
-        "revision": "8393477707ec"
+        "revision": "29da6d9ac824"
       }
     ],
     "as_of": {
@@ -28,6 +28,12 @@
       {
         "from": "bb736ebe1373",
         "to": "b4e29240c0ca"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-014 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -127,13 +133,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL list the items that govern a given file.",
   "parents": [
     {
       "parent": "NEED-014",
-      "revision": "8393477707ec"
+      "revision": "29da6d9ac824"
     }
   ],
   "risk": "low",

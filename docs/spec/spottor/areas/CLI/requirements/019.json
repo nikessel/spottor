@@ -26,6 +26,12 @@
         "from": "cd1c74e5ed47",
         "to": "e5e3f75809b3"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-022 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -88,13 +94,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read a selector typed on the command line relative to the directory where it runs.",
   "parents": [
     {
       "parent": "NEED-022",
-      "revision": "9a7a074d5d5a"
+      "revision": "37848bbb597b"
     }
   ],
   "risk": "low",

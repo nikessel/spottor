@@ -19,6 +19,14 @@
       "code": "5ede8359c2a3"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-007 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-27",
@@ -103,13 +111,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF an active requirement is built in part and its build is not deferred, THEN spottor SHALL report a warning.",
   "parents": [
     {
       "parent": "NEED-007",
-      "revision": "ba1fec8c5ffd"
+      "revision": "4096da621dc9"
     }
   ],
   "risk": "low",

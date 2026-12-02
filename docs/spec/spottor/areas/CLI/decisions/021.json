@@ -21,7 +21,7 @@
       },
       {
         "item": "NEED-027",
-        "revision": "0cc9b06f8158"
+        "revision": "f5d1af312ddd"
       },
       {
         "item": "EV-006",
@@ -49,6 +49,18 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

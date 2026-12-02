@@ -24,10 +24,16 @@
       }
     ],
     "as_of": {
-      "revision": "123d632420a7"
+      "revision": "e0b729a8c0b6"
     }
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "123d632420a7",
+        "to": "e0b729a8c0b6"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -69,9 +75,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let an author stop a builder from adding what it is likely to add unasked.",
+  "statement": "An author needs spottor to let them stop a builder from adding what it is likely to add unasked.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

@@ -16,7 +16,7 @@
       },
       {
         "item": "NEED-031",
-        "revision": "b640f8db0c8b"
+        "revision": "c15b7e8e6aca"
       }
     ],
     "as_of": {
@@ -29,6 +29,12 @@
       {
         "from": "9c48b0904369",
         "to": "2af766f01897"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -116,13 +122,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF two periods of the activity log overlap, THEN spottor SHALL report it at the level that the configuration sets.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "b640f8db0c8b"
+      "revision": "c15b7e8e6aca"
     }
   ],
   "risk": "low",

@@ -29,6 +29,12 @@
         "from": "ea8dd3aeeaed",
         "to": "f028f1c95c21"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -127,13 +133,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a period passes the timeout of the configuration, spottor SHALL end it as timed out.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "b640f8db0c8b"
+      "revision": "c15b7e8e6aca"
     }
   ],
   "risk": "low",

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A subject the spec has not declared may be a second name for a part, so a reader could take one part for two.",
-    "overview": "The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no \"the\"; and each system, written as \"the <system>\", that `spec.json` lists in `subjects.systems`, that the requirement's own `area.json` lists in `subjects` (LANG-R014), or that a dictionary the requirement reads defines as a term of kind system. A system that only another area declares is not a subject here. \"the spottor\" is refused with a hint to drop \"the\". The error lists what is declared and where to declare more. A need that names a system gets L012, a warning that asks for the product.",
+    "overview": "The declared subjects: the product, by its name in `spec.json` (`subjects.product`) with no \"the\"; and each system, written as \"the <system>\", that `spec.json` lists in `subjects.systems`, that the requirement's own `area.json` lists in `subjects` (LANG-R014), or that a dictionary the requirement reads defines as a term of kind system. A system that only another area declares is not a subject here. \"the spottor\" is refused with a hint to drop \"the\". The error lists what is declared and where to declare more. A need's subject is read the same way (LANG-R017).",
     "refs": [
       {
         "item": "LANG-D010",
@@ -16,11 +16,15 @@
       {
         "item": "LANG-R014",
         "revision": "4556dedec6e1"
+      },
+      {
+        "item": "LANG-R017",
+        "revision": "a01c5b6f2af4"
       }
     ],
     "as_of": {
       "revision": "bf5bf17ab26f",
-      "code": "a2a725d637d3"
+      "code": "47bade50137b"
     }
   },
   "review": {
@@ -34,6 +38,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-017 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -217,13 +225,61 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF the subject of a requirement is declared neither for the whole spec nor for its own area, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-017",
-      "revision": "3cb0deae007c"
+      "revision": "d20653be7816"
     }
   ],
   "risk": "low",

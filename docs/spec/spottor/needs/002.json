@@ -20,13 +20,19 @@
       }
     ],
     "as_of": {
-      "revision": "3275464c70a9"
+      "revision": "16bf48036a45"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "3275464c70a9",
+        "to": "16bf48036a45"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -68,9 +74,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let the human set how much of the spec and the code the agent decides.",
+  "statement": "An author needs spottor to let them set how much of the spec and the code the agent decides.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -83,6 +113,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "code": "f61ccb9bc58e",
     "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"

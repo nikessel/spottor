@@ -357,6 +357,8 @@ fn the_next_number_counts_retired_moved_and_unreadable_ids() {
 #[test]
 fn a_need_without_a_group_is_a_warning() {
     let mut f = Fixture::new();
+    // The group is declared, so the need's statement may name it, and the need does not serve it.
+    f.group(901);
     f.need(901, &[]);
     f.save();
     let d = f.check();

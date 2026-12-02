@@ -24,7 +24,7 @@
     ],
     "as_of": {
       "revision": "53c4d53aeb92",
-      "code": "51a72342ed38"
+      "code": "f9a9bb12cfcf"
     }
   },
   "review": {
@@ -32,6 +32,12 @@
       {
         "from": "d66efaac5714",
         "to": "53c4d53aeb92"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-022 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -359,13 +365,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL keep its write lock in the git directory.",
   "parents": [
     {
       "parent": "NEED-022",
-      "revision": "9a7a074d5d5a"
+      "revision": "37848bbb597b"
     }
   ],
   "risk": "low",

@@ -31,6 +31,12 @@
         "from": "810f0c3041c2",
         "to": "c3ca26477066"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -153,13 +159,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print in the method guide the way to disagree that the configuration sets.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "2606992683cf"
+      "revision": "0c841235da99"
     }
   ],
   "risk": "low",

@@ -20,13 +20,19 @@
       }
     ],
     "as_of": {
-      "revision": "ea3b3a8c1a08"
+      "revision": "1ba1b8f33a30"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "ea3b3a8c1a08",
+        "to": "1ba1b8f33a30"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -68,9 +74,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL let an author decide and specify before anything is built.",
+  "statement": "An author needs spottor to let them decide and specify before anything is built.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

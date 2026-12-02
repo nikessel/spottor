@@ -29,6 +29,12 @@
         "from": "406a0cb7be95",
         "to": "81882b7c580d"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -127,13 +133,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN the date of a backstop passes, spottor SHALL fire its event.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "bc28f8f24f57"
+      "revision": "1842c96a3c97"
     }
   ],
   "risk": "low",

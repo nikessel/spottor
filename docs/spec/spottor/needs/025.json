@@ -20,13 +20,19 @@
       }
     ],
     "as_of": {
-      "revision": "3ae2637a2478"
+      "revision": "b4131ea53dc9"
     }
   },
   "allow": {
     "L005": "@one-aim"
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "3ae2637a2478",
+        "to": "b4131ea53dc9"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-25",
@@ -68,9 +74,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL finish soon enough that an author runs it on every edit, push and hook.",
+  "statement": "An author needs spottor to finish soon enough that they run it on every edit, push and hook.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",

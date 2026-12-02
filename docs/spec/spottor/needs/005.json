@@ -32,11 +32,19 @@
       }
     ],
     "as_of": {
-      "revision": "2606992683cf"
+      "revision": "0c841235da99"
     }
   },
   "allow": {
     "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "2606992683cf",
+        "to": "0c841235da99"
+      }
+    ]
   },
   "writes": [
     {
@@ -72,9 +80,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "spottor SHALL help the human keep knowing what was built and why, as the work goes on.",
+  "statement": "An author needs spottor to help them keep knowing what was built and why, as the work goes on.",
   "serves": {
     "GROUP-001": {
       "revision": "df221598b2e8",
@@ -87,6 +119,7 @@
     }
   },
   "terms": {
+    "author": "a87df090d4a3",
     "spottor": "582a21b00904"
   }
 }

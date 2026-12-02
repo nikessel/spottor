@@ -169,11 +169,19 @@ impl Fixture {
                 )
             })
             .collect();
+        // The statement names the first group the need serves, or else any the spec declares.
+        let group = groups
+            .first()
+            .or(self.spec.groups.keys().next())
+            .map_or_else(
+                || "group 901".to_owned(),
+                |g| self.spec.groups[g].core.title.clone(),
+            );
         self.spec.needs.insert(
             id,
             Need {
                 core: core(format!("need {i}")),
-                statement: "fixture SHALL do it.".into(),
+                statement: format!("A {group} needs fixture to do it."),
                 serves,
                 terms: BTreeMap::new(),
             },

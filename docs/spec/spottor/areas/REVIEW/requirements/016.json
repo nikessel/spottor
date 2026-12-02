@@ -30,6 +30,12 @@
         "from": "adae0eda765d",
         "to": "9ffc8dddc286"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-019 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -92,13 +98,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHILE an area is deferred, spottor SHALL hold each of its items deferred with it.",
   "parents": [
     {
       "parent": "NEED-019",
-      "revision": "362943b56330"
+      "revision": "39503b5e78b4"
     }
   ],
   "risk": "low",

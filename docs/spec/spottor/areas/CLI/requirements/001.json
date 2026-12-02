@@ -25,6 +25,12 @@
         "from": "7a6e99a94b80",
         "to": "55aa99278a05"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -135,13 +141,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write adds an error, THEN spottor SHALL refuse it with the errors that it adds.",
   "parents": [
     {
       "parent": "NEED-016",
-      "revision": "a43d7986195c"
+      "revision": "cb047a18ae72"
     }
   ],
   "risk": "low",

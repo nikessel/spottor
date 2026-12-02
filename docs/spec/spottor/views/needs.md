@@ -53,11 +53,11 @@ Session 2, batch 5, question 2 (2026-11-25): nikessel named two groups, the auth
 
 ### <a id="need-001"></a>NEED-001 A developer can explain the product and defend it
 
-> spottor SHALL let a developer explain, from the spec, what the product does, why, and why each decision went the way it did.
+> An author needs spottor to let them explain, from the spec, what the product does, why, and why each decision went the way it did.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [GUIDE-R006](areas/GUIDE.md#guide-r006) A guide on context; [MODEL-R002](areas/MODEL.md#model-r002) A reason on each later parent; [MODEL-R014](areas/MODEL.md#model-r014) A decision names what it rejected (retired); [MODEL-R017](areas/MODEL.md#model-r017) Each item holds a context; [MODEL-R019](areas/MODEL.md#model-r019) The choice apart from the options; [MODEL-R020](areas/MODEL.md#model-r020) A missing part of a context; [MODEL-R021](areas/MODEL.md#model-r021) The length of a level; [MODEL-R022](areas/MODEL.md#model-r022) What a level counts; [MODEL-R025](areas/MODEL.md#model-r025) Context on command; [MODEL-R026](areas/MODEL.md#model-r026) Options on command; [MODEL-R027](areas/MODEL.md#model-r027) Every option chosen or rejected; [REVIEW-R011](areas/REVIEW.md#review-r011) A reason in each deferral; [VIEW-R010](areas/VIEW.md#view-r010) The choice after the options; [VIEW-R011](areas/VIEW.md#view-r011) A decision shown blind
 
@@ -79,11 +79,11 @@ Session 1, question 1 (2026-11-23), nikessel on who the tool is for: "developers
 
 ### <a id="need-002"></a>NEED-002 The human decides how far the agent goes
 
-> spottor SHALL let the human set how much of the spec and the code the agent decides.
+> An author needs spottor to let them set how much of the spec and the code the agent decides.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R004](areas/AUTO.md#auto-r004) The default mode; [AUTO-R005](areas/AUTO.md#auto-r005) The ceiling refuses; [AUTO-R007](areas/AUTO.md#auto-r007) The setup comes first; [AUTO-R008](areas/AUTO.md#auto-r008) A lowered ceiling; [AUTO-R022](areas/AUTO.md#auto-r022) The code mode under every ceiling; [AUTO-R024](areas/AUTO.md#auto-r024) The default mode of context; [AUTO-R025](areas/AUTO.md#auto-r025) The ceiling of context; [AUTO-R027](areas/AUTO.md#auto-r027) A write of unknown mode under a ceiling; [AUTO-R029](areas/AUTO.md#auto-r029) The default mode is autonomous
 
@@ -105,11 +105,11 @@ F1, raised by nikessel at the start of session 1 (2026-11-23): the agent began t
 
 ### <a id="need-003"></a>NEED-003 Later, one can tell what the agent wrote
 
-> spottor SHALL let an author see how much of each item the agent wrote, to judge and compare the parts later.
+> An author needs spottor to show how much of each item the agent wrote, to judge and compare the parts later.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R001](areas/AUTO.md#auto-r001) The mode of each write; [AUTO-R002](areas/AUTO.md#auto-r002) The author of each write; [AUTO-R003](areas/AUTO.md#auto-r003) The human an agent wrote for; [AUTO-R009](areas/AUTO.md#auto-r009) The least sure choices first; [AUTO-R010](areas/AUTO.md#auto-r010) What each mode later cost (retired); [AUTO-R011](areas/AUTO.md#auto-r011) The code mode (retired); [AUTO-R020](areas/AUTO.md#auto-r020) The mode of each piece of code; [AUTO-R021](areas/AUTO.md#auto-r021) Linking keeps the code mode; [AUTO-R023](areas/AUTO.md#auto-r023) Code in the totals of modes (retired); [AUTO-R026](areas/AUTO.md#auto-r026) A write of context is its own act; [AUTO-R028](areas/AUTO.md#auto-r028) Only a possible mode; [AUTO-R030](areas/AUTO.md#auto-r030) An old mode is not written again; [GUIDE-R010](areas/GUIDE.md#guide-r010) The method guide says an agent runs spottor
 
@@ -129,11 +129,11 @@ It came from session 1 (2026-11-23), as N3 of the needs draft, from toulmin 0.6.
 
 ### <a id="need-004"></a>NEED-004 Care matches what is at stake
 
-> spottor SHALL let an author put more care where an error costs more.
+> An author needs spottor to let them put more care where an error costs more.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R006](areas/AUTO.md#auto-r006) The strictest ceiling
 
@@ -155,11 +155,11 @@ F6, from session 0 (2026-11-23), where nikessel asked that risk be tagged relati
 
 ### <a id="need-005"></a>NEED-005 The human keeps knowing what was built
 
-> spottor SHALL help the human keep knowing what was built and why, as the work goes on.
+> An author needs spottor to help them keep knowing what was built and why, as the work goes on.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R018](areas/AUTO.md#auto-r018) Check-ins are recorded; [AUTO-R019](areas/AUTO.md#auto-r019) A reminder to check in; [GUIDE-R003](areas/GUIDE.md#guide-r003) The method guide; [GUIDE-R005](areas/GUIDE.md#guide-r005) The way to disagree; [REVIEW-R018](areas/REVIEW.md#review-r018) A review joins the context; [REVIEW-R019](areas/REVIEW.md#review-r019) A review only for the person acted for; [REVIEW-R020](areas/REVIEW.md#review-r020) When a human last saw it; [REVIEW-R021](areas/REVIEW.md#review-r021) Changed since a human saw it
 
@@ -182,11 +182,11 @@ F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after 
 
 ### <a id="need-006"></a>NEED-006 Decisions come before the content that carries them out
 
-> spottor SHALL let an author decide and specify before anything is built.
+> An author needs spottor to let them decide and specify before anything is built.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R015](areas/MODEL.md#model-r015) A one-way requirement rests on a decision
 
@@ -208,11 +208,11 @@ Session 1, question 1 (2026-11-23), nikessel on the problem: "code locks decisio
 
 ### <a id="need-007"></a>NEED-007 A reader can tell built from planned
 
-> spottor SHALL let a reader tell which requirements something meets and which nothing meets yet.
+> An author needs spottor to let them tell which requirements something meets and which nothing meets yet.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R013](areas/ANCHOR.md#anchor-r013) Built against planned; [ANCHOR-R014](areas/ANCHOR.md#anchor-r014) A weaker enforcer says why; [ANCHOR-R015](areas/ANCHOR.md#anchor-r015) An active requirement is built or deferred; [ANCHOR-R021](areas/ANCHOR.md#anchor-r021) Marking a requirement built in part; [ANCHOR-R022](areas/ANCHOR.md#anchor-r022) Built in part is a warning; [ANCHOR-R023](areas/ANCHOR.md#anchor-r023) Built in part is counted apart; [ANCHOR-R024](areas/ANCHOR.md#anchor-r024) What is not built is shown; [GUIDE-R007](areas/GUIDE.md#guide-r007) Build a requirement in full; [PARSE-R007](areas/PARSE.md#parse-r007) What counts as a test; [PARSE-R008](areas/PARSE.md#parse-r008) A lint enforcer is denied; [VIEW-R007](areas/VIEW.md#view-r007) A trace table
 
@@ -233,11 +233,11 @@ Session 1 (2026-11-23), N7 of the needs draft, joining toulmin 0.6.0's needs 013
 
 ### <a id="need-008"></a>NEED-008 A reader knows how far to trust each item
 
-> spottor SHALL let a reader see what each item rests on.
+> An author needs spottor to show what each item rests on.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R001](areas/MODEL.md#model-r001) No likelihood below high confidence; [MODEL-R006](areas/MODEL.md#model-r006) A grade on each link from a need to a group; [MODEL-R013](areas/MODEL.md#model-r013) Each need serves a group; [REVIEW-R002](areas/REVIEW.md#review-r002) A fallen grade is due
 
@@ -259,11 +259,11 @@ Session 1 (2026-11-23), N8 of the needs draft, from toulmin 0.6.0's need 004 (sh
 
 ### <a id="need-009"></a>NEED-009 A commitment is never on unstated weak grounds
 
-> spottor SHALL let an author take a decision only on a solid basis, or with the risk accepted on the record.
+> An author needs spottor to let them take a decision only on a solid basis, or with the risk accepted on the record.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R006](areas/REVIEW.md#review-r006) Weak grounds wait or say why
 
@@ -283,11 +283,11 @@ F24, raised by nikessel on 2026-11-23 while correcting the README's story: the t
 
 ### <a id="need-010"></a>NEED-010 A claim that no content can show false comes back for review
 
-> spottor SHALL bring back for review each claim that no content is able to show false, at a point that an author sets.
+> An author needs spottor to bring back for review each claim that no content is able to show false, at a point they set.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [REVIEW-R003](areas/REVIEW.md#review-r003) Every grade comes back; [REVIEW-R005](areas/REVIEW.md#review-r005) Every chain ends in a backstop; [REVIEW-R007](areas/REVIEW.md#review-r007) A deferral comes back; [REVIEW-R009](areas/REVIEW.md#review-r009) A fired event brings its waits back; [REVIEW-R010](areas/REVIEW.md#review-r010) A backstop fires at its date; [REVIEW-R012](areas/REVIEW.md#review-r012) Due items in the tally; [REVIEW-R015](areas/REVIEW.md#review-r015) A default review point; [REVIEW-R017](areas/REVIEW.md#review-r017) A snooze is recorded; [REVIEW-R024](areas/REVIEW.md#review-r024) Doing a deferred act ends its deferral; [REVIEW-R025](areas/REVIEW.md#review-r025) A deferral back too long is an error
 
@@ -315,11 +315,11 @@ Session 1 (2026-11-23), N10 of the needs draft, from toulmin 0.6.0's need 006 (r
 
 ### <a id="need-011"></a>NEED-011 A builder adds nothing unwanted
 
-> spottor SHALL let an author stop a builder from adding what it is likely to add unasked.
+> An author needs spottor to let them stop a builder from adding what it is likely to add unasked.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R016](areas/MODEL.md#model-r016) A non-goal names its guards
 
@@ -339,11 +339,11 @@ F16 (2026-11-23), on reading toulmin 0.6.0's seventeen non-goals: the agent had 
 
 ### <a id="need-012"></a>NEED-012 The spec and the content it governs stay in step
 
-> spottor SHALL report where an item and the content it governs went apart, and report nothing where the governed content did not change.
+> An author needs spottor to report where an item and the content it governs went apart, and nothing where the governed content did not change.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R003](areas/ANCHOR.md#anchor-r003) Drift is reported; [ANCHOR-R004](areas/ANCHOR.md#anchor-r004) No change, no drift; [ANCHOR-R006](areas/ANCHOR.md#anchor-r006) A moved range is found; [ANCHOR-R007](areas/ANCHOR.md#anchor-r007) Fix records the new place; [ANCHOR-R012](areas/ANCHOR.md#anchor-r012) The diff of a drift; [ANCHOR-R016](areas/ANCHOR.md#anchor-r016) Code with no record; [ANCHOR-R017](areas/ANCHOR.md#anchor-r017) A record no requirement names; [PARSE-R004](areas/PARSE.md#parse-r004) A formatter run is never drift; [PARSE-R005](areas/PARSE.md#parse-r005) Comments never drift; [REVIEW-R022](areas/REVIEW.md#review-r022) A due context; [REVIEW-R023](areas/REVIEW.md#review-r023) What a context explains
 
@@ -365,11 +365,11 @@ Session 1 (2026-11-23), N12 of the needs draft, from toulmin 0.6.0's need 001, "
 
 ### <a id="need-013"></a>NEED-013 Nothing goes unspecified unnoticed
 
-> spottor SHALL show an author the content that no item governs.
+> An author needs spottor to show them the content that no item governs.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R008](areas/ANCHOR.md#anchor-r008) Ungoverned files are warnings
 
@@ -389,11 +389,11 @@ Session 1 (2026-11-23), N14 of the needs draft, from toulmin 0.6.0's need 016 (s
 
 ### <a id="need-014"></a>NEED-014 Whoever changes content finds the spec about it
 
-> spottor SHALL lead a person or an agent from a content file to the items that govern it.
+> An author needs spottor to lead a person or an agent from a content file to the items that govern it.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R009](areas/ANCHOR.md#anchor-r009) No spec id in content; [ANCHOR-R010](areas/ANCHOR.md#anchor-r010) From a file to its items; [ANCHOR-R011](areas/ANCHOR.md#anchor-r011) From a file to its neighbours
 
@@ -413,11 +413,11 @@ Session 1 (2026-11-23), N15 of the needs draft, from toulmin 0.6.0's need 018 (l
 
 ### <a id="need-015"></a>NEED-015 Any content can be specified, not only code
 
-> spottor SHALL let an author govern any content, whether code, a document or any other file.
+> An author needs spottor to let them govern any content, whether code, a document or any other file.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R001](areas/ANCHOR.md#anchor-r001) What an anchor selects; [ANCHOR-R005](areas/ANCHOR.md#anchor-r005) A heading selects its section; [GUIDE-R009](areas/GUIDE.md#guide-r009) The guide recommends a formatter for files read as bytes; [PARSE-R001](areas/PARSE.md#parse-r001) A parser for each extension; [PARSE-R002](areas/PARSE.md#parse-r002) Bytes by default; [PARSE-R003](areas/PARSE.md#parse-r003) A Rust symbol by its path; [PARSE-R010](areas/PARSE.md#parse-r010) A custom parser is allowed first; [PARSE-R012](areas/PARSE.md#parse-r012) The protocol of a custom parser
 
@@ -437,13 +437,13 @@ Session 1, question 1 (2026-11-23), nikessel: "In principle an anchor can point 
 
 ### <a id="need-016"></a>NEED-016 Items are written right the first time
 
-> spottor SHALL make sure the agent writes each item by the rules of the spec.
+> An author needs spottor to make sure the agent writes each item by the rules of the spec.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [ANCHOR-R020](areas/ANCHOR.md#anchor-r020) Amend adds a shared reason; [CLI-R001](areas/CLI.md#cli-r001) A write that adds an error; [CLI-R002](areas/CLI.md#cli-r002) A dry run; [CLI-R017](areas/CLI.md#cli-r017) A subcommand for each kind; [CLI-R020](areas/CLI.md#cli-r020) A fixture for each diagnostic; [GUIDE-R001](areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R002](areas/GUIDE.md#guide-r002) A guide for each kind; [GUIDE-R004](areas/GUIDE.md#guide-r004) The rules at the end of help; [GUIDE-R008](areas/GUIDE.md#guide-r008) Each section of a guide is anchored; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-R003](areas/LANG.md#lang-r003) The pattern of a requirement; [LANG-R011](areas/LANG.md#lang-r011) One text checked alone; [MODEL-R003](areas/MODEL.md#model-r003) No cycle of parents; [MODEL-R004](areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](areas/MODEL.md#model-r005) Citations follow the area dependencies
+- **Refined by:** [ANCHOR-R020](areas/ANCHOR.md#anchor-r020) Amend adds a shared reason; [CLI-R001](areas/CLI.md#cli-r001) A write that adds an error; [CLI-R002](areas/CLI.md#cli-r002) A dry run; [CLI-R017](areas/CLI.md#cli-r017) A subcommand for each kind; [CLI-R020](areas/CLI.md#cli-r020) A fixture for each diagnostic; [GUIDE-R001](areas/GUIDE.md#guide-r001) Guides need no repository; [GUIDE-R002](areas/GUIDE.md#guide-r002) A guide for each kind; [GUIDE-R004](areas/GUIDE.md#guide-r004) The rules at the end of help; [GUIDE-R008](areas/GUIDE.md#guide-r008) Each section of a guide is anchored; [LANG-R002](areas/LANG.md#lang-r002) A limit on length; [LANG-R003](areas/LANG.md#lang-r003) The pattern of a requirement; [LANG-R011](areas/LANG.md#lang-r011) One text checked alone; [LANG-R015](areas/LANG.md#lang-r015) The pattern of a need; [MODEL-R003](areas/MODEL.md#model-r003) No cycle of parents; [MODEL-R004](areas/MODEL.md#model-r004) No requirement before an area; [MODEL-R005](areas/MODEL.md#model-r005) Citations follow the area dependencies
 
 **Summary.**
 
@@ -461,13 +461,13 @@ Session 1 (2026-11-23), N17 of the needs draft, from toulmin 0.6.0's need 007 (s
 
 ### <a id="need-017"></a>NEED-017 Each statement reads one way
 
-> spottor SHALL let a reader read each statement in one way only.
+> An author needs spottor to let a reader read each statement in one way only.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
 - **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
-- **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [LANG-R014](areas/LANG.md#lang-r014) Subjects of an area; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
+- **Refined by:** [LANG-R001](areas/LANG.md#lang-r001) Only known words; [LANG-R004](areas/LANG.md#lang-r004) A declared subject; [LANG-R005](areas/LANG.md#lang-r005) One act for each response; [LANG-R006](areas/LANG.md#lang-r006) No modal word; [LANG-R007](areas/LANG.md#lang-r007) Vague words are warnings; [LANG-R008](areas/LANG.md#lang-r008) A deprecated term names its replacement; [LANG-R010](areas/LANG.md#lang-r010) Terms of another area; [LANG-R012](areas/LANG.md#lang-r012) A built-in term defined again; [LANG-R013](areas/LANG.md#lang-r013) Normative words in prose; [LANG-R014](areas/LANG.md#lang-r014) Subjects of an area; [LANG-R016](areas/LANG.md#lang-r016) The user group of a need; [LANG-R017](areas/LANG.md#lang-r017) The subject of a need; [VIEW-R006](areas/VIEW.md#view-r006) A view of the dictionary
 
 **Summary.**
 
@@ -485,11 +485,11 @@ Session 1 (2026-11-23), N18 of the needs draft, from toulmin 0.6.0's need 008 (o
 
 ### <a id="need-018"></a>NEED-018 A citation stays correct
 
-> spottor SHALL keep each citation of an item leading to what it meant when it was made.
+> An author needs spottor to keep each citation of an item leading to what it meant when it was made.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R019](areas/ANCHOR.md#anchor-r019) A shared reason the spec lacks; [CLI-R009](areas/CLI.md#cli-r009) Move to another area; [CLI-R010](areas/CLI.md#cli-r010) Mentions follow a new id; [CLI-R011](areas/CLI.md#cli-r011) An old id still leads to its item; [CLI-R012](areas/CLI.md#cli-r012) A collision takes the next id; [CLI-R013](areas/CLI.md#cli-r013) Amend keeps the id; [CLI-R014](areas/CLI.md#cli-r014) The main branch is found; [LANG-R009](areas/LANG.md#lang-r009) A new definition brings users back; [MODEL-R007](areas/MODEL.md#model-r007) The next id is computed; [MODEL-R008](areas/MODEL.md#model-r008) No id held twice; [MODEL-R009](areas/MODEL.md#model-r009) No broken link; [MODEL-R018](areas/MODEL.md#model-r018) A change of context keeps the revision; [MODEL-R023](areas/MODEL.md#model-r023) A reference to no item; [MODEL-R024](areas/MODEL.md#model-r024) A lost quote; [REVIEW-R001](areas/REVIEW.md#review-r001) A changed citation is due; [REVIEW-R013](areas/REVIEW.md#review-r013) A review records the revisions; [REVIEW-R014](areas/REVIEW.md#review-r014) A rephrase is marked
 
@@ -509,11 +509,11 @@ Session 1 (2026-11-23), N19 of the needs draft, from toulmin 0.6.0's need 002 (a
 
 ### <a id="need-019"></a>NEED-019 The spec holds what matters now, without losing what came before
 
-> spottor SHALL keep the main spec to what is live, and keep what was retired.
+> An author needs spottor to keep the main spec to what is live, and keep what was retired.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [MODEL-R010](areas/MODEL.md#model-r010) One lifecycle; [MODEL-R011](areas/MODEL.md#model-r011) Retired items leave the main files; [MODEL-R012](areas/MODEL.md#model-r012) A cause for each retired item; [REVIEW-R004](areas/REVIEW.md#review-r004) Every deferral comes back; [REVIEW-R008](areas/REVIEW.md#review-r008) A deferred act holds back its warnings; [REVIEW-R016](areas/REVIEW.md#review-r016) A deferred area defers its items
 
@@ -533,11 +533,11 @@ F10 (2026-11-23): toulmin 0.6.0 never deleted an item, and withdrawn and superse
 
 ### <a id="need-020"></a>NEED-020 A check never passes on a misread file
 
-> spottor SHALL NOT pass a check on a spec file that it read wrong or only in part.
+> An author needs spottor never to pass a check on a spec file that it read wrong or only in part.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [PARSE-R006](areas/PARSE.md#parse-r006) A file that does not parse; [STORE-R004](areas/STORE.md#store-r004) A malformed file is never loaded
 
@@ -557,11 +557,11 @@ Session 1 (2026-11-23), N21 of the needs draft, from toulmin 0.6.0's need 012 (t
 
 ### <a id="need-021"></a>NEED-021 A spec is usable without the tool
 
-> spottor SHALL let other programs and people read a spec without spottor.
+> An author needs spottor to let other programs and people read a spec without spottor.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R002](areas/ANCHOR.md#anchor-r002) The blob hash of git; [ANCHOR-R025](areas/ANCHOR.md#anchor-r025) The object format of the repository; [ANCHOR-R026](areas/ANCHOR.md#anchor-r026) Content as git would store it; [CLI-R005](areas/CLI.md#cli-r005) JSON for programs; [STORE-R005](areas/STORE.md#store-r005) Canonical form is checked; [STORE-R006](areas/STORE.md#store-r006) Canonical form on request; [STORE-R011](areas/STORE.md#store-r011) A file for each item; [VIEW-R003](areas/VIEW.md#view-r003) Views in step
 
@@ -581,11 +581,11 @@ Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (a
 
 ### <a id="need-022"></a>NEED-022 It fits any repository's layout
 
-> spottor SHALL fit the layout of any repository, large ones included.
+> An author needs spottor to fit the layout of any repository, large ones included.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R015](areas/CLI.md#cli-r015) A check with no git; [CLI-R016](areas/CLI.md#cli-r016) History needs git; [CLI-R019](areas/CLI.md#cli-r019) A typed path from where spottor runs; [STORE-R008](areas/STORE.md#store-r008) The configuration cascades; [STORE-R009](areas/STORE.md#store-r009) Each spec below the run; [STORE-R010](areas/STORE.md#store-r010) The lock is in the git directory; [STORE-R015](areas/STORE.md#store-r015) The spec around the run; [STORE-R016](areas/STORE.md#store-r016) The only spec
 
@@ -609,11 +609,11 @@ Session 1 (2026-11-23), N23 of the needs draft, from toulmin 0.6.0's need 015 (a
 
 ### <a id="need-023"></a>NEED-023 An upgrade never silently breaks a spec
 
-> spottor SHALL let an author upgrade spottor without breaking or losing a spec unnoticed.
+> An author needs spottor to let them upgrade spottor without breaking or losing a spec unnoticed.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R007](areas/STORE.md#store-r007) A newer format is refused
 
@@ -633,11 +633,11 @@ Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a
 
 ### <a id="need-024"></a>NEED-024 A newer spec is read when nothing breaks
 
-> spottor SHALL let a binary read a spec written by a newer version when no breaking format change is between them.
+> An author needs spottor to let a binary read a spec written by a newer version when no breaking format change is between them.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R014](areas/STORE.md#store-r014) A newer format with the same first number is read
 
@@ -657,11 +657,11 @@ Session 1, batch 5, question 4 (2026-11-24): nikessel chose neither a format ver
 
 ### <a id="need-025"></a>NEED-025 It is fast enough to run on every edit
 
-> spottor SHALL finish soon enough that an author runs it on every edit, push and hook.
+> An author needs spottor to finish soon enough that they run it on every edit, push and hook.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R006](areas/CLI.md#cli-r006) Exit code for a denied check; [CLI-R007](areas/CLI.md#cli-r007) Exit code for a failed run; [PARSE-R009](areas/PARSE.md#parse-r009) A custom parser runs once; [PARSE-R011](areas/PARSE.md#parse-r011) A failing parser is stopped; [STORE-R013](areas/STORE.md#store-r013) A cache by content hash; [VIEW-R008](areas/VIEW.md#view-r008) A warm check within a second
 
@@ -681,11 +681,11 @@ F12 (2026-11-23): toulmin 0.6.0's README claimed about 150 ms per check, but in 
 
 ### <a id="need-026"></a>NEED-026 It stays fast on a very large repository
 
-> spottor SHALL finish soon enough for every edit, push and hook on a repository with very many files.
+> An author needs spottor to finish soon enough for every edit, push and hook on a repository with very many files.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R018](areas/STORE.md#store-r018) An index of content hashes; [VIEW-R009](areas/VIEW.md#view-r009) One second on a repository of ten thousand files
 
@@ -705,11 +705,11 @@ Session 1, batch 7, question 1 (2026-11-24, F33): among the non-goals the agent 
 
 ### <a id="need-027"></a>NEED-027 It does not flood its caller
 
-> spottor SHALL give its caller no more output than the caller is able to use.
+> An author needs spottor to give its caller no more output than the caller is able to use.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R003](areas/CLI.md#cli-r003) Levels from the configuration; [CLI-R004](areas/CLI.md#cli-r004) Long output goes to a file; [CLI-R008](areas/CLI.md#cli-r008) Only new errors against a base commit; [VIEW-R012](areas/VIEW.md#view-r012) Shown to a level
 
@@ -729,11 +729,11 @@ F22 (2026-11-23): Claude Code already saves long tool output to a file and gives
 
 ### <a id="need-028"></a>NEED-028 Existing content can be specified
 
-> spottor SHALL let an author write a spec for content that already exists.
+> An author needs spottor to let them write a spec for content that already exists.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [CLI-R018](areas/CLI.md#cli-r018) Existing content can be anchored
 
@@ -753,11 +753,11 @@ Session 1 (2026-11-23), N27 of the needs draft, from toulmin 0.6.0's need 027 (a
 
 ### <a id="need-029"></a>NEED-029 A person reads the whole spec
 
-> spottor SHALL let a person read a spec end to end as documents.
+> An author needs spottor to let a person read a spec end to end as documents.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [ANCHOR-R018](areas/ANCHOR.md#anchor-r018) A shared reason is shown; [MODEL-R028](areas/MODEL.md#model-r028) One graph of items and links; [VIEW-R001](areas/VIEW.md#view-r001) A view of each area; [VIEW-R002](areas/VIEW.md#view-r002) An index of each spec; [VIEW-R004](areas/VIEW.md#view-r004) An id with its title; [VIEW-R005](areas/VIEW.md#view-r005) The same views each time; [VIEW-R013](areas/VIEW.md#view-r013) Every level in the views
 
@@ -777,11 +777,11 @@ Session 1 (2026-11-23), N28 of the needs draft, from toulmin 0.6.0's need 022 (r
 
 ### <a id="need-030"></a>NEED-030 A run cut short never breaks a spec
 
-> spottor SHALL NOT leave a spec file broken or in part when a run stops before it finishes.
+> An author needs spottor never to leave a spec file broken or in part when a run stops before it finishes.
 
 - **Status:** active since 2026-11-24
-- **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-24; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R001](areas/STORE.md#store-r001) Atomic writes; [STORE-R002](areas/STORE.md#store-r002) One writer at a time; [STORE-R003](areas/STORE.md#store-r003) A stale lock is reported; [STORE-R012](areas/STORE.md#store-r012) A broken index is built again
 
@@ -801,11 +801,11 @@ Session 1, batch 10, question 1 (2026-11-24): toulmin 0.6.0 would not render whi
 
 ### <a id="need-031"></a>NEED-031 Time is measured, not estimated
 
-> spottor SHALL let an author measure how long the work on a spec takes.
+> An author needs spottor to let them measure how long the work on a spec takes.
 
 - **Status:** active since 2026-11-25
-- **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-25; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [AUTO-R012](areas/AUTO.md#auto-r012) A toggle starts a period; [AUTO-R013](areas/AUTO.md#auto-r013) A timeout ends a period; [AUTO-R014](areas/AUTO.md#auto-r014) Overlapping periods; [AUTO-R015](areas/AUTO.md#auto-r015) Writes need the human; [AUTO-R016](areas/AUTO.md#auto-r016) The current spec; [AUTO-R017](areas/AUTO.md#auto-r017) Active time
 
@@ -828,11 +828,11 @@ F46, raised by nikessel on 2026-11-25 after asking how long the spec would take:
 
 ### <a id="need-032"></a>NEED-032 The documented defaults are the tool's defaults
 
-> spottor SHALL let a user read, in one file, the default it uses for every option.
+> An author needs spottor to let them read, in one file, the default it uses for every option.
 
 - **Status:** proposed since 2026-11-26
-- **Last seen by a human:** 2026-11-26
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last seen by a human:** 2026-11-26; an agent changed it alone since
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Serves:** [GROUP-001](needs.md#group-001) The author (high, review 2027-01-25)
 - **Refined by:** [STORE-R017](areas/STORE.md#store-r017) An example configuration
 
@@ -864,7 +864,7 @@ nikessel, round 1 of the context design (2026-11-26, context-writing.md): an exa
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-27 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -889,7 +889,7 @@ F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverse
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 
 **Summary.**
 
@@ -915,7 +915,7 @@ Session 1, batch 7, question 1 (2026-11-24): of the agent's four proposed non-go
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Kind:** fault
 - **Degrees, mildest first:** whole run; cut run
 
@@ -987,7 +987,7 @@ Session 1, batch 10 (2026-11-24), with DIM-001. In the session 2 check-in the sa
 
 - **Status:** active since 2026-11-24
 - **Last seen by a human:** 2026-11-24
-- **Last write:** 2026-11-26 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Kind:** fault
 - **Degrees, mildest first:** well-formed file; malformed file
 
@@ -1099,7 +1099,7 @@ It covers ISO/IEC/IEEE 29148, the INCOSE guides, NASA's handbook, forum practice
 
 - **Status:** active since 2026-11-25
 - **Last seen by a human:** 2026-11-25
-- **Last write:** 2026-11-30 context at before:autonomous+delegated by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Grade:** medium, review 2027-01-25
 - **Content reviewed at:** `993d5d36d847`
 
@@ -1136,3 +1136,23 @@ It joins the files of `docs/drafts/suggested/`, 99 suggestions each with a triag
 
 - **Refers to:** [EV-006](needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings
 - **Quotes** [EV-006](needs.md#ev-006) The suggested spec of 2026-11-25, with its rulings: "This report is the evidence the decisions written from them cite."
+
+### <a id="ev-007"></a>EV-007 Research: the shape of a need's statement
+
+[research-03-need-shape.md](../reports/research-03-need-shape.md)
+
+- **Status:** proposed since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Grade:** high, review 2027-01-25
+- **Content reviewed at:** `8dcebfa1e156`
+
+**Summary.**
+
+What requirement standards and product practice say about the sentence of a need, gathered when nikessel asked for research on it.
+
+**Overview.**
+
+It draws on INCOSE's guide to writing requirements and its need pattern, SEBoK, the older stakeholder form of Hull, Jackson and Dick, job stories and Ulwick's outcome statements, and writes two needs of this spec in the pattern. The decision on the shape of a need rests on it (LANG-D011).
+
+- **Refers to:** [LANG-D011](areas/LANG.md#lang-d011) The shape of a need's statement

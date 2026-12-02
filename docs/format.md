@@ -144,9 +144,9 @@ with no grade does not load: `M008`):
 
 ```json
 {
-  "title": "A developer can explain the product",
+  "title": "An author can explain the product",
   "status": {"active": {"since": "2026-11-25"}},
-  "statement": "A developer can explain, from the spec, what the product does and why.",
+  "statement": "An author needs spottor to let them explain, from the spec, what the product does and why.",
   "serves": {
     "GROUP-001": {"revision": "e457b1899dee",
                   "grade": {"confidence": "high", "likelihood": "likely", "review": {"date": "2027-01-25"}}}

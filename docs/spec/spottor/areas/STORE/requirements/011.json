@@ -29,6 +29,12 @@
         "from": "6d465509764a",
         "to": "31ac7fada397"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-021 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -103,13 +109,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each item in a file of its own.",
   "parents": [
     {
       "parent": "NEED-021",
-      "revision": "1f035765c9a3"
+      "revision": "c3a9073b5d74"
     }
   ],
   "risk": "low",

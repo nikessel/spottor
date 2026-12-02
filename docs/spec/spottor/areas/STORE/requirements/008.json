@@ -16,7 +16,7 @@
       },
       {
         "item": "NEED-022",
-        "revision": "9a7a074d5d5a"
+        "revision": "37848bbb597b"
       }
     ],
     "as_of": {
@@ -29,6 +29,12 @@
       {
         "from": "9d1a1f887d71",
         "to": "00330a24cefb"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-022 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
       }
     ]
   },
@@ -140,13 +146,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each key of its configuration from the nearest configuration file that sets it.",
   "parents": [
     {
       "parent": "NEED-022",
-      "revision": "9a7a074d5d5a"
+      "revision": "37848bbb597b"
     }
   ],
   "risk": "low",

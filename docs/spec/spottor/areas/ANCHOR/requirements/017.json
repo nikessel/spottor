@@ -25,6 +25,12 @@
         "from": "404dcbc1e721",
         "to": "9e52c0f9730e"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-012 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      }
     ]
   },
   "writes": [
@@ -147,13 +153,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF no requirement names a code record, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-012",
-      "revision": "6537d467ba39"
+      "revision": "7bd07b858d4c"
     }
   ],
   "risk": "low",
