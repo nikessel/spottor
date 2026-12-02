@@ -82,8 +82,8 @@ the viewer shows it as answered, with that text, and reveals what the agent chos
 ## Batch 2: what a write records about who decided
 
 nikessel answered in chat on 2026-11-30, after reading the agent's choice or Suggested on each; the
-spec records each ruling at `recommend:agent_first` for nikessel. Applied in code/spottor 9464dd0,
-except AUTO-D007. The batch is not marked applied until AUTO-D007 is settled.
+spec records each ruling at `recommend:agent_first` for nikessel. Applied in code/spottor 9464dd0;
+AUTO-D007's shape, answered on 2026-12-02, in code/spottor 178b8da. The batch is applied.
 
 1. **AUTO-D007, which rungs a mode is made of.**
    **Answer (nikessel, 2026-11-30):** not a grid of axes: an enum in which only the possible states
@@ -91,7 +91,8 @@ except AUTO-D007. The batch is not marked applied until AUTO-D007 is settled.
    also record whether the human asked for more detail or discussion, and whether they saw the
    recommendation before answering and then took it or chose otherwise. The purpose is
    accountability: tracing an issue back to the decision, who made it, and how it went through.
-   The agent puts the enum's shape to nikessel as one decide item before building it.
+   The agent puts the enum's shape to nikessel as one decide item before building it: answered
+   A on 2026-12-02 (below), built as AUTO-D023, which supersedes AUTO-D007.
    **Ruling on the viewer:** nikessel cannot reveal a recommendation in the viewer on their own;
    asking to see recommendations first is a change of policy, made in the conversation so the
    agent records it.
@@ -159,3 +160,30 @@ until it is answered.
    Once built, batch 2 is recorded as: AUTO-D017 and AUTO-D018 `recommend:agent_first:took`;
    AUTO-Q001 `recommend:agent_first:own`; AUTO-D013 `recommend:agent_first:other` (the item had
    `report`, nikessel chose `none`); this item at the same prefix.
+
+   **Answer (nikessel, 2026-12-02, in chat):** A. Built in code/spottor 178b8da as AUTO-D023, which
+   supersedes AUTO-D007 and amends AUTO-D018's ruling (the author loses `delegation`; `--delegated`
+   is gone and `--mode delegated` needs SPOTTOR_AGENT). New rulings: AUTO-R028 (a write names only a
+   possible mode), AUTO-R029 (a setup default can only be `autonomous`), AUTO-R030 (no new write
+   names `before:OLD`). AUTO-D023 itself is recorded at `recommend:agent_first:took+discussed`.
+   Every older write migrated to `before:OLD` (`+delegated` where the agent's author was delegated),
+   and batch 2's writes of 2026-11-30 got their outcomes as listed above.
+
+   Found while building it, for nikessel:
+   - The count was 25 values (13, and 12 of them again with `+discussed`), not 22.
+   - The outcomes also went on the writes that followed from batch 2's answers: `own` on AUTO-D022
+     and the link to AUTO-R005 (from AUTO-Q001); `other` on AUTO-D021, AUTO-R010, AUTO-R023 and the
+     unlink of AUTO-R017 (from AUTO-D013). The item named only D017, D018, Q001 and D013.
+   - An agent's decision at the autonomous rung must now name whom it acts for (`--on-behalf-*`),
+     whether `autonomous` or `delegated`; before, only `--delegated` needed it.
+   - The agent's own wording writes are recorded at `autonomous`, not `delegated`, since nikessel
+     did not see them. Old agent writes stay `before:autonomous+delegated`.
+   - `--default-mode` now has one legal value; the setting could be dropped later.
+   - Code comments may not name spec ids (check C007 `spec-id-in-content`), so the code says "old record" where it would
+     name AUTO-D023.
+   - **Open, for a later decide item:** a person who writes without `--mode` records `autonomous`,
+     the only default, which says the setup let the agent choose: wrong for a person writing alone.
+     The old ladder had the same flaw, hidden by this spec's `options:human_first` default. Possible
+     fixes: a person's default of `facts_only`, or a default that depends on whether the author is a
+     person or an agent. Not
+     decided by the agent.
