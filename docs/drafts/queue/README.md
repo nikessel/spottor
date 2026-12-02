@@ -181,9 +181,10 @@ until it is answered.
    - `--default-mode` now has one legal value; the setting could be dropped later.
    - Code comments may not name spec ids (check C007 `spec-id-in-content`), so the code says "old
      record" where it would name AUTO-D023.
-   - **Open, for a later decide item:** a person who writes without `--mode` records `autonomous`,
-     the only default, which says the setup let the agent choose: wrong for a person writing alone.
-     The old ladder had the same flaw, hidden by this spec's `options:human_first` default. Possible
-     fixes: a person's default of `facts_only`, or a default that depends on whether the author is a
-     person or an agent. Not
-     decided by the agent.
+   - **Answered (nikessel, 2026-12-02, in chat):** a person who writes without `--mode` records
+     `autonomous`, the only default, which says the setup let the agent choose. nikessel's answer,
+     their own rather than either fix the agent listed: the documentation says spottor is meant to
+     be run through an agent, that a write by hand can leave a wrong record (with examples), and
+     that a person who writes by hand names the mode with `--mode`. Built in code/spottor a1b61cf:
+     the method guide's section "Who runs spottor", the readme's "Run it through an agent",
+     GUIDE-D009 (`options:agent_first:own`) and GUIDE-R010.
