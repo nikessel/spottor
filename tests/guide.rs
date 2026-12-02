@@ -222,6 +222,27 @@ fn the_method_guide_recommends_a_formatter_for_files_read_as_bytes() {
     assert!(section.contains("`[parsers]`"), "{section}");
 }
 
+#[test]
+fn the_method_guide_says_an_agent_runs_spottor_and_a_person_names_the_mode() {
+    let d = tempfile::tempdir().unwrap();
+    let method = stdout(&spottor(d.path(), &["guide"]));
+    let section = method
+        .split("\n## ")
+        .find(|s| s.starts_with("Who runs spottor"))
+        .expect("a section on who runs spottor");
+    assert!(section.contains("run by an agent"), "{section}");
+    assert!(section.contains("records `autonomous`"), "{section}");
+    assert!(
+        section.contains("records the person as its author"),
+        "{section}"
+    );
+    assert!(
+        section.contains("names the mode of every write with `--mode`"),
+        "{section}"
+    );
+    assert!(section.contains("`facts_only`"), "{section}");
+}
+
 /// A part of a guide that a requirement carries out: its opening text (before the first `##`)
 /// or one `##` section, with its heading's slug and its lines (1-based, inclusive).
 struct Part {

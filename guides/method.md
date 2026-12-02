@@ -6,6 +6,24 @@ write that spec together. It gives principles, not lists of cases: where a case 
 reason from the principle. `spottor guide <kind>` gives the rules for each kind of item; read it
 before writing one. `spottor guide context` says how to write the context every item holds.
 
+## Who runs spottor
+
+spottor is run by an agent, not by a person at a prompt. The agent writes each item by the guides,
+and each write records what the human saw and how they answered. A person who runs spottor by hand
+can leave records that are wrong without noticing:
+
+- A write that names no mode records `autonomous`, the default, which says the setup let the
+  agent choose and no human saw it. A person made that choice.
+- A command an agent proposed and a person ran records the person as its author: the record loses
+  that the agent wrote it, whom it wrote for, and what the person was shown first.
+- A person's name comes from `--author`, else git's `user.name`. In a checkout set up for someone
+  else, the write names the wrong person.
+
+A person who runs spottor by hand names the mode of every write with `--mode`: `facts_only` when
+the idea was theirs alone and no agent proposed anything, else the mode that says what they were
+shown and how they answered, such as `recommend:agent_first:took` when they took an agent's pick.
+Where git's `user.name` is not theirs, they name themselves with `--author`.
+
 ## Principles of a spec
 
 - **Needs say why; requirements say how.** A need names a user group and what it must be able to

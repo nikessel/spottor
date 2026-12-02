@@ -291,6 +291,33 @@ The test checks that the section says this, not that anyone follows it.
 
 - **Refers to:** [PARSE-D003](../areas/PARSE.md#parse-d003) Whether spottor runs a formatter before it hashes; [PARSE-R002](../areas/PARSE.md#parse-r002) Bytes by default
 
+### <a id="guide-r010"></a>GUIDE-R010 The method guide says an agent runs spottor
+
+> spottor SHALL print in the method guide that an agent runs spottor.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** never
+- **Last write:** 2026-12-02 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (The behaviour depends on files read at run time, where the compiler does not reach.)
+- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+- **Cites:** [GUIDE-D009](../areas/GUIDE.md#guide-d009) An agent runs spottor
+- **Terms:** `spottor`
+- **Implemented in:** `guides/method.md#who-runs-spottor` (autonomous)
+- **Enforced in:** test: `tests/guide.rs::the_method_guide_says_an_agent_runs_spottor_and_a_person_names_the_mode` (autonomous)
+
+**Summary.**
+
+A write by hand can leave a wrong record, so the method guide says an agent runs spottor and a person writing by hand names the mode (GUIDE-D009).
+
+**Overview.**
+
+The method guide's section "Who runs spottor" says that an agent runs spottor, and gives three ways a write by hand goes wrong: no `--mode` records `autonomous`; a command an agent proposed and a person ran names the person alone; and git's `user.name` can name the wrong person. It tells a person who writes by hand to name the mode of every write with `--mode`, `facts_only` when the idea was theirs alone. The readme says the same in short.
+
+The test checks that the section says this, not that anyone follows it.
+
+- **Refers to:** [GUIDE-D009](../areas/GUIDE.md#guide-d009) An agent runs spottor; [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous
+
 ## Decisions
 
 ### <a id="guide-d001"></a>GUIDE-D001 Where the text of the guides is kept
@@ -858,6 +885,58 @@ Draft SG-GUID-02 (2026-11-25) gathered the rule with the form of the method guid
 - **Taken on behalf of:** nikessel (high, review 2027-01-25): The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25).
 
 </details>
+
+### <a id="guide-d009"></a>GUIDE-D009 An agent runs spottor
+
+> spottor is run by an agent. The guides say that a write by hand can leave a wrong record, and that a person who writes by hand names its mode.
+
+- **Status:** active since 2026-12-02
+- **Last seen by a human:** 2026-12-02
+- **Last write:** 2026-12-02 status at options:agent_first:own by claude (claude-opus-5-5) for nikessel
+- **Lock-in:** cheap
+- **Terms:** `mode`, `spottor`
+
+**Summary.**
+
+Who is meant to type spottor's commands, and what a person who types them by hand must add so that the record of each write stays true.
+
+**Overview.**
+
+Each write records a **mode**: what the human saw and how they answered (AUTO-D023). A setup's default mode can only be `autonomous`, which says the setup let the agent choose and no human saw it (AUTO-R029). A write names no mode unless `--mode` is given, and then takes the default.
+
+The author of a write is an agent when `SPOTTOR_AGENT` is set, else a person named by `--author` or git's `user.name`.
+
+So a person who writes with no `--mode` is recorded as an agent's unseen choice, and a command an agent proposed that a person ran is recorded as the person's alone.
+
+**Detail.**
+
+**Where the wrong record comes from.** Only a write that a human answered can name an outcome, and no setup knows it ahead, so the default cannot be a seen mode (AUTO-D023). The old ladder had the same gap, hidden while this spec's default was `options:human_first`.
+
+**What a person alone would honestly name.** With no agent in the work, every idea with an effect was the person's, which is what `facts_only` says.
+
+**What changes with each answer.** A default that depends on the author changes the setup and the file format. Saying in the guides who runs spottor changes no code, and leaves the default as AUTO-R029 has it.
+
+**Record.**
+
+After building AUTO-D023, the agent told nikessel that a person writing with no `--mode` records `autonomous`, and listed two fixes without a pick: a person's default of `facts_only`, or a default that depends on the author. nikessel answered in chat on 2026-12-02 in their own way: the documentation says that spottor is meant to be run through an agent, that using it by hand can lead to wrong records, with examples, and that a person who uses it by hand sets the mode explicitly.
+
+- **Refers to:** [AUTO-D023](../areas/AUTO.md#auto-d023) What a mode records; [AUTO-R029](../areas/AUTO.md#auto-r029) The default mode is autonomous; [AUTO-D018](../areas/AUTO.md#auto-d018) Who is recorded beside a mode; [GUIDE-D008](../areas/GUIDE.md#guide-d008) Where the rules of working with a human are kept; [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote
+
+**Question.** How should a write by a person, made with no mode named, keep from being recorded as the agent's choice?
+
+- **Option** `author-default`: The setup holds one default for an agent's writes and another for a person's.
+  - **Gains:** Each team sets what a person's write records, in one place.
+  - **Costs:** A change to the setup and its file format, and a default for a person that is still a guess.
+- **Option** `person-default`: A write by a person, with no `--mode`, records `facts_only` instead of the setup's default.
+  - **Gains:** A write by hand records the person's own idea without them naming a mode.
+  - **Costs:** A person who ran a command an agent proposed is recorded as having had the idea alone; the default depends on who writes, which the setup does not show.
+- **Option** `say-agent-runs-it`: The readme and the method guide say that an agent runs spottor, show how a write by hand goes wrong, and tell a person who writes by hand to name the mode of each write with `--mode`.
+  - **Gains:** No change to the code, the setup or the format; the default stays `autonomous`, and the reader learns why a write by hand needs a mode.
+  - **Costs:** Nothing stops a person who has not read it: a write by hand with no `--mode` still records `autonomous`.
+
+- **Chosen:** `say-agent-runs-it`. Because: spottor is built to be run by an agent. The fix belongs where a person learns to use it, with no new rule in the setup.
+- **Rejected:** `author-default`. Because: It adds a setting to the format for a case the guides can stop.
+- **Rejected:** `person-default`. Because: It records a mode no one named, and is wrong whenever an agent took part.
 
 ## Retired
 

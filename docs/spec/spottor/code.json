@@ -91,6 +91,10 @@
     "hash": "73e5f6b58457ce1246b6c6430f1ddf5a94d3edf5",
     "mode": "before:autonomous"
   },
+  "guides/method.md#who-runs-spottor": {
+    "hash": "497fedab525159e98641aececc7f2ff0f07455f0",
+    "mode": "autonomous"
+  },
   "guides/method.md:3-7": {
     "hash": "ea7eb13c39683e44f17e7e5cc3ef61697b0429b2",
     "mode": "before:autonomous"
@@ -2282,6 +2286,10 @@
   "tests/guide.rs::the_method_guide_recommends_a_formatter_for_files_read_as_bytes": {
     "hash": "b310bc69de5dbe83edd10f209a3039e760b24827",
     "mode": "before:autonomous"
+  },
+  "tests/guide.rs::the_method_guide_says_an_agent_runs_spottor_and_a_person_names_the_mode": {
+    "hash": "a2553ee62643bb43e8f4566f36233e68d46bcb5c",
+    "mode": "autonomous"
   },
   "tests/guide.rs::there_is_a_guide_for_a_finding": {
     "hash": "427d70a281fed1fdf7b4bcb4ec5feff34ce19b1e",
