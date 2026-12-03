@@ -7,16 +7,16 @@
   },
   "context": {
     "summary": "An owner running spottor in two places, such as two machines or CI, needs an older binary to read a newer spec when no breaking change lies between them.",
-    "overview": "Without it, one upgrade forces every binary to upgrade at once. The format version has a first number that changes only with a breaking change, and a binary reads a newer format with the same first number (STORE-R014). Telling compatible from breaking changes in full waits on nikessel's type schema crate (F29).",
+    "overview": "Without it, one upgrade forces every binary to upgrade at once. A format version moves its first number that is not zero only with a breaking change, and a binary reads a newer format within its caret range (STORE-R014). Telling compatible from breaking changes in full waits on nikessel's type schema crate (F29).",
     "record": "Session 1, batch 5, question 4 (2026-11-24): nikessel chose neither a format version nor a table of breaking versions \"for now: refuse\", with proper compatibility later through the type schema crate, as a deferred need (N24a). Under toulmin 0.6.0 it was written as proposed, since an anticipated need had to rest on an assumption in an area, and there were no areas yet (batch 9, question 2). Draft SG-MODL-03 planned a deferral; instead it was made active on 2026-11-25 with STORE-R014, written by the agent as one of five needs that had no requirement.",
     "refs": [
       {
         "item": "STORE-R014",
-        "revision": "14841a98f7e2"
+        "revision": "d86f9ec399ee"
       },
       {
         "item": "STORE-R007",
-        "revision": "8349cd2f5a30"
+        "revision": "63b6862dca23"
       }
     ],
     "as_of": {
@@ -131,6 +131,18 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,18 +1,18 @@
 {
-  "title": "A newer format with the same first number is read",
+  "title": "A newer format within the caret range is read",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "summary": "A newer minor format only adds fields, so a binary reads it safely by skipping what it does not know (NEED-024).",
-    "overview": "Same major, newer minor: the spec loads with unknown fields skipped, and the check of canonical form is left out. Nothing may write it: a write command is refused and `fmt` leaves it, since writing it back would drop the fields that were skipped.",
+    "summary": "A newer format version within the caret range only adds fields (STORE-D015), so a binary reads it safely by skipping what it does not know (NEED-024).",
+    "overview": "A build of `0.1.0` reads `0.1.7`, and one of `1.0.0` would read `1.4.0`: the spec loads with unknown fields skipped, and the check of canonical form is left out. Nothing may write it: a write command is refused and `fmt` leaves it, since writing it back would drop the fields that were skipped. A pre-release counts as older than its release, and a build part does not count.",
     "record": "One of five requirements written on 2026-11-25 for needs that had none (`least-confident.md`). In session 1 batch 5 Q4 (2026-11-24), nikessel had answered \"neither for now: refuse\", with proper compatibility left to a type-schema crate of nikessel's (F29); NEED-024 was first written as a deferred need.",
     "refs": [
       {
         "item": "STORE-R007",
-        "revision": "8349cd2f5a30"
+        "revision": "63b6862dca23"
       },
       {
         "item": "NEED-024",
@@ -21,11 +21,15 @@
       {
         "item": "STORE-D012",
         "revision": "cccc8ee39523"
+      },
+      {
+        "item": "STORE-D015",
+        "revision": "4b9447d06f07"
       }
     ],
     "as_of": {
-      "revision": "14841a98f7e2",
-      "code": "f7c9a8d9a4cd"
+      "revision": "d86f9ec399ee",
+      "code": "479e952dd8c2"
     }
   },
   "review": {
@@ -254,9 +258,141 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "WHEN a spec records a newer format version with the same first number, spottor SHALL read the spec.",
+  "statement": "WHEN a spec records a newer format version within the caret range of the binary's own, spottor SHALL read the spec.",
   "parents": [
     {
       "parent": "NEED-024",
@@ -276,16 +412,21 @@
     "implementation": [
       "src/model/setup.rs::<FormatVersion>::compatibility",
       "src/store/load.rs::load",
-      "src/write/mod.rs::TxError::NewerFormat"
+      "src/write/mod.rs::TxError::NewerFormat",
+      "src/model/setup.rs::<FormatVersion>::compatibility_with"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields"
+        "selector": "tests/store.rs::a_spec_in_a_newer_compatible_format_is_read_skipping_unknown_fields"
       },
       {
         "class": "test",
-        "selector": "tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written"
+        "selector": "tests/transaction.rs::a_spec_in_a_newer_compatible_format_is_not_written"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/setup.rs::tests::a_build_reads_a_newer_format_only_within_its_caret_range"
       }
     ]
   },
@@ -293,9 +434,13 @@
     "decisions": {
       "STORE-D012": {
         "revision": "cccc8ee39523"
+      },
+      "STORE-D015": {
+        "revision": "4b9447d06f07"
       }
     },
     "terms": {
+      "caret range": "235a0e61c65c",
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }

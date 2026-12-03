@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "71c83a08c48293f946a31f603c69f967c2d12e55",
+    "hash": "c5117928ae718cfbc0de442380b5a8e21901305b",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -568,7 +568,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/commands/fmt.rs::run": {
-    "hash": "d6eb5d7456be9ea6382b323cb7b088f36165093c",
+    "hash": "d76618989b2ce7b638d70b184495d5719f349f88",
     "mode": "before:autonomous"
   },
   "src/cli/commands/guide.rs::run": {
@@ -1204,12 +1204,16 @@
     "mode": "before:autonomous"
   },
   "src/model/setup.rs::<FormatVersion as FromStr>::from_str": {
-    "hash": "4c5e98e58b015a68de4c95a3e5e45633c6743a43",
+    "hash": "7672d46cd608d56311bf6dd57230c2e1c917e64e",
     "mode": "autonomous"
   },
   "src/model/setup.rs::<FormatVersion>::compatibility": {
-    "hash": "1953490cf517a76dc91e1deb865ad1ef7fb9c582",
+    "hash": "fa8bbbb4108f0c68a9bbe84e5bd77d5cad5020af",
     "mode": "before:autonomous"
+  },
+  "src/model/setup.rs::<FormatVersion>::compatibility_with": {
+    "hash": "6b7fa4e0f65a168400f4e4155d28e83ad841a913",
+    "mode": "autonomous"
   },
   "src/model/setup.rs::AutonomySetup": {
     "hash": "bcdb43231b7ed6905d59e699221af4814982bd6b",
@@ -1227,8 +1231,16 @@
     "hash": "59103d4cf0d83e4782e19432e395d6ce9245cafa",
     "mode": "before:autonomous"
   },
+  "src/model/setup.rs::tests::a_build_reads_a_newer_format_only_within_its_caret_range": {
+    "hash": "94705d3d91537158bd9479285149172a9d262a0c",
+    "mode": "autonomous"
+  },
   "src/model/setup.rs::tests::a_default_mode_can_only_be_autonomous": {
     "hash": "0440d0f80e42362970ab67da1d72e8359d84a45f",
+    "mode": "autonomous"
+  },
+  "src/model/setup.rs::tests::a_format_version_is_any_semantic_version": {
+    "hash": "9e6851363b49f83ca5d8b3e4ff891656c213d9e7",
     "mode": "autonomous"
   },
   "src/model/setup.rs::tests::a_format_version_with_a_patch_number_is_refused": {
@@ -1612,7 +1624,7 @@
     "mode": "before:autonomous"
   },
   "src/store/load.rs::load": {
-    "hash": "dc29bfe5465f88251939f0ded8d7b11ef59bdc03",
+    "hash": "d3c2f1f9a73a1fa1331e22c6fe74c113399857e9",
     "mode": "before:autonomous"
   },
   "src/store/load.rs::report_markdown": {
@@ -2144,7 +2156,7 @@
     "mode": "before:autonomous"
   },
   "tests/cli.rs::init_needs_a_ceiling_and_a_working_mode": {
-    "hash": "77f661500bd906ca93280716ee058d42d1537794",
+    "hash": "d6acff6eec7400a6eeabc83aae3338150a9d85e4",
     "mode": "autonomous"
   },
   "tests/cli.rs::init_refuses_without_the_autonomy_setup": {
@@ -2312,7 +2324,7 @@
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "4c74356ab092678f9027c6663b4a20e3dcdeafa5",
+    "hash": "0141fb091ee851177f86319f83ee2075ec917742",
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
@@ -2843,6 +2855,10 @@
     "hash": "e61b9b0defa13a3be007672d9c728faaa0947628",
     "mode": "before:autonomous"
   },
+  "tests/store.rs::a_format_version_with_a_patch_pre_release_or_build_part_is_read": {
+    "hash": "e21d1088f81627ac14734ff3f120da6d77c8dbee",
+    "mode": "autonomous"
+  },
   "tests/store.rs::a_malformed_file_is_reported_with_its_path_and_none_of_it_loads": {
     "hash": "867982d5dac05bd6c7b9ae80773319af98b4abd0",
     "mode": "before:autonomous"
@@ -2859,13 +2875,17 @@
     "hash": "ace8ae29a67d470a1276eae04f0b615a425cbc7c",
     "mode": "before:autonomous"
   },
+  "tests/store.rs::a_spec_in_a_newer_compatible_format_is_read_skipping_unknown_fields": {
+    "hash": "8a77e8ee29609f31a468836451bea50b9ea09975",
+    "mode": "autonomous"
+  },
   "tests/store.rs::a_spec_in_a_newer_format_is_refused_with_a_clear_message": {
-    "hash": "1497efa12e393409e8ef1ddb57933ed939896e77",
+    "hash": "78e5614a18df94420353aa7d5ac9e7e81608eca8",
     "mode": "before:autonomous"
   },
-  "tests/store.rs::a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields": {
-    "hash": "775768f0662bd249e5cb48936fe431273a4f9a50",
-    "mode": "before:autonomous"
+  "tests/store.rs::a_spec_in_format_0_2_is_refused_by_a_build_of_format_0_1": {
+    "hash": "0c8a8ccdff3748fd1dc60c8c4e124352538acb87",
+    "mode": "autonomous"
   },
   "tests/store.rs::a_spec_whose_format_version_has_a_patch_number_is_refused": {
     "hash": "20c9422aa667fa16ec017a6d60c166c162a43c5f",
@@ -2887,9 +2907,9 @@
     "hash": "e3cc75f3a9dbd887fb860a45ca371e854db0308d",
     "mode": "autonomous"
   },
-  "tests/transaction.rs::a_spec_in_a_newer_minor_format_is_not_written": {
-    "hash": "a703e8eb7d33ac41a3e529f71044a762edb5ed9d",
-    "mode": "before:autonomous"
+  "tests/transaction.rs::a_spec_in_a_newer_compatible_format_is_not_written": {
+    "hash": "919edacdf8abf426f9225aed983a6a765e550f42",
+    "mode": "autonomous"
   },
   "tests/transaction.rs::a_write_above_its_ceiling_is_refused": {
     "hash": "cfaeb34c4b45a6671aac3d5f6020cc535cdf2fd9",

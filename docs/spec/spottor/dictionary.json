@@ -95,6 +95,15 @@
     "definition": "The one layout of a spec file that the tool writes: fields in the order of their type, two spaces for each level and a line break at the end.",
     "status": "approved"
   },
+  "caret range": {
+    "kind": {
+      "noun": {
+        "plural": "caret ranges"
+      }
+    },
+    "definition": "Of a semantic version, by cargo's rule: itself and newer semantic versions equal to it through its first number that is not zero.",
+    "status": "approved"
+  },
   "ceiling": {
     "kind": {
       "noun": {
