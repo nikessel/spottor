@@ -10,7 +10,7 @@
     "overview": "The answer is the ruling, the chosen option and why, the rejected options and why, the grade of a decision taken for the owner, and the reviews. On an area page it sits in a closed `<details>` block after the options; `show` prints it after the options under \"The choice, which the owner has not seen yet\". Outside the decision's own entry the answer still shows: `views/decisions.md` lists every ruling and chosen option in a table.",
     "as_of": {
       "revision": "4d753cbe8d67",
-      "code": "e4dc3928647b"
+      "code": "3c952be3d953"
     }
   },
   "review": {
@@ -219,6 +219,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

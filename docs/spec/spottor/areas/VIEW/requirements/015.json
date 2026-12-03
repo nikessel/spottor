@@ -1,0 +1,133 @@
+{
+  "title": "The views say whether an item is locked",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A reader of the spec should see what users rely on (MODEL-D043): each decision and requirement says whether it is locked, by which release or for which reason.",
+    "overview": "Each item page has a line **Lock**: `not locked`, `locked at 1.3.0` or `locked by hand: WHY`, led by `changed since revision R` where the item changed after it was locked. `show` prints the lock-in, the lock and what a change costs now (free, or the kind of release it needs); its JSON holds them under `lock`.",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "MODEL-R030",
+        "revision": "3ac791ccef78"
+      }
+    ],
+    "as_of": {
+      "revision": "3c3027c6c6f8",
+      "code": "f819e131a422"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL show in the views whether each item with a lock-in is locked, by what.",
+  "parents": [
+    {
+      "parent": "NEED-029",
+      "revision": "6f7f7b311aab"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/view/pages.rs::requirement",
+      "src/view/pages.rs::decision",
+      "src/view/text.rs::lock",
+      "src/view/show.rs::lock_shown",
+      "src/view/show.rs::LockShown",
+      "src/model/lock.rs::price",
+      "src/model/lock.rs::Price"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lock.rs::the_views_show_how_an_item_is_locked"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "lock-in": "5236adfba344",
+      "spottor": "582a21b00904",
+      "view": "b7ff42c75f24"
+    }
+  }
+}

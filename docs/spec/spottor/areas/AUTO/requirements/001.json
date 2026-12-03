@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Every write records how much the agent decided, so that later one can tell what the agent wrote, and at which rung (NEED-003).",
-    "overview": "A **write** is one recorded change to an item, an area or the setup, held as `{date, act, mode, author}`. Its **mode** is the one the write names, else `autonomous` (AUTO-R004).\n\nIt leaves out the vocabulary: `word add` and `word remove` change `words.json` with no mode recorded, an open question of the review pass.",
+    "overview": "A **write** is one recorded change to an item, an area or the setup, held as `{date, act, mode, author}`, with `why` for a lock or an unlock by hand (MODEL-R031). Its **mode** is the one the write names, else `autonomous` (AUTO-R004).\n\nIt leaves out the vocabulary: `word add` and `word remove` change `words.json` with no mode recorded, an open question of the review pass.",
     "detail": "```json\n\"writes\": [\n  {\"date\": \"2026-12-02\", \"act\": \"created\", \"mode\": \"recommend:agent_first:took+discussed\",\n   \"author\": {\"agent\": {\"name\": \"claude\", \"model\": \"claude-opus-5-5\", \"acting_for\": \"nikessel\"}}}\n]\n```\n\nThe acts are `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`, `moved`, `setup`, `context` and `loosened` (AUTO-R032). A write that spottor refuses records nothing.",
     "refs": [
       {
@@ -25,11 +25,15 @@
       {
         "item": "AUTO-R032",
         "revision": "f3e17e8a52d8"
+      },
+      {
+        "item": "MODEL-R031",
+        "revision": "47b4f12dd16e"
       }
     ],
     "as_of": {
       "revision": "368a7eb5b238",
-      "code": "605b95560fc8"
+      "code": "f66f15d4b04b"
     }
   },
   "review": {
@@ -294,6 +298,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Asking for less autonomy needs no leave, so a write that only tightens a ceiling, a working mode, a risk or a policy goes through at any mode (AUTO-D028).",
-    "overview": "Every other write is held to the ceiling of the spec before its change, so that a write neither lifts itself over its own ceiling nor is stopped by the ceiling it lowers; a new item is held to the spec after it, which holds its area and its risk. A write that changes anything besides those limits, a title for one, is held to its ceiling as any write. A ceiling lowered under a working mode caps it, so lowering one never needs a new working mode (AUTO-R037).",
+    "overview": "Every other write is held to the ceiling of the spec before its change, so that a write neither lifts itself over its own ceiling nor is stopped by the ceiling it lowers; a new item is held to the spec after it, which holds its area and its risk. A write that changes anything besides those limits, a title for one, is held to its ceiling as any write. A ceiling lowered under a working mode caps it, so lowering one never needs a new working mode (AUTO-R037). Locking an item tightens too (MODEL-D043).",
     "refs": [
       {
         "item": "AUTO-D028",
@@ -28,11 +28,15 @@
       {
         "item": "AUTO-R037",
         "revision": "02957f1bb7a8"
+      },
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
       }
     ],
     "as_of": {
       "revision": "22963b5457cc",
-      "code": "1ad50717a49d"
+      "code": "26a12f119f7d"
     }
   },
   "writes": [
@@ -287,6 +291,66 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write only tightens the limits on the agent, THEN spottor SHALL hold it to no ceiling.",
@@ -318,6 +382,10 @@
       {
         "class": "test",
         "selector": "tests/policy.rs::tightening_a_policy_is_taken_at_any_mode"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lock.rs::locking_is_taken_above_the_ceiling"
       }
     ]
   },

@@ -1,0 +1,145 @@
+{
+  "title": "A lock holds the revision and what locked it",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A lock says users rely on an item as it was then (MODEL-D043): it holds that revision and what locked it, a release review or the owner by hand.",
+    "overview": "`\"locked\": {\"revision\": \"1cc3474d68f4\", \"at\": \"1.3.0\"}` or `{\"revision\": ..., \"why\": \"...\"}` on a decision or a requirement. A revision that differs from the locked one means the item changed since. `amend item ID --locked WHY` writes the second form, at the revision now; a locked item is not locked again, since that would move the revision it holds. Releases write the first form (batch 4, W8).",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "MODEL-R031",
+        "revision": "47b4f12dd16e"
+      }
+    ],
+    "as_of": {
+      "revision": "3ac791ccef78",
+      "code": "58b9ea353fe4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN an item is locked, spottor SHALL record what locked it beside the revision of the item.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/lock.rs::Lock",
+      "src/model/lock.rs::LockedBy",
+      "src/model/lock.rs::<Lock>::changed",
+      "src/cli/commands/amend.rs::lock"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lock.rs::a_lock_records_the_revision_and_why"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/lock.rs::tests::a_lock_reads_the_release_or_the_reason_beside_the_revision"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "revision": "67ef9658aeda",
+      "spottor": "582a21b00904"
+    }
+  }
+}

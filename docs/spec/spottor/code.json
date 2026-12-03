@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "2a012ec7a7bf872b1781f859af5ecbb0ee5bc477",
+    "hash": "02828deec4577ba7a445407946598787ec47f5fe",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -16,7 +16,7 @@
     "mode": "autonomous"
   },
   "guides/commands.md": {
-    "hash": "2e4370c163035e1eff30483531b8f36bc87aac25",
+    "hash": "ac1bf6f76eb325a888974d937eb2109007d6d220",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
@@ -28,7 +28,7 @@
     "mode": "before:autonomous"
   },
   "guides/decision.md": {
-    "hash": "8d4f0c021ceda1ce59a0fdcc22b0d7fa295c84c7",
+    "hash": "0d002af27ef7542d92b541a98c59f2ca61aba8eb",
     "mode": "before:autonomous"
   },
   "guides/dimension.md": {
@@ -128,7 +128,7 @@
     "mode": "before:autonomous"
   },
   "guides/requirement.md#rules-for-writing-one": {
-    "hash": "fcb012be6ed3f196d40e64c8b9103433b7de7fc8",
+    "hash": "3900bf64623e48389e03f8bcb445c57cf5239a6c",
     "mode": "before:autonomous"
   },
   "guides/requirement.md#what-it-is": {
@@ -511,12 +511,16 @@
     "hash": "7620b900eef1330cd7ef651347f010865983bc96",
     "mode": "autonomous"
   },
+  "src/auto/loosen.rs::locks": {
+    "hash": "1eecc055354c3283012ee4c7ccdd8cdbde669092",
+    "mode": "autonomous"
+  },
   "src/auto/loosen.rs::loosenings": {
-    "hash": "e80a8a84e64ed5370be1b2c2c988df29eb60f68b",
+    "hash": "ad2adc26d44e3b247d275ae7138df44863878cb2",
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::only_tightens": {
-    "hash": "f8b9d2176b584ace97ddd269277b528f45e8c01a",
+    "hash": "f3966b9db408728f80bf258021e38344b377f491",
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::policies": {
@@ -588,12 +592,16 @@
     "mode": "autonomous"
   },
   "src/cli/commands/amend.rs::AmendItemArgs": {
-    "hash": "1cd47909436f1dc46cfc386b5eb9314e0d4a65c3",
+    "hash": "ef0c707ce19bce6c358108a67b5f7bb04aea7d56",
     "mode": "autonomous"
   },
   "src/cli/commands/amend.rs::amend": {
-    "hash": "35473452e4a44c91826f994fda2b3cb6f3433ed3",
+    "hash": "0100272d92f4f0692785b45e447b2ae62ce88d43",
     "mode": "before:autonomous"
+  },
+  "src/cli/commands/amend.rs::lock": {
+    "hash": "2ad807254995974fd425c4e8644455c1c6a36495",
+    "mode": "autonomous"
   },
   "src/cli/commands/amend.rs::main_text": {
     "hash": "81200f2502ae85904642b7700489b644cbcf77db",
@@ -668,8 +676,12 @@
     "mode": "before:autonomous"
   },
   "src/cli/commands/apply.rs::transact": {
-    "hash": "cabf01f39c0a0ae5702c513ebae1b369eee061b3",
+    "hash": "43ff1e1af35816154a674da107fe0cc04d8c0a5c",
     "mode": "before:autonomous"
+  },
+  "src/cli/commands/apply.rs::transact_why": {
+    "hash": "31c12c25a8f59dcc9536dc01c9459dc3573c300a",
+    "mode": "autonomous"
   },
   "src/cli/commands/check.rs::known_at": {
     "hash": "dba4dbd1a6594289e89d2dc186f8a7a74d233a51",
@@ -716,7 +728,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::create": {
-    "hash": "a43e052ed07ccbf9091fc2cb25a886c9eaf1fdf1",
+    "hash": "280f6e7f58b7ea0ebbd747de21a8f0eaa41bd6ca",
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::main_branch": {
@@ -780,7 +792,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/new.rs::run": {
-    "hash": "487babb4c8b781bbd1e7b6c9af92803e28859ddc",
+    "hash": "c00ebaa52eba550a62643078140f54aafe5df7f6",
     "mode": "before:autonomous"
   },
   "src/cli/commands/options.rs": {
@@ -836,7 +848,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/env.rs::<Env>::writer": {
-    "hash": "6a7ac05d6e6142f50de828f365c8ddb5941e0338",
+    "hash": "388b76682bcb19a668b93706868fc7c34547828b",
     "mode": "before:autonomous"
   },
   "src/cli/git.rs::<Git>::export": {
@@ -1312,11 +1324,15 @@
     "mode": "autonomous"
   },
   "src/model/history.rs::WriteAct": {
-    "hash": "9297781c2f686321fc6df88f0256465232f43108",
+    "hash": "a70de0e7f9bfdbc17dc905877c1a8c20c6a48bea",
     "mode": "before:autonomous"
   },
   "src/model/history.rs::WriteAct::Loosened": {
     "hash": "f952463201d66ae715e07e6a3f0c98ca326271f5",
+    "mode": "autonomous"
+  },
+  "src/model/history.rs::WriteRecord": {
+    "hash": "dc3d74509cf2f2731f2d436a7a842cda3cc435ce",
     "mode": "autonomous"
   },
   "src/model/history.rs::new_mode": {
@@ -1364,7 +1380,7 @@
     "mode": "before:autonomous"
   },
   "src/model/kinds.rs::Decision": {
-    "hash": "11726683920a05b4dcebc9d12e67de3ff0114b82",
+    "hash": "61266771c7ded4b4041f97458868ebe14b421e25",
     "mode": "before:autonomous"
   },
   "src/model/kinds.rs::LockIn": {
@@ -1378,6 +1394,10 @@
   "src/model/kinds.rs::NonGoal::guards": {
     "hash": "f16c94173f9037638be479a51767a69a54bb36ac",
     "mode": "before:autonomous"
+  },
+  "src/model/kinds.rs::Requirement": {
+    "hash": "a27631bec4514b59a96bcd7731d1643123545611",
+    "mode": "autonomous"
   },
   "src/model/kinds.rs::Understanding": {
     "hash": "57fd3ca03774a8449e3fb5138c514f330810a839",
@@ -1418,6 +1438,38 @@
   "src/model/link.rs::parents_without_reason": {
     "hash": "33430426848b98044f4b8094fb974e9d2192b170",
     "mode": "before:autonomous"
+  },
+  "src/model/lock.rs::<Lock>::changed": {
+    "hash": "a0664d285be11dfd2ce1fab92881fb3769f6e3ed",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::Lock": {
+    "hash": "1847d9f08dd6977a7dcb14205a7256ce6b83d5a3",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::LockedBy": {
+    "hash": "8c3645f8315a6fc28fd632f8ff078ab9f730e064",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::Price": {
+    "hash": "677a49438e65cba32c6a0fd57f36377068a8d1a9",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::of": {
+    "hash": "caae2dcaa7c7b07fb32d11280cf0428480f1e388",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::price": {
+    "hash": "cf20e9de21da21192df21d06d43d056dab4ea1f5",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::slot": {
+    "hash": "2b80b01cf702433015539a14e37b97afe9b12ae9",
+    "mode": "autonomous"
+  },
+  "src/model/lock.rs::tests::a_lock_reads_the_release_or_the_reason_beside_the_revision": {
+    "hash": "08ef4b19ae0e1dd53dacdeec6aa7ae1458e03d6c",
+    "mode": "autonomous"
   },
   "src/model/point.rs::Deferral": {
     "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e",
@@ -2024,7 +2076,7 @@
     "mode": "autonomous"
   },
   "src/view/pages.rs::decision": {
-    "hash": "13a0b3ce0b047015d71edcb9ba69c8e8527008f7",
+    "hash": "e1249b3f838bb7e245b922c4a0ef1dcb15a48ecb",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::dictionary": {
@@ -2044,7 +2096,7 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::requirement": {
-    "hash": "fe18d12de7e5771da10bd014187fc9bf4e46ecb8",
+    "hash": "61ed3fb094da2779496b9bc2b044efd42f9a90ac",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::trace": {
@@ -2052,8 +2104,12 @@
     "mode": "before:autonomous"
   },
   "src/view/show.rs::<Shown>::to_text": {
-    "hash": "9c13a62f00ed43b6a0fc4c04782d74f2e13f8d39",
+    "hash": "59cda0d45226516061cda590715ece6ba0bf9eb0",
     "mode": "before:autonomous"
+  },
+  "src/view/show.rs::LockShown": {
+    "hash": "6e5ab9f6c489ea97fd4e4a242c5b9b7cf62732fe",
+    "mode": "autonomous"
   },
   "src/view/show.rs::context_to": {
     "hash": "85d2108f40435581e4ce0f803d586855539a5386",
@@ -2063,17 +2119,25 @@
     "hash": "59afceb3db9b2d5fd51fb92e31755e89169abbf3",
     "mode": "before:autonomous"
   },
+  "src/view/show.rs::lock_shown": {
+    "hash": "6b275cdc8ae67cde06071136cac20ab5ebe34b61",
+    "mode": "autonomous"
+  },
   "src/view/show.rs::options_to": {
     "hash": "c2707eba2cfa8ba1e360def67b756af3019b7946",
     "mode": "before:autonomous"
   },
   "src/view/show.rs::show": {
-    "hash": "b51b18171faa2463bd6813ba35696b5a3de25924",
+    "hash": "badcc3c0177ae8de39f071af5d2292258cb2c04a",
     "mode": "before:autonomous"
   },
   "src/view/step.rs::in_step": {
     "hash": "5deb0b7fe5d1e28b81356aae82f686755073d083",
     "mode": "before:autonomous"
+  },
+  "src/view/text.rs::lock": {
+    "hash": "a5f0e08e71484152953f4391fadeb380b191a8e6",
+    "mode": "autonomous"
   },
   "src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none": {
     "hash": "42a001f71da451e4981713dbdf54a055db1468bd",
@@ -2116,7 +2180,7 @@
     "mode": "before:autonomous"
   },
   "src/write/mod.rs::record": {
-    "hash": "21160ab64b35b9f0dc1930610408e2d596067f90",
+    "hash": "49360de77dbf26f76fbf6060fb70d9f6412b1139",
     "mode": "autonomous"
   },
   "src/write/mod.rs::under_limits_of": {
@@ -2700,7 +2764,7 @@
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "fe2ef88efb3c93dcc0bb7d77d721f2aca3066399",
+    "hash": "757660b87e540278fc077995b036b87713d4505d",
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
@@ -2918,6 +2982,30 @@
   "tests/lang.rs::lint_text_checks_one_text_and_writes_nothing": {
     "hash": "ea733c4c618934693cabf2b25d2aa8f55efbe497",
     "mode": "before:autonomous"
+  },
+  "tests/lock.rs::a_lock_records_the_revision_and_why": {
+    "hash": "68db135d3530a939899234d6b639ceb5caf3d4e2",
+    "mode": "autonomous"
+  },
+  "tests/lock.rs::amend_item_corrects_a_lock_in": {
+    "hash": "8d67583c758d9d43e94048921ab3f68a42282d46",
+    "mode": "autonomous"
+  },
+  "tests/lock.rs::locking_by_hand_needs_a_reason": {
+    "hash": "beaf53eac0694eef033d67162c841a01f96940ab",
+    "mode": "autonomous"
+  },
+  "tests/lock.rs::locking_is_taken_above_the_ceiling": {
+    "hash": "aaebc760ab05076f33d33c7043d74ae065e1d95f",
+    "mode": "autonomous"
+  },
+  "tests/lock.rs::the_views_show_how_an_item_is_locked": {
+    "hash": "673c905e98790e92edd578add6a18261f8a909ea",
+    "mode": "autonomous"
+  },
+  "tests/lock.rs::unlocking_an_item_is_refused_without_loosen": {
+    "hash": "94a0054827122b9b969ebb565167e8dcc9fbc0af",
+    "mode": "autonomous"
   },
   "tests/model_checks.rs::a_chain_of_parents_is_no_cycle": {
     "hash": "6cc0527948ef1a6fd574cfb0f751cb1e790ed5ee",

@@ -9,7 +9,7 @@
     "summary": "A weaker enforcer may name a reason the spec holds once. A reader needs the reason itself, not its key, so the views show its text.",
     "as_of": {
       "revision": "ec0527bae38a",
-      "code": "09b10edac418"
+      "code": "d50f324e8bd2"
     }
   },
   "review": {
@@ -136,6 +136,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -10,7 +10,7 @@
     "overview": "`--dry-run` is a global flag, so every command that writes takes it, `move` and `active` included. It runs the whole transaction, the check included, so a write that would be refused is refused in a dry run too, and takes no lock. It prints a unified diff of each file that would change; a new file is shown against `/dev/null`.",
     "as_of": {
       "revision": "c1b8a05db212",
-      "code": "5487fafde41d"
+      "code": "85e81515c8f1"
     }
   },
   "review": {
@@ -147,6 +147,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
