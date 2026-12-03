@@ -484,6 +484,29 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
 }
 
 #[test]
+fn a_new_definition_leaves_a_retired_item_alone() {
+    let (mut f, need) = base();
+    f.spec
+        .dictionary
+        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
+    let id = ItemId::Requirement(r.clone());
+    spottor::lang::record_terms(&mut f.spec, &id);
+    f.spec.requirements.get_mut(&r).unwrap().core.status =
+        spottor::model::lifecycle::Lifecycle::Retired {
+            since: fixtures::today(),
+            cause: spottor::model::lifecycle::RetireCause::Deleted,
+        };
+    f.spec
+        .dictionary
+        .get_mut(&TermName("ledger".into()))
+        .unwrap()
+        .definition = "Where it was.".into();
+    // No review can be recorded on a retired item, so nothing is due.
+    assert_eq!(lang_codes(&f), vec![]);
+}
+
+#[test]
 fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
     let (mut f, need) = base();
     f.spec

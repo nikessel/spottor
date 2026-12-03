@@ -192,6 +192,7 @@ pub fn check_with(
 }
 
 /// L013 and L009: a term used and not recorded; a term recorded at a revision it no longer has.
+/// Neither is reported on a retired item.
 fn term_records(
     spec: &Spec,
     lexicon: &Lexicon<'_>,
@@ -199,6 +200,10 @@ fn term_records(
     item: ItemRef<'_>,
     path: &Path,
 ) -> Vec<Diagnostic> {
+    // A retired item is in force no more and takes no review, so no term makes it due.
+    if item.core().status.is_retired() {
+        return Vec::new();
+    }
     let (Some(text), Some(pins)) = (recorded_text(item), item.terms()) else {
         return Vec::new();
     };
