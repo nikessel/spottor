@@ -2,8 +2,9 @@
 //!
 //! The guides are markdown files in `guides/`, built into the binary, so `guide` needs no
 //! repository. The method guide holds the way to disagree that the configuration sets
-//! (`[guide] disagree`, and `[guide.areas]` for an area that sets its own); the help of each
-//! command that writes ends with the rules for what it writes, taken from the same files.
+//! (`[guide] disagree`, and `[guide.areas]` for an area that sets its own), and the working mode
+//! and ceiling that the setup of each spec in reach sets per scope; the help of each command
+//! that writes ends with the rules for what it writes, taken from the same files.
 
 mod help;
 
@@ -13,8 +14,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Deserialize;
 
-use crate::model::ItemKind;
+use crate::auto::ceiling::{Scope, holds_its_own, in_force};
 use crate::model::id::AreaCode;
+use crate::model::{ItemKind, Spec};
 use crate::store::{Config, ConfigError};
 
 /// A guide `spottor guide` prints.
@@ -97,6 +99,9 @@ pub const RULES_HEADING: &str = "Rules for writing one";
 /// The line of the method guide that the way to disagree replaces.
 const DISAGREE_MARK: &str = "<!-- the way to disagree -->";
 
+/// The line of the method guide that the setup of each spec replaces.
+const SETUP_MARK: &str = "<!-- the setup -->";
+
 /// How the agent tells the owner that something is wrong: `[guide] disagree`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -171,9 +176,14 @@ pub fn disagree_of(config: &Config) -> Result<Ways, ConfigError> {
     })
 }
 
-/// The method guide with the ways to disagree filled in. `held` names the areas of the specs
-/// the guide is printed for, where it knows them; an area it lacks is flagged.
-pub fn method(ways: &Ways, held: Option<&BTreeSet<AreaCode>>) -> String {
+/// The method guide with the ways to disagree and the setups filled in. `held` names the areas
+/// of the specs the guide is printed for, where it knows them; an area it lacks is flagged.
+/// `setups` names each spec in reach by its path, with the spec where it reads.
+pub fn method(
+    ways: &Ways,
+    held: Option<&BTreeSet<AreaCode>>,
+    setups: &[(String, Option<&Spec>)],
+) -> String {
     let origin = match ways.source {
         Source::Configured => format!(
             "This repository sets `[guide] disagree = \"{}\"` in `spottor.toml`.",
@@ -188,7 +198,59 @@ pub fn method(ways: &Ways, held: Option<&BTreeSet<AreaCode>>) -> String {
     if !ways.areas.is_empty() {
         filled.push_str(&areas_of(ways, held));
     }
-    Topic::Method.text().replace(DISAGREE_MARK, &filled)
+    Topic::Method
+        .text()
+        .replace(DISAGREE_MARK, &filled)
+        .replace(SETUP_MARK, &setups_of(setups))
+}
+
+/// The part of the method guide on how the owner asks to work in each spec: the working mode
+/// and the ceiling in force in the spec, and in each scope that holds values of its own; the
+/// ceiling of context where one is set.
+fn setups_of(setups: &[(String, Option<&Spec>)]) -> String {
+    if setups.is_empty() {
+        return "No spec is in reach of where this runs, so no setup is shown. Run `spottor guide` inside a spec, or name one with `--spec DIR`.".to_owned();
+    }
+    let mut out = Vec::new();
+    for (shown, spec) in setups {
+        let Some(spec) = spec else {
+            out.push(format!(
+                "The spec in `{shown}` does not read, so its setup is not shown; `spottor check` says why."
+            ));
+            continue;
+        };
+        let mut lines = vec![format!("The spec in `{shown}`:\n")];
+        let all = in_force(spec);
+        for (scope, f) in &all {
+            if holds_its_own(&all, scope) {
+                lines.push(format!(
+                    "- {scope}: work at `{}`, ceiling `{}`",
+                    f.work,
+                    f.ceiling.as_str()
+                ));
+            }
+        }
+        let autonomy = &spec.file.autonomy;
+        let context = std::iter::once(None)
+            .chain(spec.areas.keys().map(Some))
+            .filter_map(|a| {
+                let area = a.and_then(|c| spec.areas.get(c)).map(|e| &e.area.autonomy);
+                let set = match area {
+                    Some(x) => x.context.ceiling.is_some(),
+                    None => a.is_none() && autonomy.context.ceiling.is_some(),
+                };
+                set.then(|| (a, autonomy.resolve_context(area).ceiling))
+            });
+        for (area, ceiling) in context {
+            let scope = Scope { area, kind: None };
+            lines.push(format!(
+                "- context in {scope}: ceiling `{}`",
+                ceiling.as_str()
+            ));
+        }
+        out.push(lines.join("\n"));
+    }
+    out.join("\n\n")
 }
 
 /// The part of the method guide on the areas that set their own way to disagree.

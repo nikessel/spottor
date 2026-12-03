@@ -163,6 +163,8 @@ codes! {
     ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);
     /// An item last written, or code anchored, at an unknown mode under a ceiling below autonomous.
     UnknownModeUnderCeiling = ("A004", "unknown-mode-under-ceiling", Warn, Free, [Auto]);
+    /// A scope of the setup whose working mode in force is above its ceiling in force.
+    WorkAboveCeiling = ("A005", "work-above-ceiling", Deny, Free, [Auto]);
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
     /// A statement or sentence longer than the spec's word limit.

@@ -10,7 +10,7 @@ use jiff::civil::Date;
 
 use crate::diag::{Code, Ctx, Diagnostic, Level, Leveled, Registry, Subject};
 use crate::model::Spec;
-use crate::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
+use crate::model::history::{Author, Mode, Rung, WorkMode, WriteAct, WriteRecord};
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::setup::{FORMAT_VERSION, FormatVersion};
 use crate::store::atomic::{self, WriteError};
@@ -285,6 +285,7 @@ impl<'a> Transaction<'a, Opened> {
             }
         }
         let mut modes = Vec::new();
+        let mut departures = Departures::new();
         for t in touched {
             // A write or review of an item's text records the revision of each term it uses.
             if let Touch::Item(id, WriteAct::Created | WriteAct::Amended | WriteAct::Reviewed) = &t
@@ -292,7 +293,20 @@ impl<'a> Transaction<'a, Opened> {
                 crate::lang::record_terms(&mut spec, id);
             }
             let free = crate::auto::loosen::only_tightens(before, &spec, &t, &loosened);
-            modes.push(record(before, &mut spec, writer, &t, free)?);
+            modes.push(record(
+                before,
+                &mut spec,
+                writer,
+                &t,
+                free,
+                &mut departures,
+            )?);
+        }
+        for ((scope, work, mode), targets) in departures {
+            self.base.auto.note(format!(
+                "note: the setup asks for work at {work} in {scope}; this write to {} is {mode}, above it",
+                targets.join(", ")
+            ));
         }
         self.base.auto.applied(before, &modes, &writer.author)?;
         Ok(Transaction {
@@ -302,16 +316,23 @@ impl<'a> Transaction<'a, Opened> {
     }
 }
 
+/// The writes above the working mode of their scope, by scope, working mode and mode: the
+/// targets of each, so that one note covers a write that touches many items alike.
+type Departures = BTreeMap<(String, WorkMode, String), Vec<String>>;
+
 /// Record the write on what `touch` names. The write is held to the ceiling of the spec before
 /// the change (a write may not lift itself over its own ceiling, nor be stopped by the ceiling it
 /// lowers; a new area is held to the spec's), but a new item to that of the spec after, which
-/// holds its area and its risk; a write that only tightens limits (`free`) is held to none.
+/// holds its area and its risk; a write that only tightens limits (`free`) is held to none. A
+/// write above the working mode of its scope is kept in `departures`, for a note: the working
+/// mode is what the owner asks for, not a limit.
 fn record(
     before: &Spec,
     spec: &mut Spec,
     writer: &Writer,
     touch: &Touch,
     free: bool,
+    departures: &mut Departures,
 ) -> Result<Mode, TxError> {
     let (target, act) = match touch {
         Touch::Item(id, act) => (id.to_string(), *act),
@@ -333,6 +354,18 @@ fn record(
             mode,
             ceiling: limits.resolved.ceiling,
         });
+    }
+    // A loosening is noted with the write's own act, and a write that only tightens departs
+    // from nothing the owner asked.
+    if !free
+        && act != WriteAct::Loosened
+        && let Some(work) = limits.work_below(&mode)
+    {
+        let scope = crate::auto::ceiling::Scope::of(touch).to_string();
+        departures
+            .entry((scope, work, mode.to_string()))
+            .or_default()
+            .push(target.clone());
     }
     let rec = WriteRecord {
         date: writer.date,

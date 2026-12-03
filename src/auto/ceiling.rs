@@ -1,11 +1,16 @@
 //! The ceiling a write is held to: the strictest of the spec, the area, the kind, and the risk of
-//! the area and of the item through the spec's risk binding.
+//! the area and of the item through the spec's risk binding; and the working mode the setup asks
+//! for, the most specific layer's.
 
-use crate::model::Spec;
-use crate::model::history::{Mode, Rung, WriteAct};
-use crate::model::id::ItemId;
+use std::collections::BTreeMap;
+use std::fmt;
+
+use crate::model::history::{Mode, Rung, WorkMode, WriteAct};
+use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::Risk;
 use crate::model::setup::Resolved;
+use crate::model::{ItemKind, Spec};
+use crate::store::layout::area_dir;
 use crate::write::Touch;
 
 /// Which layer set the ceiling that holds.
@@ -26,6 +31,9 @@ pub struct Limits {
     pub resolved: Resolved,
     /// The layer that set the ceiling.
     pub source: CeilingSource,
+    /// The working mode the setup asks for; none for a write of context, which takes a ceiling
+    /// only.
+    pub work: Option<WorkMode>,
 }
 
 impl Limits {
@@ -39,6 +47,13 @@ impl Limits {
     pub fn is_above(&self, mode: &Mode) -> bool {
         mode.is_above(self.resolved.ceiling)
     }
+
+    /// The working mode a mode departs from by being above it, if it does (an unknown mode never
+    /// does, nor any mode where no working mode applies).
+    pub fn work_below(&self, mode: &Mode) -> Option<WorkMode> {
+        let work = self.work?;
+        mode.as_work().is_some_and(|m| m > work).then_some(work)
+    }
 }
 
 /// The risk of the item itself, for the kinds that carry one.
@@ -49,8 +64,38 @@ fn item_risk(spec: &Spec, id: &ItemId) -> Option<Risk> {
     }
 }
 
+/// The ceiling and working mode of the setup for a kind (or the whole) in an area (or spec-wide),
+/// with the risk binding of the area's risk.
+fn setup_limits(spec: &Spec, kind: Option<ItemKind>, area: Option<&AreaCode>) -> Limits {
+    let entry = area.and_then(|a| spec.areas.get(a));
+    let autonomy = entry.map(|e| &e.area.autonomy);
+    let mut limits = Limits {
+        resolved: spec.file.autonomy.resolve(kind, autonomy),
+        source: CeilingSource::Setup,
+        work: Some(spec.file.autonomy.resolve_work(kind, autonomy)),
+    };
+    if let Some(e) = entry {
+        limits.tighten(
+            spec.file.risk_binding.get(&e.area.risk),
+            CeilingSource::AreaRisk(e.area.risk),
+        );
+    }
+    limits
+}
+
+impl Limits {
+    fn tighten(&mut self, rung: Option<&Rung>, from: CeilingSource) {
+        if let Some(&r) = rung
+            && r < self.resolved.ceiling
+        {
+            self.resolved.ceiling = r;
+            self.source = from;
+        }
+    }
+}
+
 /// The limits of a write to what `touch` names. A write of context is held to the setup's entry for
-/// context alone.
+/// context alone, and has no working mode.
 pub fn limits(spec: &Spec, touch: &Touch) -> Limits {
     if let Touch::Item(id, WriteAct::Context) = touch {
         let area = id.area().and_then(|a| spec.areas.get(a));
@@ -60,6 +105,7 @@ pub fn limits(spec: &Spec, touch: &Touch) -> Limits {
                 .autonomy
                 .resolve_context(area.map(|e| &e.area.autonomy)),
             source: CeilingSource::Setup,
+            work: None,
         };
     }
     let (kind, area, item) = match touch {
@@ -67,29 +113,114 @@ pub fn limits(spec: &Spec, touch: &Touch) -> Limits {
         Touch::Area(code, _) => (None, Some(code), None),
         Touch::Setup(_) => (None, None, None),
     };
-    let entry = area.and_then(|a| spec.areas.get(a));
-    let mut resolved = spec
-        .file
-        .autonomy
-        .resolve(kind, entry.map(|e| &e.area.autonomy));
-    let mut source = CeilingSource::Setup;
-    let binding = &spec.file.risk_binding;
-    let mut tighten = |rung: Option<&Rung>, from: CeilingSource| {
-        if let Some(&r) = rung
-            && r < resolved.ceiling
-        {
-            resolved.ceiling = r;
-            source = from;
-        }
-    };
-    if let Some(e) = entry {
-        tighten(
-            binding.get(&e.area.risk),
-            CeilingSource::AreaRisk(e.area.risk),
+    let mut limits = setup_limits(spec, kind, area);
+    if let Some(risk) = item.and_then(|id| item_risk(spec, id)) {
+        limits.tighten(
+            spec.file.risk_binding.get(&risk),
+            CeilingSource::ItemRisk(risk),
         );
     }
-    if let Some(risk) = item.and_then(|id| item_risk(spec, id)) {
-        tighten(binding.get(&risk), CeilingSource::ItemRisk(risk));
+    limits
+}
+
+/// A scope of the setup: the spec or an area, the whole of it or one kind of item in it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Scope<'a> {
+    /// The area, or none for the spec.
+    pub area: Option<&'a AreaCode>,
+    /// The kind, or none for the whole.
+    pub kind: Option<ItemKind>,
+}
+
+impl<'a> Scope<'a> {
+    /// The scope a write to what `touch` names falls in.
+    pub fn of(touch: &'a Touch) -> Scope<'a> {
+        match touch {
+            Touch::Item(id, _) => Scope {
+                area: id.area(),
+                kind: Some(id.kind()),
+            },
+            Touch::Area(code, _) => Scope {
+                area: Some(code),
+                kind: None,
+            },
+            Touch::Setup(_) => Scope {
+                area: None,
+                kind: None,
+            },
+        }
     }
-    Limits { resolved, source }
+
+    /// The scopes it lies in directly: an area's kind in the area and in the spec's kind; an
+    /// area or a kind in the spec; the spec in none.
+    pub fn parents(self) -> Vec<Scope<'a>> {
+        let whole = Scope { kind: None, ..self };
+        let spec = Scope { area: None, ..self };
+        match (self.area, self.kind) {
+            (Some(_), Some(_)) => vec![whole, spec],
+            (Some(_), None) => vec![whole_spec()],
+            (None, Some(_)) => vec![whole_spec()],
+            (None, None) => Vec::new(),
+        }
+    }
+}
+
+fn whole_spec<'a>() -> Scope<'a> {
+    Scope {
+        area: None,
+        kind: None,
+    }
+}
+
+impl fmt::Display for Scope<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match (self.kind, self.area) {
+            (Some(k), Some(a)) => write!(f, "{k}s in area {a}"),
+            (Some(k), None) => write!(f, "{k}s in the spec"),
+            (None, Some(a)) => write!(f, "area {a}"),
+            (None, None) => f.write_str("the spec"),
+        }
+    }
+}
+
+/// The ceiling and the working mode in force in a scope.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InForce {
+    /// The ceiling: the strictest layer.
+    pub ceiling: Rung,
+    /// The working mode: the most specific layer that sets one.
+    pub work: WorkMode,
+}
+
+/// The ceiling and working mode in force in every scope of the setup: the spec and each of its
+/// kinds, each area and each kind an area holds.
+pub fn in_force(spec: &Spec) -> BTreeMap<Scope<'_>, InForce> {
+    let places = std::iter::once(None).chain(spec.areas.keys().map(Some));
+    let mut out = BTreeMap::new();
+    for area in places {
+        let kinds = ItemKind::ALL
+            .into_iter()
+            .filter(|k| area.is_none() || area_dir(*k).is_some());
+        for kind in std::iter::once(None).chain(kinds.map(Some)) {
+            let l = setup_limits(spec, kind, area);
+            let work = l.work.unwrap_or(spec.file.autonomy.work);
+            let scope = Scope { area, kind };
+            out.insert(
+                scope,
+                InForce {
+                    ceiling: l.resolved.ceiling,
+                    work,
+                },
+            );
+        }
+    }
+    out
+}
+
+/// Whether a scope holds values of its own: no scope it lies in holds the same two (the spec
+/// always does). A scope that does not is left out where the setup is listed or checked, since
+/// the scope it shares them with stands for it.
+pub fn holds_its_own(all: &BTreeMap<Scope<'_>, InForce>, scope: &Scope<'_>) -> bool {
+    let here = all.get(scope);
+    !scope.parents().iter().any(|p| all.get(p) == here)
 }

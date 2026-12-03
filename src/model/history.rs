@@ -376,6 +376,24 @@ impl Mode {
         self.rung().is_some_and(|r| r > ceiling)
     }
 
+    /// The way of working the mode shows, to set against a working mode: its rung and order
+    /// without the outcome (`delegated` works as `autonomous`); none for an unknown mode.
+    pub fn as_work(&self) -> Option<WorkMode> {
+        match self {
+            Mode::Autonomous => Some(WorkMode::Autonomous),
+            Mode::Seen { answer, .. } => Some(match answer {
+                Answer::Delegated => WorkMode::Autonomous,
+                Answer::FactsOnly => WorkMode::FactsOnly,
+                Answer::OptionsAgentFirst(_) => WorkMode::Options(Order::AgentFirst),
+                Answer::OptionsOwnerFirst(_) => WorkMode::Options(Order::OwnerFirst),
+                Answer::RecommendAgentFirst(_) => WorkMode::Recommend(Order::AgentFirst),
+                Answer::RecommendOwnerFirst(_) => WorkMode::Recommend(Order::OwnerFirst),
+            }),
+            Mode::Unknown(_) => None,
+            Mode::Before { old, .. } => Some(*old),
+        }
+    }
+
     /// Whether a new write may take it: every mode but an old record's.
     pub fn is_new(&self) -> bool {
         !matches!(self, Mode::Before { .. })
@@ -644,6 +662,22 @@ mod tests {
         for bad in ["options", "delegated", "options:human_first", "recommend:agent_first:took"] {
             assert!(bad.parse::<WorkMode>().is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_mode_works_at_its_rung_and_order() {
+        let work = |m: &str| m.parse::<Mode>().unwrap().as_work().map(|w| w.to_string());
+        assert_eq!(work("autonomous").as_deref(), Some("autonomous"));
+        assert_eq!(work("delegated+discussed").as_deref(), Some("autonomous"));
+        assert_eq!(
+            work("options:owner_first:kept").as_deref(),
+            Some("options:owner_first")
+        );
+        assert_eq!(
+            work("recommend:agent_first:took").as_deref(),
+            Some("recommend:agent_first")
+        );
+        assert_eq!(work("unknown:converted"), None);
     }
 
     #[test]

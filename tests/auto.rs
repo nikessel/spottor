@@ -278,6 +278,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
     let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
     tx.apply(&person(Some(mode("facts_only"))), |spec| {
         spec.file.autonomy.ceiling = Rung::Recommend;
+        spec.file.autonomy.work = "recommend:agent_first".parse().unwrap();
         Ok(vec![Touch::Setup(WriteAct::Setup)])
     })
     .unwrap()

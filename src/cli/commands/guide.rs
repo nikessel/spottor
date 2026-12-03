@@ -2,7 +2,9 @@
 
 use super::super::{CliError, Env};
 use crate::guide::{self, Topic};
+use crate::model::Spec;
 use crate::store::layout;
+use crate::store::load::{Outcome, load};
 
 /// Arguments of `guide`.
 #[derive(Debug, clap::Args)]
@@ -21,17 +23,37 @@ pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
             // configuration file there the default way to disagree applies.
             let repo = env.repo()?;
             let ways = guide::disagree_of(&env.config(&repo, &env.cwd)?)?;
+            let specs = env.specs(&repo)?;
             // An area that sets its own way is checked against the spec, where there is one.
-            let specs = if ways.areas.is_empty() {
-                Vec::new()
-            } else {
-                env.specs(&repo)?
-            };
             let held = match specs.as_slice() {
-                [spec] => Some(layout::held_areas(spec)?),
+                [spec] if !ways.areas.is_empty() => Some(layout::held_areas(spec)?),
                 _ => None,
             };
-            guide::method(&ways, held.as_ref())
+            // The setup of each spec in reach: what the owner asks for, every session.
+            let loaded: Vec<(String, Option<Spec>)> = specs
+                .iter()
+                .map(|dir| {
+                    let shown = repo.relative(dir);
+                    let spec = match load(dir, shown) {
+                        Ok(Outcome::Loaded(l)) => Some(l.spec),
+                        _ => None,
+                    };
+                    let shown = shown.display().to_string();
+                    (
+                        if shown.is_empty() {
+                            ".".to_owned()
+                        } else {
+                            shown
+                        },
+                        spec,
+                    )
+                })
+                .collect();
+            let setups: Vec<(String, Option<&Spec>)> = loaded
+                .iter()
+                .map(|(shown, spec)| (shown.clone(), spec.as_ref()))
+                .collect();
+            guide::method(&ways, held.as_ref(), &setups)
         }
         other => other.text().to_owned(),
     };

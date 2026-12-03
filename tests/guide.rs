@@ -206,6 +206,84 @@ fn an_area_the_spec_lacks_is_flagged_in_the_guide() {
     assert!(out.contains("#### guided: GONE, STORE"), "{out}");
 }
 
+#[test]
+fn the_method_guide_prints_the_working_modes() {
+    // With no spec in reach, the guide says so.
+    let d = tempfile::tempdir().unwrap();
+    let out = stdout(&spottor(d.path(), &["guide"]));
+    assert!(out.contains("## How the owner asks to work here"), "{out}");
+    assert!(out.contains("No spec is in reach"), "{out}");
+    assert!(!out.contains("<!-- the setup -->"), "{out}");
+    let git = Command::new("git")
+        .args(["init", "-q", "-b", "main"])
+        .current_dir(d.path())
+        .output()
+        .expect("run git init");
+    assert!(git.status.success());
+    let write = |args: &[&str]| {
+        let mut a = args.to_vec();
+        a.extend(["--author", "tester", "--mode", "facts_only"]);
+        stdout(&spottor(d.path(), &a));
+    };
+    write(&[
+        "new",
+        "spec",
+        "spec",
+        "--title",
+        "Demo",
+        "--ceiling",
+        "autonomous",
+        "--work",
+        "recommend:agent_first",
+    ]);
+    write(&[
+        "amend",
+        "spec",
+        "--kind",
+        "decision",
+        "--ceiling",
+        "options",
+        "--work",
+        "options:owner_first",
+    ]);
+    write(&[
+        "new",
+        "area",
+        "STORE",
+        "--name",
+        "Store",
+        "--purpose",
+        "Keeps the files.",
+        "--risk",
+        "high",
+        "--work",
+        "facts_only",
+    ]);
+    write(&[
+        "new",
+        "area",
+        "VIEW",
+        "--name",
+        "View",
+        "--purpose",
+        "Shows it.",
+        "--risk",
+        "low",
+    ]);
+    write(&["amend", "spec", "--context", "--ceiling", "recommend"]);
+    let out = stdout(&spottor(d.path(), &["guide"]));
+    let want = "The spec in `spec`:\n\n\
+        - the spec: work at `recommend:agent_first`, ceiling `autonomous`\n\
+        - decisions in the spec: work at `options:owner_first`, ceiling `options`\n\
+        - area STORE: work at `facts_only`, ceiling `autonomous`\n\
+        - decisions in area STORE: work at `facts_only`, ceiling `options`\n\
+        - context in the spec: ceiling `recommend`\n";
+    assert!(out.contains(want), "{out}");
+    // A scope that holds what the scopes around it hold is not listed.
+    assert!(!out.contains("area VIEW"), "{out}");
+    assert!(!out.contains("questions in"), "{out}");
+}
+
 /// Every command is classified, and each that writes ends its help with its rules.
 #[test]
 fn the_help_of_each_command_that_writes_ends_with_its_rules() {

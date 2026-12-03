@@ -79,6 +79,12 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
         return Err(CliError::Usage(SETUP_HELP.to_owned()));
     };
+    if work.rung() > ceiling {
+        return Err(CliError::Usage(format!(
+            "the working mode {work} is above the ceiling {}, so no write could take it; name a working mode at or below the ceiling",
+            ceiling.as_str()
+        )));
+    }
     let start = fs::canonicalize(&env.cwd).unwrap_or_else(|_| env.cwd.clone());
     let repo = match Repo::find(&start)? {
         Some(r) => r,

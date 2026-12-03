@@ -176,6 +176,11 @@ impl TxState {
         }
     }
 
+    /// Keep a note for the author, printed once the write is done.
+    pub fn note(&mut self, note: String) {
+        self.notes.push(note);
+    }
+
     /// After the checks pass: remind the author to check in once the writes above recommend
     /// since the last check-in reach the configured number.
     pub fn checked(&mut self, after: &Spec) {

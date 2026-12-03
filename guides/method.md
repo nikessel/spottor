@@ -101,6 +101,21 @@ at any mode, since asking for less autonomy needs no one's leave.
   of the views lists these decisions least sure first, so the owner's review starts where it
   matters.
 
+## How the owner asks to work here
+
+Beside each ceiling, the setup holds a working mode: how the owner asks the agent to work below
+the ceiling, such as `options:owner_first` for the decisions of an area. The spec, a kind of item,
+an area and a kind in an area may each set one, and the most specific holds; context takes a
+ceiling only. A working mode is an instruction, not a record: each write still records the mode
+of what happened. Work at the working mode of what you write. A write above it is taken, with a
+note, so say why in the write when you depart from it. A working mode above the ceiling of its
+scope is an error, since no write could take it.
+
+Below, each spec in reach lists the values in force for the spec, and for each scope that holds
+values of its own; a scope not listed holds those of a broader one.
+
+<!-- the setup -->
+
 ## The way to disagree
 
 In every mode, if the agent believes something is wrong, it says so at once. No mode defers a

@@ -273,8 +273,11 @@ moves the second number (0.1.0 to 0.2.0), one that only adds moves the third. Co
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
 `@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy` holds a ceiling
 and a working mode (`work`), each of which a kind may change; the working mode tells the agent how
-to work below the ceiling and is never written into a record. A write that names no mode records
-`autonomous`. `autonomy.context` (and the same in an area) holds only the ceiling of a write of
+to work below the ceiling and is never written into a record. The most specific layer's working
+mode holds (area kind, area, spec kind, spec), and `spottor guide` prints the working mode and
+ceiling in force for each scope. A write above its working mode is taken, with a note; a scope
+whose working mode is above its ceiling is `A005 work-above-ceiling`, an error, so a write that
+makes one is refused. A write that names no mode records `autonomous`. `autonomy.context` (and the same in an area) holds only the ceiling of a write of
 context, apart from the kinds and the risk binding: the strictest of the area's and the spec's,
 else `autonomous`.
 
