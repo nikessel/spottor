@@ -1,0 +1,84 @@
+{
+  "title": "The type of a version",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Every version spottor reads or writes is a semantic version, read by the semver crate.",
+    "overview": "Releases done and planned, the release that locked an item, the release a change is aimed at, and the format version (STORE-D015) are all `semver::Version`. A release takes no pre-release or build part; the format version takes any.",
+    "record": "Asked in batch 4 (2026-12-03), \"tracking releases\", 1. nikessel, in the answer: \"The version is parsed by the semver crate, and its type, semver::Version, is used everywhere spottor handles a version.\" Their own addition to option A.",
+    "refs": [
+      {
+        "item": "STORE-D015",
+        "revision": "4b9447d06f07"
+      },
+      {
+        "item": "REL-D001",
+        "revision": "1790f48dacf2"
+      }
+    ],
+    "as_of": {
+      "revision": "5b9afad60f19"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which type holds a version, wherever spottor handles one?",
+  "options": {
+    "own": {
+      "summary": "A type of its own, with only the three numbers.",
+      "gain": "No dependency, and no part after the three numbers to refuse.",
+      "cost": "A parser and an order to keep, which may read a version unlike the tools around it."
+    },
+    "semver": {
+      "summary": "`semver::Version` from the semver crate, for a release, a planned release, the release that locked an item, and the format version.",
+      "gain": "One type and one parser, which read and compare a version as cargo does.",
+      "cost": "A dependency, and a format version with a patch number that never moves."
+    }
+  },
+  "ruling": "Every version is read and held as a semantic version.",
+  "chosen": {
+    "key": "semver",
+    "because": "nikessel asked for it: one type everywhere spottor handles a version."
+  },
+  "rejected": {
+    "own": "nikessel asked for the semver crate."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "STORE-D015": {
+        "revision": "4b9447d06f07"
+      }
+    },
+    "terms": {
+      "semantic version": "f58ecdbc6934"
+    }
+  }
+}

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A lock says users rely on an item as it was then (MODEL-D043): it holds that revision and what locked it, a release review or the owner by hand.",
-    "overview": "`\"locked\": {\"revision\": \"1cc3474d68f4\", \"at\": \"1.3.0\"}` or `{\"revision\": ..., \"why\": \"...\"}` on a decision or a requirement. A revision that differs from the locked one means the item changed since. `amend item ID --locked WHY` writes the second form, at the revision now; a locked item is not locked again, since that would move the revision it holds. Releases write the first form (batch 4, W8).",
+    "overview": "`\"locked\": {\"revision\": \"1cc3474d68f4\", \"at\": \"1.3.0\"}` or `{\"revision\": ..., \"why\": \"...\"}` on a decision or a requirement. A revision that differs from the locked one means the item changed since. `amend item ID --locked WHY` writes the second form, at the revision now; a locked item is not locked again, since that would move the revision it holds. A release review writes the first form, at the revision the release shipped, and a release pins the lock of each change it ships anew (REL-D005).",
     "refs": [
       {
         "item": "MODEL-D043",
@@ -16,6 +16,10 @@
       {
         "item": "MODEL-R031",
         "revision": "47b4f12dd16e"
+      },
+      {
+        "item": "REL-D005",
+        "revision": "4f3b2589ea1b"
       }
     ],
     "as_of": {
@@ -75,6 +79,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

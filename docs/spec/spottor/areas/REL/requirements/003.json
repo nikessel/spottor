@@ -1,0 +1,132 @@
+{
+  "title": "Before 1.0.0 a version reads as cargo reads it",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Before 1.0.0, the first number that is not zero counts as the major (REL-D003).",
+    "overview": "0.4.1 to 0.4.2 is a minor, 0.4.1 to 0.5.0 or 1.0.0 a major, and every release under 0.1.0 is a major. A release of a kind carries a change rated that kind or lower.",
+    "refs": [
+      {
+        "item": "REL-D003",
+        "revision": "225ed83d0451"
+      },
+      {
+        "item": "REL-R002",
+        "revision": "72704d531b3d"
+      }
+    ],
+    "as_of": {
+      "revision": "39ec29ce1440",
+      "code": "b30b3f6e0060"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL read a release before 1.0.0 as cargo reads it.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/release.rs::kind",
+      "src/model/release.rs::ReleaseKind",
+      "src/model/release.rs::<ReleaseKind>::carries"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/model/release.rs::tests::before_one_the_first_nonzero_number_is_the_major"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/release.rs::tests::a_kind_carries_the_ratings_up_to_its_own"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D003": {
+        "revision": "225ed83d0451"
+      }
+    },
+    "terms": {
+      "release": "a589ff5aca47",
+      "spottor": "582a21b00904"
+    }
+  }
+}

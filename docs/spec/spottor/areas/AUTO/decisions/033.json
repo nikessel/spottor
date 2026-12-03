@@ -8,7 +8,7 @@
   "context": {
     "summary": "Where a **check-in** is kept: an item of its own, which records what the owner understood of some items at one time, and the revision of each. It replaces the line in the activity log that AUTO-D020 kept.",
     "overview": "nikessel ruled the premise of AUTO-D020 wrong: more autonomy does not call for more check-ins. More autonomy means the owner understands less of what is built; an owner who handed an area to the agent cannot answer for it in detail unless they study it first, and learning after the fact is much worse than designing it. The owner raises autonomy only where that is responsible and knows the critical areas in detail; those areas need the check-ins.\n\nSo a check-in follows what the owner must know, not how much the agent did, and its record is an item: `new check-in` writes what was asked, the answer as the owner gave it, how it went, and the items covered, each at its revision then (an area code covers every live item of the area). The covered items are not citations: one that changes never makes the check-in due, and makes it stale for that item, which `show` and the views mark. The `checkin` command and its line in the activity log go.",
-    "detail": "A check-in is spec-wide (`CHK-NNN`, `check-ins/NNN.json`) and active from the start: it records a conversation that took place. Its texts are prose, and it asks for no context of its own. The release review of batch 4 (W8) is a check-in too, with the verdicts of a release in place of the understanding.\n\n```json\n{\"title\": \"STORE after the lock rework\", \"status\": {\"active\": {\"since\": \"2026-12-10\"}},\n \"understanding\": {\"asked\": \"Why is a second writer refused?\",\n                   \"answered\": \"A wait could hang a hook.\", \"outcome\": \"Understood.\"},\n \"covers\": {\"STORE-D006\": \"8a1c0e2f9b3d\"}}\n```",
+    "detail": "A check-in is spec-wide (`CHK-NNN`, `check-ins/NNN.json`) and active from the start: it records a conversation that took place. Its texts are prose, and it asks for no context of its own. The review a release starts is a check-in too, with the verdicts of the release in place of the understanding; it is proposed until each item it covers is answered (REL-D005).\n\n```json\n{\"title\": \"STORE after the lock rework\", \"status\": {\"active\": {\"since\": \"2026-12-10\"}},\n \"understanding\": {\"asked\": \"Why is a second writer refused?\",\n                   \"answered\": \"A wait could hang a hook.\", \"outcome\": \"Understood.\"},\n \"covers\": {\"STORE-D006\": \"8a1c0e2f9b3d\"}}\n```",
     "record": "nikessel, in chat on 2026-12-03 (batch 4, AUTO-D020): \"the premise is wrong\"; more autonomy means the author understands less of what is built; check-ins are not enforced, they are a setting; \"a check-in may be an item: a record of what the author understood at the time, which stays true after they forget.\" Asked where a check-in is kept (context 4a), with A, an item, suggested: \"A, an item, for accountability: it shows whether the author understood something at the time.\"",
     "refs": [
       {
@@ -26,6 +26,10 @@
       {
         "item": "AUTO-D034",
         "revision": "5ecbdbdec4ec"
+      },
+      {
+        "item": "REL-D005",
+        "revision": "4f3b2589ea1b"
       }
     ],
     "as_of": {
@@ -49,6 +53,30 @@
       "date": "2026-12-03",
       "act": "status",
       "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

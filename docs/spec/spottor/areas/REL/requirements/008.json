@@ -1,0 +1,128 @@
+{
+  "title": "A change no planned release carries is reported",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A change to a locked item that no planned release can carry is `V001 locked-change-unplanned`, a warning by default (REL-D007).",
+    "overview": "`[lints]` sets it to allow, warn or deny, and a policy can raise it; at deny the write that makes such a change is refused. The views list such changes apart.",
+    "refs": [
+      {
+        "item": "REL-D007",
+        "revision": "75089259939e"
+      },
+      {
+        "item": "REL-R007",
+        "revision": "7e07c61a98af"
+      }
+    ],
+    "as_of": {
+      "revision": "3f1680530454",
+      "code": "9047f98b0a37"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF no planned release carries the change to a locked item, THEN spottor SHALL report it at the level that the configuration sets.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/rel/mod.rs::unplanned",
+      "src/rel/mod.rs::register",
+      "src/diag/code.rs::<Code>"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/release.rs::an_unplanned_change_to_a_locked_item_warns"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D007": {
+        "revision": "75089259939e"
+      }
+    },
+    "terms": {
+      "planned release": "56e4cdb3b187",
+      "spottor": "582a21b00904"
+    }
+  }
+}

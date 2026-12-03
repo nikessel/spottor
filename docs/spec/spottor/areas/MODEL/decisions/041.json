@@ -28,6 +28,14 @@
       "revision": "f37a8acffd21"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Uses the term release, added with area REL; the text holds."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -88,6 +96,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What does the lock-in of a decision or a requirement say?",
@@ -124,7 +144,8 @@
       "lock-in": "5236adfba344",
       "major": "7a66ddba491e",
       "minor": "6a07990f251d",
-      "patch": "d8a2dc5f8e02"
+      "patch": "d8a2dc5f8e02",
+      "release": "a589ff5aca47"
     }
   }
 }

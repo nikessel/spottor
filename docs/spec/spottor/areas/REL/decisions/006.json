@@ -1,0 +1,98 @@
+{
+  "title": "An existing code base",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An existing code base notes the version it is at as its first release; nothing is locked wholesale.",
+    "overview": "The first `release VERSION` takes any version, and its review asks about the items the spec holds. The spec grows from the riskiest areas first; a large code base is split into several specs. How much of each review is automated follows the risk policies (REL-D005).",
+    "record": "Asked in batch 4 (2026-12-03), \"releases, the rest\", 3: A, by hand; B, `release --existing` locking all; C, both. nikessel: \"Neither as proposed. An existing code base notes down the version its software is at now; nothing is locked wholesale. ... A large code base can be split into several specs.\" Later, not now: a `coverage` command (REL-Q001).",
+    "refs": [
+      {
+        "item": "REL-D001",
+        "revision": "1790f48dacf2"
+      },
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "NEED-028",
+        "revision": "461bc3125808"
+      }
+    ],
+    "as_of": {
+      "revision": "e85fe88a5327"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a spec start on a code base that users rely on already?",
+  "options": {
+    "by-hand": {
+      "summary": "Lock each item by hand (`amend item ID --locked WHY`).",
+      "gain": "Each lock carries its reason.",
+      "cost": "One write for each item, which for a large code base is many."
+    },
+    "existing": {
+      "summary": "`release 3.4.1 --existing` locks every item the spec holds and starts a review.",
+      "gain": "Everything is locked at once.",
+      "cost": "Everything starts locked, so the first review is long."
+    },
+    "first-release": {
+      "summary": "`spottor release VERSION` records the version it is at; nothing is locked by it. The spec grows, high risk first, and the owner locks by hand what users rely on.",
+      "gain": "The first review covers only what the spec holds, which keeps it short.",
+      "cost": "Until items are locked, a change to them warns of nothing."
+    }
+  },
+  "ruling": "An existing code base records the version it is at as its first release, and nothing is locked wholesale.",
+  "chosen": {
+    "key": "first-release",
+    "because": "nikessel's own answer."
+  },
+  "rejected": {
+    "by-hand": "nikessel answered neither as proposed; locking by hand stays for single items.",
+    "existing": "nikessel: nothing is locked wholesale."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      },
+      "REL-D001": {
+        "revision": "1790f48dacf2"
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "release": "a589ff5aca47"
+    }
+  }
+}

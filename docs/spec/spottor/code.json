@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "02828deec4577ba7a445407946598787ec47f5fe",
+    "hash": "03ef1711865b821b0ffc6a309aeaf7eb60175110",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -16,12 +16,16 @@
     "mode": "autonomous"
   },
   "guides/commands.md": {
-    "hash": "ac1bf6f76eb325a888974d937eb2109007d6d220",
+    "hash": "09e68961b56805e59a8e66bf513c18bc967238c6",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
     "hash": "9c0e3b60269384b3b7f95181fcabc4f2beb1b691",
     "mode": "before:autonomous"
+  },
+  "guides/commands.md#release": {
+    "hash": "cf903cbdefd388f73c9ff93008c406f982338577",
+    "mode": "autonomous"
   },
   "guides/context.md": {
     "hash": "df1bfda60dffc07ffde16f411191a7da53131463",
@@ -87,6 +91,10 @@
     "hash": "4aa808c1eb50eba0ee9e62fce0d7b3a3528b83cc",
     "mode": "autonomous"
   },
+  "guides/method.md#releases-and-lock-in": {
+    "hash": "7d8fc6ecca805d037a3c5bc5ff5b8cb1f47f904f",
+    "mode": "autonomous"
+  },
   "guides/method.md#review-points-and-deferrals": {
     "hash": "4024a4df8f7f577a4c5a86e9d163b46ea95687b6",
     "mode": "autonomous"
@@ -140,7 +148,7 @@
     "mode": "before:autonomous"
   },
   "spottor.example.toml": {
-    "hash": "7169b7f4761bd2dfea9566fd46767857db267fac",
+    "hash": "e91d38348cb1ca85f1c6db39c1ce1c3e33530bfd",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -512,7 +520,7 @@
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::locks": {
-    "hash": "1eecc055354c3283012ee4c7ccdd8cdbde669092",
+    "hash": "5e0123cb004d1847a0945840e55bc96054f5682a",
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::loosenings": {
@@ -524,7 +532,7 @@
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::policies": {
-    "hash": "a4d2773e5813f585572b822ff870a016addd2fcc",
+    "hash": "1c3c828583dd12c279df871d4db7c11a1f5e2cee",
     "mode": "autonomous"
   },
   "src/auto/mod.rs::<TxState>::applied": {
@@ -620,11 +628,15 @@
     "mode": "autonomous"
   },
   "src/cli/commands/amend_setup.rs::<PolicyArgs>::apply": {
-    "hash": "ff0006dd833b751af6709f5da1cfdb66d040300b",
+    "hash": "33df0b1b69136fc09cf19df4172bb39fb57776c5",
     "mode": "autonomous"
   },
   "src/cli/commands/amend_setup.rs::LimitArgs": {
     "hash": "3777b81d414255491a79bea508d3b44989858a9d",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/amend_setup.rs::PolicyArgs": {
+    "hash": "4f0c36b4a5901b352523a3a888ed89d2649e1950",
     "mode": "autonomous"
   },
   "src/cli/commands/amend_setup.rs::amend_area": {
@@ -728,7 +740,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::create": {
-    "hash": "280f6e7f58b7ea0ebbd747de21a8f0eaa41bd6ca",
+    "hash": "825acb358771052f9c0f71f10a12e3cfb29ca391",
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::main_branch": {
@@ -803,6 +815,42 @@
     "hash": "232d1c5b4f45167da49282ecdefe099430a658b1",
     "mode": "before:autonomous"
   },
+  "src/cli/commands/release.rs::AnswerArgs": {
+    "hash": "b031934e1c0b0a894b63df487f9e5c7c388fbf08",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::Rerate": {
+    "hash": "705d9ac718f8124bd899e7b4ee271d1a20e4efef",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::Rest": {
+    "hash": "020768e85939121f074ef9880f1f31c8da055c7c",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::answer_in": {
+    "hash": "d490045309d2b6c82ca566c1e5b68b6510e5a45e",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::owner_answers": {
+    "hash": "1c00914c663f681c7622c05ecb7100c92a71e2c3",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::plan": {
+    "hash": "25cb814dc1005f34a15e1cb7a5c355fee7a1d76d",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::print_refused": {
+    "hash": "d91d46b35bdd2eafba43d5672094d796efc9a24e",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::record": {
+    "hash": "886941150b5a4cc389492ab5fc577b14f3e20bfc",
+    "mode": "autonomous"
+  },
+  "src/cli/commands/release.rs::unplan": {
+    "hash": "3e7a80111bbe5c6d939cc15ae07f04fe0deb962f",
+    "mode": "autonomous"
+  },
   "src/cli/commands/render.rs::run": {
     "hash": "bcbaa17c4f2e2293abbbd677cb51c46d353249ee",
     "mode": "autonomous"
@@ -848,7 +896,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/env.rs::<Env>::writer": {
-    "hash": "388b76682bcb19a668b93706868fc7c34547828b",
+    "hash": "a8292b6516aad2f86cc8b0637ffc57e76e8f6540",
     "mode": "before:autonomous"
   },
   "src/cli/git.rs::<Git>::export": {
@@ -875,6 +923,10 @@
     "hash": "84b8eb5da2bd263d77d8f99a16b424ec84ebdd91",
     "mode": "autonomous"
   },
+  "src/cli/mod.rs::Cli": {
+    "hash": "aaf7246bd97d88e870dd6fc25ed555597b716f49",
+    "mode": "autonomous"
+  },
   "src/cli/mod.rs::report_error": {
     "hash": "97488efbe6d4499f9b8eb73ebb02a60362cf2941",
     "mode": "before:autonomous"
@@ -894,6 +946,10 @@
   "src/cli/rename.rs::rewrite": {
     "hash": "378190b7dfd67117982304b29399509a08c7079c",
     "mode": "before:autonomous"
+  },
+  "src/diag/code.rs::<Code>": {
+    "hash": "eb0293fa90f9c4c1061637684804f0dd3679b902",
+    "mode": "autonomous"
   },
   "src/diag/levels.rs::<Levels>::apply_with": {
     "hash": "04e2d19d9272d68dfe67b31c9c5d073060b14bc1",
@@ -944,7 +1000,7 @@
     "mode": "before:autonomous"
   },
   "src/guide/help.rs::help_of": {
-    "hash": "3289df5b7d34fdfb17527906bae27a77568a23e5",
+    "hash": "a5154fa9383f1d0de287f3953413716b5592db9d",
     "mode": "autonomous"
   },
   "src/guide/help.rs::with_rules": {
@@ -1324,7 +1380,7 @@
     "mode": "autonomous"
   },
   "src/model/history.rs::WriteAct": {
-    "hash": "a70de0e7f9bfdbc17dc905877c1a8c20c6a48bea",
+    "hash": "3f0a0795ae56729a206396f05f920a288b32462a",
     "mode": "before:autonomous"
   },
   "src/model/history.rs::WriteAct::Loosened": {
@@ -1332,7 +1388,7 @@
     "mode": "autonomous"
   },
   "src/model/history.rs::WriteRecord": {
-    "hash": "dc3d74509cf2f2731f2d436a7a842cda3cc435ce",
+    "hash": "5716855a23446bc275bf5e4e92a20288a7cbf0e3",
     "mode": "autonomous"
   },
   "src/model/history.rs::new_mode": {
@@ -1371,6 +1427,10 @@
     "hash": "a950cf22211fe9a5ef6887b66349c5dd423e0179",
     "mode": "autonomous"
   },
+  "src/model/kinds.rs::CheckInOf": {
+    "hash": "2962cfdfb17d21a294161df47bc2f4cc2ac353ea",
+    "mode": "autonomous"
+  },
   "src/model/kinds.rs::CodeRecord": {
     "hash": "914700a72f071284d8dd56c1821bcf76149034eb",
     "mode": "before:autonomous"
@@ -1394,6 +1454,14 @@
   "src/model/kinds.rs::NonGoal::guards": {
     "hash": "f16c94173f9037638be479a51767a69a54bb36ac",
     "mode": "before:autonomous"
+  },
+  "src/model/kinds.rs::ReleaseReview": {
+    "hash": "49c8897818d9374d82a9cef58649cd3364a00580",
+    "mode": "autonomous"
+  },
+  "src/model/kinds.rs::ReleaseVerdict": {
+    "hash": "bac305a7640b8b1c7085a040052c51eb11a202e6",
+    "mode": "autonomous"
   },
   "src/model/kinds.rs::Requirement": {
     "hash": "a27631bec4514b59a96bcd7731d1643123545611",
@@ -1452,7 +1520,7 @@
     "mode": "autonomous"
   },
   "src/model/lock.rs::Price": {
-    "hash": "677a49438e65cba32c6a0fd57f36377068a8d1a9",
+    "hash": "4c7cb26c89d7600aaf608c3efef346c81d833b1f",
     "mode": "autonomous"
   },
   "src/model/lock.rs::of": {
@@ -1460,7 +1528,7 @@
     "mode": "autonomous"
   },
   "src/model/lock.rs::price": {
-    "hash": "cf20e9de21da21192df21d06d43d056dab4ea1f5",
+    "hash": "dc7062432e5f421bd22891c336a041fbab047c1e",
     "mode": "autonomous"
   },
   "src/model/lock.rs::slot": {
@@ -1476,19 +1544,27 @@
     "mode": "before:autonomous"
   },
   "src/model/policy.rs::<Policy>::clauses": {
-    "hash": "1f1f5ab21608a49e3ebbbaafd7a2bf19beeaecff",
+    "hash": "2025e26b88e3d7a41221f315f47ab169752ebe1e",
     "mode": "autonomous"
   },
   "src/model/policy.rs::<Policy>::raise": {
     "hash": "22ddccc8cdc7d49513a17564ee371eb7f0569654",
     "mode": "autonomous"
   },
+  "src/model/policy.rs::<Policy>::release_reviewer": {
+    "hash": "0fd019b9012a2931d4bf33662a9d67a9c8a80c13",
+    "mode": "autonomous"
+  },
   "src/model/policy.rs::<Policy>::strictest": {
-    "hash": "ac9a04e6438cdb746514775f6e19009259d4cc91",
+    "hash": "35f8485aa5bb5604492fe9965f147d7ab858b70c",
     "mode": "autonomous"
   },
   "src/model/policy.rs::Raised": {
     "hash": "07ec692a801b981431542a08f1f68d65481db2d1",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::ReleaseReviewer": {
+    "hash": "6c3ac93cb9134ee63da120b9434fda3ab60381c7",
     "mode": "autonomous"
   },
   "src/model/policy.rs::levels_of": {
@@ -1505,6 +1581,50 @@
   },
   "src/model/policy.rs::tests::two_policies_meet_in_the_strictest_of_each_field": {
     "hash": "7455871541cd3c22da1a7fce3b27eb3c9b3523e8",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::<ReleaseKind>::carries": {
+    "hash": "c4419db0ee9bfcf8faea7721a5f9b45e3738184e",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::<Releases>::carriers": {
+    "hash": "a058a0c77af93cf0110a19f21c518cc1984433db",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::<Releases>::kind_of": {
+    "hash": "d512010207b5847d27559552d9443496772826c6",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::Release": {
+    "hash": "b2072149a23b49b28fbbeb4a64ea4d2de5820f87",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::ReleaseKind": {
+    "hash": "2bd8ee781b882b30bbccd169d9eb2b58685b1239",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::Releases": {
+    "hash": "4806057337c8a3cb16b43ee7586552897db57d9f",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::is_plain": {
+    "hash": "6b103480f414b74d72dfb7cf56c628fde6b1fc6f",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::kind": {
+    "hash": "ffea2c4cce89809fc25ac58e3f0f9f9e4c25bef4",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::tests::a_kind_carries_the_ratings_up_to_its_own": {
+    "hash": "d4020ca771b34b2acdf9871002aa8baecdbc2485",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::tests::before_one_the_first_nonzero_number_is_the_major": {
+    "hash": "f2747917a9c4669b4bc418cd05e8f793e27d479a",
+    "mode": "autonomous"
+  },
+  "src/model/release.rs::tests::from_one_on_only_the_next_patch_minor_or_major_is_taken": {
+    "hash": "3ec031dbca4f82153ecfd515f97a315613f32067",
     "mode": "autonomous"
   },
   "src/model/reviewlog.rs::<ReviewLog>::mark_rephrase": {
@@ -1730,6 +1850,50 @@
   "src/parse/trust.rs::is_allowed": {
     "hash": "9c1028b150957e073d5a995df2cf22761035a436",
     "mode": "before:autonomous"
+  },
+  "src/rel/mod.rs::LockedChange": {
+    "hash": "e2979a885ba713b460ec1cf1ef8bb9f737356826",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::Refusal": {
+    "hash": "7b80b3e2a4f929f1eb305bc0a8ad5f9027b24fb5",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::aim": {
+    "hash": "c4f9481dff771354d442b4c0eb41f0060d5d51f4",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::aim_refused": {
+    "hash": "062f112333600c490c775861a418c3a7a2a3f668",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::changed": {
+    "hash": "e474ddc670993c6660f6e1c0e182c74dea662aa3",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::changes": {
+    "hash": "a4760dbb2b12685d6ec4f27c70d25f360e02d23d",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::check": {
+    "hash": "27fd1f9d079c37d92d17747257e016793258a06c",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::register": {
+    "hash": "5ffe74a4054532b39df06b781b801b4ab2e79d9c",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::ship": {
+    "hash": "f593fa28ac5d1d49d17d6edd63866b1a7604480c",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::to_review": {
+    "hash": "2439ddadb0888bebab8bf42dd98a0149a55cbaff",
+    "mode": "autonomous"
+  },
+  "src/rel/mod.rs::unplanned": {
+    "hash": "6e178f8197fde931bdbeaf08a6c35c41c56f2056",
+    "mode": "autonomous"
   },
   "src/review/change.rs::clear_acted": {
     "hash": "d83e5b5c02382e4ee7bafd9b62e9a0c90bf24867",
@@ -2068,7 +2232,7 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::check_in": {
-    "hash": "aa2ae94b7a57eae643e466ea51ac6920fa77cc67",
+    "hash": "521802dfa8c3a0022928056a1553609867ba9cc0",
     "mode": "autonomous"
   },
   "src/view/pages.rs::check_ins": {
@@ -2088,11 +2252,15 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::index": {
-    "hash": "08588db7f2453296de08454e67cb7dadb8406dbc",
+    "hash": "0bdead05c798e6240f7078ec0f779cb16fe2afe3",
     "mode": "before:autonomous"
   },
+  "src/view/pages.rs::releases": {
+    "hash": "f56ae1d51c0fb619ddce42ac1d2915b1bdb7190d",
+    "mode": "autonomous"
+  },
   "src/view/pages.rs::render_all": {
-    "hash": "cd29336f7776610f4c7093eb97cad59e226c901f",
+    "hash": "b070b6dc72ec0dd176dc67c07824dd0a2a351991",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::requirement": {
@@ -2104,11 +2272,11 @@
     "mode": "before:autonomous"
   },
   "src/view/show.rs::<Shown>::to_text": {
-    "hash": "59cda0d45226516061cda590715ece6ba0bf9eb0",
+    "hash": "16e2b75e091afe9c6947539512266636cfb40d24",
     "mode": "before:autonomous"
   },
   "src/view/show.rs::LockShown": {
-    "hash": "6e5ab9f6c489ea97fd4e4a242c5b9b7cf62732fe",
+    "hash": "240b002c05968d72fd63e2b27f6b80b0f20f493d",
     "mode": "autonomous"
   },
   "src/view/show.rs::context_to": {
@@ -2120,15 +2288,19 @@
     "mode": "before:autonomous"
   },
   "src/view/show.rs::lock_shown": {
-    "hash": "6b275cdc8ae67cde06071136cac20ab5ebe34b61",
+    "hash": "1100d109e39133c50e3b2c89fa8e26ee44b0c992",
     "mode": "autonomous"
   },
   "src/view/show.rs::options_to": {
     "hash": "c2707eba2cfa8ba1e360def67b756af3019b7946",
     "mode": "before:autonomous"
   },
+  "src/view/show.rs::release_review": {
+    "hash": "a83180d2f418ad4163c21ebd1017be6c30d54743",
+    "mode": "autonomous"
+  },
   "src/view/show.rs::show": {
-    "hash": "badcc3c0177ae8de39f071af5d2292258cb2c04a",
+    "hash": "ab32e784614513a5e9c908545d8a7597aecfbaca",
     "mode": "before:autonomous"
   },
   "src/view/step.rs::in_step": {
@@ -2137,6 +2309,10 @@
   },
   "src/view/text.rs::lock": {
     "hash": "a5f0e08e71484152953f4391fadeb380b191a8e6",
+    "mode": "autonomous"
+  },
+  "src/view/text.rs::release_verdict": {
+    "hash": "c95ad59812450466b46721428aa9f0182c0580cf",
     "mode": "autonomous"
   },
   "src/view/text.rs::tests::a_code_span_keeps_its_angle_brackets_and_a_lone_backtick_opens_none": {
@@ -2160,7 +2336,7 @@
     "mode": "autonomous"
   },
   "src/write/mod.rs::<Transaction<'a,Opened>>::apply": {
-    "hash": "37b4399514b61eca19d8bcdd972bea92482b723a",
+    "hash": "d5b22a2dc6400c4d86401d435aa27648cfa0801c",
     "mode": "before:autonomous"
   },
   "src/write/mod.rs::Access::DryRun": {
@@ -2175,12 +2351,16 @@
     "hash": "280a1da10627203130f7be46a066caa8db78581b",
     "mode": "before:autonomous"
   },
+  "src/write/mod.rs::aim": {
+    "hash": "25189f00e0a86cfdcf7f87585b37583894f9ed7e",
+    "mode": "autonomous"
+  },
   "src/write/mod.rs::moved_with": {
     "hash": "724c4bce5bec9446f35e882712a58f5e800a254b",
     "mode": "before:autonomous"
   },
   "src/write/mod.rs::record": {
-    "hash": "49360de77dbf26f76fbf6060fb70d9f6412b1139",
+    "hash": "9d8bc653880f291621be996eff6eb8f129fc2b8f",
     "mode": "autonomous"
   },
   "src/write/mod.rs::under_limits_of": {
@@ -2764,7 +2944,7 @@
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "757660b87e540278fc077995b036b87713d4505d",
+    "hash": "49b4a4b2ab6bff620a76b025b7ae0d093b1c89bc",
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
@@ -2829,6 +3009,10 @@
   },
   "tests/guide.rs::the_method_guide_says_any_program_or_a_viewer_an_agent_writes_can_read_a_spec": {
     "hash": "7d318dc05cae71d498fb93bab7c79478cb643f0d",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::the_method_guide_says_how_releases_lock_items": {
+    "hash": "475918ace8216a8831c70bff5b2107f65e651eaf",
     "mode": "autonomous"
   },
   "tests/guide.rs::the_method_guide_says_more_autonomy_leaves_the_owner_knowing_less": {
@@ -3237,6 +3421,70 @@
   },
   "tests/policy.rs::tightening_a_policy_is_taken_at_any_mode": {
     "hash": "b09d4c748e5ec0497017ab51ee1494c8dd592b8b",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_change_goes_to_the_smallest_planned_release": {
+    "hash": "a41301ec11eac5f425388f808f536fd4ca12a224",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_first_release_is_needed_before_one_is_planned": {
+    "hash": "d8e581ab32bce3ee102fa6994d18bdb64ad148e6",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_patch_is_refused_while_a_change_waits_for_the_major": {
+    "hash": "78ac5bc2273763166d92ba6b61e884c1a6306d61",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_patch_is_refused_while_a_locked_minor_item_changed": {
+    "hash": "887413d3f21520a12266bc8cedff4e8afca1d9bf",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_patch_ships_while_a_major_is_planned": {
+    "hash": "6feb9d4ae09aa354d5e4cfbfea724552119c11d7",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_policy_with_no_release_review_leaves_its_items_out": {
+    "hash": "4aee098b9adb82e82ad541a717a51d5f476ddf06",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_release_records_version_date_and_commit": {
+    "hash": "36b6ec3e23133af0c174c503564795745d3d8ce3",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_release_starts_a_review_of_its_unlocked_items": {
+    "hash": "f13d6bcd9876196d35932e5db787c68df95f5344",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_review_answer_locks_at_the_release_and_rerates": {
+    "hash": "b55e08a1dcc7881d82a138cff228f98d8da54dab",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::a_version_that_skips_is_refused": {
+    "hash": "4ec57e0233694eb22d0dda24da3a175630c69ba4",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::an_owner_review_refuses_an_autonomous_answer": {
+    "hash": "3567eabbee579bb7df701c2c1d72ddd62c11bb12",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::an_unplanned_change_to_a_locked_item_warns": {
+    "hash": "a7d751e90bbc56e0f8620d3383a9111432e9fc7a",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::lowering_who_answers_release_reviews_is_refused_without_loosen": {
+    "hash": "62cc8e8e0c111d7a46c17cfb23c0fb70b758c746",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::nothing_changes_settles_a_review_in_one_write": {
+    "hash": "77efdd4d1330bf047021003062c5d7b2d39f9094",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::release_prints_json_for_ci": {
+    "hash": "01918eec3d2a62d26c8371e747c0284847191ada",
+    "mode": "autonomous"
+  },
+  "tests/release.rs::the_views_list_each_planned_release_and_its_changes": {
+    "hash": "79efd0ecf5e288b70e8caf7775a31d7e9d643ac1",
     "mode": "autonomous"
   },
   "tests/review.rs::a_backstop_fires_its_event_when_its_date_passes": {

@@ -1,0 +1,25 @@
+{
+  "name": "Releases",
+  "purpose": "Releases: the versions shipped and planned, the check that a release carries each change to a locked item, and the review that each release starts.",
+  "may_depend_on": [
+    "AUTO",
+    "MODEL",
+    "REVIEW",
+    "STORE"
+  ],
+  "risk": "low",
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ]
+}

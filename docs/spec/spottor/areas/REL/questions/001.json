@@ -1,0 +1,82 @@
+{
+  "title": "A command that shows how much of the code the spec covers",
+  "status": {
+    "proposed": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "nikessel asked for a `coverage` command, later, not now: how much of the code base the spec covers.",
+    "overview": "spottor checks only the code that requirements are anchored to, so a review covers only what the spec holds (REL-D006). A command that shows the share of the code base the spec covers would say how far that is from all of it. `which` already lists the items that govern a file, and the files no item governs.",
+    "record": "Asked in batch 4 (2026-12-03), \"releases, the rest\", 3, nikessel: \"Later, not now: a coverage subcommand that shows how much of the code base the spec covers.\" Deferred to the review of batch 4's deferred topics.",
+    "refs": [
+      {
+        "item": "REL-D006",
+        "revision": "e85fe88a5327"
+      }
+    ],
+    "as_of": {
+      "revision": "eb7be81c6ec5"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "decide",
+      "until": {
+        "date": "2027-01-25"
+      },
+      "reason": "nikessel asked for it later, not now; it comes back with the review of the deferred topics."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "deferred",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should spottor have a command that shows how much of a code base the spec covers?",
+  "options": {
+    "coverage": {
+      "summary": "A `coverage` command that prints how much of the code base requirements are anchored to, by area and by file.",
+      "gain": "The owner sees how much of the code base the spec does not cover yet.",
+      "cost": "One more command, whose count of code says little of what matters."
+    },
+    "which": {
+      "summary": "No new command: `which` lists the items that govern a file, and the files beside it that none governs.",
+      "gain": "Nothing to build.",
+      "cost": "No count: the owner asks file by file."
+    }
+  }
+}

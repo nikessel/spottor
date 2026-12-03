@@ -1,0 +1,129 @@
+{
+  "title": "Several releases are planned at once",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A patch can ship while a major is planned and still being built (REL-D004).",
+    "overview": "`release plan VERSION` adds a next release of the last to `releases.planned`; `release unplan` drops one. Recording a release drops the planned ones at or below it, and keeps the rest.",
+    "refs": [
+      {
+        "item": "REL-D004",
+        "revision": "ec24bd523fd0"
+      },
+      {
+        "item": "REL-R005",
+        "revision": "5a15196822d9"
+      }
+    ],
+    "as_of": {
+      "revision": "d0f274e8eecc",
+      "code": "56140a8a857f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL hold several planned releases at once, each recorded as done on its own.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/release.rs::plan",
+      "src/cli/commands/release.rs::unplan",
+      "src/model/release.rs::<Releases>::carriers",
+      "src/rel/mod.rs::ship"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/release.rs::a_patch_ships_while_a_major_is_planned"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D004": {
+        "revision": "ec24bd523fd0"
+      }
+    },
+    "terms": {
+      "planned release": "56e4cdb3b187",
+      "spottor": "582a21b00904"
+    }
+  }
+}

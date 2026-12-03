@@ -590,6 +590,15 @@
     "definition": "What a link holds of its target: its revision, and its grade when it has one.",
     "status": "approved"
   },
+  "planned release": {
+    "kind": {
+      "noun": {
+        "plural": "planned releases"
+      }
+    },
+    "definition": "A release that the spec records before it is done, so that a change to a locked item can be aimed at it.",
+    "status": "approved"
+  },
   "policy": {
     "kind": {
       "noun": {
@@ -615,6 +624,15 @@
       }
     },
     "definition": "A link from a context to an item that explains part of it, holding a pin of that item.",
+    "status": "approved"
+  },
+  "release": {
+    "kind": {
+      "noun": {
+        "plural": "releases"
+      }
+    },
+    "definition": "A version of the product given to its users, which the spec records with its date and commit.",
     "status": "approved"
   },
   "rest": {

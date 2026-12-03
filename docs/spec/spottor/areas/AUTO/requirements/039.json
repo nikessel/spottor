@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "An item may be reached by two policies: its area's risk and, for a requirement, its own. The more strict holds in each field, so neither loosens the other.",
-    "overview": "The policies that reach an item are that of its area's risk and, for a requirement, that of its own risk; a decision takes its area's. The ceiling and the working mode take the lower, a lint level and the confidence of grounds the higher, a flag holds where either sets it, and the review interval takes the shorter. An area is reached by the policy of its risk; a file and the spec by none.",
+    "overview": "The policies that reach an item are that of its area's risk and, for a requirement, that of its own risk; a decision takes its area's. The ceiling and the working mode take the lower, a lint level and the confidence of grounds the higher, a flag holds where either sets it, the review interval takes the shorter, and who answers release reviews takes the owner over the agent, the agent over none. An area is reached by the policy of its risk; a file and the spec by none.",
     "refs": [
       {
         "item": "AUTO-D030",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "dc1724e3f5a9",
-      "code": "e2630e7642b1"
+      "code": "0b9486f04415"
     }
   },
   "writes": [
@@ -51,6 +51,42 @@
     {
       "date": "2026-12-03",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
