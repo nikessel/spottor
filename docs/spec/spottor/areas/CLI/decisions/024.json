@@ -1,0 +1,95 @@
+{
+  "title": "How the commands that set up and change a spec are split",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "How the commands are split that set up a spec, add an area, and change the setup of the spec or of an area after that (AUTO-D027). The commands are what agents, hooks and scripts call, so the split is costly to change once in use.",
+    "overview": "`amend ID` rewords an item or adds to it (CLI-D009). `init DIR` set up a spec in a named directory, and `new area` added an area with a name, a purpose and a risk, but no setup of its own. Nothing changed a ceiling, a working mode or a risk after that.\n\nCLI-D003 keeps about twenty commands, so a change that adds a command counts against it. Cargo sets up a package with `cargo init` in the directory where it runs and `cargo new DIR` in a named one.",
+    "detail": "**Scenario.** The owner lowers the ceiling of decisions in STORE. With one `setup` command: `spottor setup --area STORE --kind decision --ceiling options`. With `amend` split: `spottor amend area STORE --kind decision --ceiling options`.\n\n**What changes for callers.** Every script and hook that runs `amend ID` runs `amend item ID`, and `init DIR` becomes `new spec DIR`.",
+    "record": "Put to nikessel in batch 4 (2026-12-03) as a choice between a `setup` command, the agent's pick, and `amend` reaching the spec and areas. They answered their own way: neither, but `amend` split by what it changes, and, as in cargo, `init` where it runs, `new spec DIR`, and `new area` with its first configuration; after that, things are amended.",
+    "refs": [
+      {
+        "item": "CLI-D003",
+        "revision": "60dfddd01dd5"
+      },
+      {
+        "item": "CLI-D009",
+        "revision": "3e17a207c3cf"
+      },
+      {
+        "item": "CLI-R013",
+        "revision": "bdcd6f8b9923"
+      },
+      {
+        "item": "AUTO-Q006",
+        "revision": "8260f2a1ff14"
+      }
+    ],
+    "as_of": {
+      "revision": "7bb37bd9595f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which commands change the spec and its areas, besides its items, and how is a spec set up?",
+  "options": {
+    "amend-reaches": {
+      "summary": "`amend` takes a spec or an area as well as an item: `spottor amend STORE --risk high`.",
+      "gain": "No new command; one verb for every change.",
+      "cost": "Half of its flags hold only for areas or the spec, which are not items, and help lists them all."
+    },
+    "setup": {
+      "summary": "A command `spottor setup` makes every change of autonomy, for the spec or an area; `amend ID` stays for items and `init DIR` sets up a spec.",
+      "gain": "One place for every change of autonomy.",
+      "cost": "One more command against about twenty; the spec and its areas change in two places."
+    },
+    "split": {
+      "summary": "`amend item`, `amend area` and `amend spec`, each with its own flags; `init` sets up a spec where it runs, `new spec DIR` in a named one, and `new area` with its first setup.",
+      "gain": "Each command takes only the flags of what it changes; the setup commands read as cargo's do.",
+      "cost": "`amend ID` becomes `amend item ID` for every caller, and `init DIR` becomes `new spec DIR`."
+    }
+  },
+  "ruling": "Amend is split into amend item, amend area and amend spec; init sets up a spec where it runs, new spec in a named directory.",
+  "chosen": {
+    "key": "split",
+    "because": "Each command takes only the flags of what it changes, and the count of commands stays."
+  },
+  "rejected": {
+    "amend-reaches": "Most of its flags would hold for only one of the three things it reaches.",
+    "setup": "It adds a command, and the spec and its areas would change through two commands."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "amend": "994cfd8220c8",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

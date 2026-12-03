@@ -435,6 +435,18 @@
     "definition": "A run while no other run of the tool or of git uses its files.",
     "status": "approved"
   },
+  "loosen": {
+    "kind": {
+      "verb": {
+        "third": "loosens",
+        "past": "loosened",
+        "past_participle": "loosened",
+        "gerund": "loosening"
+      }
+    },
+    "definition": "To make a limit on the agent less strict: a ceiling or a working mode higher, or a risk lower.",
+    "status": "approved"
+  },
   "main branch": {
     "kind": {
       "noun": {
@@ -731,6 +743,18 @@
       }
     },
     "definition": "The enforcer class that runs the code and checks its output against the requirement.",
+    "status": "approved"
+  },
+  "tighten": {
+    "kind": {
+      "verb": {
+        "third": "tightens",
+        "past": "tightened",
+        "past_participle": "tightened",
+        "gerund": "tightening"
+      }
+    },
+    "definition": "To make a limit on the agent more strict: a ceiling or a working mode lower, or a risk higher.",
     "status": "approved"
   },
   "timeout": {

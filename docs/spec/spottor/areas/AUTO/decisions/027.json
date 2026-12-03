@@ -1,0 +1,119 @@
+{
+  "title": "How the setup is changed after a spec is made",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "How the **setup** of a spec (its ceilings and working modes, and later its risks and policies) changes once the spec exists, and which settings stay outside the spec. The setup says how far the agent may go, so each change of it matters to the owner.",
+    "overview": "`init` writes the setup, and no command changed it afterwards: only a hand edit of `spec.json` or `area.json` did, which records no write and no mode, and is checked only at the next run. F8 asks that the setup change as the project goes on, with its history.\n\nA command adds four things over a hand edit: a write record (who, when, at which mode) for each change of autonomy; the dry run with its diff; checks at once; and a rule only a command can hold, that the agent may not loosen its own limits unasked (AUTO-D028).\n\n`spottor.toml`, the configuration, holds settings that are not part of the spec: lint levels, the way to disagree, the activity settings. One configuration may serve several specs in one repository.",
+    "detail": "**Scenario.** The area STORE proves critical. The owner lowers its ceiling to `options` and raises its risk. As a hand edit, nothing records who made the change or at which mode; as a write, both show in the area's history, and an agent that later raises the ceiling again is stopped.\n\n**Which command.** CLI-D024 says how the commands are cut.",
+    "record": "The question was put to nikessel in batch 4 (2026-12-03) with its premise that hand edits were the way. They answered that the premise is wrong: spottor is not made for edits by hand, and the CLI changes the setup; they leaned to a `setup` command and asked what a command adds. Told so, they answered their own way: neither `setup` nor a new command, but `amend` split by what it changes (CLI-D024); `spottor.toml` is the exception, outside the spec and edited by hand. The settings of the risk policy were later placed in the spec, changed by `amend spec` (batch 4, rest 2b).",
+    "refs": [
+      {
+        "item": "AUTO-Q006",
+        "revision": "8260f2a1ff14"
+      },
+      {
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
+      },
+      {
+        "item": "AUTO-D026",
+        "revision": "32a8e42dd39d"
+      },
+      {
+        "item": "CLI-D003",
+        "revision": "60dfddd01dd5"
+      },
+      {
+        "item": "GUIDE-D009",
+        "revision": "59e3426737de"
+      }
+    ],
+    "as_of": {
+      "revision": "8320d07eddd2"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should the owner change the setup after a spec is made, and which settings may stay hand edits?",
+  "options": {
+    "amend": {
+      "summary": "`amend spec` and `amend area` change the setup, each change a write with its mode; `new area` writes an area's first setup. `spottor.toml` stays outside the spec, edited by hand.",
+      "gain": "Every change of autonomy has a record, a dry run and checks, through the commands that already change a spec; no new command.",
+      "cost": "`amend` gains subcommands, so every script that called `amend ID` changes; settings in `spottor.toml` keep no record."
+    },
+    "hand": {
+      "summary": "The setup stays a hand edit of `spec.json` and `area.json`, and the guides say so.",
+      "gain": "No command to build or name; the format is plain JSON that the owner can read and edit.",
+      "cost": "A change of how far the agent goes leaves no write record and no mode, against F8; a typo is caught only on the next run."
+    },
+    "init": {
+      "summary": "`init` takes the whole setup as flags; later changes stay hand edits.",
+      "gain": "The whole setup can be given at the start, which F1 asks for, with little to build.",
+      "cost": "Nothing changes after the start with a record, so F8 is still unmet; `init` grows many flags."
+    },
+    "setup": {
+      "summary": "A command `spottor setup` changes ceilings, working modes, risks and criticality after `init`, each change a write.",
+      "gain": "One place for every change of autonomy, with a record and a mode.",
+      "cost": "One more command against about twenty (CLI-D003), and the spec and its areas are changed in two places: `setup` for autonomy, `amend` for the rest."
+    }
+  },
+  "ruling": "The setup is changed by amend spec and amend area, each a write; the configuration stays outside the spec and may be edited by hand.",
+  "chosen": {
+    "key": "amend",
+    "because": "It records every change of autonomy through the commands that change a spec, with no new command."
+  },
+  "rejected": {
+    "hand": "spottor is not made for edits by hand, and a change of autonomy needs its record.",
+    "init": "The setup changes as a spec grows, and only the start would be recorded.",
+    "setup": "`amend`, split by what it changes, covers the setup with no new command."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "amend": "994cfd8220c8",
+      "setup": "985c089dfba3",
+      "spec": "ccc01e7f959b"
+    }
+  },
+  "answers": "AUTO-Q006"
+}
