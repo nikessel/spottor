@@ -1,0 +1,147 @@
+{
+  "title": "A ceiling caps the working mode",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A ceiling lowered under a working mode holds it down, so lowering a ceiling never needs a new working mode (AUTO-D029).",
+    "overview": "The working mode in force in a scope is the lower of the one that applies there and the ceiling in force there, including the risk binding of an area or an item. Below a lower ceiling it keeps its order: `recommend:owner_first` under `options` is `options:owner_first`, and `autonomous` comes down with the agent first. The method guide prints the capped value and what it caps (AUTO-R034); a write is noted against the capped value (AUTO-R035).",
+    "refs": [
+      {
+        "item": "AUTO-D029",
+        "revision": "ce85ac2ab7e0"
+      },
+      {
+        "item": "AUTO-R034",
+        "revision": "1f9959d6f6b9"
+      },
+      {
+        "item": "AUTO-R035",
+        "revision": "95c26c579aea"
+      },
+      {
+        "item": "AUTO-R036",
+        "revision": "e0d265a64a27"
+      },
+      {
+        "item": "AUTO-R033",
+        "revision": "22963b5457cc"
+      }
+    ],
+    "as_of": {
+      "revision": "02957f1bb7a8",
+      "code": "3d37cd3665d2"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL take the working mode in force in a scope no higher than the ceiling in force there.",
+  "parents": [
+    {
+      "parent": "NEED-002",
+      "revision": "faf2907d2521"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/history.rs::<WorkMode>::capped",
+      "src/auto/ceiling.rs::setup_limits",
+      "src/auto/ceiling.rs::<Limits>::tighten",
+      "src/auto/ceiling.rs::in_force"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_ceiling_caps_the_working_mode"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/history.rs::tests::a_ceiling_caps_a_working_mode_keeping_its_order"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D029": {
+        "revision": "ce85ac2ab7e0"
+      }
+    },
+    "terms": {
+      "ceiling": "7fec1e26ff70",
+      "scope": "b9a7a12f7f64",
+      "spottor": "582a21b00904",
+      "working mode": "75831a2e6e97"
+    }
+  }
+}

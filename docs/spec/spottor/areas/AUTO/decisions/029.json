@@ -1,0 +1,135 @@
+{
+  "title": "How a ceiling meets a working mode above it",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "What holds where the **working mode** of a scope is above its **ceiling**, as after a ceiling is lowered: an error in the setup, or a ceiling that holds the working mode down.",
+    "overview": "AUTO-D024 put a working mode beside each ceiling. W3 of batch 4 built a standing error, `A005 work-above-ceiling`, for a scope whose working mode in force was above its ceiling in force. An error refuses the write that makes it, so a write that only lowered a ceiling was refused until it lowered the working mode too. That broke AUTO-D028: a write that only tightens is always allowed.",
+    "detail": "**The working mode in force.** It is the lower of the working mode that applies in a scope and the ceiling in force there. Below a lower ceiling it keeps its order, so `recommend:owner_first` under the ceiling `options` is `options:owner_first`; `autonomous` comes down with the agent first. The method guide prints the capped value and the working mode it caps (AUTO-R034); a write is noted against the capped value (AUTO-R035).\n\n**A write that sets one.** `amend spec`, `amend area`, `new area`, `init` and `new spec` refuse a working mode above the ceiling in force where it is set (AUTO-R036): it asks for what the ceiling forbids. Nothing checks the setup on disk, and `A005` is retired.\n\n**Policies.** A policy's ceiling (batch 4, W2) caps the working mode the same way, so a policy may set a ceiling alone.",
+    "record": "The main session ruled for nikessel on 2026-12-03, after W3 was built, from nikessel's answer that tightening is always allowed. Which order the capped value keeps is the agent's choice in building it (W3b).",
+    "refs": [
+      {
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
+      },
+      {
+        "item": "AUTO-D028",
+        "revision": "cee0f3ee6da4"
+      },
+      {
+        "item": "AUTO-R033",
+        "revision": "22963b5457cc"
+      },
+      {
+        "item": "AUTO-R034",
+        "revision": "1f9959d6f6b9"
+      },
+      {
+        "item": "AUTO-R035",
+        "revision": "95c26c579aea"
+      },
+      {
+        "item": "AUTO-R036",
+        "revision": "e0d265a64a27"
+      }
+    ],
+    "as_of": {
+      "revision": "ce85ac2ab7e0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What holds where the working mode of a scope is above the ceiling of that scope?",
+  "options": {
+    "ceiling-caps": {
+      "summary": "The ceiling caps the working mode: below a lower ceiling the agent works at the ceiling's rung, in the order the working mode names. Lowering a ceiling never needs a new working mode; a write that sets a working mode above the ceiling where it sets it is refused.",
+      "gain": "A write that only tightens is always taken, at any mode, and the guide and the note use what the agent may do.",
+      "cost": "The working mode set and the one in force can differ, so the guide prints both where they do."
+    },
+    "error-in-force": {
+      "summary": "As W3 built it: a scope whose working mode in force is above its ceiling in force is an error (`A005 work-above-ceiling`), so a write that lowers a ceiling under it must lower the working mode as well.",
+      "gain": "What the setup holds is always what the agent works at.",
+      "cost": "A write that only lowers a ceiling is refused, and one lowered ceiling may need working modes changed in many scopes."
+    },
+    "lower-both": {
+      "summary": "Lowering a ceiling also writes each working mode set above it down to the ceiling, in the same write.",
+      "gain": "What the setup holds is what the agent works at, and tightening stays one flag.",
+      "cost": "The working mode the owner set is lost: a higher ceiling later leaves the lower one, and the write changes values it was not asked to."
+    }
+  },
+  "ruling": "The ceiling of a scope holds its working mode down to it; spottor refuses only a write that sets a working mode above that ceiling.",
+  "chosen": {
+    "key": "ceiling-caps",
+    "because": "It keeps tightening always allowed, as nikessel ruled, and no setup asks for work that no write could take."
+  },
+  "rejected": {
+    "error-in-force": "It refuses writes that only tighten, which nikessel ruled are always allowed.",
+    "lower-both": "It rewrites what the owner set, and a higher ceiling later would not bring it back."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "AUTO-D024": {
+        "revision": "3ab27769abf6"
+      },
+      "AUTO-D028": {
+        "revision": "cee0f3ee6da4"
+      }
+    },
+    "terms": {
+      "ceiling": "7fec1e26ff70",
+      "scope": "b9a7a12f7f64",
+      "spottor": "582a21b00904",
+      "working mode": "75831a2e6e97"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-06-03"
+      }
+    },
+    "why": "nikessel ruled that tightening is always allowed; the main session ruled that a ceiling caps the working mode to keep it so."
+  }
+}

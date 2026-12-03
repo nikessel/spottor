@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The setup says how the agent works below the ceiling, and the guide prints it every session (AUTO-D024): the method guide lists the working modes of each spec in reach.",
-    "overview": "Its section \"How the owner asks to work here\" lists, for each spec the run covers, the working mode and the ceiling in force for the spec and for each scope that holds values of its own (a kind of item, an area, a kind in an area); a scope that holds what a broader one holds is left out. The ceiling of context is listed where it is set. A spec that does not read is named without its setup; with no spec in reach, the guide says so. The guide now looks for specs on every run.",
+    "overview": "Its section \"How the owner asks to work here\" lists, for each spec in reach, the working mode and the ceiling in force for the spec and for each scope that holds values of its own; a scope that holds what a broader one holds is left out. Where a ceiling caps the working mode, it prints the capped value and the one it caps (AUTO-R037). The ceiling of context is listed where it is set. A spec that does not read is named without its setup; with no spec in reach, the guide says so.",
     "refs": [
       {
         "item": "AUTO-D024",
@@ -23,12 +23,16 @@
       },
       {
         "item": "AUTO-R036",
-        "revision": "ad8004cd69ad"
+        "revision": "e0d265a64a27"
+      },
+      {
+        "item": "AUTO-R037",
+        "revision": "02957f1bb7a8"
       }
     ],
     "as_of": {
       "revision": "1f9959d6f6b9",
-      "code": "f38249e0285b"
+      "code": "efc89cb299ce"
     }
   },
   "writes": [
@@ -127,6 +131,78 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print in the method guide the working mode that the setup sets for each scope.",
@@ -159,6 +235,10 @@
       {
         "class": "test",
         "selector": "tests/guide.rs::the_method_guide_prints_the_working_modes"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_ceiling_caps_the_working_mode"
       }
     ]
   },
