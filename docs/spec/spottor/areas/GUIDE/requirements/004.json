@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "An agent often reads a command's `--help` rather than a guide, so the help of each command that writes ends with the rules for what it writes.",
-    "overview": "`new <kind>` ends with the rules section of the kind's guide; every other command that writes ends with its section of `guides/commands.md`, and the subcommands of `term` and `word` with their command's. A command that only reads ends with nothing. `allow-parser` counts as reading: it writes the user's trust list, not the spec.\n\nEach command is sorted by hand into writes or reads; a test fails on a command left unsorted, so a new one cannot slip past.",
+    "overview": "`new <kind>` ends with the rules section of the kind's guide; every other command that writes ends with its section of `guides/commands.md`, and the subcommands of `term`, `word` and `amend` with their command's; `new spec` ends with the section of `init`. A command that only reads ends with nothing. `allow-parser` counts as reading: it writes the user's trust list, not the spec.\n\nEach command is sorted by hand into writes or reads; a test fails on a command left unsorted, so a new one cannot slip past.",
     "detail": "```text\n$ spottor context --help\n...\nRules for what it writes:\n\n- Write an item's context in levels: `summary` (what it is and why it exists, in two or three\n  sentences), `overview`, `detail`, `record`. ...\n```",
     "record": "Draft SG-GUID-03 (2026-11-25) asked for `new <kind> --help` to end with the kind's rules, as toulmin 0.6.0 did for the commands that created items. The statement widens it to every command that writes.",
     "refs": [
@@ -22,7 +22,7 @@
     ],
     "as_of": {
       "revision": "43ea2fc79c16",
-      "code": "3b9cb546e94a"
+      "code": "5327a7fba32a"
     }
   },
   "review": {
@@ -275,6 +275,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

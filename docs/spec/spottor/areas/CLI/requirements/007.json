@@ -10,7 +10,7 @@
     "overview": "Bad arguments (clap's own exit), a configuration error, a held lock, a failing git, no spec found: each ends with 2. So does a write refused for the errors it would add or for its mode, since every error a command returns goes through one path; whether that is right is the open question on exit codes. The enforcer covers one case only: `init` refused without the autonomy setup.",
     "as_of": {
       "revision": "d3f5849c53bb",
-      "code": "3facd0b619fe"
+      "code": "18319c4d07d4"
     }
   },
   "review": {
@@ -131,6 +131,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

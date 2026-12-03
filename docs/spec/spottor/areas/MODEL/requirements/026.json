@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "The question and options of a decision are context, outside its meaning, so they need a command of their own beside `amend`.",
+    "summary": "The question and options of a decision are context, outside its meaning, so they need a command of their own beside `amend item`.",
     "overview": "Only decisions and questions hold options; `spottor options` refuses any other kind, though the statement says \"an item\". It replaces every option from a TOML file. For a decision the file sets the question and each reason, and must keep the chosen key and every rejected one. For a question it takes no reasons and cannot change the question. Retired items are refused.",
     "refs": [
       {
@@ -24,7 +24,7 @@
     ],
     "as_of": {
       "revision": "c906fa295b38",
-      "code": "d4765fd69cd8"
+      "code": "a5904e81d36e"
     }
   },
   "review": {
@@ -133,6 +133,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

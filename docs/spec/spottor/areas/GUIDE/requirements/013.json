@@ -1,0 +1,125 @@
+{
+  "title": "The method guide says spottor is not made for edits by hand",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An edit by hand leaves no write record and is checked only at the next run, so the method guide says that spottor is not made for it (GUIDE-D011).",
+    "overview": "The section on who runs spottor says it, and that people can still edit the files; it names `spottor.toml`, outside the spec, as the one file edited by hand.",
+    "refs": [
+      {
+        "item": "GUIDE-D011",
+        "revision": "395191e6b34b"
+      },
+      {
+        "item": "GUIDE-R010",
+        "revision": "e3084facf544"
+      }
+    ],
+    "as_of": {
+      "revision": "9e7d87d0988d",
+      "code": "4152320887e2"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print in the method guide that spottor is not made for edits by hand.",
+  "parents": [
+    {
+      "parent": "NEED-003",
+      "revision": "4a6915c315f4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "guides/method.md#who-runs-spottor"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_method_guide_says_spottor_is_not_made_for_edits_by_hand"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "GUIDE-D011": {
+        "revision": "395191e6b34b"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

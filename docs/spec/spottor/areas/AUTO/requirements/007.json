@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A spec gets its autonomy setup before anything else, so the agent knows from the start how far it may go and how to work (F1).",
-    "overview": "`init` refuses to start a spec without `--ceiling` and `--work`. `autonomy` is a required field of `spec.json`, with `ceiling` and `work` required in it, so a spec without them does not load and takes no write: the rule is held by construction as well as by its tests (AUTO-D024).",
+    "overview": "`init` and `new spec` refuse to start a spec without `--ceiling` and `--work`. `autonomy` is a required field of `spec.json`, with `ceiling` and `work` required in it, so a spec without them does not load and takes no write: the rule is held by construction as well as by its tests (AUTO-D024).",
     "refs": [
       {
         "item": "AUTO-D024",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "b29156819d77",
-      "code": "5683537195ff"
+      "code": "ea6845275f7c"
     }
   },
   "review": {
@@ -361,6 +361,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

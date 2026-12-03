@@ -1,0 +1,127 @@
+{
+  "title": "A loosening is recorded",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "nikessel asked that spottor log each use of `--loosen` without telling the agent (AUTO-D028), so the record lies in the files of the spec.",
+    "overview": "With `--loosen`, the write records, beside its own act, an act `loosened` on the spec's setup, the area or the requirement whose limit it loosened, with the write's mode and author. The output says nothing of it.",
+    "refs": [
+      {
+        "item": "AUTO-D028",
+        "revision": "cee0f3ee6da4"
+      },
+      {
+        "item": "AUTO-R031",
+        "revision": "64998a640298"
+      }
+    ],
+    "as_of": {
+      "revision": "f3e17e8a52d8",
+      "code": "28d8c18021e9"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a write loosens a limit on the agent, spottor SHALL record the loosening as an act of its own.",
+  "parents": [
+    {
+      "parent": "NEED-002",
+      "revision": "faf2907d2521"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/write/mod.rs::<Transaction<'a,Opened>>::apply",
+      "src/model/history.rs::WriteAct::Loosened"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_loosening_is_recorded_in_the_write_and_not_printed"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D028": {
+        "revision": "cee0f3ee6da4"
+      }
+    },
+    "terms": {
+      "loosen": "cda481893832",
+      "spottor": "582a21b00904"
+    }
+  }
+}

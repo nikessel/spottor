@@ -1,0 +1,145 @@
+{
+  "title": "init sets up the spec where it runs",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "As in cargo, `init` sets up a spec in the directory where the author runs it, and `new spec` in a named one (CLI-D024).",
+    "overview": "`init` takes the title, the product, the ceiling and the working mode, as `new spec` does. It refuses where the directory holds a spec already, or lies inside one: a spec inside another is never found, since the search for specs does not look inside a spec. It writes `spottor.toml` at the root of the repository when none is there.",
+    "refs": [
+      {
+        "item": "CLI-D024",
+        "revision": "7bb37bd9595f"
+      },
+      {
+        "item": "AUTO-R007",
+        "revision": "b29156819d77"
+      },
+      {
+        "item": "CLI-R022",
+        "revision": "2bbdf48cc4db"
+      }
+    ],
+    "as_of": {
+      "revision": "6382226bfae0",
+      "code": "f1d9876f6c3f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN an author runs init, spottor SHALL set up the spec in the directory where it runs.",
+  "parents": [
+    {
+      "parent": "NEED-022",
+      "revision": "eb676e944a1b"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/init.rs::run",
+      "src/cli/commands/init.rs::create",
+      "src/cli/commands/init.rs::InitArgs"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/cli.rs::init_sets_up_the_spec_where_it_runs"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "CLI-D024": {
+        "revision": "7bb37bd9595f"
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

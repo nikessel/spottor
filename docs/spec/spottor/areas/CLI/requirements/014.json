@@ -10,7 +10,7 @@
     "overview": "`[spec] main_branch` in the configuration wins. Unset, spottor asks git for `origin/HEAD`, which `git clone` records with no network call, then a local `main`, then `master`. `init` writes the branch it found into the configuration as a comment, so the lookup keeps running until someone sets it.",
     "as_of": {
       "revision": "231deafcba86",
-      "code": "074d88c2045a"
+      "code": "b01334d37197"
     }
   },
   "review": {
@@ -203,6 +203,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
