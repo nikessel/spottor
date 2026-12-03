@@ -1,0 +1,170 @@
+{
+  "title": "A due check-in does what the spec sets",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An area is due a check-in once enough of its items have none at their revision (AUTO-D034); spottor then does what the setting says: nothing, a note or a warning.",
+    "overview": "With `\"checkins\": {\"due_after\": N, \"due\": D}` in `spec.json`, a covered area is due once N of its live items are covered by no live check-in at their revision now. With `note` (the default), each write and the end of `check` print a note naming the area; with `warning`, `check` reports `A008 checkin-due` on the area, and each write still prints the note; with `nothing`, only the views show it. A check-in that covers the items settles it.",
+    "refs": [
+      {
+        "item": "AUTO-D034",
+        "revision": "5ecbdbdec4ec"
+      },
+      {
+        "item": "AUTO-R049",
+        "revision": "c2788600658c"
+      }
+    ],
+    "as_of": {
+      "revision": "295354d30596",
+      "code": "4fbe88e73113"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a covered area is due a check-in, spottor SHALL do what the spec sets for a due check-in.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/auto/checkin.rs::coverage",
+      "src/auto/checkin.rs::uncovered",
+      "src/auto/checkin.rs::notes",
+      "src/auto/checkin.rs::due_areas",
+      "src/auto/mod.rs::<TxState>::checked",
+      "src/model/checkins.rs::Checkins",
+      "src/model/checkins.rs::DueDoes"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/checkin.rs::a_due_check_in_notes_warns_or_stays_silent_as_set"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D034": {
+        "revision": "5ecbdbdec4ec"
+      }
+    },
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "due": "94e0121abe21",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

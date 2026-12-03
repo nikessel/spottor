@@ -10,7 +10,7 @@
     "overview": "`show` prints \"Built: in part; not built yet: TEXT\" (`build` in JSON); an area page adds \"Not built yet\" under \"Implemented in\"; the trace table adds it to the cell of implementation anchors.",
     "as_of": {
       "revision": "bdb59905cb95",
-      "code": "112493d2dc4e"
+      "code": "f202df0d20a9"
     }
   },
   "review": {
@@ -113,6 +113,42 @@
     {
       "date": "2026-12-02",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

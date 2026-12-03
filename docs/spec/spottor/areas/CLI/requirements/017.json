@@ -10,7 +10,7 @@
     "overview": "Each of the eleven kinds has its own subcommand of `new`, with its own flags. The statement covers `new` only: `amend item` is one command for every kind, and refuses at run time a guard on anything but a non-goal.",
     "as_of": {
       "revision": "de710dd80fb5",
-      "code": "c35ee596b493"
+      "code": "25c00a8e3c99"
     }
   },
   "review": {
@@ -171,6 +171,42 @@
     {
       "date": "2026-12-03",
       "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {

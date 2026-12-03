@@ -2367,6 +2367,212 @@
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
       }
     },
+    "AUTO-D020": {
+      "title": "How check-ins are kept",
+      "status": {
+        "retired": {
+          "since": "2026-12-03",
+          "cause": {
+            "superseded_by": "AUTO-D033"
+          }
+        }
+      },
+      "context": {
+        "summary": "How spottor holds the **check-in** (F5): a pause in which the agent quizzes the owner on what was built and why. More autonomy calls for more of them, and the question is whether spottor records them, and whether it reminds or warns.",
+        "overview": "A **check-in** (F5) is a pause in which the agent quizzes the owner on what was built and why, so they remember it. F5: \"Higher autonomy warrants more check-ins: the human wrote less of it.\" How often is a setting.\n\nF7 puts a rule in the types where it can be enforced or the trail is wanted, and in the guide otherwise. A check-in could leave no trail, a line in a log, or an item; a due one could prompt with a note or with a warning.\n\nIt touches the activity log (AUTO-D003), `check`, and pushes under a strict gate.",
+        "detail": "**Scenarios.**\n- The agent has written 40 items at `autonomous` since the owner last looked. Should something prompt a check-in, and should that be able to stop a push?\n- The owner is away and the agent works alone at `autonomous`. A check-in falls due with nobody to quiz.\n\n**Counting.** Writes above `recommend` since the last check-in grow with autonomous work, which is what F5 ties to more check-ins. Counting from a check-in needs a record of each one.\n\n**Warnings and gates.** A project that denies warnings (`check --deny-warnings`) fails a push on any warning, so a check-in that warns when due stops the push until someone checks in.",
+        "record": "nikessel raised F5 and F7 on 2026-11-23 (session 0). F5 said check-ins are on for this project, at the agent's pace, after a substantial amount of work rather than after sessions where nikessel gave every answer; F5 also called enforcement possible, as a setting. Draft SG-AUTO-07 (2026-11-25) put it together with the way to disagree, and it was first ruled with it, as AUTO-D014. On 2026-11-26 nikessel asked for that decision to be split.",
+        "refs": [
+          {
+            "item": "NEED-005",
+            "revision": "8494cae578d4"
+          },
+          {
+            "item": "AUTO-D003",
+            "revision": "a2eb7b17d9a6"
+          },
+          {
+            "item": "AUTO-D014",
+            "revision": "0730f2e01aa7"
+          }
+        ],
+        "as_of": {
+          "revision": "7d870cd5a1da"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-03",
+            "note": "The terms `activity log`, `check-in` were defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "recommend:agent_first:took+discussed",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "How should spottor keep check-ins?",
+      "options": {
+        "guide-only": {
+          "summary": "The guide tells the agent when to check in; spottor records nothing.",
+          "gain": "Nothing to build or configure; the agent paces check-ins as F5 asks, by its own reading of the work.",
+          "cost": "No trail of when the owner last checked in, so nothing can count from it, and nobody can see that check-ins happen at all."
+        },
+        "item": {
+          "summary": "Each check-in is an item of its own, holding what was asked, what the owner answered, and the items it covered.",
+          "gain": "A full record of what the owner knew and when; a review or a cost study can cite it.",
+          "cost": "Many items that say nothing about the product; more to write at each check-in, so fewer happen."
+        },
+        "log": {
+          "summary": "Each check-in is a line in the activity log, and spottor prints a note after a set number of writes above `recommend` since the last one.",
+          "gain": "Check-ins leave a trail later reports can use; the reminder counts from the last one; a note never stops a push.",
+          "cost": "A note can be ignored; one more record in the log and one more setting; the count that triggers it is a guess at \"substantial\".",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[activity]\ncheckin_after = 20      # writes above recommend; unset means never"
+            },
+            {
+              "level": "detail",
+              "lang": "text",
+              "text": "spottor checkin    # logs {\"checkin\": {\"author\": ..., \"at\": ..., \"above_recommend\": 412}}"
+            }
+          ]
+        },
+        "warning": {
+          "summary": "`check` gives a warning when a check-in is due, counted from the last one.",
+          "gain": "Hard to ignore: under a strict gate the work stops until the owner checks in, which is the enforcement F5 calls possible.",
+          "cost": "A due check-in fails a push under `--deny-warnings`, even while the owner is away and the agent works alone.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning: 24 writes above recommend since the last check-in"
+            }
+          ]
+        }
+      },
+      "ruling": "Each check-in is recorded in the activity log, and spottor gives a note after a set number of writes above recommend since the last one.",
+      "chosen": {
+        "key": "log",
+        "because": "A check-in leaves a trail worth keeping, and a reminder that never blocks lets the agent work while the owner is away."
+      },
+      "rejected": {
+        "guide-only": "Without a record, no reminder can count from the last check-in.",
+        "item": "A check-in is an act, not something the spec states, and an item for each would crowd the spec.",
+        "warning": "A warning blocks a push under a strict gate."
+      },
+      "lock_in": "patch",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "activity log": "24e6c6f313b7",
+          "check-in": "d192f6184b18",
+          "spottor": "582a21b00904"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "low",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with low confidence that nikessel agrees (F47)."
+      }
+    },
     "CLI-D001": {
       "title": "Which item keeps an id that two branches both gave",
       "status": {

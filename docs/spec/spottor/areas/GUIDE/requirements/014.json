@@ -1,0 +1,150 @@
+{
+  "title": "More autonomy, less understanding",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "More autonomy does not call for more check-ins: it leaves the owner knowing less of what is built (AUTO-D033). The method guide says so.",
+    "overview": "The section on check-ins says that the trade is the owner's: raise autonomy only where that is responsible, and know the critical areas in detail. It says how a check-in is recorded, what the settings are, and that focusing check-ins and low autonomy on high risk is a suggestion a policy can enforce.",
+    "refs": [
+      {
+        "item": "AUTO-D033",
+        "revision": "9a75cd924e2a"
+      },
+      {
+        "item": "AUTO-D034",
+        "revision": "5ecbdbdec4ec"
+      }
+    ],
+    "as_of": {
+      "revision": "675aa1e4b376",
+      "code": "0e085d2c1675"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print in the method guide that more autonomy leaves the owner knowing less of what is built.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "guides/method.md#check-ins"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_method_guide_says_more_autonomy_leaves_the_owner_knowing_less"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D033": {
+        "revision": "9a75cd924e2a"
+      }
+    },
+    "terms": {
+      "owner": "6c232331d24a",
+      "spottor": "582a21b00904"
+    }
+  }
+}

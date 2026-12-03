@@ -1,0 +1,101 @@
+{
+  "title": "How check-ins are kept",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Where a **check-in** is kept: an item of its own, which records what the owner understood of some items at one time, and the revision of each. It replaces the line in the activity log that AUTO-D020 kept.",
+    "overview": "nikessel ruled the premise of AUTO-D020 wrong: more autonomy does not call for more check-ins. More autonomy means the owner understands less of what is built; an owner who handed an area to the agent cannot answer for it in detail unless they study it first, and learning after the fact is much worse than designing it. The owner raises autonomy only where that is responsible and knows the critical areas in detail; those areas need the check-ins.\n\nSo a check-in follows what the owner must know, not how much the agent did, and its record is an item: `new check-in` writes what was asked, the answer as the owner gave it, how it went, and the items covered, each at its revision then (an area code covers every live item of the area). The covered items are not citations: one that changes never makes the check-in due, and makes it stale for that item, which `show` and the views mark. The `checkin` command and its line in the activity log go.",
+    "detail": "A check-in is spec-wide (`CHK-NNN`, `check-ins/NNN.json`) and active from the start: it records a conversation that took place. Its texts are prose, and it asks for no context of its own. The release review of batch 4 (W8) is a check-in too, with the verdicts of a release in place of the understanding.\n\n```json\n{\"title\": \"STORE after the lock rework\", \"status\": {\"active\": {\"since\": \"2026-12-10\"}},\n \"understanding\": {\"asked\": \"Why is a second writer refused?\",\n                   \"answered\": \"A wait could hang a hook.\", \"outcome\": \"Understood.\"},\n \"covers\": {\"STORE-D006\": \"8a1c0e2f9b3d\"}}\n```",
+    "record": "nikessel, in chat on 2026-12-03 (batch 4, AUTO-D020): \"the premise is wrong\"; more autonomy means the author understands less of what is built; check-ins are not enforced, they are a setting; \"a check-in may be an item: a record of what the author understood at the time, which stays true after they forget.\" Asked where a check-in is kept (context 4a), with A, an item, suggested: \"A, an item, for accountability: it shows whether the author understood something at the time.\"",
+    "refs": [
+      {
+        "item": "AUTO-D020",
+        "revision": "7d870cd5a1da"
+      },
+      {
+        "item": "NEED-005",
+        "revision": "8494cae578d4"
+      },
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-D034",
+        "revision": "5ecbdbdec4ec"
+      }
+    ],
+    "as_of": {
+      "revision": "9a75cd924e2a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where is a check-in kept?",
+  "options": {
+    "item": {
+      "summary": "An item kind, `check-in`: what was asked, the answer of the owner from memory, how it went, and the items it covers at their revisions. A covered item that changes makes it stale.",
+      "gain": "A record that shows whether the owner understood something at the time, and of which revision: it stays true after they forget.",
+      "cost": "A new kind with its format, lifecycle and checks; the first kind about the people rather than the product."
+    },
+    "log": {
+      "summary": "A line in the activity log, as built (`spottor checkin`), with the items covered and the outcome added.",
+      "gain": "Little to build: the command and the log exist.",
+      "cost": "A line is not citable, never reviewed and never stale, so it says nothing of what the owner knew once the items change."
+    }
+  },
+  "ruling": "A check-in is an item that records what was asked, the answer of the owner from memory, how it went, and the items it covers.",
+  "chosen": {
+    "key": "item",
+    "because": "It is the record that nikessel asked for: it shows whether the owner understood an item at the time."
+  },
+  "rejected": {
+    "log": "nikessel asked for a record of what the owner understood at the time, which a line of the log cannot show once the item changes."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "owner": "6c232331d24a"
+    }
+  }
+}

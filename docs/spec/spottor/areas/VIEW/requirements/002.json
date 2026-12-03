@@ -10,7 +10,7 @@
     "overview": "`views/index.md` opens with what needs attention (decisions taken for the owner, least sure first, and what comes back when), then a table counting each kind by state (proposed, active, later, retired), the areas with their purpose and counts, and links to the other views. The counts are what the statement names; the rest the requirement leaves to the page.",
     "as_of": {
       "revision": "08528f674645",
-      "code": "685465068075"
+      "code": "67e3cbcf9408"
     }
   },
   "review": {
@@ -135,6 +135,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

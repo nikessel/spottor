@@ -10,7 +10,7 @@
     "overview": "A move rewrites every JSON string or key that is exactly the old id, in items, areas and the spec file: citations, parents, the answer to a question, review points, context references. Each item it changes records a `linked` write. An id inside a sentence (a context level, a rationale, a note) is left as written, so the statement's \"each mention\" holds for links only; whether prose should follow is an open question.",
     "as_of": {
       "revision": "8a3853b039c4",
-      "code": "8e005260e71b"
+      "code": "a9c5fc5f8513"
     }
   },
   "review": {
@@ -147,6 +147,42 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -5,7 +5,7 @@
         "plural": "activity logs"
       }
     },
-    "definition": "The file in a spec that holds each period in which the owner was active, and each check-in.",
+    "definition": "The file in a spec that holds each period in which the owner was active.",
     "status": "approved"
   },
   "amend": {
@@ -119,7 +119,7 @@
         "plural": "check-ins"
       }
     },
-    "definition": "A session in which the owner says from memory what was built and why, and the agent gives the facts but not the answers.",
+    "definition": "A session in which the owner says from memory what was built and why, and the item that records it with the revision of each item it covers.",
     "status": "approved"
   },
   "citation": {

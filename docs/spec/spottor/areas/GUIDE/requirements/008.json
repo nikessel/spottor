@@ -10,7 +10,7 @@
     "overview": "The guides are the files in `guides/`, built in with `include_str!`. A requirement anchors a whole file when it carries all of it, and a heading when a file's sections belong to different requirements, as in the method guide; the method guide's opening text is anchored by its lines. A section is a `##` heading and what follows it; the text before the first `##` is one more. The test reads spottor's own spec and fails on a section no active requirement anchors; it does not check that the requirement is the right one.",
     "as_of": {
       "revision": "8a0ca018a4b9",
-      "code": "db3fe240f143"
+      "code": "e1305d5a67ed"
     }
   },
   "review": {
@@ -125,6 +125,42 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

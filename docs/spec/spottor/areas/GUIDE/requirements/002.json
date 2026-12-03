@@ -33,7 +33,7 @@
     ],
     "as_of": {
       "revision": "3e7a9ad79fed",
-      "code": "f7cf7504d70d"
+      "code": "c756f944a7c7"
     }
   },
   "review": {
@@ -482,6 +482,54 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide for each kind of item.",
@@ -515,7 +563,8 @@
       "guides/area.md",
       "guides/finding.md",
       "guides/requirement.md#what-it-is",
-      "guides/requirement.md#rules-for-writing-one"
+      "guides/requirement.md#rules-for-writing-one",
+      "guides/check-in.md"
     ],
     "enforcer": [
       {

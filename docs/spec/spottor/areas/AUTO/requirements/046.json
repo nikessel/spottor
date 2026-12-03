@@ -1,0 +1,156 @@
+{
+  "title": "A check-in records the revisions it covers",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A check-in is an item (AUTO-D033): it records what the owner was asked, their answer from memory and how it went, with each item it covers at its revision then.",
+    "overview": "`new check-in --title T --asked TEXT --answered TEXT --outcome TEXT --covers ID|AREA...` writes `check-ins/NNN.json`, active at once. `--covers` takes item ids, or an area code for every live item of the area; a retired item, a missing one and a check-in are refused. Each covered item is held with its revision now. The texts are prose, and no context is asked of a check-in: it holds its own account.",
+    "refs": [
+      {
+        "item": "AUTO-D033",
+        "revision": "9a75cd924e2a"
+      },
+      {
+        "item": "AUTO-R047",
+        "revision": "05d0f9ac7051"
+      }
+    ],
+    "as_of": {
+      "revision": "9ed0dda35d35",
+      "code": "da09160d0568"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL record a check-in as an item with the revision of each item that it covers.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::CheckIn",
+      "src/model/kinds.rs::Understanding",
+      "src/cli/commands/new.rs::covered",
+      "src/cli/commands/new.rs::CheckInArgs",
+      "src/model/id.rs::CheckInId",
+      "src/model/context_checks.rs::missing_parts"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/checkin.rs::a_check_in_records_the_revisions_it_covers"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D033": {
+        "revision": "9a75cd924e2a"
+      }
+    },
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "revision": "67ef9658aeda",
+      "spottor": "582a21b00904"
+    }
+  }
+}

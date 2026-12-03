@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The agent changes its own limits through the commands the owner uses, so spottor stops a write that loosens one until the agent passes `--loosen` (AUTO-D028).",
-    "overview": "Limits: a ceiling raised or unset at any layer (spec, kind, area, kind in an area, context), even where a stricter layer holds for the moment; a working mode raised where it is in force, so a new area's working mode counts against the spec's; the risk of an area or a requirement lowered; a policy eased or dropped (AUTO-D032). The refusal names each limit, from what to what, and asks the agent to check with the owner first. The flag does not lift the ceiling: the write still names the mode of the owner's answer.",
+    "overview": "Limits: a ceiling raised or unset at any layer (spec, kind, area, kind in an area, context), even where a stricter layer holds; a working mode raised where it is in force, so a new area's working mode counts against the spec's; the risk of an area or a requirement lowered; a policy eased or dropped (AUTO-D032); check-ins eased or turned off (AUTO-D034). The refusal names each limit, from what to what, and asks the agent to check with the owner first. The flag does not lift the ceiling: the write still names the mode of the owner's answer.",
     "detail": "The lint levels in `spottor.toml` and the criticality hold no limit on writes, so a change of them loosens nothing. A policy eases where a ceiling or working mode rises or goes, a lint level falls or goes, the confidence of grounds falls, a flag turns off or the review interval grows or goes.",
     "refs": [
       {
@@ -25,11 +25,15 @@
       {
         "item": "AUTO-D032",
         "revision": "4f665e04f657"
+      },
+      {
+        "item": "AUTO-D034",
+        "revision": "5ecbdbdec4ec"
       }
     ],
     "as_of": {
       "revision": "64998a640298",
-      "code": "b9a74c84028b"
+      "code": "20886526f1c0"
     }
   },
   "writes": [
@@ -284,6 +288,90 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write loosens a limit on the agent without the flag to loosen, THEN spottor SHALL refuse the write.",
@@ -308,7 +396,8 @@
       "src/auto/loosen.rs::Loosening",
       "src/write/mod.rs::<Transaction<'a,Opened>>::apply",
       "src/write/mod.rs::TxError::Loosens",
-      "src/auto/loosen.rs::policies"
+      "src/auto/loosen.rs::policies",
+      "src/auto/loosen.rs::checkins"
     ],
     "enforcer": [
       {
@@ -330,6 +419,10 @@
       {
         "class": "test",
         "selector": "tests/policy.rs::loosening_a_policy_is_refused_without_loosen"
+      },
+      {
+        "class": "test",
+        "selector": "tests/checkin.rs::easing_the_check_ins_is_refused_without_loosen"
       }
     ]
   },

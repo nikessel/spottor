@@ -226,6 +226,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN the owner toggles activity on, spottor SHALL start a period in the activity log.",
@@ -272,7 +284,7 @@
       }
     },
     "terms": {
-      "activity log": "24e6c6f313b7",
+      "activity log": "b258d65951e1",
       "owner": "6c232331d24a",
       "period": "4ab9162bb1fe",
       "spottor": "582a21b00904"
