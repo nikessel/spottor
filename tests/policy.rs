@@ -317,6 +317,45 @@ fn loosening_a_policy_is_refused_without_loosen() {
 }
 
 #[test]
+fn tightening_a_policy_is_taken_at_any_mode() {
+    let d = repo();
+    let p = d.path();
+    ok(p, &["amend", "spec", "--ceiling", "recommend"]);
+    // These writes name no mode, so they record `autonomous`, above the ceiling: tightening is taken.
+    ok(
+        p,
+        &[
+            "amend",
+            "spec",
+            "--policy",
+            "high",
+            "--ceiling",
+            "options",
+            "--review-every",
+            "8w",
+        ],
+    );
+    ok(
+        p,
+        &["amend", "spec", "--policy", "high", "--review-every", "4w"],
+    );
+    // A loosening is held to the ceiling, with the flag too.
+    let why = refused(
+        p,
+        &[
+            "amend",
+            "spec",
+            "--policy",
+            "high",
+            "--review-every",
+            "12w",
+            "--loosen",
+        ],
+    );
+    assert!(why.contains("above its ceiling recommend"), "{why}");
+}
+
+#[test]
 fn the_method_guide_prints_the_policies() {
     let d = repo();
     let p = d.path();
