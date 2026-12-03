@@ -135,6 +135,9 @@ very_high = "52w"
 # How the agent says that something is wrong: "direct" (what and why) or "guided" (that something
 # is, with the facts, for the owner to find).
 disagree = "direct"
+# The areas that set their own way, by code, over the one above (a table `[guide.areas]`, or
+# inline as here). Unset: none.
+# areas = { STORE = "guided" }
 
 [context]
 # The words each level of a context adds, for decisions and questions; a level also takes `min`

@@ -8,7 +8,9 @@
 //! .retired/<kind>.json
 //! ```
 
-use std::path::PathBuf;
+use std::collections::BTreeSet;
+use std::io;
+use std::path::{Path, PathBuf};
 
 use crate::model::ItemKind;
 use crate::model::id::{AreaCode, ItemId, Number, ReportId};
@@ -67,6 +69,26 @@ pub fn parse_number_file(name: &str) -> Option<Number> {
 /// The directory of an area.
 pub fn area_path(code: &AreaCode) -> PathBuf {
     PathBuf::from(AREAS_DIR).join(code.as_str())
+}
+
+/// The areas a spec in `dir` holds: each directory of `areas/` named by a code and holding
+/// `area.json`.
+pub fn held_areas(dir: &Path) -> io::Result<BTreeSet<AreaCode>> {
+    let areas = dir.join(AREAS_DIR);
+    if !areas.is_dir() {
+        return Ok(BTreeSet::new());
+    }
+    let mut held = BTreeSet::new();
+    for entry in std::fs::read_dir(&areas)? {
+        let entry = entry?;
+        let code = AreaCode::parse(&entry.file_name().to_string_lossy());
+        if let Ok(code) = code
+            && entry.path().join(AREA_JSON).is_file()
+        {
+            held.insert(code);
+        }
+    }
+    Ok(held)
 }
 
 /// The file of a live item.

@@ -135,6 +135,77 @@ fn the_method_guide_prints_the_way_to_disagree_the_configuration_sets() {
     assert_eq!(o.status.code(), Some(2));
 }
 
+/// A repository with a spec that holds the areas named; the guide reads only which areas exist.
+fn spec_with_areas(areas: &[&str], config: &str) -> tempfile::TempDir {
+    let d = tempfile::tempdir().unwrap();
+    fs::create_dir(d.path().join(".git")).unwrap();
+    fs::create_dir(d.path().join("spec")).unwrap();
+    fs::write(d.path().join("spec/spec.json"), "{}").unwrap();
+    for code in areas {
+        let dir = d.path().join("spec/areas").join(code);
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("area.json"), "{}").unwrap();
+    }
+    fs::write(d.path().join("spottor.toml"), config).unwrap();
+    d
+}
+
+#[test]
+fn an_area_may_set_its_own_way_to_disagree() {
+    let d = spec_with_areas(
+        &["OPS", "STORE"],
+        "[guide]\ndisagree = \"guided\"\n[guide.areas]\nSTORE = \"direct\"\nOPS = \"guided\"\n",
+    );
+    let out = stdout(&spottor(d.path(), &["guide"]));
+    assert!(
+        out.contains("The way to disagree here is **guided**"),
+        "{out}"
+    );
+    assert!(
+        out.contains("sets `[guide] disagree = \"guided\"`"),
+        "{out}"
+    );
+    assert!(out.contains("### Areas with their own way"), "{out}");
+    assert!(out.contains("- OPS: guided\n- STORE: direct\n"), "{out}");
+    // The text of each other way follows, once, under the areas that take it.
+    assert!(out.contains("#### direct: STORE"), "{out}");
+    assert!(
+        out.contains("The way to disagree here is **direct**"),
+        "{out}"
+    );
+    assert!(!out.contains("#### guided"), "{out}");
+    assert!(!out.contains("no such area"), "{out}");
+    // Without areas of its own the section is left out.
+    fs::write(
+        d.path().join("spottor.toml"),
+        "[guide]\ndisagree = \"guided\"\n",
+    )
+    .unwrap();
+    let plain = stdout(&spottor(d.path(), &["guide"]));
+    assert!(!plain.contains("Areas with their own way"), "{plain}");
+    // A key that is not an area code is an error of the configuration.
+    fs::write(
+        d.path().join("spottor.toml"),
+        "[guide.areas]\nstore = \"direct\"\n",
+    )
+    .unwrap();
+    assert_eq!(spottor(d.path(), &["guide"]).status.code(), Some(2));
+}
+
+#[test]
+fn an_area_the_spec_lacks_is_flagged_in_the_guide() {
+    let d = spec_with_areas(
+        &["STORE"],
+        "[guide.areas]\nSTORE = \"guided\"\nGONE = \"guided\"\n",
+    );
+    let out = stdout(&spottor(d.path(), &["guide"]));
+    assert!(
+        out.contains("- GONE: guided (no such area in this spec)\n- STORE: guided\n"),
+        "{out}"
+    );
+    assert!(out.contains("#### guided: GONE, STORE"), "{out}");
+}
+
 /// Every command is classified, and each that writes ends its help with its rules.
 #[test]
 fn the_help_of_each_command_that_writes_ends_with_its_rules() {

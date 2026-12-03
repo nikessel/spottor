@@ -306,10 +306,9 @@ fn the_example_configuration_sets_every_option_to_its_default() {
         ActivitySection::of(&example).unwrap(),
         ActivitySection::of(&none).unwrap()
     );
-    assert_eq!(
-        disagree_of(&example).unwrap().0,
-        disagree_of(&none).unwrap().0
-    );
+    let (example_ways, no_ways) = (disagree_of(&example).unwrap(), disagree_of(&none).unwrap());
+    assert_eq!(example_ways.spec, no_ways.spec);
+    assert_eq!(example_ways.areas, no_ways.areas);
 
     // And it names every option the code reads.
     let named = every_option_named(&text);

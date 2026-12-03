@@ -2,16 +2,19 @@
 //!
 //! The guides are markdown files in `guides/`, built into the binary, so `guide` needs no
 //! repository. The method guide holds the way to disagree that the configuration sets
-//! (`[guide] disagree`); the help of each command that writes ends with the rules for what it
-//! writes, taken from the same files.
+//! (`[guide] disagree`, and `[guide.areas]` for an area that sets its own); the help of each
+//! command that writes ends with the rules for what it writes, taken from the same files.
 
 mod help;
 
 pub use help::{Help, help_of, with_rules};
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use serde::Deserialize;
 
 use crate::model::ItemKind;
+use crate::model::id::AreaCode;
 use crate::store::{Config, ConfigError};
 
 /// A guide `spottor guide` prints.
@@ -137,31 +140,86 @@ pub enum Source {
 pub struct GuideSection {
     /// The way to disagree.
     pub disagree: Option<Disagree>,
+    /// The areas that set their own way, by code.
+    #[serde(default)]
+    pub areas: BTreeMap<AreaCode, Disagree>,
 }
 
-/// The way to disagree the configuration sets, and whether it set one.
-pub fn disagree_of(config: &Config) -> Result<(Disagree, Source), ConfigError> {
-    let section: Option<GuideSection> = config.section("guide")?;
-    Ok(match section.and_then(|s| s.disagree) {
+/// The ways to disagree the configuration sets: one for the spec, and those of the areas that
+/// set their own.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Ways {
+    /// The way for the spec.
+    pub spec: Disagree,
+    /// Whether a key set it.
+    pub source: Source,
+    /// The areas that set their own way.
+    pub areas: BTreeMap<AreaCode, Disagree>,
+}
+
+/// The ways to disagree the configuration sets.
+pub fn disagree_of(config: &Config) -> Result<Ways, ConfigError> {
+    let section: GuideSection = config.section("guide")?.unwrap_or_default();
+    let (spec, source) = match section.disagree {
         Some(d) => (d, Source::Configured),
         None => (Disagree::default(), Source::Default),
+    };
+    Ok(Ways {
+        spec,
+        source,
+        areas: section.areas,
     })
 }
 
-/// The method guide with the way to disagree filled in.
-pub fn method(disagree: Disagree, source: Source) -> String {
-    let origin = match source {
+/// The method guide with the ways to disagree filled in. `held` names the areas of the specs
+/// the guide is printed for, where it knows them; an area it lacks is flagged.
+pub fn method(ways: &Ways, held: Option<&BTreeSet<AreaCode>>) -> String {
+    let origin = match ways.source {
         Source::Configured => format!(
             "This repository sets `[guide] disagree = \"{}\"` in `spottor.toml`.",
-            disagree.as_str()
+            ways.spec.as_str()
         ),
         Source::Default => format!(
             "No configuration sets the way to disagree, so it is `{}`, the default. Set `[guide] disagree = \"direct\"` or `\"guided\"` in `spottor.toml` to choose.",
-            disagree.as_str()
+            ways.spec.as_str()
         ),
     };
-    let filled = format!("{}\n{origin}", disagree.text().trim_end());
+    let mut filled = format!("{}\n{origin}", ways.spec.text().trim_end());
+    if !ways.areas.is_empty() {
+        filled.push_str(&areas_of(ways, held));
+    }
     Topic::Method.text().replace(DISAGREE_MARK, &filled)
+}
+
+/// The part of the method guide on the areas that set their own way to disagree.
+fn areas_of(ways: &Ways, held: Option<&BTreeSet<AreaCode>>) -> String {
+    let mut out = String::from(
+        "\n\n### Areas with their own way\n\nThese areas override it in `[guide.areas]`. On an item of one of them, disagree in the area's way:\n\n",
+    );
+    for (code, way) in &ways.areas {
+        let lacking = match held {
+            Some(h) if !h.contains(code) => " (no such area in this spec)",
+            _ => "",
+        };
+        out.push_str(&format!("- {code}: {}{lacking}\n", way.as_str()));
+    }
+    for way in [Disagree::Direct, Disagree::Guided] {
+        let codes: Vec<&str> = ways
+            .areas
+            .iter()
+            .filter(|(_, w)| **w == way)
+            .map(|(c, _)| c.as_str())
+            .collect();
+        if way != ways.spec && !codes.is_empty() {
+            out.push_str(&format!(
+                "\n#### {}: {}\n\n{}\n",
+                way.as_str(),
+                codes.join(", "),
+                way.text().trim_end()
+            ));
+        }
+    }
+    out.trim_end().to_owned()
 }
 
 /// The body of the section under `## heading` in a guide, without the heading, trimmed.

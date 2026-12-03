@@ -368,7 +368,7 @@ overrides key by key for the specs below it. Sections: `[spec]` (`vocabulary`, `
 `anchor`, `parse`, `auto`, `strict`, `pedantic`), `[output]` (`limit`, default 200
 lines), `[govern]` and `[parsers]` (below), `[activity]`, `[compare]` for the areas that read them,
 `[guide]` (`disagree = "direct" | "guided"`, default `direct`: the way to disagree the method guide
-prints), `[context]` (below) and `[review]`. `spottor.example.toml` at the root of spottor's
+prints; `[guide.areas]`, `CODE = "direct" | "guided"`: an area that sets its own), `[context]` (below) and `[review]`. `spottor.example.toml` at the root of spottor's
 repository sets every option to its default, held to the code by a test.
 
 ```toml

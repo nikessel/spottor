@@ -2,6 +2,7 @@
 
 use super::super::{CliError, Env};
 use crate::guide::{self, Topic};
+use crate::store::layout;
 
 /// Arguments of `guide`.
 #[derive(Debug, clap::Args)]
@@ -19,8 +20,18 @@ pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
             // Without a repository the start directory stands in as the root, and with no
             // configuration file there the default way to disagree applies.
             let repo = env.repo()?;
-            let (disagree, source) = guide::disagree_of(&env.config(&repo, &env.cwd)?)?;
-            guide::method(disagree, source)
+            let ways = guide::disagree_of(&env.config(&repo, &env.cwd)?)?;
+            // An area that sets its own way is checked against the spec, where there is one.
+            let specs = if ways.areas.is_empty() {
+                Vec::new()
+            } else {
+                env.specs(&repo)?
+            };
+            let held = match specs.as_slice() {
+                [spec] => Some(layout::held_areas(spec)?),
+                _ => None,
+            };
+            guide::method(&ways, held.as_ref())
         }
         other => other.text().to_owned(),
     };
