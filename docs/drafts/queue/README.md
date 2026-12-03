@@ -856,3 +856,23 @@ Put to nikessel in chat on 2026-12-03.
      0. Cost: a number that never moves.
 
    **Suggested:** A. **Why you:** you asked for one type everywhere; this is the one exception.
+
+**Answers (nikessel, 2026-12-03, in chat):**
+
+1. **B, every release,** and when and how a review is done is configurable. Major releases only
+   is wrong: 1.3.0 adds a field and ships it, then a later change breaks that field, and that
+   change needs a review, whatever kind of release carries it. A review can be done in a very
+   automated way, and whether and how to review can follow the level of risk: automated reviews
+   at some levels, a review by the owner every time for high risk. That is up to each spec.
+2. **B.** A planned release records the changes aimed at it.
+3. **Neither as proposed.** An existing code base notes down the version its software is at now;
+   nothing is locked wholesale. The spec then grows, perhaps high-risk areas first. spottor only
+   checks the code that requirements are written and anchored for, so a review only covers what
+   the spec holds, which keeps it short. A large code base can be split into several specs, taken
+   one at a time; how much of the review is automated follows the automation and risk levels.
+   The aim: with a good spec, linked correctly, spottor tells the owner exactly what a major
+   release gets them into. **Later, not now:** a `coverage` subcommand that shows how much of the
+   code base the spec covers.
+4. **B.** The format version is a `semver::Version` too, with a patch number of 0.
+
+All of batch 4 is now answered. Next: build it in code/spottor.
