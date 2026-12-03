@@ -647,6 +647,15 @@
     "definition": "One step of the ladder of modes, from facts only to autonomous, that says how much the agent decided.",
     "status": "approved"
   },
+  "scope": {
+    "kind": {
+      "noun": {
+        "plural": "scopes"
+      }
+    },
+    "definition": "A part of a spec that the setup may set a ceiling and a working mode for: the spec, a kind of item, an area, or a kind in an area.",
+    "status": "approved"
+  },
   "selector": {
     "kind": {
       "noun": {

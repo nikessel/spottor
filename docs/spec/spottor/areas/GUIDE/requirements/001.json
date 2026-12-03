@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "An agent reads the guides before any spec or repository exists, such as before `init`, so they print anywhere (F2).",
-    "overview": "It covers every topic of `spottor guide`. The method guide still reads a `spottor.toml` for the way to disagree (GUIDE-R005): with no repository, the directory where it runs stands in for the root, so a configuration there is read, and an invalid `[guide]` section makes `spottor guide` exit 2. The other guides read nothing at run time.",
+    "overview": "It covers every topic of `spottor guide`. The method guide still reads a `spottor.toml` for the way to disagree (GUIDE-R005): with no repository, the directory where it runs stands in for the root, so a configuration there is read, and an invalid `[guide]` section makes `spottor guide` exit 2. It also prints the setup of each spec in reach, and says so where there is none (AUTO-R034). The other guides read nothing at run time.",
     "record": "F2 (2026-11-23): toulmin 0.6.0's `guide method` failed outside a repository, though its text is static.",
     "refs": [
       {
@@ -17,11 +17,15 @@
       {
         "item": "GUIDE-R005",
         "revision": "4284b7f9532a"
+      },
+      {
+        "item": "AUTO-R034",
+        "revision": "1f9959d6f6b9"
       }
     ],
     "as_of": {
       "revision": "52349d3fedf2",
-      "code": "b8365b65275e"
+      "code": "66381f921763"
     }
   },
   "review": {
@@ -130,6 +134,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

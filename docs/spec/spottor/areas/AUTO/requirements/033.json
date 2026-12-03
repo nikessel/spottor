@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Asking for less autonomy needs no leave, so a write that only lowers a ceiling or a working mode, or raises a risk, goes through at any mode (AUTO-D028).",
-    "overview": "Every other write is held to the ceiling of the spec before its change, so that a write neither lifts itself over its own ceiling nor is stopped by the ceiling it lowers; a new item is held to the spec after it, which holds its area and its risk. A write that changes anything besides those limits, a title for one, is held to its ceiling as any write.",
+    "overview": "Every other write is held to the ceiling of the spec before its change, so that a write neither lifts itself over its own ceiling nor is stopped by the ceiling it lowers; a new item is held to the spec after it, which holds its area and its risk. A write that changes anything besides those limits, a title for one, is held to its ceiling as any write. A tightening that leaves a working mode above its ceiling is still refused, since it adds an error (AUTO-R036).",
     "refs": [
       {
         "item": "AUTO-D028",
@@ -20,11 +20,15 @@
       {
         "item": "AUTO-R006",
         "revision": "03e1f50345d6"
+      },
+      {
+        "item": "AUTO-R036",
+        "revision": "ad8004cd69ad"
       }
     ],
     "as_of": {
       "revision": "22963b5457cc",
-      "code": "fc162c1b0b0a"
+      "code": "b8a7beeff74f"
     }
   },
   "writes": [
@@ -67,6 +71,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

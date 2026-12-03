@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "As in cargo, `init` sets up a spec in the directory where the author runs it, and `new spec` in a named one (CLI-D024).",
-    "overview": "`init` takes the title, the product, the ceiling and the working mode, as `new spec` does. It refuses where the directory holds a spec already, or lies inside one: a spec inside another is never found, since the search for specs does not look inside a spec. It writes `spottor.toml` at the root of the repository when none is there.",
+    "overview": "`init` takes the title, the product, the ceiling and the working mode, as `new spec` does. It refuses a working mode above the ceiling (AUTO-R036), and refuses where the directory holds a spec already, or lies inside one: a spec inside another is never found, since the search for specs does not look inside a spec. It writes `spottor.toml` at the root of the repository when none is there.",
     "refs": [
       {
         "item": "CLI-D024",
@@ -20,11 +20,15 @@
       {
         "item": "CLI-R022",
         "revision": "2bbdf48cc4db"
+      },
+      {
+        "item": "AUTO-R036",
+        "revision": "ad8004cd69ad"
       }
     ],
     "as_of": {
       "revision": "6382226bfae0",
-      "code": "f1d9876f6c3f"
+      "code": "d69bc6b4c52c"
     }
   },
   "writes": [
@@ -79,6 +83,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Lowering a ceiling does not undo what was written above it, so those items are reported for the owner to look at again (F8).",
-    "overview": "`check` reports A001 `above-ceiling`, a warning, for an item whose last content write (created or amended) is above the ceiling in force and has no review after it. A review after it, of any mode, or an amendment within the ceiling clears it.\n\nIt leaves out code records: a code mode above a lowered ceiling is refused only at the next anchoring write (AUTO-R022). Only a hand edit of the setup lowers a ceiling.",
+    "overview": "`check` reports A001 `above-ceiling`, a warning, for an item whose last content write (created or amended) is above the ceiling in force and has no review after it. A review after it, of any mode, or an amendment within the ceiling clears it.\n\nIt leaves out code records: a code mode above a lowered ceiling is refused only at the next anchoring write (AUTO-R022). `amend spec` and `amend area` lower a ceiling (CLI-R024), as a hand edit of the setup does.",
     "refs": [
       {
         "item": "AUTO-D024",
@@ -16,11 +16,15 @@
       {
         "item": "AUTO-R022",
         "revision": "0c8faacfd0b2"
+      },
+      {
+        "item": "CLI-R024",
+        "revision": "9f6e3107aa00"
       }
     ],
     "as_of": {
       "revision": "fe5d8c2c1761",
-      "code": "ec3088c3bb4b"
+      "code": "373d3a107e26"
     }
   },
   "review": {
@@ -265,6 +269,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
