@@ -64,9 +64,7 @@ fn errors_with(
         if let Outcome::Loaded(l) = load(dir, shown)? {
             let diags = check_with(&l.spec, shown, Some(vocabulary));
             out.extend(
-                config
-                    .lints
-                    .apply(diags)
+                crate::auto::policy::leveled(&config.lints, Some(&l.spec), diags)
                     .into_iter()
                     .filter(|d| d.level == Level::Deny)
                     .map(|d| (dir.clone(), d)),

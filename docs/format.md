@@ -256,7 +256,10 @@ left (the id was provisional and is the main branch's item's).
   "autonomy": {"ceiling": "autonomous", "work": "autonomous",
                "kinds": {"decision": {"ceiling": "recommend", "work": "recommend:agent_first"}},
                "context": {"ceiling": "autonomous"}},
-  "risk_binding": {"high": "recommend", "critical": "options"},
+  "policies": {"high": {"ceiling": "recommend", "work": "options:owner_first",
+                         "lints": {"requirement-not-built": "deny"},
+                         "evidence": {"grounds": "medium", "owner_decides": true, "full_context": true},
+                         "checkins": true, "review_every": "8w"}},
   "criticality": {"level": "low", "cost": "A bug costs rework, not data."},
   "writes": [ … ]
 }
@@ -280,8 +283,26 @@ lower ceiling the agent works at the ceiling's rung, in the order the working mo
 first for `autonomous`). A write above its working mode is taken, with a note. A write that sets
 a working mode above the ceiling in force where it sets it is refused; lowering a ceiling never
 is. A write that names no mode records `autonomous`. `autonomy.context` (and the same in an area) holds only the ceiling of a write of
-context, apart from the kinds and the risk binding: the strictest of the area's and the spec's,
+context, apart from the kinds and the risk policies: the strictest of the area's and the spec's,
 else `autonomous`.
+
+`policies` maps a level of risk to what the spec asks of the items at that level; a level with
+no entry changes nothing, and every field of an entry is optional. A policy reaches each item in
+an area of its level, a requirement of its level, and an area of its level; nothing spec-wide.
+Where two reach an item (its area's and a requirement's own), each field takes the strictest.
+`ceiling` lowers the ceiling there; `work` lowers the working mode where it is stricter than the
+setup's, and the ceiling caps it as any. `lints` raises diagnostics, by code, name or group as in
+`[lints]`, to `warn` or `deny`, never to `allow`: the level reported is the higher of the
+configuration's and the policy's (an item's own `allow` still drops it). `evidence.grounds`
+makes a decision resting on an assumption or report graded below it `A006
+grounds-below-policy`; `evidence.owner_decides` makes a decision taken on the owner's behalf
+`A007 decided-for-owner`; `evidence.full_context` asks a decision for every level of its context
+and makes `M015 missing-context` an error for it. `review_every` (a wait, `8w`) brings an item
+back for review (`R001`) once that long has passed since it was last created, amended or
+reviewed. `checkins` says that check-ins cover the level. `amend spec --policy LEVEL` changes
+a policy; easing any field, or dropping a policy, is a loosening. A write that sets a policy or
+raises a risk adds no error by that alone: the transaction counts the errors before under the
+policies and risks after.
 
 ## `areas/CODE/area.json`
 
@@ -434,7 +455,8 @@ checkin_after = 20      # remind after this many writes above recommend since th
 ```
 
 The ceiling of a write is the strictest of the spec's ceiling, its kind's, the area's, the area
-kind's, and `risk_binding` of the area's risk and of the item's own risk (requirements). An item
+kind's, and the `ceiling` of the policies of the area's risk and of the item's own risk
+(requirements). An item
 whose last content write (created or amended) is above the ceiling in force now, with no review
 after it, is `A001 above-ceiling` (a warning: a ceiling lowered later brings it back for review).
 An unknown mode is above no ceiling. An item whose last content write is at an unknown mode, with

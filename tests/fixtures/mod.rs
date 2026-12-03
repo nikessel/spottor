@@ -89,7 +89,7 @@ pub fn spec_file() -> SpecFile {
             kinds: BTreeMap::new(),
             context: Default::default(),
         },
-        risk_binding: BTreeMap::new(),
+        policies: BTreeMap::new(),
         criticality: None,
         writes: Vec::new(),
     }

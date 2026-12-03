@@ -16,7 +16,7 @@ use spottor::model::context::{ContextRef, as_of_now};
 use spottor::model::dictionary::{Term, TermKind, TermStatus};
 use spottor::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, NeedId, RequirementId, SpecId};
-use spottor::model::kinds::{Assumption, Enforcer, LockIn, NonGoal, Selector, Verdict};
+use spottor::model::kinds::{Assumption, Enforcer, LockIn, NonGoal, OnBehalf, Selector, Verdict};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::point::{Act, Deferral, Event, EventName, Point};
@@ -319,6 +319,38 @@ fn arrange(wanted: Code) -> Lab {
                     },
                 }]
             });
+        }
+        Code::GroundsBelowPolicy => {
+            let asm = AreaId::new(code("ZZ"), n(1));
+            lab.fx.spec.assumptions.insert(
+                asm.clone(),
+                Assumption {
+                    core: core("assumption".into()),
+                    statement: "Users run it daily.".into(),
+                    grade: "low@2027-01-01".parse().unwrap(),
+                    signpost: "A user says otherwise.".into(),
+                    verdict: Verdict::Open,
+                },
+            );
+            let pin = lab.fx.pin(&ItemId::Assumption(asm.clone()));
+            let d = lab.fx.decision("ZZ", 1);
+            lab.fx.spec.decisions.get_mut(&d).unwrap().grounds.assumptions.insert(asm, pin);
+            lab.fx.spec.file.policies =
+                serde_json::from_value(serde_json::json!({"low": {"evidence": {"grounds": "medium"}}}))
+                    .unwrap();
+            lab.fx.save();
+        }
+        Code::DecidedForOwner => {
+            let d = lab.fx.decision("ZZ", 1);
+            lab.fx.spec.decisions.get_mut(&d).unwrap().on_behalf = Some(OnBehalf {
+                of: "nikessel".into(),
+                grade: "high@2027-01-25".parse().unwrap(),
+                why: "It follows the drafts.".into(),
+            });
+            lab.fx.spec.file.policies =
+                serde_json::from_value(serde_json::json!({"low": {"evidence": {"owner_decides": true}}}))
+                    .unwrap();
+            lab.fx.save();
         }
         Code::OverlappingPeriods => {
             let mut log = ActivityLog::default();

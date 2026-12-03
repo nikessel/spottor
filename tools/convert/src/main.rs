@@ -587,7 +587,7 @@ impl Converter {
             reasons,
             events: BTreeMap::new(),
             autonomy: self.ctx.extra.autonomy.clone(),
-            risk_binding: BTreeMap::new(),
+            policies: BTreeMap::new(),
             criticality: Some(self.ctx.extra.criticality.clone()),
             writes: vec![created, setup],
         })
@@ -1650,7 +1650,7 @@ fn run() -> Result<(), Error> {
                 kinds: BTreeMap::new(),
                 context: Default::default(),
             },
-            risk_binding: BTreeMap::new(),
+            policies: BTreeMap::new(),
             criticality: None,
             writes: Vec::new(),
         }),

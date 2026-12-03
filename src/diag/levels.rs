@@ -68,6 +68,13 @@ impl Levels {
         }
     }
 
+    /// The level of a code where something else may raise it (a risk policy): the higher of the
+    /// configured level and the raise. Nothing lowers a level this way.
+    pub fn level_with(&self, code: Code, raise: Option<Level>) -> Level {
+        let level = self.level(code);
+        raise.map_or(level, |r| level.max(r))
+    }
+
     /// Warnings for entries that tried to lower a code that cannot be lowered.
     pub fn floor_warnings(&self) -> Vec<Diagnostic> {
         let lowered_code = self
@@ -93,10 +100,20 @@ impl Levels {
 
     /// Give each diagnostic its level, dropping those at allow.
     pub fn apply(&self, diagnostics: Vec<Diagnostic>) -> Vec<Leveled> {
+        self.apply_with(diagnostics, |_| None)
+    }
+
+    /// Give each diagnostic its level, raised where `raise` says (a risk policy of its subject),
+    /// dropping those at allow.
+    pub fn apply_with(
+        &self,
+        diagnostics: Vec<Diagnostic>,
+        raise: impl Fn(&Diagnostic) -> Option<Level>,
+    ) -> Vec<Leveled> {
         diagnostics
             .into_iter()
             .map(|d| Leveled {
-                level: self.level(d.code),
+                level: self.level_with(d.code, raise(&d)),
                 diagnostic: d,
             })
             .filter(|l| l.level != Level::Allow)

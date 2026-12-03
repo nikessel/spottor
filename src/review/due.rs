@@ -2,7 +2,8 @@
 //!
 //! An item is due when a link it holds pins a revision its target no longer has (marked when the
 //! change was wording only), when the grade of a cited item fell below the grade pinned, when the
-//! review point of one of its own grades came, or when one of its deferrals came back. An area is
+//! review point of one of its own grades came, when the interval of review its risk policy sets
+//! passed since it was last written or reviewed, or when one of its deferrals came back. An area is
 //! due when one of its own deferrals came back. Retired items are never due.
 
 use std::fmt;
@@ -12,11 +13,14 @@ use jiff::civil::Date;
 use super::points::{Came, Clock, act_word, grade_points};
 use crate::model::Spec;
 use crate::model::grade::Assessment;
+use crate::model::history::WriteAct;
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::TermPins;
 use crate::model::link::{Citations, Pin, TermName};
 use crate::model::point::{Act, Deferral};
+use crate::model::policy::reaching;
 use crate::model::revision::Revision;
+use crate::model::setup::Wait;
 use crate::model::spec::ItemRef;
 
 /// What a link names: an item, or a dictionary term.
@@ -164,6 +168,14 @@ pub enum Cause {
     SpikeEnds(Came),
     /// The markdown of a report differs from the content its last review recorded.
     ReportEdited,
+    /// Its risk policy asks for a review at an interval, which passed since the item was last
+    /// created, amended or reviewed.
+    Interval {
+        /// The interval.
+        every: Wait,
+        /// The date of the last of those writes.
+        last: Date,
+    },
     /// A deferral came back.
     DeferralBack {
         /// The act it deferred.
@@ -193,6 +205,10 @@ impl fmt::Display for Cause {
             Cause::ReportEdited => write!(
                 f,
                 "its markdown changed since its last review; a review records the change"
+            ),
+            Cause::Interval { every, last } => write!(
+                f,
+                "its risk policy asks for a review every {every}, and it was last written or reviewed on {last}"
             ),
             Cause::DeferralBack { act, came } => {
                 write!(f, "its deferred {} came back: {came}", act_word(*act))
@@ -282,8 +298,30 @@ pub fn causes(spec: &Spec, today: Date, id: &ItemId, item: ItemRef<'_>) -> Vec<C
     {
         out.push(Cause::ReportEdited);
     }
+    out.extend(interval(spec, today, id, item));
     out.extend(deferrals_back(&clock, &item.core().deferrals));
     out
+}
+
+/// The interval of review of the item's risk policy, where it passed since the item was last
+/// created, amended or reviewed (an item with no such write has nothing to count from).
+fn interval(spec: &Spec, today: Date, id: &ItemId, item: ItemRef<'_>) -> Option<Cause> {
+    let every = reaching(spec, id).review_every?;
+    let last = item
+        .core()
+        .writes
+        .iter()
+        .rev()
+        .find(|w| {
+            matches!(
+                w.act,
+                WriteAct::Created | WriteAct::Amended | WriteAct::Reviewed
+            )
+        })?
+        .date;
+    // A date past the last one spottor can hold never comes.
+    let due = super::config::after(last, every).ok()?;
+    (due <= today).then_some(Cause::Interval { every, last })
 }
 
 /// Every due item and area of a spec on a date, items first in id order.

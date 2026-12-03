@@ -322,7 +322,8 @@ fn retired_keys_twice(bytes: &[u8]) -> Vec<(&'static str, String)> {
     out
 }
 
-/// Keys present in `raw` but not in `back` (the typed value written back), other than empty ones.
+/// Keys present in `raw` but not in `back` (the typed value written back), other than empty ones:
+/// a field left out when it holds its default (`false`, nothing) asks nothing if misspelled.
 fn unknown_fields(raw: &Value, back: &Value, at: String, out: &mut Vec<String>) {
     match (raw, back) {
         (Value::Object(r), Value::Object(b)) => {
@@ -346,7 +347,7 @@ fn unknown_fields(raw: &Value, back: &Value, at: String, out: &mut Vec<String>) 
 
 fn is_empty(v: &Value) -> bool {
     match v {
-        Value::Null => true,
+        Value::Null | Value::Bool(false) => true,
         Value::Array(a) => a.is_empty(),
         Value::Object(o) => o.is_empty(),
         _ => false,

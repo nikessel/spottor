@@ -79,8 +79,8 @@ write above it is refused (`delegated` counts as `autonomous`). A write that nam
 `autonomous`, so a write the owner answered names its mode with `--mode`.
 
 The setup changes through `amend spec` and `amend area`, each a write. A write that loosens a
-limit on the agent (raises or unsets a ceiling, raises a working mode, lowers a risk) is refused
-unless it passes `--loosen`: check with the owner first. A write that only tightens them is taken
+limit on the agent (raises or unsets a ceiling, raises a working mode, lowers a risk, eases or
+drops a risk policy) is refused unless it passes `--loosen`: check with the owner first. A write that only tightens them is taken
 at any mode, since asking for less autonomy needs no one's leave.
 
 - **After the owner answers an `options` question,** the agent says what it would have recommended
@@ -113,8 +113,17 @@ a ceiling is lower than the working mode set above it, work at the ceiling's run
 the working mode names. Lowering a ceiling needs no new working mode, but setting a working mode
 above the ceiling where it is set is refused, since no write could take it.
 
+A spec may set a policy for a level of risk; a level with no policy changes nothing. A policy
+reaches every item in an area of its level, and a requirement of its level. It may lower the
+ceiling and the working mode there, raise checks from warnings to errors, ask that a decision
+rest on grounds of some confidence, that the owner take every decision (none on their behalf),
+or that a decision hold every level of its context, ask for check-ins, and bring items back for
+review at an interval. Where two policies reach an item, the strictest of each holds. Policies
+change through `amend spec --policy LEVEL`; easing one is a loosening.
+
 Below, each spec in reach lists the values in force for the spec, and for each scope that holds
-values of its own; a scope not listed holds those of a broader one.
+values of its own; a scope not listed holds those of a broader one. Then each policy, with what
+it asks and what it reaches.
 
 <!-- the setup -->
 

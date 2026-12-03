@@ -64,7 +64,8 @@ pub fn held_back(spec: &Spec, ctx: &Ctx<'_>, d: &Diagnostic) -> bool {
     let Some(act) = d.act else {
         return false;
     };
-    let warning = ctx.config.lints.level(d.code) == Level::Warn || d.code == Code::DueForReview;
+    let level = crate::auto::policy::level_of(&ctx.config.lints, spec, d);
+    let warning = level == Level::Warn || d.code == Code::DueForReview;
     warning
         && match &d.subject {
             Subject::Item(id) => deferred(spec, id, act, ctx.today).is_some(),

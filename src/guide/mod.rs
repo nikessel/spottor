@@ -253,9 +253,36 @@ fn setups_of(setups: &[(String, Option<&Spec>)]) -> String {
                 ceiling.as_str()
             ));
         }
+        lines.extend(policies_of(spec));
         out.push(lines.join("\n"));
     }
     out.join("\n\n")
+}
+
+/// One line for each risk policy of a spec: what it asks, and the areas it reaches.
+fn policies_of(spec: &Spec) -> Vec<String> {
+    spec.file
+        .policies
+        .iter()
+        .map(|(level, p)| {
+            let word = crate::view::text::risk(*level);
+            let areas: Vec<String> = spec
+                .areas
+                .iter()
+                .filter(|(_, e)| e.area.risk == *level)
+                .map(|(c, _)| c.to_string())
+                .collect();
+            let reach = if areas.is_empty() {
+                format!("requirements of risk {word}")
+            } else {
+                format!("areas {} and requirements of risk {word}", areas.join(", "))
+            };
+            format!(
+                "- policy of risk `{word}` ({reach}): {}",
+                p.clauses().join("; ")
+            )
+        })
+        .collect()
 }
 
 /// The part of the method guide on the areas that set their own way to disagree.

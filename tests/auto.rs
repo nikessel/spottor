@@ -4,8 +4,6 @@
 
 mod fixtures;
 
-use std::collections::BTreeMap;
-
 use jiff::{SignedDuration, Timestamp};
 use serde_json::json;
 use spottor::auto::activity::{self, active_time};
@@ -21,6 +19,7 @@ use spottor::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
 use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
 use spottor::model::link::ParentId;
+use spottor::model::policy::{Policies, Policy};
 use spottor::model::setup::Layer;
 use spottor::model::{ItemKind, Spec};
 use spottor::store::Config;
@@ -53,6 +52,20 @@ fn write(mode: Mode, act: WriteAct) -> WriteRecord {
 
 fn t(s: &str) -> Timestamp {
     s.parse().unwrap()
+}
+
+/// Risk policies that set a ceiling alone.
+fn ceilings(levels: &[(Risk, Rung)]) -> Policies {
+    levels
+        .iter()
+        .map(|(r, c)| {
+            let p = Policy {
+                ceiling: Some(*c),
+                ..Policy::default()
+            };
+            (*r, p)
+        })
+        .collect()
 }
 
 fn req() -> RequirementId {
@@ -205,7 +218,7 @@ fn context_takes_no_working_mode() {
 #[test]
 fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
     let mut f = fixture();
-    f.spec.file.risk_binding = BTreeMap::from([
+    f.spec.file.policies = ceilings(&[
         (Risk::High, Rung::Recommend),
         (Risk::Critical, Rung::Options),
     ]);
@@ -232,7 +245,7 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
 
     // A looser risk on the item does not lift the stricter ceiling of its area.
     let mut f = fixture();
-    f.spec.file.risk_binding = BTreeMap::from([
+    f.spec.file.policies = ceilings(&[
         (Risk::High, Rung::Recommend),
         (Risk::Critical, Rung::Options),
     ]);
@@ -247,13 +260,13 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
 
     // The area's risk holds for every item in it, the decision included.
     let mut f = fixture();
-    f.spec.file.risk_binding = BTreeMap::from([(Risk::High, Rung::Recommend)]);
+    f.spec.file.policies = ceilings(&[(Risk::High, Rung::Recommend)]);
     f.spec.areas.get_mut(&code("CORE")).unwrap().area.risk = Risk::High;
     let d: ItemId = "CORE-D001".parse().unwrap();
     let l = limits(&f.spec, &Touch::Item(d, WriteAct::Amended));
     assert_eq!(l.resolved.ceiling, Rung::Recommend);
     assert_eq!(l.source, CeilingSource::AreaRisk(Risk::High));
-    // A risk with no binding leaves the setup's ceiling.
+    // A risk with no policy leaves the setup's ceiling.
     let g: ItemId = "GROUP-901".parse().unwrap();
     let l = limits(&f.spec, &Touch::Item(g, WriteAct::Amended));
     assert_eq!(
@@ -347,7 +360,7 @@ fn decisions_taken_for_the_owner_are_listed_least_sure_first() {
 #[test]
 fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     let mut f = fixture();
-    f.spec.file.risk_binding = BTreeMap::from([(Risk::High, Rung::Recommend)]);
+    f.spec.file.policies = ceilings(&[(Risk::High, Rung::Recommend)]);
     f.spec.requirements.get_mut(&req()).unwrap().risk = Risk::High;
     f.save();
     let w = person(None);

@@ -60,11 +60,24 @@ fn question_parts(q: &Question, out: &mut Vec<String>) {
     option_parts(&q.options, out);
 }
 
-/// The parts of the context an item lacks, in the order a writer adds them.
-pub fn missing_parts(item: ItemRef<'_>) -> Vec<String> {
+/// The parts of the context an item lacks, in the order a writer adds them. With `full` (a
+/// decision under a risk policy that asks for it), every level of the context counts.
+pub fn missing_parts(item: ItemRef<'_>, full: bool) -> Vec<String> {
     let mut out = Vec::new();
-    if item.core().context.summary.trim().is_empty() {
+    let c = &item.core().context;
+    if c.summary.trim().is_empty() {
         out.push("a summary".to_owned());
+    }
+    if full {
+        for (level, text) in [
+            ("an overview", &c.overview),
+            ("a detail", &c.detail),
+            ("a record", &c.record),
+        ] {
+            if text.trim().is_empty() {
+                out.push(level.to_owned());
+            }
+        }
     }
     match item {
         ItemRef::Decision(d) => {
@@ -97,14 +110,17 @@ pub fn missing_parts(item: ItemRef<'_>) -> Vec<String> {
     out
 }
 
-/// Each live item holds the context its kind needs.
+/// Each live item holds the context its kind needs; a decision under a risk policy that asks
+/// for full context, every level of it.
 fn missing_context(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     let mut out = Vec::new();
     for (id, item) in spec.items() {
         if item.core().status.is_retired() {
             continue;
         }
-        let parts = missing_parts(item);
+        let full = matches!(id, ItemId::Decision(_))
+            && super::policy::reaching(spec, &id).evidence.full_context;
+        let parts = missing_parts(item, full);
         if parts.is_empty() {
             continue;
         }
@@ -112,6 +128,10 @@ fn missing_context(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         let help = if only_summary {
             format!(
                 "write it with `spottor context {id} --summary TEXT`, or `--file PATH` for every level"
+            )
+        } else if full {
+            format!(
+                "its risk policy asks for every level: write them with `spottor context {id} --file PATH`, and the question and options with `spottor options {id} --file PATH`"
             )
         } else {
             format!(

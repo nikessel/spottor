@@ -97,7 +97,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             // An error no configuration lowers is never hidden by `--due`.
             diags.retain(|d| d.code == Code::DueForReview || d.code.floor() == Floor::Fixed);
         }
-        let mut leveled = config.lints.apply(diags);
+        let spec = match &outcome {
+            Outcome::Loaded(l) => Some(&l.spec),
+            Outcome::Unreadable(_) => None,
+        };
+        let mut leveled = crate::auto::policy::leveled(&config.lints, spec, diags);
         if args.deny_warnings {
             for l in &mut leveled {
                 l.level = Level::Deny;

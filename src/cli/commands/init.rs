@@ -135,7 +135,7 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
             kinds: BTreeMap::new(),
             context: Default::default(),
         },
-        risk_binding: BTreeMap::new(),
+        policies: BTreeMap::new(),
         criticality: None,
         writes: vec![WriteRecord {
             date: env.today,

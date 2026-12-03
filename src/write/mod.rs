@@ -186,13 +186,12 @@ pub struct Written {
     pub notes: Vec<String>,
 }
 
-/// Levelled errors of a spec: load diagnostics plus the registry, at deny level. A due item or a
-/// due context is left out even where the configuration makes it an error: a change makes its
-/// citers due by design, and the review that follows clears them.
-fn errors(diags: Vec<Diagnostic>, config: &Config) -> Vec<Leveled> {
-    config
-        .lints
-        .apply(diags)
+/// Levelled errors of a spec: load diagnostics plus the registry, at deny level, as the
+/// configuration and the risk policies of `spec` level them. A due item or a due context is left
+/// out even where the configuration makes it an error: a change makes its citers due by design,
+/// and the review that follows clears them.
+fn errors(diags: Vec<Diagnostic>, config: &Config, spec: &Spec) -> Vec<Leveled> {
+    crate::auto::policy::leveled(&config.lints, Some(spec), diags)
         .into_iter()
         .filter(|l| {
             l.level == Level::Deny
@@ -402,10 +401,13 @@ impl<'a> Transaction<'a, Changed> {
     /// a second error with the code and subject of one there before is added too).
     pub fn check(mut self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
         let base = &self.base;
+        // The errors before are counted under the limits after: an error that only a policy or a
+        // risk set by this write makes (a tightening) is not new, since tightening is always taken.
+        let baseline = under_limits_of(&base.loaded.spec, &self.state.spec);
         let mut before_diags = base.loaded.diagnostics.clone();
-        before_diags.extend(run_checks(&base.loaded.spec, base, today));
+        before_diags.extend(run_checks(&baseline, base, today));
         let mut before: BTreeMap<(Code, Subject), usize> = BTreeMap::new();
-        for l in errors(before_diags, base.config) {
+        for l in errors(before_diags, base.config, &baseline) {
             *before
                 .entry(moved_with(l.diagnostic.key(), &self.state.spec))
                 .or_default() += 1;
@@ -413,7 +415,7 @@ impl<'a> Transaction<'a, Changed> {
         let mut after_diags = base.loaded.diagnostics.clone();
         after_diags.extend(run_checks(&self.state.spec, base, today));
         let mut new: Vec<Leveled> = Vec::new();
-        for l in errors(after_diags, base.config) {
+        for l in errors(after_diags, base.config, &self.state.spec) {
             match before.get_mut(&l.diagnostic.key()) {
                 Some(left) if *left > 0 => *left -= 1,
                 _ => new.push(l),
@@ -438,6 +440,25 @@ impl<'a> Transaction<'a, Changed> {
             state: Checked { after },
         })
     }
+}
+
+/// The spec before a change, under the risk policies and the risks of the spec after it: the
+/// baseline its errors are counted against, so that a write that sets a policy or raises a risk
+/// adds no error by that alone.
+fn under_limits_of(before: &Spec, after: &Spec) -> Spec {
+    let mut spec = before.clone();
+    spec.file.policies = after.file.policies.clone();
+    for (code, entry) in &mut spec.areas {
+        if let Some(a) = after.areas.get(code) {
+            entry.area.risk = a.area.risk;
+        }
+    }
+    for (id, req) in &mut spec.requirements {
+        if let Some(a) = after.requirements.get(id) {
+            req.risk = a.risk;
+        }
+    }
+    spec
 }
 
 /// An error about an item that moved is the same error under the item's new id.

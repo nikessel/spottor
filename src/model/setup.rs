@@ -11,6 +11,7 @@ use super::history::{Rung, WorkMode, WriteRecord};
 use super::id::{AreaCode, DimensionId};
 use super::kinds::Risk;
 use super::point::{Deferral, NamedEvents};
+use super::policy::Policies;
 
 /// The format version this build writes and reads.
 pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 1, 0));
@@ -370,7 +371,7 @@ impl AutonomySetup {
     }
 
     /// Resolve for a write of context, in an area or spec-wide: the strictest ceiling of the
-    /// entries for context holds, else `autonomous`. The kind's setup and the risk binding do not
+    /// entries for context holds, else `autonomous`. The kind's setup and the risk policies do not
     /// reach it: context explains an item rather than deciding it.
     pub fn resolve_context(&self, area: Option<&AreaAutonomy>) -> Resolved {
         let ceiling = [self.context.ceiling, area.and_then(|a| a.context.ceiling)]
@@ -427,9 +428,9 @@ pub struct SpecFile {
     pub events: NamedEvents,
     /// The autonomy setup.
     pub autonomy: AutonomySetup,
-    /// The ceiling each item risk allows.
+    /// The policy of each level of risk the spec sets one for; a level with none changes nothing.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub risk_binding: BTreeMap<Risk, Rung>,
+    pub policies: Policies,
     /// What a failure costs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub criticality: Option<Criticality>,

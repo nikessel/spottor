@@ -163,6 +163,11 @@ codes! {
     ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);
     /// An item last written, or code anchored, at an unknown mode under a ceiling below autonomous.
     UnknownModeUnderCeiling = ("A004", "unknown-mode-under-ceiling", Warn, Free, [Auto]);
+    /// A decision resting on an assumption or a report graded below the confidence its risk
+    /// policy asks for. (A005 is retired: it is not used again.)
+    GroundsBelowPolicy = ("A006", "grounds-below-policy", Deny, Free, [Auto]);
+    /// A decision taken on the owner's behalf where its risk policy asks the owner to decide.
+    DecidedForOwner = ("A007", "decided-for-owner", Deny, Free, [Auto]);
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
     /// A statement or sentence longer than the spec's word limit.

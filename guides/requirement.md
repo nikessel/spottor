@@ -25,8 +25,8 @@ enforced, and is anchored to the content that implements and enforces it.
   A reason that holds for many requirements alike is written once, as a shared reason in
   `spec.json`, and named `@key` (`amend item ID --why test:@key --shared TEXT` adds it); a reason
   written out then marks a requirement whose case is its own.
-- Set risk relative to the area, and lock-in by the kind of release that can undo it: `patch`,
-  `minor`, `major` or `never`.
+- Set risk relative to the rest of the area (the policy of its level reaches it too), and lock-in
+  by the kind of release that can undo it: `patch`, `minor`, `major` or `never`.
 - Say how, not why: the why belongs in its parent need or in its context.
 
 ## Building one

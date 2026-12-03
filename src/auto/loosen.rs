@@ -1,12 +1,14 @@
 //! Loosening: a write that eases a limit spottor holds the agent to (a ceiling raised or unset, a
-//! working mode raised, a risk lowered). The transaction refuses it unless the write passes
+//! working mode raised, a risk lowered, a field of a risk policy eased or the policy dropped). The transaction refuses it unless the write passes
 //! `--loosen`, and then records an act of its own on what it loosened. A write whose changes only
 //! tighten such limits is held to no ceiling: an agent may always ask for less autonomy.
 
 use std::fmt;
 
+use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::{AreaCode, ItemId};
+use crate::model::policy::{Policy, days};
 use crate::model::setup::{AreaAutonomy, AutonomySetup};
 use crate::model::{ItemKind, Spec};
 use crate::view::text::risk;
@@ -65,12 +67,7 @@ fn ceiling(
     b: Option<Rung>,
     a: Option<Rung>,
 ) {
-    let loosens = match (b, a) {
-        (Some(b), Some(a)) => a > b,
-        (Some(_), None) => true,
-        (None, _) => false,
-    };
-    if loosens {
+    if rises(b, a) {
         out.push(Loosening {
             touch: touch_of(area),
             what,
@@ -151,8 +148,8 @@ impl Side<'_> {
 }
 
 /// Every limit on the agent that `after` eases against `before`: the ceilings and working modes of
-/// the spec, its kinds, its areas and their kinds, the ceilings of context, and the risk of each
-/// area and requirement. An area or requirement new in `after` eases nothing of its own, but an
+/// the spec, its kinds, its areas and their kinds, the ceilings of context, the risk policies, and
+/// the risk of each area and requirement. An area or requirement new in `after` eases nothing of its own, but an
 /// area's working mode is held to the one it would have had without it.
 pub fn loosenings(before: &Spec, after: &Spec) -> Vec<Loosening> {
     let b = Side {
@@ -198,6 +195,7 @@ pub fn loosenings(before: &Spec, after: &Spec) -> Vec<Loosening> {
             a.context_ceiling(place),
         );
     }
+    policies(&mut out, before, after);
     for (code, entry) in &after.areas {
         if let Some(old) = before.areas.get(code)
             && entry.area.risk < old.area.risk
@@ -225,6 +223,82 @@ pub fn loosenings(before: &Spec, after: &Spec) -> Vec<Loosening> {
     out
 }
 
+/// Each field of a risk policy that `after` eases against `before`: a ceiling or working mode
+/// raised or unset, a lint level lowered or dropped, a confidence lowered, a flag turned off, an
+/// interval of review made longer or unset; a policy dropped eases every field it set.
+fn policies(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
+    let empty = Policy::default();
+    for (level, b) in &before.file.policies {
+        let a = after.file.policies.get(level).unwrap_or(&empty);
+        let mut push = |field: &str, from: String, to: String| {
+            out.push(Loosening {
+                touch: Touch::Setup(WriteAct::Loosened),
+                what: format!("the {field} of the policy of risk {}", risk(*level)),
+                from,
+                to,
+            });
+        };
+        if rises(b.ceiling, a.ceiling) {
+            push(
+                "ceiling",
+                word(b.ceiling.map(Rung::as_str)),
+                word(a.ceiling.map(Rung::as_str)),
+            );
+        }
+        if rises(b.work, a.work) {
+            push("working mode", word(b.work), word(a.work));
+        }
+        for (key, was) in &b.lints {
+            let now = a.lints.get(key);
+            if now.is_none_or(|n| n < was) {
+                push(
+                    &format!("level of `{key}`"),
+                    was.as_str().to_owned(),
+                    word(now.map(|n| n.as_str())),
+                );
+            }
+        }
+        let (be, ae) = (&b.evidence, &a.evidence);
+        if ae.grounds < be.grounds {
+            push(
+                "confidence of grounds",
+                word(be.grounds.map(Confidence::as_str)),
+                word(ae.grounds.map(Confidence::as_str)),
+            );
+        }
+        for (field, was, now) in [
+            ("owner's own decisions", be.owner_decides, ae.owner_decides),
+            ("full context", be.full_context, ae.full_context),
+            ("check-ins", b.checkins, a.checkins),
+        ] {
+            if was && !now {
+                push(field, "on".to_owned(), "off".to_owned());
+            }
+        }
+        let longer = match (b.review_every, a.review_every) {
+            (Some(bw), Some(aw)) => days(aw) > days(bw),
+            (Some(_), None) => true,
+            (None, _) => false,
+        };
+        if longer {
+            push(
+                "interval of review",
+                word(b.review_every),
+                word(a.review_every),
+            );
+        }
+    }
+}
+
+/// Whether a strictest-is-lowest limit rises: raised, or unset where it was set.
+fn rises<T: Ord>(b: Option<T>, a: Option<T>) -> bool {
+    match (b, a) {
+        (Some(b), Some(a)) => a > b,
+        (Some(_), None) => true,
+        (None, _) => false,
+    }
+}
+
 /// Whether what `touch` names changed only in its limits, and only to tighten them: such a
 /// write is held to no ceiling. `loosened` is what [`loosenings`] found for the write.
 pub fn only_tightens(before: &Spec, after: &Spec, touch: &Touch, loosened: &[Loosening]) -> bool {
@@ -241,8 +315,11 @@ pub fn only_tightens(before: &Spec, after: &Spec, touch: &Touch, loosened: &[Loo
             let (b, a) = (&before.file, &after.file);
             let mut rest = a.clone();
             rest.autonomy = b.autonomy.clone();
+            rest.policies = b.policies.clone();
             rest.writes = b.writes.clone();
-            a.autonomy != b.autonomy && rest == *b && after.dictionary == before.dictionary
+            (a.autonomy != b.autonomy || a.policies != b.policies)
+                && rest == *b
+                && after.dictionary == before.dictionary
         }
         Touch::Area(code, _) => {
             let (Some(b), Some(a)) = (before.areas.get(code), after.areas.get(code)) else {

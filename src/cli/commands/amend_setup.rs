@@ -2,15 +2,18 @@
 //! write recorded on the area or on the spec's setup. Raising a ceiling or a working mode, or
 //! lowering a risk, loosens a limit on the agent: the transaction refuses it without `--loosen`.
 //! A working mode set above the ceiling in force where it is set is refused; lowering a ceiling
-//! never is, since the ceiling caps the working mode.
+//! never is, since the ceiling caps the working mode. `amend spec --policy LEVEL` sets the risk
+//! policy of a level; easing one, or dropping it, loosens a limit too.
 
 use super::super::{CliError, Env};
 use super::apply::{Done, refuse, transact};
 use crate::auto::ceiling::work_refused;
+use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::AreaCode;
 use crate::model::kinds::Risk;
-use crate::model::setup::{ContextSetup, Criticality, Layer};
+use crate::model::policy::{LintKey, Policy, Raised};
+use crate::model::setup::{ContextSetup, Criticality, Layer, SpecFile, Wait};
 use crate::model::{ItemKind, Spec};
 use crate::write::{ChangeError, Touch};
 
@@ -128,6 +131,149 @@ impl LimitArgs {
     }
 }
 
+/// A confidence as `--grounds` names it: very_low, low, medium, high or very_high.
+fn confidence_of(s: &str) -> Result<Confidence, String> {
+    Confidence::parse(s).ok_or_else(|| {
+        format!("`{s}` is no confidence; give very_low, low, medium, high or very_high")
+    })
+}
+
+/// A diagnostic and the level a policy raises it to, as `--lint KEY=LEVEL` names them.
+fn lint_of(s: &str) -> Result<(LintKey, Raised), String> {
+    let (key, level) = s
+        .split_once('=')
+        .ok_or_else(|| format!("`{s}` is not KEY=LEVEL, as `requirement-not-built=deny`"))?;
+    Ok((
+        key.parse().map_err(|e| format!("{e}"))?,
+        level.parse().map_err(|e| format!("{e}"))?,
+    ))
+}
+
+/// A field of a risk policy that `--unset` removes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum PolicyField {
+    /// The least confidence of the grounds of a decision.
+    Grounds,
+    /// That the owner takes every decision.
+    OwnerDecides,
+    /// That a decision holds every level of its context.
+    FullContext,
+    /// That check-ins cover the level.
+    Checkins,
+    /// The interval of review.
+    ReviewEvery,
+}
+
+/// The risk policy of a level, set with `amend spec --policy LEVEL`.
+#[derive(Debug, Clone, Default, clap::Args)]
+pub struct PolicyArgs {
+    /// Set the policy of a level of risk (low, medium, high or critical): with it, --ceiling,
+    /// --work, --unset-ceiling and --unset-work apply to the policy, beside the flags below. A
+    /// level with no policy changes nothing.
+    #[arg(long, value_name = "LEVEL", value_enum, conflicts_with_all = ["kind", "context", "drop_policy"])]
+    pub policy: Option<Risk>,
+    /// Raise a diagnostic, named by code, name or group, to warn or deny at this level:
+    /// `KEY=LEVEL`, as `requirement-not-built=deny`. A policy never lowers a level.
+    #[arg(long, value_name = "KEY=LEVEL", value_parser = lint_of, requires = "policy")]
+    pub lint: Vec<(LintKey, Raised)>,
+    /// Remove the raise of a diagnostic from the policy; loosens a limit.
+    #[arg(long, value_name = "KEY", requires = "policy")]
+    pub unset_lint: Vec<LintKey>,
+    /// The least confidence of an assumption or a report a decision at this level may rest on.
+    #[arg(long, value_name = "CONFIDENCE", value_parser = confidence_of, requires = "policy")]
+    pub grounds: Option<Confidence>,
+    /// The owner takes every decision at this level: none may be taken on their behalf.
+    #[arg(long, requires = "policy")]
+    pub owner_decides: bool,
+    /// A decision at this level needs every level of its context.
+    #[arg(long, requires = "policy")]
+    pub full_context: bool,
+    /// Check-ins cover the items at this level.
+    #[arg(long, requires = "policy")]
+    pub checkins: bool,
+    /// How long an item at this level may go without a review, as `8w` or `30d`.
+    #[arg(long, value_name = "WAIT", requires = "policy")]
+    pub review_every: Option<Wait>,
+    /// Remove a field of the policy: grounds, owner-decides, full-context, checkins or
+    /// review-every; loosens a limit.
+    #[arg(long, value_name = "FIELD", value_enum, requires = "policy")]
+    pub unset: Vec<PolicyField>,
+    /// Drop the policy of a level of risk, so the level changes nothing; loosens every limit it set.
+    #[arg(long, value_name = "LEVEL", value_enum)]
+    pub drop_policy: Option<Risk>,
+}
+
+impl PolicyArgs {
+    /// Apply the flags to the policies of the spec, with the ceiling and working mode `limits`
+    /// names; a policy that ends up asking nothing is dropped.
+    fn apply(&self, file: &mut SpecFile, limits: &LimitArgs) -> Result<(), ChangeError> {
+        if let Some(level) = self.drop_policy {
+            if file.policies.remove(&level).is_none() {
+                return Err(refuse(format!(
+                    "the spec sets no policy for risk {}",
+                    crate::view::text::risk(level)
+                )));
+            }
+            return Ok(());
+        }
+        let Some(level) = self.policy else {
+            return Ok(());
+        };
+        let p = file.policies.entry(level).or_default();
+        if let Some(c) = limits.ceiling() {
+            p.ceiling = c;
+        }
+        if let Some(w) = limits.work() {
+            p.work = w;
+        }
+        for (key, raised) in &self.lint {
+            p.lints.insert(*key, *raised);
+        }
+        for key in &self.unset_lint {
+            p.lints.remove(key);
+        }
+        if let Some(g) = self.grounds {
+            p.evidence.grounds = Some(g);
+        }
+        p.evidence.owner_decides |= self.owner_decides;
+        p.evidence.full_context |= self.full_context;
+        p.checkins |= self.checkins;
+        if let Some(w) = self.review_every {
+            p.review_every = Some(w);
+        }
+        for field in &self.unset {
+            match field {
+                PolicyField::Grounds => p.evidence.grounds = None,
+                PolicyField::OwnerDecides => p.evidence.owner_decides = false,
+                PolicyField::FullContext => p.evidence.full_context = false,
+                PolicyField::Checkins => p.checkins = false,
+                PolicyField::ReviewEvery => p.review_every = None,
+            }
+        }
+        if let Some(why) = work_above_policy(file.autonomy.ceiling, level, p) {
+            return Err(refuse(why));
+        }
+        if p.is_empty() {
+            file.policies.remove(&level);
+        }
+        Ok(())
+    }
+}
+
+/// Why a policy may not hold its working mode, if it may not: it is above the policy's ceiling,
+/// or the spec's, so no write could take it.
+fn work_above_policy(spec_ceiling: Rung, level: Risk, p: &Policy) -> Option<String> {
+    let work = p.work?;
+    let ceiling = p.ceiling.unwrap_or(spec_ceiling).min(spec_ceiling);
+    (work.rung() > ceiling).then(|| {
+        format!(
+            "the working mode {work} is above the ceiling {} in force for the policy of risk {}, so no write could take it; name a working mode at or below the ceiling",
+            ceiling.as_str(),
+            crate::view::text::risk(level)
+        )
+    })
+}
+
 /// Arguments of `amend area`.
 #[derive(Debug, clap::Args)]
 pub struct AmendAreaArgs {
@@ -168,6 +314,9 @@ pub struct AmendSpecArgs {
     /// Its ceilings and working modes.
     #[command(flatten)]
     pub limits: LimitArgs,
+    /// Its risk policies.
+    #[command(flatten)]
+    pub policy: PolicyArgs,
 }
 
 /// Run `amend area`.
@@ -262,8 +411,11 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
         }
     }
     let l = &a.limits;
+    let to_policy = a.policy.policy.is_some();
+    a.policy.apply(file, l)?;
     let setup = &mut file.autonomy;
     match (l.kind, l.context) {
+        _ if to_policy => {}
         (Some(k), _) => l.apply_kind(&mut setup.kinds, k),
         (None, true) => l.apply_context(&mut setup.context),
         (None, false) => {
@@ -285,7 +437,9 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
             "this changes nothing in the spec's settings; name what to change",
         ));
     }
-    l.check_work(spec, None)?;
+    if !to_policy {
+        l.check_work(spec, None)?;
+    }
     Ok(Done {
         touched: vec![Touch::Setup(WriteAct::Setup)],
         said: "amended the spec".to_owned(),

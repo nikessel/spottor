@@ -23,8 +23,13 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 - `amend item ID` rewords or adds to an item, `amend area CODE` changes an area, and `amend spec`
   the spec's own settings. `new area` gives an area its first setup; after that it is amended.
 - A write that loosens a limit on the agent (raises or unsets a ceiling, raises a working mode,
-  lowers the risk of an area or a requirement) is refused unless it passes `--loosen`. Check with
-  the owner first, and name the mode of their answer. Tightening needs no flag, at any mode.
+  lowers the risk of an area or a requirement, eases or drops a risk policy) is refused unless it
+  passes `--loosen`. Check with the owner first, and name the mode of their answer. Tightening
+  needs no flag, at any mode.
+- `amend spec --policy LEVEL` sets the risk policy of a level: `--ceiling` and `--work` then apply
+  to it, with `--lint KEY=warn|deny`, `--grounds`, `--owner-decides`, `--full-context`,
+  `--checkins` and `--review-every`; `--unset FIELD` and `--unset-lint KEY` remove one, and
+  `--drop-policy LEVEL` drops it.
 - `--kind KIND` or `--context` puts a ceiling or a working mode on one kind of item, or on writes
   of context, rather than on the whole spec or area.
 - Amend to reword or add to an item; the change of meaning shows in its revision, and the items

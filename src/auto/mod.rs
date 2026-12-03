@@ -10,6 +10,7 @@ pub mod checks;
 pub mod code_mode;
 pub mod config;
 pub mod loosen;
+pub mod policy;
 pub mod stats;
 
 use std::io;
@@ -31,6 +32,7 @@ pub const GITATTRIBUTES: &str = "activity.log merge=union\n";
 /// Register the automation checks.
 pub fn register(r: &mut Registry) {
     checks::register(r);
+    policy::register(r);
 }
 
 /// Why an automation step stopped.
