@@ -27,8 +27,12 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
   the spec's own settings. `new area` gives an area its first setup; after that it is amended.
 - A write that loosens a limit on the agent (raises or unsets a ceiling, raises a working mode,
   lowers the risk of an area or a requirement, eases or drops a risk policy, eases the check-ins or
-  turns them off) is refused unless it passes `--loosen`. Check with the owner first, and name the
+  turns them off, unlocks an item) is refused unless it passes `--loosen`. Check with the owner first, and name the
   mode of their answer. Tightening needs no flag, at any mode.
+- `amend item ID --locked WHY` records that users rely on a decision or a requirement as it is: a
+  change to it then needs a release of the kind its lock-in names. Lock what the owner says is
+  locked, each with its reason; `--unlocked WHY` takes a lock off (a loosening). `--lock-in RATING`
+  corrects a rating; it never changes with time.
 - `amend spec --policy LEVEL` sets the risk policy of a level: `--ceiling` and `--work` then apply
   to it, with `--lint KEY=warn|deny`, `--grounds`, `--owner-decides`, `--full-context`,
   `--checkins` and `--review-every`; `--unset FIELD` and `--unset-lint KEY` remove one, and

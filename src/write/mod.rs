@@ -62,6 +62,8 @@ pub struct Writer {
     pub author: Author,
     /// Whether the write may loosen a limit on the agent (`--loosen`).
     pub loosen: bool,
+    /// Why, recorded on each write whose act names its reason (an item locked or unlocked).
+    pub why: Option<crate::model::text::NonEmptyText>,
 }
 
 /// Why a transaction stopped.
@@ -371,6 +373,9 @@ fn record(
         act,
         mode: mode.clone(),
         author: writer.author.clone(),
+        why: matches!(act, WriteAct::Locked | WriteAct::Unlocked)
+            .then(|| writer.why.clone())
+            .flatten(),
     };
     let writes = match touch {
         Touch::Item(id, _) => spec

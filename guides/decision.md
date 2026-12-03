@@ -23,4 +23,7 @@ decisions they carry out. A decision may answer a question.
 - Set lock-in honestly, by the kind of release that can undo the choice: `patch` (its users see no
   difference), `minor` (undone by adding, with the old way kept and deprecated), `major` (users'
   files, scripts or tools must change, with a migration) or `never`. The rating does not change
-  with time.
+  with time; correct a wrong one with `amend item ID --lock-in RATING`.
+- A decision is locked once the owner records that users rely on it (`amend item ID --locked
+  WHY`); a change to it then needs a release of the kind its lock-in names. Do not unlock to
+  change it: `--unlocked` loosens a limit on the agent, so check with the owner first.

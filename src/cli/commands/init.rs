@@ -143,6 +143,7 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
             act: WriteAct::Setup,
             mode: writer.mode.clone().unwrap_or(Mode::Autonomous),
             author: writer.author,
+            why: None,
         }],
     };
     let mut files: Vec<(PathBuf, Vec<u8>)> = render(&Spec::new(file))?

@@ -8,6 +8,7 @@ use crate::model::Spec;
 use crate::model::id::ItemId;
 use crate::model::point::DeferTarget;
 use crate::model::spec::Resolution;
+use crate::model::text::NonEmptyText;
 use crate::write::{ChangeError, Touch, Transaction};
 
 /// What a change did, in words, with what it touched.
@@ -24,11 +25,23 @@ pub fn transact(
     env: &Env,
     change: impl FnOnce(&mut Spec) -> Result<Done, ChangeError>,
 ) -> Result<u8, CliError> {
+    transact_why(env, None, change)
+}
+
+/// [`transact`], recording `why` on each write whose act names its reason (a lock, an unlock).
+pub fn transact_why(
+    env: &Env,
+    why: Option<NonEmptyText>,
+    change: impl FnOnce(&mut Spec) -> Result<Done, ChangeError>,
+) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
     let config = env.config(&repo, &dir)?;
     let registry = Registry::standard();
-    let writer = env.writer(&repo)?;
+    let writer = crate::write::Writer {
+        why,
+        ..env.writer(&repo)?
+    };
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     let mut said = String::new();
     let changed = tx.apply(&writer, |spec| {

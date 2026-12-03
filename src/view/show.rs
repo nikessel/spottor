@@ -11,7 +11,7 @@ use crate::model::context::{Context, ContextLevel};
 use crate::model::graph::{Graph, links_of};
 use crate::model::history::WriteRecord;
 use crate::model::id::ItemId;
-use crate::model::kinds::{CheckInOf, Chosen, OptionKey, Options};
+use crate::model::kinds::{CheckInOf, Chosen, LockIn, OptionKey, Options};
 use crate::model::point::{Event, Point};
 use crate::model::revision::Revision;
 use crate::model::spec::Fate;
@@ -236,6 +236,26 @@ impl From<Build<'_>> for BuildState {
     }
 }
 
+/// The lock-in of a decision or a requirement, its lock, and the price of a change now.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct LockShown {
+    /// The kind of release that can undo it.
+    pub lock_in: LockIn,
+    /// Whether it is locked, and why, in words.
+    pub locked: String,
+    /// What a change to it costs now, in words.
+    pub price: String,
+}
+
+fn lock_shown(spec: &Spec, id: &ItemId, now: &Revision) -> Option<LockShown> {
+    let (lock_in, held) = crate::model::lock::of(spec, id)?;
+    Some(LockShown {
+        lock_in,
+        locked: text::lock(held, now),
+        price: crate::model::lock::price(spec, id)?.to_string(),
+    })
+}
+
 /// Everything `show` prints of one item.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Shown {
@@ -280,6 +300,9 @@ pub struct Shown {
     /// How far a requirement is built.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub build: Option<BuildState>,
+    /// The lock-in of a decision or a requirement, whether it is locked, and what a change costs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lock: Option<LockShown>,
     /// What comes back, and when.
     pub watches: Vec<Watch>,
     /// Every write, oldest first.
@@ -563,6 +586,7 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
             ItemRef::Requirement(r) => Some(build_of(r).into()),
             _ => None,
         },
+        lock: lock_shown(spec, &id, &item.revision()),
         watches: watches(spec, item, today),
         writes: core.writes.clone(),
         id,
@@ -650,6 +674,14 @@ impl Shown {
             )),
             (Some(d), false) => line(format!("  last seen by the owner {d}")),
             (None, _) => line("  never seen by the owner".into()),
+        }
+        if let Some(l) = &self.lock {
+            line(format!(
+                "  lock-in {}; {}",
+                text::lock_in(l.lock_in),
+                l.locked
+            ));
+            line(format!("  a change: {}", l.price));
         }
         // A decision the owner has not seen puts its answer after its options.
         let fold = self.kind == ItemKind::Decision && self.last_seen.is_none();
@@ -750,8 +782,9 @@ impl Shown {
             line("  none recorded".into());
         }
         for w in &self.writes {
+            let why = w.why.as_ref().map(|y| format!(": {y}")).unwrap_or_default();
             line(format!(
-                "  {} {} at {} by {}",
+                "  {} {} at {} by {}{why}",
                 w.date,
                 text::write_act(w.act),
                 w.mode,

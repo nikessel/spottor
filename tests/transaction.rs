@@ -22,6 +22,7 @@ fn writer(mode: Option<Mode>) -> Writer {
             acting_for: "nikessel".into(),
         },
         loosen: false,
+        why: None,
     }
 }
 

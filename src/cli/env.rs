@@ -214,6 +214,7 @@ impl Env {
             mode: self.mode.clone(),
             author,
             loosen: self.loosen,
+            why: None,
         })
     }
 

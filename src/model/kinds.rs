@@ -14,6 +14,7 @@ use super::history::{Mode, WriteRecord};
 use super::id::{GroupId, ItemId, QuestionId, ReportId};
 use super::lifecycle::Lifecycle;
 use super::link::{Citations, GroupLink, Parents, TermName};
+use super::lock::Lock;
 use super::point::{Deferral, Point};
 use super::reviewlog::ReviewLog;
 use super::revision::Revision;
@@ -576,8 +577,11 @@ pub struct Requirement {
     pub parents: Parents,
     /// What a mistake costs, relative to the area.
     pub risk: Risk,
-    /// How hard it is to undo.
+    /// The kind of release that can undo it.
     pub lock_in: LockIn,
+    /// Set once the owner records that users rely on it as it is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub locked: Option<Lock>,
     /// How it is enforced.
     pub enforcers: Vec<Enforcer>,
     /// Where it lives in the content.
@@ -664,8 +668,11 @@ pub struct Decision {
     /// Why each other option was rejected, by key.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub rejected: BTreeMap<OptionKey, String>,
-    /// How hard it is to undo.
+    /// The kind of release that can undo it.
     pub lock_in: LockIn,
+    /// Set once the owner records that users rely on it as it is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub locked: Option<Lock>,
     /// What it rests on.
     #[serde(default, skip_serializing_if = "Citations::is_empty")]
     pub grounds: Citations,

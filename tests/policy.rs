@@ -573,6 +573,7 @@ fn written(f: &mut Fixture, id: &ItemId, dates: &[(&str, WriteAct)]) {
             author: Author::Person {
                 name: "tester".into(),
             },
+            why: None,
         })
         .collect();
 }

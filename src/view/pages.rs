@@ -12,8 +12,8 @@ use crate::model::graph::{Graph, Role};
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::{Answer, EnforcerAnchor, Options, Selector};
 use crate::model::kinds::{
-    Assumption, CheckIn, CheckInOf, Core, Decision, Dimension, Group, Need, NonGoal, Question,
-    Report, Requirement, Spike,
+    Assumption, CheckIn, CheckInOf, Core, Decision, Dimension, Group, Item, Need, NonGoal,
+    Question, Report, Requirement, Spike,
 };
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::Citations;
@@ -948,6 +948,10 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Graph) {
         text::risk(r.risk),
         text::lock_in(r.lock_in)
     ));
+    p.line(format!(
+        "- **Lock:** {}",
+        inline(&text::lock(r.locked.as_ref(), &r.revision()))
+    ));
     let enforcers: Vec<String> = r
         .enforcers
         .iter()
@@ -998,6 +1002,10 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     }
     p.core_facts(&d.core);
     p.line(format!("- **Lock-in:** {}", text::lock_in(d.lock_in)));
+    p.line(format!(
+        "- **Lock:** {}",
+        inline(&text::lock(d.locked.as_ref(), &d.revision()))
+    ));
     p.citations("Grounds", &d.grounds);
     if let Some(q) = &d.answers {
         let l = p.label(&ItemId::Question(q.clone()));

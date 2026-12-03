@@ -2,13 +2,15 @@
 //! change the settings of an area or of the spec (see [`super::amend_setup`]).
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact};
+use super::apply::{Done, current, refuse, transact, transact_why};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
-use crate::model::kinds::{Enforcer, EnforcerClass, Risk};
+use crate::model::kinds::{Enforcer, EnforcerClass, LockIn, Risk};
+use crate::model::lock::Lock;
 use crate::model::revision::Revision;
 use crate::model::setup::Reason;
+use crate::model::text::NonEmptyText;
 use crate::write::{ChangeError, Touch};
 
 /// What `amend` changes.
@@ -57,12 +59,49 @@ pub struct AmendItemArgs {
     /// agent.
     #[arg(long, group = "change", value_enum)]
     pub risk: Option<Risk>,
+    /// A new lock-in rating for a decision or a requirement: the kind of release that can undo
+    /// it. The rating does not change with time; set it anew only to correct it.
+    #[arg(long, group = "change", value_enum, value_name = "RATING")]
+    pub lock_in: Option<LockIn>,
+    /// Lock a decision or a requirement, for this reason: users rely on it as it is, so a change
+    /// to it needs a release of the kind its lock-in names. A write of its own.
+    #[arg(
+        long,
+        group = "change",
+        value_name = "WHY",
+        conflicts_with_all = LOCK_CONFLICTS,
+        conflicts_with = "unlocked"
+    )]
+    pub locked: Option<NonEmptyText>,
+    /// Take the lock off a decision or a requirement, for this reason. This loosens a limit on
+    /// the agent. A write of its own.
+    #[arg(long, group = "change", value_name = "WHY", conflicts_with_all = LOCK_CONFLICTS)]
+    pub unlocked: Option<NonEmptyText>,
 }
+
+/// The flags a lock or an unlock is written without: it is a write of its own.
+const LOCK_CONFLICTS: [&str; 7] = [
+    "title",
+    "text",
+    "guard",
+    "why",
+    "wording_only",
+    "risk",
+    "lock_in",
+];
 
 /// Run `amend`.
 pub fn run(env: &Env, cmd: AmendCommand) -> Result<u8, CliError> {
     match cmd {
-        AmendCommand::Item(a) => transact(env, |spec| amend(spec, &a)),
+        AmendCommand::Item(a) => match (&a.locked, &a.unlocked) {
+            (Some(why), _) => {
+                transact_why(env, Some(why.clone()), |spec| lock(spec, &a.id, Some(why)))
+            }
+            (None, Some(why)) => {
+                transact_why(env, Some(why.clone()), |spec| lock(spec, &a.id, None))
+            }
+            (None, None) => transact(env, |spec| amend(spec, &a)),
+        },
         AmendCommand::Area(a) => super::amend_setup::run_area(env, &a),
         AmendCommand::Spec(a) => super::amend_setup::run_spec(env, &a),
     }
@@ -110,6 +149,19 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
             .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?
             .risk = risk;
     }
+    if let Some(rating) = a.lock_in {
+        let at = match id {
+            ItemId::Decision(d) => spec.decisions.get_mut(d).map(|d| &mut d.lock_in),
+            ItemId::Requirement(r) => spec.requirements.get_mut(r).map(|r| &mut r.lock_in),
+            _ => {
+                return Err(refuse(format!(
+                    "{id} is a {}; only a decision or a requirement has a lock-in",
+                    id.kind()
+                )));
+            }
+        };
+        *at.ok_or_else(|| ChangeError::NoSuchItem(id.clone()))? = rating;
+    }
     let mut touched = vec![Touch::Item(id.clone(), WriteAct::Amended)];
     if let Some(why) = &a.why
         && reword_reason(spec, id, why, a.shared.as_deref())?
@@ -127,6 +179,48 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
     Ok(Done {
         touched,
         said: format!("amended {id}"),
+    })
+}
+
+/// Lock a decision or a requirement at its revision now, for the reason `lock` gives, or with
+/// `None` take its lock off. The transaction records the reason on the write.
+fn lock(spec: &mut Spec, id: &ItemId, lock: Option<&NonEmptyText>) -> Result<Done, ChangeError> {
+    let id = &current(spec, id)?;
+    let item = spec
+        .item(id)
+        .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+    if item.core().status.is_retired() {
+        return Err(refuse(format!(
+            "{id} is retired; a retired item is not locked or unlocked"
+        )));
+    }
+    let revision = item.revision();
+    let slot = crate::model::lock::slot(spec, id).ok_or_else(|| {
+        refuse(format!(
+            "{id} is a {}; only a decision or a requirement is locked",
+            id.kind()
+        ))
+    })?;
+    let act = match (lock, slot.as_ref()) {
+        (Some(_), Some(held)) => {
+            return Err(refuse(format!(
+                "{id} is {} already; to lock it anew, take that lock off first with --unlocked",
+                held.by
+            )));
+        }
+        (None, None) => return Err(refuse(format!("{id} is not locked"))),
+        (Some(why), None) => {
+            *slot = Some(Lock::by_hand(revision, why.clone()));
+            WriteAct::Locked
+        }
+        (None, Some(_)) => {
+            *slot = None;
+            WriteAct::Unlocked
+        }
+    };
+    Ok(Done {
+        touched: vec![Touch::Item(id.clone(), act)],
+        said: format!("{} {id}", crate::view::text::write_act(act)),
     })
 }
 

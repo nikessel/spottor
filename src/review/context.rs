@@ -130,6 +130,7 @@ mod tests {
             act,
             mode,
             author,
+            why: None,
         }
     }
 

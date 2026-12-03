@@ -743,6 +743,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 parents: Parents { first, later },
                 risk: a.risk,
                 lock_in: a.lock_in,
+                locked: None,
                 enforcers,
                 anchors: Default::default(),
                 cites: citations(spec, &a.cites)?,
@@ -818,6 +819,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 },
                 rejected,
                 lock_in: a.lock_in,
+                locked: None,
                 grounds: citations(spec, &a.cites)?,
                 // Set below, on both sides.
                 answers: None,

@@ -6,6 +6,8 @@ use std::str::FromStr;
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 
+use super::text::NonEmptyText;
+
 /// Which party leads where a rung offers both orders.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -555,6 +557,10 @@ pub enum WriteAct {
     /// A write loosened a limit it holds on the agent (a ceiling, a working mode, a risk), with
     /// `--loosen`: recorded beside the write's own act.
     Loosened,
+    /// The owner recorded that users rely on it as it is: a change now needs a release.
+    Locked,
+    /// Its lock was taken off: a change needs no particular release.
+    Unlocked,
 }
 
 /// One write to an item.
@@ -568,6 +574,9 @@ pub struct WriteRecord {
     pub mode: Mode,
     /// By whom.
     pub author: Author,
+    /// Why, for an act that names its reason: an item locked or unlocked by hand.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why: Option<NonEmptyText>,
 }
 
 #[cfg(test)]
@@ -677,7 +686,12 @@ mod tests {
         for m in &modes {
             assert_eq!(m.to_string().parse::<WorkMode>().unwrap(), *m);
         }
-        for bad in ["options", "delegated", "options:human_first", "recommend:agent_first:took"] {
+        for bad in [
+            "options",
+            "delegated",
+            "options:human_first",
+            "recommend:agent_first:took",
+        ] {
             assert!(bad.parse::<WorkMode>().is_err(), "{bad}");
         }
     }

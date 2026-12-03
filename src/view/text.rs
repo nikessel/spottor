@@ -4,7 +4,9 @@ use crate::model::history::{Author, WriteAct};
 use crate::model::id::ItemId;
 use crate::model::kinds::{DimensionKind, Enforcer, LockIn, Risk, Verdict};
 use crate::model::lifecycle::{Lifecycle, RetireCause};
+use crate::model::lock::Lock;
 use crate::model::point::{Act, DeferTarget, Event, Point, StateReached};
+use crate::model::revision::Revision;
 
 /// A risk word.
 pub fn risk(r: Risk) -> &'static str {
@@ -23,6 +25,18 @@ pub fn lock_in(l: LockIn) -> &'static str {
         LockIn::Minor => "minor",
         LockIn::Major => "major",
         LockIn::Never => "never",
+    }
+}
+
+/// Whether an item is locked, and why: `not locked`, `locked at 1.3.0` or `locked by hand: WHY`,
+/// led by the revision locked where the item changed since (its revision now is `now`).
+pub fn lock(lock: Option<&Lock>, now: &Revision) -> String {
+    match lock {
+        None => "not locked".to_owned(),
+        Some(l) if l.changed(now) => {
+            format!("changed since revision {}; {}", l.revision, l.by)
+        }
+        Some(l) => l.by.to_string(),
     }
 }
 
@@ -58,6 +72,8 @@ pub fn write_act(a: WriteAct) -> &'static str {
         WriteAct::Setup => "setup",
         WriteAct::Loosened => "loosened",
         WriteAct::Context => "context",
+        WriteAct::Locked => "locked",
+        WriteAct::Unlocked => "unlocked",
     }
 }
 

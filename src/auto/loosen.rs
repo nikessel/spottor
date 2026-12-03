@@ -1,6 +1,6 @@
 //! Loosening: a write that eases a limit spottor holds the agent to (a ceiling raised or unset, a
 //! working mode raised, a risk lowered, a field of a risk policy eased or the policy dropped, the
-//! check-ins eased or turned off). The transaction refuses it unless the write passes
+//! check-ins eased or turned off, an item unlocked). The transaction refuses it unless the write passes
 //! `--loosen`, and then records an act of its own on what it loosened. A write whose changes only
 //! tighten such limits is held to no ceiling: an agent may always ask for less autonomy.
 
@@ -9,6 +9,7 @@ use std::fmt;
 use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::{AreaCode, ItemId};
+use crate::model::lock::{self, Lock};
 use crate::model::policy::{Policy, days};
 use crate::model::setup::{AreaAutonomy, AutonomySetup};
 use crate::model::{ItemKind, Spec};
@@ -198,6 +199,7 @@ pub fn loosenings(before: &Spec, after: &Spec) -> Vec<Loosening> {
     }
     policies(&mut out, before, after);
     checkins(&mut out, before, after);
+    locks(&mut out, before, after);
     for (code, entry) in &after.areas {
         if let Some(old) = before.areas.get(code)
             && entry.area.risk < old.area.risk
@@ -337,6 +339,33 @@ fn checkins(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
     }
 }
 
+/// Each decision or requirement whose lock `after` takes off: a change to it then needs no
+/// particular release.
+fn locks(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
+    let ids = before
+        .decisions
+        .keys()
+        .cloned()
+        .map(ItemId::Decision)
+        .chain(before.requirements.keys().cloned().map(ItemId::Requirement));
+    for id in ids {
+        let held = |spec: &Spec| lock::of(spec, &id).and_then(|(_, l)| l.cloned());
+        if let (Some(was), Some((_, None))) = (held(before), lock::of(after, &id)) {
+            out.push(Loosening {
+                touch: Touch::Item(id.clone(), WriteAct::Loosened),
+                what: format!("the lock of {id}"),
+                from: was.by.to_string(),
+                to: "unlocked".to_owned(),
+            });
+        }
+    }
+}
+
+/// Whether a lock is only put on: none before, one after.
+fn locks_or_keeps(b: Option<&Lock>, a: Option<&Lock>) -> bool {
+    a == b || (b.is_none() && a.is_some())
+}
+
 /// Whether a strictest-is-lowest limit rises: raised, or unset where it was set.
 fn rises<T: Ord>(b: Option<T>, a: Option<T>) -> bool {
     match (b, a) {
@@ -386,8 +415,22 @@ pub fn only_tightens(before: &Spec, after: &Spec, touch: &Touch, loosened: &[Loo
             };
             let mut rest = a.clone();
             rest.risk = b.risk;
+            rest.locked.clone_from(&b.locked);
             rest.core.writes = b.core.writes.clone();
-            a.risk != b.risk && rest == *b
+            (a.risk != b.risk || a.locked != b.locked)
+                && locks_or_keeps(b.locked.as_ref(), a.locked.as_ref())
+                && rest == *b
+        }
+        Touch::Item(ItemId::Decision(id), _) => {
+            let (Some(b), Some(a)) = (before.decisions.get(id), after.decisions.get(id)) else {
+                return false;
+            };
+            let mut rest = a.clone();
+            rest.locked.clone_from(&b.locked);
+            rest.core.writes = b.core.writes.clone();
+            a.locked != b.locked
+                && locks_or_keeps(b.locked.as_ref(), a.locked.as_ref())
+                && rest == *b
         }
         Touch::Item(..) => false,
     }

@@ -16,6 +16,7 @@ pub mod id;
 pub mod kinds;
 pub mod lifecycle;
 pub mod link;
+pub mod lock;
 pub mod point;
 pub mod policy;
 pub mod reviewlog;

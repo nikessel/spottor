@@ -304,6 +304,7 @@ fn arrange(wanted: Code) -> Lab {
                     author: Author::Person {
                         name: "tester".into(),
                     },
+                    why: None,
                 }]
             });
         }
@@ -317,6 +318,7 @@ fn arrange(wanted: Code) -> Lab {
                     author: Author::Person {
                         name: "tester".into(),
                     },
+                    why: None,
                 }]
             });
         }

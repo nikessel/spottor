@@ -112,7 +112,8 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
   `moved`, `setup`, `context` (a write of the context or of the options alone), `loosened` (a
   write that loosened a limit on the agent with `--loosen`, recorded beside its own act on what it
-  loosened).
+  loosened), `locked` and `unlocked` (a lock put on or taken off a decision or a requirement).
+  `writes[].why` (optional) is the reason a lock or an unlock by hand gave.
 - **Mode:** one string, naming what the owner saw and how they answered:
   `"autonomous"` (the setup let the agent choose), `"delegated"` (the owner told the agent to
   decide), `"facts_only"`, `"options:agent_first:picked|own"`,
@@ -171,7 +172,7 @@ reviewed).
 
 **Requirement** (`areas/CODE/requirements/NNN.json`): core, `statement`, `parents`, `risk`
 (`low`|`medium`|`high`|`critical`), `lock_in` (`patch`|`minor`|`major`|`never`: the kind of release that can undo it), `enforcers`,
-`anchors`, `cites`.
+`anchors`, `cites`, `locked` (optional; see below).
 
 ```json
   "parents": [
@@ -197,9 +198,22 @@ as built in part (`C013 requirement-partly-built`, held back by a deferral of th
 part of the requirement's meaning. The hash and the code mode are on the code's record in `code.json`. See
 [Anchors](#anchors-selectors-and-hashes).
 
+**Locked** (a decision or a requirement, optional): set once the owner records that users rely
+on the item as it is, so that a change to it needs a release of the kind its `lock_in` names (an
+unlocked item needs no particular release). It holds the item's `revision` when locked and what
+locked it: `"at"`, the version of the release whose review locked it, or `"why"`, the reason of a
+lock by hand (`amend item ID --locked WHY`; `--unlocked WHY` takes it off, a loosening). Once the
+item's revision differs from the one held, the item changed since it was locked. Locking never
+changes the rating.
+
+```json
+  "lock_in": "minor",
+  "locked": {"revision": "1cc3474d68f4", "why": "Scripts parse this output since 3.4."}
+```
+
 **Decision**: core, `question` (in plain words), `options` (OPTIONS), `ruling`, `chosen`
-`{"key", "because"}`, `rejected` `{KEY: "why"}`, `lock_in`, `grounds` (citations), `answers` (a
-question id, optional), `on_behalf` (optional):
+`{"key", "because"}`, `rejected` `{KEY: "why"}`, `lock_in`, `locked` (optional), `grounds`
+(citations), `answers` (a question id, optional), `on_behalf` (optional):
 `{"of": "nikessel", "grade": GRADE, "why": "One sentence."}`. `M015 missing-context` holds that the
 question is asked, that there are at least two options each with a summary, a gain and a cost, that
 `chosen` and every key of `rejected` name an option, and that every other option is rejected with a
