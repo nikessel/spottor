@@ -18,6 +18,7 @@ pub mod lint_text;
 pub mod move_item;
 pub mod new;
 pub mod options;
+pub mod release;
 pub mod render;
 pub mod review;
 pub mod show;

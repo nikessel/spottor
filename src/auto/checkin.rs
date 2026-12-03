@@ -62,11 +62,14 @@ pub fn covered_areas(spec: &Spec) -> BTreeMap<AreaCode, Covered> {
         .collect()
 }
 
-/// The revision each item has in a live check-in covering it, any one of them.
+/// The revision each item has in a live check-in of the owner's understanding covering it, any
+/// one of them. The review a release starts asks about lock-in, not understanding: it counts not.
 fn covered_at(spec: &Spec) -> BTreeMap<&ItemId, Vec<&Revision>> {
     let mut out: BTreeMap<&ItemId, Vec<&Revision>> = BTreeMap::new();
     for c in spec.check_ins.values() {
-        if c.core.status.is_retired() {
+        if c.core.status.is_retired()
+            || !matches!(c.of, crate::model::kinds::CheckInOf::Understanding(_))
+        {
             continue;
         }
         for (id, at) in &c.covers {

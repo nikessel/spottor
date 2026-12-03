@@ -12,7 +12,7 @@ use crate::model::graph::{Graph, Role};
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::{Answer, EnforcerAnchor, Options, Selector};
 use crate::model::kinds::{
-    Assumption, CheckIn, CheckInOf, Core, Decision, Dimension, Group, Item, Need, NonGoal,
+    Assumption, CheckIn, CheckInOf, Core, Decision, Dimension, Group, Item, LockIn, Need, NonGoal,
     Question, Report, Requirement, Spike,
 };
 use crate::model::lifecycle::Lifecycle;
@@ -38,6 +38,8 @@ pub const DICTIONARY: &str = "dictionary.md";
 pub const TRACE: &str = "trace.md";
 /// The page of the check-ins.
 pub const CHECK_INS: &str = "check-ins.md";
+/// The page of the releases.
+pub const RELEASES: &str = "releases.md";
 
 /// The page of an area, relative to the views directory.
 pub fn area_page(code: &AreaCode) -> PathBuf {
@@ -68,6 +70,7 @@ pub fn render_all(spec: &Spec) -> BTreeMap<PathBuf, String> {
     out.insert(PathBuf::from(DICTIONARY), dictionary(spec));
     out.insert(PathBuf::from(TRACE), trace(spec));
     out.insert(PathBuf::from(CHECK_INS), check_ins(spec));
+    out.insert(PathBuf::from(RELEASES), releases(spec));
     for (code, entry) in &spec.areas {
         out.insert(area_page(code), area(spec, code, entry, &rev));
     }
@@ -642,6 +645,7 @@ fn index(spec: &Spec) -> String {
         ("Dictionary", DICTIONARY),
         ("Trace table", TRACE),
         ("Check-ins", CHECK_INS),
+        ("Releases", RELEASES),
     ] {
         let l = p.page_link(name, std::path::Path::new(page));
         p.line(format!("- {l}"));
@@ -1159,9 +1163,21 @@ fn check_in(p: &mut Page<'_>, id: &ItemId, c: &CheckIn) {
             p.line(format!("- **Answered:** {}", inline(&u.answered)));
             p.line(format!("- **Outcome:** {}", inline(&u.outcome)));
         }
+        CheckInOf::Release(r) => {
+            p.line(format!(
+                "- **Release:** {}; {} of {} items answered",
+                r.version,
+                r.verdicts.len(),
+                c.covers.len()
+            ));
+        }
     }
     p.core_facts(&c.core);
     let stale: BTreeSet<&ItemId> = c.stale(p.spec).collect();
+    let verdicts = match &c.of {
+        CheckInOf::Release(r) => Some(&r.verdicts),
+        CheckInOf::Understanding(_) => None,
+    };
     for covered in c.covers.keys() {
         let l = p.label(covered);
         let mark = if stale.contains(covered) {
@@ -1169,11 +1185,110 @@ fn check_in(p: &mut Page<'_>, id: &ItemId, c: &CheckIn) {
         } else {
             ""
         };
-        p.line(format!("- **Covers:** {l}{mark}"));
+        let answer = match verdicts.map(|v| v.get(covered)) {
+            Some(Some(v)) => format!(": {}", text::release_verdict(v)),
+            Some(None) => ": not answered yet".to_owned(),
+            None => String::new(),
+        };
+        p.line(format!("- **Covers:** {l}{mark}{answer}"));
     }
     p.context(&c.core);
     p.reviews(&c.core);
     p.blank();
+}
+
+/// The releases done; each planned release with the changes to locked items aimed at it; the
+/// changes to locked items that no planned release can carry; the reviews releases started.
+fn releases(spec: &Spec) -> String {
+    let mut p = Page::new(spec, 0, &format!("{}: releases", spec.file.title));
+    p.line("The releases recorded, the planned ones with the changes to locked items each carries, and the changes that none can carry.");
+    p.blank();
+    let rel = &spec.file.releases;
+    p.line("## Done");
+    p.blank();
+    if rel.done.is_empty() {
+        p.line("None recorded.");
+    } else {
+        p.line("| version | date | base |");
+        p.line("|---|---|---|");
+        for r in &rel.done {
+            let base = r
+                .base
+                .as_deref()
+                .map_or("-".to_owned(), |b| code(b.get(..12).unwrap_or(b)));
+            p.line(format!("| {} | {} | {base} |", r.version, r.date));
+        }
+    }
+    p.blank();
+    let changes = crate::rel::changes(spec);
+    p.line("## Planned");
+    p.blank();
+    if rel.planned.is_empty() {
+        p.line("None planned.");
+        p.blank();
+    }
+    for v in &rel.planned {
+        let kind = rel.kind_of(v).map_or("no next release", |k| k.as_str());
+        p.line(format!("### {v} ({kind})"));
+        p.blank();
+        let carries: Vec<&str> = [LockIn::Patch, LockIn::Minor, LockIn::Major]
+            .into_iter()
+            .filter(|l| rel.kind_of(v).is_some_and(|k| k.carries(*l)))
+            .map(text::lock_in)
+            .collect();
+        if !carries.is_empty() {
+            p.line(format!(
+                "It can carry changes to locked items rated {}.",
+                carries.join(", ")
+            ));
+            p.blank();
+        }
+        let aimed: Vec<_> = changes
+            .iter()
+            .filter(|c| c.aim.as_ref() == Some(v))
+            .collect();
+        if aimed.is_empty() {
+            p.line("No change to a locked item is aimed at it.");
+        }
+        for c in aimed {
+            let l = p.label(&c.id);
+            p.line(format!("- {l}: rated {}", text::lock_in(c.rating)));
+        }
+        p.blank();
+    }
+    p.line("## Changes no planned release can carry");
+    p.blank();
+    let unaimed: Vec<_> = changes.iter().filter(|c| c.aim.is_none()).collect();
+    if unaimed.is_empty() {
+        p.line("None.");
+    }
+    for c in unaimed {
+        let l = p.label(&c.id);
+        p.line(format!("- {l}: rated {}", text::lock_in(c.rating)));
+    }
+    p.blank();
+    p.line("## Reviews");
+    p.blank();
+    let reviews: Vec<_> = spec
+        .check_ins
+        .iter()
+        .filter_map(|(id, c)| match &c.of {
+            CheckInOf::Release(r) => Some((ItemId::CheckIn(*id), r, c.covers.len())),
+            CheckInOf::Understanding(_) => None,
+        })
+        .collect();
+    if reviews.is_empty() {
+        p.line("None started.");
+    }
+    for (id, r, n) in reviews {
+        let l = p.label(&id);
+        p.line(format!(
+            "- {l}: release {}, {} of {n} items answered",
+            r.version,
+            r.verdicts.len()
+        ));
+    }
+    p.finish()
 }
 
 // ---------------------------------------------------------------------------------------------

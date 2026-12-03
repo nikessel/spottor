@@ -64,6 +64,9 @@ pub struct Writer {
     pub loosen: bool,
     /// Why, recorded on each write whose act names its reason (an item locked or unlocked).
     pub why: Option<crate::model::text::NonEmptyText>,
+    /// The planned release a change to a locked item is aimed at (`--release`); none, the
+    /// smallest planned release that can carry it.
+    pub release: Option<semver::Version>,
 }
 
 /// Why a transaction stopped.
@@ -287,6 +290,7 @@ impl<'a> Transaction<'a, Opened> {
         }
         let mut modes = Vec::new();
         let mut departures = Departures::new();
+        let mut aimed = 0;
         for t in touched {
             // A write or review of an item's text records the revision of each term it uses.
             if let Touch::Item(id, WriteAct::Created | WriteAct::Amended | WriteAct::Reviewed) = &t
@@ -301,7 +305,16 @@ impl<'a> Transaction<'a, Opened> {
                 &t,
                 free,
                 &mut departures,
+                &mut aimed,
             )?);
+        }
+        if let Some(v) = &writer.release
+            && aimed == 0
+        {
+            return Err(ChangeError::Refused(format!(
+                "--release {v} aims a change to a locked item, and this write changes none"
+            ))
+            .into());
         }
         for ((scope, work, mode), targets) in departures {
             self.base.auto.note(format!(
@@ -334,6 +347,7 @@ fn record(
     touch: &Touch,
     free: bool,
     departures: &mut Departures,
+    aimed: &mut usize,
 ) -> Result<Mode, TxError> {
     let (target, act) = match touch {
         Touch::Item(id, act) => (id.to_string(), *act),
@@ -368,6 +382,11 @@ fn record(
             .or_default()
             .push(target.clone());
     }
+    let release = match touch {
+        Touch::Item(id, _) => aim(before, spec, id, writer.release.as_ref())?,
+        _ => None,
+    };
+    *aimed += usize::from(release.is_some());
     let rec = WriteRecord {
         date: writer.date,
         act,
@@ -376,6 +395,7 @@ fn record(
         why: matches!(act, WriteAct::Locked | WriteAct::Unlocked)
             .then(|| writer.why.clone())
             .flatten(),
+        release,
     };
     let writes = match touch {
         Touch::Item(id, _) => spec
@@ -394,6 +414,35 @@ fn record(
     };
     writes.push(rec);
     Ok(mode)
+}
+
+/// The planned release a write that changes a locked item aims the change at: the one `named`
+/// (refused where it is not planned or cannot carry the item's rating), else the one the item's
+/// change goes in already. `None` where the write changes no locked item, or no planned release
+/// can carry it (which the check reports).
+fn aim(
+    before: &Spec,
+    after: &Spec,
+    id: &ItemId,
+    named: Option<&semver::Version>,
+) -> Result<Option<semver::Version>, ChangeError> {
+    let Some((rating, Some(_))) = crate::model::lock::of(after, id) else {
+        return Ok(None);
+    };
+    let (Some(was), Some(now)) = (before.item(id), after.item(id)) else {
+        return Ok(None);
+    };
+    let retired = |i: crate::model::spec::ItemRef<'_>| i.core().status.is_retired();
+    if was.revision() == now.revision() && retired(was) == retired(now) {
+        return Ok(None);
+    }
+    match named {
+        Some(v) => match crate::rel::aim_refused(after, id, rating, v) {
+            Some(why) => Err(ChangeError::Refused(why)),
+            None => Ok(Some(v.clone())),
+        },
+        None => Ok(crate::rel::aim(after, id, rating)),
+    }
 }
 
 impl<'a> Transaction<'a, Changed> {

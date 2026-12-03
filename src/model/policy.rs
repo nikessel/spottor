@@ -193,6 +193,50 @@ pub struct Policy {
     /// How long an item may go without a review.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub review_every: Option<Wait>,
+    /// Who answers the review a release starts; unset, anyone may.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_review: Option<ReleaseReviewer>,
+}
+
+/// Who answers the review a release starts of the items a policy reaches, from the least strict.
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    Serialize,
+    Deserialize,
+    clap::ValueEnum,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum ReleaseReviewer {
+    /// No review asks about them.
+    None,
+    /// Anyone may answer, the agent too: the review can be automated.
+    Agent,
+    /// The owner answers: an answer at a mode the owner did not answer is refused.
+    Owner,
+}
+
+impl ReleaseReviewer {
+    /// The word for it.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ReleaseReviewer::None => "none",
+            ReleaseReviewer::Agent => "agent",
+            ReleaseReviewer::Owner => "owner",
+        }
+    }
+}
+
+impl fmt::Display for ReleaseReviewer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 /// A wait in days, to compare two.
@@ -234,7 +278,13 @@ impl Policy {
             (Some(a), Some(b)) => Some(if days(b) < days(a) { b } else { a }),
             (a, b) => a.or(b),
         };
+        self.release_review = self.release_review.max(other.release_review);
         self
+    }
+
+    /// Who answers the review a release starts: as set, else anyone.
+    pub fn release_reviewer(&self) -> ReleaseReviewer {
+        self.release_review.unwrap_or(ReleaseReviewer::Agent)
     }
 
     /// The level its lints raise `code` to, if they raise it: the highest of the entries that
@@ -281,6 +331,11 @@ impl Policy {
         }
         if let Some(w) = self.review_every {
             out.push(format!("a review every {w}"));
+        }
+        match self.release_review {
+            Some(ReleaseReviewer::None) => out.push("no release review".to_owned()),
+            Some(r) => out.push(format!("release reviews answered by the {r}")),
+            None => {}
         }
         out
     }

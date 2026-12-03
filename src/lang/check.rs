@@ -118,6 +118,7 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
                 ("answered", TextKind::Prose, u.answered.as_str()),
                 ("outcome", TextKind::Prose, u.outcome.as_str()),
             ]),
+            crate::model::kinds::CheckInOf::Release(_) => {}
         },
     }
     out

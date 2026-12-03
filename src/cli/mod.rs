@@ -54,6 +54,10 @@ pub struct Cli {
     /// mode, lower a risk. Check with the owner first.
     #[arg(long, global = true)]
     pub loosen: bool,
+    /// Aim this write's change to a locked item at a planned release, instead of the smallest
+    /// planned release that can carry it.
+    #[arg(long, global = true, value_name = "VERSION")]
+    pub release: Option<semver::Version>,
     /// The command.
     #[command(subcommand)]
     pub command: Command,
@@ -114,6 +118,8 @@ pub enum Command {
     AllowParser(allow_parser::AllowParserArgs),
     /// Totals of modes, causes and time.
     Stats(stats::StatsArgs),
+    /// Record a release, plan or unplan one, or answer the review a release started.
+    Release(release::ReleaseArgs),
 }
 
 /// Why a command could not run (exit code 2).
@@ -195,6 +201,7 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Anchor(a) => anchor::run(&env, a),
         Command::Which(a) => which::run(&env, a),
         Command::AllowParser(a) => allow_parser::run(&env, a),
+        Command::Release(a) => release::run(&env, a),
     }
 }
 

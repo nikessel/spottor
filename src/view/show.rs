@@ -245,14 +245,22 @@ pub struct LockShown {
     pub locked: String,
     /// What a change to it costs now, in words.
     pub price: String,
+    /// Where it is locked and changed since: the planned release its change goes in, in words.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aim: Option<String>,
 }
 
 fn lock_shown(spec: &Spec, id: &ItemId, now: &Revision) -> Option<LockShown> {
     let (lock_in, held) = crate::model::lock::of(spec, id)?;
+    let aim = crate::rel::changed(spec, id).then(|| match crate::rel::aim(spec, id, lock_in) {
+        Some(v) => format!("its change goes in the planned release {v}"),
+        None => "no planned release can carry its change".to_owned(),
+    });
     Some(LockShown {
         lock_in,
         locked: text::lock(held, now),
         price: crate::model::lock::price(spec, id)?.to_string(),
+        aim,
     })
 }
 
@@ -326,6 +334,7 @@ fn body(item: ItemRef<'_>) -> &str {
         ItemRef::Spike(i) => &i.aim,
         ItemRef::CheckIn(i) => match &i.of {
             CheckInOf::Understanding(u) => &u.asked,
+            CheckInOf::Release(_) => &i.core.title,
         },
     }
 }
@@ -568,6 +577,7 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
                     "Asked: {}\n  Answered: {}\n  Outcome: {}",
                     u.asked, u.answered, u.outcome
                 ),
+                CheckInOf::Release(r) => release_review(r, c.covers.len()),
             },
             _ => body(item).to_owned(),
         },
@@ -682,6 +692,9 @@ impl Shown {
                 l.locked
             ));
             line(format!("  a change: {}", l.price));
+            if let Some(aim) = &l.aim {
+                line(format!("  changed since its lock: {aim}"));
+            }
         }
         // A decision the owner has not seen puts its answer after its options.
         let fold = self.kind == ItemKind::Decision && self.last_seen.is_none();
@@ -793,4 +806,14 @@ impl Shown {
         }
         s
     }
+}
+
+/// A release review in words: the release, and how many of the items it covers are answered.
+fn release_review(r: &crate::model::kinds::ReleaseReview, covered: usize) -> String {
+    let locked = r.verdicts.values().filter(|v| v.locked).count();
+    format!(
+        "Review of release {}: {} of {covered} items answered, {locked} locked",
+        r.version,
+        r.verdicts.len()
+    )
 }

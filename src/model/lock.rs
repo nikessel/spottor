@@ -59,11 +59,15 @@ impl fmt::Display for LockedBy {
 }
 
 /// What a change to an item costs now.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Price {
     /// Not locked: a change needs no particular release.
     Free,
-    /// Locked: a change needs a release of the kind its rating names; `never`, none can carry it.
+    /// Locked, and a planned release can carry a change: the smallest that can, which a change
+    /// goes in.
+    Planned(LockIn, semver::Version),
+    /// Locked, and no planned release can carry a change: it needs a release of the kind its
+    /// rating names; `never`, none can carry it.
     Release(LockIn),
 }
 
@@ -71,6 +75,11 @@ impl fmt::Display for Price {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Price::Free => f.write_str("free: not locked, so a change needs no particular release"),
+            Price::Planned(l, v) => write!(
+                f,
+                "cheap now: locked, rated {}, and the planned release {v} can carry a change",
+                crate::view::text::lock_in(*l)
+            ),
             Price::Release(LockIn::Never) => {
                 f.write_str("locked, and rated never: no release can carry a change")
             }
@@ -111,12 +120,16 @@ pub fn slot<'a>(spec: &'a mut Spec, id: &ItemId) -> Option<&'a mut Option<Lock>>
     }
 }
 
-/// What a change to a decision or a requirement costs now: free while it is unlocked, else a
-/// release of the kind its rating names. `None` for any other kind.
+/// What a change to a decision or a requirement costs now: free while it is unlocked; cheap
+/// while a planned release can carry it; else a release of the kind its rating names. `None` for
+/// any other kind.
 pub fn price(spec: &Spec, id: &ItemId) -> Option<Price> {
     of(spec, id).map(|(rating, lock)| match lock {
         None => Price::Free,
-        Some(_) => Price::Release(rating),
+        Some(_) => match spec.file.releases.carriers(rating).next() {
+            Some(v) => Price::Planned(rating, v.clone()),
+            None => Price::Release(rating),
+        },
     })
 }
 

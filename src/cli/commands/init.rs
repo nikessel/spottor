@@ -137,6 +137,7 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
         },
         policies: BTreeMap::new(),
         checkins: None,
+        releases: Default::default(),
         criticality: None,
         writes: vec![WriteRecord {
             date: env.today,
@@ -144,6 +145,7 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
             mode: writer.mode.clone().unwrap_or(Mode::Autonomous),
             author: writer.author,
             why: None,
+            release: None,
         }],
     };
     let mut files: Vec<(PathBuf, Vec<u8>)> = render(&Spec::new(file))?

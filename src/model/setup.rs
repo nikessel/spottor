@@ -434,6 +434,9 @@ pub struct SpecFile {
     /// The check-ins: the areas they cover, when one is due and what due does; absent, off.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub checkins: Option<super::checkins::Checkins>,
+    /// The releases done and planned; absent, none.
+    #[serde(default, skip_serializing_if = "super::release::Releases::is_empty")]
+    pub releases: super::release::Releases,
     /// What a failure costs.
 
     #[serde(default, skip_serializing_if = "Option::is_none")]

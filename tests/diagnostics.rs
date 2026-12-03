@@ -305,6 +305,7 @@ fn arrange(wanted: Code) -> Lab {
                         name: "tester".into(),
                     },
                     why: None,
+                    release: None,
                 }]
             });
         }
@@ -319,6 +320,7 @@ fn arrange(wanted: Code) -> Lab {
                         name: "tester".into(),
                     },
                     why: None,
+                    release: None,
                 }]
             });
         }
@@ -360,6 +362,15 @@ fn arrange(wanted: Code) -> Lab {
                 serde_json::json!({"areas": ["ZZ"], "due_after": 1, "due": "warning"}),
             )
             .unwrap();
+            lab.fx.save();
+        }
+        Code::LockedChangeUnplanned => {
+            // Locked at a revision it no longer has, with no release planned.
+            let id = lab.fx.decision("ZZ", 1);
+            let why = spottor::model::text::NonEmptyText::new("Scripts parse it.").unwrap();
+            let rev = Revision::parse("000000000000").unwrap();
+            lab.fx.spec.decisions.get_mut(&id).unwrap().locked =
+                Some(spottor::model::lock::Lock::by_hand(rev, why));
             lab.fx.save();
         }
         Code::OverlappingPeriods => {

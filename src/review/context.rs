@@ -131,6 +131,7 @@ mod tests {
             mode,
             author,
             why: None,
+            release: None,
         }
     }
 

@@ -291,6 +291,13 @@ fn policies(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
                 word(a.review_every),
             );
         }
+        if b.release_review.is_some() && a.release_review < b.release_review {
+            push(
+                "reviewer of releases",
+                word(b.release_review),
+                word(a.release_review),
+            );
+        }
     }
 }
 
@@ -350,6 +357,13 @@ fn locks(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
         .chain(before.requirements.keys().cloned().map(ItemId::Requirement));
     for id in ids {
         let held = |spec: &Spec| lock::of(spec, &id).and_then(|(_, l)| l.cloned());
+        // A release drops the lock of a retired item it ships: nothing is left to change.
+        let retired = after
+            .item(&id)
+            .is_some_and(|i| i.core().status.is_retired());
+        if retired {
+            continue;
+        }
         if let (Some(was), Some((_, None))) = (held(before), lock::of(after, &id)) {
             out.push(Loosening {
                 touch: Touch::Item(id.clone(), WriteAct::Loosened),

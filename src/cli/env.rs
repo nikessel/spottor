@@ -49,6 +49,7 @@ pub struct Env {
     for_owner: Option<String>,
     author: Option<String>,
     loosen: bool,
+    release: Option<semver::Version>,
 }
 
 impl Env {
@@ -74,6 +75,7 @@ impl Env {
             for_owner: cli.for_owner.clone(),
             author: cli.author.clone(),
             loosen: cli.loosen,
+            release: cli.release.clone(),
         })
     }
 
@@ -215,6 +217,7 @@ impl Env {
             author,
             loosen: self.loosen,
             why: None,
+            release: self.release.clone(),
         })
     }
 

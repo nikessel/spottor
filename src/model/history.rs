@@ -561,6 +561,8 @@ pub enum WriteAct {
     Locked,
     /// Its lock was taken off: a change needs no particular release.
     Unlocked,
+    /// A release was recorded: in the setup, or on a locked item whose change it shipped.
+    Released,
 }
 
 /// One write to an item.
@@ -577,6 +579,9 @@ pub struct WriteRecord {
     /// Why, for an act that names its reason: an item locked or unlocked by hand.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub why: Option<NonEmptyText>,
+    /// The planned release a change to a locked item is aimed at.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release: Option<semver::Version>,
 }
 
 #[cfg(test)]

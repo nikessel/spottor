@@ -23,6 +23,7 @@ fn writer(mode: Option<Mode>) -> Writer {
         },
         loosen: false,
         why: None,
+        release: None,
     }
 }
 

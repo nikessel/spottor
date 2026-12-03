@@ -56,8 +56,10 @@ pub fn help_of(path: &[&str]) -> Help {
         [
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
             | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "anchor"
-            | "check" | "context" | "options"),
+            | "check" | "context" | "options" | "release"),
         ] => command_rules(name),
+        // Each subcommand of `release` keeps the rules of its command.
+        ["release", "plan" | "unplan" | "answer"] => command_rules("release"),
         // Each subcommand of `term` and `word` keeps the rules of its command.
         [name @ ("term" | "word"), _] => command_rules(name),
         // `allow-parser` writes the user's trust list, not the spec.

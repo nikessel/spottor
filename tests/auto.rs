@@ -37,6 +37,7 @@ fn person(mode: Option<Mode>) -> Writer {
         },
         loosen: false,
         why: None,
+        release: None,
     }
 }
 
@@ -49,6 +50,7 @@ fn write(mode: Mode, act: WriteAct) -> WriteRecord {
             name: "nikessel".into(),
         },
         why: None,
+        release: None,
     }
 }
 

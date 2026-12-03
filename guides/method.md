@@ -156,6 +156,30 @@ which a policy can enforce; an owner may want low autonomy on something that is 
 understand it in detail. The owner may ask for a check-in on anything at any time. A check-in
 that only lists what changed is wasted: ask about the trade-offs.
 
+## Releases and lock-in
+
+Each decision and requirement rates which release could undo it: `patch` (users see no
+difference), `minor` (undone by adding, with the old way kept), `major` (users' files, scripts or
+tools must change), or `never`. The rating never changes with time. What changes is whether
+users rely on the item yet: once the owner records it as locked, at a release review or by hand,
+a change to it needs a release of the kind its rating names; an unlocked item needs none.
+
+Record each release with `spottor release VERSION` before tagging it, and tag the commit that
+adds the record. Plan the next ones with `release plan VERSION`, several at once if need be: a
+patch can ship while a major is still being built. A change to a locked item goes in the
+smallest planned release that can carry it, and `release` refuses a release that would ship a
+change too large for it, or one meant for a later release.
+
+Every release starts a review of the items it ships that are not locked: lock what users now
+rely on, leave the rest unlocked, and correct a rating or a risk that turned out wrong. How much
+of that review is automated follows the risk policy of each level: the agent may answer at
+some levels, and the owner every time at the highest.
+
+An existing code base records the version it is at as its first release; nothing is locked
+wholesale. Grow its spec from the riskiest areas first, and lock by hand what users rely on
+already. A review covers only what the spec holds, which keeps it short. Split a large code base
+into several specs, and take them one at a time.
+
 ## How much to ask at once
 
 How many questions to put in one batch, how many items to review in one sitting, how many options

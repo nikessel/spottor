@@ -91,6 +91,7 @@ pub fn spec_file() -> SpecFile {
         },
         policies: BTreeMap::new(),
         checkins: None,
+        releases: Default::default(),
         criticality: None,
         writes: Vec::new(),
     }

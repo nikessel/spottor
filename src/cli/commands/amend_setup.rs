@@ -15,7 +15,7 @@ use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::AreaCode;
 use crate::model::kinds::Risk;
-use crate::model::policy::{LintKey, Policy, Raised};
+use crate::model::policy::{LintKey, Policy, Raised, ReleaseReviewer};
 use crate::model::setup::{ContextSetup, Criticality, Layer, SpecFile, Wait};
 use crate::model::{ItemKind, Spec};
 use crate::write::{ChangeError, Touch};
@@ -165,6 +165,8 @@ pub enum PolicyField {
     Checkins,
     /// The interval of review.
     ReviewEvery,
+    /// Who answers the review a release starts.
+    ReleaseReview,
 }
 
 /// The risk policy of a level, set with `amend spec --policy LEVEL`.
@@ -197,8 +199,12 @@ pub struct PolicyArgs {
     /// How long an item at this level may go without a review, as `8w` or `30d`.
     #[arg(long, value_name = "WAIT", requires = "policy")]
     pub review_every: Option<Wait>,
-    /// Remove a field of the policy: grounds, owner-decides, full-context, checkins or
-    /// review-every; loosens a limit.
+    /// Who answers the review a release starts of the items at this level: `owner` (the owner
+    /// answers), `agent` (anyone may) or `none` (no review asks about them).
+    #[arg(long, value_name = "WHO", value_enum, requires = "policy")]
+    pub release_review: Option<ReleaseReviewer>,
+    /// Remove a field of the policy: grounds, owner-decides, full-context, checkins,
+    /// review-every or release-review; loosens a limit.
     #[arg(long, value_name = "FIELD", value_enum, requires = "policy")]
     pub unset: Vec<PolicyField>,
     /// Drop the policy of a level of risk, so the level changes nothing; loosens every limit it set.
@@ -244,6 +250,9 @@ impl PolicyArgs {
         if let Some(w) = self.review_every {
             p.review_every = Some(w);
         }
+        if let Some(r) = self.release_review {
+            p.release_review = Some(r);
+        }
         for field in &self.unset {
             match field {
                 PolicyField::Grounds => p.evidence.grounds = None,
@@ -251,6 +260,7 @@ impl PolicyArgs {
                 PolicyField::FullContext => p.evidence.full_context = false,
                 PolicyField::Checkins => p.checkins = false,
                 PolicyField::ReviewEvery => p.review_every = None,
+                PolicyField::ReleaseReview => p.release_review = None,
             }
         }
         if let Some(why) = work_above_policy(file.autonomy.ceiling, level, p) {

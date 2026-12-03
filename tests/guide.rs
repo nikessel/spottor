@@ -567,3 +567,23 @@ fn the_method_guide_says_more_autonomy_leaves_the_owner_knowing_less() {
     assert!(section.contains("`spottor new check-in`"), "{section}");
     assert!(!section.contains("`spottor checkin`"), "{section}");
 }
+
+#[test]
+fn the_method_guide_says_how_releases_lock_items() {
+    let d = tempfile::tempdir().unwrap();
+    let method = stdout(&spottor(d.path(), &["guide"]));
+    let section = method
+        .split("\n## ")
+        .find(|s| s.starts_with("Releases and lock-in"))
+        .expect("a section on releases");
+    let flat = section.split_whitespace().collect::<Vec<_>>().join(" ");
+    for words in [
+        "`spottor release VERSION` before tagging it",
+        "Every release starts a review of the items it ships that are not locked",
+        "How much of that review is automated follows the risk policy of each level",
+        "records the version it is at as its first release; nothing is locked",
+        "Split a large code base into several specs",
+    ] {
+        assert!(flat.contains(words), "{words}: {section}");
+    }
+}

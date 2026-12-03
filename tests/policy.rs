@@ -574,6 +574,7 @@ fn written(f: &mut Fixture, id: &ItemId, dates: &[(&str, WriteAct)]) {
                 name: "tester".into(),
             },
             why: None,
+            release: None,
         })
         .collect();
 }

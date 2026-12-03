@@ -22,6 +22,8 @@ pub enum Group {
     Auto,
     /// Parsers.
     Parse,
+    /// Releases.
+    Release,
     /// Checks a strict project turns on.
     Strict,
     /// Checks only the pedantic want.
@@ -39,13 +41,14 @@ impl Group {
             Group::Anchor => "anchor",
             Group::Auto => "auto",
             Group::Parse => "parse",
+            Group::Release => "release",
             Group::Strict => "strict",
             Group::Pedantic => "pedantic",
         }
     }
 
     /// Every group.
-    pub const ALL: [Group; 9] = [
+    pub const ALL: [Group; 10] = [
         Group::Model,
         Group::Store,
         Group::Review,
@@ -53,6 +56,7 @@ impl Group {
         Group::Anchor,
         Group::Auto,
         Group::Parse,
+        Group::Release,
         Group::Strict,
         Group::Pedantic,
     ];
@@ -170,6 +174,9 @@ codes! {
     DecidedForOwner = ("A007", "decided-for-owner", Deny, Free, [Auto]);
     /// A covered area due a check-in, where the spec's setting says a due check-in warns.
     CheckinDue = ("A008", "checkin-due", Warn, Free, [Auto]);
+
+    /// A locked item changed since its lock that no planned release can carry.
+    LockedChangeUnplanned = ("V001", "locked-change-unplanned", Warn, Free, [Release]);
 
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);

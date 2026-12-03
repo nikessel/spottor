@@ -831,12 +831,40 @@ pub struct Understanding {
     pub outcome: String,
 }
 
+/// The answer a release review records for one item it covers: whether it is locked now, and a
+/// rating or risk the review corrected.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReleaseVerdict {
+    /// Whether the item is locked from this release on.
+    pub locked: bool,
+    /// The lock-in rating the review set, where it corrected it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lock_in: Option<LockIn>,
+    /// The risk the review set, where it corrected it (a requirement's own).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub risk: Option<Risk>,
+}
+
+/// The review a release starts: the release, and the answer for each item it covers so far.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReleaseReview {
+    /// The release that started it.
+    pub version: semver::Version,
+    /// The answer for each covered item answered so far.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub verdicts: BTreeMap<ItemId, ReleaseVerdict>,
+}
+
 /// What a check-in records.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CheckInOf {
     /// The owner's understanding of the items it covers.
     Understanding(Understanding),
+    /// The review a release started of the items it shipped that were not locked.
+    Release(ReleaseReview),
 }
 
 /// A check-in: a record of what the owner understood of some items at the time, which stays true

@@ -10,6 +10,7 @@ pub mod guide;
 pub mod lang;
 pub mod model;
 pub mod parse;
+pub mod rel;
 pub mod review;
 pub mod store;
 pub mod view;

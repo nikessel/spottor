@@ -112,8 +112,12 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
   `moved`, `setup`, `context` (a write of the context or of the options alone), `loosened` (a
   write that loosened a limit on the agent with `--loosen`, recorded beside its own act on what it
-  loosened), `locked` and `unlocked` (a lock put on or taken off a decision or a requirement).
-  `writes[].why` (optional) is the reason a lock or an unlock by hand gave.
+  loosened), `locked` and `unlocked` (a lock put on or taken off a decision or a requirement),
+  `released` (a release recorded, in the setup and on each locked item whose change it shipped).
+  `writes[].why` (optional) is the reason a lock or an unlock by hand gave. `writes[].release`
+  (optional) is the planned release a write that changed a locked item aimed the change at: the
+  one `--release VERSION` named, else the smallest planned release that can carry the item's
+  rating.
 - **Mode:** one string, naming what the owner saw and how they answered:
   `"autonomous"` (the setup let the agent choose), `"delegated"` (the owner told the agent to
   decide), `"facts_only"`, `"options:agent_first:picked|own"`,
@@ -203,8 +207,9 @@ on the item as it is, so that a change to it needs a release of the kind its `lo
 unlocked item needs no particular release). It holds the item's `revision` when locked and what
 locked it: `"at"`, the version of the release whose review locked it, or `"why"`, the reason of a
 lock by hand (`amend item ID --locked WHY`; `--unlocked WHY` takes it off, a loosening). Once the
-item's revision differs from the one held, the item changed since it was locked. Locking never
-changes the rating.
+item's revision differs from the one held, or once it is retired, the item changed since it was
+locked. Locking never changes the rating. A release that ships the change pins `revision` anew
+(and takes the lock off a retired item).
 
 ```json
   "lock_in": "minor",
@@ -236,7 +241,13 @@ each other; `link` and `new decision --answers` write both, and one without the 
 the owner's answer from memory, `outcome`), `covers` (each item covered, with its revision at the
 check-in). `new check-in` writes it active at once. The covered items are not citations: one that
 changes never makes the check-in due, and makes it stale for that item (shown by `show` and the
-views). The whole of `understanding` and `covers` is the revision; the texts are prose.
+views). The whole of `understanding` and `covers` is the revision; the texts are prose. A review
+that a release starts holds `release` in place of `understanding`: `version`, and `verdicts`, the
+answer for each covered item answered so far (`locked`, with `lock_in` or `risk` where the review
+corrected it). `release VERSION` writes it proposed, covering each live decision and requirement
+that is not locked, that no release review covers at its revision now, and whose policy does not
+set `release_review` to `none`; `release answer` records answers and sets it active once every
+covered item has one. Only check-ins of `understanding` count towards due check-ins.
 
 ```json
 {
@@ -291,8 +302,10 @@ left (the id was provisional and is the main branch's item's).
   "policies": {"high": {"ceiling": "recommend", "work": "options:owner_first",
                          "lints": {"requirement-not-built": "deny"},
                          "evidence": {"grounds": "medium", "owner_decides": true, "full_context": true},
-                         "checkins": true, "review_every": "8w"}},
+                         "checkins": true, "review_every": "8w", "release_review": "owner"}},
   "checkins": {"areas": ["STORE"], "due_after": 20, "due": "note"},
+  "releases": {"done": [{"version": "1.4.0", "date": "2027-01-10", "base": "bd4b004e…"}],
+               "planned": ["1.4.1", "2.0.0"]},
   "criticality": {"level": "low", "cost": "A bug costs rework, not data."},
   "writes": [ … ]
 }
@@ -332,7 +345,10 @@ grounds-below-policy`; `evidence.owner_decides` makes a decision taken on the ow
 `A007 decided-for-owner`; `evidence.full_context` asks a decision for every level of its context
 and makes `M015 missing-context` an error for it. `review_every` (a wait, `8w`) brings an item
 back for review (`R001`) once that long has passed since it was last created, amended or
-reviewed. `checkins` says that check-ins cover the level. `amend spec --policy LEVEL` changes
+reviewed. `checkins` says that check-ins cover the level. `release_review` says who answers the
+review a release starts of the items at that level: `owner` (an answer at `autonomous` or
+`delegated` is refused), `agent` (anyone; the same as unset) or `none` (no review asks about
+them); a later value is the stricter. `amend spec --policy LEVEL` changes
 a policy; easing any field, or dropping a policy, is a loosening. A write that sets a policy or
 raises a risk adds no error by that alone: the transaction counts the errors before under the
 policies and risks after.
@@ -344,6 +360,21 @@ now. `due` says what due does: `nothing` (the views show it), `note` (a note aft
 at the end of `check`) or `warning` (`A008 checkin-due` on the area, and the note after each
 write). `amend spec --checkins-...` changes it; turning it off, dropping an area, a larger
 `due_after` or a lesser `due` is a loosening.
+
+`releases` (optional) holds the releases `done`, oldest first, each with its `version`, the
+`date` it was recorded and `base`, the commit git's `HEAD` named then (absent outside git), and
+the releases `planned`. Every version is a semantic version without pre-release or build part.
+`spottor release VERSION` records one: the first takes any version (an existing code base notes
+the version it is at; nothing is locked by it); a later one must be the next patch, minor or
+major of the last, where before 1.0.0 the first number that is not zero counts as the major
+(cargo's rule: 0.4.1 to 0.4.2 is a minor, 0.4.1 to 0.5.0 a major). A release of a kind carries a
+change to a locked item rated that kind or lower; `never` none. The release is refused, with
+each reason (`--format json`: `{"refused": [{"item", "why"}]}`, exit code 1), while a locked item
+changed that it cannot carry, or whose change is aimed at a later planned release. `release plan
+VERSION` plans a next release of the last one (several at once); recording a release drops the
+planned ones at or below it. Run `release` before tagging: the commit that adds the record is the
+one to tag. `V001 locked-change-unplanned` reports a locked item that changed with no planned
+release to carry it.
 
 ## `areas/CODE/area.json`
 
@@ -421,7 +452,9 @@ what comes back, decisions taken on the owner's behalf least sure first, open qu
 spec-wide reports), `decisions.md`, `dictionary.md` and `trace.md` (each requirement with its
 enforcers, anchors, the modes of its code and stale links), and `check-ins.md` (the areas
 check-ins cover, how many of their items no check-in covers and whether each is due, then each
-check-in with its covered items, stale ones marked). They are a pure function of the spec, with no
+check-in with its covered items, stale ones marked), and `releases.md` (the releases done, each
+planned release with the changes to locked items aimed at it, the changes no planned release can
+carry, and the reviews releases started). They are a pure function of the spec, with no
 date in them. They are generated, so they are not committed: `render` also writes
 `views/.gitignore`, which tells git to ignore the whole directory. A write through the transaction
 leaves the views alone, and `check` does not read them; run `render` again to bring them up to

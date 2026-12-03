@@ -19,6 +19,7 @@ pub mod link;
 pub mod lock;
 pub mod point;
 pub mod policy;
+pub mod release;
 pub mod reviewlog;
 pub mod revision;
 pub mod setup;

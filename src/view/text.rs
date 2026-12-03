@@ -40,6 +40,19 @@ pub fn lock(lock: Option<&Lock>, now: &Revision) -> String {
     }
 }
 
+/// A release review's answer for one item: `locked` or `not locked`, with a rating or risk the
+/// review set.
+pub fn release_verdict(v: &crate::model::kinds::ReleaseVerdict) -> String {
+    let mut out = if v.locked { "locked" } else { "not locked" }.to_owned();
+    if let Some(l) = v.lock_in {
+        out.push_str(&format!(", lock-in {}", lock_in(l)));
+    }
+    if let Some(r) = v.risk {
+        out.push_str(&format!(", risk {}", risk(r)));
+    }
+    out
+}
+
 /// A dimension kind word.
 pub fn dimension_kind(k: DimensionKind) -> &'static str {
     match k {
@@ -74,6 +87,7 @@ pub fn write_act(a: WriteAct) -> &'static str {
         WriteAct::Context => "context",
         WriteAct::Locked => "locked",
         WriteAct::Unlocked => "unlocked",
+        WriteAct::Released => "released",
     }
 }
 
