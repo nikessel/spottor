@@ -10,7 +10,7 @@
     "overview": "`check --base REV` copies the base commit's tree out of git, checks the spec as it was there, and drops each finding whose code and subject it already had, following moved ids to the ids they hold now; it says how many it hid. A spec missing at the base makes everything new. Two limits: the base is checked with the configuration of the working tree, and a custom parser is not allowed at the base, so its anchors fail there, which can hide a new error of the same kind.",
     "as_of": {
       "revision": "003e31ea5dcc",
-      "code": "596b3c692367"
+      "code": "1237cf27b71b"
     }
   },
   "review": {
@@ -251,6 +251,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -465,6 +465,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF the setup of a spec lacks a ceiling or a working mode, THEN spottor SHALL refuse every write to the spec.",
@@ -516,7 +528,7 @@
     },
     "terms": {
       "ceiling": "7fec1e26ff70",
-      "setup": "985c089dfba3",
+      "setup": "ac7b715a895e",
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904",
       "working mode": "75831a2e6e97"

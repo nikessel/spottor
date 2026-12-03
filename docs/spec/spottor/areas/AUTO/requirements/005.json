@@ -8,7 +8,7 @@
   "context": {
     "summary": "A write above its ceiling is refused, so the limit the owner set on how far the agent goes holds (F6), rather than being only reported.",
     "overview": "A **ceiling** is the highest rung a write may take; AUTO-R006 says which ceiling reaches a write. A refused write changes no file. A mode of `unknown` is above no ceiling; under one below `autonomous` it is reported instead (AUTO-D022, AUTO-R027). The ceiling is taken from the spec before the change, so a write neither lifts itself over its own ceiling nor is stopped by one it lowers; a new item is held to the spec after it. A write that only tightens a limit is held to none (AUTO-R033).",
-    "detail": "Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spottor new requirement --area STORE --mode autonomous ...`. spottor refuses it, names the ceiling, points to `--mode`, and writes nothing.\n\nThis spec's setup has a ceiling of `autonomous` and no risk binding, so no write in it has been refused for this reason.",
+    "detail": "Scenario: the area `STORE` has a ceiling of `options`, and an agent runs `spottor new requirement --area STORE --mode autonomous ...`. spottor refuses it, names the ceiling, points to `--mode`, and writes nothing.\n\nThis spec's setup has a ceiling of `autonomous` and no risk policy, so no write in it has been refused for this reason.",
     "refs": [
       {
         "item": "AUTO-D024",
@@ -462,6 +462,18 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -107,6 +107,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a write loosens a limit on the agent, spottor SHALL record the loosening as an act of its own.",
@@ -144,7 +156,7 @@
       }
     },
     "terms": {
-      "loosen": "cda481893832",
+      "loosen": "05329e2cdd30",
       "spottor": "582a21b00904"
     }
   }

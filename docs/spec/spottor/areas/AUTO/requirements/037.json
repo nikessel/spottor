@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A ceiling lowered under a working mode holds it down, so lowering a ceiling never needs a new working mode (AUTO-D029).",
-    "overview": "The working mode in force in a scope is the lower of the one that applies there and the ceiling in force there, including the risk binding of an area or an item. Below a lower ceiling it keeps its order: `recommend:owner_first` under `options` is `options:owner_first`, and `autonomous` comes down with the agent first. The method guide prints the capped value and what it caps (AUTO-R034); a write is noted against the capped value (AUTO-R035).",
+    "overview": "The working mode in force in a scope is the lower of the one that applies there and the ceiling in force there, including the policy of the risk of an area or an item, which may set a ceiling alone. Below a lower ceiling it keeps its order: `recommend:owner_first` under `options` is `options:owner_first`, and `autonomous` comes down with the agent first. The method guide prints the capped value and what it caps (AUTO-R034); a write is noted against the capped value (AUTO-R035).",
     "refs": [
       {
         "item": "AUTO-D029",
@@ -28,11 +28,15 @@
       {
         "item": "AUTO-R033",
         "revision": "22963b5457cc"
+      },
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
       }
     ],
     "as_of": {
       "revision": "02957f1bb7a8",
-      "code": "3d37cd3665d2"
+      "code": "18a0d8553632"
     }
   },
   "writes": [
@@ -51,6 +55,78 @@
     {
       "date": "2026-12-03",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
       "mode": "autonomous",
       "author": {
         "agent": {
@@ -117,8 +193,8 @@
     "implementation": [
       "src/model/history.rs::<WorkMode>::capped",
       "src/auto/ceiling.rs::setup_limits",
-      "src/auto/ceiling.rs::<Limits>::tighten",
-      "src/auto/ceiling.rs::in_force"
+      "src/auto/ceiling.rs::in_force",
+      "src/auto/ceiling.rs::<Limits>::apply"
     ],
     "enforcer": [
       {

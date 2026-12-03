@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "When several ceilings apply to one write, the strictest holds, so a stricter limit set for an area, a kind or a risk is never loosened by another.",
-    "overview": "The ceilings that reach a write: the spec's, its kind's, the area's, the area's kind's, and, through the **risk binding** (a map from a level of risk to a rung), the risk of the area and, for a requirement, its own risk. Writes of context are held to the entry for context only (AUTO-R025).\n\nNo command sets the risk binding; only a hand edit of `spec.json` does, and this spec sets none, an open question.",
-    "detail": "```json\n\"autonomy\": {\"ceiling\": \"autonomous\", \"work\": \"autonomous\"},\n\"risk_binding\": {\"high\": \"options\", \"critical\": \"facts_only\"}\n```\n\nWith this, a requirement of risk `high` in an area of risk `low` gets the ceiling `options`. The spec's criticality does not enter the ceiling.",
+    "overview": "The ceilings that reach a write: the spec's, its kind's, the area's, the area's kind's, and that of the **policy** of the area's risk and, for a requirement, of its own risk (AUTO-D030). Writes of context are held to the entry for context only (AUTO-R025).\n\n`amend spec --policy LEVEL --ceiling RUNG` sets a policy's ceiling; this spec sets no policy.",
+    "detail": "```json\n\"autonomy\": {\"ceiling\": \"autonomous\", \"work\": \"autonomous\"},\n\"policies\": {\"high\": {\"ceiling\": \"options\"}, \"critical\": {\"ceiling\": \"facts_only\"}}\n```\n\nWith this, a requirement of risk `high` in an area of risk `low` gets the ceiling `options`. The spec's criticality does not enter the ceiling.",
     "refs": [
       {
         "item": "AUTO-D012",
@@ -21,11 +21,19 @@
       {
         "item": "NEED-004",
         "revision": "69b68f13bd1f"
+      },
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
+      },
+      {
+        "item": "AUTO-R039",
+        "revision": "dc1724e3f5a9"
       }
     ],
     "as_of": {
       "revision": "03e1f50345d6",
-      "code": "fbdb21a05e45"
+      "code": "344e338e00b0"
     }
   },
   "review": {
@@ -334,6 +342,126 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each write to the strictest ceiling that reaches it.",
@@ -354,7 +482,8 @@
   ],
   "anchors": {
     "implementation": [
-      "src/auto/ceiling.rs::limits"
+      "src/auto/ceiling.rs::limits",
+      "src/auto/ceiling.rs::<Limits>::apply"
     ],
     "enforcer": [
       {
@@ -364,13 +493,17 @@
       {
         "class": "test",
         "selector": "src/model/setup.rs::tests::the_strictest_ceiling_holds"
+      },
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_policy_ceiling_lowers_the_ceiling_of_its_level"
       }
     ]
   },
   "cites": {
     "decisions": {
-      "AUTO-D012": {
-        "revision": "38795fe182cb"
+      "AUTO-D030": {
+        "revision": "9c82ff4dfbd4"
       }
     },
     "terms": {

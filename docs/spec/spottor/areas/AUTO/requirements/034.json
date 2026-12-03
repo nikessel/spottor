@@ -32,7 +32,7 @@
     ],
     "as_of": {
       "revision": "1f9959d6f6b9",
-      "code": "efc89cb299ce"
+      "code": "3a17b4987a35"
     }
   },
   "writes": [
@@ -203,6 +203,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print in the method guide the working mode that the setup sets for each scope.",
@@ -250,7 +286,7 @@
     },
     "terms": {
       "scope": "b9a7a12f7f64",
-      "setup": "985c089dfba3",
+      "setup": "ac7b715a895e",
       "spottor": "582a21b00904",
       "working mode": "75831a2e6e97"
     }

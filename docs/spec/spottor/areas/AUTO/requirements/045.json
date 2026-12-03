@@ -1,0 +1,128 @@
+{
+  "title": "The method guide prints each policy",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "The agent reads how far it may go in each session from the method guide, so each policy is there with what it asks and which items it reaches.",
+    "overview": "Below the setup of each spec in reach, a line for each policy names its level, the areas of that risk and the requirements of it, then each field it sets in words. Where a policy's ceiling or working mode holds in an area, the line of the area shows it (AUTO-R034).",
+    "refs": [
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-R034",
+        "revision": "1f9959d6f6b9"
+      }
+    ],
+    "as_of": {
+      "revision": "029be24f4d6a",
+      "code": "700987905949"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print each policy of a spec in reach in the method guide, with the items it reaches.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/guide/mod.rs::policies_of",
+      "src/model/policy.rs::<Policy>::clauses"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::the_method_guide_prints_the_policies"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

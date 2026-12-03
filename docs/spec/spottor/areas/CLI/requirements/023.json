@@ -123,6 +123,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN an author adds an area, spottor SHALL write the setup that the command names for it.",
@@ -164,7 +176,7 @@
     },
     "terms": {
       "author": "bcff882fca72",
-      "setup": "985c089dfba3",
+      "setup": "ac7b715a895e",
       "spottor": "582a21b00904"
     }
   }

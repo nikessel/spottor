@@ -1,0 +1,135 @@
+{
+  "title": "A policy never lowers a level",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A policy only adds care, so it cannot hide a diagnostic that the configuration reports: its lint levels are `warn` or `deny`.",
+    "overview": "The type of a policy's lint level has no `allow`: `spec.json` with one does not load (S001), and `amend spec --lint KEY=allow` is refused before it writes. Lowering a level stays with `[lints]` in `spottor.toml`.",
+    "refs": [
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-R040",
+        "revision": "eed8871a15f9"
+      }
+    ],
+    "as_of": {
+      "revision": "19d9e97f57d9",
+      "code": "1c19fcf8170e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL refuse the level `allow` in a policy.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; the tests show that a file or a flag with `allow` is refused, which the compiler does not see."
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/policy.rs::Raised"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/policy.rs::Raised"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/policy.rs::tests::a_policy_never_lowers_a_level"
+      },
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_policy_raises_a_warning_to_an_error_in_its_level_only"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "spottor": "582a21b00904"
+    }
+  }
+}

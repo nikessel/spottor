@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A working mode above its ceiling asks for work no write may take, so spottor refuses the write that sets one (AUTO-D029); a lowered ceiling caps it instead (AUTO-R037).",
-    "overview": "The working mode a write sets is compared with the ceiling in force where it is set, after the write: that of its scope and the scopes around it, and the risk binding of an area. `amend spec`, `amend area` and `new area` refuse it, even with `--loosen`; `init` and `new spec` refuse it before they write. A write that lowers a ceiling, or unsets a working mode, sets none, so it is never refused for this. Nothing checks the setup on disk.",
+    "overview": "The working mode a write sets is compared with the ceiling in force where it is set, after the write: that of its scope and the scopes around it, and the policy of an area's risk. A policy's own working mode is held to its ceiling and the spec's. `amend spec`, `amend area` and `new area` refuse it, even with `--loosen`; `init` and `new spec` refuse it before they write. A write that lowers a ceiling, or unsets a working mode, sets none, so it is never refused for this. Nothing checks the setup on disk.",
     "refs": [
       {
         "item": "AUTO-D024",
@@ -32,11 +32,15 @@
       {
         "item": "AUTO-R037",
         "revision": "02957f1bb7a8"
+      },
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
       }
     ],
     "as_of": {
       "revision": "e0d265a64a27",
-      "code": "c3127b270830"
+      "code": "975d31966001"
     }
   },
   "writes": [
@@ -231,6 +235,66 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write sets a working mode above the ceiling of its scope, THEN spottor SHALL refuse the write.",
@@ -254,12 +318,17 @@
       "src/cli/commands/init.rs::create",
       "src/auto/ceiling.rs::work_refused",
       "src/cli/commands/amend_setup.rs::<LimitArgs>::check_work",
-      "src/cli/commands/new.rs::run"
+      "src/cli/commands/new.rs::run",
+      "src/cli/commands/amend_setup.rs::<PolicyArgs>::apply"
     ],
     "enforcer": [
       {
         "class": "test",
         "selector": "tests/auto_cli.rs::a_write_that_sets_a_working_mode_above_its_ceiling_is_refused"
+      },
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::loosening_a_policy_is_refused_without_loosen"
       }
     ]
   },

@@ -1,0 +1,126 @@
+{
+  "title": "A level with no policy changes nothing",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A level of risk means only what its spec makes it mean (AUTO-D030): with no policy, its items are held to the setup alone.",
+    "overview": "No ceiling, working mode, lint level, check of evidence or review interval comes from a level the spec sets no policy for, nor from an empty policy, which `amend spec` drops. In an area of risk `low` under a spec with a policy only for `high`, a write, a check and the method guide are as they would be with no policies at all.",
+    "refs": [
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
+      }
+    ],
+    "as_of": {
+      "revision": "6dbf12042b82",
+      "code": "85a76474605e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a spec sets no policy for a level of risk, THEN spottor SHALL change nothing for the items at that level.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/policy.rs::reaching",
+      "src/auto/ceiling.rs::<Limits>::apply",
+      "src/auto/policy.rs::of_subject"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_level_with_no_policy_changes_nothing"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D030": {
+        "revision": "9c82ff4dfbd4"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "risk": "7529d6913830",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

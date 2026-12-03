@@ -65,7 +65,7 @@
         "plural": "bindings"
       }
     },
-    "definition": "The map in the setup from each level of risk to the highest rung that a write at that risk may take.",
+    "definition": "The map from each level of risk to a ceiling that the setup held before each level had a policy.",
     "status": "approved"
   },
   "blob": {
@@ -231,7 +231,7 @@
     "kind": {
       "noun": {}
     },
-    "definition": "What a failure of the product costs, as a spec says once.",
+    "definition": "What a failure of the product costs its users, for the use that the spec is written for.",
     "status": "approved"
   },
   "current spec": {
@@ -444,7 +444,7 @@
         "gerund": "loosening"
       }
     },
-    "definition": "To make a limit on the agent less strict: a ceiling or a working mode higher, or a risk lower.",
+    "definition": "To make a limit on the agent less strict: a ceiling or a working mode higher, a risk lower, or a policy less strict.",
     "status": "approved"
   },
   "main branch": {
@@ -590,6 +590,15 @@
     "definition": "What a link holds of its target: its revision, and its grade when it has one.",
     "status": "approved"
   },
+  "policy": {
+    "kind": {
+      "noun": {
+        "plural": "policies"
+      }
+    },
+    "definition": "What a spec asks of the items at one level of risk: a ceiling, a working mode, higher lint levels, the evidence for a decision, check-ins or a review interval.",
+    "status": "approved"
+  },
   "quote": {
     "kind": {
       "noun": {
@@ -638,6 +647,15 @@
     "definition": "A hash over the parts of an item that hold its meaning, so that it changes whenever they do.",
     "status": "approved"
   },
+  "risk": {
+    "kind": {
+      "noun": {
+        "plural": "risks"
+      }
+    },
+    "definition": "How much harm a mistake in an area or a requirement would likely do, relative to the rest of its spec or area, over the life that the spec is written for.",
+    "status": "approved"
+  },
   "rung": {
     "kind": {
       "noun": {
@@ -680,7 +698,7 @@
         "plural": "setups"
       }
     },
-    "definition": "The ceilings and the working modes that a spec sets for itself, its areas and its kinds of item.",
+    "definition": "The ceilings and the working modes that a spec sets for itself, its areas and its kinds of item, and the policy of each level of risk.",
     "status": "approved"
   },
   "snooze": {
@@ -763,7 +781,7 @@
         "gerund": "tightening"
       }
     },
-    "definition": "To make a limit on the agent more strict: a ceiling or a working mode lower, or a risk higher.",
+    "definition": "To make a limit on the agent more strict: a ceiling or a working mode lower, a risk higher, or a policy more strict.",
     "status": "approved"
   },
   "timeout": {

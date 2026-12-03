@@ -1,10 +1,10 @@
 {
   "docs/format.md": {
-    "hash": "d30553d1767fa7bf151a26266b3ed35a781f24c6",
+    "hash": "ee020162f5edce40a533ec7b69f4fa3efe704ec2",
     "mode": "autonomous"
   },
   "guides/area.md": {
-    "hash": "cf8b2a57930d66610a90cde4228887d2625d4697",
+    "hash": "f702c5991bfa8cc9d3353f09f3e9cac9c0d50572",
     "mode": "before:autonomous"
   },
   "guides/assumption.md": {
@@ -12,7 +12,7 @@
     "mode": "before:autonomous"
   },
   "guides/commands.md": {
-    "hash": "48f2f8645d1603e15037120bce991971c034b1e4",
+    "hash": "b12398417418cbac45d59ae0b78636bab9b2ccad",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
@@ -64,7 +64,7 @@
     "mode": "autonomous"
   },
   "guides/method.md#how-an-agent-and-its-owner-work-together": {
-    "hash": "05fe95f5a88fdad756b4fb532dfcf18bcf6b5c69",
+    "hash": "6747fa7cdca0d70f557e169f4221553c586ed785",
     "mode": "autonomous"
   },
   "guides/method.md#how-much-to-ask-at-once": {
@@ -72,7 +72,7 @@
     "mode": "autonomous"
   },
   "guides/method.md#how-the-owner-asks-to-work-here": {
-    "hash": "f7835d6d37dbba8643eab702cc55f08e1784d5cf",
+    "hash": "c671a0cc918b25509f950e60c6f049fef21c12df",
     "mode": "autonomous"
   },
   "guides/method.md#principles-of-a-spec": {
@@ -124,7 +124,7 @@
     "mode": "before:autonomous"
   },
   "guides/requirement.md#rules-for-writing-one": {
-    "hash": "cc0d8911c452258785df2f0c50818ed52900eb9a",
+    "hash": "fcb012be6ed3f196d40e64c8b9103433b7de7fc8",
     "mode": "before:autonomous"
   },
   "guides/requirement.md#what-it-is": {
@@ -136,7 +136,7 @@
     "mode": "before:autonomous"
   },
   "spottor.example.toml": {
-    "hash": "107fd04b8d86b7aa24eea9f6fdab3d3ba6bcbc9c",
+    "hash": "7764ffadd61fcab01709edb1524d81bdd351a39d",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -399,6 +399,10 @@
     "hash": "2dc308b64025521ab0106439ef11903f898b03f4",
     "mode": "before:autonomous"
   },
+  "src/auto/ceiling.rs::<Limits>::apply": {
+    "hash": "a4f8f54ef3d0dd48eb49c3e5e6ff7cf14abe9f25",
+    "mode": "autonomous"
+  },
   "src/auto/ceiling.rs::<Limits>::is_above": {
     "hash": "72e52014e041c111dc8f9e034e1d25bc672d5263",
     "mode": "before:autonomous"
@@ -406,10 +410,6 @@
   "src/auto/ceiling.rs::<Limits>::mode_of": {
     "hash": "df641e0c63a2b30df57b7eea367a3d0f7e0b9950",
     "mode": "before:autonomous"
-  },
-  "src/auto/ceiling.rs::<Limits>::tighten": {
-    "hash": "65edd6ee28a06beeddfcd9f07a7faa197bb7e975",
-    "mode": "autonomous"
   },
   "src/auto/ceiling.rs::<Limits>::work_below": {
     "hash": "98560c86d4fc5ae5a6c4e8205aeea03923e8dc4b",
@@ -420,15 +420,15 @@
     "mode": "autonomous"
   },
   "src/auto/ceiling.rs::in_force": {
-    "hash": "6d7a4e943a550018748ef779e8ff9c3d810f0316",
+    "hash": "24836070c37e0b6ade17b8067f7cabf8bf0ee537",
     "mode": "autonomous"
   },
   "src/auto/ceiling.rs::limits": {
-    "hash": "0e18ef87244455bd945fe3b5271ce7b48a062011",
+    "hash": "84762366a91bd6b6014c5015e405ca06a4b03157",
     "mode": "before:autonomous"
   },
   "src/auto/ceiling.rs::setup_limits": {
-    "hash": "a684b2687e42ab29a25f9867d5d6dca67833dacf",
+    "hash": "86f80ae368a49fb78f3e306f3c5f8187f39a9cb5",
     "mode": "autonomous"
   },
   "src/auto/ceiling.rs::work_refused": {
@@ -484,11 +484,15 @@
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::loosenings": {
-    "hash": "cba04fe2a88d49f6788f48ba4a7c13aede9dd103",
+    "hash": "dbd1212595f3571f8e45c364771e3b829efb4441",
     "mode": "autonomous"
   },
   "src/auto/loosen.rs::only_tightens": {
-    "hash": "8c865fb31dbbb3fc452dba14eca8e97cfb322e27",
+    "hash": "45f66083a7b3f42c976bb8e5a818a167789c8a18",
+    "mode": "autonomous"
+  },
+  "src/auto/loosen.rs::policies": {
+    "hash": "a4d2773e5813f585572b822ff870a016addd2fcc",
     "mode": "autonomous"
   },
   "src/auto/mod.rs::<TxState>::applied": {
@@ -506,6 +510,30 @@
   "src/auto/mod.rs::<TxState>::open": {
     "hash": "7cd0dde666151e9cfc55e315612b976cac8a8224",
     "mode": "before:autonomous"
+  },
+  "src/auto/policy.rs::decided_for_owner": {
+    "hash": "3f89dd234ac4b6b2d08b2b96069a56dc6fe7b69f",
+    "mode": "autonomous"
+  },
+  "src/auto/policy.rs::grounds_below_policy": {
+    "hash": "03f58e0a8f0a57fb5df0b24e15e11aed648df97a",
+    "mode": "autonomous"
+  },
+  "src/auto/policy.rs::level_of": {
+    "hash": "604ffd83ad147a5614a52c4b4e910214f92857be",
+    "mode": "autonomous"
+  },
+  "src/auto/policy.rs::leveled": {
+    "hash": "a3c817daaf42144fd6211a6dcc2686536a06342a",
+    "mode": "autonomous"
+  },
+  "src/auto/policy.rs::of_subject": {
+    "hash": "a2ecc191db348c8243de892524d2bc007f8b6701",
+    "mode": "autonomous"
+  },
+  "src/auto/policy.rs::raise": {
+    "hash": "141f492d1fd99a3e1ec20aaed723c438dc29b370",
+    "mode": "autonomous"
   },
   "src/auto/stats.rs::costs": {
     "hash": "b493870849ff0b45081f01e8d8a62a7e891c582b",
@@ -555,6 +583,10 @@
     "hash": "ea22b2486966462afed0ea4e08ef33a19071349c",
     "mode": "autonomous"
   },
+  "src/cli/commands/amend_setup.rs::<PolicyArgs>::apply": {
+    "hash": "ff0006dd833b751af6709f5da1cfdb66d040300b",
+    "mode": "autonomous"
+  },
   "src/cli/commands/amend_setup.rs::LimitArgs": {
     "hash": "3777b81d414255491a79bea508d3b44989858a9d",
     "mode": "autonomous"
@@ -564,7 +596,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/amend_setup.rs::amend_spec": {
-    "hash": "58689a227ffb8e458477a9480ef00f93b7210278",
+    "hash": "f7a23c9b63bfd2f0423208504416bd407b607c34",
     "mode": "autonomous"
   },
   "src/cli/commands/amend_setup.rs::run_area": {
@@ -616,7 +648,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/check.rs::run": {
-    "hash": "16ac65890a1ab7844ce222ae7d5ba15b538f7ebe",
+    "hash": "7a74562f085ae6f5d79031728188de79eaabade3",
     "mode": "autonomous"
   },
   "src/cli/commands/checkin.rs::run": {
@@ -656,7 +688,7 @@
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::create": {
-    "hash": "3299243aa0c35019cfb60dcf1e93cdfa954d8213",
+    "hash": "14c9f9e9fdd1f979f47d232d920359e601fbe337",
     "mode": "autonomous"
   },
   "src/cli/commands/init.rs::main_branch": {
@@ -815,6 +847,14 @@
     "hash": "378190b7dfd67117982304b29399509a08c7079c",
     "mode": "before:autonomous"
   },
+  "src/diag/levels.rs::<Levels>::apply_with": {
+    "hash": "04e2d19d9272d68dfe67b31c9c5d073060b14bc1",
+    "mode": "autonomous"
+  },
+  "src/diag/levels.rs::<Levels>::level_with": {
+    "hash": "cc24b0bac4f5d42e714434723eef0faba1f8b18b",
+    "mode": "autonomous"
+  },
   "src/diag/levels.rs::Levels": {
     "hash": "eb71da3d1d47fa997ca8ab5fe830705bca5e0291",
     "mode": "before:autonomous"
@@ -891,8 +931,12 @@
     "hash": "5d4ab6678ce365ee1ca8b06dbfd1d26a150a2afe",
     "mode": "autonomous"
   },
+  "src/guide/mod.rs::policies_of": {
+    "hash": "622ecce6d56211e57a0bb74e142b4e96066c04ed",
+    "mode": "autonomous"
+  },
   "src/guide/mod.rs::setups_of": {
-    "hash": "640faafcfc51fa5e47abfb3818f5879fc6981f53",
+    "hash": "b2e3ef9f084a0ed2fd6d3319c89838c4ba6b60c7",
     "mode": "autonomous"
   },
   "src/lang/builtin.rs::MODAL_WORDS": {
@@ -1128,11 +1172,11 @@
     "mode": "before:autonomous"
   },
   "src/model/context_checks.rs::missing_context": {
-    "hash": "fb1b4f6141421f12a637bd59a3b6a74cbeed0d1b",
+    "hash": "187404e61c77ffb9d8f6b3d96d2368a13b3ce5ee",
     "mode": "before:autonomous"
   },
   "src/model/context_checks.rs::missing_parts": {
-    "hash": "3e8edcc00a7f927bdd568b0f735c417dca1733c3",
+    "hash": "8a66ed7b9178ca81f8b026d7b625a829eaa68f90",
     "mode": "before:autonomous"
   },
   "src/model/context_checks.rs::report_text": {
@@ -1310,6 +1354,38 @@
   "src/model/point.rs::Deferral": {
     "hash": "f5fdac2ea6708a385c53802bf98b298dfb23be0e",
     "mode": "before:autonomous"
+  },
+  "src/model/policy.rs::<Policy>::clauses": {
+    "hash": "1f1f5ab21608a49e3ebbbaafd7a2bf19beeaecff",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::<Policy>::raise": {
+    "hash": "22ddccc8cdc7d49513a17564ee371eb7f0569654",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::<Policy>::strictest": {
+    "hash": "ac9a04e6438cdb746514775f6e19009259d4cc91",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::Raised": {
+    "hash": "07ec692a801b981431542a08f1f68d65481db2d1",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::levels_of": {
+    "hash": "b7fbfd9919c7f381bf8d06bbb2f4a50b1ebcb273",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::reaching": {
+    "hash": "33f0bb5d9c8a7910d7295537997669a0b5b75bfc",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::tests::a_policy_never_lowers_a_level": {
+    "hash": "20177e4e7e9508bb4e7f69e6323604bea40dd418",
+    "mode": "autonomous"
+  },
+  "src/model/policy.rs::tests::two_policies_meet_in_the_strictest_of_each_field": {
+    "hash": "7455871541cd3c22da1a7fce3b27eb3c9b3523e8",
+    "mode": "autonomous"
   },
   "src/model/reviewlog.rs::<ReviewLog>::mark_rephrase": {
     "hash": "27c357c01a819e67688f5e16d8721b6dc4107845",
@@ -1636,11 +1712,15 @@
     "mode": "before:autonomous"
   },
   "src/review/deferral.rs::held_back": {
-    "hash": "590150ab97f15bbc36ffc8306d11e5a246c937a1",
+    "hash": "c1b4439c27ebdebb54a6dffe4b1981c09148c8dd",
     "mode": "before:autonomous"
   },
+  "src/review/due.rs::Cause": {
+    "hash": "aa08274994192519736e822de10d25b41652f3d8",
+    "mode": "autonomous"
+  },
   "src/review/due.rs::causes": {
-    "hash": "ae16d405e32039c632de5275c8eb9b707cebb502",
+    "hash": "f80e1bc4734bf5e59d9b59ea041c6caf5f1de77a",
     "mode": "before:autonomous"
   },
   "src/review/due.rs::current": {
@@ -1650,6 +1730,10 @@
   "src/review/due.rs::due": {
     "hash": "54254bfdea37426e0cf440b0d79fe26ade1d8c66",
     "mode": "before:autonomous"
+  },
+  "src/review/due.rs::interval": {
+    "hash": "9da6501df531857d075a4535b447eb41138f41a8",
+    "mode": "autonomous"
   },
   "src/review/due.rs::link_cause": {
     "hash": "2b6a332a8ee5c494a52ef7fd4e526192d3d07f4b",
@@ -1932,7 +2016,7 @@
     "mode": "before:autonomous"
   },
   "src/write/mod.rs::<Transaction<'a,Changed>>::check": {
-    "hash": "f8960426456abe5aec627d05fdb04026aadb1c0c",
+    "hash": "9ea9371fa6fc435c6420fa129bdf177cf6901576",
     "mode": "autonomous"
   },
   "src/write/mod.rs::<Transaction<'a,Opened>>::apply": {
@@ -1957,6 +2041,10 @@
   },
   "src/write/mod.rs::record": {
     "hash": "21160ab64b35b9f0dc1930610408e2d596067f90",
+    "mode": "autonomous"
+  },
+  "src/write/mod.rs::under_limits_of": {
+    "hash": "d23ad8e3da6eb853459ed57603fddf3e23d14daf",
     "mode": "autonomous"
   },
   "tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess": {
@@ -2164,7 +2252,7 @@
     "mode": "autonomous"
   },
   "tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling": {
-    "hash": "795b7ade38878cf732537b894b49356864a27d7a",
+    "hash": "45b5ba62bda539dc07c8eaa16b925520826fd529",
     "mode": "before:autonomous"
   },
   "tests/auto.rs::the_cost_report_totals_items_per_mode_with_the_share_changed": {
@@ -2172,7 +2260,7 @@
     "mode": "before:autonomous"
   },
   "tests/auto.rs::the_risk_of_the_item_and_of_its_area_lower_the_ceiling": {
-    "hash": "99002cab8ad4b06632632bca30f7d85277c30443",
+    "hash": "e540489535ab041b52f6daaba273d88a6a9fd91f",
     "mode": "before:autonomous"
   },
   "tests/auto.rs::the_totals_of_modes_count_the_code_of_each_mode": {
@@ -2516,7 +2604,7 @@
     "mode": "before:autonomous"
   },
   "tests/diagnostics.rs::arrange": {
-    "hash": "0141fb091ee851177f86319f83ee2075ec917742",
+    "hash": "79ccd1eb1dcb0ec97641cee46b27c0c3e746e2d2",
     "mode": "autonomous"
   },
   "tests/diagnostics.rs::each_diagnostic_code_has_a_fixture_that_triggers_it": {
@@ -2918,6 +3006,50 @@
   "tests/parse.rs::only_a_function_with_a_test_attribute_is_a_test": {
     "hash": "bbb6e38146443169374d2e3a773de5484fa0e31b",
     "mode": "before:autonomous"
+  },
+  "tests/policy.rs::a_decision_for_the_owner_under_a_policy_is_an_error": {
+    "hash": "bdfd61cc0554b444dbda23ec5da5b9641efc01f7",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::a_decision_on_weak_grounds_under_a_policy_is_an_error": {
+    "hash": "5fb9026c387e78e395b94d17b7b532468196061e",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::a_level_with_no_policy_changes_nothing": {
+    "hash": "b79e0f8dab514cdac4c8227a74155b04d5c3909c",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::a_policy_ceiling_lowers_the_ceiling_of_its_level": {
+    "hash": "d6da827c82efcd79c0e51de93f3baa1a11d9b45b",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::a_policy_raises_a_warning_to_an_error_in_its_level_only": {
+    "hash": "7d8be8207a86b7296f7edb3d43bb7e8806deff98",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::a_requirement_takes_the_strictest_of_its_own_and_its_area_policy": {
+    "hash": "8b85c14093f3d6f1aabaf05b62081db82886a35c",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::an_item_comes_due_when_its_policy_interval_passes": {
+    "hash": "b9542ec684a8610c56a3e88073f8bb5265779136",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::full_context_asks_for_every_level": {
+    "hash": "0a8120b6dc5477ee703c71e94346eec8cf19409a",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::loosening_a_policy_is_refused_without_loosen": {
+    "hash": "58f4be2065a2f0a1eb3dac768b5b267865876c2f",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::the_method_guide_prints_the_policies": {
+    "hash": "9fc99543cdc410e1a47f5d2dcdb151082e5a55f9",
+    "mode": "autonomous"
+  },
+  "tests/policy.rs::tightening_a_policy_is_taken_at_any_mode": {
+    "hash": "b09d4c748e5ec0497017ab51ee1494c8dd592b8b",
+    "mode": "autonomous"
   },
   "tests/review.rs::a_backstop_fires_its_event_when_its_date_passes": {
     "hash": "8691d6dead3cc698e13eb531b553d5e83666efc4",

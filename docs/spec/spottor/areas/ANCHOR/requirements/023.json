@@ -10,7 +10,7 @@
     "overview": "`check` prints \"12 of 40 active requirements built (30%), 3 partly built, 25 planned\", and in JSON `partly_built` beside `built` and `planned`. An area counts as built, for a deferral that waits on it, only once each of its active requirements is built in full.",
     "as_of": {
       "revision": "47084c7aea82",
-      "code": "20ce2cda0cb3"
+      "code": "5220708711b0"
     }
   },
   "review": {
@@ -149,6 +149,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
