@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The owner needs to keep knowing what was built and why, as the work goes on. Without it, a later change cannot tell what to reuse and what to rewrite.",
-    "overview": "The more the agent writes, the less the owner remembers of it. Three things rest on this need:\n- **check-ins**: the owner recalls what was built and why, and the agent gathers the facts but does not give the answers unless the owner skips (F5; AUTO-R018, AUTO-R019);\n- **the way to disagree**: the agent raises what it believes is wrong at once, and may let the owner find the error, as the configuration sets (F4; GUIDE-R005);\n- **reviews**: a person's review is recorded, and so is when the owner last saw an item (REVIEW-D030, REVIEW-D031).",
+    "overview": "The more the agent writes, the less the owner remembers of it. Three things rest on this need:\n- **check-ins**: the owner recalls what was built and why, and the agent gathers the facts but does not give the answers unless the owner skips (F5; AUTO-R018, AUTO-R019);\n- **the way to disagree**: the agent raises what it believes is wrong at once, and may let the owner find the error, as the configuration sets for the spec or an area (F4; GUIDE-R005, GUIDE-R012);\n- **reviews**: a person's review is recorded, and so is when the owner last saw an item (REVIEW-D030, REVIEW-D031).",
     "record": "F5, from session 0 (2026-11-23): check-ins on, the agent picks how often, after a substantial amount of work, and higher autonomy warrants more of them. It became N5 of the needs draft. The reviews and the date last seen came with the context design (2026-11-26).",
     "refs": [
       {
@@ -20,7 +20,7 @@
       },
       {
         "item": "GUIDE-R005",
-        "revision": "c3ca26477066"
+        "revision": "4284b7f9532a"
       },
       {
         "item": "REVIEW-D029",
@@ -29,6 +29,10 @@
       {
         "item": "REVIEW-D031",
         "revision": "de97d7f54e11"
+      },
+      {
+        "item": "GUIDE-R012",
+        "revision": "42da1cfb3e06"
       }
     ],
     "as_of": {
@@ -154,6 +158,42 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

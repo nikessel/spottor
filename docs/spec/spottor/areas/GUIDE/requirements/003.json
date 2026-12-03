@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The method guide is what an agent reads before it works on a spec with the owner: the principles of a spec, and how the two work together.",
-    "overview": "`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), when spottor pays off (GUIDE-D004), and reading a spec through any viewer (GUIDE-D010). It points to the guide on context.\n\nThe test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.",
+    "overview": "`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree, for the spec and each area, and check-ins (AUTO-D026, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), when spottor pays off (GUIDE-D004), and reading a spec through any viewer (GUIDE-D010). It points to the guide on context.\n\nThe test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.",
     "refs": [
       {
         "item": "GUIDE-D007",
@@ -36,11 +36,15 @@
       {
         "item": "GUIDE-D010",
         "revision": "8a4f72e76206"
+      },
+      {
+        "item": "AUTO-D026",
+        "revision": "32a8e42dd39d"
       }
     ],
     "as_of": {
       "revision": "3c0be01d462a",
-      "code": "86e1867ee624"
+      "code": "f7c6a8f87ddd"
     }
   },
   "review": {
@@ -437,6 +441,54 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
