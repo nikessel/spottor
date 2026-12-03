@@ -592,3 +592,117 @@ Put to nikessel in chat on 2026-12-03. Two facts found while preparing it change
    write (a migration like batch 2's), the items, the guides and the messages. It is cheap now,
    with one spec and one user. **Suggested:** A. **Why you:** it is the word every guide uses for
    you.
+
+**Answers (nikessel, 2026-12-03, in chat), to the follow-ups above:**
+
+1. **What a level of risk does: C,** a policy per level set by each spec. Two more points:
+   - **"Cheap" was wrong for AUTO-D012.** Anything that puts state on a user's disk is not cheap:
+     users and their own tools (front ends, agents) may come to rely on the field. Nor is it
+     one-way. A cheap change is one like refactoring a function that does the same afterwards.
+     The definitions of lock-in, risk and criticality are to be discussed: they read as mixed up,
+     and it is unclear when to use which. Risk should look ahead (it is about what may happen),
+     and both depend on the time horizon: changing anything is cheap now, with no users.
+   - **Not a number of enforcers.** Two tests on one requirement are odd to require, and a state
+     that cannot be represented beats a test, where the enforcement is that it compiles. What a
+     high risk can require: a clear audit and reasoning trail, more evidence for decisions, a
+     lower autonomy and a deeper understanding.
+2. **What the setup holds: B,** a ceiling and a working mode.
+3. **The command:**
+   - **No hard rule that the agent cannot loosen its own limits.** It is not a security boundary:
+     the agent can always edit the files with a script. Loosening warns, or asks the agent to
+     confirm, or to check with the author.
+   - **Neither `setup` nor a new command.** `amend` is split by what it changes: `spottor amend
+     item`, `spottor amend area`, `spottor amend spec`. As in cargo, `spottor init` sets a spec up
+     in the current directory, `spottor new spec DIR` in a given one, and `spottor new area`
+     creates an area with its first configuration; after that, things are amended.
+   - **The configuration is the exception:** `spottor.toml` sits outside the spec and may be
+     edited by hand.
+4. **Check-ins: A,** an item, for accountability: it shows whether the author understood
+   something at the time. Focusing attention and low autonomy on high risk is a suggestion, which
+   can optionally be enforced, not a rule: an author may want low autonomy on something that is
+   not risky, to understand it in detail.
+
+Still open: the settings of check-ins (4b), the way to disagree (5) and the word (6), asked
+again with the follow-ups below.
+
+### For nikessel to decide: batch 4, the rest
+
+Put to nikessel in chat on 2026-12-03, after the answers above.
+
+1. **What lock-in, risk and criticality mean.** Today: lock-in is `cheap` "a setting or policy",
+   `costly` "a format or code rewrite", `one_way` "public once released or cited" (the code); the
+   dictionary's one-way is "fixed for good as soon as written data relies on it"; the decision
+   guide says "a format or a public name is costly or one-way, a setting is cheap". AUTO-D012 was
+   rated by what it is, a policy, not by what it fixes, a field on disk: the guide already said
+   costly. Risk has no definition; criticality is "what a failure of the product costs, as a spec
+   says once". Of 358 ratings, 287 are cheap.
+
+   The proposal: **risk** is about a mistake in a thing, **lock-in** about changing one's mind on
+   a choice.
+   - **Risk** (area, requirement): how much harm a mistake in it would likely do, relative to the
+     rest of its spec or area, over the life the spec is written for.
+   - **Lock-in** (decision, requirement), by who has to act to undo it: `cheap`, only spottor's
+     code changes; `costly`, the undoing reaches past the code (data on a user's disk to migrate,
+     a name, flag or output that users or their tools rely on), and can be done by a migration or
+     a deprecation; `one_way`, it cannot be undone once it happens (data deleted, a licence
+     granted on a release, a name others have published).
+   - **Criticality** (spec): what a failure costs its users, for the use the spec is written for.
+
+   The two are independent: the storage format is high risk and costly; the rule that decides
+   which files are hashed again is high risk (silent wrong answers) and cheap; the licence is low
+   risk and one-way.
+
+   **Question:** do these hold, and as of when is lock-in rated?
+   - A. **As if released,** the same horizon as risk. That nothing is owed before the first
+     release (WONT-001) is one fact of the spec, not repeated on each item. Cost: the rating
+     overstates what a change costs today.
+   - B. **As of today,** rated again at the first release. Cost: everything is cheap until then,
+     so the rating ranks nothing now, and every rating is redone at release.
+   - C. **Both values.** Cost: two ratings on every item.
+
+   **Suggested:** A. Then the agent re-rates the 358 lock-ins, and proposes risks for the ten
+   areas, relative and looking ahead, for nikessel to check; MODEL-D021 is superseded.
+
+2. **What a level of risk may require (1C).** An enforcer is what keeps a requirement true, in
+   four classes: construction (the type or the build: it compiles), analysis (a lint or other
+   static analysis), test, inspection (a person reads it). A requirement names the strongest
+   class that can hold it, or says why a stronger cannot. A lint is an enforcer of class analysis;
+   a "guard" in spottor is a sentence of a non-goal. The count of enforcers is dropped.
+
+   **Question a:** what may a level set? Proposed: a ceiling; a working mode; check levels
+   (`warn` raised to `deny`); evidence for decisions (grounds of at least some confidence, none
+   taken on the author's behalf, full context); that check-ins cover it; a review interval.
+   **Suggested:** all six, and no floor on the enforcer class, since the rule of the strongest
+   class already asks for it.
+
+   **Question b:** where does the policy live?
+   - A. **In the spec,** changed by `amend spec`, each change a write. Cost: none beyond the
+     format.
+   - B. **In `spottor.toml`,** edited by hand. Cost: no record of who changed how far the agent
+     goes, and a configuration shared by several specs in one repository gives them one policy.
+
+   **Suggested:** A: it decides how far the agent goes in this spec.
+
+3. **How spottor meets an agent that loosens its own limits.**
+   - A. **A warning:** the write goes through, and the warning says what loosened and to check
+     with the author. Cost: easy to miss in a long run.
+   - B. **Refused without a flag** (`--loosen`), with a message to check with the author first.
+     Cost: one flag; an agent can still pass it unasked.
+   - C. **B, and a warning when the loosening write's mode is `autonomous`.** Cost: both.
+
+   **Suggested:** B: it stops the agent once, where it matters, and the write's mode still shows
+   whether the author answered.
+
+4. **The settings of check-ins.** From the answer: an item, a suggestion to focus on high risk,
+   optionally enforced. Proposed: which areas they cover (named areas, and the levels of risk
+   whose policy says so); when one is due (after a number of changes in a covered area since its
+   last check-in); what due does (nothing, a note, or a warning, which a push that denies warnings
+   cannot pass); the author can ask for one on anything at any time. **Question:** are these the
+   settings? **Suggested:** yes, a note by default.
+
+5. **The way to disagree** (AUTO-D019, asked again): A, a setting the guide prints, as built; B,
+   A and every write records it; C, A and an area may override it; D, one fixed way.
+   **Suggested:** C, kept in `spottor.toml` with the rest of the configuration.
+
+6. **A word to replace "human"** (asked again): A, owner; B, principal; C, author, redefined, with
+   the write's `author` field renamed `by`; D, maintainer. **Suggested:** A.
