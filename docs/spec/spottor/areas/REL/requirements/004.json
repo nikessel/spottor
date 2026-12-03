@@ -27,6 +27,14 @@
       "code": "589868fd3446"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Dropping the refusal loosens the release check."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -75,6 +83,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF the lock-in of a changed locked item is above a release, THEN spottor SHALL refuse the release.",
@@ -85,7 +117,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "major",
+  "lock_in": "minor",
   "enforcers": [
     {
       "test": {

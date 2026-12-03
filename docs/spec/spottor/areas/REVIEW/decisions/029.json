@@ -46,6 +46,12 @@
         "from": "9fe2653247ca",
         "to": "cffe4fd922cf"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Counted from the record, not stored; another rule changes what views and stats show."
+      }
     ]
   },
   "writes": [
@@ -156,6 +162,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What makes an item count as taken without the owner, and what ends it?",
@@ -197,7 +227,7 @@
     "first-write": "It never ends, and it counts as the agent's a choice that the owner accepted.",
     "on-behalf": "It never ends, and it leaves out every kind but decisions."
   },
-  "lock_in": "major",
+  "lock_in": "minor",
   "grounds": {
     "terms": {
       "owner": "6c232331d24a",

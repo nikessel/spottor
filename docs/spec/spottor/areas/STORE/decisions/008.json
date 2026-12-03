@@ -40,6 +40,14 @@
       "revision": "ff60af4aaabf"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Refusing hand edits would break merges and every program that writes spec files."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -124,6 +132,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "May a person or an agent edit a spec file by hand, without the commands of spottor?",
@@ -161,7 +193,7 @@
   "rejected": {
     "refuse": "A merge is a hand edit, so each merge would then be refused."
   },
-  "lock_in": "patch",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

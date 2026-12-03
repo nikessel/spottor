@@ -50,6 +50,12 @@
         "from": "875785096e93",
         "to": "88defe88dfbb"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): The order a decision is shown in is visible to readers; no file must change."
+      }
     ]
   },
   "writes": [
@@ -172,6 +178,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "When a person reads a decision, is its answer shown before or after its question and options?",
@@ -222,7 +252,7 @@
     "answer": "A choice nobody checked would steer the reader before they weigh the options.",
     "blind": "A decision the reader took part in would hide an answer they already know."
   },
-  "lock_in": "patch",
+  "lock_in": "minor",
   "grounds": {
     "terms": {
       "context": "12064106e223",

@@ -34,6 +34,12 @@
         "from": "5ef67521d9a7",
         "to": "2565bb0a01e3"
       }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Who a decision was taken for, its grade and reason are fields of users' decision files."
+      }
     ]
   },
   "writes": [
@@ -216,6 +222,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How does a decision record that the agent took it for the owner?",
@@ -253,7 +283,7 @@
   "rejected": {
     "assumption": "It doubles the items, each with one citer."
   },
-  "lock_in": "patch",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

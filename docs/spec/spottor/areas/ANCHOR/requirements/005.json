@@ -38,6 +38,10 @@
       {
         "date": "2026-12-03",
         "note": "NEED-015 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Where a heading section ends decides the stored hash of every heading anchor (ANCHOR-D004)."
       }
     ]
   },
@@ -137,6 +141,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL end the section of a heading anchor before the next heading of its level.",
@@ -147,7 +175,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "patch",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {

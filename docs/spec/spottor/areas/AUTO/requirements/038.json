@@ -19,6 +19,14 @@
       "code": "85a76474605e"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from minor to major as if released (batch 4): A default effect for a level would make users' specs stricter at once."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -79,6 +87,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a spec sets no policy for a level of risk, THEN spottor SHALL change nothing for the items at that level.",
@@ -89,7 +121,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "minor",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {

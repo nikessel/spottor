@@ -32,6 +32,14 @@
       "revision": "7bb37bd9595f"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): The commands can be cut another way, the current ones kept as deprecated aliases."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -49,6 +57,30 @@
       "date": "2026-12-03",
       "act": "status",
       "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
@@ -85,7 +117,7 @@
     "amend-reaches": "Most of its flags would hold for only one of the three things it reaches.",
     "setup": "It adds a command, and the spec and its areas would change through two commands."
   },
-  "lock_in": "major",
+  "lock_in": "minor",
   "grounds": {
     "terms": {
       "amend": "994cfd8220c8",

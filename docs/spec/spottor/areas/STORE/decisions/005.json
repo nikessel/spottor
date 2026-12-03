@@ -52,6 +52,10 @@
       {
         "date": "2026-12-02",
         "note": "nikessel picked by-kind on 2026-12-02 in batch 3 of the queue, shown the options without the agent's choice."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from never to major as if released (batch 4): Another layout moves every file of every spec and breaks programs that read paths; a migration repairs it."
       }
     ]
   },
@@ -163,6 +167,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Where in the directory of a spec does the file of each item go?",
@@ -213,7 +241,7 @@
     "by-area": "Kinds would then share one directory, and the option came up only after the layout was set.",
     "flat": "A large spec would then be hard to browse."
   },
-  "lock_in": "never",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -28,6 +28,14 @@
       "revision": "c8fb0131417c"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Which items sit in the main files or the hidden ones is the layout programs read."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-25",
@@ -108,6 +116,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Which items leave the main files of a spec?",
@@ -171,7 +203,7 @@
     "endings": "It moves out only what ends, so an answered question stays in the main files. The agent put this option first.",
     "hide-decisions": "Only the decision holds the options it rejected and why, and a developer needs to explain each decision. nikessel first proposed this, and the agent set out what only a decision holds."
   },
-  "lock_in": "patch",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {
