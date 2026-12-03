@@ -706,3 +706,42 @@ Put to nikessel in chat on 2026-12-03, after the answers above.
 
 6. **A word to replace "human"** (asked again): A, owner; B, principal; C, author, redefined, with
    the write's `author` field renamed `by`; D, maintainer. **Suggested:** A.
+
+**Answers (nikessel, 2026-12-03, in chat), to "the rest":**
+
+1. **Lock-in:** not decided. Lock-in needs a point of reference: changes that are cheap now stop
+   being cheap when spottor gets its first users (an event, rather than the release). Between
+   major releases it differs again: a choice made while a major release with breaking changes and
+   one migration is coming anyway is cheap for that release. Cheap relative to what: the next
+   patch, or the next major? Bring semantic versioning into it. Put below.
+2. **a:** all six. **b:** A, in the spec, changed by `amend spec`.
+3. **B:** refused unless `--loosen` is given; spottor logs each use, without telling the agent.
+4. **Agreed:** the settings as proposed, a note by default.
+5. **C:** a setting the guide prints, which an area may override; in `spottor.toml`.
+6. **A:** "owner" replaces "human".
+
+### For nikessel to decide: lock-in, against releases
+
+Put to nikessel in chat on 2026-12-03.
+
+spottor is 0.1.0. WONT-001 owes no compatibility on disk before spottor is first published.
+Named events, fired by hand (`spottor fire`), already exist. The spec's files carry their own
+format version, MAJOR.MINOR, apart from the tool's.
+
+1. **Question:** what does a lock-in rating say?
+   - A. **The release that can undo it:** `patch` (users see no difference), `minor` (undone by
+     adding, with the old way kept and deprecated), `major` (users' files, scripts or tools must
+     change, with a migration), `never` (cannot be undone). The rating stays put; what moves is
+     the price of each kind of release, which the spec states once: before the first user every
+     kind is free (semver's 0.x), and while a major release is planned, `major` is cheap until it
+     ships. Cost: four values instead of three, and a stage in the spec to keep true.
+   - B. **Three levels, each with the event after which it rises:**
+     `"lock_in": {"now": "cheap", "after": {"event": "first-user", "level": "costly"}}`. Cost: two
+     values on every item, and a re-rating at every event; it does not cover the window before a
+     major release.
+   - C. **Three levels, rated as if released** (the earlier proposal). Cost: it ignores that a
+     planned major release makes breaking changes cheap for a while.
+
+   **Suggested:** A. The rating answers one fixed question, which release can undo this, and the
+   time and the events live in one place, the spec's stage. The queue then ranks by the price of
+   that release now. **Why you:** every decision's cost is weighed by it.
