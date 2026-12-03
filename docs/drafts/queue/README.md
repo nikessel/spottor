@@ -779,3 +779,80 @@ and a JSON output for every command; it knows nothing of releases or git tags.
    (`amend spec --next major`); amending a locked item whose rating is above it warns that the
    change needs a bigger release. A planned major makes `major` items cheap to change until it
    ships. **Question:** agree? **Suggested:** yes.
+
+**Answers (nikessel, 2026-12-03, in chat):**
+
+1. **A,** `spottor release VERSION`. The version is parsed by the `semver` crate, and its type,
+   `semver::Version`, is used everywhere spottor handles a version.
+2. **Neither.** Nothing is named `first-user`, and 1.0.0 marks nothing either. A release is when
+   the spec is reviewed for what it has locked into; after a major release, the review may well
+   find that no lock-in rating and no risk needs to change. An existing code base also needs a way
+   to say that a decision is locked already: keeping it is a constraint of working on that code.
+3. **Agreed, with two changes.** Whether amending a locked item beyond the planned release warns
+   or refuses is a setting. Several releases can be planned at once, a patch, a minor and a major,
+   and each is marked done on its own: the patch can ship while the major is still being worked on.
+   Put below.
+
+### For nikessel to decide: releases, the rest
+
+Put to nikessel in chat on 2026-12-03.
+
+**Proposed, not asked** (say if any is wrong):
+
+- An item is *locked* once the owner records it so, at a release's review or by hand. Changing a
+  locked item needs a release of the kind its rating names; changing an unlocked one needs no
+  particular release. A planned release makes the items rated its kind or lower cheap to change
+  until it ships.
+- Warn or refuse is a check like the others: `[lints]` in `spottor.toml` sets it to `allow`,
+  `warn` (the default) or `deny`, and a level of risk can raise it, as batch 4 settled.
+- The review a release starts is a check-in item (batch 4 made check-ins items). It lists the
+  items the release ships, each answered locked, not locked, or re-rated (lock-in or risk). One
+  write, "nothing changes", settles it.
+- `release` records the version, the date and the commit in the spec, and has `--format json`
+  for CI.
+- Before 1.0.0, the kind of a release follows cargo's rule: the first number that is not zero
+  counts as the major. So 0.1.0 → 0.2.0 is a major release, and 0.1.0 → 0.1.1 is the only other
+  kind, a minor and a patch in one.
+
+1. **Which releases start a review.** A minor release ships new things that users can rely on at
+   once, such as a new command or a new field they write to disk. A patch only fixes.
+   - A. **Only a major release.** Cost: a field added in 1.3.0 stays unlocked until 2.0.0, so
+     changing it in between warns of nothing.
+   - B. **Every release,** over the items it ships that are not locked yet. Cost: more reviews,
+     each short; a patch that changed two items asks about two.
+   - C. **A setting in the spec,** B by default. Cost: one more setting.
+
+   **Suggested:** B. **Why you:** it decides when you are asked about lock-in.
+2. **What planning a release records.** spottor reads one working tree. If 1.0.1 and 2.0.0 are
+   both planned and the tree already holds 2.0.0's breaking changes, a 1.0.1 made from that tree
+   ships them. As in git, the patch has to be made from a branch without them: spottor can check
+   this, not separate the changes.
+   - A. **The version only:** `spottor release plan 2.0.0`. The planned releases set what is cheap
+     to change; `release X` checks that every change in the tree since the last release fits X's
+     kind. Cost: nothing records which change was meant for which release; that is left to git.
+   - B. **The version, and the changes aimed at it:** a change to a locked item goes in the
+     smallest planned release that can carry it, or names one (`--for 2.0.0`), and the views list
+     each planned release's changes. `release 1.0.1` refuses while the tree holds a change aimed
+     at 2.0.0. Cost: one more field on every write to a locked item.
+
+   **Suggested:** B. It catches a breaking change about to ship in a patch, and each planned
+   release keeps a running list of what it changes. **Why you:** it shapes how you plan releases.
+3. **An existing code base, locked already.**
+   - A. **By hand, per item:** `amend item ID --locked "why"`; the views show "locked before
+     spottor: why". Cost: one write per item, which for a large existing code base is many.
+   - B. **A first release that records the past:** `spottor release 3.4.1 --existing` records the
+     version the product is already at, locks every item the spec holds, and starts the review,
+     where the owner unlocks what nobody relies on. Cost: everything starts locked, so the first
+     review is long.
+   - C. **Both:** B to set up an existing code base, A for single items after (with `--unlocked`
+     to undo it).
+
+   **Suggested:** C. **Why you:** it is how spottor meets code it did not see being written.
+4. **The format version.** spottor's files carry a format version, MAJOR.MINOR, without a patch
+   number on purpose: a format change that older builds read the same way needs no new version.
+   - A. **`semver::Version` everywhere but the format version,** which keeps its two-part type.
+     Cost: two version types in the code.
+   - B. **The format version becomes a `semver::Version` too,** with a patch number that is always
+     0. Cost: a number that never moves.
+
+   **Suggested:** A. **Why you:** you asked for one type everywhere; this is the one exception.
