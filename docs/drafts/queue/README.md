@@ -745,3 +745,37 @@ format version, MAJOR.MINOR, apart from the tool's.
    **Suggested:** A. The rating answers one fixed question, which release can undo this, and the
    time and the events live in one place, the spec's stage. The queue then ranks by the price of
    that release now. **Why you:** every decision's cost is weighed by it.
+
+**Answer (nikessel, 2026-12-03, in chat):** A. Also: spottor tracks release cycles (patch, minor,
+major), through the CLI, so that CI can drive it. Release cycles set the price of each lock-in
+rating, and also tell whether a lock-in has happened at all: today the spec records what a
+lock-in would cost, but not whether it has happened, which can follow from an event or a release.
+Put below.
+
+### For nikessel to decide: tracking releases
+
+Put to nikessel in chat on 2026-12-03. spottor has named events fired by hand (`spottor fire`)
+and a JSON output for every command; it knows nothing of releases or git tags.
+
+1. **How a release is recorded.**
+   - A. **`spottor release VERSION`,** run by CI when it tags: it records the version, the date
+     and the commit in the spec, and refuses a version that is not the next patch, minor or major.
+     It also compares the items changed since the last release with their ratings, and refuses a
+     patch when an item rated `minor` or higher changed (`--format json` for CI). Cost: one more
+     command; CI must run it.
+   - B. **Read from git tags** (`v1.2.0`), nothing written. Cost: tag conventions differ, several
+     specs in one repository share tags, and nothing checks the kind of a release.
+
+   **Suggested:** A: the spec then tells which kind of release its changes need.
+2. **When a lock-in has happened.** Proposed: an item is locked in once a release ships it after
+   the stage with users begins; views show "locked since 1.2.0".
+   - A. **The stage begins at a named event, `first-user`,** fired by hand or by CI. Cost: someone
+     has to fire it.
+   - B. **It begins at 1.0.0,** semver's promise of a stable interface. Cost: users often come
+     before 1.0, and their files are then not protected.
+
+   **Suggested:** A, as the answer named the first user, not a release.
+3. **A planned major release.** Proposed: the spec states the kind of the next release
+   (`amend spec --next major`); amending a locked item whose rating is above it warns that the
+   change needs a bigger release. A planned major makes `major` items cheap to change until it
+   ships. **Question:** agree? **Suggested:** yes.
