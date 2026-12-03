@@ -8,6 +8,7 @@ use spottor::diag::{Code, Registry};
 use spottor::model::history::{Author, Mode, Rung, WriteAct};
 use spottor::model::id::{AreaId, ItemId};
 use spottor::model::link::ParentId;
+use spottor::model::setup::FORMAT_VERSION;
 use spottor::store::{Config, LockGuard};
 use spottor::write::{Touch, Transaction, TxError, Writer};
 
@@ -267,16 +268,17 @@ fn a_write_while_the_lock_is_held_is_refused_at_once() {
 }
 
 #[test]
-fn a_spec_in_a_newer_minor_format_is_not_written() {
+fn a_spec_in_a_newer_compatible_format_is_not_written() {
     let f = fixture();
-    let text = f
-        .read("spec.json")
-        .replace("\"version\": \"1.0.0\"", "\"version\": \"1.9.0\"");
+    let text = f.read("spec.json").replace(
+        &format!("\"version\": \"{FORMAT_VERSION}\""),
+        "\"version\": \"0.1.9\"",
+    );
     f.write_raw("spec.json", &text);
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
     match Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false) {
-        Err(TxError::NewerFormat(v)) => assert_eq!(v.to_string(), "1.9.0"),
+        Err(TxError::NewerFormat(v)) => assert_eq!(v.to_string(), "0.1.9"),
         Err(other) => panic!("refused for another reason: {other}"),
         Ok(_) => panic!("opened a newer minor format for writing"),
     }

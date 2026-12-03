@@ -74,7 +74,8 @@ pub enum TxError {
     /// `spec.json` is unreadable.
     #[error("the spec cannot be read; run `spottor check` for the reasons")]
     Unreadable(Vec<Diagnostic>),
-    /// The spec is in a newer minor format; writing would drop what this build does not know.
+    /// The spec is in a newer format within the caret range; writing would drop what this build
+    /// does not know.
     #[error(
         "the spec is written in format version {0}, newer than this spottor writes ({FORMAT_VERSION}); install a newer spottor to change it"
     )]
@@ -221,7 +222,7 @@ impl<'a> Transaction<'a, Opened> {
             Outcome::Loaded(l) => *l,
             Outcome::Unreadable(d) => return Err(TxError::Unreadable(d)),
         };
-        if let Some(v) = loaded.newer_minor {
+        if let Some(v) = loaded.newer_in_range {
             return Err(TxError::NewerFormat(v));
         }
         let before = render(&loaded.spec)?;

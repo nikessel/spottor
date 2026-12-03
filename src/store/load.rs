@@ -52,9 +52,9 @@ pub struct Loaded {
     pub disk: BTreeMap<PathBuf, Vec<u8>>,
     /// Files that did not load; never rewritten or removed by spottor.
     pub unloaded: BTreeSet<PathBuf>,
-    /// The spec's format version when it is a newer minor than this build writes: it was read,
-    /// skipping fields this build does not know, and must not be written.
-    pub newer_minor: Option<FormatVersion>,
+    /// The spec's format version when it is newer than this build writes, within its caret
+    /// range: it was read, skipping fields this build does not know, and must not be written.
+    pub newer_in_range: Option<FormatVersion>,
 }
 
 /// The result of a load.
@@ -72,7 +72,7 @@ struct Reader<'a> {
     diags: Vec<Diagnostic>,
     disk: BTreeMap<PathBuf, Vec<u8>>,
     unloaded: BTreeSet<PathBuf>,
-    /// Fields this build does not know are skipped (a newer minor format), not refused.
+    /// Fields this build does not know are skipped (a newer format within the caret range), not refused.
     skip_unknown: bool,
 }
 
@@ -370,15 +370,18 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
             "no spec.json",
         )));
     };
-    let newer_minor = match written_version(&bytes) {
+    let newer_in_range = match written_version(&bytes) {
         Some(v) => match v.compatibility() {
             Compatibility::Same => None,
-            Compatibility::NewerMinor => Some(v),
-            Compatibility::NewerMajor => {
+            Compatibility::NewerInRange => Some(v),
+            Compatibility::NewerOutOfRange => {
                 let d = Diagnostic::new(
                     Code::NewerFormat,
                     Subject::Spec,
-                    format!("the spec is written in format version {v}; this spottor reads format {}.x.0 and older", FORMAT_VERSION.major()),
+                    format!(
+                        "the spec is written in format version {v}; this spottor reads format {} and older",
+                        FORMAT_VERSION.caret_range()
+                    ),
                 )
                 .at(r.shown(spec_rel))
                 .help("install a newer spottor to read this spec");
@@ -387,7 +390,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         },
         None => None,
     };
-    r.skip_unknown = newer_minor.is_some();
+    r.skip_unknown = newer_in_range.is_some();
     let Some(file) = r.parse::<SpecFile>(
         spec_rel,
         &bytes,
@@ -482,7 +485,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
     retired(&mut r, &mut spec, ItemKind::Spike, |s| &mut s.spikes)?;
     spec.report_markdown = report_markdown(dir, &spec);
 
-    if newer_minor.is_none() {
+    if newer_in_range.is_none() {
         let canonical = canonical_diagnostics(&r, &spec)?;
         r.diags.extend(canonical);
     }
@@ -491,7 +494,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         diagnostics: r.diags,
         disk: r.disk,
         unloaded: r.unloaded,
-        newer_minor,
+        newer_in_range,
     })))
 }
 

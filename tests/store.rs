@@ -7,9 +7,28 @@ mod support;
 use fixtures::{Fixture, codes};
 use spottor::diag::Code;
 use spottor::model::link::ParentId;
+use spottor::model::setup::FORMAT_VERSION;
 use spottor::store::load::Outcome;
 use spottor::store::render;
 use support::{Lab, text};
+
+/// The format version as the fixtures write it in `spec.json`.
+fn written_version() -> String {
+    format!("\"version\": \"{FORMAT_VERSION}\"")
+}
+
+/// The populated fixture with `spec.json` naming format version `v`.
+fn populated_in(v: &str) -> Fixture {
+    let f = populated();
+    let written = written_version();
+    let spec = f.read("spec.json");
+    assert!(spec.contains(&written), "{spec}");
+    f.write_raw(
+        "spec.json",
+        &spec.replace(&written, &format!("\"version\": \"{v}\"")),
+    );
+    f
+}
 
 fn populated() -> Fixture {
     let mut f = Fixture::new();
@@ -114,11 +133,7 @@ fn a_file_of_the_wrong_shape_is_malformed() {
 
 #[test]
 fn a_spec_in_a_newer_format_is_refused_with_a_clear_message() {
-    let f = populated();
-    let text = f
-        .read("spec.json")
-        .replace("\"version\": \"1.0.0\"", "\"version\": \"99.0.0\"");
-    f.write_raw("spec.json", &text);
+    let f = populated_in("99.0.0");
     match f.outcome() {
         Outcome::Unreadable(d) => {
             assert_eq!(codes(&d), vec![Code::NewerFormat]);
@@ -133,22 +148,24 @@ fn a_spec_in_a_newer_format_is_refused_with_a_clear_message() {
 }
 
 #[test]
-fn a_spec_whose_format_version_has_a_patch_number_is_refused() {
-    let written = "\"version\": \"1.0.0\"";
-    assert!(populated().read("spec.json").contains(written));
-    for v in ["1.0.1", "1.0.0-rc.1", "1.0.0+build"] {
-        let f = populated();
-        let text = f
-            .read("spec.json")
-            .replace(written, &format!("\"version\": \"{v}\""));
-        f.write_raw("spec.json", &text);
-        match f.outcome() {
+fn a_spec_in_format_0_2_is_refused_by_a_build_of_format_0_1() {
+    for v in ["0.2.0", "0.2.0-rc.1", "1.0.0"] {
+        match populated_in(v).outcome() {
             Outcome::Unreadable(d) => {
-                assert_eq!(codes(&d), vec![Code::MalformedFile], "{v}");
-                assert!(d[0].message.contains(v), "{}", d[0].message);
+                assert_eq!(codes(&d), vec![Code::NewerFormat], "{v}");
+                assert!(d[0].message.contains("0.1.x"), "{}", d[0].message);
             }
             Outcome::Loaded(_) => panic!("format version {v} loaded"),
         }
+    }
+}
+
+#[test]
+fn a_format_version_with_a_patch_pre_release_or_build_part_is_read() {
+    for v in ["0.1.0-rc.1", "0.1.0+build.5", "0.1.4", "0.1.4-rc.1+build.5"] {
+        let loaded = populated_in(v).loaded();
+        assert_eq!(codes(&loaded.diagnostics), vec![], "{v}");
+        assert_eq!(loaded.spec.groups.len(), 1, "{v}");
     }
 }
 
@@ -160,12 +177,8 @@ fn a_stray_file_is_a_warning() {
 }
 
 #[test]
-fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
-    let f = populated();
-    let text = f
-        .read("spec.json")
-        .replace("\"version\": \"1.0.0\"", "\"version\": \"1.9.0\"");
-    f.write_raw("spec.json", &text);
+fn a_spec_in_a_newer_compatible_format_is_read_skipping_unknown_fields() {
+    let f = populated_in("0.1.9");
     let group = f
         .read("groups/901.json")
         .replace("\"description\"", "\"colour\": \"red\",\n  \"description\"");
@@ -174,8 +187,8 @@ fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
     assert_eq!(codes(&loaded.diagnostics), vec![]);
     assert_eq!(loaded.spec.groups.len(), 1);
     assert_eq!(
-        loaded.newer_minor.map(|v| v.to_string()),
-        Some("1.9.0".into())
+        loaded.newer_in_range.map(|v| v.to_string()),
+        Some("0.1.9".into())
     );
 }
 

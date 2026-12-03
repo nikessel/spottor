@@ -13,41 +13,50 @@ use super::kinds::Risk;
 use super::point::{Deferral, NamedEvents};
 
 /// The format version this build writes and reads.
-pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(1, 0, 0));
+pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 1, 0));
 
-/// A format version, `MAJOR.MINOR.0`: a semantic version whose patch number is always zero and
-/// which has no pre-release or build part. A newer minor only adds what an older build can skip.
+/// A format version: a semantic version of any form, pre-release and build parts included.
+///
+/// A build reads a newer version only within its own caret range, as cargo matches a dependency:
+/// the numbers up to and including the first that is not zero stay the same. So a change older
+/// builds cannot read moves that number (`0.1.0` to `0.2.0`), and one that only adds what an
+/// older build can skip moves a later one (`0.1.0` to `0.1.1`).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct FormatVersion(semver::Version);
 
 impl FormatVersion {
-    /// Bumped when an older build can no longer read the files.
-    pub fn major(&self) -> u64 {
-        self.0.major
+    /// The numbers up to and including the first that is not zero, the rest as zero: two
+    /// versions with the same key are in one caret range.
+    fn caret_key(&self) -> (u64, u64, u64) {
+        let v = &self.0;
+        match (v.major, v.minor) {
+            (0, 0) => (0, 0, v.patch),
+            (0, minor) => (0, minor, 0),
+            (major, _) => (major, 0, 0),
+        }
     }
 
-    /// Bumped when the files only gain what an older build can skip.
-    pub fn minor(&self) -> u64 {
-        self.0.minor
+    /// The caret range of this version, as `0.1.x` or `1.x.x`: the versions a build of it reads.
+    pub fn caret_range(&self) -> String {
+        match self.caret_key() {
+            (0, 0, patch) => format!("0.0.{patch}"),
+            (0, minor, _) => format!("0.{minor}.x"),
+            (major, _, _) => format!("{major}.x.x"),
+        }
     }
 }
 
 /// Why a text is not a format version.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error(
-    "`{0}` is not a format version: MAJOR.MINOR.0, as `1.0.0`, with no pre-release or build part"
-)]
+#[error("`{0}` is not a format version: a semantic version, as `0.1.0`")]
 pub struct FormatVersionError(String);
 
 impl FromStr for FormatVersion {
     type Err = FormatVersionError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match semver::Version::parse(s) {
-            Ok(v) if v.patch == 0 && v.pre.is_empty() && v.build.is_empty() => {
-                Ok(FormatVersion(v))
-            }
-            _ => Err(FormatVersionError(s.to_owned())),
-        }
+        semver::Version::parse(s)
+            .map(FormatVersion)
+            .map_err(|_| FormatVersionError(s.to_owned()))
     }
 }
 
@@ -71,26 +80,32 @@ impl<'de> Deserialize<'de> for FormatVersion {
     }
 }
 
-/// How this build stands to a spec's format version.
+/// How a build stands to a spec's format version.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Compatibility {
-    /// This build's version or older: read and write.
+    /// The build's version or older: read and write.
     Same,
-    /// A newer minor of this build's major: read, but never write (fields may be unknown).
-    NewerMinor,
-    /// A newer major: refuse to read.
-    NewerMajor,
+    /// Newer, within the build's caret range: read, but never write (fields may be unknown).
+    NewerInRange,
+    /// Newer, outside the build's caret range: refuse to read.
+    NewerOutOfRange,
 }
 
 impl FormatVersion {
     /// How this build stands to `self`.
     pub fn compatibility(&self) -> Compatibility {
-        if self.major() > FORMAT_VERSION.major() {
-            Compatibility::NewerMajor
-        } else if self.major() == FORMAT_VERSION.major() && self.minor() > FORMAT_VERSION.minor() {
-            Compatibility::NewerMinor
-        } else {
+        self.compatibility_with(&FORMAT_VERSION)
+    }
+
+    /// How a build that writes `build` stands to `self`. Build parts do not count; a
+    /// pre-release is older than its release, as semantic versions order them.
+    pub fn compatibility_with(&self, build: &FormatVersion) -> Compatibility {
+        if self.0.cmp_precedence(&build.0).is_le() {
             Compatibility::Same
+        } else if self.caret_key() == build.caret_key() {
+            Compatibility::NewerInRange
+        } else {
+            Compatibility::NewerOutOfRange
         }
     }
 }
@@ -485,12 +500,44 @@ mod tests {
     }
 
     #[test]
-    fn a_format_version_with_a_patch_number_is_refused() {
-        assert_eq!("1.0.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
-        assert!("2.3.0".parse::<FormatVersion>().is_ok());
-        for bad in ["1.0.1", "1.0.0-alpha", "1.0.0+build", "1.0", "1", "x", ""] {
+    fn a_format_version_is_any_semantic_version() {
+        assert_eq!("0.1.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
+        for good in ["0.1.3", "0.1.0-rc.1", "1.0.0+build.5", "2.3.4-alpha.1+b"] {
+            assert_eq!(good.parse::<FormatVersion>().unwrap().to_string(), good);
+        }
+        for bad in ["1.0", "1", "v1.0.0", "x", ""] {
             assert!(bad.parse::<FormatVersion>().is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_build_reads_a_newer_format_only_within_its_caret_range() {
+        use Compatibility::{NewerInRange, NewerOutOfRange, Same};
+        let v = |s: &str| s.parse::<FormatVersion>().unwrap();
+        let cases = [
+            ("0.1.0", "0.1.0", Same),
+            ("0.1.0", "0.1.0+build", Same),
+            ("0.1.0", "0.1.0-rc.1", Same),
+            ("0.1.0", "0.0.9", Same),
+            ("0.1.0", "0.1.7", NewerInRange),
+            ("0.1.0", "0.1.1-rc.1", NewerInRange),
+            ("0.1.0", "0.2.0-rc.1", NewerOutOfRange),
+            ("0.1.0", "0.2.0", NewerOutOfRange),
+            ("0.1.0", "1.0.0", NewerOutOfRange),
+            ("0.0.3", "0.0.4", NewerOutOfRange),
+            ("1.0.0", "1.4.2", NewerInRange),
+            ("1.0.0", "2.0.0", NewerOutOfRange),
+        ];
+        for (build, file, want) in cases {
+            assert_eq!(
+                v(file).compatibility_with(&v(build)),
+                want,
+                "{build} reads {file}"
+            );
+        }
+        assert_eq!(FORMAT_VERSION.caret_range(), "0.1.x");
+        assert_eq!(v("1.2.0").caret_range(), "1.x.x");
+        assert_eq!(v("0.0.3").caret_range(), "0.0.3");
     }
 
     #[test]
@@ -500,7 +547,7 @@ mod tests {
         };
         assert_eq!(
             serde_json::to_string(&record).unwrap(),
-            r#"{"version":"1.0.0"}"#
+            r#"{"version":"0.1.0"}"#
         );
     }
 

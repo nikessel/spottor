@@ -21,6 +21,7 @@ use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::point::{Act, Deferral, Event, EventName, Point};
 use spottor::model::revision::Revision;
+use spottor::model::setup::FORMAT_VERSION;
 
 use fixtures::{code, core, n, today};
 use support::{LIB, Lab, text};
@@ -186,7 +187,12 @@ fn arrange(wanted: Code) -> Lab {
             let v: serde_json::Value = serde_json::from_str(&lab.fx.read("needs/901.json")).unwrap();
             lab.fx.write_raw("needs/901.json", &v.to_string());
         }
-        Code::NewerFormat => edit(lab, "spec.json", "\"version\": \"1.0.0\"", "\"version\": \"99.0.0\""),
+        Code::NewerFormat => edit(
+            lab,
+            "spec.json",
+            &format!("\"version\": \"{FORMAT_VERSION}\""),
+            "\"version\": \"99.0.0\"",
+        ),
         Code::LevelFloor => config(lab, "[lints]\nmalformed-file = \"warn\"\n"),
         Code::StrayFile => lab.fx.write_raw("needs/notes.txt", "hello"),
         Code::IndexProblem => {

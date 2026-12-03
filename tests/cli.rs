@@ -97,7 +97,7 @@ fn init_needs_a_ceiling_and_a_working_mode() {
         spec["autonomy"],
         serde_json::json!({"ceiling": "autonomous", "work": "recommend:agent_first"})
     );
-    assert_eq!(spec["format"]["version"], "1.0.0");
+    assert_eq!(spec["format"]["version"], "0.1.0");
 }
 
 #[test]

@@ -1,4 +1,4 @@
-# spottor's on-disk format (format version 1.0.0)
+# spottor's on-disk format (format version 0.1.0)
 
 This is the format the converter writes and spottor reads. The types in `src/model/` are the
 reference; this page says how they look on disk.
@@ -241,7 +241,7 @@ left (the id was provisional and is the main branch's item's).
 
 ```json
 {
-  "format": {"version": "1.0.0"},
+  "format": {"version": "0.1.0"},
   "title": "spottor",
   "settings": {"word_limit": 25, "wait": "4w"},
   "subjects": {"product": "spottor", "systems": ["git"]},
@@ -260,10 +260,14 @@ left (the id was provisional and is the main branch's item's).
 }
 ```
 
-`format.version` (`MAJOR.MINOR.0`, a semantic version whose patch number is always zero, with no
-pre-release or build part; any other does not load) is read first. A newer major than the build knows is refused
-with `S003 newer-format`. A newer minor only adds fields: the build reads the spec, skipping the
-fields it does not know, and refuses to write it (and `fmt` leaves it as it is). Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
+`format.version` is a semantic version of any form (pre-release and build parts included) and is
+read first. A build reads a newer version only within its caret range, as cargo matches a
+dependency: the numbers up to and including the first that is not zero stay the same, so a 0.1.0
+build reads 0.1.7 but not 0.2.0 or 1.0.0. One outside it is refused with `S003 newer-format`. One
+within it only adds fields: the build reads the spec, skipping the fields it does not know, and
+refuses to write it (and `fmt` leaves it as it is). An older version is read as the build's own.
+Until spottor is first published the version stays below 1.0.0: a change older builds cannot read
+moves the second number (0.1.0 to 0.2.0), one that only adds moves the third. Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
 `@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy` holds a ceiling
 and a working mode (`work`), each of which a kind may change; the working mode tells the agent how
