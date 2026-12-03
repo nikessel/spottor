@@ -10,12 +10,12 @@ use super::activity::Activity;
 use super::dictionary::Dictionary;
 use super::grade::Assessment;
 use super::id::{
-    AreaCode, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId, Number,
-    QuestionId, ReportId, RequirementId, SpikeId,
+    AreaCode, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId,
+    Number, QuestionId, ReportId, RequirementId, SpikeId,
 };
 use super::kinds::{
-    Assumption, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal, Question,
-    Report, Requirement, Selector, Spike,
+    Assumption, CheckIn, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal,
+    Question, Report, Requirement, Selector, Spike,
 };
 use super::lifecycle::{Lifecycle, RetireCause};
 use super::revision::Revision;
@@ -95,6 +95,8 @@ pub struct Spec {
     pub assumptions: BTreeMap<AssumptionId, Assumption>,
     /// Spikes.
     pub spikes: BTreeMap<SpikeId, Spike>,
+    /// Check-ins.
+    pub check_ins: BTreeMap<CheckInId, CheckIn>,
     /// The records of anchored code, by selector (`code.json`).
     pub code: CodeRecords,
     /// Ids that no longer name an item.
@@ -144,6 +146,8 @@ pub enum ItemRef<'a> {
     Assumption(&'a Assumption),
     /// A spike.
     Spike(&'a Spike),
+    /// A check-in.
+    CheckIn(&'a CheckIn),
 }
 
 impl<'a> ItemRef<'a> {
@@ -159,6 +163,7 @@ impl<'a> ItemRef<'a> {
             ItemRef::Question(i) => i,
             ItemRef::Assumption(i) => i,
             ItemRef::Spike(i) => i,
+            ItemRef::CheckIn(i) => i,
         }
     }
 
@@ -225,6 +230,7 @@ impl Spec {
             questions: BTreeMap::new(),
             assumptions: BTreeMap::new(),
             spikes: BTreeMap::new(),
+            check_ins: BTreeMap::new(),
             code: BTreeMap::new(),
             tombstones: BTreeMap::new(),
             unreadable: BTreeSet::new(),
@@ -257,6 +263,7 @@ impl Spec {
             ItemId::Question(i) => self.questions.get(i).map(ItemRef::Question),
             ItemId::Assumption(i) => self.assumptions.get(i).map(ItemRef::Assumption),
             ItemId::Spike(i) => self.spikes.get(i).map(ItemRef::Spike),
+            ItemId::CheckIn(i) => self.check_ins.get(i).map(ItemRef::CheckIn),
         }
     }
 
@@ -276,6 +283,7 @@ impl Spec {
             ItemId::Question(i) => self.questions.get_mut(i).map(c),
             ItemId::Assumption(i) => self.assumptions.get_mut(i).map(c),
             ItemId::Spike(i) => self.spikes.get_mut(i).map(c),
+            ItemId::CheckIn(i) => self.check_ins.get_mut(i).map(c),
         }
     }
 
@@ -296,6 +304,7 @@ impl Spec {
             ItemId::Question(i) => self.questions.get_mut(i).and_then(t),
             ItemId::Assumption(i) => self.assumptions.get_mut(i).and_then(t),
             ItemId::Spike(i) => self.spikes.get_mut(i).and_then(t),
+            ItemId::CheckIn(i) => self.check_ins.get_mut(i).and_then(t),
         }
     }
 
@@ -317,6 +326,7 @@ impl Spec {
             .chain(each(&self.questions, ItemRef::Question))
             .chain(each(&self.assumptions, ItemRef::Assumption))
             .chain(each(&self.spikes, ItemRef::Spike))
+            .chain(each(&self.check_ins, ItemRef::CheckIn))
     }
 
     /// Lead from an id, old or current, to the item that holds it now.

@@ -1,5 +1,6 @@
 //! Loosening: a write that eases a limit spottor holds the agent to (a ceiling raised or unset, a
-//! working mode raised, a risk lowered, a field of a risk policy eased or the policy dropped). The transaction refuses it unless the write passes
+//! working mode raised, a risk lowered, a field of a risk policy eased or the policy dropped, the
+//! check-ins eased or turned off). The transaction refuses it unless the write passes
 //! `--loosen`, and then records an act of its own on what it loosened. A write whose changes only
 //! tighten such limits is held to no ceiling: an agent may always ask for less autonomy.
 
@@ -196,6 +197,7 @@ pub fn loosenings(before: &Spec, after: &Spec) -> Vec<Loosening> {
         );
     }
     policies(&mut out, before, after);
+    checkins(&mut out, before, after);
     for (code, entry) in &after.areas {
         if let Some(old) = before.areas.get(code)
             && entry.area.risk < old.area.risk
@@ -290,6 +292,51 @@ fn policies(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
     }
 }
 
+/// Each part of the check-ins that `after` eases against `before`: turned off, an area no longer
+/// named, more uncovered items before one is due, or less done when one is due.
+fn checkins(out: &mut Vec<Loosening>, before: &Spec, after: &Spec) {
+    let Some(b) = &before.file.checkins else {
+        return;
+    };
+    let mut push = |what: String, from: String, to: String| {
+        out.push(Loosening {
+            touch: Touch::Setup(WriteAct::Loosened),
+            what,
+            from,
+            to,
+        });
+    };
+    let Some(a) = &after.file.checkins else {
+        push(
+            "the check-ins".to_owned(),
+            "on".to_owned(),
+            "off".to_owned(),
+        );
+        return;
+    };
+    for code in b.areas.difference(&a.areas) {
+        push(
+            format!("the check-ins of area {code}"),
+            "named".to_owned(),
+            "not named".to_owned(),
+        );
+    }
+    if a.due_after > b.due_after {
+        push(
+            "the uncovered items before a check-in is due".to_owned(),
+            b.due_after.to_string(),
+            a.due_after.to_string(),
+        );
+    }
+    if a.due < b.due {
+        push(
+            "what a due check-in does".to_owned(),
+            b.due.as_str().to_owned(),
+            a.due.as_str().to_owned(),
+        );
+    }
+}
+
 /// Whether a strictest-is-lowest limit rises: raised, or unset where it was set.
 fn rises<T: Ord>(b: Option<T>, a: Option<T>) -> bool {
     match (b, a) {
@@ -316,8 +363,9 @@ pub fn only_tightens(before: &Spec, after: &Spec, touch: &Touch, loosened: &[Loo
             let mut rest = a.clone();
             rest.autonomy = b.autonomy.clone();
             rest.policies = b.policies.clone();
+            rest.checkins = b.checkins.clone();
             rest.writes = b.writes.clone();
-            (a.autonomy != b.autonomy || a.policies != b.policies)
+            (a.autonomy != b.autonomy || a.policies != b.policies || a.checkins != b.checkins)
                 && rest == *b
                 && after.dictionary == before.dictionary
         }

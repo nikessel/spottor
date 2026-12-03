@@ -17,19 +17,26 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Read `spottor guide <kind>` before writing an item of a kind; `new <kind> --help` ends with its
   rules.
+- `new check-in` records a check-in once the owner has answered, not before: `--asked`,
+  `--answered` (their words, from memory), `--outcome`, and `--covers` with the ids it covers, or
+  an area code for every live item of the area.
 
 ## amend
 
 - `amend item ID` rewords or adds to an item, `amend area CODE` changes an area, and `amend spec`
   the spec's own settings. `new area` gives an area its first setup; after that it is amended.
 - A write that loosens a limit on the agent (raises or unsets a ceiling, raises a working mode,
-  lowers the risk of an area or a requirement, eases or drops a risk policy) is refused unless it
-  passes `--loosen`. Check with the owner first, and name the mode of their answer. Tightening
-  needs no flag, at any mode.
+  lowers the risk of an area or a requirement, eases or drops a risk policy, eases the check-ins or
+  turns them off) is refused unless it passes `--loosen`. Check with the owner first, and name the
+  mode of their answer. Tightening needs no flag, at any mode.
 - `amend spec --policy LEVEL` sets the risk policy of a level: `--ceiling` and `--work` then apply
   to it, with `--lint KEY=warn|deny`, `--grounds`, `--owner-decides`, `--full-context`,
   `--checkins` and `--review-every`; `--unset FIELD` and `--unset-lint KEY` remove one, and
   `--drop-policy LEVEL` drops it.
+- `amend spec --checkins-due-after N` turns check-ins on, or changes after how many uncovered
+  items an area is due one; `--checkins-area CODE` names an area they cover, `--checkins-drop-area
+  CODE` stops naming it, `--checkins-due nothing|note|warning` sets what due does, and
+  `--checkins-off` turns them off.
 - `--kind KIND` or `--context` puts a ceiling or a working mode on one kind of item, or on writes
   of context, rather than on the whole spec or area.
 - Amend to reword or add to an item; the change of meaning shows in its revision, and the items
@@ -138,10 +145,6 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Turn activity on when the owner starts working with the agent and off when they stop, so the time
   spent at each mode can be counted.
-
-## checkin
-
-- Record a check-in after the owner has gone over what was built and why, not before.
 
 ## anchor
 

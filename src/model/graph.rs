@@ -32,6 +32,8 @@ pub enum Role {
     Serves,
     /// A spike reports in a report.
     ReportsIn,
+    /// A check-in covers an item, at a revision (not a citation: it never makes the check-in due).
+    Covers,
 }
 
 impl Role {
@@ -45,6 +47,7 @@ impl Role {
             Role::AnsweredBy => "answered by",
             Role::Serves => "serves",
             Role::ReportsIn => "reports in",
+            Role::Covers => "covers",
         }
     }
 }
@@ -86,6 +89,11 @@ pub fn links_of(item: ItemRef<'_>) -> Vec<(Role, ItemId, Option<Revision>)> {
         ItemRef::Spike(s) => {
             if let Some(r) = &s.report {
                 out.push((Role::ReportsIn, ItemId::Report(r.clone()), None));
+            }
+        }
+        ItemRef::CheckIn(c) => {
+            for (id, at) in &c.covers {
+                out.push((Role::Covers, id.clone(), Some(at.clone())));
             }
         }
         ItemRef::NonGoal(_)

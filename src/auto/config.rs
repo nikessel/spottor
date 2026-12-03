@@ -1,4 +1,4 @@
-//! `[activity]` in `spottor.toml`: the timeout, enforcement, the current spec and check-ins.
+//! `[activity]` in `spottor.toml`: the timeout, enforcement and the current spec.
 
 use std::fmt;
 use std::num::NonZeroU32;
@@ -114,9 +114,6 @@ pub struct ActivitySection {
     /// What a write to another spec does.
     #[serde(default)]
     pub other_spec: OtherSpec,
-    /// Remind the author after this many writes above recommend since the last check-in.
-    #[serde(default)]
-    pub checkin_after: Option<NonZeroU32>,
 }
 
 fn default_timeout() -> Timeout {
@@ -129,7 +126,6 @@ impl Default for ActivitySection {
             timeout: Timeout::DEFAULT,
             enforce: Enforce::Off,
             other_spec: OtherSpec::Switch,
-            checkin_after: None,
         }
     }
 }

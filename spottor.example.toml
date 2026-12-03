@@ -50,6 +50,7 @@ activity-config = "deny"                 # A003
 unknown-mode-under-ceiling = "warn"      # A004: "deny" refuses such a write
 grounds-below-policy = "deny"            # A006: only where a risk policy sets evidence.grounds
 decided-for-owner = "deny"               # A007: only where a risk policy sets owner_decides
+checkin-due = "warn"                     # A008: only where the spec sets check-ins due to warn
 unknown-word = "deny"                    # L001
 too-many-words = "deny"                  # L002
 not-a-requirement-pattern = "deny"       # L003
@@ -112,8 +113,7 @@ timeout = "30m"
 enforce = "off"
 # A write to a spec other than the current one: "switch" or "refuse".
 other_spec = "switch"
-# Remind after this many writes above recommend since the last check-in. Unset: never.
-# checkin_after = 20
+# Check-ins are set in the spec, not here: `spottor amend spec --checkins-...`.
 
 [review]
 # A cited assumption or report graded below this confidence is a weak ground.
@@ -204,6 +204,12 @@ detail = { max = 200 }
 record = { max = 300 }
 
 [context.kinds.spike]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.check_in]
 summary = { max = 30 }
 overview = { max = 100 }
 detail = { max = 200 }

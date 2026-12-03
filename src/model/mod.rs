@@ -2,7 +2,9 @@
 
 pub mod activity;
 pub mod allow;
+pub mod checkins;
 pub mod checks;
+
 pub mod context;
 pub mod context_checks;
 pub mod context_config;
@@ -52,11 +54,13 @@ pub enum ItemKind {
     Assumption,
     /// A spike.
     Spike,
+    /// A check-in: what the owner understood, at the revisions of the items it covers.
+    CheckIn,
 }
 
 impl ItemKind {
     /// Every kind.
-    pub const ALL: [ItemKind; 10] = [
+    pub const ALL: [ItemKind; 11] = [
         ItemKind::Need,
         ItemKind::NonGoal,
         ItemKind::Group,
@@ -67,6 +71,7 @@ impl ItemKind {
         ItemKind::Question,
         ItemKind::Assumption,
         ItemKind::Spike,
+        ItemKind::CheckIn,
     ];
 
     /// The kind's name in prose and in file names (`non-goal`).
@@ -82,6 +87,7 @@ impl ItemKind {
             ItemKind::Question => "question",
             ItemKind::Assumption => "assumption",
             ItemKind::Spike => "spike",
+            ItemKind::CheckIn => "check-in",
         }
     }
 }

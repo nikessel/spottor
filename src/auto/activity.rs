@@ -10,11 +10,8 @@ use jiff::{SignedDuration, Timestamp};
 
 use super::AutoError;
 use super::config::Timeout;
-use crate::model::activity::{
-    ACTIVITY_LOG, Activity, ActivityLog, Checkin, EndCause, Period, PeriodState,
-};
-use crate::model::history::{Author, Mode, Rung};
-use crate::model::{ItemRef, Spec};
+use crate::model::activity::{ACTIVITY_LOG, Activity, ActivityLog, EndCause, Period, PeriodState};
+use crate::model::history::{Author, Mode};
 use crate::store::Repo;
 use crate::store::atomic::write_atomic;
 
@@ -184,48 +181,6 @@ pub fn overlaps(log: &ActivityLog, timeout: Timeout) -> Vec<(Period, Period)> {
         }
     }
     out
-}
-
-/// Every write in the spec above recommend: items, areas and the setup. A write of context is left
-/// out: it explains an item rather than deciding it.
-pub fn writes_above_recommend(spec: &Spec) -> u64 {
-    let above = |w: &crate::model::history::WriteRecord| {
-        w.mode.rung() > Some(Rung::Recommend) && w.act != crate::model::history::WriteAct::Context
-    };
-    let items = spec
-        .items()
-        .flat_map(|(_, i): (_, ItemRef<'_>)| i.core().writes.iter())
-        .filter(|w| above(w))
-        .count();
-    let areas = spec
-        .areas
-        .values()
-        .flat_map(|e| e.area.writes.iter())
-        .filter(|w| above(w))
-        .count();
-    let setup = spec.file.writes.iter().filter(|w| above(w)).count();
-    // A usize count always fits in u64 on the targets spottor builds for.
-    (items + areas + setup) as u64
-}
-
-/// The writes above recommend since the last check-in.
-pub fn since_checkin(spec: &Spec, log: &ActivityLog) -> u64 {
-    let total = writes_above_recommend(spec);
-    match log.checkins.last() {
-        Some(c) => total.saturating_sub(c.above_recommend),
-        None => total,
-    }
-}
-
-/// Record a check-in.
-pub fn checkin(spec: &Spec, log: &mut ActivityLog, author: Author, now: Timestamp) -> Checkin {
-    let c = Checkin {
-        author,
-        at: now,
-        above_recommend: writes_above_recommend(spec),
-    };
-    log.add(crate::model::activity::Entry::Checkin(c.clone()));
-    c
 }
 
 /// Whether a write needs an active owner: any mode other than autonomous does.

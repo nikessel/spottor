@@ -2,10 +2,12 @@
 //!
 //! Core records the mode and author of each write; this area resolves the ceiling a write is held
 //! to (with risk), keeps the activity log, holds writes to an active owner where the configuration
-//! enforces it, names the current spec, reminds of check-ins, and reports what each mode cost.
+//! enforces it, names the current spec, says when an area is due a check-in, and reports what each
+//! mode cost.
 
 pub mod activity;
 pub mod ceiling;
+pub mod checkin;
 pub mod checks;
 pub mod code_mode;
 pub mod config;
@@ -33,6 +35,7 @@ pub const GITATTRIBUTES: &str = "activity.log merge=union\n";
 pub fn register(r: &mut Registry) {
     checks::register(r);
     policy::register(r);
+    checkin::register(r);
 }
 
 /// Why an automation step stopped.
@@ -183,20 +186,10 @@ impl TxState {
         self.notes.push(note);
     }
 
-    /// After the checks pass: remind the author to check in once the writes above recommend
-    /// since the last check-in reach the configured number.
+    /// After the checks pass: say which covered areas are due a check-in, where the spec's
+    /// setting says a note or a warning.
     pub fn checked(&mut self, after: &Spec) {
-        let (Some(limit), crate::model::activity::Activity::Read(log)) =
-            (self.settings.checkin_after, &after.activity)
-        else {
-            return;
-        };
-        let since = activity::since_checkin(after, log);
-        if since >= u64::from(limit.get()) {
-            self.notes.push(format!(
-                "note: {since} write(s) above recommend since the last check-in (the configuration reminds at {limit}); check in with the owner, then run `spottor checkin`"
-            ));
-        }
+        self.notes.extend(checkin::notes(after, true));
     }
 
     /// After the files are written: the spec written to becomes the current spec. The write is

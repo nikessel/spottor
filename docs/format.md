@@ -42,6 +42,7 @@ reference; this page says how they look on disk.
 <spec>/groups/NNN.json           user groups
 <spec>/dimensions/NNN.json       dimensions
 <spec>/reports/NNN.json          spec-wide report sidecars; the markdown beside it, named in `file`
+<spec>/check-ins/NNN.json        check-ins
 <spec>/areas/CODE/area.json      an area (required for each area directory)
 <spec>/areas/CODE/dictionary.json   the area's terms (always present)
 <spec>/areas/CODE/findings.md    the area's findings (optional)
@@ -50,7 +51,7 @@ reference; this page says how they look on disk.
 <spec>/.gitattributes            `activity.log merge=union`, written by `init`
 <spec>/.retired/<kind>.json      retired items and tombstones of one kind:
                                  need, non-goal, group, dimension, report, requirement,
-                                 decision, question, assumption, spike
+                                 decision, question, assumption, spike, check-in
 <spec>/views/*.md                the markdown views, rendered on request and never committed
                                  (see below)
 ```
@@ -217,6 +218,23 @@ each other; `link` and `new decision --answers` write both, and one without the 
 
 **Spike**: core, `aim`, `ends` (a point), `report` (optional report id).
 
+**Check-in** (`check-ins/NNN.json`, id `CHK-NNN`): core, `understanding` (`asked`, `answered`:
+the owner's answer from memory, `outcome`), `covers` (each item covered, with its revision at the
+check-in). `new check-in` writes it active at once. The covered items are not citations: one that
+changes never makes the check-in due, and makes it stale for that item (shown by `show` and the
+views). The whole of `understanding` and `covers` is the revision; the texts are prose.
+
+```json
+{
+  "title": "STORE after the lock rework",
+  "status": {"active": {"since": "2026-12-10"}},
+  "understanding": {"asked": "Why is a second writer refused rather than kept waiting?",
+                    "answered": "A wait could hang a hook; refusing says so at once.",
+                    "outcome": "Understood; did not recall where the lock file sits."},
+  "covers": {"STORE-D006": "8a1c0e2f9b3d", "STORE-R010": "77d0c1aa2e4f"}
+}
+```
+
 ## `.retired/<kind>.json`
 
 ```json
@@ -260,6 +278,7 @@ left (the id was provisional and is the main branch's item's).
                          "lints": {"requirement-not-built": "deny"},
                          "evidence": {"grounds": "medium", "owner_decides": true, "full_context": true},
                          "checkins": true, "review_every": "8w"}},
+  "checkins": {"areas": ["STORE"], "due_after": 20, "due": "note"},
   "criticality": {"level": "low", "cost": "A bug costs rework, not data."},
   "writes": [ … ]
 }
@@ -303,6 +322,14 @@ reviewed. `checkins` says that check-ins cover the level. `amend spec --policy L
 a policy; easing any field, or dropping a policy, is a loosening. A write that sets a policy or
 raises a risk adds no error by that alone: the transaction counts the errors before under the
 policies and risks after.
+
+`checkins` (optional; absent, check-ins are off) sets the check-ins: `areas` names areas they
+cover, and the areas of a risk whose policy has `checkins` are covered too. An area is due a
+check-in once `due_after` of its live items are covered by no live check-in at their revision
+now. `due` says what due does: `nothing` (the views show it), `note` (a note after each write and
+at the end of `check`) or `warning` (`A008 checkin-due` on the area, and the note after each
+write). `amend spec --checkins-...` changes it; turning it off, dropping an area, a larger
+`due_after` or a lesser `due` is a loosening.
 
 ## `areas/CODE/area.json`
 
@@ -351,8 +378,7 @@ plain vocabulary is a file `{"words": [...]}` at the path `[spec] vocabulary` na
 
 ## `activity.log`
 
-The periods in which an owner was active and the check-ins, one JSON object per line, ordered by
-time. Git merges it by union (`init` writes the `.gitattributes` line), so both sides' lines are
+The periods in which an owner was active, one JSON object per line, ordered by time. Git merges it by union (`init` writes the `.gitattributes` line), so both sides' lines are
 kept; a period is named by its owner and its start, and when a merge leaves two versions of one
 period, reading keeps one: an ended one over an open one, the earlier end of two ended ones, the
 later renewal of two open ones. A line that does not read makes the whole log malformed
@@ -361,14 +387,11 @@ later renewal of two open ones. A line that does not read makes the whole log ma
 ```
 {"period":{"owner":"nikessel","start":"2026-11-25T10:00:00Z","state":{"open":{"renewed":"2026-11-25T10:20:00Z"}}}}
 {"period":{"owner":"nikessel","start":"2026-11-25T08:00:00Z","state":{"ended":{"at":"2026-11-25T08:30:00Z","by":"timeout"}}}}
-{"checkin":{"author":{"person":{"name":"nikessel"}},"at":"2026-11-25T11:00:00Z","above_recommend":12}}
 ```
 
 - `state`: `{"open": {"renewed"}}` (the last toggle on; the timeout runs from it) or
   `{"ended": {"at", "by"}}`, `by` one of `toggle`, `timeout` (ended at `renewed` plus the timeout,
   written at the next toggle), `switch` (the owner began work on another spec).
-- `checkin.above_recommend`: the writes above recommend in the spec at the check-in; the reminder
-  counts from it.
 - Overlapping periods of one owner are `A002 overlapping-periods` (a warning; set the level in
   `[lints]`).
 
@@ -382,7 +405,9 @@ Markdown rendered from the spec by `spottor render`, never edited by hand: `inde
 what comes back, decisions taken on the owner's behalf least sure first, open questions),
 `areas/CODE.md` (each area's items in full), `needs.md` (groups, needs, non-goals, dimensions,
 spec-wide reports), `decisions.md`, `dictionary.md` and `trace.md` (each requirement with its
-enforcers, anchors, the modes of its code and stale links). They are a pure function of the spec, with no
+enforcers, anchors, the modes of its code and stale links), and `check-ins.md` (the areas
+check-ins cover, how many of their items no check-in covers and whether each is due, then each
+check-in with its covered items, stale ones marked). They are a pure function of the spec, with no
 date in them. They are generated, so they are not committed: `render` also writes
 `views/.gitignore`, which tells git to ignore the whole directory. A write through the transaction
 leaves the views alone, and `check` does not read them; run `render` again to bring them up to
@@ -450,8 +475,6 @@ timeout = "30m"         # an open period ends this long after the last toggle on
 enforce = "off"         # a write at a mode other than autonomous while no owner is active:
                         # "off" (allowed), "warn" (a warning after the write), "refuse"
 other_spec = "switch"   # a write to a spec other than the current one: "switch" or "refuse"
-checkin_after = 20      # remind after this many writes above recommend since the last
-                        # check-in; absent (the default) never reminds
 ```
 
 The ceiling of a write is the strictest of the spec's ceiling, its kind's, the area's, the area

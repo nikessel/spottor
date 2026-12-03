@@ -127,6 +127,12 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                 ),
             }
         }
+        // The areas due a check-in, where the spec's setting says a note.
+        if let (Some(spec), super::super::OutputFormat::Human) = (spec, env.format) {
+            for note in crate::auto::checkin::notes(spec, false) {
+                println!("{note}");
+            }
+        }
         failed |= tally.errors > 0;
     }
     Ok(if failed { EXIT_DENIED } else { 0 })

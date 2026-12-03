@@ -111,6 +111,14 @@ pub fn item_texts(item: ItemRef<'_>) -> Vec<Text<'_>> {
             out.push(("signpost", TextKind::Ruling, &a.signpost));
         }
         ItemRef::Spike(s) => out.push(("aim", TextKind::Ruling, &s.aim)),
+        // What the owner was asked and said is a record of a conversation: prose.
+        ItemRef::CheckIn(c) => match &c.of {
+            crate::model::kinds::CheckInOf::Understanding(u) => out.extend([
+                ("asked", TextKind::Prose, u.asked.as_str()),
+                ("answered", TextKind::Prose, u.answered.as_str()),
+                ("outcome", TextKind::Prose, u.outcome.as_str()),
+            ]),
+        },
     }
     out
 }

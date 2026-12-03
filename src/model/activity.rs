@@ -1,4 +1,4 @@
-//! The activity log of a spec: the periods in which an owner was active, and the check-ins.
+//! The activity log of a spec: the periods in which an owner was active. Check-ins are items.
 //!
 //! One file, `activity.log`, one JSON object per line, merged by union in git. A period is one
 //! line, named by its owner and its start; when a merge brings two versions of one period (an open
@@ -8,8 +8,6 @@ use std::collections::BTreeMap;
 
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
-
-use super::history::Author;
 
 /// The file name of the activity log, in the spec directory.
 pub const ACTIVITY_LOG: &str = "activity.log";
@@ -55,25 +53,12 @@ pub struct Period {
     pub state: PeriodState,
 }
 
-/// A recorded check-in.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Checkin {
-    /// Who checked in (a person, or an agent with the owner it works for).
-    pub author: Author,
-    /// When.
-    pub at: Timestamp,
-    /// How many writes above recommend the spec held at the check-in; later writes count from here.
-    pub above_recommend: u64,
-}
-
 /// One line of the log.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Entry {
     /// A period.
     Period(Period),
-    /// A check-in.
-    Checkin(Checkin),
 }
 
 /// Why the log does not read.
@@ -86,13 +71,11 @@ pub struct LogError {
     pub message: String,
 }
 
-/// The activity log: periods by owner and start, and check-ins in time order.
+/// The activity log: periods by owner and start.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ActivityLog {
     /// Periods, one per owner and start.
     pub periods: BTreeMap<(String, Timestamp), Period>,
-    /// Check-ins, oldest first.
-    pub checkins: Vec<Checkin>,
 }
 
 /// The activity log as loaded with the spec.
@@ -147,22 +130,13 @@ impl ActivityLog {
             })?;
             log.add(entry);
         }
-        log.checkins.sort_by_key(|c| c.at);
-        log.checkins.dedup();
         Ok(log)
     }
 
     /// Add an entry; a second version of a known period is merged with the first.
     pub fn add(&mut self, entry: Entry) {
-        match entry {
-            Entry::Period(p) => self.put(p),
-            Entry::Checkin(c) => {
-                if !self.checkins.contains(&c) {
-                    self.checkins.push(c);
-                    self.checkins.sort_by_key(|c| c.at);
-                }
-            }
-        }
+        let Entry::Period(p) = entry;
+        self.put(p);
     }
 
     /// Put a period, merged with any version already held.
@@ -180,17 +154,12 @@ impl ActivityLog {
         self.periods.insert((p.owner.clone(), p.start), p);
     }
 
-    /// The log as written: periods by start, then check-ins, each line one JSON object.
+    /// The log as written: periods by start, each line one JSON object.
     pub fn render(&self) -> Result<String, serde_json::Error> {
         let mut entries: Vec<(Timestamp, Entry)> = self
             .periods
             .values()
             .map(|p| (p.start, Entry::Period(p.clone())))
-            .chain(
-                self.checkins
-                    .iter()
-                    .map(|c| (c.at, Entry::Checkin(c.clone()))),
-            )
             .collect();
         entries.sort_by_key(|(t, _)| *t);
         let mut out = String::new();

@@ -245,5 +245,10 @@ fn main_text<'a>(spec: &'a mut Spec, id: &ItemId) -> Result<&'a mut String, Chan
                 "{id} is a report; its text is the markdown file, so edit that and review the report"
             )));
         }
+        ItemId::CheckIn(_) => {
+            return Err(refuse(format!(
+                "{id} is a check-in: it records what was said at the time; record a new check-in instead"
+            )));
+        }
     })
 }

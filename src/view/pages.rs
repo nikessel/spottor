@@ -1,5 +1,5 @@
-//! The markdown pages: the index, a page per area, the needs, the decisions, the dictionary and
-//! the trace table. Pure functions of the spec: no clock, no file system, everything sorted.
+//! The markdown pages: the index, a page per area, the needs, the decisions, the dictionary, the
+//! trace table and the check-ins. Pure functions of the spec: no clock, no file system, everything sorted.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -12,8 +12,8 @@ use crate::model::graph::{Graph, Role};
 use crate::model::id::{AreaCode, ItemId};
 use crate::model::kinds::{Answer, EnforcerAnchor, Options, Selector};
 use crate::model::kinds::{
-    Assumption, Core, Decision, Dimension, Group, Need, NonGoal, Question, Report, Requirement,
-    Spike,
+    Assumption, CheckIn, CheckInOf, Core, Decision, Dimension, Group, Need, NonGoal, Question,
+    Report, Requirement, Spike,
 };
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::Citations;
@@ -36,6 +36,8 @@ pub const DECISIONS: &str = "decisions.md";
 pub const DICTIONARY: &str = "dictionary.md";
 /// The page of the trace table.
 pub const TRACE: &str = "trace.md";
+/// The page of the check-ins.
+pub const CHECK_INS: &str = "check-ins.md";
 
 /// The page of an area, relative to the views directory.
 pub fn area_page(code: &AreaCode) -> PathBuf {
@@ -44,9 +46,10 @@ pub fn area_page(code: &AreaCode) -> PathBuf {
 
 /// The page an item is shown on in full, relative to the views directory.
 pub fn home(id: &ItemId) -> PathBuf {
-    match id.area() {
-        Some(a) => area_page(a),
-        None => PathBuf::from(NEEDS),
+    match (id, id.area()) {
+        (ItemId::CheckIn(_), _) => PathBuf::from(CHECK_INS),
+        (_, Some(a)) => area_page(a),
+        (_, None) => PathBuf::from(NEEDS),
     }
 }
 
@@ -64,6 +67,7 @@ pub fn render_all(spec: &Spec) -> BTreeMap<PathBuf, String> {
     out.insert(PathBuf::from(DECISIONS), decisions(spec));
     out.insert(PathBuf::from(DICTIONARY), dictionary(spec));
     out.insert(PathBuf::from(TRACE), trace(spec));
+    out.insert(PathBuf::from(CHECK_INS), check_ins(spec));
     for (code, entry) in &spec.areas {
         out.insert(area_page(code), area(spec, code, entry, &rev));
     }
@@ -637,6 +641,7 @@ fn index(spec: &Spec) -> String {
         ("Decisions", DECISIONS),
         ("Dictionary", DICTIONARY),
         ("Trace table", TRACE),
+        ("Check-ins", CHECK_INS),
     ] {
         let l = p.page_link(name, std::path::Path::new(page));
         p.line(format!("- {l}"));
@@ -1086,6 +1091,80 @@ fn spike(p: &mut Page<'_>, id: &ItemId, s: &Spike) {
     }
     p.context(&s.core);
     p.reviews(&s.core);
+    p.blank();
+}
+
+// ---------------------------------------------------------------------------------------------
+// Check-ins
+// ---------------------------------------------------------------------------------------------
+
+fn check_ins(spec: &Spec) -> String {
+    let mut p = Page::new(spec, 0, &format!("{}: check-ins", spec.file.title));
+    p.line("What the owner understood of the items each check-in covers, at their revisions then. A covered item that changed since is marked stale.");
+    p.blank();
+    p.line("## Coverage");
+    p.blank();
+    match crate::auto::checkin::coverage(spec) {
+        None => p.line("Check-ins are off."),
+        Some((set, areas)) => {
+            p.line(format!(
+                "An area is due a check-in at {} items covered by none at their revision; due does `{}`.",
+                set.due_after, set.due
+            ));
+            p.blank();
+            if areas.is_empty() {
+                p.line("No area is covered.");
+            } else {
+                p.line("| area | covered | uncovered items | due |");
+                p.line("|---|---|---|---|");
+                for a in areas {
+                    let why = match (a.why.named, a.why.by_policy) {
+                        (true, true) => "named, and by its policy",
+                        (true, false) => "named",
+                        _ => "by its policy",
+                    };
+                    let due = if a.due { "yes" } else { "no" };
+                    let l = p.area_link(&a.area);
+                    p.line(format!("| {l} | {why} | {} | {due} |", a.uncovered.len()));
+                }
+            }
+        }
+    }
+    p.blank();
+    p.line("## Check-ins");
+    p.blank();
+    if spec.check_ins.is_empty() {
+        p.line("None.");
+        p.blank();
+    }
+    for (id, c) in &spec.check_ins {
+        check_in(&mut p, &ItemId::CheckIn(*id), c);
+    }
+    p.finish()
+}
+
+fn check_in(p: &mut Page<'_>, id: &ItemId, c: &CheckIn) {
+    p.item_heading("###", id, &c.core);
+    match &c.of {
+        CheckInOf::Understanding(u) => {
+            p.line(format!("- **Asked:** {}", inline(&u.asked)));
+            p.line(format!("- **Answered:** {}", inline(&u.answered)));
+            p.line(format!("- **Outcome:** {}", inline(&u.outcome)));
+        }
+    }
+    p.core_facts(&c.core);
+    let stale: BTreeSet<&ItemId> = c.stale(p.spec).collect();
+    for covered in c.covers.keys() {
+        let l = p.label(covered);
+        let mark = if stale.contains(covered) {
+            " (stale: changed since)"
+        } else {
+            ""
+        };
+        p.line(format!("- **Covers:** {l}{mark}"));
+    }
+    p.context(&c.core);
+    p.reviews(&c.core);
     p.blank();
 }
 

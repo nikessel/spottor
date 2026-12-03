@@ -447,6 +447,13 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         |s| &mut s.reports,
         |n| ReportId::Spec(SpecId::new(n)),
     )?;
+    spec_kind(
+        &mut r,
+        &mut spec,
+        ItemKind::CheckIn,
+        |s| &mut s.check_ins,
+        SpecId::new,
+    )?;
 
     let areas_dir = dir.join(AREAS_DIR);
     if areas_dir.is_dir() {
@@ -484,6 +491,8 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
         &mut s.assumptions
     })?;
     retired(&mut r, &mut spec, ItemKind::Spike, |s| &mut s.spikes)?;
+    retired(&mut r, &mut spec, ItemKind::CheckIn, |s| &mut s.check_ins)?;
+
     spec.report_markdown = report_markdown(dir, &spec);
 
     if newer_in_range.is_none() {

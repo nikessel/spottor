@@ -3,6 +3,8 @@
 //! ```text
 //! spec.json  dictionary.json  findings.md  code.json
 //! needs/NNN.json  non-goals/NNN.json  groups/NNN.json  dimensions/NNN.json  reports/NNN.json (+ .md)
+//! check-ins/NNN.json
+
 //! areas/CODE/area.json  dictionary.json  findings.md
 //! areas/CODE/{requirements,decisions,questions,assumptions,spikes,reports}/NNN.json
 //! .retired/<kind>.json
@@ -38,6 +40,7 @@ pub fn spec_dir(kind: ItemKind) -> Option<&'static str> {
         ItemKind::Group => Some("groups"),
         ItemKind::Dimension => Some("dimensions"),
         ItemKind::Report => Some("reports"),
+        ItemKind::CheckIn => Some("check-ins"),
         _ => None,
     }
 }
@@ -107,6 +110,7 @@ pub fn item_path(id: &ItemId) -> PathBuf {
         ItemId::Question(i) => in_area(i.area(), "questions"),
         ItemId::Assumption(i) => in_area(i.area(), "assumptions"),
         ItemId::Spike(i) => in_area(i.area(), "spikes"),
+        ItemId::CheckIn(_) => PathBuf::from("check-ins").join(&file),
     }
 }
 

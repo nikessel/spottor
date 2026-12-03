@@ -123,7 +123,7 @@ change through `amend spec --policy LEVEL`; easing one is a loosening.
 
 Below, each spec in reach lists the values in force for the spec, and for each scope that holds
 values of its own; a scope not listed holds those of a broader one. Then each policy, with what
-it asks and what it reaches.
+it asks and what it reaches, and the check-ins, with the areas they cover.
 
 <!-- the setup -->
 
@@ -136,10 +136,25 @@ concern silently. What the setting below changes is how the right answer is reac
 
 ## Check-ins
 
-A check-in is a short conversation in which the owner goes over what was specced and built: what
-was decided, why, and what it cost. Record each with `spottor checkin`. Hold one when much has been
-written above `recommend` since the last, when the owner returns after a break, and before a
-milestone. A check-in that only lists what changed is wasted: ask about the trade-offs.
+More autonomy means the owner understands less of what is built. An owner who handed an area to
+the agent cannot answer for it in detail unless they study it first; they can, and can then be
+asked, but learning after the fact is much worse than designing it, and designing it is much
+slower. The trade is the owner's: raise autonomy only where that is responsible, and know the
+critical areas in detail.
+
+A check-in is a short conversation in which the owner answers, from memory, for what was
+specced and built: what was decided, why, and what it cost. Record each as an item with
+`spottor new check-in`: what was asked, the answer, how it went, and the items it covers at their
+revisions. It stays true after the owner forgets; a covered item that changes makes it stale for
+that item. Check-ins follow what the owner must know, not how much the agent did.
+
+The spec sets them (`amend spec --checkins-...`): on or off, the areas they cover (named, and the
+areas of a risk whose policy asks for them), after how many items covered by no check-in an area
+is due one, and what due does: nothing, a note (the default), or a warning, which a check that
+denies warnings cannot pass. Focusing check-ins and low autonomy on high risk is a suggestion,
+which a policy can enforce; an owner may want low autonomy on something that is not risky, to
+understand it in detail. The owner may ask for a check-in on anything at any time. A check-in
+that only lists what changed is wasted: ask about the trade-offs.
 
 ## How much to ask at once
 

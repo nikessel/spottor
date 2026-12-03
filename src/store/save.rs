@@ -62,6 +62,8 @@ pub fn render(spec: &Spec) -> Result<BTreeMap<PathBuf, Vec<u8>>, CanonicalError>
     kind(&mut put, spec, ItemKind::Question, &spec.questions)?;
     kind(&mut put, spec, ItemKind::Assumption, &spec.assumptions)?;
     kind(&mut put, spec, ItemKind::Spike, &spec.spikes)?;
+    kind(&mut put, spec, ItemKind::CheckIn, &spec.check_ins)?;
+
     Ok(out)
 }
 

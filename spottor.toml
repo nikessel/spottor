@@ -9,6 +9,3 @@ ids_allowed = { "tests/**" = "Tests build specs of their own, whose ids match th
 # nikessel set this project to guided disagreement (F4): the agent says something is wrong, not why.
 disagree = "guided"
 
-[activity]
-# Check-ins are on (F5); remind after this many writes above recommend since the last one.
-checkin_after = 20

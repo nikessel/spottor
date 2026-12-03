@@ -431,7 +431,11 @@ pub struct SpecFile {
     /// The policy of each level of risk the spec sets one for; a level with none changes nothing.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub policies: Policies,
+    /// The check-ins: the areas they cover, when one is due and what due does; absent, off.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub checkins: Option<super::checkins::Checkins>,
     /// What a failure costs.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub criticality: Option<Criticality>,
     /// Writes to the setup.

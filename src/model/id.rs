@@ -78,7 +78,7 @@ impl fmt::Display for Number {
 }
 
 /// The prefixes of spec-wide ids, which no area code may take.
-const SPEC_PREFIXES: [&str; 5] = ["NEED", "WONT", "DIM", "GROUP", "EV"];
+const SPEC_PREFIXES: [&str; 6] = ["NEED", "WONT", "DIM", "GROUP", "EV", "CHK"];
 
 /// The code of an area, such as `CORE`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -179,6 +179,10 @@ marker!(
     /// Marker for spikes.
     SpikeK
 );
+marker!(
+    /// Marker for check-ins.
+    CheckInK
+);
 
 impl SpecScoped for NeedK {
     const PREFIX: &'static str = "NEED";
@@ -199,6 +203,10 @@ impl SpecScoped for GroupK {
 impl SpecScoped for ReportK {
     const PREFIX: &'static str = "EV";
     const KIND: ItemKind = ItemKind::Report;
+}
+impl SpecScoped for CheckInK {
+    const PREFIX: &'static str = "CHK";
+    const KIND: ItemKind = ItemKind::CheckIn;
 }
 impl AreaScoped for RequirementK {
     const LETTER: char = 'R';
@@ -344,6 +352,8 @@ pub type QuestionId = AreaId<QuestionK>;
 pub type AssumptionId = AreaId<AssumptionK>;
 /// The id of a spike.
 pub type SpikeId = AreaId<SpikeK>;
+/// The id of a check-in.
+pub type CheckInId = SpecId<CheckInK>;
 
 /// The id of a report: spec-wide (`EV-NNN`) or in an area (`AREA-ENNN`).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -416,6 +426,8 @@ pub enum ItemId {
     Assumption(AssumptionId),
     /// A spike.
     Spike(SpikeId),
+    /// A check-in.
+    CheckIn(CheckInId),
 }
 
 impl ItemId {
@@ -431,6 +443,7 @@ impl ItemId {
             "DIM" => return spec(|n| ItemId::Dimension(SpecId::new(n))),
             "GROUP" => return spec(|n| ItemId::Group(SpecId::new(n))),
             "EV" => return spec(|n| ItemId::Report(ReportId::Spec(SpecId::new(n)))),
+            "CHK" => return spec(|n| ItemId::CheckIn(SpecId::new(n))),
             _ => {}
         }
         let area = AreaCode::parse(prefix)?;
@@ -461,13 +474,18 @@ impl ItemId {
             ItemId::Question(_) => ItemKind::Question,
             ItemId::Assumption(_) => ItemKind::Assumption,
             ItemId::Spike(_) => ItemKind::Spike,
+            ItemId::CheckIn(_) => ItemKind::CheckIn,
         }
     }
 
     /// The area of an area-scoped id.
     pub fn area(&self) -> Option<&AreaCode> {
         match self {
-            ItemId::Need(_) | ItemId::NonGoal(_) | ItemId::Dimension(_) | ItemId::Group(_) => None,
+            ItemId::Need(_)
+            | ItemId::NonGoal(_)
+            | ItemId::Dimension(_)
+            | ItemId::Group(_)
+            | ItemId::CheckIn(_) => None,
             ItemId::Report(r) => r.area(),
             ItemId::Requirement(i) => Some(i.area()),
             ItemId::Decision(i) => Some(i.area()),
@@ -490,6 +508,7 @@ impl ItemId {
             ItemId::Question(i) => i.number(),
             ItemId::Assumption(i) => i.number(),
             ItemId::Spike(i) => i.number(),
+            ItemId::CheckIn(i) => i.number(),
         }
     }
 }
@@ -507,6 +526,7 @@ impl fmt::Display for ItemId {
             ItemId::Question(i) => i.fmt(f),
             ItemId::Assumption(i) => i.fmt(f),
             ItemId::Spike(i) => i.fmt(f),
+            ItemId::CheckIn(i) => i.fmt(f),
         }
     }
 }
@@ -531,6 +551,7 @@ into_item_id!(
     NeedId => Need, NonGoalId => NonGoal, DimensionId => Dimension, GroupId => Group,
     ReportId => Report, RequirementId => Requirement, DecisionId => Decision,
     QuestionId => Question, AssumptionId => Assumption, SpikeId => Spike,
+    CheckInId => CheckIn,
 );
 
 /// Ids that read and write as their text form, in JSON values and map keys alike.
@@ -618,6 +639,7 @@ mod tests {
             "DIM-910",
             "GROUP-901",
             "EV-903",
+            "CHK-004",
             "XMPL-R001",
             "XMPL-D021",
             "AB-Q004",
@@ -641,6 +663,7 @@ mod tests {
             "xmpl-R001",
             "XMPL-X001",
             "NEED-R001",
+            "CHK-R001",
             "XMPL-R",
             "-R001",
             "NEED-0901",

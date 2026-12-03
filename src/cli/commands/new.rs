@@ -18,13 +18,15 @@ use crate::model::Spec;
 use crate::model::context::{ChoiceOption, ContextLevel};
 use crate::model::history::{Author, Mode, Rung, WriteAct};
 use crate::model::id::{
-    AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
+    AreaCode, AreaId, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
     QuestionId, ReportId, SpecId, SpikeId,
 };
 use crate::model::kinds::{
-    Assumption, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer, Group, LockIn, Need,
-    NonGoal, OnBehalf, OptionKey, Question, Report, Requirement, Risk, Spike, Verdict,
+    Assumption, CheckIn, CheckInOf, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer,
+    Group, LockIn, Need, NonGoal, OnBehalf, OptionKey, Question, Report, Requirement, Risk, Spike,
+    Understanding, Verdict,
 };
+use crate::model::lifecycle::Lifecycle;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin};
 use crate::model::point::{Event, EventName, Point};
 use crate::model::revision::Revision;
@@ -62,6 +64,9 @@ pub enum NewCommand {
     Spike(SpikeArgs),
     /// A report: the sidecar of a markdown file already in the reports directory.
     Report(ReportArgs),
+    /// A check-in, spec-wide: what the owner was asked, their answer from memory, how it went,
+    /// and the items it covers at their revisions now.
+    CheckIn(CheckInArgs),
 }
 
 /// `new non-goal`.
@@ -172,6 +177,29 @@ pub struct SpikeArgs {
     /// When it ends: a date `YYYY-MM-DD`, or `event:NAME` for a named event of the spec.
     #[arg(long, value_name = "POINT")]
     pub ends: String,
+    /// The context it starts with.
+    #[command(flatten)]
+    pub context: NewContextArgs,
+}
+
+/// `new check-in`.
+#[derive(Debug, clap::Args)]
+pub struct CheckInArgs {
+    /// A short title.
+    #[arg(long)]
+    pub title: String,
+    /// What the owner was asked.
+    #[arg(long)]
+    pub asked: String,
+    /// The owner's answer, from memory, as they gave it.
+    #[arg(long)]
+    pub answered: String,
+    /// How it went: what the owner knew, and what they did not.
+    #[arg(long)]
+    pub outcome: String,
+    /// The items it covers: an id, or an area code for every live item of the area.
+    #[arg(long, value_name = "ID|AREA", num_args = 1.., required = true)]
+    pub covers: Vec<String>,
     /// The context it starts with.
     #[command(flatten)]
     pub context: NewContextArgs,
@@ -424,6 +452,45 @@ fn report_content(reports_dir: &Path, file: &str) -> Result<Revision, CliError> 
     Ok(Revision::of_bytes(&bytes))
 }
 
+/// The items a check-in covers, each at its revision now: an id names one live item; an area code
+/// names every live item of the area.
+fn covered(spec: &Spec, names: &[String]) -> Result<BTreeMap<ItemId, Revision>, ChangeError> {
+    let mut out = BTreeMap::new();
+    for name in names {
+        if !name.contains('-') {
+            let code = AreaCode::parse(name)
+                .map_err(|e| usage(format!("`{name}` is neither an id nor an area code: {e}")))?;
+            area_exists(spec, &code)?;
+            let before = out.len();
+            for (id, item) in spec.items() {
+                if id.area() == Some(&code) && !item.core().status.is_retired() {
+                    out.insert(id, item.revision());
+                }
+            }
+            if out.len() == before {
+                return Err(usage(format!("area {code} holds no live item to cover")));
+            }
+            continue;
+        }
+        let id = ItemId::parse(name).map_err(|e| usage(format!("`{name}`: {e}")))?;
+        let item = spec
+            .item(&id)
+            .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
+        if item.core().status.is_retired() {
+            return Err(usage(format!(
+                "{id} is retired: a check-in covers live items"
+            )));
+        }
+        if id.kind() == ItemKind::CheckIn {
+            return Err(usage(format!(
+                "{id} is a check-in: cover the items it covered instead"
+            )));
+        }
+        out.insert(id, item.revision());
+    }
+    Ok(out)
+}
+
 fn area_exists(spec: &Spec, code: &AreaCode) -> Result<(), ChangeError> {
     if spec.areas.contains_key(code) {
         return Ok(());
@@ -513,6 +580,7 @@ impl NewCommand {
             NewCommand::Assumption(a) => a.context.edit(),
             NewCommand::Spike(a) => a.context.edit(),
             NewCommand::Report(a) => a.context.edit(),
+            NewCommand::CheckIn(a) => a.context.edit(),
         }
     }
 
@@ -901,6 +969,27 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 made(spec, id.into(), context)
             })?
         }
+        NewCommand::CheckIn(a) => tx.apply(&writer, |spec| {
+            let covers = covered(spec, &a.covers)?;
+            let id: CheckInId = SpecId::new(spec.next_number(ItemKind::CheckIn, None)?);
+            // A check-in records a conversation that took place: it is in force from the start.
+            let mut core = Core::proposed(a.title.clone(), today);
+            core.status = Lifecycle::Active { since: today };
+            spec.check_ins.insert(
+                id,
+                CheckIn {
+                    core,
+                    of: CheckInOf::Understanding(Understanding {
+                        asked: a.asked.clone(),
+                        answered: a.answered.clone(),
+                        outcome: a.outcome.clone(),
+                    }),
+                    covers,
+                },
+            );
+            created = Some(id.to_string());
+            made(spec, id.into(), context)
+        })?,
     };
     let written = changed.check(today)?.commit()?;
     super::super::output::print_notes(&written.notes);

@@ -44,6 +44,8 @@ pub enum Topic {
     Assumption,
     /// A spike.
     Spike,
+    /// A check-in.
+    CheckIn,
     /// An area.
     Area,
     /// A finding: a note with no id, kept in `findings.md`.
@@ -68,6 +70,7 @@ impl Topic {
             ItemKind::Question => Topic::Question,
             ItemKind::Assumption => Topic::Assumption,
             ItemKind::Spike => Topic::Spike,
+            ItemKind::CheckIn => Topic::CheckIn,
         }
     }
 
@@ -85,6 +88,8 @@ impl Topic {
             Topic::Question => include_str!("../../guides/question.md"),
             Topic::Assumption => include_str!("../../guides/assumption.md"),
             Topic::Spike => include_str!("../../guides/spike.md"),
+            Topic::CheckIn => include_str!("../../guides/check-in.md"),
+
             Topic::Area => include_str!("../../guides/area.md"),
             Topic::Finding => include_str!("../../guides/finding.md"),
             Topic::Commands => include_str!("../../guides/commands.md"),
@@ -254,6 +259,7 @@ fn setups_of(setups: &[(String, Option<&Spec>)]) -> String {
             ));
         }
         lines.extend(policies_of(spec));
+        lines.extend(checkins_of(spec));
         out.push(lines.join("\n"));
     }
     out.join("\n\n")
@@ -283,6 +289,34 @@ fn policies_of(spec: &Spec) -> Vec<String> {
             )
         })
         .collect()
+}
+
+/// The line on the check-ins of a spec: the areas they cover and why, when one is due and what
+/// due does; or, where they are off, that a policy asking for them changes nothing.
+fn checkins_of(spec: &Spec) -> Option<String> {
+    let Some(set) = &spec.file.checkins else {
+        let asking = spec.file.policies.values().any(|p| p.checkins);
+        return asking.then(|| {
+            "- check-ins: off, so the policies that ask for them change nothing (`amend spec --checkins-due-after N` turns them on)".to_owned()
+        });
+    };
+    let areas: Vec<String> = crate::auto::checkin::covered_areas(spec)
+        .into_iter()
+        .map(|(code, why)| match (why.named, why.by_policy) {
+            (true, true) => format!("{code} (named, and by its policy)"),
+            (false, true) => format!("{code} (by its policy)"),
+            _ => code.to_string(),
+        })
+        .collect();
+    let areas = if areas.is_empty() {
+        "no area yet".to_owned()
+    } else {
+        format!("areas {}", areas.join(", "))
+    };
+    Some(format!(
+        "- check-ins cover {areas}; an area is due one at {} items covered by none at their revision, and due does `{}`",
+        set.due_after, set.due
+    ))
 }
 
 /// The part of the method guide on the areas that set their own way to disagree.

@@ -551,3 +551,19 @@ fn the_method_guide_says_spottor_is_not_made_for_edits_by_hand() {
     );
     assert!(out.contains("`spottor.toml`"), "{out}");
 }
+
+#[test]
+fn the_method_guide_says_more_autonomy_leaves_the_owner_knowing_less() {
+    let d = tempfile::tempdir().unwrap();
+    let method = stdout(&spottor(d.path(), &["guide"]));
+    let section = method
+        .split("\n## ")
+        .find(|s| s.starts_with("Check-ins"))
+        .expect("a section on check-ins");
+    assert!(
+        section.contains("More autonomy means the owner understands less of what is built."),
+        "{section}"
+    );
+    assert!(section.contains("`spottor new check-in`"), "{section}");
+    assert!(!section.contains("`spottor checkin`"), "{section}");
+}

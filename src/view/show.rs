@@ -11,7 +11,7 @@ use crate::model::context::{Context, ContextLevel};
 use crate::model::graph::{Graph, links_of};
 use crate::model::history::WriteRecord;
 use crate::model::id::ItemId;
-use crate::model::kinds::{Chosen, OptionKey, Options};
+use crate::model::kinds::{CheckInOf, Chosen, OptionKey, Options};
 use crate::model::point::{Event, Point};
 use crate::model::revision::Revision;
 use crate::model::spec::Fate;
@@ -301,6 +301,9 @@ fn body(item: ItemRef<'_>) -> &str {
         ItemRef::Question(i) => &i.question,
         ItemRef::Assumption(i) => &i.statement,
         ItemRef::Spike(i) => &i.aim,
+        ItemRef::CheckIn(i) => match &i.of {
+            CheckInOf::Understanding(u) => &u.asked,
+        },
     }
 }
 
@@ -316,6 +319,7 @@ fn json(id: &ItemId, item: ItemRef<'_>) -> Result<serde_json::Value, ShowError> 
         ItemRef::Question(i) => serde_json::to_value(i),
         ItemRef::Assumption(i) => serde_json::to_value(i),
         ItemRef::Spike(i) => serde_json::to_value(i),
+        ItemRef::CheckIn(i) => serde_json::to_value(i),
     };
     v.map_err(|source| ShowError::Json {
         id: id.clone(),
@@ -533,11 +537,18 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
         title: core.title.clone(),
         status: text::status(&core.status, &titled(spec)),
         revision: item.revision(),
-        text: if blind {
-            String::new()
-        } else {
-            body(item).to_owned()
+        text: match item {
+            _ if blind => String::new(),
+            // The asked, the answer and the outcome, one to a line under each other.
+            ItemRef::CheckIn(c) => match &c.of {
+                CheckInOf::Understanding(u) => format!(
+                    "Asked: {}\n  Answered: {}\n  Outcome: {}",
+                    u.asked, u.answered, u.outcome
+                ),
+            },
+            _ => body(item).to_owned(),
         },
+
         last_seen: seen.last,
         changed_since: seen.changed_since,
         item: cut(json(&id, item)?, &context, &options, blind),

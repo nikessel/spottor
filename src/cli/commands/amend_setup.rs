@@ -3,11 +3,14 @@
 //! lowering a risk, loosens a limit on the agent: the transaction refuses it without `--loosen`.
 //! A working mode set above the ceiling in force where it is set is refused; lowering a ceiling
 //! never is, since the ceiling caps the working mode. `amend spec --policy LEVEL` sets the risk
-//! policy of a level; easing one, or dropping it, loosens a limit too.
+//! policy of a level; easing one, or dropping it, loosens a limit too. `amend spec --checkins-...`
+//! sets the check-ins: turning them off, dropping an area, waiting longer or doing less when due
+//! loosens a limit as well.
 
 use super::super::{CliError, Env};
 use super::apply::{Done, refuse, transact};
 use crate::auto::ceiling::work_refused;
+use crate::model::checkins::{Checkins, DueDoes};
 use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::AreaCode;
@@ -260,6 +263,76 @@ impl PolicyArgs {
     }
 }
 
+/// The check-ins of the spec, set with `amend spec --checkins-...`.
+#[derive(Debug, Clone, Default, clap::Args)]
+pub struct CheckinsArgs {
+    /// Name an area that check-ins cover (beside the areas of a risk whose policy asks for them).
+    #[arg(long, value_name = "CODE")]
+    pub checkins_area: Vec<AreaCode>,
+    /// Stop naming an area as covered; loosens a limit.
+    #[arg(long, value_name = "CODE")]
+    pub checkins_drop_area: Vec<AreaCode>,
+    /// An area is due a check-in once this many of its live items are covered by none at their
+    /// revision; turns check-ins on, where they are off.
+    #[arg(long, value_name = "N")]
+    pub checkins_due_after: Option<std::num::NonZeroU32>,
+    /// What due does: nothing (the views show it), note (the default) or warning.
+    #[arg(long, value_name = "DOES", value_enum)]
+    pub checkins_due: Option<DueDoes>,
+    /// Turn check-ins off; loosens a limit.
+    #[arg(long, conflicts_with_all = ["checkins_area", "checkins_drop_area", "checkins_due_after", "checkins_due"])]
+    pub checkins_off: bool,
+}
+
+impl CheckinsArgs {
+    /// Apply the flags to the check-ins of the spec.
+    fn apply(&self, spec: &mut Spec) -> Result<(), ChangeError> {
+        let file = &mut spec.file;
+        if self.checkins_off {
+            if file.checkins.take().is_none() {
+                return Err(refuse("check-ins are off already"));
+            }
+            return Ok(());
+        }
+        let named = !self.checkins_area.is_empty() || !self.checkins_drop_area.is_empty();
+        if !named && self.checkins_due_after.is_none() && self.checkins_due.is_none() {
+            return Ok(());
+        }
+        for code in &self.checkins_area {
+            if !spec.areas.contains_key(code) {
+                return Err(refuse(format!("area {code} does not exist")));
+            }
+        }
+        let set = match (file.checkins.take(), self.checkins_due_after) {
+            (Some(set), _) => set,
+            (None, Some(due_after)) => Checkins {
+                areas: std::collections::BTreeSet::new(),
+                due_after,
+                due: DueDoes::default(),
+            },
+            (None, None) => {
+                return Err(refuse(
+                    "check-ins are off: turn them on with --checkins-due-after N",
+                ));
+            }
+        };
+        let set = file.checkins.insert(set);
+        set.areas.extend(self.checkins_area.iter().cloned());
+        for code in &self.checkins_drop_area {
+            if !set.areas.remove(code) {
+                return Err(refuse(format!("check-ins do not name area {code}")));
+            }
+        }
+        if let Some(n) = self.checkins_due_after {
+            set.due_after = n;
+        }
+        if let Some(d) = self.checkins_due {
+            set.due = d;
+        }
+        Ok(())
+    }
+}
+
 /// Why a policy may not hold its working mode, if it may not: it is above the policy's ceiling,
 /// or the spec's, so no write could take it.
 fn work_above_policy(spec_ceiling: Rung, level: Risk, p: &Policy) -> Option<String> {
@@ -317,6 +390,9 @@ pub struct AmendSpecArgs {
     /// Its risk policies.
     #[command(flatten)]
     pub policy: PolicyArgs,
+    /// Its check-ins.
+    #[command(flatten)]
+    pub checkins: CheckinsArgs,
 }
 
 /// Run `amend area`.
@@ -413,6 +489,8 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
     let l = &a.limits;
     let to_policy = a.policy.policy.is_some();
     a.policy.apply(file, l)?;
+    a.checkins.apply(spec)?;
+    let file = &mut spec.file;
     let setup = &mut file.autonomy;
     match (l.kind, l.context) {
         _ if to_policy => {}

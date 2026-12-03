@@ -101,6 +101,8 @@ fn id_of(kind: ItemKind, area: Option<AreaCode>, n: Number) -> Option<ItemId> {
         (ItemKind::NonGoal, _) => ItemId::NonGoal(SpecId::new(n)),
         (ItemKind::Group, _) => ItemId::Group(SpecId::new(n)),
         (ItemKind::Dimension, _) => ItemId::Dimension(SpecId::new(n)),
+        (ItemKind::CheckIn, _) => ItemId::CheckIn(SpecId::new(n)),
+
         (ItemKind::Report, None) => ItemId::Report(ReportId::Spec(SpecId::new(n))),
         (ItemKind::Report, Some(a)) => ItemId::Report(ReportId::Area(AreaId::new(a, n))),
         (ItemKind::Requirement, Some(a)) => ItemId::Requirement(AreaId::new(a, n)),

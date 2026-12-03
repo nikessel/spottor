@@ -114,8 +114,6 @@ pub enum Command {
     AllowParser(allow_parser::AllowParserArgs),
     /// Totals of modes, causes and time.
     Stats(stats::StatsArgs),
-    /// Record a check-in.
-    Checkin(checkin::CheckinArgs),
 }
 
 /// Why a command could not run (exit code 2).
@@ -194,7 +192,6 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::Guide(a) => guide::run(&env, a),
         Command::Active(a) => active::run(&env, a),
         Command::Stats(a) => stats::run(&env, a),
-        Command::Checkin(a) => checkin::run(&env, a),
         Command::Anchor(a) => anchor::run(&env, a),
         Command::Which(a) => which::run(&env, a),
         Command::AllowParser(a) => allow_parser::run(&env, a),

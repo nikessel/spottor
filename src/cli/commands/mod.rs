@@ -7,7 +7,6 @@ pub mod amend_setup;
 pub mod anchor;
 pub mod apply;
 pub mod check;
-pub mod checkin;
 pub mod context;
 pub mod defer;
 pub mod fire;

@@ -64,6 +64,11 @@ fn question_parts(q: &Question, out: &mut Vec<String>) {
 /// decision under a risk policy that asks for it), every level of the context counts.
 pub fn missing_parts(item: ItemRef<'_>, full: bool) -> Vec<String> {
     let mut out = Vec::new();
+    // A check-in holds its own account of what was asked and said: no context is asked of it.
+    if matches!(item, ItemRef::CheckIn(_)) {
+        return out;
+    }
+
     let c = &item.core().context;
     if c.summary.trim().is_empty() {
         out.push("a summary".to_owned());

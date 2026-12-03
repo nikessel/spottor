@@ -352,7 +352,16 @@ fn arrange(wanted: Code) -> Lab {
                     .unwrap();
             lab.fx.save();
         }
+        Code::CheckinDue => {
+            lab.fx.decision("ZZ", 1);
+            lab.fx.spec.file.checkins = serde_json::from_value(
+                serde_json::json!({"areas": ["ZZ"], "due_after": 1, "due": "warning"}),
+            )
+            .unwrap();
+            lab.fx.save();
+        }
         Code::OverlappingPeriods => {
+
             let mut log = ActivityLog::default();
             log.replace(period("2026-11-25T10:00:00Z", "2026-11-25T11:00:00Z"));
             log.replace(period("2026-11-25T10:30:00Z", "2026-11-25T11:30:00Z"));

@@ -349,6 +349,8 @@ pub fn terms() -> &'static Dictionary {
             ("question", "questions", "A choice not taken yet, with its options."),
             ("assumption", "assumptions", "A claim about the world that the spec holds true without proof, with its grade."),
             ("spike", "spikes", "Work for a set time that answers a question and ends in a report."),
+            ("check-in", "check-ins", "A record of what the owner understood of some items at one time, with the revision of each."),
+
             ("confidence", "confidences", "How sure the spec is of a claim, from very low to very high."),
             ("likelihood", "likelihoods", "How probable a claim is, on the scale of the IPCC, given only at high confidence."),
         ];

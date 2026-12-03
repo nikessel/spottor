@@ -44,6 +44,8 @@ pub fn help_of(path: &[&str]) -> Help {
             "question" => kind_rules(Topic::Question),
             "assumption" => kind_rules(Topic::Assumption),
             "spike" => kind_rules(Topic::Spike),
+            "check-in" => kind_rules(Topic::CheckIn),
+
             "area" => kind_rules(Topic::Area),
             // `new spec` is `init` in a named directory.
             "spec" => command_rules("init"),
@@ -53,8 +55,8 @@ pub fn help_of(path: &[&str]) -> Help {
         ["amend", "item" | "area" | "spec"] => command_rules("amend"),
         [
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
-            | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "checkin"
-            | "anchor" | "check" | "context" | "options"),
+            | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "anchor"
+            | "check" | "context" | "options"),
         ] => command_rules(name),
         // Each subcommand of `term` and `word` keeps the rules of its command.
         [name @ ("term" | "word"), _] => command_rules(name),

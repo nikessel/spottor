@@ -813,6 +813,62 @@ impl Item for Spike {
     }
 }
 
+/// What the owner was asked in a check-in, what they answered from memory, and how it went.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Understanding {
+    /// What the owner was asked.
+    pub asked: String,
+    /// The owner's answer, from memory.
+    pub answered: String,
+    /// How it went: what the owner knew, and what they did not.
+    pub outcome: String,
+}
+
+/// What a check-in records.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CheckInOf {
+    /// The owner's understanding of the items it covers.
+    Understanding(Understanding),
+}
+
+/// A check-in: a record of what the owner understood of some items at the time, which stays true
+/// after they forget. The items it covers are not citations: a covered item that changes makes the
+/// check-in stale for that item, and never makes it due.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CheckIn {
+    /// Shared parts.
+    #[serde(flatten)]
+    pub core: Core,
+    /// What it records.
+    #[serde(flatten)]
+    pub of: CheckInOf,
+    /// The items it covers, each at its revision at the check-in.
+    pub covers: BTreeMap<ItemId, Revision>,
+}
+
+impl CheckIn {
+    /// The covered items whose revision is no longer the one it covers (an item no longer held is
+    /// left to the check of links).
+    pub fn stale<'a>(&'a self, spec: &'a super::Spec) -> impl Iterator<Item = &'a ItemId> + 'a {
+        self.covers.iter().filter_map(move |(id, at)| {
+            spec.item(id)
+                .is_some_and(|i| i.revision() != *at)
+                .then_some(id)
+        })
+    }
+}
+
+impl Item for CheckIn {
+    core_access!();
+    fn meaning(&self) -> Value {
+        json!({ "of": self.of, "covers": self.covers })
+    }
+    fn unpinned(&self) -> Vec<ItemId> {
+        self.covers.keys().cloned().collect()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

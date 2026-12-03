@@ -109,6 +109,7 @@ pub fn rename(
         Need => needs, NonGoal => non_goals, Group => groups, Dimension => dimensions,
         Report => reports, Requirement => requirements, Decision => decisions,
         Question => questions, Assumption => assumptions, Spike => spikes,
+        CheckIn => check_ins,
     );
     let mut touched = Vec::new();
     let mut rewritten = 0;
@@ -144,8 +145,10 @@ pub fn rename(
         decisions,
         questions,
         assumptions,
-        spikes
+        spikes,
+        check_ins
     );
+
     for (code, entry) in spec.areas.iter_mut() {
         let changed =
             rewrite(&mut entry.area, &from, &to).map_err(|source| RenameError::Rewrite {

@@ -1,5 +1,5 @@
 //! Automation through the binary: modes and authors on writes, ceilings, the setup first, the
-//! activity commands, enforcement, the current spec, check-ins and the reports.
+//! activity commands, enforcement, the current spec and the reports.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
 
 use std::fs;
@@ -499,45 +499,6 @@ fn a_write_to_another_spec_switches_to_it_by_default() {
     assert_eq!(a[0]["period"]["state"]["ended"]["by"], "switch");
     let b = log_lines(d.path(), "b");
     assert!(b[0]["period"]["state"]["open"].is_object(), "{b:?}");
-}
-
-#[test]
-fn a_checkin_is_recorded_in_the_log() {
-    let d = repo();
-    init(d.path(), "spec", "autonomous");
-    ok(new_group(d.path(), &["--mode", "autonomous"]));
-    ok(spottor(
-        d.path(),
-        &["checkin", "--at", "2026-11-25T10:00:00Z"],
-    ));
-    let lines = log_lines(d.path(), "spec");
-    assert_eq!(
-        lines,
-        [
-            serde_json::json!({"checkin": {"author": {"person": {"name": "tester"}},
-                                        "at": "2026-11-25T10:00:00Z", "above_recommend": 1}})
-        ]
-    );
-}
-
-#[test]
-fn a_reminder_comes_after_the_configured_writes_above_recommend() {
-    let d = repo();
-    init(d.path(), "spec", "autonomous");
-    config(d.path(), "[activity]\ncheckin_after = 2\n");
-    let reminded = |o: &Output| String::from_utf8_lossy(&o.stderr).contains("check in");
-    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
-    assert!(!reminded(&o), "{}", text(&o));
-    let o = ok(new_group(
-        d.path(),
-        &["--mode", "recommend:agent_first:took"],
-    ));
-    assert!(!reminded(&o), "recommend is not above recommend");
-    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
-    assert!(reminded(&o), "{}", text(&o));
-    ok(spottor(d.path(), &["checkin"]));
-    let o = ok(new_group(d.path(), &["--mode", "autonomous"]));
-    assert!(!reminded(&o), "counted from the check-in: {}", text(&o));
 }
 
 #[test]

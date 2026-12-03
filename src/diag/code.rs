@@ -168,6 +168,9 @@ codes! {
     GroundsBelowPolicy = ("A006", "grounds-below-policy", Deny, Free, [Auto]);
     /// A decision taken on the owner's behalf where its risk policy asks the owner to decide.
     DecidedForOwner = ("A007", "decided-for-owner", Deny, Free, [Auto]);
+    /// A covered area due a check-in, where the spec's setting says a due check-in warns.
+    CheckinDue = ("A008", "checkin-due", Warn, Free, [Auto]);
+
     /// A word of a statement that is in no dictionary, no vocabulary and no built-in list.
     UnknownWord = ("L001", "unknown-word", Deny, Free, [Lang]);
     /// A statement or sentence longer than the spec's word limit.
