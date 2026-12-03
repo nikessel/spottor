@@ -421,3 +421,174 @@ item: its prose is one escaped JSON line, hard to read in a file and in a diff.
    tool "spottor".
 
 Batch 3 is applied, 2026-12-02.
+
+## Batch 4: risk, the setup and check-ins
+
+nikessel answered in chat on 2026-12-03. Three entries asked for more context, one was ruled in
+part, one was answered with a direction to work out; the follow-ups are put below as decide items.
+
+1. **AUTO-D012, what risk changes.** **Answer:** not decided; more context asked for, on strict
+   and on the other options, and whether "cheap" is right. nikessel leans to strict, or strict as a
+   setting: spottor should not impose one reading of risk, since it depends on the project. Their
+   example: in a personal project, nothing is safety-critical, but one area can still be marked as
+   able to break everything, relative to the rest, without much churn.
+2. **AUTO-D010, what the setup holds.** **Answer:** not decided; pros, cons and examples asked for.
+3. **AUTO-Q006, how the setup is changed.** **Answer, in part:** the premise is wrong. spottor is
+   not set up for edits by hand and never will be: the documentation says so (people can, but it
+   is not what spottor is for), and the CLI changes the setup. nikessel leans to `setup` but asked
+   what it adds.
+4. **AUTO-D020, how check-ins are kept.** **Answer:** the premise is wrong. More autonomy does not
+   call for more check-ins (this replaces F5's "higher autonomy warrants more check-ins"):
+   - The documentation says that more autonomy means the author understands less of what is built.
+     An author who handed an area to the agent cannot be expected to answer for it in detail
+     unless they study it first; they can, and can then be quizzed, but learning after the fact is
+     much worse than designing it. Designing it is much slower. The trade is the author's.
+   - The author's responsibility is to raise autonomy only where that is responsible, and to know
+     the critical areas in detail themselves. Those areas need the check-ins, and ideally a low
+     autonomy.
+   - spottor's own spec makes that trade: nikessel works on the fundamental decisions that the
+     others depend on.
+   - Check-ins are not enforced; they are a setting, and which settings exist is to be discussed.
+   - A check-in may be an item: a record of what the author understood at the time, which stays
+     true after they forget.
+5. **AUTO-D019, how the way to disagree is kept.** **Answer:** not decided; more context asked for.
+
+Also asked: replace "human" with "author" across the project, or find a better word, since it can
+be several people and spottor may one day serve work that is not code.
+
+### For nikessel to decide: batch 4, with more context
+
+Put to nikessel in chat on 2026-12-03. Two facts found while preparing it change the questions:
+
+- **Risk does nothing in this spec today.** All 10 areas and all 196 requirements are `low`, the
+  binding is empty, and the criticality is `low`.
+- **Batch 2 emptied half of AUTO-D010.** Since AUTO-D023, the setup's default can only be
+  `autonomous`: a write the author answered says what they saw and how they answered, which no
+  default can know beforehand. A default with one possible value does nothing.
+
+1. **AUTO-D012, what a level of risk does.** "Cheap" rates how hard a choice is to undo, not what
+   it costs to build. It holds: nothing stored depends on it (every risk is `low`, the binding is
+   empty, nobody else uses spottor), so any option changes code and the setup, not items.
+
+   spottor already gives every check a level, `allow`, `warn` or `deny`, under `[lints]` in
+   `spottor.toml`. Strict by risk means a level of risk raises those levels for the items it
+   covers: a requirement no code builds yet (C008) is a warning in most areas and an error in a
+   high-risk one.
+
+   One ruling to read beside the answer: MODEL-D021 set MODEL and REVIEW to `low` because "with no
+   users yet, a bug costs rework and no data".
+
+   **Question:** what should a level of risk do?
+   - A. **Lower the ceiling only** (the ruling now): `"risk_binding": {"high": "options"}`. Cost:
+     a high-risk area is checked no harder than any other.
+   - B. **Strict, with meanings spottor fixes:** `high` denies every warning, `critical` also
+     asks two enforcers per requirement. Cost: one reading of risk imposed on every project.
+   - C. **A policy per level, set by each spec.** A level may set a ceiling, lint levels, a least
+     number of enforcers, a review interval, and whether check-ins cover it; a level the spec
+     says nothing about does nothing. Cost: the most to build, since every check must know the
+     risk of what it reports on; one spec reports the same problem as an error in one area and a
+     warning in another, on purpose.
+   - D. **Flat:** one risk per item, none for areas or the spec. Cost: an area cannot be marked
+     as a whole, against F6 and the example in the answer.
+
+   **Suggested:** C. It is strict as a setting: the spec gives the levels their meaning, and with
+   nothing set a level is a label for readers. **Why you:** it sets where the agent is held
+   hardest.
+
+2. **AUTO-D010, what the setup holds besides a ceiling.** A ceiling makes spottor refuse a write
+   whose mode is above it: with STORE at `recommend`, the agent cannot write a decision there at
+   `autonomous`. An area or a kind may set its own; the strictest holds.
+
+   **Question:** should the setup also say how the agent works below the ceiling?
+   - A. **A ceiling only;** the default goes. Cost: nothing tells the agent which way of asking
+     the author prefers, so it guesses or is told in each session.
+   - B. **A ceiling and a working mode** per scope (`"work": {"decision": "options:human_first"}`),
+     which the guide prints in every session; it is an instruction, not a value written into
+     records, and spottor may note a write that departs from it. Cost: two values at up to four
+     scopes; the note can be noise.
+   - C. **As built:** a default with one possible value. Cost: a field that cannot change.
+
+   **Suggested:** B. F1 asked that the way of working be the first thing settled on a spec, and
+   this gives it a place every session reads. **Why you:** it is how you are asked.
+
+3. **AUTO-Q006, the command that changes the setup.** Ruled: no edits by hand. What a command adds:
+   a write record (who, when, which mode) for every change of autonomy, as for any decision; the
+   dry run with its diff; checks at once rather than at the next run; and a rule only a command
+   can hold: the agent cannot loosen its own limits. Raising a ceiling, lowering a risk or
+   loosening a policy is refused unless the mode shows the author answered; tightening is allowed
+   at any mode.
+
+   **Question a:** which command?
+   - A. **`spottor setup`**, one command for the setup: `spottor setup --area STORE --ceiling
+     recommend`, `spottor setup --area STORE --risk high`. Cost: one more command against about
+     twenty (CLI-D003).
+   - B. **`amend` reaches the spec and areas:** `spottor amend STORE --risk high`. Cost: half of
+     amend's flags then hold only for areas or the spec, which are not items.
+
+   **Suggested:** A: one place for every change of autonomy.
+
+   **Question b:** some settings that govern the agent sit in `spottor.toml`, which only edits by
+   hand change: the way to disagree, the check-in reminder, the lint levels. Where do they go?
+   - A. **Into the spec's setup,** changed by the same command and recorded; `spottor.toml` keeps
+     the tool's own settings (the output limit, the vocabulary's path) and the lint levels. Cost:
+     settings in two places, by what they govern.
+   - B. **They stay in `spottor.toml`,** changed by a `spottor config` command; git dates each
+     change, with no mode. Cost: one more command, and no record of who decided.
+
+   **Suggested:** A. **Why you:** it decides which settings count as decisions.
+
+4. **AUTO-D020, check-ins, from the answer.** Check-ins follow what the author must know, not
+   how much the agent did, so they attach to risk (1C: a level says check-ins cover it).
+
+   **Question a:** where is a check-in kept?
+   - A. **An item kind, `check-in`:** what was asked, the author's answer from memory, how it went,
+     and the items covered at their revisions. A covered item that changes makes it stale. Cost:
+     a new kind with its format, lifecycle and checks; the first kind about the people rather than
+     the product.
+   - B. **A line in the activity log,** as built (`spottor checkin`), with the items covered and
+     the outcome added. Cost: not citable, never reviewed, never stale.
+
+   **Suggested:** A: it is the record of understanding the answer asks for.
+
+   **Question b:** are these the settings? Check-ins on or off; which areas they cover (from a
+   level of risk up, or named areas); when one is due (after N changes in a covered area since
+   the last check-in on it); what due does (a note, or a warning, which a push under
+   `--deny-warnings` cannot pass). **Suggested:** yes, with a note by default.
+
+5. **AUTO-D019, the way to disagree.** In every mode the agent says at once that something is
+   wrong (F4). **Direct:** it says what and why, and suggests the fix. **Guided:** it says that
+   something is wrong and gives the facts, and the author finds it; obvious errors are named, and
+   an answer that is only retrieval is given straight away. This project is guided. Built:
+   `[guide] disagree` in `spottor.toml`, printed by `spottor guide method`.
+
+   **Question:** how is the way to disagree kept?
+   - A. **A setting the guide prints** (built). Cost: no write says which way held when it was
+     made.
+   - B. **A, and each write records the way in force.** Cost: a field on every write for a way
+     of working nothing can check; the setting's own history dates each change.
+   - C. **A, with an area able to override it:** guided where the author must know the detail,
+     direct elsewhere. Cost: one more layered value, and the agent checks the area before
+     phrasing a remark.
+   - D. **One fixed way, no setting.** Cost: the author no longer picks, against F4.
+
+   **Suggested:** C. It matches the answer on check-ins: understanding where it matters, speed
+   elsewhere. **Why you:** it is how you learn from the agent.
+
+6. **A word for the person the agent acts for.** "human" is in about 90 items, the guides and the
+   messages. "author" is a term ("the person who writes the items of a spec"), the user group in
+   every need, and the field on every write that names who wrote it, usually the agent. Modes
+   store the word: `options:human_first:kept`. The word names one or more people who make the
+   calls and answer for them, not only in code.
+
+   **Question:** which word?
+   - A. **owner:** "ask the owner first", `owner_first`, "STORE's owners". Cost: echoes
+     CODEOWNERS and "product owner".
+   - B. **principal:** the exact counterpart of an agent, which acts for it. Cost: jargon.
+   - C. **author,** redefined, with the write's `author` field renamed `by`. Cost: it still says
+     "the one who writes", which here is mostly the agent.
+   - D. **maintainer.** Cost: tied to code and to open source.
+
+   Any rename reaches the dictionary, the user group and its 32 needs, the mode values on every
+   write (a migration like batch 2's), the items, the guides and the messages. It is cheap now,
+   with one spec and one user. **Suggested:** A. **Why you:** it is the word every guide uses for
+   you.
