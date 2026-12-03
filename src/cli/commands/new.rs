@@ -628,6 +628,12 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     findings: None,
                 },
             );
+            if let Some(why) = a
+                .work
+                .and_then(|w| crate::auto::ceiling::work_refused(spec, None, Some(&a.code), w))
+            {
+                return Err(usage(why));
+            }
             created = Some(format!("area {}", a.code));
             Ok(vec![Touch::Area(a.code.clone(), WriteAct::Created)])
         })?,

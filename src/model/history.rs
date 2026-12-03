@@ -84,6 +84,24 @@ impl WorkMode {
         }
     }
 
+    /// The working mode held under a ceiling: itself at or below it, else the ceiling's rung,
+    /// keeping its order where it has one, and the agent first where it has none.
+    pub fn capped(self, ceiling: Rung) -> WorkMode {
+        if self.rung() <= ceiling {
+            return self;
+        }
+        let order = match self {
+            WorkMode::Options(o) | WorkMode::Recommend(o) => o,
+            _ => Order::AgentFirst,
+        };
+        match ceiling {
+            Rung::FactsOnly => WorkMode::FactsOnly,
+            Rung::Options => WorkMode::Options(order),
+            Rung::Recommend => WorkMode::Recommend(order),
+            Rung::Autonomous => WorkMode::Autonomous,
+        }
+    }
+
     /// Its place from the strictest: by rung, and within a rung the owner first.
     fn rank(self) -> (Rung, u8) {
         let order = |o| match o {
@@ -662,6 +680,25 @@ mod tests {
         for bad in ["options", "delegated", "options:human_first", "recommend:agent_first:took"] {
             assert!(bad.parse::<WorkMode>().is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_ceiling_caps_a_working_mode_keeping_its_order() {
+        let cap = |w: &str, c: &str| {
+            let w: WorkMode = w.parse().unwrap();
+            w.capped(c.parse().unwrap()).to_string()
+        };
+        assert_eq!(
+            cap("options:owner_first", "recommend"),
+            "options:owner_first"
+        );
+        assert_eq!(
+            cap("recommend:owner_first", "options"),
+            "options:owner_first"
+        );
+        assert_eq!(cap("autonomous", "recommend"), "recommend:agent_first");
+        assert_eq!(cap("autonomous", "facts_only"), "facts_only");
+        assert_eq!(cap("autonomous", "autonomous"), "autonomous");
     }
 
     #[test]

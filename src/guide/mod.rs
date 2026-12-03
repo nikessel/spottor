@@ -205,8 +205,8 @@ pub fn method(
 }
 
 /// The part of the method guide on how the owner asks to work in each spec: the working mode
-/// and the ceiling in force in the spec, and in each scope that holds values of its own; the
-/// ceiling of context where one is set.
+/// and the ceiling in force in the spec, and in each scope that holds values of its own, with the
+/// working mode a ceiling caps where it caps one; the ceiling of context where one is set.
 fn setups_of(setups: &[(String, Option<&Spec>)]) -> String {
     if setups.is_empty() {
         return "No spec is in reach of where this runs, so no setup is shown. Run `spottor guide` inside a spec, or name one with `--spec DIR`.".to_owned();
@@ -223,8 +223,13 @@ fn setups_of(setups: &[(String, Option<&Spec>)]) -> String {
         let all = in_force(spec);
         for (scope, f) in &all {
             if holds_its_own(&all, scope) {
+                let capped = if f.caps() {
+                    format!(" (`{}` capped by the ceiling)", f.set)
+                } else {
+                    String::new()
+                };
                 lines.push(format!(
-                    "- {scope}: work at `{}`, ceiling `{}`",
+                    "- {scope}: work at `{}`{capped}, ceiling `{}`",
                     f.work,
                     f.ceiling.as_str()
                 ));

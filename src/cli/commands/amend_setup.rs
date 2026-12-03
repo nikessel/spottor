@@ -1,9 +1,12 @@
 //! `amend area <CODE>` and `amend spec`: change the settings of an area or of the spec, each a
 //! write recorded on the area or on the spec's setup. Raising a ceiling or a working mode, or
 //! lowering a risk, loosens a limit on the agent: the transaction refuses it without `--loosen`.
+//! A working mode set above the ceiling in force where it is set is refused; lowering a ceiling
+//! never is, since the ceiling caps the working mode.
 
 use super::super::{CliError, Env};
 use super::apply::{Done, refuse, transact};
+use crate::auto::ceiling::work_refused;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::AreaCode;
 use crate::model::kinds::Risk;
@@ -111,6 +114,18 @@ impl LimitArgs {
             context.ceiling = c;
         }
     }
+
+    /// Refuse a working mode set above the ceiling in force where it is set, once the change is
+    /// made.
+    fn check_work(&self, spec: &Spec, area: Option<&AreaCode>) -> Result<(), ChangeError> {
+        match self
+            .work
+            .and_then(|w| work_refused(spec, self.kind, area, w))
+        {
+            Some(why) => Err(refuse(why)),
+            None => Ok(()),
+        }
+    }
 }
 
 /// Arguments of `amend area`.
@@ -213,6 +228,7 @@ fn amend_area(spec: &mut Spec, a: &AmendAreaArgs) -> Result<Done, ChangeError> {
             a.code
         )));
     }
+    l.check_work(spec, Some(&a.code))?;
     Ok(Done {
         touched: vec![Touch::Area(a.code.clone(), WriteAct::Setup)],
         said: format!("amended area {}", a.code),
@@ -269,6 +285,7 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
             "this changes nothing in the spec's settings; name what to change",
         ));
     }
+    l.check_work(spec, None)?;
     Ok(Done {
         touched: vec![Touch::Setup(WriteAct::Setup)],
         said: "amended the spec".to_owned(),

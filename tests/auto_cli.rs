@@ -741,7 +741,7 @@ fn raising_a_ceiling_is_refused_without_loosen() {
     );
     assert!(text(&o).contains("--loosen"), "{}", text(&o));
     assert_eq!(fs::read_to_string(&spec).unwrap(), before);
-    // A kind's ceiling raised, and a working mode raised, are refused alike.
+    // A kind's ceiling raised, and a working mode raised within it, are refused alike.
     ok(spottor(
         d.path(),
         &[
@@ -771,7 +771,7 @@ fn raising_a_ceiling_is_refused_without_loosen() {
             "--kind",
             "decision",
             "--work",
-            "autonomous",
+            "options:agent_first",
         ],
     ] {
         let mut args = args.to_vec();
@@ -856,14 +856,7 @@ fn an_autonomous_write_may_lower_a_ceiling() {
     core_with_a_requirement(d.path());
     // No mode: autonomous, above the ceiling recommend; but each write only tightens.
     for args in [
-        &[
-            "amend",
-            "spec",
-            "--ceiling",
-            "options",
-            "--work",
-            "options:owner_first",
-        ][..],
+        &["amend", "spec", "--ceiling", "options"][..],
         &["amend", "spec", "--context", "--ceiling", "recommend"],
         &[
             "amend",
@@ -872,8 +865,6 @@ fn an_autonomous_write_may_lower_a_ceiling() {
             "--kind",
             "decision",
             "--ceiling",
-            "facts_only",
-            "--work",
             "facts_only",
         ],
         &[
@@ -964,15 +955,7 @@ fn amend_area_unsets_a_ceiling_only_with_loosen() {
     let area = d.path().join("spec/areas/CORE/area.json");
     ok(spottor(
         d.path(),
-        &[
-            "amend",
-            "area",
-            "CORE",
-            "--ceiling",
-            "recommend",
-            "--work",
-            "recommend:agent_first",
-        ],
+        &["amend", "area", "CORE", "--ceiling", "recommend"],
     ));
     assert_eq!(json(&area)["autonomy"]["ceiling"], "recommend");
     let unset = [
@@ -993,10 +976,7 @@ fn amend_area_unsets_a_ceiling_only_with_loosen() {
     let mut args = unset.to_vec();
     args.push("--loosen");
     ok(spottor(d.path(), &args));
-    assert_eq!(
-        json(&area)["autonomy"],
-        serde_json::json!({"work": "recommend:agent_first"})
-    );
+    assert!(json(&area).get("autonomy").is_none(), "{}", json(&area));
     assert_eq!(acts(&json(&area)).last().unwrap(), "loosened");
 }
 
@@ -1046,7 +1026,7 @@ fn a_write_above_its_working_mode_gets_a_note() {
 }
 
 #[test]
-fn a_working_mode_above_its_ceiling_is_an_error() {
+fn a_write_that_sets_a_working_mode_above_its_ceiling_is_refused() {
     let d = repo();
     // A spec set up with a working mode above its ceiling is refused.
     let o = spottor(
@@ -1071,35 +1051,33 @@ fn a_working_mode_above_its_ceiling_is_an_error() {
     );
     assert!(!d.path().join("bad/spec.json").exists());
     init(d.path(), "spec", "autonomous");
-    let spec = d.path().join("spec/spec.json");
-    let before = fs::read_to_string(&spec).unwrap();
-    // Lowering a kind's ceiling under the working mode in force is refused: no write could take it.
-    let lower = [
-        "amend",
-        "spec",
-        "--kind",
-        "decision",
-        "--ceiling",
-        "options",
-    ];
-    let o = spottor(d.path(), &lower);
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(
-        text(&o).contains(
-            "the working mode of decisions in the spec is autonomous, above its ceiling options"
-        ),
-        "{}",
-        text(&o)
-    );
-    assert!(text(&o).contains("A005"), "{}", text(&o));
-    assert_eq!(fs::read_to_string(&spec).unwrap(), before);
-    // With a working mode under it, the same write is taken.
-    let mut both = lower.to_vec();
-    both.extend(["--work", "options:owner_first"]);
-    ok(spottor(d.path(), &both));
-    // Raising that working mode above the ceiling again is refused, even with --loosen.
-    let o = spottor(
+    core_with_a_requirement(d.path());
+    // Lowering a ceiling alone is taken; it sets no working mode.
+    ok(spottor(
         d.path(),
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "decision",
+            "--ceiling",
+            "options",
+        ],
+    ));
+    let spec = d.path().join("spec/spec.json");
+    let area = d.path().join("spec/areas/CORE/area.json");
+    let before = (
+        fs::read_to_string(&spec).unwrap(),
+        fs::read_to_string(&area).unwrap(),
+    );
+    let refused = |args: &[&str], why: &str| {
+        let o = spottor(d.path(), args);
+        assert!(!o.status.success(), "{}", text(&o));
+        assert!(text(&o).contains(why), "{}", text(&o));
+    };
+    // Setting a working mode above the ceiling in force where it is set is refused, even with
+    // --loosen, and at the scope of an area's kind that the spec's kind caps.
+    refused(
         &[
             "amend",
             "spec",
@@ -1109,19 +1087,115 @@ fn a_working_mode_above_its_ceiling_is_an_error() {
             "recommend:agent_first",
             "--loosen",
         ],
+        "the working mode recommend:agent_first is above the ceiling options in force in decisions in the spec",
     );
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(text(&o).contains("work-above-ceiling"), "{}", text(&o));
-    // A spec edited by hand into the clash is reported by check, once, where the clash starts.
-    let mut v = json(&spec);
-    v["autonomy"]["ceiling"] = "recommend".into();
-    fs::write(&spec, serde_json::to_string_pretty(&v).unwrap()).unwrap();
-    let o = spottor(d.path(), &["check"]);
-    assert_eq!(o.status.code(), Some(1), "{}", text(&o));
-    let t = text(&o);
-    assert_eq!(t.matches("A005").count(), 1, "{t}");
+    refused(
+        &[
+            "amend",
+            "area",
+            "CORE",
+            "--kind",
+            "decision",
+            "--work",
+            "recommend:owner_first",
+        ],
+        "above the ceiling options in force in decisions in area CORE",
+    );
+    // So is one set beside a lower ceiling in the same write.
+    refused(
+        &[
+            "amend",
+            "area",
+            "CORE",
+            "--ceiling",
+            "recommend",
+            "--work",
+            "autonomous",
+        ],
+        "the working mode autonomous is above the ceiling recommend in force in area CORE",
+    );
+    refused(
+        &[
+            "new",
+            "area",
+            "VIEW",
+            "--name",
+            "View",
+            "--purpose",
+            "Shows it.",
+            "--risk",
+            "low",
+            "--ceiling",
+            "options",
+            "--work",
+            "recommend:owner_first",
+        ],
+        "above the ceiling options in force in area VIEW",
+    );
+    assert!(!d.path().join("spec/areas/VIEW").exists());
+    assert_eq!(
+        (
+            fs::read_to_string(&spec).unwrap(),
+            fs::read_to_string(&area).unwrap()
+        ),
+        before
+    );
+    // At or below the ceiling, it is taken.
+    ok(spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "decision",
+            "--work",
+            "options:agent_first",
+        ],
+    ));
+}
+
+#[test]
+fn a_ceiling_caps_the_working_mode() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "group",
+            "--work",
+            "recommend:owner_first",
+        ],
+    ));
+    // Lowering ceilings under the working modes set is taken, with no working mode named.
+    for args in [
+        &["amend", "spec", "--kind", "group", "--ceiling", "options"][..],
+        &["amend", "spec", "--ceiling", "recommend"],
+    ] {
+        ok(spottor(d.path(), args));
+    }
+    // The guide prints the working mode in force, capped, and what the ceiling caps.
+    let o = ok(spottor(d.path(), &["guide"]));
+    for line in [
+        "- the spec: work at `recommend:agent_first` (`autonomous` capped by the ceiling), ceiling `recommend`",
+        "- groups in the spec: work at `options:owner_first` (`recommend:owner_first` capped by the ceiling), ceiling `options`",
+    ] {
+        assert!(text(&o).contains(line), "{line}\n{}", text(&o));
+    }
+    // A write is noted against the capped working mode: at it, no note; above it, a note.
+    let o = ok(new_group(d.path(), &["--mode", "options:owner_first:kept"]));
+    assert!(!text(&o).contains("note: the setup asks"), "{}", text(&o));
+    let o = ok(new_group(
+        d.path(),
+        &["--mode", "options:agent_first:picked"],
+    ));
     assert!(
-        t.contains("the working mode of the spec is autonomous, above its ceiling recommend"),
-        "{t}"
+        text(&o).contains(
+            "note: the setup asks for work at options:owner_first in groups in the spec; this write to GROUP-002 is options:agent_first:picked, above it"
+        ),
+        "{}",
+        text(&o)
     );
 }

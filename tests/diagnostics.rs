@@ -320,11 +320,6 @@ fn arrange(wanted: Code) -> Lab {
                 }]
             });
         }
-        Code::WorkAboveCeiling => {
-            // The working mode stays autonomous.
-            lab.fx.spec.file.autonomy.ceiling = Rung::Options;
-            lab.fx.save();
-        }
         Code::OverlappingPeriods => {
             let mut log = ActivityLog::default();
             log.replace(period("2026-11-25T10:00:00Z", "2026-11-25T11:00:00Z"));

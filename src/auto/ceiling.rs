@@ -1,6 +1,6 @@
 //! The ceiling a write is held to: the strictest of the spec, the area, the kind, and the risk of
 //! the area and of the item through the spec's risk binding; and the working mode the setup asks
-//! for, the most specific layer's.
+//! for, the most specific layer's, capped by that ceiling.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -31,8 +31,8 @@ pub struct Limits {
     pub resolved: Resolved,
     /// The layer that set the ceiling.
     pub source: CeilingSource,
-    /// The working mode the setup asks for; none for a write of context, which takes a ceiling
-    /// only.
+    /// The working mode the setup asks for, capped by the ceiling; none for a write of context,
+    /// which takes a ceiling only.
     pub work: Option<WorkMode>,
 }
 
@@ -65,14 +65,20 @@ fn item_risk(spec: &Spec, id: &ItemId) -> Option<Risk> {
 }
 
 /// The ceiling and working mode of the setup for a kind (or the whole) in an area (or spec-wide),
-/// with the risk binding of the area's risk.
-fn setup_limits(spec: &Spec, kind: Option<ItemKind>, area: Option<&AreaCode>) -> Limits {
+/// with the risk binding of the area's risk; the working mode capped by the ceiling.
+pub fn setup_limits(spec: &Spec, kind: Option<ItemKind>, area: Option<&AreaCode>) -> Limits {
     let entry = area.and_then(|a| spec.areas.get(a));
     let autonomy = entry.map(|e| &e.area.autonomy);
+    let resolved = spec.file.autonomy.resolve(kind, autonomy);
     let mut limits = Limits {
-        resolved: spec.file.autonomy.resolve(kind, autonomy),
+        work: Some(
+            spec.file
+                .autonomy
+                .resolve_work(kind, autonomy)
+                .capped(resolved.ceiling),
+        ),
+        resolved,
         source: CeilingSource::Setup,
-        work: Some(spec.file.autonomy.resolve_work(kind, autonomy)),
     };
     if let Some(e) = entry {
         limits.tighten(
@@ -84,12 +90,14 @@ fn setup_limits(spec: &Spec, kind: Option<ItemKind>, area: Option<&AreaCode>) ->
 }
 
 impl Limits {
+    /// Lower the ceiling to `rung` where it is lower, capping the working mode with it.
     fn tighten(&mut self, rung: Option<&Rung>, from: CeilingSource) {
         if let Some(&r) = rung
             && r < self.resolved.ceiling
         {
             self.resolved.ceiling = r;
             self.source = from;
+            self.work = self.work.map(|w| w.capped(r));
         }
     }
 }
@@ -121,6 +129,25 @@ pub fn limits(spec: &Spec, touch: &Touch) -> Limits {
         );
     }
     limits
+}
+
+/// Why a write may not set `work` as the working mode of a kind (or the whole) in an area (or
+/// spec-wide), if it may not: it is above the ceiling in force there, so no write could take
+/// it. A ceiling lowered under a working mode set before caps it instead.
+pub fn work_refused(
+    spec: &Spec,
+    kind: Option<ItemKind>,
+    area: Option<&AreaCode>,
+    work: WorkMode,
+) -> Option<String> {
+    let ceiling = setup_limits(spec, kind, area).resolved.ceiling;
+    (work.rung() > ceiling).then(|| {
+        format!(
+            "the working mode {work} is above the ceiling {} in force in {}, so no write could take it; name a working mode at or below the ceiling, or ask the owner whether to raise the ceiling",
+            ceiling.as_str(),
+            Scope { area, kind }
+        )
+    })
 }
 
 /// A scope of the setup: the spec or an area, the whole of it or one kind of item in it.
@@ -188,8 +215,18 @@ impl fmt::Display for Scope<'_> {
 pub struct InForce {
     /// The ceiling: the strictest layer.
     pub ceiling: Rung,
-    /// The working mode: the most specific layer that sets one.
+    /// The working mode: the one that applies, capped by the ceiling.
     pub work: WorkMode,
+    /// The working mode that applies, from the most specific layer that sets one, before the
+    /// ceiling caps it.
+    pub set: WorkMode,
+}
+
+impl InForce {
+    /// Whether the ceiling caps the working mode that applies.
+    pub fn caps(&self) -> bool {
+        self.work != self.set
+    }
 }
 
 /// The ceiling and working mode in force in every scope of the setup: the spec and each of its
@@ -203,13 +240,17 @@ pub fn in_force(spec: &Spec) -> BTreeMap<Scope<'_>, InForce> {
             .filter(|k| area.is_none() || area_dir(*k).is_some());
         for kind in std::iter::once(None).chain(kinds.map(Some)) {
             let l = setup_limits(spec, kind, area);
-            let work = l.work.unwrap_or(spec.file.autonomy.work);
+            let autonomy = area
+                .and_then(|a| spec.areas.get(a))
+                .map(|e| &e.area.autonomy);
+            let set = spec.file.autonomy.resolve_work(kind, autonomy);
             let scope = Scope { area, kind };
             out.insert(
                 scope,
                 InForce {
                     ceiling: l.resolved.ceiling,
-                    work,
+                    work: l.work.unwrap_or(set),
+                    set,
                 },
             );
         }

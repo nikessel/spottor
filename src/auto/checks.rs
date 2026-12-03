@@ -1,5 +1,5 @@
-//! The automation checks: items above a lowered ceiling, unknown modes under a ceiling, working
-//! modes above their ceilings, overlapping periods, `[activity]`.
+//! The automation checks: items above a lowered ceiling, unknown modes under a ceiling,
+//! overlapping periods, `[activity]`.
 
 use crate::diag::{Code, Ctx, Diagnostic, Registry, Subject};
 use crate::model::Spec;
@@ -8,19 +8,17 @@ use crate::model::history::{Mode, Rung, WriteAct, WriteRecord};
 use crate::model::id::ItemId;
 use crate::model::lifecycle::Lifecycle;
 use crate::model::point::Act;
-use crate::store::layout::{AREA_JSON, area_path, item_path};
-use crate::store::repo::SPEC_FILE;
+use crate::store::layout::item_path;
 use crate::write::Touch;
 
 use super::activity::overlaps;
-use super::ceiling::{holds_its_own, in_force, limits};
+use super::ceiling::limits;
 use super::config::ActivitySection;
 
 /// Register the passes.
 pub fn register(r: &mut Registry) {
     r.register("auto-above-ceiling", above_ceiling);
     r.register("auto-unknown-mode", unknown_under_ceiling);
-    r.register("auto-work-above-ceiling", work_above_ceiling);
     r.register("auto-activity", activity_log);
 }
 
@@ -131,53 +129,6 @@ pub fn unknown_under_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 ));
             }
         }
-    }
-    out
-}
-
-/// Each scope of the setup whose working mode in force is above its ceiling in force: the setup
-/// asks for work that no write may take. A scope is reported where the clash starts, not again in
-/// a scope under it that holds the same two values.
-pub fn work_above_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
-    let all = in_force(spec);
-    let clash = |f: &super::ceiling::InForce| f.work.rung() > f.ceiling;
-    let mut out = Vec::new();
-    for (scope, f) in &all {
-        if !clash(f) || !holds_its_own(&all, scope) {
-            continue;
-        }
-        let (subject, at, amend) = match scope.area {
-            Some(a) => (
-                Subject::Area(a.clone()),
-                ctx.spec_dir.join(area_path(a)).join(AREA_JSON),
-                format!("amend area {a}"),
-            ),
-            None => (
-                Subject::Spec,
-                ctx.spec_dir.join(SPEC_FILE),
-                "amend spec".to_owned(),
-            ),
-        };
-        let kind = scope
-            .kind
-            .map(|k| format!(" --kind {}", k.name()))
-            .unwrap_or_default();
-        out.push(
-            Diagnostic::new(
-                Code::WorkAboveCeiling,
-                subject,
-                format!(
-                    "the working mode of {scope} is {}, above its ceiling {}",
-                    f.work,
-                    f.ceiling.as_str()
-                ),
-            )
-            .at(at)
-            .help(format!(
-                "set a working mode at or below {} (`spottor {amend}{kind} --work WORK`), or ask the owner whether to raise the ceiling",
-                f.ceiling.as_str()
-            )),
-        );
     }
     out
 }
