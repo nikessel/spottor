@@ -633,12 +633,12 @@ pub struct Chosen {
     pub because: String,
 }
 
-/// The claim that the human would have chosen this, when the agent decided for them.
+/// The claim that the owner would have chosen this, when the agent decided for them.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OnBehalf {
-    /// The human it was taken for.
+    /// The owner it was taken for.
     pub of: String,
-    /// How sure the agent is that the human would have chosen this.
+    /// How sure the agent is that the owner would have chosen this.
     pub grade: Grade,
     /// One sentence on why.
     pub why: String,
@@ -672,7 +672,7 @@ pub struct Decision {
     /// The question it answers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answers: Option<QuestionId>,
-    /// Set when the agent decided for a human.
+    /// Set when the agent decided for an owner.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub on_behalf: Option<OnBehalf>,
 }

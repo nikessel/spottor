@@ -80,12 +80,12 @@ fn there_is_a_guide_for_a_finding() {
 }
 
 #[test]
-fn the_method_guide_prints_its_principles_and_how_agent_and_human_work() {
+fn the_method_guide_prints_its_principles_and_how_agent_and_owner_work() {
     let d = tempfile::tempdir().unwrap();
     let out = stdout(&spottor(d.path(), &["guide"]));
     for heading in [
         "## Principles of a spec",
-        "## How an agent and a human work together",
+        "## How an agent and its owner work together",
         "## The way to disagree",
         "## Check-ins",
         "## How much to ask at once",
@@ -369,4 +369,25 @@ fn each_section_of_the_guides_is_anchored_by_a_live_requirement() {
         unanchored.is_empty(),
         "no live requirement anchors {unanchored:?}"
     );
+}
+
+#[test]
+fn the_method_guide_says_owner() {
+    let d = tempfile::tempdir().unwrap();
+    for way in ["direct", "guided"] {
+        fs::write(
+            d.path().join("spottor.toml"),
+            format!("[guide]\ndisagree = \"{way}\"\n"),
+        )
+        .unwrap();
+        let out = stdout(&spottor(d.path(), &["guide"]));
+        assert!(out.contains("the owner"), "{out}");
+        assert!(!out.to_lowercase().contains("human"), "{out}");
+    }
+    for topic in <Topic as clap::ValueEnum>::value_variants() {
+        assert!(
+            !topic.text().to_lowercase().contains("human"),
+            "{topic:?} says human"
+        );
+    }
 }

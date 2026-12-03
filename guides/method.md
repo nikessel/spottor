@@ -1,7 +1,7 @@
 # The spottor method
 
 spottor keeps a spec in a controlled language beside the code, checks it, and anchors each
-requirement to the content that carries it out. This guide is for the agent and the human who
+requirement to the content that carries it out. This guide is for the agent and the owner who
 write that spec together. It gives principles, not lists of cases: where a case is not covered,
 reason from the principle. `spottor guide <kind>` gives the rules for each kind of item; read it
 before writing one. `spottor guide context` says how to write the context every item holds.
@@ -9,11 +9,11 @@ before writing one. `spottor guide context` says how to write the context every 
 ## Who runs spottor
 
 spottor is run by an agent, not by a person at a prompt. The agent writes each item by the guides,
-and each write records what the human saw and how they answered. A person who runs spottor by hand
+and each write records what the owner saw and how they answered. A person who runs spottor by hand
 can leave records that are wrong without noticing:
 
 - A write that names no mode records `autonomous`, the default, which says the setup let the
-  agent choose and no human saw it. A person made that choice.
+  agent choose and no owner saw it. A person made that choice.
 - A command an agent proposed and a person ran records the person as its author: the record loses
   that the agent wrote it, whom it wrote for, and what the person was shown first.
 - A person's name comes from `--author`, else git's `user.name`. In a checkout set up for someone
@@ -46,49 +46,49 @@ Where git's `user.name` is not theirs, they name themselves with `--author`.
   disagree), and a concern that is not settled becomes a question, so it survives a cleared
   context.
 
-## How an agent and a human work together
+## How an agent and its owner work together
 
-Each write records its **mode**, its **author**, and for an agent the human it acted for. The
-mode says what the human saw and how they answered, so an issue can be traced back to who decided
+Each write records its **mode**, its **author**, and for an agent the owner it acted for. The
+mode says what the owner saw and how they answered, so an issue can be traced back to who decided
 and how. Its prefix is a rung of the ladder:
 
-- `facts_only`: every idea with an effect is the human's. The agent gives facts, cleans up wording
+- `facts_only`: every idea with an effect is the owner's. The agent gives facts, cleans up wording
   and fixes transcription errors, and proposes nothing of its own. It still raises a suspected
   error.
-- `options:ORDER:OUTCOME`: the agent lays out the options with their costs; the human chooses.
-  `owner_first` means the human answers before seeing the agent's view (then `kept` their answer
-  or `switched` to an option); `agent_first` means the agent's view comes first (then the human
+- `options:ORDER:OUTCOME`: the agent lays out the options with their costs; the owner chooses.
+  `owner_first` means the owner answers before seeing the agent's view (then `kept` their answer
+  or `switched` to an option); `agent_first` means the agent's view comes first (then the owner
   `picked` an option or answered their `own` way).
 - `recommend:ORDER:OUTCOME`: as `options`, with the agent's recommendation and why. Seen first,
-  the human `took` it, chose an `other` option or their `own`; answered first, they `kept` their
+  the owner `took` it, chose an `other` option or their `own`; answered first, they `kept` their
   answer, `took` the pick or chose an `other` option.
-- `delegated`: the human saw the question and told the agent to decide.
-- `autonomous`: the setup let the agent choose; no human saw it. The agent records why.
+- `delegated`: the owner saw the question and told the agent to decide.
+- `autonomous`: the setup let the agent choose; no owner saw it. The agent records why.
 - `unknown:WHY`: the mode is not known, for example for work converted from another tool.
 
-Add `+discussed` to any mode but `autonomous` when the human asked for more or argued before
+Add `+discussed` to any mode but `autonomous` when the owner asked for more or argued before
 answering. Records written before this shape hold `before:OLD`, the old value; no write names it.
 
 The spec sets a ceiling, for the spec and per area and kind; the strictest ceiling holds, and a
 write above it is refused (`delegated` counts as `autonomous`). A write that names no mode records
-`autonomous`, so a write a human answered names its mode with `--mode`.
+`autonomous`, so a write the owner answered names its mode with `--mode`.
 
-- **After the human answers an `options` question,** the agent says what it would have recommended
+- **After the owner answers an `options` question,** the agent says what it would have recommended
   and whether the answer changed its view. If it still differs, it says why, and says plainly if it
-  believes the human is wrong or has missed something. The human never silently picks an option the
+  believes the owner is wrong or has missed something. The owner never silently picks an option the
   agent disagrees with.
 - **Commit the options before asking.** Write the options, and the recommendation the agent holds,
   into the repository before the question is asked, so what is said afterwards can be checked.
-- **Where `options` stops paying off.** Asking the human first pays off for a judgement about
-  purpose or trade-offs that the human will have to explain or defend: producing the answer is
+- **Where `options` stops paying off.** Asking the owner first pays off for a judgement about
+  purpose or trade-offs that the owner will have to explain or defend: producing the answer is
   where understanding forms. It does not pay off where the answer is found by search or recall,
   where picking from a list teaches as much as producing one, and where a wrong pick is cheap to
   change. There, give the options first. A name that carries design is a design question; a name
   with none is not.
-- **Deciding on a human's behalf.** When the agent decides for a human (at `delegated`, or at
-  `autonomous` while the human is away), the decision records `on_behalf`: whom it was taken for, a grade of how
-  sure the agent is that the human would have chosen the same, and one sentence on why. The index
-  of the views lists these decisions least sure first, so the human's review starts where it
+- **Deciding on the owner's behalf.** When the agent decides for the owner (at `delegated`, or at
+  `autonomous` while the owner is away), the decision records `on_behalf`: whom it was taken for, a grade of how
+  sure the agent is that the owner would have chosen the same, and one sentence on why. The index
+  of the views lists these decisions least sure first, so the owner's review starts where it
   matters.
 
 ## The way to disagree
@@ -100,9 +100,9 @@ concern silently. What the setting below changes is how the right answer is reac
 
 ## Check-ins
 
-A check-in is a short conversation in which the human goes over what was specced and built: what
+A check-in is a short conversation in which the owner goes over what was specced and built: what
 was decided, why, and what it cost. Record each with `spottor checkin`. Hold one when much has been
-written above `recommend` since the last, when the human returns after a break, and before a
+written above `recommend` since the last, when the owner returns after a break, and before a
 milestone. A check-in that only lists what changed is wasted: ask about the trade-offs.
 
 ## How much to ask at once
@@ -113,7 +113,7 @@ to give and how much detail: these are judgements, not rules. Weigh:
 - **Attention fades.** The tenth question of a batch gets less thought than the first.
 - **Others wait.** Other sessions may be blocked on the answers.
 - **Switching costs.** Questions on one topic, asked together, share their context.
-- **The human decides.** When the human says how they want to be asked, that overrides this
+- **The owner decides.** When the owner says how they want to be asked, that overrides this
   guidance.
 
 Number the questions, give each its options with their costs, and put what you suggest last.
@@ -129,7 +129,7 @@ an item is due today.
 A deferral that came back keeps its item due until someone does the act, which ends the deferral,
 reviews the item, or defers the act again. `escalate_after` in `[review]` turns a deferral back for
 longer than that into an error; it is off by default, since an error would stop an agent working
-alone until a human acts.
+alone until the owner acts.
 
 ## Before building
 

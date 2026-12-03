@@ -77,7 +77,7 @@ impl<'de> Deserialize<'de> for Timeout {
     }
 }
 
-/// What a write at a mode other than autonomous meets while no human is active.
+/// What a write at a mode other than autonomous meets while no owner is active.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Enforce {
@@ -97,7 +97,7 @@ pub enum OtherSpec {
     /// The write goes ahead and the spec it wrote to becomes the current spec.
     #[default]
     Switch,
-    /// The write is refused until the human switches with `spottor active on`.
+    /// The write is refused until the owner switches with `spottor active on`.
     Refuse,
 }
 
@@ -108,7 +108,7 @@ pub struct ActivitySection {
     /// The timeout of a period.
     #[serde(default = "default_timeout")]
     pub timeout: Timeout,
-    /// Whether writes need an active human.
+    /// Whether writes need an active owner.
     #[serde(default)]
     pub enforce: Enforce,
     /// What a write to another spec does.

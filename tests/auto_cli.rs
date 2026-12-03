@@ -66,7 +66,7 @@ fn init(root: &Path, dir: &str, ceiling: &str) {
     ));
 }
 
-/// The mode of a write a human answered: one that needs a human to be active.
+/// The mode of a write an owner answered: one that needs the owner to be active.
 const ANSWERED: &[&str] = &["--mode", "options:owner_first:kept"];
 
 fn new_group(root: &Path, extra: &[&str]) -> Output {
@@ -110,7 +110,7 @@ fn a_write_records_its_mode_and_its_author() {
 }
 
 #[test]
-fn an_agent_write_records_the_human_it_wrote_for() {
+fn an_agent_write_records_the_owner_it_wrote_for() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     let o = run(
@@ -136,8 +136,39 @@ fn an_agent_write_records_the_human_it_wrote_for() {
         serde_json::json!({"agent": {"name": "claude", "model": "claude-opus-5-5",
                                      "acting_for": "nikessel"}})
     );
-    // Whether the human handed the choice over is in the mode, not beside the author.
+    // Whether the owner handed the choice over is in the mode, not beside the author.
     assert_eq!(g["writes"][0]["mode"], "delegated");
+}
+
+#[test]
+fn an_agent_names_the_owner_it_acts_for() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    let o = run(
+        d.path(),
+        &[
+            "new",
+            "group",
+            "--title",
+            "Developers",
+            "--description",
+            "People who build it.",
+        ],
+        Some("claude/claude-opus-5-5"),
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("an agent writes for its owner: name them with --for NAME"),
+        "{}",
+        text(&o)
+    );
+    assert!(!d.path().join("spec/groups/001.json").exists());
+    let help = run(d.path(), &["new", "group", "--help"], None);
+    assert!(
+        text(&help).contains("The owner an agent acts for"),
+        "{}",
+        text(&help)
+    );
 }
 
 #[test]
@@ -181,7 +212,7 @@ fn a_write_naming_no_mode_records_autonomous() {
 }
 
 #[test]
-fn a_mode_names_what_the_human_saw_and_answered_and_nothing_else() {
+fn a_mode_names_what_the_owner_saw_and_answered_and_nothing_else() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     for bad in [
@@ -249,7 +280,11 @@ fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_ref
 
 #[test]
 fn no_item_is_created_before_the_setup_holds_a_ceiling_and_a_working_mode() {
-    for (field, missing) in [("autonomy", "autonomy"), ("work", "work"), ("ceiling", "ceiling")] {
+    for (field, missing) in [
+        ("autonomy", "autonomy"),
+        ("work", "work"),
+        ("ceiling", "ceiling"),
+    ] {
         let d = repo();
         init(d.path(), "spec", "recommend");
         let path = d.path().join("spec/spec.json");
@@ -303,7 +338,7 @@ fn toggling_on_starts_a_period_and_off_ends_it() {
     assert_eq!(
         lines,
         [
-            serde_json::json!({"period": {"human": "tester", "start": "2026-11-25T10:00:00Z",
+            serde_json::json!({"period": {"owner": "tester", "start": "2026-11-25T10:00:00Z",
                                        "state": {"open": {"renewed": "2026-11-25T10:00:00Z"}}}})
         ]
     );
@@ -318,7 +353,7 @@ fn toggling_on_starts_a_period_and_off_ends_it() {
     );
     // The log is no part of the rendered spec: it checks clean.
     ok(spottor(d.path(), &["check", "--deny-warnings"]));
-    // An agent does not toggle a human's activity.
+    // An agent does not toggle an owner's activity.
     let o = run(
         d.path(),
         &["active", "on", "--for", "tester"],
@@ -362,7 +397,7 @@ fn overlapping_periods_are_reported_at_the_configured_level() {
     init(d.path(), "spec", "recommend");
     let p = |start: &str, end: &str| {
         format!(
-            "{{\"period\":{{\"human\":\"tester\",\"start\":\"{start}\",\"state\":{{\"ended\":{{\"at\":\"{end}\",\"by\":\"toggle\"}}}}}}}}\n"
+            "{{\"period\":{{\"owner\":\"tester\",\"start\":\"{start}\",\"state\":{{\"ended\":{{\"at\":\"{end}\",\"by\":\"toggle\"}}}}}}}}\n"
         )
     };
     let log = p("2026-11-25T10:00:00Z", "2026-11-25T11:00:00Z")
@@ -377,7 +412,7 @@ fn overlapping_periods_are_reported_at_the_configured_level() {
 }
 
 #[test]
-fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
+fn a_write_needing_the_owner_is_refused_while_none_is_active_where_enforced() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     // Not enforced: the write goes ahead.
@@ -385,9 +420,9 @@ fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
     config(d.path(), "[activity]\nenforce = \"refuse\"\n");
     let o = new_group(d.path(), ANSWERED);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(text(&o).contains("no human is active"), "{}", text(&o));
+    assert!(text(&o).contains("no owner is active"), "{}", text(&o));
     assert!(!d.path().join("spec/groups/002.json").exists());
-    // Autonomous writes need no human.
+    // Autonomous writes need no owner.
     ok(new_group(d.path(), &["--mode", "autonomous"]));
     // Reads are never held back.
     ok(spottor(d.path(), &["check"]));
@@ -397,27 +432,27 @@ fn a_write_needing_a_human_is_refused_while_none_is_active_where_enforced() {
 }
 
 #[test]
-fn a_human_whose_period_timed_out_is_not_active() {
+fn an_owner_whose_period_timed_out_is_not_active() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     // Still open in the log, but its timeout ran out long ago.
-    let log = "{\"period\":{\"human\":\"tester\",\"start\":\"2020-01-01T10:00:00Z\",\"state\":{\"open\":{\"renewed\":\"2020-01-01T10:00:00Z\"}}}}\n";
+    let log = "{\"period\":{\"owner\":\"tester\",\"start\":\"2020-01-01T10:00:00Z\",\"state\":{\"open\":{\"renewed\":\"2020-01-01T10:00:00Z\"}}}}\n";
     fs::write(d.path().join("spec/activity.log"), log).unwrap();
     config(d.path(), "[activity]\nenforce = \"refuse\"\n");
     let o = new_group(d.path(), ANSWERED);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    assert!(text(&o).contains("no human is active"), "{}", text(&o));
+    assert!(text(&o).contains("no owner is active"), "{}", text(&o));
     assert!(!d.path().join("spec/groups/001.json").exists());
 }
 
 #[test]
-fn a_write_while_no_human_is_active_is_warned_where_configured() {
+fn a_write_while_no_owner_is_active_is_warned_where_configured() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     config(d.path(), "[activity]\nenforce = \"warn\"\n");
     let o = ok(new_group(d.path(), ANSWERED));
     assert!(
-        String::from_utf8_lossy(&o.stderr).contains("warning: no human is active"),
+        String::from_utf8_lossy(&o.stderr).contains("warning: no owner is active"),
         "{}",
         text(&o)
     );
@@ -581,7 +616,7 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
         args.extend_from_slice(extra);
         run(d.path(), &args, Some("claude/claude-opus-5-5"))
     };
-    // Taken for a human without saying how sure: refused, so it is never missing from the list.
+    // Taken for the owner without saying how sure: refused, so it is never missing from the list.
     // That holds for a choice handed over and for one the setup let the agent take (the default).
     for mode in [&["--mode", "delegated"][..], &["--mode", "autonomous"], &[]] {
         let o = decision(mode);
@@ -605,6 +640,6 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
         out.contains("1 decision(s)") && out.contains("CORE-D001"),
         "{out}"
     );
-    // A decision the human answered is theirs: no grade on their behalf.
+    // A decision the owner answered is theirs: no grade on their behalf.
     ok(decision(&["--mode", "recommend:agent_first:took"]));
 }

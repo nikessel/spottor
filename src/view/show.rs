@@ -255,9 +255,9 @@ pub struct Shown {
     /// The statement, ruling, question, aim, description or meaning; empty for a decision shown
     /// blind.
     pub text: String,
-    /// When a human last saw it; `None` when no human has.
+    /// When the owner last saw it; `None` when they have not.
     pub last_seen: Option<Date>,
-    /// Whether an agent changed it alone after a human last saw it.
+    /// Whether an agent changed it alone after the owner last saw it.
     pub changed_since: bool,
     /// The context, up to the level asked for (without the reviews, when blind).
     pub context: Context,
@@ -635,12 +635,12 @@ impl Shown {
         }
         match (self.last_seen, self.changed_since) {
             (Some(d), true) => line(format!(
-                "  last seen by a human {d}; an agent changed it alone since"
+                "  last seen by the owner {d}; an agent changed it alone since"
             )),
-            (Some(d), false) => line(format!("  last seen by a human {d}")),
-            (None, _) => line("  never seen by a human".into()),
+            (Some(d), false) => line(format!("  last seen by the owner {d}")),
+            (None, _) => line("  never seen by the owner".into()),
         }
-        // A decision no human has seen puts its answer after its options.
+        // A decision the owner has not seen puts its answer after its options.
         let fold = self.kind == ItemKind::Decision && self.last_seen.is_none();
         if !fold && !self.text.is_empty() {
             line(String::new());
@@ -651,7 +651,7 @@ impl Shown {
         if self.blind {
             line("Choice: left out (shown blind)".into());
         } else if fold {
-            line("The choice, which no human has seen yet:".into());
+            line("The choice, which the owner has not seen yet:".into());
             line(format!("  {}", self.text));
         }
         if let Some(c) = &self.choice {

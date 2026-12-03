@@ -1,5 +1,5 @@
-//! Reports: the decisions an agent took for a human, least sure first; the active time of each
-//! human.
+//! Reports: the decisions an agent took for an owner, least sure first; the active time of each
+//! owner.
 
 use jiff::SignedDuration;
 use serde::Serialize;
@@ -10,16 +10,16 @@ use crate::model::id::DecisionId;
 use crate::model::kinds::Risk;
 use crate::model::lifecycle::Lifecycle;
 
-/// A decision an agent took for a human.
+/// A decision an agent took for an owner.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct OnBehalfRow {
     /// The decision.
     pub id: DecisionId,
     /// Its title.
     pub title: String,
-    /// The human it was taken for.
+    /// The owner it was taken for.
     pub of: String,
-    /// How sure the agent is that the human would have chosen it.
+    /// How sure the agent is that the owner would have chosen it.
     pub assessment: Assessment,
     /// The risk of its area.
     pub area_risk: Option<Risk>,
@@ -37,7 +37,7 @@ fn sureness(
     (a.confidence(), a.likelihood())
 }
 
-/// The live decisions an agent took for a human, least sure first, then the riskier area first.
+/// The live decisions an agent took for an owner, least sure first, then the riskier area first.
 pub fn on_behalf(spec: &Spec) -> Vec<OnBehalfRow> {
     let mut rows: Vec<OnBehalfRow> = spec
         .decisions

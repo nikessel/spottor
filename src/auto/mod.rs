@@ -1,7 +1,7 @@
 //! Automation: modes, ceilings, risk, the activity log and check-ins (area AUTO).
 //!
 //! Core records the mode and author of each write; this area resolves the ceiling a write is held
-//! to (with risk), keeps the activity log, holds writes to an active human where the configuration
+//! to (with risk), keeps the activity log, holds writes to an active owner where the configuration
 //! enforces it, names the current spec, reminds of check-ins, and reports what each mode cost.
 
 pub mod activity;
@@ -60,21 +60,21 @@ pub enum AutoError {
     #[error("a time out of range: {0}")]
     Time(#[from] jiff::Error),
     /// Toggle off with no open period.
-    #[error("{human} is not active; toggle on with `spottor active on`")]
+    #[error("{owner} is not active; toggle on with `spottor active on`")]
     NotActive {
-        /// The human.
-        human: String,
+        /// The owner.
+        owner: String,
     },
-    /// Only a human toggles their own activity.
+    /// Only an owner toggles their own activity.
     #[error(
-        "an agent does not toggle a human's activity; the human runs `spottor active` without SPOTTOR_AGENT"
+        "an agent does not toggle an owner's activity; the owner runs `spottor active` without SPOTTOR_AGENT"
     )]
     AgentToggle,
-    /// A write needing a human while none is active, where enforced.
+    /// A write needing an owner while none is active, where enforced.
     #[error(
-        "no human is active, and a write at mode {mode} needs one; toggle on with `spottor active on`, or write at mode autonomous"
+        "no owner is active, and a write at mode {mode} needs one; toggle on with `spottor active on`, or write at mode autonomous"
     )]
-    NoHumanActive {
+    NoOwnerActive {
         /// The mode of the write.
         mode: Mode,
     },
@@ -101,7 +101,7 @@ pub struct TxState {
     now: Timestamp,
     /// The current spec, when it is another one than the spec written to.
     other: Option<PathBuf>,
-    human: Option<String>,
+    owner: Option<String>,
     notes: Vec<String>,
 }
 
@@ -122,7 +122,7 @@ impl TxState {
             dir: dir.to_owned(),
             now: activity::now()?,
             other,
-            human: None,
+            owner: None,
             notes: Vec::new(),
         })
     }
@@ -132,7 +132,7 @@ impl TxState {
         self.now = now;
     }
 
-    /// After the change is made in memory: hold writes needing a human to an active one, where
+    /// After the change is made in memory: hold writes needing an owner to an active one, where
     /// the configuration enforces it.
     pub fn applied(
         &mut self,
@@ -140,8 +140,8 @@ impl TxState {
         modes: &[Mode],
         author: &Author,
     ) -> Result<(), AutoError> {
-        self.human = Some(activity::human_of(author).to_owned());
-        let Some(mode) = modes.iter().find(|m| activity::needs_human(m)) else {
+        self.owner = Some(activity::owner_of(author).to_owned());
+        let Some(mode) = modes.iter().find(|m| activity::needs_owner(m)) else {
             return Ok(());
         };
         if self.settings.enforce == Enforce::Off {
@@ -149,11 +149,11 @@ impl TxState {
         }
         let timeout = self.settings.timeout;
         let mut active =
-            activity::active_humans(activity::readable(&before.activity)?, timeout, self.now);
+            activity::active_owners(activity::readable(&before.activity)?, timeout, self.now);
         if let Some(other) = &self.other {
             let old = self.repo.root.join(other);
             if old.join(crate::store::repo::SPEC_FILE).is_file() {
-                active.extend(activity::active_humans(
+                active.extend(activity::active_owners(
                     &activity::read_log(&old)?,
                     timeout,
                     self.now,
@@ -164,10 +164,10 @@ impl TxState {
             return Ok(());
         }
         match self.settings.enforce {
-            Enforce::Refuse => Err(AutoError::NoHumanActive { mode: mode.clone() }),
+            Enforce::Refuse => Err(AutoError::NoOwnerActive { mode: mode.clone() }),
             Enforce::Warn => {
                 self.notes.push(format!(
-                    "warning: no human is active, and this write at mode {mode} needs one; toggle on with `spottor active on`"
+                    "warning: no owner is active, and this write at mode {mode} needs one; toggle on with `spottor active on`"
                 ));
                 Ok(())
             }
@@ -186,7 +186,7 @@ impl TxState {
         let since = activity::since_checkin(after, log);
         if since >= u64::from(limit.get()) {
             self.notes.push(format!(
-                "note: {since} write(s) above recommend since the last check-in (the configuration reminds at {limit}); check in with the human, then run `spottor checkin`"
+                "note: {since} write(s) above recommend since the last check-in (the configuration reminds at {limit}); check in with the owner, then run `spottor checkin`"
             ));
         }
     }
@@ -194,21 +194,21 @@ impl TxState {
     /// After the files are written: the spec written to becomes the current spec. The write is
     /// done by now, so a failure to switch is reported as a warning, not as a failed write.
     pub fn committed(mut self) -> Vec<String> {
-        let Some(human) = self.human.clone() else {
+        let Some(owner) = self.owner.clone() else {
             return self.notes;
         };
         let shown = self.repo.relative(&self.dir).display().to_string();
         match activity::switch_to(
             &self.repo,
             &self.dir,
-            &human,
+            &owner,
             self.settings.timeout,
             self.now,
         ) {
             Ok(Some(_)) => {
                 if let Some(old) = &self.other {
                     self.notes.push(format!(
-                        "note: the current spec is now {shown} (it was {}); {human}'s active period moved with it",
+                        "note: the current spec is now {shown} (it was {}); {owner}'s active period moved with it",
                         old.display()
                     ));
                 }

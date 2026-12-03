@@ -1,5 +1,5 @@
 //! The activity log at work: toggles, the timeout, active time, overlaps, the current spec, and
-//! the check a write meets while no human is active.
+//! the check a write meets while no owner is active.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -21,8 +21,8 @@ use crate::store::atomic::write_atomic;
 /// The file in spottor's directory that names the current spec.
 pub const CURRENT_SPEC: &str = "current-spec";
 
-/// The human behind an author: the person, or the human an agent works for.
-pub fn human_of(author: &Author) -> &str {
+/// The owner behind an author: the person, or the owner an agent works for.
+pub fn owner_of(author: &Author) -> &str {
     match author {
         Author::Person { name } => name,
         Author::Agent { acting_for, .. } => acting_for,
@@ -68,19 +68,19 @@ pub fn end_timed_out(log: &mut ActivityLog, timeout: Timeout, now: Timestamp) ->
     n
 }
 
-/// The open period of a human, if any (after timeouts are applied).
-pub fn open_period<'a>(log: &'a ActivityLog, human: &str) -> Option<&'a Period> {
+/// The open period of an owner, if any (after timeouts are applied).
+pub fn open_period<'a>(log: &'a ActivityLog, owner: &str) -> Option<&'a Period> {
     log.periods
         .values()
-        .find(|p| p.human == human && matches!(p.state, PeriodState::Open { .. }))
+        .find(|p| p.owner == owner && matches!(p.state, PeriodState::Open { .. }))
 }
 
-/// The humans active at `now`.
-pub fn active_humans(log: &ActivityLog, timeout: Timeout, now: Timestamp) -> BTreeSet<String> {
+/// The owners active at `now`.
+pub fn active_owners(log: &ActivityLog, timeout: Timeout, now: Timestamp) -> BTreeSet<String> {
     log.periods
         .values()
         .filter(|p| matches!(as_of(p, timeout, now), PeriodState::Open { .. }))
-        .map(|p| p.human.clone())
+        .map(|p| p.owner.clone())
         .collect()
 }
 
@@ -89,14 +89,14 @@ pub fn active_humans(log: &ActivityLog, timeout: Timeout, now: Timestamp) -> BTr
 pub enum On {
     /// A new period began.
     Started,
-    /// The human was active already; the timeout starts again from now.
+    /// The owner was active already; the timeout starts again from now.
     Renewed,
 }
 
-/// Toggle a human on: start a period, or reset the timeout of the open one.
-pub fn toggle_on(log: &mut ActivityLog, human: &str, timeout: Timeout, now: Timestamp) -> On {
+/// Toggle an owner on: start a period, or reset the timeout of the open one.
+pub fn toggle_on(log: &mut ActivityLog, owner: &str, timeout: Timeout, now: Timestamp) -> On {
     end_timed_out(log, timeout, now);
-    if let Some(open) = open_period(log, human) {
+    if let Some(open) = open_period(log, owner) {
         let renewed = Period {
             state: PeriodState::Open { renewed: now },
             ..open.clone()
@@ -105,29 +105,29 @@ pub fn toggle_on(log: &mut ActivityLog, human: &str, timeout: Timeout, now: Time
         return On::Renewed;
     }
     log.replace(Period {
-        human: human.to_owned(),
+        owner: owner.to_owned(),
         start: now,
         state: PeriodState::Open { renewed: now },
     });
     On::Started
 }
 
-/// Toggle a human off: end the open period by the toggle.
+/// Toggle an owner off: end the open period by the toggle.
 pub fn toggle_off(
     log: &mut ActivityLog,
-    human: &str,
+    owner: &str,
     timeout: Timeout,
     now: Timestamp,
 ) -> Result<Period, AutoError> {
     end_timed_out(log, timeout, now);
-    end(log, human, now, EndCause::Toggle).ok_or_else(|| AutoError::NotActive {
-        human: human.to_owned(),
+    end(log, owner, now, EndCause::Toggle).ok_or_else(|| AutoError::NotActive {
+        owner: owner.to_owned(),
     })
 }
 
-/// End a human's open period, by a cause. `None` when the human has no open period.
-pub fn end(log: &mut ActivityLog, human: &str, now: Timestamp, by: EndCause) -> Option<Period> {
-    let open = open_period(log, human)?.clone();
+/// End an owner's open period, by a cause. `None` when the owner has no open period.
+pub fn end(log: &mut ActivityLog, owner: &str, now: Timestamp, by: EndCause) -> Option<Period> {
+    let open = open_period(log, owner)?.clone();
     let ended = Period {
         state: PeriodState::Ended { at: now, by },
         ..open
@@ -144,7 +144,7 @@ fn end_of(p: &Period, timeout: Timeout, until: Timestamp) -> Timestamp {
     }
 }
 
-/// The active time of each human in the log, open periods counted until `now`.
+/// The active time of each owner in the log, open periods counted until `now`.
 pub fn active_time(
     log: &ActivityLog,
     timeout: Timeout,
@@ -153,21 +153,21 @@ pub fn active_time(
     let mut out: BTreeMap<String, SignedDuration> = BTreeMap::new();
     for p in log.periods.values() {
         let span = p.start.duration_until(end_of(p, timeout, now));
-        let total = out.entry(p.human.clone()).or_default();
+        let total = out.entry(p.owner.clone()).or_default();
         *total = total.saturating_add(span.max(SignedDuration::ZERO));
     }
     out
 }
 
-/// Pairs of one human's periods that overlap. An open period runs to its timeout, or with no
+/// Pairs of one owner's periods that overlap. An open period runs to its timeout, or with no
 /// timeout, without end.
 pub fn overlaps(log: &ActivityLog, timeout: Timeout) -> Vec<(Period, Period)> {
-    let mut by_human: BTreeMap<&str, Vec<&Period>> = BTreeMap::new();
+    let mut by_owner: BTreeMap<&str, Vec<&Period>> = BTreeMap::new();
     for p in log.periods.values() {
-        by_human.entry(&p.human).or_default().push(p);
+        by_owner.entry(&p.owner).or_default().push(p);
     }
     let mut out = Vec::new();
-    for periods in by_human.values_mut() {
+    for periods in by_owner.values_mut() {
         periods.sort_by_key(|p| p.start);
         for (i, a) in periods.iter().enumerate() {
             let a_end = match (a.state, timeout.span()) {
@@ -228,8 +228,8 @@ pub fn checkin(spec: &Spec, log: &mut ActivityLog, author: Author, now: Timestam
     c
 }
 
-/// Whether a write needs an active human: any mode other than autonomous does.
-pub fn needs_human(mode: &Mode) -> bool {
+/// Whether a write needs an active owner: any mode other than autonomous does.
+pub fn needs_owner(mode: &Mode) -> bool {
     *mode != Mode::Autonomous
 }
 
@@ -285,13 +285,13 @@ pub fn other_than_current(repo: &Repo, dir: &Path) -> Result<Option<PathBuf>, Au
     Ok(current_spec(repo)?.filter(|c| *c != key(repo, dir)))
 }
 
-/// Make `dir` the current spec. A human's open period in the spec that was current ends there
+/// Make `dir` the current spec. An owner's open period in the spec that was current ends there
 /// (by the switch) and goes on in `dir`, so active time belongs to one spec. Returns the
 /// period's new start when one moved.
 pub fn switch_to(
     repo: &Repo,
     dir: &Path,
-    human: &str,
+    owner: &str,
     timeout: Timeout,
     now: Timestamp,
 ) -> Result<Option<Timestamp>, AutoError> {
@@ -301,11 +301,11 @@ pub fn switch_to(
             if old_dir.join(crate::store::repo::SPEC_FILE).is_file() {
                 let mut old_log = read_log(&old_dir)?;
                 end_timed_out(&mut old_log, timeout, now);
-                let ended = end(&mut old_log, human, now, EndCause::Switch);
+                let ended = end(&mut old_log, owner, now, EndCause::Switch);
                 if ended.is_some() {
                     write_log(&old_dir, &old_log)?;
                     let mut log = read_log(dir)?;
-                    toggle_on(&mut log, human, timeout, now);
+                    toggle_on(&mut log, owner, timeout, now);
                     write_log(dir, &log)?;
                 }
                 ended.map(|_| now)
@@ -348,7 +348,7 @@ mod tests {
             ),
             On::Renewed
         );
-        let active = active_humans(&log, Timeout::DEFAULT, t("2026-11-25T10:45:00Z"));
+        let active = active_owners(&log, Timeout::DEFAULT, t("2026-11-25T10:45:00Z"));
         assert!(active.contains("nikessel"));
         assert_eq!(log.periods.len(), 1);
     }

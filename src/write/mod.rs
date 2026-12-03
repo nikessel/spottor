@@ -173,7 +173,7 @@ pub struct Written {
     pub files: Vec<PathBuf>,
     /// The unified diff (always computed; printed under `--dry-run`).
     pub diff: String,
-    /// Warnings and notes for the author, one line each (no human active, a check-in due).
+    /// Warnings and notes for the author, one line each (no owner active, a check-in due).
     pub notes: Vec<String>,
 }
 

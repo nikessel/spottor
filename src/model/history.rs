@@ -20,11 +20,11 @@ pub enum Order {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Rung {
-    /// Every idea with an effect is the human's.
+    /// Every idea with an effect is the owner's.
     FactsOnly,
-    /// The agent lays out options; the human chooses.
+    /// The agent lays out options; the owner chooses.
     Options,
-    /// The agent recommends; the human chooses.
+    /// The agent recommends; the owner chooses.
     Recommend,
     /// The agent chooses.
     Autonomous,
@@ -199,7 +199,7 @@ macro_rules! outcome {
 }
 
 outcome!(
-    /// Options shown first, with no pick: what the human answered.
+    /// Options shown first, with no pick: what the owner answered.
     OptionsFirst {
         /// Chose one of the options.
         Picked = "picked",
@@ -209,7 +209,7 @@ outcome!(
 );
 
 outcome!(
-    /// The human answered first, then saw the options.
+    /// The owner answered first, then saw the options.
     OptionsAfter {
         /// Kept their own answer.
         Kept = "kept",
@@ -219,7 +219,7 @@ outcome!(
 );
 
 outcome!(
-    /// The agent's pick shown first: what the human answered.
+    /// The agent's pick shown first: what the owner answered.
     PickFirst {
         /// Took the agent's pick.
         Took = "took",
@@ -231,7 +231,7 @@ outcome!(
 );
 
 outcome!(
-    /// The human answered first, then saw the agent's pick.
+    /// The owner answered first, then saw the agent's pick.
     PickAfter {
         /// Kept their own answer.
         Kept = "kept",
@@ -242,7 +242,7 @@ outcome!(
     }
 );
 
-/// What a human who saw the choice was shown, in which order, and what they answered.
+/// What the owner was shown, in which order, and what they answered.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Answer {
     /// They saw it and told the agent to decide.
@@ -324,13 +324,13 @@ impl fmt::Display for Answer {
 
 /// The mode of a write: only a state that can happen can be written, and nothing in
 /// it is stored twice. Written as one word: `autonomous`, an answer (`recommend:agent_first:took`)
-/// with `+discussed` where the human asked for more or argued first, `unknown:WHY`, or
+/// with `+discussed` where the owner asked for more or argued first, `unknown:WHY`, or
 /// `before:OLD` for an old record.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Mode {
-    /// The setup let the agent choose; no human had seen it.
+    /// The setup let the agent choose; no owner had seen it.
     Autonomous,
-    /// A human saw the choice and answered.
+    /// The owner saw the choice and answered.
     Seen {
         /// What they saw and answered.
         answer: Answer,
@@ -350,7 +350,7 @@ pub enum Mode {
 }
 
 impl Mode {
-    /// A human's answer, not discussed.
+    /// The owner's answer, not discussed.
     pub fn seen(answer: Answer) -> Mode {
         Mode::Seen {
             answer,
@@ -480,13 +480,13 @@ pub enum Author {
         /// Name, as git knows it.
         name: String,
     },
-    /// An agent. Whether the human delegated the choice is in the mode (`delegated`).
+    /// An agent. Whether the owner delegated the choice is in the mode (`delegated`).
     Agent {
         /// The agent's name.
         name: String,
         /// The model.
         model: String,
-        /// The human it acted for.
+        /// The owner it acted for.
         acting_for: String,
     },
 }

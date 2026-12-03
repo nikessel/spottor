@@ -1,7 +1,7 @@
-//! The activity log of a spec: the periods in which a human was active, and the check-ins.
+//! The activity log of a spec: the periods in which an owner was active, and the check-ins.
 //!
 //! One file, `activity.log`, one JSON object per line, merged by union in git. A period is one
-//! line, named by its human and its start; when a merge brings two versions of one period (an open
+//! line, named by its owner and its start; when a merge brings two versions of one period (an open
 //! one and an ended one, say), reading keeps one, so a union merge never doubles a period.
 
 use std::collections::BTreeMap;
@@ -18,11 +18,11 @@ pub const ACTIVITY_LOG: &str = "activity.log";
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum EndCause {
-    /// The human toggled activity off.
+    /// The owner toggled activity off.
     Toggle,
     /// The timeout of the configuration passed with no toggle.
     Timeout,
-    /// The human began work on another spec.
+    /// The owner began work on another spec.
     Switch,
 }
 
@@ -32,7 +32,7 @@ pub enum EndCause {
 pub enum PeriodState {
     /// Still open; the timeout runs from the last toggle on.
     Open {
-        /// The last time the human toggled on (the start, or a later toggle that reset the timeout).
+        /// The last time the owner toggled on (the start, or a later toggle that reset the timeout).
         renewed: Timestamp,
     },
     /// Ended.
@@ -44,11 +44,11 @@ pub enum PeriodState {
     },
 }
 
-/// A period in which a human was active.
+/// A period in which an owner was active.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Period {
-    /// The human.
-    pub human: String,
+    /// The owner.
+    pub owner: String,
     /// When it began.
     pub start: Timestamp,
     /// Open or ended.
@@ -58,7 +58,7 @@ pub struct Period {
 /// A recorded check-in.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Checkin {
-    /// Who checked in (a person, or an agent with the human it works for).
+    /// Who checked in (a person, or an agent with the owner it works for).
     pub author: Author,
     /// When.
     pub at: Timestamp,
@@ -86,10 +86,10 @@ pub struct LogError {
     pub message: String,
 }
 
-/// The activity log: periods by human and start, and check-ins in time order.
+/// The activity log: periods by owner and start, and check-ins in time order.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ActivityLog {
-    /// Periods, one per human and start.
+    /// Periods, one per owner and start.
     pub periods: BTreeMap<(String, Timestamp), Period>,
     /// Check-ins, oldest first.
     pub checkins: Vec<Checkin>,
@@ -167,7 +167,7 @@ impl ActivityLog {
 
     /// Put a period, merged with any version already held.
     fn put(&mut self, p: Period) {
-        let key = (p.human.clone(), p.start);
+        let key = (p.owner.clone(), p.start);
         let kept = match self.periods.remove(&key) {
             Some(old) => later_version(old, p),
             None => p,
@@ -177,7 +177,7 @@ impl ActivityLog {
 
     /// Replace a period outright (the tool's own change to it).
     pub fn replace(&mut self, p: Period) {
-        self.periods.insert((p.human.clone(), p.start), p);
+        self.periods.insert((p.owner.clone(), p.start), p);
     }
 
     /// The log as written: periods by start, then check-ins, each line one JSON object.
@@ -212,7 +212,7 @@ mod tests {
 
     fn open(start: &str, renewed: &str) -> Entry {
         Entry::Period(Period {
-            human: "nikessel".into(),
+            owner: "nikessel".into(),
             start: t(start),
             state: PeriodState::Open {
                 renewed: t(renewed),
@@ -223,7 +223,7 @@ mod tests {
     #[test]
     fn a_union_merge_of_two_versions_of_a_period_reads_as_one() {
         let ended = Entry::Period(Period {
-            human: "nikessel".into(),
+            owner: "nikessel".into(),
             start: t("2026-11-25T10:00:00Z"),
             state: PeriodState::Ended {
                 at: t("2026-11-25T11:00:00Z"),
@@ -252,5 +252,17 @@ mod tests {
             serde_json::to_string(&open("2026-11-25T10:00:00Z", "2026-11-25T10:00:00Z")).unwrap()
         );
         assert_eq!(ActivityLog::parse(&text).unwrap_err().line, 2);
+    }
+
+    #[test]
+    fn a_period_records_its_owner() {
+        let line =
+            serde_json::to_string(&open("2026-11-25T10:00:00Z", "2026-11-25T10:00:00Z")).unwrap();
+        assert!(
+            line.starts_with(r#"{"period":{"owner":"nikessel","#),
+            "{line}"
+        );
+        let old = line.replace(r#""owner""#, r#""human""#);
+        assert!(ActivityLog::parse(&old).is_err(), "{old}");
     }
 }

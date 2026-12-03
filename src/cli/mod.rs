@@ -38,15 +38,15 @@ pub struct Cli {
     /// Output for people or one JSON object per line.
     #[arg(long, global = true, value_enum, default_value_t = OutputFormat::Human)]
     pub format: OutputFormat,
-    /// The mode of this write: autonomous (no human saw it), delegated (they said "you decide"),
+    /// The mode of this write: autonomous (no owner saw it), delegated (they said "you decide"),
     /// facts_only, options:agent_first:picked|own, options:owner_first:kept|switched,
     /// recommend:agent_first:took|other|own, recommend:owner_first:kept|took|other, each but
     /// autonomous with +discussed where they asked for more or argued first; or unknown:WHY.
     #[arg(long, global = true, value_name = "MODE", value_parser = crate::model::history::new_mode)]
     pub mode: Option<Mode>,
-    /// The human an agent acts for (needed when SPOTTOR_AGENT is set).
+    /// The owner an agent acts for (needed when SPOTTOR_AGENT is set).
     #[arg(long = "for", global = true, value_name = "NAME")]
-    pub for_human: Option<String>,
+    pub for_owner: Option<String>,
     /// The person writing, instead of git's user.name.
     #[arg(long, global = true, value_name = "NAME")]
     pub author: Option<String>,

@@ -319,10 +319,10 @@ pub struct DecisionArgs {
     /// The question it answers.
     #[arg(long, value_name = "ID")]
     pub answers: Option<QuestionId>,
-    /// The human the agent decided for.
+    /// The owner the agent decided for.
     #[arg(long, value_name = "NAME", requires_all = ["on_behalf_grade", "on_behalf_why"])]
     pub on_behalf_of: Option<String>,
-    /// How sure the agent is the human would have chosen this: `GRADE@DATE` (with no point,
+    /// How sure the agent is the owner would have chosen this: `GRADE@DATE` (with no point,
     /// the configuration's for the confidence).
     #[arg(long, value_name = "GRADE", requires = "on_behalf_of")]
     pub on_behalf_grade: Option<GradeText>,
@@ -696,7 +696,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     ));
                 }
             };
-            // A choice an agent took for a human, handed over (`delegated`) or let by the setup
+            // A choice an agent took for an owner, handed over (`delegated`) or let by the setup
             // (`autonomous`), is listed by `stats on-behalf`, so it says whom it was for, how sure
             // the agent is, and why.
             let mode = writer.mode.clone().unwrap_or(Mode::Autonomous);

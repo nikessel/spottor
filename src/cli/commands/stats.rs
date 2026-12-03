@@ -1,5 +1,5 @@
-//! `stats on-behalf|active`: the decisions an agent took for a human (least sure first), and the
-//! active time of each human.
+//! `stats on-behalf|active`: the decisions an agent took for an owner (least sure first), and the
+//! active time of each owner.
 
 use serde::Serialize;
 
@@ -13,9 +13,9 @@ use crate::store::load::{Outcome, load};
 /// Which report.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
 pub enum Report {
-    /// The decisions an agent took for a human, least sure first.
+    /// The decisions an agent took for an owner, least sure first.
     OnBehalf,
-    /// The active time of each human, from the activity log.
+    /// The active time of each owner, from the activity log.
     Active,
 }
 
@@ -74,17 +74,17 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
                 }
             }
             if !json {
-                println!("{} decision(s) taken for a human", rows.len());
+                println!("{} decision(s) taken for the owner", rows.len());
             }
         }
         Report::Active => {
             let log = activity::readable(&spec.activity)?;
             let time = activity::active_time(log, settings.timeout, activity::now()?);
-            for (human, d) in &time {
+            for (owner, d) in &time {
                 if json {
-                    json_line(&serde_json::json!({"human": human, "seconds": d.as_secs()}))?;
+                    json_line(&serde_json::json!({"owner": owner, "seconds": d.as_secs()}))?;
                 } else {
-                    println!("{human} active {}", hours_minutes(*d));
+                    println!("{owner} active {}", hours_minutes(*d));
                 }
             }
             if !json && time.is_empty() {

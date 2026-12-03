@@ -157,7 +157,7 @@ codes! {
     QuoteNotFound = ("M018", "quote-not-found", Deny, Free, [Model]);
     /// An item last written above the ceiling in force now (a ceiling lowered later), not reviewed since.
     AboveCeiling = ("A001", "above-ceiling", Warn, Free, [Auto]);
-    /// Two periods of one human in the activity log overlap.
+    /// Two periods of one owner in the activity log overlap.
     OverlappingPeriods = ("A002", "overlapping-periods", Warn, Free, [Auto]);
     /// The `[activity]` configuration does not read.
     ActivityConfig = ("A003", "activity-config", Deny, Free, [Auto]);

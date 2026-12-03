@@ -18,8 +18,8 @@ decisions they carry out. A decision may answer a question.
   that was weighed. When the options answer only part of the question, or need more than five,
   the decision asks two questions: split it.
 - Cite the assumptions and reports it rests on; when they change, the decision comes back.
-- When the agent decides for a human, record `on_behalf`: whom for, a grade of how sure the agent
-  is that the human would have chosen the same, and one sentence on why.
+- When the agent decides for the owner, record `on_behalf`: whom for, a grade of how sure the agent
+  is that the owner would have chosen the same, and one sentence on why.
 - Set lock-in honestly, by the kind of release that can undo the choice: `patch` (its users see no
   difference), `minor` (undone by adding, with the old way kept and deprecated), `major` (users'
   files, scripts or tools must change, with a migration) or `never`. The rating does not change

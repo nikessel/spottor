@@ -1,4 +1,4 @@
-//! The review of contexts: when a human last saw an item, whether an agent changed it alone since,
+//! The review of contexts: when an owner last saw an item, whether an agent changed it alone since,
 //! and when its context is due for another look.
 
 use jiff::civil::Date;
@@ -10,25 +10,25 @@ use crate::model::kinds::Core;
 use crate::model::{ItemRef, Spec};
 use crate::store::layout;
 
-/// When a human last saw an item, from what is recorded.
+/// When the owner last saw an item, from what is recorded.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Seen {
     /// The date of the latest write by a person, write by an agent at a rung below `autonomous`,
-    /// or review entry by a person; `None` when no human has seen it.
+    /// or review entry by a person; `None` when the owner has not seen it.
     pub last: Option<Date>,
     /// Whether an agent changed what the item says at `autonomous` after that.
     pub changed_since: bool,
 }
 
-/// Whether a write shows that a human took part in it.
-fn with_human(w: &WriteRecord) -> bool {
+/// Whether a write shows that the owner took part in it.
+fn with_owner(w: &WriteRecord) -> bool {
     match &w.author {
         Author::Person { .. } => true,
         Author::Agent { .. } => w.mode.rung().is_some_and(|r| r < Rung::Autonomous),
     }
 }
 
-/// When a human last saw an item, and whether an agent changed it alone since.
+/// When the owner last saw an item, and whether an agent changed it alone since.
 pub fn seen(core: &Core) -> Seen {
     let reviews: Vec<Date> = core.context.reviews.iter().map(|r| r.date).collect();
     let mut last: Option<Date> = reviews.iter().max().copied();
@@ -36,7 +36,7 @@ pub fn seen(core: &Core) -> Seen {
     for (i, w) in core.writes.iter().enumerate() {
         // The write that recorded a person's review shows it, at whatever mode the agent wrote.
         let review = w.act == WriteAct::Reviewed && reviews.contains(&w.date);
-        if with_human(w) || review {
+        if with_owner(w) || review {
             last = last.max(Some(w.date));
             at = Some(i);
         }
@@ -49,7 +49,7 @@ pub fn seen(core: &Core) -> Seen {
     };
     let after = at.map_or(0, |i| i + 1);
     let changed_since = core.writes[after..].iter().any(|w| {
-        matches!(w.act, WriteAct::Created | WriteAct::Amended) && !with_human(w) && w.date >= date
+        matches!(w.act, WriteAct::Created | WriteAct::Amended) && !with_owner(w) && w.date >= date
     });
     Seen {
         last,

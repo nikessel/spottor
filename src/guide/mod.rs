@@ -17,7 +17,7 @@ use crate::store::{Config, ConfigError};
 /// A guide `spottor guide` prints.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, clap::ValueEnum)]
 pub enum Topic {
-    /// How an agent and a human work with spottor: the method guide.
+    /// How an agent and its owner work with spottor: the method guide.
     Method,
     /// A need.
     Need,
@@ -94,14 +94,14 @@ pub const RULES_HEADING: &str = "Rules for writing one";
 /// The line of the method guide that the way to disagree replaces.
 const DISAGREE_MARK: &str = "<!-- the way to disagree -->";
 
-/// How the agent tells the human that something is wrong: `[guide] disagree`.
+/// How the agent tells the owner that something is wrong: `[guide] disagree`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Disagree {
     /// The agent says what is wrong and why.
     #[default]
     Direct,
-    /// The agent says that something is wrong, gives the facts, and lets the human find it.
+    /// The agent says that something is wrong, gives the facts, and lets the owner find it.
     Guided,
 }
 

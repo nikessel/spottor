@@ -14,7 +14,7 @@ question and options of a decision or a question with `spottor options ID`.
    developer who has not seen this work, or saw it a month ago and no longer remembers it. Tell
    them what they need to judge the item.
 2. **Always write in full.** Every item gets its whole context, whoever took part in it. A
-   decision taken with the human is explained as fully as one taken without, so that months later
+   decision taken with the owner is explained as fully as one taken without, so that months later
    a reader can see why it was decided and, if it was wrong, how it went wrong. How much an item
    needs is your judgment: a small item may stop after its summary.
 3. **Write in levels of detail.** A context has four levels. Each adds to the one before and reads
@@ -28,7 +28,7 @@ question and options of a decision or a question with `spottor options ID`.
    (`M016 context-length`). A level that needs more is a sign that the item does too much and
    should be split. Code blocks don't count toward it.
 4. **How much is shown depends on the reader, not on how it was written.** The longer since a
-   human last saw an item, the more of its context to show; never counts as the longest time. Show
+   owner last saw an item, the more of its context to show; never counts as the longest time. Show
    `summary` within 7 days, `overview` within 30, `detail` within 90, and everything after that or
    if never. `spottor show ID --level LEVEL` prints the depth you ask for; the views print every
    level.
@@ -39,7 +39,7 @@ question and options of a decision or a question with `spottor options ID`.
    shows. The one exception is a quote: when one sentence of a report is what matters, quote it
    (`--quote ID=TEXT`); `check` makes sure the report still says it (`M018 quote-not-found`).
 6. **For a decision, the context and the options are the blind part.** The levels, the question
-   and the options are shown before the answer while no human has seen the decision, and
+   and the options are shown before the answer while no owner has seen the decision, and
    `spottor show ID --blind` leaves the answer out. They must not reveal or hint at the choice:
    - argue every option at its best, at a similar length, with its real gain and its real cost;
    - no "currently", "today" or "the code does";
@@ -61,7 +61,7 @@ question and options of a decision or a question with `spottor options ID`.
    (`R005 context-due`). Revise it, and remove what no longer applies: git keeps the old text, so
    the context doesn't grow without bound. A context write, or `spottor context ID --reviewed` when
    nothing needed changing, makes it current again.
-9. **Record the reviews a human gives.** When the person you act for gives feedback on an item, in
+9. **Record the reviews the owner gives.** When the person you act for gives feedback on an item, in
    a viewer or in a conversation, record it for them:
    `spottor review ID --outcome agreed|changed --note "what was said"`. If you then change the
    item, the new version is not reviewed until that person agrees to the change; then record that
@@ -74,7 +74,7 @@ question and options of a decision or a question with `spottor options ID`.
     Describe other tools and their documents in your own words; don't copy their text.
 12. **Honest about the record.** Who decided, when, at which mode and how sure the agent was are
     in the writes and `on_behalf`; don't restate them. Say what those fields cannot hold, where it
-    matters: who suggested which option, what a human said. Say what is unverified ("not run",
+    matters: who suggested which option, what the owner said. Say what is unverified ("not run",
     "from memory") rather than implying it was checked.
 
 ## What each level holds, by kind
@@ -86,7 +86,7 @@ judgment, within the maximum per level.
   - `summary`: the question in plain words and why it matters;
   - `overview`: the terms, the problem, and what it touches (needs, findings, other decisions);
   - `detail`: one concrete scenario at least, the hard cases, what comparable tools do, shapes;
-  - `record`: where the question came from (session, batch, finding, draft), and what the human
+  - `record`: where the question came from (session, batch, finding, draft), and what the owner
     said before that bears on it, quoted briefly with where they said it.
 
   Besides the levels, the question, and 2 to 5 options, each with a summary, a gain, a cost and
@@ -96,7 +96,7 @@ judgment, within the maximum per level.
   split it. The choice says why; each rejected option gets a reason of one or two sentences,
   specific to that option.
 - **Question:** like a decision, with no answer yet. The options must be complete enough for the
-  human to pick one.
+  owner to pick one.
 - **Requirement:**
   - `summary`: why this statement;
   - `overview`: what it covers and what it leaves out; how it is checked, only where something

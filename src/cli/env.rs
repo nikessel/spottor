@@ -46,7 +46,7 @@ pub struct Env {
     /// Output format.
     pub format: OutputFormat,
     mode: Option<Mode>,
-    for_human: Option<String>,
+    for_owner: Option<String>,
     author: Option<String>,
 }
 
@@ -70,7 +70,7 @@ impl Env {
             run: if cli.dry_run { Run::DryRun } else { Run::Write },
             format: cli.format,
             mode: cli.mode.clone(),
-            for_human: cli.for_human.clone(),
+            for_owner: cli.for_owner.clone(),
             author: cli.author.clone(),
         })
     }
@@ -164,7 +164,7 @@ impl Env {
         Ok(Config::load(repo, dir)?)
     }
 
-    /// Who writes: an agent from `SPOTTOR_AGENT` (`name/model`) acting `--for` a human, else a
+    /// Who writes: an agent from `SPOTTOR_AGENT` (`name/model`) acting `--for` an owner, else a
     /// person from `--author` or git's `user.name`.
     pub fn writer(&self, repo: &Repo) -> Result<Writer, CliError> {
         let author = match std::env::var("SPOTTOR_AGENT") {
@@ -172,8 +172,10 @@ impl Env {
                 let (name, model) = agent.split_once('/').ok_or_else(|| {
                     CliError::Usage(format!("SPOTTOR_AGENT is `{agent}`; write it as NAME/MODEL, as `claude/claude-opus-5-5`"))
                 })?;
-                let acting_for = self.for_human.clone().ok_or_else(|| {
-                    CliError::Usage("an agent writes for a human: name them with --for NAME".into())
+                let acting_for = self.for_owner.clone().ok_or_else(|| {
+                    CliError::Usage(
+                        "an agent writes for its owner: name them with --for NAME".into(),
+                    )
                 })?;
                 Author::Agent {
                     name: name.to_owned(),
@@ -195,7 +197,7 @@ impl Env {
                         ..
                     })
                 );
-                if self.for_human.is_some() || delegated {
+                if self.for_owner.is_some() || delegated {
                     return Err(CliError::Usage(
                         "--for and the mode delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),
                     ));

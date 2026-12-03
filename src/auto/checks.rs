@@ -151,7 +151,7 @@ fn shown(p: &Period) -> String {
     }
 }
 
-/// The activity log: overlapping periods of one human; a wrong `[activity]` section.
+/// The activity log: overlapping periods of one owner; a wrong `[activity]` section.
 pub fn activity_log(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     let path = ctx.spec_dir.join(ACTIVITY_LOG);
     let settings = match ActivitySection::of(ctx.config) {
@@ -175,7 +175,7 @@ pub fn activity_log(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 Subject::File(path.clone()),
                 format!(
                     "two periods of {} overlap: {} and {}",
-                    a.human,
+                    a.owner,
                     shown(&a),
                     shown(&b)
                 ),

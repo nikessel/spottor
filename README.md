@@ -24,7 +24,7 @@ which git ignores:
 spottor is meant to be run by a coding agent, which writes the spec with you and records, on each
 write, what you saw and how you answered. You are not meant to type its commands yourself: a write
 by hand can leave a wrong record. A decision you made with no `--mode` is recorded as
-`autonomous`, as if the agent had chosen and no human had seen it; a command the agent proposed
+`autonomous`, as if the agent had chosen and no owner had seen it; a command the agent proposed
 and you ran is recorded as yours alone. If you do run it by hand, name the mode of every write with
 `--mode`, as `--mode facts_only` for an idea that was yours alone. `spottor guide` gives the rest,
 in "Who runs spottor".

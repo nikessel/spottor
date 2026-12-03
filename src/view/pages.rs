@@ -182,8 +182,8 @@ impl<'a> Page<'a> {
             ""
         };
         match seen.last {
-            Some(d) => self.line(format!("- **Last seen by a human:** {d}{since}")),
-            None => self.line("- **Last seen by a human:** never"),
+            Some(d) => self.line(format!("- **Last seen by the owner:** {d}{since}")),
+            None => self.line("- **Last seen by the owner:** never"),
         }
         for d in &core.deferrals {
             let d = deferral(self, d);
@@ -517,7 +517,7 @@ fn index(spec: &Spec) -> String {
             (*id).clone(),
         )
     });
-    p.line("### Decisions taken on behalf of a human, least sure first");
+    p.line("### Decisions taken for the owner, least sure first");
     p.blank();
     if behalf.is_empty() {
         p.line("None.");
@@ -982,7 +982,7 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Graph) {
     p.blank();
 }
 
-/// A decision. While no human has seen it, its context, question and options come first and its
+/// A decision. While the owner has not seen it, its context, question and options come first and its
 /// choice, reasons and reviews are folded after them, so a reader weighs the options before the
 /// answer.
 fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
@@ -1002,7 +1002,7 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     p.options(&d.question, &d.options);
     p.blank();
     if unseen {
-        p.line("<details><summary>The choice, which no human has seen yet</summary>");
+        p.line("<details><summary>The choice, which the owner has not seen yet</summary>");
         p.blank();
         p.quote(&d.ruling);
     }

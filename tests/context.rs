@@ -1,4 +1,4 @@
-//! Context end to end: writing it and the options, recording a person's review, when a human last
+//! Context end to end: writing it and the options, recording a person's review, when the owner last
 //! saw an item, and how `show` and the views print it.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
 
@@ -406,7 +406,7 @@ fn an_agent_records_a_review_only_for_the_person_it_acts_for() {
 }
 
 #[test]
-fn show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since() {
+fn show_says_when_the_owner_last_saw_an_item_and_whether_an_agent_changed_it_since() {
     let d = tempfile::tempdir().unwrap();
     let dir = d.path();
     spec_in(dir);
@@ -436,7 +436,7 @@ fn show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since
     assert_eq!(seen(dir), (Value::from(DAY1), Value::from(true)));
     let out = ok(dir, Who::Person, DAY2, &["show", "CORE-R001"]);
     assert!(
-        out.contains("last seen by a human 2026-11-25; an agent changed it alone since"),
+        out.contains("last seen by the owner 2026-11-25; an agent changed it alone since"),
         "{out}"
     );
     // The person agrees to the change.
@@ -450,7 +450,7 @@ fn show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since
     ok(dir, Who::Person, DAY3, &["render"]);
     let view = read(dir, "spec/views/areas/CORE.md");
     assert!(
-        view.contains("- **Last seen by a human:** 2026-11-27\n"),
+        view.contains("- **Last seen by the owner:** 2026-11-27\n"),
         "{view}"
     );
 }
@@ -480,10 +480,13 @@ fn an_item_only_an_agent_wrote_alone_was_never_seen() {
     let id = format!("GROUP-{:03}", 2);
     assert_eq!(shown(dir, &id, &[])["last_seen"], Value::Null);
     let out = ok(dir, Who::Person, DAY2, &["show", &id]);
-    assert!(out.contains("never seen by a human"), "{out}");
+    assert!(out.contains("never seen by the owner"), "{out}");
     ok(dir, Who::Person, DAY2, &["render"]);
     let view = read(dir, "spec/views/needs.md");
-    assert!(view.contains("- **Last seen by a human:** never"), "{view}");
+    assert!(
+        view.contains("- **Last seen by the owner:** never"),
+        "{view}"
+    );
 }
 
 /// Set the setup's entry for writes of context.
@@ -563,7 +566,7 @@ fn at(hay: &str, needle: &str) -> usize {
 }
 
 #[test]
-fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
+fn a_decision_the_owner_has_not_seen_shows_its_answer_after_its_options() {
     let d = tempfile::tempdir().unwrap();
     let dir = d.path();
     spec_in(dir);
@@ -610,7 +613,7 @@ fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
     let e = &view[at(&view, "CORE-D002 E")..];
     let fold = at(
         e,
-        "<details><summary>The choice, which no human has seen yet</summary>",
+        "<details><summary>The choice, which the owner has not seen yet</summary>",
     );
     assert!(at(e, "**Question.**") < fold, "{e}");
     assert!(at(e, "**Option** `toml`") < fold, "{e}");

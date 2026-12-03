@@ -45,7 +45,7 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 - Argue every option of a decision or a question at its best, at a similar length, each with its
   real gain and its real cost, and a shape where it changes data, a file, a command or code.
-- The question and the options are shown before the answer while no human has seen a decision:
+- The question and the options are shown before the answer while no owner has seen a decision:
   they must not reveal or hint at the choice. Why an option was chosen or rejected goes in
   `because`, specific to that option; who decided and when are in the writes, not in `because`.
 - Every option that was weighed is an option, so the options are the record of what was weighed.
@@ -122,12 +122,12 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## active
 
-- Turn activity on when a human starts working with the agent and off when they stop, so the time
+- Turn activity on when the owner starts working with the agent and off when they stop, so the time
   spent at each mode can be counted.
 
 ## checkin
 
-- Record a check-in after the human has gone over what was built and why, not before.
+- Record a check-in after the owner has gone over what was built and why, not before.
 
 ## anchor
 

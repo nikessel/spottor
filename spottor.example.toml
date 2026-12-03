@@ -106,7 +106,7 @@ rs = { builtin = "rust" }
 [activity]
 # An open period ends this long after the last toggle on: Nm, Nh or "off".
 timeout = "30m"
-# A write at a mode other than autonomous while no human is active: "off", "warn" or "refuse".
+# A write at a mode other than autonomous while no owner is active: "off", "warn" or "refuse".
 enforce = "off"
 # A write to a spec other than the current one: "switch" or "refuse".
 other_spec = "switch"
@@ -133,7 +133,7 @@ very_high = "52w"
 
 [guide]
 # How the agent says that something is wrong: "direct" (what and why) or "guided" (that something
-# is, with the facts, for the human to find).
+# is, with the facts, for the owner to find).
 disagree = "direct"
 
 [context]

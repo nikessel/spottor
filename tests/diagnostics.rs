@@ -149,7 +149,7 @@ fn deprecate(lab: &mut Lab, replacement: &str) {
 
 fn period(start: &str, end: &str) -> Period {
     Period {
-        human: "tester".into(),
+        owner: "tester".into(),
         start: start.parse::<Timestamp>().unwrap(),
         state: PeriodState::Ended {
             at: end.parse::<Timestamp>().unwrap(),

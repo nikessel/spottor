@@ -16,11 +16,11 @@ use spottor::auto::stats::on_behalf;
 use spottor::diag::{Code, Diagnostic, Registry};
 use spottor::model::activity::{ActivityLog, EndCause, Period, PeriodState};
 use spottor::model::grade::Grade;
+use spottor::model::history::WorkMode;
 use spottor::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
 use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
 use spottor::model::link::ParentId;
-use spottor::model::history::WorkMode;
 use spottor::model::setup::Layer;
 use spottor::model::{ItemKind, Spec};
 use spottor::store::Config;
@@ -327,7 +327,7 @@ fn on_behalf_of(grade: &str) -> Option<OnBehalf> {
 }
 
 #[test]
-fn decisions_taken_for_a_human_are_listed_least_sure_first() {
+fn decisions_taken_for_the_owner_are_listed_least_sure_first() {
     let mut f = fixture();
     f.decision("CORE", 2);
     f.decision("CORE", 3);
@@ -336,7 +336,7 @@ fn decisions_taken_for_a_human_are_listed_least_sure_first() {
     f.spec.decisions.get_mut(&d(1)).unwrap().on_behalf = on_behalf_of("high/likely@2027-01-25");
     f.spec.decisions.get_mut(&d(2)).unwrap().on_behalf = on_behalf_of("low@2027-01-25");
     f.spec.decisions.get_mut(&d(3)).unwrap().on_behalf = on_behalf_of("high@2027-01-25");
-    // CORE-D004 was the human's own.
+    // CORE-D004 was the owner's own.
     let rows = on_behalf(&f.spec);
     let ids: Vec<String> = rows.iter().map(|r| r.id.to_string()).collect();
     assert_eq!(ids, ["CORE-D002", "CORE-D003", "CORE-D001"]);
@@ -426,7 +426,7 @@ fn code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement() {
 
 fn period(start: &str, state: PeriodState) -> Period {
     Period {
-        human: "nikessel".into(),
+        owner: "nikessel".into(),
         start: t(start),
         state,
     }
@@ -473,7 +473,7 @@ fn a_period_past_the_timeout_ends_as_timed_out() {
 }
 
 #[test]
-fn active_time_is_totalled_per_human() {
+fn active_time_is_totalled_per_owner() {
     let mut log = ActivityLog::default();
     log.replace(period(
         "2026-11-25T10:00:00Z",
@@ -487,7 +487,7 @@ fn active_time_is_totalled_per_human() {
         },
     ));
     log.replace(Period {
-        human: "other".into(),
+        owner: "other".into(),
         start: t("2026-11-25T10:00:00Z"),
         state: ended("2026-11-25T10:05:00Z"),
     });
@@ -497,7 +497,7 @@ fn active_time_is_totalled_per_human() {
 }
 
 #[test]
-fn overlapping_periods_of_one_human_are_reported() {
+fn overlapping_periods_of_one_owner_are_reported() {
     let f = fixture();
     f.save();
     let mut log = ActivityLog::default();
@@ -510,14 +510,14 @@ fn overlapping_periods_of_one_human_are_reported() {
         ended("2026-11-25T11:30:00Z"),
     ));
     log.replace(Period {
-        human: "other".into(),
+        owner: "other".into(),
         start: t("2026-11-25T10:30:00Z"),
         state: ended("2026-11-25T10:40:00Z"),
     });
     f.write_raw("activity.log", &log.render().unwrap());
     assert!(
         !codes(&f.check()).contains(&Code::OverlappingPeriods),
-        "back to back, and another human's, do not overlap"
+        "back to back, and another owner's, do not overlap"
     );
     log.replace(period(
         "2026-11-25T10:50:00Z",

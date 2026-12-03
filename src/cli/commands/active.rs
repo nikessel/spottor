@@ -1,4 +1,4 @@
-//! `active on|off|status`: the human toggles whether they are active; each period is logged.
+//! `active on|off|status`: the owner toggles whether they are active; each period is logged.
 
 use std::path::Path;
 
@@ -8,7 +8,7 @@ use super::super::env::Run;
 use super::super::{CliError, Env};
 use crate::auto::activity::{self, On};
 use crate::auto::config::ActivitySection;
-use crate::auto::{AutoError, activity::human_of};
+use crate::auto::{AutoError, activity::owner_of};
 use crate::model::activity::{ACTIVITY_LOG, ActivityLog, PeriodState};
 use crate::model::history::Author;
 use crate::store::{LockGuard, Repo};
@@ -78,8 +78,8 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
         return status(&repo, &dir, &settings, now);
     }
     let author = env.writer(&repo)?.author;
-    let human = match &author {
-        Author::Person { .. } => human_of(&author).to_owned(),
+    let owner = match &author {
+        Author::Person { .. } => owner_of(&author).to_owned(),
         Author::Agent { .. } => return Err(AutoError::AgentToggle.into()),
     };
     let _lock = match env.run {
@@ -90,7 +90,7 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
         && env.run == Run::Write
         && let Some(old) = activity::other_than_current(&repo, &dir)?
     {
-        activity::switch_to(&repo, &dir, &human, settings.timeout, now)?;
+        activity::switch_to(&repo, &dir, &owner, settings.timeout, now)?;
         println!(
             "the current spec is now {} (it was {})",
             repo.relative(&dir).display(),
@@ -101,21 +101,21 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
     let mut log = before.clone();
     match args.toggle {
         Toggle::On => {
-            let what = activity::toggle_on(&mut log, &human, settings.timeout, now);
+            let what = activity::toggle_on(&mut log, &owner, settings.timeout, now);
             save(env, &repo, &dir, &before, &log)?;
             if env.run == Run::Write {
                 activity::set_current_spec(&repo, &dir)?;
                 match what {
-                    On::Started => println!("{human} is active from {now}"),
-                    On::Renewed => println!("{human} is still active; the timeout runs from {now}"),
+                    On::Started => println!("{owner} is active from {now}"),
+                    On::Renewed => println!("{owner} is still active; the timeout runs from {now}"),
                 }
             }
         }
         Toggle::Off => {
-            let ended = activity::toggle_off(&mut log, &human, settings.timeout, now)?;
+            let ended = activity::toggle_off(&mut log, &owner, settings.timeout, now)?;
             save(env, &repo, &dir, &before, &log)?;
             if env.run == Run::Write {
-                println!("{human} was active from {} to {now}", ended.start);
+                println!("{owner} was active from {} to {now}", ended.start);
             }
         }
         Toggle::Status => {}
@@ -140,12 +140,12 @@ fn status(
             any = true;
             println!(
                 "{} is active since {} (last toggled on {renewed}; timeout {})",
-                p.human, p.start, settings.timeout
+                p.owner, p.start, settings.timeout
             );
         }
     }
     if !any {
-        println!("no human is active");
+        println!("no owner is active");
     }
     Ok(0)
 }
