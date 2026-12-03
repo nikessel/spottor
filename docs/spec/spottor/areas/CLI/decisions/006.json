@@ -175,7 +175,7 @@
     "fixed": "One level is unable to fit every project.",
     "lists": "A table with one key per code holds the same in a form Cargo users know, with no rule for a code in two lists."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

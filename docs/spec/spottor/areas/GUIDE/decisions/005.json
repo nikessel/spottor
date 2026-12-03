@@ -125,7 +125,7 @@
   "rejected": {
     "setting": "No one number fits a person on each day."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

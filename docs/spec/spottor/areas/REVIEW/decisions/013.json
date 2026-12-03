@@ -191,7 +191,7 @@
     "author-only": "A grade with no point never comes back, and nothing deferred may be forgotten.",
     "fixed": "A sure report and a guess would then come back at the same time."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

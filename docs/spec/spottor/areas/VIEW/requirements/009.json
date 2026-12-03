@@ -267,7 +267,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {

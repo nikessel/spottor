@@ -129,7 +129,7 @@
   "rejected": {
     "trusted": "A check of a repository from someone else would run its code unasked."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

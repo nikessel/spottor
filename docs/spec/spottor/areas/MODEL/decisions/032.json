@@ -40,7 +40,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -52,7 +52,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -95,7 +95,7 @@
   "rejected": {
     "need-grade": "It holds one grade where each group needs its own."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

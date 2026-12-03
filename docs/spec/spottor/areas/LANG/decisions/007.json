@@ -173,7 +173,7 @@
   "rejected": {
     "loose": "Long statements in the old spec held two claims."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -181,7 +181,7 @@
     "keep": "A need would still read as a requirement, so the line between why and how would rest on the reader.",
     "story": "It is about a third longer, so the limit of words binds sooner, and what a user wants is harder to test."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

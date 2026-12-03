@@ -113,7 +113,7 @@
   "rejected": {
     "memory": "Another agent, or the same one set up again, would lack the rules, so two of them on one spec would act in two ways."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

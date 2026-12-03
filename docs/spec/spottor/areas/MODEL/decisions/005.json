@@ -32,7 +32,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -42,7 +42,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -134,7 +134,7 @@
     "fixed": "An uncommon cause is then forced into a wrong one. The agent put this option first.",
     "free-text": "Free text cannot be counted, and the counts show whether parts the agent wrote needed more changes later."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

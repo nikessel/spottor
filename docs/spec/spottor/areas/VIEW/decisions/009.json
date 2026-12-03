@@ -93,7 +93,7 @@
     "build-dir": "The place of the views would differ from one project to the next.",
     "committed": "It keeps generated files in git, which nikessel ruled out."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "git": "339d6d987d32",

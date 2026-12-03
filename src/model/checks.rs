@@ -17,8 +17,8 @@ pub fn register(r: &mut Registry) {
     r.register("citations-across-areas", citations_across_areas);
     r.register("needs-serve-groups", needs_serve_groups);
     r.register(
-        "one-way-requirements-rest-on-decisions",
-        one_way_rest_on_decisions,
+        "never-requirements-rest-on-decisions",
+        never_rest_on_decisions,
     );
     r.register("non-goals-name-guards", non_goals_name_guards);
     r.register("answers-held-on-both-sides", answers_held_on_both_sides);
@@ -189,11 +189,11 @@ fn needs_serve_groups(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         .collect()
 }
 
-/// A one-way requirement rests on at least one accepted decision.
-fn one_way_rest_on_decisions(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
+/// A requirement no release can undo rests on at least one accepted decision.
+fn never_rest_on_decisions(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     spec.requirements
         .iter()
-        .filter(|(_, r)| r.lock_in == LockIn::OneWay && !r.core.status.is_retired())
+        .filter(|(_, r)| r.lock_in == LockIn::Never && !r.core.status.is_retired())
         .filter(|(_, r)| {
             !r.cites
                 .decisions
@@ -202,9 +202,9 @@ fn one_way_rest_on_decisions(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         })
         .map(|(id, _)| {
             let item = ItemId::Requirement(id.clone());
-            Diagnostic::new(Code::OneWayWithoutDecision, Subject::Item(item.clone()), format!("{item} is one-way but cites no accepted decision"))
+            Diagnostic::new(Code::NeverWithoutDecision, Subject::Item(item.clone()), format!("{item} is rated never, since no release can undo it, but cites no accepted decision"))
                 .at(at(ctx, &item))
-                .help("cite the accepted decision that chose this; a one-way choice is decided before it is required")
+                .help("cite the accepted decision that chose this; a choice no release can undo is decided before it is required")
         })
         .collect()
 }

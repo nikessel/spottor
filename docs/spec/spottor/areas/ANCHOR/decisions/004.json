@@ -162,7 +162,7 @@
   "rejected": {
     "line": "A change to the section would then not drift."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -179,7 +179,7 @@
     "per-area": "It asks the most of an author, and a part that several areas name would be declared in each.",
     "product": "It allows less than the answer of session 1, which lets a requirement name a system as its subject."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-002": {

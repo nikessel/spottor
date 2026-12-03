@@ -100,7 +100,7 @@ fn spec_in(dir: &Path) {
             "spec",
             "--title",
             "Demo",
-            "--default-mode",
+            "--work",
             "autonomous",
             "--ceiling",
             "autonomous",
@@ -176,7 +176,7 @@ fn spec_in(dir: &Path) {
             "--options-file",
             "options.toml",
             "--lock-in",
-            "costly",
+            "major",
         ],
     );
     let need = format!("NEED-{:03}", 1);
@@ -200,7 +200,7 @@ fn spec_in(dir: &Path) {
             "--risk",
             "low",
             "--lock-in",
-            "cheap",
+            "patch",
             "--enforcer",
             "test:A type cannot see a file.",
             "--cites",
@@ -495,13 +495,12 @@ fn context_setup(dir: &Path, entry: Value) {
 }
 
 #[test]
-fn a_write_of_context_takes_its_mode_from_the_setup_entry_for_context() {
+fn a_write_of_context_is_held_to_the_entry_for_context_alone() {
     let d = tempfile::tempdir().unwrap();
     let dir = d.path();
     spec_in(dir);
-    // Every default is autonomous (AUTO-D023), so what the entry for context decides shows under a
-    // lower ceiling of the kind: a write naming no mode gets the default of context and its
-    // ceiling, not the kind's.
+    // Under a lower ceiling of the spec, a write of context naming no mode records autonomous: the
+    // entry for context sets none, so its ceiling is autonomous.
     let path = dir.join("spec/spec.json");
     let mut spec: Value = serde_json::from_str(&read(dir, "spec/spec.json")).unwrap();
     spec["autonomy"]["ceiling"] = "recommend".into();
@@ -510,12 +509,7 @@ fn a_write_of_context_takes_its_mode_from_the_setup_entry_for_context() {
     let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
     let last = writes.as_array().unwrap().last().unwrap().clone();
     assert_eq!(last["mode"], "autonomous");
-    context_setup(dir, serde_json::json!({"default": "autonomous"}));
-    levels(dir, Who::Agent, DAY3, "CORE-R001");
-    let writes = shown(dir, "CORE-R001", &[])["writes"].clone();
-    let last = writes.as_array().unwrap().last().unwrap().clone();
-    assert_eq!(last["mode"], "autonomous");
-    assert_eq!(last["date"], DAY3);
+    assert_eq!(last["date"], DAY2);
 }
 
 #[test]
@@ -600,7 +594,7 @@ fn a_decision_no_human_saw_shows_its_answer_after_its_options() {
             "--options-file",
             "options.toml",
             "--lock-in",
-            "costly",
+            "major",
             "--mode",
             "autonomous",
             "--on-behalf-of",

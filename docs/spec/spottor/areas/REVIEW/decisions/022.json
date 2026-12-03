@@ -171,7 +171,7 @@
     "age": "It brings back contexts that still hold, and misses a change made the day after.",
     "guide": "Nothing finds a context that was missed."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "anchor": "b7ac93b5cfea",

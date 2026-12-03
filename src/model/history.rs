@@ -12,8 +12,8 @@ use serde::{Deserialize, Serialize};
 pub enum Order {
     /// The agent puts its view first.
     AgentFirst,
-    /// The human puts theirs first.
-    HumanFirst,
+    /// The owner puts theirs first.
+    OwnerFirst,
 }
 
 /// The rungs of the autonomy ladder, lowest first. A ceiling is a rung.
@@ -57,10 +57,12 @@ impl FromStr for Rung {
     }
 }
 
-/// The old ladder of modes, from before a mode recorded its outcome: a rung, with its order where it
-/// has one. Only old records hold it, as `before:OLD`.
+/// A way of working: a rung, with its order where it has one. A setup names it as the working mode,
+/// and old records, from before a mode recorded its outcome, hold it as `before:OLD`. Ordered from
+/// the strictest: `facts_only` < `options:owner_first` < `options:agent_first` <
+/// `recommend:owner_first` < `recommend:agent_first` < `autonomous`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Ladder {
+pub enum WorkMode {
     /// Facts only.
     FactsOnly,
     /// Options, in an order.
@@ -71,26 +73,91 @@ pub enum Ladder {
     Autonomous,
 }
 
-impl Ladder {
+impl WorkMode {
     /// The rung.
     pub fn rung(self) -> Rung {
         match self {
-            Ladder::FactsOnly => Rung::FactsOnly,
-            Ladder::Options(_) => Rung::Options,
-            Ladder::Recommend(_) => Rung::Recommend,
-            Ladder::Autonomous => Rung::Autonomous,
+            WorkMode::FactsOnly => Rung::FactsOnly,
+            WorkMode::Options(_) => Rung::Options,
+            WorkMode::Recommend(_) => Rung::Recommend,
+            WorkMode::Autonomous => Rung::Autonomous,
+        }
+    }
+
+    /// Its place from the strictest: by rung, and within a rung the owner first.
+    fn rank(self) -> (Rung, u8) {
+        let order = |o| match o {
+            Order::OwnerFirst => 0,
+            Order::AgentFirst => 1,
+        };
+        match self {
+            WorkMode::Options(o) | WorkMode::Recommend(o) => (self.rung(), order(o)),
+            _ => (self.rung(), 0),
         }
     }
 }
 
-impl fmt::Display for Ladder {
+impl PartialOrd for WorkMode {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for WorkMode {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.rank().cmp(&other.rank())
+    }
+}
+
+impl fmt::Display for WorkMode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Ladder::FactsOnly => f.write_str("facts_only"),
-            Ladder::Options(o) => write!(f, "options:{}", o.as_str()),
-            Ladder::Recommend(o) => write!(f, "recommend:{}", o.as_str()),
-            Ladder::Autonomous => f.write_str("autonomous"),
+            WorkMode::FactsOnly => f.write_str("facts_only"),
+            WorkMode::Options(o) => write!(f, "options:{}", o.as_str()),
+            WorkMode::Recommend(o) => write!(f, "recommend:{}", o.as_str()),
+            WorkMode::Autonomous => f.write_str("autonomous"),
         }
+    }
+}
+
+/// Why a text is not a working mode.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "`{0}` is not a working mode: facts_only, options:owner_first, options:agent_first, \
+     recommend:owner_first, recommend:agent_first or autonomous"
+)]
+pub struct WorkModeError(String);
+
+impl FromStr for WorkMode {
+    type Err = WorkModeError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        let order = |o| match o {
+            "agent_first" => Some(Order::AgentFirst),
+            "owner_first" => Some(Order::OwnerFirst),
+            _ => None,
+        };
+        match s.split_once(':') {
+            None if s == "facts_only" => Some(WorkMode::FactsOnly),
+            None if s == "autonomous" => Some(WorkMode::Autonomous),
+            Some(("options", o)) => order(o).map(WorkMode::Options),
+            Some(("recommend", o)) => order(o).map(WorkMode::Recommend),
+            _ => None,
+        }
+        .ok_or_else(|| WorkModeError(s.to_owned()))
+    }
+}
+
+impl Serialize for WorkMode {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.collect_str(self)
+    }
+}
+
+impl<'de> Deserialize<'de> for WorkMode {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        String::deserialize(d)?
+            .parse()
+            .map_err(serde::de::Error::custom)
     }
 }
 
@@ -99,7 +166,7 @@ impl Order {
     pub fn as_str(self) -> &'static str {
         match self {
             Order::AgentFirst => "agent_first",
-            Order::HumanFirst => "human_first",
+            Order::OwnerFirst => "owner_first",
         }
     }
 }
@@ -185,11 +252,11 @@ pub enum Answer {
     /// They saw options with no pick, then answered.
     OptionsAgentFirst(OptionsFirst),
     /// They answered, then saw options.
-    OptionsHumanFirst(OptionsAfter),
+    OptionsOwnerFirst(OptionsAfter),
     /// They saw the agent's pick, then answered.
     RecommendAgentFirst(PickFirst),
     /// They answered, then saw the agent's pick.
-    RecommendHumanFirst(PickAfter),
+    RecommendOwnerFirst(PickAfter),
 }
 
 impl Answer {
@@ -198,8 +265,8 @@ impl Answer {
         match self {
             Answer::Delegated => Rung::Autonomous,
             Answer::FactsOnly => Rung::FactsOnly,
-            Answer::OptionsAgentFirst(_) | Answer::OptionsHumanFirst(_) => Rung::Options,
-            Answer::RecommendAgentFirst(_) | Answer::RecommendHumanFirst(_) => Rung::Recommend,
+            Answer::OptionsAgentFirst(_) | Answer::OptionsOwnerFirst(_) => Rung::Options,
+            Answer::RecommendAgentFirst(_) | Answer::RecommendOwnerFirst(_) => Rung::Recommend,
         }
     }
 
@@ -214,7 +281,7 @@ impl Answer {
         out.extend(
             OptionsAfter::ALL
                 .iter()
-                .map(|&o| Answer::OptionsHumanFirst(o)),
+                .map(|&o| Answer::OptionsOwnerFirst(o)),
         );
         out.extend(
             PickFirst::ALL
@@ -224,7 +291,7 @@ impl Answer {
         out.extend(
             PickAfter::ALL
                 .iter()
-                .map(|&o| Answer::RecommendHumanFirst(o)),
+                .map(|&o| Answer::RecommendOwnerFirst(o)),
         );
         out
     }
@@ -234,9 +301,9 @@ impl Answer {
             ["delegated"] => Answer::Delegated,
             ["facts_only"] => Answer::FactsOnly,
             ["options", "agent_first", o] => Answer::OptionsAgentFirst(OptionsFirst::parse(o)?),
-            ["options", "human_first", o] => Answer::OptionsHumanFirst(OptionsAfter::parse(o)?),
+            ["options", "owner_first", o] => Answer::OptionsOwnerFirst(OptionsAfter::parse(o)?),
             ["recommend", "agent_first", o] => Answer::RecommendAgentFirst(PickFirst::parse(o)?),
-            ["recommend", "human_first", o] => Answer::RecommendHumanFirst(PickAfter::parse(o)?),
+            ["recommend", "owner_first", o] => Answer::RecommendOwnerFirst(PickAfter::parse(o)?),
             _ => return None,
         })
     }
@@ -248,9 +315,9 @@ impl fmt::Display for Answer {
             Answer::Delegated => f.write_str("delegated"),
             Answer::FactsOnly => f.write_str("facts_only"),
             Answer::OptionsAgentFirst(o) => write!(f, "options:agent_first:{}", o.as_str()),
-            Answer::OptionsHumanFirst(o) => write!(f, "options:human_first:{}", o.as_str()),
+            Answer::OptionsOwnerFirst(o) => write!(f, "options:owner_first:{}", o.as_str()),
             Answer::RecommendAgentFirst(o) => write!(f, "recommend:agent_first:{}", o.as_str()),
-            Answer::RecommendHumanFirst(o) => write!(f, "recommend:human_first:{}", o.as_str()),
+            Answer::RecommendOwnerFirst(o) => write!(f, "recommend:owner_first:{}", o.as_str()),
         }
     }
 }
@@ -276,7 +343,7 @@ pub enum Mode {
     /// `delegated`. No new write takes it.
     Before {
         /// The old value.
-        old: Ladder,
+        old: WorkMode,
         /// The old author's delegation was `delegated`.
         delegated: bool,
     },
@@ -319,8 +386,8 @@ impl Mode {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error(
     "`{0}` is not a mode: autonomous, delegated, facts_only, options:agent_first:picked|own, \
-     options:human_first:kept|switched, recommend:agent_first:took|other|own, \
-     recommend:human_first:kept|took|other (each but autonomous may end in +discussed), or \
+     options:owner_first:kept|switched, recommend:agent_first:took|other|own, \
+     recommend:owner_first:kept|took|other (each but autonomous may end in +discussed), or \
      unknown:WHY"
 )]
 pub struct ModeError(String);
@@ -341,9 +408,10 @@ impl FromStr for Mode {
                 Some(o) => (o, true),
                 None => (old, false),
             };
-            return ladder(old)
+            return old
+                .parse()
                 .map(|old| Mode::Before { old, delegated })
-                .ok_or_else(bad);
+                .map_err(|_| bad());
         }
         if s == "autonomous" {
             return Ok(Mode::Autonomous);
@@ -367,22 +435,6 @@ pub fn new_mode(s: &str) -> Result<Mode, String> {
         Err(format!(
             "`{s}` is the mode of an old record; a new write names its own"
         ))
-    }
-}
-
-/// An old ladder value as it was written.
-fn ladder(s: &str) -> Option<Ladder> {
-    let order = |o| match o {
-        "agent_first" => Some(Order::AgentFirst),
-        "human_first" => Some(Order::HumanFirst),
-        _ => None,
-    };
-    match s.split_once(':') {
-        None if s == "facts_only" => Some(Ladder::FactsOnly),
-        None if s == "autonomous" => Some(Ladder::Autonomous),
-        Some(("options", o)) => order(o).map(Ladder::Options),
-        Some(("recommend", o)) => order(o).map(Ladder::Recommend),
-        _ => None,
     }
 }
 
@@ -491,12 +543,12 @@ mod tests {
             "delegated+discussed",
             "facts_only",
             "options:agent_first:picked",
-            "options:human_first:switched+discussed",
+            "options:owner_first:switched+discussed",
             "recommend:agent_first:took",
-            "recommend:human_first:other",
+            "recommend:owner_first:other",
             "unknown:not built yet",
             "unknown:a+b",
-            "before:options:human_first",
+            "before:options:owner_first",
             "before:autonomous+delegated",
         ] {
             assert_eq!(text.parse::<Mode>().unwrap().to_string(), text);
@@ -509,9 +561,9 @@ mod tests {
             "options",
             "options:agent_first",
             "recommend:agent_first:kept",
-            "recommend:human_first:own",
+            "recommend:owner_first:own",
             "options:agent_first:switched",
-            "options:human_first:picked",
+            "options:owner_first:picked",
             "autonomous+discussed",
             "unknown:",
             "unknown: ",
@@ -541,7 +593,7 @@ mod tests {
         let m = |s: &str| s.parse::<Mode>().unwrap();
         assert_eq!(m("delegated").rung(), Some(Rung::Autonomous));
         assert_eq!(
-            m("recommend:human_first:kept+discussed").rung(),
+            m("recommend:owner_first:kept+discussed").rung(),
             Some(Rung::Recommend)
         );
         assert_eq!(m("before:options:agent_first").rung(), Some(Rung::Options));
@@ -551,11 +603,52 @@ mod tests {
     }
 
     #[test]
+    fn a_mode_reads_owner_first_and_not_human_first() {
+        for text in [
+            "options:owner_first:kept",
+            "recommend:owner_first:took+discussed",
+            "before:options:owner_first",
+            "before:recommend:owner_first+delegated",
+        ] {
+            assert_eq!(text.parse::<Mode>().unwrap().to_string(), text);
+        }
+        for old in [
+            "options:human_first:kept",
+            "recommend:human_first:other",
+            "before:options:human_first",
+        ] {
+            assert!(old.parse::<Mode>().is_err(), "{old}");
+        }
+    }
+
+    #[test]
+    fn a_working_mode_orders_from_the_strictest() {
+        let modes: Vec<WorkMode> = [
+            "facts_only",
+            "options:owner_first",
+            "options:agent_first",
+            "recommend:owner_first",
+            "recommend:agent_first",
+            "autonomous",
+        ]
+        .into_iter()
+        .map(|s| s.parse().unwrap())
+        .collect();
+        assert!(modes.windows(2).all(|w| w[0] < w[1]), "{modes:?}");
+        for m in &modes {
+            assert_eq!(m.to_string().parse::<WorkMode>().unwrap(), *m);
+        }
+        for bad in ["options", "delegated", "options:human_first", "recommend:agent_first:took"] {
+            assert!(bad.parse::<WorkMode>().is_err(), "{bad}");
+        }
+    }
+
+    #[test]
     fn a_mode_is_written_as_one_string() {
         let m: Mode = "recommend:agent_first:took+discussed".parse().unwrap();
         let json = serde_json::to_string(&m).unwrap();
         assert_eq!(json, "\"recommend:agent_first:took+discussed\"");
         assert_eq!(serde_json::from_str::<Mode>(&json).unwrap(), m);
-        assert!(serde_json::from_str::<Mode>(r#"{"options": "human_first"}"#).is_err());
+        assert!(serde_json::from_str::<Mode>(r#"{"options": "owner_first"}"#).is_err());
     }
 }

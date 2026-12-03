@@ -173,7 +173,7 @@
   "rejected": {
     "one": "It is long, and most of it is about other kinds."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -48,7 +48,7 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -60,7 +60,7 @@
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -166,7 +166,7 @@
     "docs": "An agent in another repository would not find it.",
     "kinds": "The same principles would be repeated in every guide of a kind."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "context": "12064106e223",

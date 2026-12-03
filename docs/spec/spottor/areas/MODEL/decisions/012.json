@@ -33,7 +33,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -43,7 +43,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -173,7 +173,7 @@
     "full": "It adds two more measures for an author to set on every grade.",
     "medium": "It goes against the IPCC guidance that the spec chose to follow. The agent put this option first."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

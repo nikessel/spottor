@@ -199,7 +199,7 @@
     "limit": "A limit long enough for a real session still adds a long time for each forgotten toggle.",
     "none": "A forgotten period would then run for days and count as active time."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

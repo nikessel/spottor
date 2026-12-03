@@ -137,7 +137,7 @@
     "none": "A newer format would then be misread.",
     "pin": "A pin is set by hand and goes stale, and it says nothing of which format the files are in."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

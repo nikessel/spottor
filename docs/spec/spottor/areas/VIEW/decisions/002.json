@@ -171,7 +171,7 @@
     "html": "They cost much and few used them.",
     "separate": "A viewer can read the spec files from outside with no spec of its own, so a specified viewer would add a second product."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

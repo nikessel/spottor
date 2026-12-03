@@ -146,7 +146,7 @@
     "fuller": "It reports more than any other option, and the study it serves waits until someone asks for it.",
     "report": "It studies spottor's own history, which waits until someone asks for it."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "activity log": "0cddafdb879a",

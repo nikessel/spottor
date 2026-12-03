@@ -18,15 +18,15 @@ enforced, and is anchored to the content that implements and enforces it.
   (`M004 parent-cycle`).
 - Put it in an area that exists (`M006 requirement-without-area`), and cite only what its area may
   depend on (`M007 citation-across-areas`).
-- Cite the decisions, assumptions and reports it rests on. A one-way requirement rests on an
-  accepted decision (`M012 one-way-without-decision`).
+- Cite the decisions, assumptions and reports it rests on. A requirement no release can undo
+  (lock-in `never`) rests on an accepted decision (`M012 never-without-decision`).
 - Name the strongest enforcer that can hold it: construction, then analysis, then test, then
   inspection. A weaker class says why a stronger one cannot hold this requirement in particular.
   A reason that holds for many requirements alike is written once, as a shared reason in
   `spec.json`, and named `@key` (`amend ID --why test:@key --shared TEXT` adds it); a reason
   written out then marks a requirement whose case is its own.
-- Set risk relative to the area, and lock-in by how hard it is to undo: `cheap`, `costly` or
-  `one_way`.
+- Set risk relative to the area, and lock-in by the kind of release that can undo it: `patch`,
+  `minor`, `major` or `never`.
 - Say how, not why: the why belongs in its parent need or in its context.
 
 ## Building one

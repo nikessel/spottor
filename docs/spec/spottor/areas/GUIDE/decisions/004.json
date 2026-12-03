@@ -163,7 +163,7 @@
     "non-goal": "Who uses a tool is not something a builder would build, so it fails the test of a non-goal.",
     "none": "A user would learn it late, after the cost."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

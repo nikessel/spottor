@@ -1065,7 +1065,7 @@ fn deciding_or_refining_clears_the_deferral_of_it_that_came_back() {
             "--risk",
             "low",
             "--lock-in",
-            "cheap",
+            "patch",
             "--enforcer",
             "test:A type cannot see a file.",
             "--date",

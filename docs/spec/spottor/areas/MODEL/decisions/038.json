@@ -85,7 +85,7 @@
     "per-kind": "Eight sets of numbers would be set before any content showed what fits.",
     "requirements-half": "The limit would no longer signal the other kinds when they do too much."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "kind": "7df5cf60a4d5"

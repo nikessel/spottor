@@ -40,7 +40,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -50,7 +50,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -152,7 +152,7 @@
     "split": "Before any user, an error in the review area that nobody sees still costs rework and no data. One requirement can still name a higher risk of its own.",
     "unset": "Every area carries a risk, and a review date brings it back once users come."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "assumptions": {
       "MODEL-A001": {

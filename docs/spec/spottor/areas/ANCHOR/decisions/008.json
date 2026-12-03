@@ -154,7 +154,7 @@
     "comments": "Spec ids are kept out of content files, so the way from a file to its items has to be outside the file.",
     "none": "The way from code to the spec would need a search."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

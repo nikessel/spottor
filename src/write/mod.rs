@@ -56,7 +56,7 @@ pub enum ChangeError {
 pub struct Writer {
     /// The date of the write.
     pub date: Date,
-    /// The mode named on the command line; `None` takes the setup's default.
+    /// The mode named on the command line; `None` records `autonomous`.
     pub mode: Option<Mode>,
     /// The author.
     pub author: Author,

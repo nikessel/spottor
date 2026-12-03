@@ -122,7 +122,7 @@
     "groups": "Which lints a group holds is not written in the repository's files.",
     "source": "A level set in one crate root does not hold for the other crates of the package."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

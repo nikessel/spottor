@@ -150,7 +150,7 @@
     "each-part": "A part keeps only its latest mode, and acts such as a review belong to no part.",
     "item": "Acts such as a review hold choices of their own."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

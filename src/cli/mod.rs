@@ -39,8 +39,8 @@ pub struct Cli {
     #[arg(long, global = true, value_enum, default_value_t = OutputFormat::Human)]
     pub format: OutputFormat,
     /// The mode of this write: autonomous (no human saw it), delegated (they said "you decide"),
-    /// facts_only, options:agent_first:picked|own, options:human_first:kept|switched,
-    /// recommend:agent_first:took|other|own, recommend:human_first:kept|took|other, each but
+    /// facts_only, options:agent_first:picked|own, options:owner_first:kept|switched,
+    /// recommend:agent_first:took|other|own, recommend:owner_first:kept|took|other, each but
     /// autonomous with +discussed where they asked for more or argued first; or unknown:WHY.
     #[arg(long, global = true, value_name = "MODE", value_parser = crate::model::history::new_mode)]
     pub mode: Option<Mode>,

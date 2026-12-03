@@ -117,7 +117,7 @@
     "risk": "What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.",
     "rung": "The length would follow how the item was written, while every item is written in full."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "kind": "7df5cf60a4d5"

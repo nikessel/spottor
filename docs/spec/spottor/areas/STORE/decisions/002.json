@@ -166,7 +166,7 @@
     "journal": "Runs are cheap to repeat, and git shows what a stopped command left behind.",
     "no-lock": "Two runs of `new` at once would take the same free id, and an agent often starts several runs at once. nikessel first asked for this option, then took it back on these facts."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

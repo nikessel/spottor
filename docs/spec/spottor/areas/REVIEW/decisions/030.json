@@ -115,7 +115,7 @@
     "owner": "The writes would then no longer say who wrote each version and at which mode, and what the person said would have no place.",
     "status": "A review says who saw the item, not where it stands, so one lifecycle stays."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "context": "12064106e223",

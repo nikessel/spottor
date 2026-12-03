@@ -251,7 +251,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "one_way",
+  "lock_in": "never",
   "enforcers": [
     {
       "test": {

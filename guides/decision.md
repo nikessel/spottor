@@ -20,4 +20,7 @@ decisions they carry out. A decision may answer a question.
 - Cite the assumptions and reports it rests on; when they change, the decision comes back.
 - When the agent decides for a human, record `on_behalf`: whom for, a grade of how sure the agent
   is that the human would have chosen the same, and one sentence on why.
-- Set lock-in honestly: a format or a public name is costly or one-way, a setting is cheap.
+- Set lock-in honestly, by the kind of release that can undo the choice: `patch` (its users see no
+  difference), `minor` (undone by adding, with the old way kept and deprecated), `major` (users'
+  files, scripts or tools must change, with a migration) or `never`. The rating does not change
+  with time.

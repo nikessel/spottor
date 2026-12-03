@@ -174,7 +174,7 @@
     "cache": "It outlives the working tree and has to be deleted by hand. The answer to session 1 batch 5 kept this state inside the repository.",
     "tree": "Each repository would need an ignore rule, which the answer to session 1 batch 5 did not want."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -40,7 +40,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -50,7 +50,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -153,7 +153,7 @@
   "rejected": {
     "own": "The walks and the checks for a cycle are already written there, with tests."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

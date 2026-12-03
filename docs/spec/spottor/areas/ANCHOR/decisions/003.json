@@ -150,7 +150,7 @@
     "drift": "An edit above a range would then make noise.",
     "git": "The history of git costs too much to read on each check, and misses edits not yet committed."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

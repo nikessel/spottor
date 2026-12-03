@@ -148,7 +148,7 @@
     "revise": "It reads as a change of what the item says, which the name is meant to rule out.",
     "reword": "Like the name rephrase, it names only the part of the command that rewords."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

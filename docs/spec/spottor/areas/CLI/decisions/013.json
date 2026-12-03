@@ -163,7 +163,7 @@
     "command": "It adds a command for a step the guide already shows, and it can come later if users ask.",
     "install": "It changes the setup of a repository unasked."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

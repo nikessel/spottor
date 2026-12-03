@@ -7,43 +7,53 @@ use std::str::FromStr;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::ItemKind;
-use super::history::{Mode, Rung, WriteRecord};
+use super::history::{Rung, WorkMode, WriteRecord};
 use super::id::{AreaCode, DimensionId};
 use super::kinds::Risk;
 use super::point::{Deferral, NamedEvents};
 
 /// The format version this build writes and reads.
-pub const FORMAT_VERSION: FormatVersion = FormatVersion { major: 1, minor: 0 };
+pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(1, 0, 0));
 
-/// A format version, `MAJOR.MINOR`: a newer minor only adds what an older build can skip.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct FormatVersion {
+/// A format version, `MAJOR.MINOR.0`: a semantic version whose patch number is always zero and
+/// which has no pre-release or build part. A newer minor only adds what an older build can skip.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct FormatVersion(semver::Version);
+
+impl FormatVersion {
     /// Bumped when an older build can no longer read the files.
-    pub major: u32,
+    pub fn major(&self) -> u64 {
+        self.0.major
+    }
+
     /// Bumped when the files only gain what an older build can skip.
-    pub minor: u32,
+    pub fn minor(&self) -> u64 {
+        self.0.minor
+    }
 }
 
 /// Why a text is not a format version.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("`{0}` is not a format version: MAJOR.MINOR, as `1.0`")]
+#[error(
+    "`{0}` is not a format version: MAJOR.MINOR.0, as `1.0.0`, with no pre-release or build part"
+)]
 pub struct FormatVersionError(String);
 
 impl FromStr for FormatVersion {
     type Err = FormatVersionError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let err = || FormatVersionError(s.to_owned());
-        let (a, b) = s.split_once('.').ok_or_else(err)?;
-        Ok(FormatVersion {
-            major: a.parse().map_err(|_| err())?,
-            minor: b.parse().map_err(|_| err())?,
-        })
+        match semver::Version::parse(s) {
+            Ok(v) if v.patch == 0 && v.pre.is_empty() && v.build.is_empty() => {
+                Ok(FormatVersion(v))
+            }
+            _ => Err(FormatVersionError(s.to_owned())),
+        }
     }
 }
 
 impl fmt::Display for FormatVersion {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}.{}", self.major, self.minor)
+        self.0.fmt(f)
     }
 }
 
@@ -74,10 +84,10 @@ pub enum Compatibility {
 
 impl FormatVersion {
     /// How this build stands to `self`.
-    pub fn compatibility(self) -> Compatibility {
-        if self.major > FORMAT_VERSION.major {
+    pub fn compatibility(&self) -> Compatibility {
+        if self.major() > FORMAT_VERSION.major() {
             Compatibility::NewerMajor
-        } else if self.major == FORMAT_VERSION.major && self.minor > FORMAT_VERSION.minor {
+        } else if self.major() == FORMAT_VERSION.major() && self.minor() > FORMAT_VERSION.minor() {
             Compatibility::NewerMinor
         } else {
             Compatibility::Same
@@ -86,7 +96,7 @@ impl FormatVersion {
 }
 
 /// The version record of a spec.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FormatRecord {
     /// The format version the files are written in.
     pub version: FormatVersion,
@@ -252,142 +262,108 @@ pub enum Condition {
     Excluded(Reason),
 }
 
-/// The mode a write gets where it names none. Only `autonomous`: a write a human
-/// answered names what they saw and answered, which no default can know.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
-#[serde(rename_all = "snake_case")]
-pub enum DefaultMode {
-    /// The agent chose; no human saw it.
-    #[default]
-    Autonomous,
-}
-
-impl From<DefaultMode> for Mode {
-    fn from(d: DefaultMode) -> Mode {
-        match d {
-            DefaultMode::Autonomous => Mode::Autonomous,
-        }
-    }
-}
-
-/// An override of the default rung and the ceiling.
+/// A ceiling and a working mode, each optional, for a kind in the spec or in an area.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Overrides {
-    /// The default mode where a write names none.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default: Option<DefaultMode>,
+pub struct Layer {
     /// The highest rung a write may take.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ceiling: Option<Rung>,
+    /// How the agent works below the ceiling: an instruction to the agent, never written into a
+    /// record.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub work: Option<WorkMode>,
+}
+
+/// The setup of writes of context: a ceiling only, since context explains an item rather than
+/// deciding it, so the agent writes it without asking.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContextSetup {
+    /// The highest rung a write of context may take (`autonomous` when unset).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ceiling: Option<Rung>,
 }
 
-impl Overrides {
-    /// Whether it overrides nothing.
+impl ContextSetup {
+    /// Whether it sets nothing.
     pub fn is_empty(&self) -> bool {
-        self.default.is_none() && self.ceiling.is_none()
+        self.ceiling.is_none()
     }
 }
 
-/// The spec's autonomy setup: a default mode and a ceiling, each overridable per kind.
+/// The spec's autonomy setup: a ceiling and a working mode, each of which a kind may change.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AutonomySetup {
-    /// The default mode.
-    pub default: DefaultMode,
     /// The ceiling.
     pub ceiling: Rung,
-    /// Per-kind overrides.
+    /// The working mode.
+    pub work: WorkMode,
+    /// Per-kind layers.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub kinds: BTreeMap<ItemKind, Overrides>,
-    /// The default and the ceiling of writes of context, apart from those of the kind (both
-    /// `autonomous` when unset).
-    #[serde(default, skip_serializing_if = "Overrides::is_empty")]
-    pub context: Overrides,
+    pub kinds: BTreeMap<ItemKind, Layer>,
+    /// The ceiling of writes of context, apart from that of the kind.
+    #[serde(default, skip_serializing_if = "ContextSetup::is_empty")]
+    pub context: ContextSetup,
 }
 
 /// An area's own autonomy setup, layered over the spec's.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AreaAutonomy {
-    /// The default mode and ceiling for the area.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default: Option<DefaultMode>,
     /// The area's ceiling.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ceiling: Option<Rung>,
-    /// Per-kind overrides in the area.
+    /// The area's working mode.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub work: Option<WorkMode>,
+    /// Per-kind layers in the area.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub kinds: BTreeMap<ItemKind, Overrides>,
-    /// The default and the ceiling of writes of context in the area, over the spec's.
-    #[serde(default, skip_serializing_if = "Overrides::is_empty")]
-    pub context: Overrides,
+    pub kinds: BTreeMap<ItemKind, Layer>,
+    /// The ceiling of writes of context in the area, over the spec's.
+    #[serde(default, skip_serializing_if = "ContextSetup::is_empty")]
+    pub context: ContextSetup,
 }
 
 impl AreaAutonomy {
     fn is_empty(&self) -> bool {
-        self.default.is_none()
-            && self.ceiling.is_none()
+        self.ceiling.is_none()
+            && self.work.is_none()
             && self.kinds.is_empty()
             && self.context.is_empty()
     }
 }
 
-/// The mode a write gets where it names none, and the ceiling it must stay under.
+/// The ceiling a write must stay under.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Resolved {
-    /// The default mode: the most specific layer that sets one.
-    pub default: Mode,
     /// The ceiling: the strictest layer.
     pub ceiling: Rung,
 }
 
 impl AutonomySetup {
-    /// Resolve for a kind, in an area or spec-wide. Most specific default wins; strictest ceiling holds.
+    /// Resolve for a kind, in an area or spec-wide: the strictest ceiling holds.
     pub fn resolve(&self, kind: Option<ItemKind>, area: Option<&AreaAutonomy>) -> Resolved {
         let spec_kind = kind.and_then(|k| self.kinds.get(&k));
         let area_kind = area.zip(kind).and_then(|(a, k)| a.kinds.get(&k));
-        let layers: [Option<&Overrides>; 2] = [spec_kind, area_kind];
-        let mut default = self.default;
-        let mut ceiling = self.ceiling;
-        if let Some(d) = spec_kind.and_then(|o| o.default) {
-            default = d;
-        }
-        if let Some(a) = area {
-            if let Some(d) = a.default {
-                default = d;
-            }
-            if let Some(c) = a.ceiling {
-                ceiling = ceiling.min(c);
-            }
-        }
-        if let Some(d) = area_kind.and_then(|o| o.default) {
-            default = d;
-        }
-        for c in layers.into_iter().flatten().filter_map(|o| o.ceiling) {
-            ceiling = ceiling.min(c);
-        }
-        Resolved {
-            default: default.into(),
-            ceiling,
-        }
+        let ceiling = [
+            spec_kind.and_then(|l| l.ceiling),
+            area.and_then(|a| a.ceiling),
+            area_kind.and_then(|l| l.ceiling),
+        ]
+        .into_iter()
+        .flatten()
+        .fold(self.ceiling, Rung::min);
+        Resolved { ceiling }
     }
 
-    /// Resolve for a write of context, in an area or spec-wide: the area's entry for context, else
-    /// the spec's, else `autonomous`; the strictest ceiling of the two entries holds. The kind's
-    /// setup and the risk binding do not reach it: context explains an item rather than deciding it.
+    /// Resolve for a write of context, in an area or spec-wide: the strictest ceiling of the
+    /// entries for context holds, else `autonomous`. The kind's setup and the risk binding do not
+    /// reach it: context explains an item rather than deciding it.
     pub fn resolve_context(&self, area: Option<&AreaAutonomy>) -> Resolved {
-        let area = area.map(|a| &a.context);
-        let default = area
-            .and_then(|a| a.default)
-            .or(self.context.default)
-            .unwrap_or_default();
-        let ceiling = [self.context.ceiling, area.and_then(|a| a.ceiling)]
+        let ceiling = [self.context.ceiling, area.and_then(|a| a.context.ceiling)]
             .into_iter()
             .flatten()
             .min()
             .unwrap_or(Rung::Autonomous);
-        Resolved {
-            default: default.into(),
-            ceiling,
-        }
+        Resolved { ceiling }
     }
 }
 
@@ -478,49 +454,54 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_strictest_ceiling_and_the_nearest_default_hold() {
+    fn the_strictest_ceiling_holds() {
         let mut spec = AutonomySetup {
-            default: DefaultMode::Autonomous,
             ceiling: Rung::Autonomous,
+            work: WorkMode::Autonomous,
             kinds: BTreeMap::new(),
             context: Default::default(),
         };
         spec.kinds.insert(
             ItemKind::Decision,
-            Overrides {
-                default: None,
+            Layer {
                 ceiling: Some(Rung::Recommend),
+                work: None,
             },
         );
         let area = AreaAutonomy {
-            default: Some(DefaultMode::Autonomous),
             ceiling: Some(Rung::Autonomous),
-            kinds: BTreeMap::new(),
-            context: Default::default(),
+            ..Default::default()
         };
         let r = spec.resolve(Some(ItemKind::Decision), Some(&area));
         assert_eq!(r.ceiling, Rung::Recommend);
-        assert_eq!(r.default, Mode::Autonomous);
         let r = spec.resolve(Some(ItemKind::Need), None);
-        assert_eq!((r.default, r.ceiling), (Mode::Autonomous, Rung::Autonomous));
+        assert_eq!(r.ceiling, Rung::Autonomous);
+        let area = AreaAutonomy {
+            ceiling: Some(Rung::Options),
+            ..Default::default()
+        };
+        let r = spec.resolve(Some(ItemKind::Decision), Some(&area));
+        assert_eq!(r.ceiling, Rung::Options);
     }
 
     #[test]
-    fn a_default_mode_can_only_be_autonomous() {
-        let read = |d: &str| {
-            serde_json::from_str::<AutonomySetup>(&format!(
-                r#"{{"default": "{d}", "ceiling": "autonomous"}}"#
-            ))
-        };
-        assert_eq!(read("autonomous").unwrap().default, DefaultMode::Autonomous);
-        for other in [
-            "recommend:agent_first:took",
-            "delegated",
-            "unknown:x",
-            "facts_only",
-        ] {
-            assert!(read(other).is_err(), "{other}");
+    fn a_format_version_with_a_patch_number_is_refused() {
+        assert_eq!("1.0.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
+        assert!("2.3.0".parse::<FormatVersion>().is_ok());
+        for bad in ["1.0.1", "1.0.0-alpha", "1.0.0+build", "1.0", "1", "x", ""] {
+            assert!(bad.parse::<FormatVersion>().is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn the_format_version_is_written_with_three_numbers() {
+        let record = FormatRecord {
+            version: FORMAT_VERSION,
+        };
+        assert_eq!(
+            serde_json::to_string(&record).unwrap(),
+            r#"{"version":"1.0.0"}"#
+        );
     }
 
     #[test]

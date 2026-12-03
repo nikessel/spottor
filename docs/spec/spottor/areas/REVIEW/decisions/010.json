@@ -159,7 +159,7 @@
     "keep": "Each adds a kind to learn and to check, with no item that needs it.",
     "measurements": "A requirement that rests on a bare number has a thin reference, and a report holds the numbers with their context."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

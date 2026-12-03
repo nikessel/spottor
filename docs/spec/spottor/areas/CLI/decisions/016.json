@@ -126,7 +126,7 @@
   "rejected": {
     "two": "They would disagree on each new rule."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

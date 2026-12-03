@@ -7,8 +7,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## init
 
-- Set the autonomy setup first: a ceiling (the default mode is `autonomous`). No item can be
-  written before it.
+- Set the autonomy setup first: a ceiling and a working mode (`--ceiling`, `--work`). No item can
+  be written before it. A write that names no mode records `autonomous`.
 - Commit what `init` writes.
 
 ## new

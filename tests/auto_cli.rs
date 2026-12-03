@@ -47,7 +47,7 @@ fn repo() -> tempfile::TempDir {
     d
 }
 
-/// A spec at `dir` with default mode autonomous and the given ceiling, set up by the tester alone.
+/// A spec at `dir` with working mode autonomous and the given ceiling, set up by the tester alone.
 fn init(root: &Path, dir: &str, ceiling: &str) {
     ok(spottor(
         root,
@@ -56,7 +56,7 @@ fn init(root: &Path, dir: &str, ceiling: &str) {
             dir,
             "--title",
             "Demo",
-            "--default-mode",
+            "--work",
             "autonomous",
             "--ceiling",
             ceiling,
@@ -67,7 +67,7 @@ fn init(root: &Path, dir: &str, ceiling: &str) {
 }
 
 /// The mode of a write a human answered: one that needs a human to be active.
-const ANSWERED: &[&str] = &["--mode", "options:human_first:kept"];
+const ANSWERED: &[&str] = &["--mode", "options:owner_first:kept"];
 
 fn new_group(root: &Path, extra: &[&str]) -> Output {
     let mut args = vec![
@@ -165,14 +165,14 @@ fn an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person() {
 }
 
 #[test]
-fn a_write_naming_no_mode_records_the_default_of_the_setup() {
+fn a_write_naming_no_mode_records_autonomous() {
     let d = repo();
     init(d.path(), "spec", "autonomous");
     ok(new_group(d.path(), &[]));
     let g = json(&d.path().join("spec/groups/001.json"));
     assert_eq!(g["writes"][0]["mode"], "autonomous");
 
-    // The default is autonomous, so under a lower ceiling a write names its own mode.
+    // So under a lower ceiling a write names its own mode.
     let d = repo();
     init(d.path(), "spec", "recommend");
     let o = new_group(d.path(), &[]);
@@ -194,21 +194,6 @@ fn a_mode_names_what_the_human_saw_and_answered_and_nothing_else() {
         assert_eq!(o.status.code(), Some(2), "{bad}: {}", text(&o));
         assert!(!d.path().join("spec/groups/001.json").exists(), "{bad}");
     }
-    // A default other than autonomous cannot be set.
-    let o = spottor(
-        d.path(),
-        &[
-            "init",
-            "other",
-            "--title",
-            "Other",
-            "--default-mode",
-            "options:human_first",
-            "--ceiling",
-            "autonomous",
-        ],
-    );
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     // Only an agent's write can be delegated.
     let o = new_group(d.path(), &["--mode", "delegated"]);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
@@ -238,7 +223,7 @@ fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_ref
     // Recording the mode it was written at clears it.
     ok(spottor(
         d.path(),
-        &["review", "GROUP-001", "--mode", "options:human_first:kept"],
+        &["review", "GROUP-001", "--mode", "options:owner_first:kept"],
     ));
     let o = ok(spottor(d.path(), &["check"]));
     assert!(!text(&o).contains("A004"), "{}", text(&o));
@@ -263,23 +248,29 @@ fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_ref
 }
 
 #[test]
-fn no_item_is_created_before_the_setup_holds_a_default_mode() {
-    let d = repo();
-    init(d.path(), "spec", "recommend");
-    let path = d.path().join("spec/spec.json");
-    let mut spec = json(&path);
-    spec.as_object_mut().unwrap().remove("autonomy");
-    fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
-    let o = new_group(d.path(), &[]);
-    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
-    // Refused because the setup is missing, not for some other fault of the file.
-    let o = spottor(d.path(), &["check"]);
-    assert!(
-        text(&o).contains("missing field `autonomy`"),
-        "{}",
-        text(&o)
-    );
-    assert!(!d.path().join("spec/groups").exists());
+fn no_item_is_created_before_the_setup_holds_a_ceiling_and_a_working_mode() {
+    for (field, missing) in [("autonomy", "autonomy"), ("work", "work"), ("ceiling", "ceiling")] {
+        let d = repo();
+        init(d.path(), "spec", "recommend");
+        let path = d.path().join("spec/spec.json");
+        let mut spec = json(&path);
+        if field == "autonomy" {
+            spec.as_object_mut().unwrap().remove("autonomy");
+        } else {
+            spec["autonomy"].as_object_mut().unwrap().remove(field);
+        }
+        fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
+        let o = new_group(d.path(), &[]);
+        assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+        // Refused because the setup is missing, not for some other fault of the file.
+        let o = spottor(d.path(), &["check"]);
+        assert!(
+            text(&o).contains(&format!("missing field `{missing}`")),
+            "{}",
+            text(&o)
+        );
+        assert!(!d.path().join("spec/groups").exists());
+    }
 }
 
 #[test]
@@ -583,7 +574,7 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
             "--because",
             "Any program reads it.",
             "--lock-in",
-            "costly",
+            "major",
             "--for",
             "nikessel",
         ];

@@ -155,7 +155,7 @@
     "daemon": "No parser yet shows the need.",
     "per-file": "The spike showed that a process for each file costs about five times as much as one kept open."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

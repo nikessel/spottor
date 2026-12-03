@@ -187,7 +187,7 @@
     "in-place": "A check would then write the files of the user, which a check never does.",
     "repo": "It is the most slow, and it writes files that the user may not want changed."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

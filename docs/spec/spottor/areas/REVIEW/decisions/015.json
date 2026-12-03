@@ -166,7 +166,7 @@
     "escalate": "An error after a time fails the gate, so an agent working alone would wait on the human. The batch kept it only as a setting, off by default.",
     "once": "A missed report then loses the wait."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

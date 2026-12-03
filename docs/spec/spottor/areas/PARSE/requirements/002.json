@@ -223,7 +223,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "enforcers": [
     {
       "test": {

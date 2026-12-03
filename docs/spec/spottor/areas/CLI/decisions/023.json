@@ -99,7 +99,7 @@
   "rejected": {
     "first": "Branches do not record when an item was written."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

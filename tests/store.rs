@@ -117,18 +117,38 @@ fn a_spec_in_a_newer_format_is_refused_with_a_clear_message() {
     let f = populated();
     let text = f
         .read("spec.json")
-        .replace("\"version\": \"1.0\"", "\"version\": \"99.0\"");
+        .replace("\"version\": \"1.0.0\"", "\"version\": \"99.0.0\"");
     f.write_raw("spec.json", &text);
     match f.outcome() {
         Outcome::Unreadable(d) => {
             assert_eq!(codes(&d), vec![Code::NewerFormat]);
             assert!(
-                d[0].message.contains("format version 99.0"),
+                d[0].message.contains("format version 99.0.0"),
                 "{}",
                 d[0].message
             );
         }
         Outcome::Loaded(_) => panic!("a newer format loaded"),
+    }
+}
+
+#[test]
+fn a_spec_whose_format_version_has_a_patch_number_is_refused() {
+    let written = "\"version\": \"1.0.0\"";
+    assert!(populated().read("spec.json").contains(written));
+    for v in ["1.0.1", "1.0.0-rc.1", "1.0.0+build"] {
+        let f = populated();
+        let text = f
+            .read("spec.json")
+            .replace(written, &format!("\"version\": \"{v}\""));
+        f.write_raw("spec.json", &text);
+        match f.outcome() {
+            Outcome::Unreadable(d) => {
+                assert_eq!(codes(&d), vec![Code::MalformedFile], "{v}");
+                assert!(d[0].message.contains(v), "{}", d[0].message);
+            }
+            Outcome::Loaded(_) => panic!("format version {v} loaded"),
+        }
     }
 }
 
@@ -144,7 +164,7 @@ fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
     let f = populated();
     let text = f
         .read("spec.json")
-        .replace("\"version\": \"1.0\"", "\"version\": \"1.9\"");
+        .replace("\"version\": \"1.0.0\"", "\"version\": \"1.9.0\"");
     f.write_raw("spec.json", &text);
     let group = f
         .read("groups/901.json")
@@ -155,7 +175,7 @@ fn a_spec_in_a_newer_minor_format_is_read_skipping_unknown_fields() {
     assert_eq!(loaded.spec.groups.len(), 1);
     assert_eq!(
         loaded.newer_minor.map(|v| v.to_string()),
-        Some("1.9".into())
+        Some("1.9.0".into())
     );
 }
 

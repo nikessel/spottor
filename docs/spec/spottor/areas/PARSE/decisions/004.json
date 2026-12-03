@@ -183,7 +183,7 @@
     "file": "It keeps rules for Rust alone, for uses that nothing in the spec has. The agent put this option first.",
     "tree": "It rebuilt the logic of the compiler, for Rust alone."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

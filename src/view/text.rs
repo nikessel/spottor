@@ -16,12 +16,13 @@ pub fn risk(r: Risk) -> &'static str {
     }
 }
 
-/// A lock-in word.
+/// A lock-in word: the kind of release that can undo the choice.
 pub fn lock_in(l: LockIn) -> &'static str {
     match l {
-        LockIn::Cheap => "cheap",
-        LockIn::Costly => "costly",
-        LockIn::OneWay => "one-way",
+        LockIn::Patch => "patch",
+        LockIn::Minor => "minor",
+        LockIn::Major => "major",
+        LockIn::Never => "never",
     }
 }
 

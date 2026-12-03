@@ -103,7 +103,7 @@
   "rejected": {
     "own": "Nothing else could check it, and the reviewed content could not be found in git by it."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

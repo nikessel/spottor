@@ -19,22 +19,20 @@ pub enum CeilingSource {
     ItemRisk(Risk),
 }
 
-/// The default mode and the ceiling of a write, with where the ceiling came from.
+/// The ceiling of a write, with where it came from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Limits {
-    /// The default mode and the strictest ceiling.
+    /// The strictest ceiling.
     pub resolved: Resolved,
     /// The layer that set the ceiling.
     pub source: CeilingSource,
 }
 
 impl Limits {
-    /// The mode a write gets: the one it names, else the default.
+    /// The mode a write gets: the one it names, else `autonomous`. No setup sets another, since a
+    /// write the owner answered names what they saw and answered.
     pub fn mode_of(&self, named: Option<&Mode>) -> Mode {
-        match named {
-            Some(m) => m.clone(),
-            None => self.resolved.default.clone(),
-        }
+        named.cloned().unwrap_or(Mode::Autonomous)
     }
 
     /// Whether a mode is above the ceiling (an unknown mode never is; see [`Mode::is_above`]).

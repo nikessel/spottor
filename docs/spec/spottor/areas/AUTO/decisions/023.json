@@ -131,7 +131,7 @@
     "enum-author": "It stores one fact twice, which the answer on AUTO-D007 asked not to do.",
     "ladder-outcome": "It lets impossible states be written, and cannot tell whether the human took the agent's choice."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "mode": "fbf90a8b4ad7"

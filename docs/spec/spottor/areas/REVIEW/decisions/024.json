@@ -44,7 +44,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -56,7 +56,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -68,7 +68,7 @@
     {
       "date": "2026-11-27",
       "act": "context",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -106,7 +106,7 @@
   "rejected": {
     "fixed": "The time would fit no wait, and work that waits on something else would come back before it could be done."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

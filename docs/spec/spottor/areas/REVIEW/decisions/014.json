@@ -182,7 +182,7 @@
     "areas": "A snooze is the most common deferral, and without one a review put off would look like a review done.",
     "items": "The wait of an area would then be written into each of its items."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

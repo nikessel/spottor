@@ -32,7 +32,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -42,7 +42,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -159,7 +159,7 @@
     "endings": "It moves out only what ends, so an answered question stays in the main files. The agent put this option first.",
     "hide-decisions": "Only the decision holds the options it rejected and why, and a developer needs to explain each decision. nikessel first proposed this, and the agent set out what only a decision holds."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

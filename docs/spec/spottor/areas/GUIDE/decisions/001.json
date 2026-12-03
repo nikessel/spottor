@@ -199,7 +199,7 @@
   "rejected": {
     "strings": "They could not be anchored by section, so a change to one rule would bring back every requirement on the same string."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

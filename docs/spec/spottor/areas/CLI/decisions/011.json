@@ -139,7 +139,7 @@
   "rejected": {
     "all": "Old errors would hide the new ones."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

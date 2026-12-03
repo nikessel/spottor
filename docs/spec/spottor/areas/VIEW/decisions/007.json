@@ -48,7 +48,7 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -60,7 +60,7 @@
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -178,7 +178,7 @@
     "answer": "A choice nobody checked would steer the reader before they weigh the options.",
     "blind": "A decision the reader took part in would hide an answer they already know."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "context": "12064106e223",

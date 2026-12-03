@@ -86,7 +86,7 @@
   "rejected": {
     "index": "CI could then not check drift, and what was reviewed would not be shared."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

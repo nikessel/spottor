@@ -10,7 +10,7 @@ use spottor::diag::{Ctx, Diagnostic, Registry};
 use spottor::model::Spec;
 use spottor::model::context::ChoiceOption;
 use spottor::model::grade::Grade;
-use spottor::model::history::{Mode, Rung};
+use spottor::model::history::{Mode, Rung, WorkMode};
 use spottor::model::id::{
     AreaCode, AreaId, DecisionId, GroupId, ItemId, NeedId, Number, QuestionId, RequirementId,
     SpecId,
@@ -23,7 +23,7 @@ use spottor::model::link::{
     Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin,
 };
 use spottor::model::setup::{
-    Area, AutonomySetup, DefaultMode, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
+    Area, AutonomySetup, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
 };
 use spottor::model::spec::AreaEntry;
 use spottor::store::load::{Loaded, Outcome, load};
@@ -84,8 +84,8 @@ pub fn spec_file() -> SpecFile {
         reasons: BTreeMap::new(),
         events: BTreeMap::new(),
         autonomy: AutonomySetup {
-            default: DefaultMode::Autonomous,
             ceiling: Rung::Autonomous,
+            work: WorkMode::Autonomous,
             kinds: BTreeMap::new(),
             context: Default::default(),
         },
@@ -223,7 +223,7 @@ impl Fixture {
             statement: "fixture SHALL do it.".into(),
             parents: Parents { first, later },
             risk: Risk::Low,
-            lock_in: LockIn::Cheap,
+            lock_in: LockIn::Patch,
             enforcers: vec![Enforcer::Construction],
             anchors: Default::default(),
             cites: Citations::default(),
@@ -247,7 +247,7 @@ impl Fixture {
                 because: "It does.".into(),
             },
             rejected: BTreeMap::from([(OptionKey("otherwise".into()), "It does not.".into())]),
-            lock_in: LockIn::Cheap,
+            lock_in: LockIn::Patch,
             grounds: Citations::default(),
             answers: None,
             on_behalf: None,

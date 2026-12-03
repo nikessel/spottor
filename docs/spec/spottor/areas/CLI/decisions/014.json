@@ -174,7 +174,7 @@
   "rejected": {
     "now": "It costs four commands with no user."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

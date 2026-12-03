@@ -159,7 +159,7 @@
     "baseline": "A count hides which file is new.",
     "none": "A file that no item governs would then grow with nobody to see it."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

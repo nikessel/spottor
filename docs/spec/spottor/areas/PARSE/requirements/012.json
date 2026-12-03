@@ -90,7 +90,7 @@
     {
       "date": "2026-11-26",
       "act": "reviewed",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -192,7 +192,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "one_way",
+  "lock_in": "never",
   "enforcers": [
     {
       "test": {

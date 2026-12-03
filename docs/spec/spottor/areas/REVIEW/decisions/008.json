@@ -154,7 +154,7 @@
     "one": "An accepted requirement whose build waits would leave force.",
     "only-deferral": "An item not wanted yet would read as a proposal."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -149,7 +149,7 @@
   "rejected": {
     "refuse": "A merge is a hand edit, so each merge would then be refused."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

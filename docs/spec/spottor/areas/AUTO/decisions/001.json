@@ -206,7 +206,7 @@
     "input": "It needs a tool outside spottor wherever the human works, and reading that touches nothing still goes unseen.",
     "telemetry": "It says when the agent was at work, not when the human was."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -146,7 +146,7 @@
   "rejected": {
     "last": "Faults would show late."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

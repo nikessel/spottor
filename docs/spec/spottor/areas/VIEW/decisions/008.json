@@ -178,7 +178,7 @@
     "dated": "The views would change with the date, against VIEW-D005.",
     "summary": "A reader of the committed views would never see the rest."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "decisions": {
       "VIEW-D005": {

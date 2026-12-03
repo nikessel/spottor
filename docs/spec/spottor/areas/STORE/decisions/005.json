@@ -201,7 +201,7 @@
     "by-area": "Kinds would then share one directory, and the option came up only after the layout was set.",
     "flat": "A large spec would then be hard to browse."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

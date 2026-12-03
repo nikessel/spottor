@@ -7,21 +7,24 @@ mod fixtures;
 use std::collections::BTreeMap;
 
 use jiff::{SignedDuration, Timestamp};
+use serde_json::json;
 use spottor::auto::activity::{self, active_time};
 use spottor::auto::ceiling::{CeilingSource, limits};
 use spottor::auto::code_mode::{Recorded, hold_to_ceilings, record_code};
 use spottor::auto::config::Timeout;
 use spottor::auto::stats::on_behalf;
-use spottor::diag::{Code, Registry};
+use spottor::diag::{Code, Diagnostic, Registry};
 use spottor::model::activity::{ActivityLog, EndCause, Period, PeriodState};
 use spottor::model::grade::Grade;
 use spottor::model::history::{Author, Mode, Rung, WriteAct, WriteRecord};
 use spottor::model::id::{AreaId, ItemId, RequirementId};
 use spottor::model::kinds::{CodeRecord, ContentHash, OnBehalf, Risk, Selector};
 use spottor::model::link::ParentId;
-use spottor::model::setup::{DefaultMode, Overrides};
+use spottor::model::history::WorkMode;
+use spottor::model::setup::Layer;
 use spottor::model::{ItemKind, Spec};
 use spottor::store::Config;
+use spottor::store::load::Outcome;
 use spottor::write::{Touch, Transaction, TxError, Writer};
 
 use fixtures::{Fixture, code, codes, mode, n, today};
@@ -91,13 +94,14 @@ fn amend_requirement(f: &Fixture, mode: Mode) -> Result<(), TxError> {
 }
 
 #[test]
-fn a_write_naming_no_mode_records_the_default_of_its_kind() {
+fn a_write_naming_no_mode_records_autonomous_whatever_the_working_mode() {
     let mut f = fixture();
+    f.spec.file.autonomy.work = "recommend:agent_first".parse::<WorkMode>().unwrap();
     f.spec.file.autonomy.kinds.insert(
         ItemKind::Decision,
-        Overrides {
-            default: Some(DefaultMode::Autonomous),
+        Layer {
             ceiling: None,
+            work: Some("options:owner_first".parse().unwrap()),
         },
     );
     f.save();
@@ -119,6 +123,84 @@ fn a_write_naming_no_mode_records_the_default_of_its_kind() {
     assert_eq!(writes[0].mode, Mode::Autonomous);
 }
 
+/// The diagnostics of loading the spec once `file`'s autonomy setup is replaced.
+fn load_with_autonomy(file: &str, autonomy: serde_json::Value) -> Vec<Diagnostic> {
+    let f = fixture();
+    f.save();
+    let mut v: serde_json::Value = serde_json::from_str(&f.read(file)).unwrap();
+    v["autonomy"] = autonomy;
+    f.write_raw(file, &serde_json::to_string_pretty(&v).unwrap());
+    let d = match f.outcome() {
+        Outcome::Loaded(l) => l.diagnostics,
+        Outcome::Unreadable(d) => d,
+    };
+    // Written by hand here, so not in canonical form; only whether it reads matters.
+    d.into_iter()
+        .filter(|d| d.code != Code::NonCanonical)
+        .collect()
+}
+
+fn assert_refused(file: &str, autonomy: serde_json::Value, says: &str) {
+    let d = load_with_autonomy(file, autonomy);
+    assert!(
+        codes(&d).contains(&Code::MalformedFile) && d.iter().any(|d| d.message.contains(says)),
+        "{file}, {says}: {d:?}"
+    );
+}
+
+#[test]
+fn a_setup_holds_no_default_mode() {
+    let held = load_with_autonomy(
+        "spec.json",
+        json!({"ceiling": "autonomous", "work": "recommend:agent_first",
+               "kinds": {"decision": {"ceiling": "recommend", "work": "options:owner_first"}}}),
+    );
+    assert_eq!(codes(&held), vec![], "{held:?}");
+    let held = load_with_autonomy(
+        "areas/CORE/area.json",
+        json!({"ceiling": "options", "work": "facts_only"}),
+    );
+    assert_eq!(codes(&held), vec![], "{held:?}");
+    assert_refused(
+        "spec.json",
+        json!({"ceiling": "autonomous", "work": "autonomous", "default": "autonomous"}),
+        "autonomy/default`",
+    );
+    assert_refused(
+        "spec.json",
+        json!({"ceiling": "autonomous", "work": "autonomous",
+               "kinds": {"decision": {"default": "autonomous"}}}),
+        "autonomy/kinds/decision/default`",
+    );
+    assert_refused(
+        "spec.json",
+        json!({"ceiling": "autonomous", "default": "autonomous"}),
+        "missing field `work`",
+    );
+    assert_refused(
+        "areas/CORE/area.json",
+        json!({"ceiling": "options", "default": "autonomous"}),
+        "autonomy/default`",
+    );
+}
+
+#[test]
+fn context_takes_no_working_mode() {
+    let held = load_with_autonomy(
+        "spec.json",
+        json!({"ceiling": "autonomous", "work": "autonomous", "context": {"ceiling": "options"}}),
+    );
+    assert_eq!(codes(&held), vec![], "{held:?}");
+    for word in ["work", "default"] {
+        assert_refused(
+            "spec.json",
+            json!({"ceiling": "autonomous", "work": "autonomous",
+                   "context": {"ceiling": "options", word: "autonomous"}}),
+            &format!("autonomy/context/{word}`"),
+        );
+    }
+}
+
 #[test]
 fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
     let mut f = fixture();
@@ -134,7 +216,7 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
     );
     assert_eq!(l.resolved.ceiling, Rung::Options);
     assert_eq!(l.source, CeilingSource::ItemRisk(Risk::Critical));
-    let err = amend_requirement(&f, mode("recommend:human_first:kept")).unwrap_err();
+    let err = amend_requirement(&f, mode("recommend:owner_first:kept")).unwrap_err();
     assert!(
         matches!(
             err,
@@ -145,7 +227,7 @@ fn the_risk_of_the_item_and_of_its_area_lower_the_ceiling() {
         ),
         "{err}"
     );
-    amend_requirement(&f, mode("options:human_first:kept")).unwrap();
+    amend_requirement(&f, mode("options:owner_first:kept")).unwrap();
 
     // A looser risk on the item does not lift the stricter ceiling of its area.
     let mut f = fixture();
@@ -230,7 +312,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
     f2.spec.file.autonomy.ceiling = Rung::Recommend;
     f2.spec.requirements.get_mut(&req()).unwrap().core.writes = vec![
         write(Mode::Autonomous, WriteAct::Created),
-        write(mode("recommend:human_first:kept"), WriteAct::Reviewed),
+        write(mode("recommend:owner_first:kept"), WriteAct::Reviewed),
     ];
     f2.save();
     assert!(!codes(&f2.check()).contains(&Code::AboveCeiling));
@@ -310,7 +392,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     // New code with no mode declared: the setup's default.
     name(&mut spec, "src/b.rs");
     let r = record_code(&mut spec, &req(), &sel("src/b.rs"), hash, None, &w);
-    assert_eq!(r, Recorded::New(spec.file.autonomy.default.into()));
+    assert_eq!(r, Recorded::New(Mode::Autonomous));
 }
 
 #[test]

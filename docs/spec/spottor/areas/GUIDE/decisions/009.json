@@ -101,7 +101,7 @@
     "author-default": "It adds a setting to the format for a case the guides can stop.",
     "person-default": "It records a mode no one named, and is wrong whenever an agent took part."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "mode": "fbf90a8b4ad7",

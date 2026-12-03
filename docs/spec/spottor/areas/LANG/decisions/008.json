@@ -174,7 +174,7 @@
     "notice": "Nothing is kept, so a hand edit or a merge that changes a definition goes unseen.",
     "silent": "A statement could then change its meaning unseen."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

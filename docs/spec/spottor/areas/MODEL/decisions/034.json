@@ -32,7 +32,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -44,7 +44,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -81,7 +81,7 @@
     "kept-id": "Ids that never repeat are for what is kept for good, and a note is not kept.",
     "reused-id": "An old mention would point at whichever note holds its id later."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

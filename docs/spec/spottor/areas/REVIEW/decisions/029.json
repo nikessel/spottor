@@ -129,7 +129,7 @@
     "first-write": "It never ends, and it counts as the agent's a choice that a human accepted.",
     "on-behalf": "It never ends, and it leaves out every kind but decisions."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "review": "c2a1ec96b178"

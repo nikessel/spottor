@@ -140,7 +140,7 @@
     "split": "A statement is split by the state of the code, and the two are merged again once the rest is built.",
     "status": "The lifecycle says whether a requirement holds, and a second meaning in it would join two questions in one field."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "anchor": "b7ac93b5cfea",

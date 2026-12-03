@@ -181,7 +181,7 @@
   "rejected": {
     "two": "In the old tool, authors mixed the two up."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

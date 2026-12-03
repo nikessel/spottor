@@ -378,7 +378,7 @@ pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
                 let d = Diagnostic::new(
                     Code::NewerFormat,
                     Subject::Spec,
-                    format!("the spec is written in format version {v}; this spottor reads format {}.x and older", FORMAT_VERSION.major),
+                    format!("the spec is written in format version {v}; this spottor reads format {}.x.0 and older", FORMAT_VERSION.major()),
                 )
                 .at(r.shown(spec_rel))
                 .help("install a newer spottor to read this spec");

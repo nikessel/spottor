@@ -158,7 +158,7 @@
     "hand": "Slow, and dates and links get lost.",
     "import": "A promise against the first non-goal."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

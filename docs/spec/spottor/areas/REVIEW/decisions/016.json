@@ -142,7 +142,7 @@
     "hide": "Work that is still wanted would then be out of sight.",
     "nothing": "Warnings about planned work hide the ones that matter."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -32,7 +32,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -42,7 +42,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -158,7 +158,7 @@
     "area-gate": "It still blocks code, where spottor only advises on when to start it. This option was put first.",
     "gate": "Needs, areas and requirements change all the time in a project, so a spec never stays reviewed as a whole."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

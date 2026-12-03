@@ -384,17 +384,21 @@ fn a_decision_without_a_reason_to_reject_an_option_lacks_context() {
 }
 
 #[test]
-fn a_one_way_requirement_rests_on_an_accepted_decision() {
+fn a_requirement_rated_never_rests_on_a_decision() {
     let (mut f, need) = base();
     let r = f.requirement("CORE", 1, ParentId::Need(need), &[]);
     let d = f.decision("CORE", 1);
-    f.spec.requirements.get_mut(&r).unwrap().lock_in = LockIn::OneWay;
+    // A major release can undo it, so it needs no decision.
+    f.spec.requirements.get_mut(&r).unwrap().lock_in = LockIn::Major;
     f.save();
-    assert_eq!(codes(&f.check()), vec![Code::OneWayWithoutDecision]);
+    assert_eq!(codes(&f.check()), vec![]);
+    f.spec.requirements.get_mut(&r).unwrap().lock_in = LockIn::Never;
+    f.save();
+    assert_eq!(codes(&f.check()), vec![Code::NeverWithoutDecision]);
     // A proposed decision is not yet accepted.
     f.cite(&r, &d);
     f.save();
-    assert_eq!(codes(&f.check()), vec![Code::OneWayWithoutDecision]);
+    assert_eq!(codes(&f.check()), vec![Code::NeverWithoutDecision]);
     f.spec.decisions.get_mut(&d).unwrap().core.status = Lifecycle::Active {
         since: fixtures::today(),
     };

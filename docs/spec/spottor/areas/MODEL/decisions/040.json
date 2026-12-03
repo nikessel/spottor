@@ -118,7 +118,7 @@
     "derived": "A state read from the items says nothing of a new area, or of one with no items left.",
     "lifecycle": "It changes every area file and adds rules that tie an area's state to its items."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "lifecycle": "967c06ea3f2b"

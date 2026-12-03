@@ -56,7 +56,7 @@ and how. Its prefix is a rung of the ladder:
   and fixes transcription errors, and proposes nothing of its own. It still raises a suspected
   error.
 - `options:ORDER:OUTCOME`: the agent lays out the options with their costs; the human chooses.
-  `human_first` means the human answers before seeing the agent's view (then `kept` their answer
+  `owner_first` means the human answers before seeing the agent's view (then `kept` their answer
   or `switched` to an option); `agent_first` means the agent's view comes first (then the human
   `picked` an option or answered their `own` way).
 - `recommend:ORDER:OUTCOME`: as `options`, with the agent's recommendation and why. Seen first,
@@ -70,8 +70,8 @@ Add `+discussed` to any mode but `autonomous` when the human asked for more or a
 answering. Records written before this shape hold `before:OLD`, the old value; no write names it.
 
 The spec sets a ceiling, for the spec and per area and kind; the strictest ceiling holds, and a
-write above it is refused (`delegated` counts as `autonomous`). The default mode is `autonomous`,
-so a write a human answered names its mode with `--mode`.
+write above it is refused (`delegated` counts as `autonomous`). A write that names no mode records
+`autonomous`, so a write a human answered names its mode with `--mode`.
 
 - **After the human answers an `options` question,** the agent says what it would have recommended
   and whether the answer changed its view. If it still differs, it says why, and says plainly if it

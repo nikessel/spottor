@@ -186,7 +186,7 @@ fn arrange(wanted: Code) -> Lab {
             let v: serde_json::Value = serde_json::from_str(&lab.fx.read("needs/901.json")).unwrap();
             lab.fx.write_raw("needs/901.json", &v.to_string());
         }
-        Code::NewerFormat => edit(lab, "spec.json", "\"version\": \"1.0\"", "\"version\": \"99.0\""),
+        Code::NewerFormat => edit(lab, "spec.json", "\"version\": \"1.0.0\"", "\"version\": \"99.0.0\""),
         Code::LevelFloor => config(lab, "[lints]\nmalformed-file = \"warn\"\n"),
         Code::StrayFile => lab.fx.write_raw("needs/notes.txt", "hello"),
         Code::IndexProblem => {
@@ -245,7 +245,7 @@ fn arrange(wanted: Code) -> Lab {
             lab.fx.area("YY", &["XX"]);
             lab.fx.save();
         }
-        Code::OneWayWithoutDecision => with_req(lab, |r| r.lock_in = LockIn::OneWay),
+        Code::NeverWithoutDecision => with_req(lab, |r| r.lock_in = LockIn::Never),
         Code::NonGoalWithoutGuard => {
             lab.fx.spec.non_goals.insert(
                 SpecId::new(n(1)),

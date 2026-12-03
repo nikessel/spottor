@@ -119,7 +119,7 @@
     "each-write": "It puts a way of working on every write, where the history of the setting already dates each change.",
     "fixed": "The human picks the way to disagree, and one fixed way cannot follow that."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

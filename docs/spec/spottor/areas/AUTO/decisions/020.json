@@ -118,7 +118,7 @@
     "item": "A check-in is an act, not something the spec states, and an item for each would crowd the spec.",
     "warning": "A warning blocks a push under a strict gate."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

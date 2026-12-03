@@ -174,7 +174,7 @@
     "person": "Most feedback would go unrecorded, since the person rarely runs spottor.",
     "viewer": "Opening is not reviewing, and the viewer keeps no state."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "review": "c2a1ec96b178"

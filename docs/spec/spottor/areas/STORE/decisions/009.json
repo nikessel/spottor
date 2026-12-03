@@ -145,7 +145,7 @@
   "rejected": {
     "one": "A large repository has parts with other needs."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

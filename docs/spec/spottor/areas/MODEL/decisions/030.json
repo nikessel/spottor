@@ -40,7 +40,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -52,7 +52,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -95,7 +95,7 @@
     "likelihood-only": "It cannot say that the evidence is thin, only that the claim is unlikely.",
     "split": "A need, a report or an assumption can each need both measures. The agent put this option first."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

@@ -153,7 +153,7 @@
   "rejected": {
     "hash": "The reviewer then has to search for the change alone."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

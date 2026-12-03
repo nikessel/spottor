@@ -180,7 +180,7 @@
     "git-date": "A claim would never fall due in a repository where nobody makes a commit, which is when it goes stale unseen.",
     "no-date": "It hides items that are due from the one command that everyone runs."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

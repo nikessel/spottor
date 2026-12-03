@@ -45,7 +45,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -55,7 +55,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -209,7 +209,7 @@
     "fold-questions": "A question is open and a decision is a choice, and keeping them apart keeps each simple to read. The agent put this option first.",
     "measurement": "A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

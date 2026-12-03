@@ -48,7 +48,7 @@ fn init(dir: &Path) {
             "spec",
             "--title",
             "Demo",
-            "--default-mode",
+            "--work",
             "autonomous",
             "--ceiling",
             "autonomous",
@@ -62,8 +62,42 @@ fn init_refuses_without_the_autonomy_setup() {
     let d = repo();
     let o = spottor(d.path(), &["init", "spec", "--title", "Demo"]);
     assert_eq!(o.status.code(), Some(2));
-    assert!(text(&o).contains("--default-mode"), "{}", text(&o));
+    assert!(text(&o).contains("--work"), "{}", text(&o));
     assert!(!d.path().join("spec/spec.json").exists());
+}
+
+#[test]
+fn init_needs_a_ceiling_and_a_working_mode() {
+    let d = repo();
+    let o = spottor(
+        d.path(),
+        &["init", "spec", "--title", "Demo", "--ceiling", "autonomous"],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("--work"), "{}", text(&o));
+    assert!(!d.path().join("spec/spec.json").exists());
+    let o = spottor(
+        d.path(),
+        &[
+            "init",
+            "spec",
+            "--title",
+            "Demo",
+            "--ceiling",
+            "autonomous",
+            "--work",
+            "recommend:agent_first",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    let spec: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(d.path().join("spec/spec.json")).unwrap())
+            .unwrap();
+    assert_eq!(
+        spec["autonomy"],
+        serde_json::json!({"ceiling": "autonomous", "work": "recommend:agent_first"})
+    );
+    assert_eq!(spec["format"]["version"], "1.0.0");
 }
 
 #[test]
@@ -95,7 +129,7 @@ fn a_requirement_before_any_area_is_refused_with_how_to_add_one() {
             "--risk",
             "low",
             "--lock-in",
-            "cheap",
+            "patch",
             "--enforcer",
             "construction",
         ],
@@ -156,7 +190,7 @@ fn need_requirement_and_decision_are_created_through_the_transaction() {
             "--rejected",
             "otherwise::Not so.::It does not.",
             "--lock-in",
-            "costly",
+            "major",
         ],
         vec![
             "new",
@@ -172,7 +206,7 @@ fn need_requirement_and_decision_are_created_through_the_transaction() {
             "--risk",
             "low",
             "--lock-in",
-            "cheap",
+            "patch",
             "--enforcer",
             "test:A type cannot see a file.",
             "--cites",
@@ -374,7 +408,7 @@ fn a_flag_the_kind_does_not_have_is_refused_before_anything_runs() {
             "--description",
             "The author.",
             "--lock-in",
-            "cheap",
+            "patch",
         ],
     );
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));

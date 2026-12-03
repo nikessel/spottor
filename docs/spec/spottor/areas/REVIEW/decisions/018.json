@@ -175,7 +175,7 @@
     "gate": "A due item anywhere fails the gate, so work in one area stops on a claim that came due in another.",
     "nothing": "A due item would then only be shown, so a review nobody does would wait for good, and nothing deferred may be forgotten."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

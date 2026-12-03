@@ -223,7 +223,7 @@
     "flat": "Risk would mean the same in every spec, where the risk of an area is meant to be read within its spec.",
     "strict": "A check is either right or wrong, at any risk."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

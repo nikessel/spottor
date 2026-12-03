@@ -178,7 +178,7 @@
   "rejected": {
     "rewrite": "A link from outside the spec would break."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

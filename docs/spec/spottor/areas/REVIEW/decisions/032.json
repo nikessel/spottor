@@ -89,5 +89,5 @@
     "never-seen": "A small fix would show in full again an item the human knows well.",
     "no-mark": "The human might not see that the item changed."
   },
-  "lock_in": "cheap"
+  "lock_in": "patch"
 }

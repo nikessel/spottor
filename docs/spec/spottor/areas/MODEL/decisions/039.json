@@ -126,6 +126,6 @@
     "shared-area": "It adds a setting and a rule to the citation check that few requirements would use.",
     "spec-wide": "A second id form is hard to take back once items cite it."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "answers": "MODEL-Q001"
 }

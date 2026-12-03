@@ -162,7 +162,7 @@
   "rejected": {
     "one": "The old edit command refused flags at run time."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

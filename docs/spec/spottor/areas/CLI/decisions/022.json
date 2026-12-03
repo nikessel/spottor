@@ -113,7 +113,7 @@
     "random": "Ids would have no order and would be hard to read out, and nikessel speaks much of the text.",
     "ranges": "Ranges are records that someone has to keep, where a renumber on merge needs none."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

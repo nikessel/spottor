@@ -174,7 +174,7 @@
     "point": "Nobody could later tell why it waits.",
     "reason": "The agent takes most deferrals, and without the mode no later study can tell its waits from the human's."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

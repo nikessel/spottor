@@ -8,9 +8,9 @@ use super::super::env::Run;
 use super::super::git::{Git, GitError};
 use super::super::{CliError, Env};
 use crate::model::Spec;
-use crate::model::history::{Rung, WriteAct, WriteRecord};
+use crate::model::history::{Mode, Rung, WorkMode, WriteAct, WriteRecord};
 use crate::model::setup::{
-    AutonomySetup, DefaultMode, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
+    AutonomySetup, FORMAT_VERSION, FormatRecord, Settings, SpecFile, Subjects,
 };
 use crate::store::atomic::write_atomic;
 use crate::store::config::CONFIG_FILE;
@@ -28,23 +28,23 @@ pub struct InitArgs {
     /// The product's proper name, the subject of its statements (defaults to the title).
     #[arg(long)]
     pub product: Option<String>,
-    /// The mode a write gets when it names none (asked first: no item before the setup). Only
-    /// `autonomous`: a write a human answered names its mode.
-    #[arg(long, value_name = "MODE", value_enum)]
-    pub default_mode: Option<DefaultMode>,
     /// The highest rung any write may take: facts_only, options, recommend or autonomous.
     #[arg(long, value_name = "RUNG")]
     pub ceiling: Option<Rung>,
+    /// How the agent works below the ceiling, unless an area or a kind says otherwise (asked
+    /// first: no item before the setup).
+    #[arg(long, value_name = "WORK")]
+    pub work: Option<WorkMode>,
 }
 
 const SETUP_HELP: &str = "init needs the autonomy setup before anything else:\n  \
---default-mode MODE   the mode a write gets when it names none: only autonomous, since a write a human\n                        \
-answered names what they saw and answered with --mode\n  \
---ceiling RUNG        the highest rung a write may take: facts_only, options, recommend or autonomous";
+--ceiling RUNG   the highest rung a write may take: facts_only, options, recommend or autonomous\n  \
+--work WORK      how the agent works below it: facts_only, options:owner_first, options:agent_first,\n                   \
+recommend:owner_first, recommend:agent_first or autonomous";
 
 /// Run `init`.
 pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
-    let (Some(default), Some(ceiling)) = (args.default_mode, args.ceiling) else {
+    let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
         return Err(CliError::Usage(SETUP_HELP.to_owned()));
     };
     let dir = if args.dir.is_absolute() {
@@ -82,8 +82,8 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         reasons: BTreeMap::new(),
         events: BTreeMap::new(),
         autonomy: AutonomySetup {
-            default,
             ceiling,
+            work,
             kinds: BTreeMap::new(),
             context: Default::default(),
         },
@@ -92,7 +92,7 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
         writes: vec![WriteRecord {
             date: env.today,
             act: WriteAct::Setup,
-            mode: writer.mode.clone().unwrap_or(default.into()),
+            mode: writer.mode.clone().unwrap_or(Mode::Autonomous),
             author: writer.author,
         }],
     };

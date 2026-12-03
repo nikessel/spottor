@@ -49,7 +49,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -59,7 +59,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -163,7 +163,7 @@
     "one": "A requirement that serves two parts is then split, or hides one of them. The agent put this option first, before the research.",
     "serves": "Its extra links are not counted, so a need that relies on them shows nothing under it. A reader must also tell two kinds of link apart."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

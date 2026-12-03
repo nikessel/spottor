@@ -35,7 +35,7 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",

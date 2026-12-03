@@ -36,7 +36,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -48,7 +48,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -85,7 +85,7 @@
     "beside": "Check would not read it, so it would go stale unseen, as the briefs outside the spec did.",
     "drafts": "Briefs outside the spec went stale unnoticed, since `check` did not see them."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "context": "12064106e223",

@@ -98,7 +98,7 @@
   "rejected": {
     "full": "An agent would get more than it can use."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

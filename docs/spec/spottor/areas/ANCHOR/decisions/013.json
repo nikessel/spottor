@@ -151,7 +151,7 @@
     "symbols": "A document or a whole directory could then not be governed.",
     "whole": "It cannot govern a section of a document or a directory, which the reach to any content asks for."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

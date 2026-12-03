@@ -183,7 +183,7 @@
   "rejected": {
     "none": "Time could not be split between specs."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

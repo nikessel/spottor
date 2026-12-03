@@ -190,7 +190,7 @@
     "markdown": "Two formats share one file, and a hand edit can break either.",
     "toml": "Nested types are awkward in it, and it takes longer to read."
   },
-  "lock_in": "one_way",
+  "lock_in": "never",
   "grounds": {
     "reports": {
       "EV-006": {

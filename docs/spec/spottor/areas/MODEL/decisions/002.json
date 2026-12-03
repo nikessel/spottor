@@ -37,7 +37,7 @@
     {
       "date": "2026-11-25",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -47,7 +47,7 @@
     {
       "date": "2026-11-25",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -163,7 +163,7 @@
     "declared": "It pays off only where a spec declares its own kinds, and the kinds are a fixed list.",
     "one-record": "A field left out on purpose and a field missing then look the same, and checks at run time do what the compiler would do."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {

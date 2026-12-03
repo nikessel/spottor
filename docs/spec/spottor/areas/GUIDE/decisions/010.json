@@ -85,7 +85,7 @@
     "markdown-items": "Markdown items do not fix the reading of a spec either, and they cost every read and write.",
     "views": "It keeps files that spottor writes in the repository, which nikessel ruled out."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "spec": "ccc01e7f959b"

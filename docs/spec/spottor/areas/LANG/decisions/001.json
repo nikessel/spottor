@@ -162,7 +162,7 @@
     "inherit": "A word could then mean two things in one area. An area that relies on another does not take in its words, which the old tool did.",
     "refine": "The two uses in the case behind it have no common core. A qualified word such as \"Postgres commit\" tells them apart with no other kind of definition."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

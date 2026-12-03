@@ -135,7 +135,7 @@
     "detail": "A one-line shape that would make the summary clear would be hidden.",
     "single": "A long shape would crowd the options, and a short one cannot show everything."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "code": "f61ccb9bc58e",

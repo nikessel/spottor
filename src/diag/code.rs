@@ -140,8 +140,8 @@ codes! {
     NeedWithoutGroup = ("M009", "need-without-group", Warn, Free, [Model]);
     /// An area that may depend on an area that does not exist, or on itself.
     UnknownAreaDependency = ("M010", "unknown-area-dependency", Deny, Free, [Model]);
-    /// A one-way requirement that cites no accepted decision.
-    OneWayWithoutDecision = ("M012", "one-way-without-decision", Deny, Free, [Model]);
+    /// A requirement rated `never` that cites no accepted decision.
+    NeverWithoutDecision = ("M012", "never-without-decision", Deny, Free, [Model]);
     /// A non-goal that names no guard.
     NonGoalWithoutGuard = ("M013", "non-goal-without-guard", Warn, Free, [Model]);
     /// A decision's answer to a question that only one of the two holds.

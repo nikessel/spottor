@@ -176,7 +176,7 @@
     "mode-author": "A choice the human delegated would look like one the agent made alone.",
     "mode-only": "A comparison of modes could not tell a person, an agent and a model apart."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

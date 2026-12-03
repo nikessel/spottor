@@ -44,7 +44,7 @@
     {
       "date": "2026-11-24",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"

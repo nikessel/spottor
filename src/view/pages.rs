@@ -805,8 +805,7 @@ fn area(spec: &Spec, code: &AreaCode, entry: &AreaEntry, rev: &Graph) -> String 
     }
     let resolved = spec.file.autonomy.resolve(None, Some(&a.autonomy));
     p.line(format!(
-        "- **Autonomy:** default {}, ceiling {}",
-        resolved.default,
+        "- **Autonomy:** ceiling {}",
         resolved.ceiling.as_str()
     ));
     for d in &a.deferrals {

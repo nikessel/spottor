@@ -140,7 +140,7 @@
   "rejected": {
     "non-goal": "A non-goal is for what a builder would add unasked."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

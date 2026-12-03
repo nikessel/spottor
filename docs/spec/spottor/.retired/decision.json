@@ -180,7 +180,7 @@
         "symbols": "A document or a whole directory could then not be governed.",
         "whole": "It cannot govern a section of a document or a directory, which the reach to any content asks for."
       },
-      "lock_in": "one_way",
+      "lock_in": "never",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -345,7 +345,7 @@
       "rejected": {
         "own": "Nothing else could check it, and the reviewed content could not be found in git by it."
       },
-      "lock_in": "one_way",
+      "lock_in": "never",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -594,7 +594,7 @@
         "delegated": "Who asked belongs to the author of the write, not to the rung.",
         "fewer": "It loses how much the human took part, which a comparison of modes is about."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -817,7 +817,7 @@
       "rejected": {
         "item": "Acts such as a review hold choices of their own."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -933,7 +933,7 @@
       "rejected": {
         "commit": "It is costly to build, and the confidence in it was low."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1157,7 +1157,7 @@
         "fuller": "Change to code needs a read of the history, and time per rung a guess, and both can follow when a study asks for them.",
         "none": "The comparison would need a script for each question."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1358,7 +1358,7 @@
       "rejected": {
         "warning": "A warning blocks a push under a strict gate."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1580,7 +1580,7 @@
         "random": "Ids would have no order and would be hard to read out, and nikessel speaks much of his text.",
         "ranges": "Ranges are records that someone has to keep, where a renumber on merge needs none."
       },
-      "lock_in": "one_way",
+      "lock_in": "never",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1663,7 +1663,7 @@
       "rejected": {
         "text": "A program would parse prose."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1755,7 +1755,7 @@
       "rejected": {
         "cases": "It misses the next case."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -1975,7 +1975,7 @@
         "per-area": "It asks the most of an author, and a spec with one subject, such as this one, would get nothing from it.",
         "product": "It allows less than the answer of session 1, which lets a requirement name a system as its subject."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-002": {
@@ -2216,7 +2216,7 @@
         "group": "It rewrites each need, which nikessel has not asked for. The agent put this option first, with an example that the check on modal words refuses.",
         "story": "It is longer, so the limit of words binds sooner, and what a user wants is harder to test."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -2276,7 +2276,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2286,7 +2286,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2416,7 +2416,7 @@
         "one-word": "One word cannot say both how sure the evidence is and how likely the claim is. The agent put this option first when the scale was asked.",
         "split": "A need, a report or an assumption can each need both measures. The agent put this option first when the measures were asked."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -2491,7 +2491,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2501,7 +2501,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2629,7 +2629,7 @@
         "need-grade": "It holds one grade where each group needs its own.",
         "one-base": "It is unable to give one need two grades for two groups."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -2690,7 +2690,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2700,7 +2700,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -2821,7 +2821,7 @@
         "retire": "A finding is not part of the record as a need or a requirement is.",
         "reused-id": "An old mention would point at whichever note holds its id later."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -2887,7 +2887,7 @@
         {
           "date": "2026-11-26",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "agent": {
               "name": "claude",
@@ -2899,7 +2899,7 @@
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "agent": {
               "name": "claude",
@@ -3004,7 +3004,7 @@
         "decisions": "Requirements, needs and the other kinds are also written without the human, and need the same account.",
         "unattended": "An item decided with a human needs its account too, so that it is clear later how a wrong choice came about."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "terms": {
           "context": "12064106e223",
@@ -3191,7 +3191,7 @@
         "risk": "What a reader needs follows what they know of the item, not its risk. The level of each check is set in one place already.",
         "rung": "The length would follow how the item was written, while every item is written in full."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "terms": {
           "kind": "7df5cf60a4d5"
@@ -3396,7 +3396,7 @@
         "rust-only": "A spec could then not govern code in other languages, and a user would wait for a release to add one.",
         "tree-sitter": "It needs a dependency written in another language."
       },
-      "lock_in": "one_way",
+      "lock_in": "never",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -3498,7 +3498,7 @@
       "rejected": {
         "doctests": "A doctest is an example, not a test of the requirement."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -3596,7 +3596,7 @@
       "rejected": {
         "daemon": "No parser yet shows the need."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -3678,7 +3678,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3688,7 +3688,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3817,7 +3817,7 @@
         "few": "The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.",
         "items-and-areas": "It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -3876,7 +3876,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -3886,7 +3886,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -4016,7 +4016,7 @@
         "event-alone": "An event that never comes leaves its waits forgotten, which deferral exists to stop.",
         "open-list": "A list that every check shows is still ignored, which is the forgetting that deferral exists to stop."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -4073,7 +4073,7 @@
         {
           "date": "2026-11-25",
           "act": "created",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -4083,7 +4083,7 @@
         {
           "date": "2026-11-25",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "person": {
               "name": "nikessel"
@@ -4212,7 +4212,7 @@
         "every-item": "Its reach is fixed, where each spec has to be able to set which kinds it covers.",
         "guide": "The one case that matters is then forgotten."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-003": {
@@ -4408,7 +4408,7 @@
         "owner": "The writes would then no longer say who wrote each version and at which mode, and what the person said would have no place.",
         "status": "A review says who saw the item, not where it stands, so one lifecycle stays."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "terms": {
           "context": "12064106e223",
@@ -4579,7 +4579,7 @@
         "opened": "It needs state in the viewer, and opening is not reading.",
         "rung": "An item seen a year ago would show like one seen today."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "terms": {
           "review": "c2a1ec96b178"
@@ -4781,7 +4781,7 @@
         "none": "A newer format would then be misread.",
         "pin": "A pin is set by hand and goes stale, and it says nothing of which format the files are in."
       },
-      "lock_in": "costly",
+      "lock_in": "major",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -4857,7 +4857,7 @@
         {
           "date": "2026-11-26",
           "act": "status",
-          "mode": "before:options:human_first",
+          "mode": "before:options:owner_first",
           "author": {
             "agent": {
               "name": "claude",
@@ -4883,7 +4883,7 @@
       "rejected": {
         "one": "A repository can hold several products."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {
@@ -5080,7 +5080,7 @@
       "rejected": {
         "on-demand": "A reader would need the tool."
       },
-      "lock_in": "cheap",
+      "lock_in": "patch",
       "grounds": {
         "reports": {
           "EV-006": {

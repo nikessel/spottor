@@ -149,7 +149,7 @@
   "rejected": {
     "daemon": "A process that outlives the run adds state that can go wrong, and none is needed yet."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

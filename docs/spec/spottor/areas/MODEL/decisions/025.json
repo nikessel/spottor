@@ -170,7 +170,7 @@
     "sections": "Every item would hold the same sections, whether it needs them or not, and no part is short enough to read first.",
     "single": "How much is shown would follow how the item was written, not what the reader knows."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "context": "12064106e223"

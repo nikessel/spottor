@@ -185,7 +185,7 @@
   "rejected": {
     "assumption": "It doubles the items, each with one citer."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

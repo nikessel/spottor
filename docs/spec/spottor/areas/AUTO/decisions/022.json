@@ -148,7 +148,7 @@
     "history-only": "Someone who does not know would have to record a guess as fact.",
     "warn": "A warning alone gives no spec the refusal that a ceiling is for."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "ceiling": "7fec1e26ff70",

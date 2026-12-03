@@ -237,7 +237,7 @@
     "notes": "It lives outside the spec, is not pushed by default, and gives agent or human rather than a rung.",
     "requirement": "Shared code would carry as many modes as requirements, and linking existing code would overwrite how it was written."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

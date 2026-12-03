@@ -154,7 +154,7 @@
     "silent": "A rephrase that changes the meaning would then pass unseen.",
     "unmarked": "A reviewer who cannot tell a rephrase from a new meaning reads every change in full, and the mark makes most of these reviews short."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

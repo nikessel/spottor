@@ -108,7 +108,7 @@
     "each": "No one value would say whether the item changed, so a reader would compare every anchor in turn.",
     "union": "A report could then not say which anchor changed."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -40,7 +40,7 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -52,7 +52,7 @@
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -146,7 +146,7 @@
     "id": "The reader has to read the whole report to find the part that matters.",
     "section": "It points at a section, not at the sentence, and the reader has to open the report."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "pin": "b2330f76ed97",

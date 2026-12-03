@@ -1,6 +1,6 @@
 {
   "format": {
-    "version": "1.0"
+    "version": "1.0.0"
   },
   "title": "spottor",
   "settings": {
@@ -45,8 +45,16 @@
     "runtime-files": "The behaviour depends on files read at run time, where the compiler does not reach."
   },
   "autonomy": {
-    "default": "autonomous",
-    "ceiling": "autonomous"
+    "ceiling": "autonomous",
+    "work": "autonomous",
+    "kinds": {
+      "decision": {
+        "work": "recommend:agent_first"
+      },
+      "question": {
+        "work": "recommend:agent_first"
+      }
+    }
   },
   "criticality": {
     "level": "low",
@@ -56,7 +64,7 @@
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -427,6 +435,18 @@
       "date": "2026-11-26",
       "act": "setup",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "setup",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

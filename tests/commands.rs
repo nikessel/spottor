@@ -132,7 +132,7 @@ fn spec_in(dir: &Path) {
             "spec",
             "--title",
             "Demo",
-            "--default-mode",
+            "--work",
             "autonomous",
             "--ceiling",
             "autonomous",
@@ -215,7 +215,7 @@ fn spec_in(dir: &Path) {
             "--options-file",
             "decision.toml",
             "--lock-in",
-            "costly",
+            "major",
         ],
     );
     requirement(dir, "CORE", &["--cites", "CORE-D001"]);
@@ -239,7 +239,7 @@ fn requirement(dir: &Path, area: &str, extra: &[&str]) -> String {
         "--risk",
         "low",
         "--lock-in",
-        "cheap",
+        "patch",
         "--enforcer",
         "test:A type cannot see a file.",
     ];
@@ -651,7 +651,7 @@ fn a_decision_answers_a_question_on_both_sides() {
             "--rejected",
             "toml::TOML.::Awkward enums.",
             "--lock-in",
-            "cheap",
+            "patch",
             "--answers",
             "CORE-Q001",
         ],
@@ -798,10 +798,10 @@ fn check_against_a_base_reports_only_the_errors_that_are_new() {
     let dir = d.path();
     spec_in(dir);
     requirement(dir, "CORE", &[]);
-    // An error already at the base: a one-way requirement that cites no accepted decision.
+    // An error already at the base: a requirement rated never that cites no accepted decision.
     let path = dir.join("spec/areas/CORE/requirements/002.json");
     let req = read(dir, "spec/areas/CORE/requirements/002.json");
-    fs::write(&path, req.replace("\"cheap\"", "\"one_way\"")).unwrap();
+    fs::write(&path, req.replace("\"patch\"", "\"never\"")).unwrap();
     commit_all(dir, "base");
     // The error moves with its item, so the move is not refused and the error is not new.
     ok(dir, &["move", "CORE-R002", "--to", "SHIP"]);
@@ -860,7 +860,7 @@ fn an_item_of_a_merged_branch_whose_id_collides_takes_the_next_free_id() {
             "--rejected",
             "drop::Drop.::It breaks.",
             "--lock-in",
-            "cheap",
+            "patch",
         ],
     );
     ok(dir, &["link", "CORE-R002", "CORE-D002"]);
@@ -939,7 +939,7 @@ fn the_main_branch_is_found_from_origin_head_then_main_then_master() {
             "spec",
             "--title",
             "Demo",
-            "--default-mode",
+            "--work",
             "autonomous",
             "--ceiling",
             "autonomous",
@@ -1119,7 +1119,7 @@ fn no_id_is_given_while_the_retired_file_of_its_kind_does_not_read() {
             "--risk",
             "low",
             "--lock-in",
-            "cheap",
+            "patch",
             "--enforcer",
             "test:A type cannot see a file.",
         ],

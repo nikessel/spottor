@@ -109,7 +109,7 @@
   "rejected": {
     "cases": "It misses the next case, which is where guidance matters most."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -182,7 +182,7 @@
     "allow": "A comment that names a requirement goes stale without a check.",
     "checked": "A live id still passes the check when its requirement changes, and the link would be kept twice."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

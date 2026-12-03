@@ -116,7 +116,7 @@
     "inline": "One sentence repeated in most requirements hides the few reasons that are their own.",
     "particular": "For most requirements the honest reason is the common one, and new words for it would only hide that."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "decisions": {
       "ANCHOR-D005": {

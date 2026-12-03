@@ -115,7 +115,7 @@
   "rejected": {
     "manual": "They are not repeated."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

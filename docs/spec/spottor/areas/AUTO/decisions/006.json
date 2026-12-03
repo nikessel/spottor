@@ -182,7 +182,7 @@
     "model": "Every area would cite the item model for it.",
     "split": "It puts one subject in two areas, and the item model grows by the ceilings and risk."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

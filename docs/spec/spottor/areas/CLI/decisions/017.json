@@ -118,7 +118,7 @@
   "rejected": {
     "workspace": "Nothing needs a second crate yet."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

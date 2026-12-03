@@ -86,7 +86,7 @@ pub enum Risk {
     Critical,
 }
 
-/// How hard a choice is to undo.
+/// The kind of release that can undo a choice, from the least: a rating that never changes with time.
 #[derive(
     Debug,
     Clone,
@@ -102,12 +102,14 @@ pub enum Risk {
 )]
 #[serde(rename_all = "snake_case")]
 pub enum LockIn {
-    /// A setting or policy.
-    Cheap,
-    /// A format or code rewrite.
-    Costly,
-    /// Public once released or cited.
-    OneWay,
+    /// A patch release can undo it: its users see no difference.
+    Patch,
+    /// A minor release can undo it, by adding, with the old way kept and deprecated.
+    Minor,
+    /// Only a major release can undo it: users' files, scripts or tools must change, with a migration.
+    Major,
+    /// No release can undo it.
+    Never,
 }
 
 /// Behaviour shared by every kind with an id.
@@ -808,5 +810,23 @@ impl Item for Spike {
     }
     fn unpinned(&self) -> Vec<ItemId> {
         self.report.iter().cloned().map(ItemId::Report).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_lock_in_rating_reads_patch_minor_major_or_never() {
+        let read = |s: &str| serde_json::from_str::<LockIn>(&format!("\"{s}\""));
+        let ratings: Vec<LockIn> = ["patch", "minor", "major", "never"]
+            .into_iter()
+            .map(|s| read(s).unwrap())
+            .collect();
+        assert!(ratings.windows(2).all(|w| w[0] < w[1]), "{ratings:?}");
+        for old in ["cheap", "costly", "one_way"] {
+            assert!(read(old).is_err(), "{old}");
+        }
     }
 }

@@ -44,7 +44,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -56,7 +56,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -68,7 +68,7 @@
     {
       "date": "2026-11-27",
       "act": "context",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -117,7 +117,7 @@
     "decisions": "Requirements, needs and the other kinds are also written without the human, and need the same account.",
     "unattended": "An item decided with a human needs its account too, so that it is clear later how a wrong choice came about."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "context": "12064106e223"

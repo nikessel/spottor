@@ -170,7 +170,7 @@
   "rejected": {
     "never": "The record would then rest on memory alone."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-006": {

@@ -226,7 +226,7 @@
     "per-period": "It adds many small files to read, for a few periods a day.",
     "ref": "A ref is not pushed or fetched by default, so the activity log would be missing where the repository is fetched."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-006": {

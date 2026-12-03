@@ -1,4 +1,4 @@
-# spottor's on-disk format (format version 1.0)
+# spottor's on-disk format (format version 1.0.0)
 
 This is the format the converter writes and spottor reads. The types in `src/model/` are the
 reference; this page says how they look on disk.
@@ -12,7 +12,7 @@ reference; this page says how they look on disk.
 - **Malformed files never load in part.** Invalid JSON, a value of the wrong shape, or an unknown
   field makes the whole file unread (`S001 malformed-file`, always an error); the rest of the spec
   still loads, and the file's id is never given out again while the file exists.
-- **Enums** are `snake_case`. A unit variant is a string (`"cheap"`); a variant with data is an
+- **Enums** are `snake_case`. A unit variant is a string (`"patch"`); a variant with data is an
   object with one key (`{"proposed": {"since": "2026-11-25"}}`).
 - **Dates** are `YYYY-MM-DD`.
 - **Ids:** spec-wide `NEED-NNN` (need), `WONT-NNN` (non-goal), `DIM-NNN` (dimension),
@@ -78,7 +78,7 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
 "review": {"rephrases": [{"from": "0123456789ab", "to": "ba9876543210"}],
            "notes": [{"date": "2026-11-25", "note": "The new ruling still holds."}],
            "weak_grounds": {"CORE-A001": "One sentence on why the item goes ahead."}},
-"writes": [{"date": "2026-11-25", "act": "created", "mode": "options:human_first:kept",
+"writes": [{"date": "2026-11-25", "act": "created", "mode": "options:owner_first:kept",
             "author": {"person": {"name": "nikessel"}}}]
 ```
 
@@ -113,15 +113,17 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
 - **Mode:** one string, naming what the human saw and how they answered:
   `"autonomous"` (the setup let the agent choose), `"delegated"` (the human told the agent to
   decide), `"facts_only"`, `"options:agent_first:picked|own"`,
-  `"options:human_first:kept|switched"`, `"recommend:agent_first:took|other|own"`,
-  `"recommend:human_first:kept|took|other"`, each but `autonomous` with `+discussed` where the
+  `"options:owner_first:kept|switched"`, `"recommend:agent_first:took|other|own"`,
+  `"recommend:owner_first:kept|took|other"`, each but `autonomous` with `+discussed` where the
   human asked for more or argued first (`"recommend:agent_first:took+discussed"`);
   `"unknown:why"`; and `"before:OLD"` for a record written before, which no new write may name
-  (`OLD` a value of the old ladder: `facts_only`, `options:ORDER`, `recommend:ORDER` or
-  `autonomous`, with `+delegated` where the agent's author recorded the choice as delegated). Any
+  (`OLD` a working mode: `facts_only`, `options:ORDER`, `recommend:ORDER` or
+  `autonomous`, `ORDER` being `owner_first` or `agent_first`, with `+delegated` where the agent's author recorded the choice as delegated). Any
   other string does not load (`S001`). A **rung** (a ceiling) is `facts_only`, `options`,
   `recommend` or `autonomous`; a mode's rung is its prefix, `delegated` counting as `autonomous`
-  and `before:OLD` as `OLD`'s.
+  and `before:OLD` as `OLD`'s. A **working mode** is `facts_only`, `options:owner_first`,
+  `options:agent_first`, `recommend:owner_first`, `recommend:agent_first` or `autonomous`, in that
+  order from the strictest.
 - **Author:** `{"person": {"name"}}` or `{"agent": {"name", "model", "acting_for"}}`.
 - **Grade:** `{"confidence": C, "likelihood": L, "review": POINT}`; `likelihood` only when C is
   `high` or `very_high` (else the file does not load: `M003 likelihood-below-high`). C:
@@ -165,7 +167,7 @@ such as `briefing-02-item-model.md`), `grade`, `content` (12-hex blake3 of the m
 reviewed).
 
 **Requirement** (`areas/CODE/requirements/NNN.json`): core, `statement`, `parents`, `risk`
-(`low`|`medium`|`high`|`critical`), `lock_in` (`cheap`|`costly`|`one_way`), `enforcers`,
+(`low`|`medium`|`high`|`critical`), `lock_in` (`patch`|`minor`|`major`|`never`: the kind of release that can undo it), `enforcers`,
 `anchors`, `cites`.
 
 ```json
@@ -174,7 +176,7 @@ reviewed).
     {"parent": "CORE-R002", "revision": "0123456789ab", "reason": "It also covers this part."}
   ],
   "risk": "low",
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "enforcers": ["construction", {"test": {"why_not_stronger": "A cycle is a property of the graph."}}],
   "anchors": {"implementation": ["src/model/checks.rs"],
               "enforcer": [{"class": "test", "selector": "tests/model.rs::a_cycle"}]},
@@ -239,7 +241,7 @@ left (the id was provisional and is the main branch's item's).
 
 ```json
 {
-  "format": {"version": "1.0"},
+  "format": {"version": "1.0.0"},
   "title": "spottor",
   "settings": {"word_limit": 25, "wait": "4w"},
   "subjects": {"product": "spottor", "systems": ["git"]},
@@ -249,24 +251,26 @@ left (the id was provisional and is the main branch's item's).
   "reasons": {"no-files": "The area reads and writes no files …"},
   "events": {"second-user": {"how_you_will_know": "A second user opens an issue.",
                              "backstop": "2027-06-01", "fired": "2027-02-01"}},
-  "autonomy": {"default": "autonomous", "ceiling": "autonomous",
-               "kinds": {"decision": {"ceiling": "recommend"}},
-               "context": {"default": "autonomous", "ceiling": "autonomous"}},
+  "autonomy": {"ceiling": "autonomous", "work": "autonomous",
+               "kinds": {"decision": {"ceiling": "recommend", "work": "recommend:agent_first"}},
+               "context": {"ceiling": "autonomous"}},
   "risk_binding": {"high": "recommend", "critical": "options"},
   "criticality": {"level": "low", "cost": "A bug costs rework, not data."},
   "writes": [ … ]
 }
 ```
 
-`format.version` (`MAJOR.MINOR`) is read first. A newer major than the build knows is refused
+`format.version` (`MAJOR.MINOR.0`, a semantic version whose patch number is always zero, with no
+pre-release or build part; any other does not load) is read first. A newer major than the build knows is refused
 with `S003 newer-format`. A newer minor only adds fields: the build reads the spec, skipping the
 fields it does not know, and refuses to write it (and `fmt` leaves it as it is). Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
-`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. A default mode can only be
-`autonomous`: a write a human answered names what they saw and answered, which no default knows.
-`autonomy.context` (and the same
-in an area) sets the default and the ceiling of a write of context, apart from the kinds and the
-risk binding: the area's entry, else the spec's, else `autonomous`.
+`@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy` holds a ceiling
+and a working mode (`work`), each of which a kind may change; the working mode tells the agent how
+to work below the ceiling and is never written into a record. A write that names no mode records
+`autonomous`. `autonomy.context` (and the same in an area) holds only the ceiling of a write of
+context, apart from the kinds and the risk binding: the strictest of the area's and the spec's,
+else `autonomous`.
 
 ## `areas/CODE/area.json`
 
@@ -277,7 +281,7 @@ risk binding: the area's entry, else the spec's, else `autonomous`.
   "may_depend_on": ["REVIEW"],
   "subjects": ["index"],
   "risk": "low",
-  "autonomy": {"default": "autonomous", "ceiling": "autonomous", "kinds": {}},
+  "autonomy": {"ceiling": "autonomous", "work": "options:owner_first", "kinds": {}},
   "conditions": {"DIM-001": {"excluded": "@no-files"}, "DIM-002": "applies"},
   "deferrals": [],
   "writes": []
@@ -286,9 +290,9 @@ risk binding: the area's entry, else the spec's, else `autonomous`.
 
 An item cites an item of another area only when its own area lists that area in `may_depend_on`
 (`M007`). `subjects` names systems that the requirements of this area alone may name as their
-subject, beside the product and the systems of `spec.json` (`L004`). The resolved default mode of
-a write is the most specific layer that sets one (area kind, area, spec kind, spec); its ceiling is
-the strictest of them.
+subject, beside the product and the systems of `spec.json` (`L004`). An area's setup
+sets any of `ceiling`, `work`, `kinds` and `context`; a write's ceiling is the strictest of the
+layers (area kind, area, spec kind, spec).
 
 ## `dictionary.json`
 
@@ -456,7 +460,7 @@ was written at.
 A hash is 12 to 64 lower-case hex digits. A requirement that names a selector with no record is an
 error (`C011 code-record-missing`), and so is a record that no requirement names, live or retired
 (`C012 code-record-orphan`). `anchor` makes the record when it first names the code, with the mode
-`--code-mode` declares, else the mode of the write, else the setup's default; code that already
+`--code-mode` declares, else the mode of the write, else `autonomous`; code that already
 has a record keeps its hash and its mode unless `--code-mode` is given. A mode above the ceiling
 of any live requirement that names the code is refused. `--remove` drops the record once no
 requirement names the code. A record holds no history; git has it.

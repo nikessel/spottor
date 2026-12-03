@@ -141,7 +141,7 @@
   "rejected": {
     "ids": "Requirements would name code by an id a reader has to look up, and the ids would collide across branches."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "terms": {
       "code record": "1371422e877e",

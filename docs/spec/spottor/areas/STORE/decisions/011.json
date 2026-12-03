@@ -32,7 +32,7 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -44,7 +44,7 @@
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -150,7 +150,7 @@
     "docs": "Nothing holds them to the code, so they drift.",
     "printed": "There is no file to read without the tool, and the comment on each option would live in the code."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "terms": {
       "code": "f61ccb9bc58e",

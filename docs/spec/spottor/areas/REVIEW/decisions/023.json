@@ -40,7 +40,7 @@
     {
       "date": "2026-11-27",
       "act": "created",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -52,7 +52,7 @@
     {
       "date": "2026-11-27",
       "act": "status",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -64,7 +64,7 @@
     {
       "date": "2026-11-27",
       "act": "context",
-      "mode": "before:options:human_first",
+      "mode": "before:options:owner_first",
       "author": {
         "agent": {
           "name": "claude",
@@ -107,7 +107,7 @@
     "few": "The work that waits is of every kind, from part of a model to a design decision. A question for each wait is too much.",
     "items-and-areas": "It lists what can wait, where most things have to be able to wait; which ones is for REVIEW-D014."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {

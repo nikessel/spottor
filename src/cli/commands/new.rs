@@ -15,7 +15,7 @@ use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
 use crate::model::context::{ChoiceOption, ContextLevel};
-use crate::model::history::{Author, Rung, WriteAct};
+use crate::model::history::{Author, Mode, Rung, WriteAct};
 use crate::model::id::{
     AreaCode, AreaId, AssumptionId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
     QuestionId, ReportId, SpecId, SpikeId,
@@ -266,7 +266,7 @@ pub struct RequirementArgs {
     /// Risk relative to the area.
     #[arg(long, value_enum)]
     pub risk: Risk,
-    /// How hard it is to undo.
+    /// The kind of release that can undo it: patch, minor, major or never.
     #[arg(long, value_enum)]
     pub lock_in: LockIn,
     /// An enforcer: `construction`, or `analysis:WHY`, `test:WHY`, `inspection:WHY` saying why a stronger class cannot.
@@ -310,7 +310,7 @@ pub struct DecisionArgs {
     /// The question and the options from a TOML file, as `spottor options --file` reads it.
     #[arg(long, value_name = "PATH")]
     pub options_file: Option<std::path::PathBuf>,
-    /// How hard it is to undo.
+    /// The kind of release that can undo it: patch, minor, major or never.
     #[arg(long, value_enum)]
     pub lock_in: LockIn,
     /// A decision, assumption or report it rests on.
@@ -699,13 +699,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             // A choice an agent took for a human, handed over (`delegated`) or let by the setup
             // (`autonomous`), is listed by `stats on-behalf`, so it says whom it was for, how sure
             // the agent is, and why.
-            let mode = writer.mode.clone().unwrap_or_else(|| {
-                let area = spec.areas.get(&a.area).map(|e| &e.area.autonomy);
-                spec.file
-                    .autonomy
-                    .resolve(Some(ItemKind::Decision), area)
-                    .default
-            });
+            let mode = writer.mode.clone().unwrap_or(Mode::Autonomous);
             if let Author::Agent { acting_for, .. } = &writer.author
                 && mode.rung() == Some(Rung::Autonomous)
                 && on_behalf.is_none()
