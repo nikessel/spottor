@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The rules for writing context hold for every kind, so they are one guide, `spottor guide context`, which the method guide points to.",
-    "overview": "It holds the principles, what each level holds by kind, how deep to show an item by when a human last saw it, recording a person's reviews, and keeping context current.\n\nThe test checks that the guide prints with its main sections, and that the method guide names it; whether its text matches the decisions on context (MODEL-D024, D025, D027 and D035 to D038; REVIEW-D020, D022 and D029 to D032) is checked by reading.",
+    "overview": "It holds the principles, what each level holds by kind, how deep to show an item by when the owner last saw it, recording a person's reviews, and keeping context current.\n\nThe test checks that the guide prints with its main sections, and that the method guide names it; whether its text matches the decisions on context (MODEL-D024, D025, D027 and D035 to D038; REVIEW-D020, D022 and D029 to D032) is checked by reading.",
     "record": "Written from parts 1 and 2 of the draft `docs/drafts/context-writing.md`, which nikessel agreed to in round 3 on 2026-11-26.",
     "refs": [
       {
@@ -29,7 +29,7 @@
     ],
     "as_of": {
       "revision": "e7c32d234e37",
-      "code": "48c6822a2322"
+      "code": "ef8164a2b6d0"
     }
   },
   "review": {
@@ -43,6 +43,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-001 (naming the author where it named a developer) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -142,13 +146,61 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print a guide on writing context.",
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "ce83932fb374"
+      "revision": "2cc6a1df3b5f"
     }
   ],
   "risk": "low",

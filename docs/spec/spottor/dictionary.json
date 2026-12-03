@@ -5,7 +5,7 @@
         "plural": "activity logs"
       }
     },
-    "definition": "The file in a spec that holds each period in which a human was active, and each check-in.",
+    "definition": "The file in a spec that holds each period in which the owner was active, and each check-in.",
     "status": "approved"
   },
   "amend": {
@@ -38,7 +38,7 @@
         "plural": "authors"
       }
     },
-    "definition": "The person who writes the items of a spec and edits them later.",
+    "definition": "Who made a write: a person, or an agent that acts for an owner.",
     "status": "approved"
   },
   "backstop": {
@@ -110,7 +110,7 @@
         "plural": "check-ins"
       }
     },
-    "definition": "A session in which the human says from memory what was built and why, and the agent gives the facts but not the answers.",
+    "definition": "A session in which the owner says from memory what was built and why, and the agent gives the facts but not the answers.",
     "status": "approved"
   },
   "citation": {
@@ -231,7 +231,7 @@
         "plural": "current specs"
       }
     },
-    "definition": "The spec that a file in the git directory names, to which the active time of a human counts.",
+    "definition": "The spec that a file in the git directory names, to which the active time of the owner counts.",
     "status": "approved"
   },
   "custom parser": {
@@ -485,7 +485,7 @@
         "plural": "modes"
       }
     },
-    "definition": "How an item, a write or the code of a requirement was written: the rung of the agent and the order in which the human and the agent answered.",
+    "definition": "How an item, a write or the code of a requirement was written: the rung of the agent and the order in which the owner and the agent answered.",
     "status": "approved"
   },
   "named event": {
@@ -550,7 +550,7 @@
         "plural": "periods"
       }
     },
-    "definition": "A time in which a human was active, from a toggle on to a toggle off or a timeout.",
+    "definition": "A time in which the owner was active, from a toggle on to a toggle off or a timeout.",
     "status": "approved"
   },
   "petgraph": {

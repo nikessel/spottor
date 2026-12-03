@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "CLI-D008 gives three exit codes: 0 when nothing denies, 1 when something denies, 2 when the command could not run. It places none of three cases: a write the rules refuse, a spec that does not read under `render` or `fmt`, and no spec at all. A script acts on the code, so a misplaced case gives the wrong advice.",
-    "overview": "What spottor does, run against the binary on 2026-11-26:\n- every error a command returns goes through one path that exits 2, including a write refused for the errors it would add or for a mode above its ceiling (the highest rung a write may take);\n- `render` and `fmt` print \"cannot be read\" and exit 1 on a spec that does not parse, as `check` would;\n- with no spec found, `check`, `render` and every write stop with a usage error (2), while `fmt` finds nothing to format and exits 0.\n\nNo guide states the codes.\n\n**Suggested:** refusal-is-1. 1 then always means \"the spec or the change is wrong, read the errors\", and 2 \"fix the setup\", so a retry on 2 never repeats a refusal.\n\n**Why you:** the codes are a contract with every hook and script that calls spottor, yours included, and no human has reviewed the decision they rest on.",
+    "overview": "What spottor does, run against the binary on 2026-11-26:\n- every error a command returns goes through one path that exits 2, including a write refused for the errors it would add or for a mode above its ceiling (the highest rung a write may take);\n- `render` and `fmt` print \"cannot be read\" and exit 1 on a spec that does not parse, as `check` would;\n- with no spec found, `check`, `render` and every write stop with a usage error (2), while `fmt` finds nothing to format and exits 0.\n\nNo guide states the codes.\n\n**Suggested:** refusal-is-1. 1 then always means \"the spec or the change is wrong, read the errors\", and 2 \"fix the setup\", so a retry on 2 never repeats a refusal.\n\n**Why you:** the codes are a contract with every hook and script that calls spottor, yours included, and no owner has reviewed the decision they rest on.",
     "detail": "**Scenarios.**\n- `spottor new need --title Fast --statement \"The user gets a report.\"` is refused, since the statement follows no requirement pattern, and nothing is written. It exits 2, so a script that retries on 2, expecting a held lock, retries it for ever.\n- A pre-commit hook reads 1 as \"show the spec's errors\" and 2 as \"check the install\". A refused write under 2 gets the second advice.\n- `spottor fmt --check` in a directory with no spec passes, while `spottor check` there fails.\n\n**Comparable tools.** ESLint gives 0, 1 for errors found, and 2 for a bad configuration or a crash. git exits 1 when a push is rejected and 128 on a fatal error. toulmin 0.6.0 ended a refused edit and a failed run alike with 1.\n\n**Effort.** Small: the mapping in `report_error`, two commands, and the tests that assert 2 for a refusal.",
     "record": "Found by the fidelity review after the build (2026-11-25, finding 34): the decision does not say which code a refused write gives, and `fmt` and `render` differ when there is no spec. The reviewers left it to nikessel as RV-RULE-08 (`docs/drafts/review/04-rulings-b.md`). Checked against the code on 2026-11-26: the finding holds as written.",
     "refs": [
@@ -37,6 +37,18 @@
       "date": "2026-11-26",
       "act": "created",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

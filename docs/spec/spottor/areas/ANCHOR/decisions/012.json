@@ -8,7 +8,7 @@
   "context": {
     "summary": "How spottor tells a requirement whose code does all its statement says from one whose code does only part. An **anchor** ties a requirement to the code that implements it, and any implementation anchor counts the requirement as built, so a requirement built in part reads as done.",
     "overview": "A requirement is **built** once it has an implementation anchor, and **planned** while it has none; an active requirement with no anchor and no deferral of its build is a warning (ANCHOR-R015), and `check` prints the share of built requirements (ANCHOR-R013). Nothing tells a requirement whose code does all of it from one whose code does a little.\n\nThe gap is real in this spec: nine rulings said more than the code held (gix, an index, fixtures per diagnostic), and the area writers found requirements worded wider than their code, in MODEL, REVIEW, CLI, LANG and VIEW.\n\nIt touches the requirement file, `anchor`, `check`, the share, the views, the guides, and a **deferral** (an act put off to a point, with a reason).",
-    "detail": "**Scenarios.**\n- A requirement says spottor hashes with the repository's object format and git's filters; the code hashes with SHA-1 and no filters. It is anchored, so it counts as built.\n- An agent builds most of a requirement in one session and the rest in the next. Between the two, `check` should say what is left.\n- The rest waits on a question to the human; the gap should stay visible without failing every push.\n\n**What has to hold.** The mark says what is missing, in words; it can be cleared when the rest is built; `check --deny-warnings`, which this project runs before a push, stops on it unless the build is deferred; the share does not count it as built.\n\n**Shapes.**\n\n```json\n\"anchors\": {\"implementation\": [\"src/anchor/hash.rs\"],\n            \"unbuilt\": \"git's filters are not applied.\"}\n```\n\n```sh\nspottor anchor ANCHOR-R002 --impl src/anchor/hash.rs --unbuilt \"git's filters are not applied.\"\nspottor anchor ANCHOR-R002 --built\n```",
+    "detail": "**Scenarios.**\n- A requirement says spottor hashes with the repository's object format and git's filters; the code hashes with SHA-1 and no filters. It is anchored, so it counts as built.\n- An agent builds most of a requirement in one session and the rest in the next. Between the two, `check` should say what is left.\n- The rest waits on a question to the owner; the gap should stay visible without failing every push.\n\n**What has to hold.** The mark says what is missing, in words; it can be cleared when the rest is built; `check --deny-warnings`, which this project runs before a push, stops on it unless the build is deferred; the share does not count it as built.\n\n**Shapes.**\n\n```json\n\"anchors\": {\"implementation\": [\"src/anchor/hash.rs\"],\n            \"unbuilt\": \"git's filters are not applied.\"}\n```\n\n```sh\nspottor anchor ANCHOR-R002 --impl src/anchor/hash.rs --unbuilt \"git's filters are not applied.\"\nspottor anchor ANCHOR-R002 --built\n```",
     "record": "Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (rulings that claim more than the code holds): \"update the guidance for the tool to say always to fully implement a requirement. Otherwise, we need some way to mark it as partially implemented ... figure out a good place to put it such that we can easily flag requirements that have not been fully written.\" The options were drawn up then.",
     "refs": [
       {
@@ -21,7 +21,7 @@
       },
       {
         "item": "NEED-007",
-        "revision": "4096da621dc9"
+        "revision": "a81c25a68a51"
       }
     ],
     "as_of": {
@@ -55,6 +55,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

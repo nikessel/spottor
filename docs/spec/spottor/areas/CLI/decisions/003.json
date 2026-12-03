@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "How many top-level commands spottor has, and how they are cut. The set of commands is the interface an agent learns from `--help` and the guides, and what hooks and CI scripts call, so it is costly to change once in use.",
-    "overview": "An **author** is a human or an agent who writes a spec; an **act** is one thing an author does to it: create an item, reword it, link it, move it through its lifecycle, record a review. Every write is a command, checked before anything is written.\n\ntoulmin 0.6.0 had about forty top-level commands, and several did one thing in two or three ways:\n- three showed items: a list, a trace, and the items for a file;\n- three added a kind of link: a dependency, a refinement, an anchor;\n- modes and causes each had one command to set and another to total.\n\nSome go whatever the count: the server and the lenses (the views are markdown only), a separate fix command (F31 makes it `check --fix`), and the old `edit` (F18 wants a name that says the purpose stays).\n\nIt touches the subcommands of `new` (CLI-D005), the name of the command that rewords (CLI-D009), and the guide on commands.",
-    "detail": "**Scenario.** An agent wants to record that LANG-R003 rests on LANG-D005. With a command for each kind of link, it first picks the right one. With one linking command, it names both items, and the kind of link follows from them or from a flag.\n\n**The trade-off.**\n- Fewer commands push more flags into each: 0.6.0's `edit` took flags that it then refused at run time for some kinds.\n- More commands make `--help` a wall and repeat work between them.\n- Most calls come from agents, which absorb churn a human would not (F43), but nikessel reads and runs them too.\n\n**Comparable tools.** `git help` lists about two dozen common commands out of more than a hundred. `gh` and `kubectl` group commands by noun, as in `gh pr create`. Cargo keeps a flat list of verbs.",
+    "overview": "An **author** is a person or an agent who writes a spec; an **act** is one thing an author does to it: create an item, reword it, link it, move it through its lifecycle, record a review. Every write is a command, checked before anything is written.\n\ntoulmin 0.6.0 had about forty top-level commands, and several did one thing in two or three ways:\n- three showed items: a list, a trace, and the items for a file;\n- three added a kind of link: a dependency, a refinement, an anchor;\n- modes and causes each had one command to set and another to total.\n\nSome go whatever the count: the server and the lenses (the views are markdown only), a separate fix command (F31 makes it `check --fix`), and the old `edit` (F18 wants a name that says the purpose stays).\n\nIt touches the subcommands of `new` (CLI-D005), the name of the command that rewords (CLI-D009), and the guide on commands.",
+    "detail": "**Scenario.** An agent wants to record that LANG-R003 rests on LANG-D005. With a command for each kind of link, it first picks the right one. With one linking command, it names both items, and the kind of link follows from them or from a flag.\n\n**The trade-off.**\n- Fewer commands push more flags into each: 0.6.0's `edit` took flags that it then refused at run time for some kinds.\n- More commands make `--help` a wall and repeat work between them.\n- Most calls come from agents, which absorb churn the owner would not (F43), but nikessel reads and runs them too.\n\n**Comparable tools.** `git help` lists about two dozen common commands out of more than a hundred. `gh` and `kubectl` group commands by noun, as in `gh pr create`. Cargo keeps a flat list of verbs.",
     "record": "Draft SG-CLI-01 (2026-11-25) listed the commands, with what merges and what goes, in the review group of EV-006: proposals for nikessel to skim and strike where wrong. The draft's index put it fourth in the list worth a closer look.\n\nOn 2026-11-26 the blind brief RV-CLI-D003 set out three ways to cut the commands, for nikessel to review.",
     "refs": [
       {
@@ -37,6 +37,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -112,6 +116,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How many commands should spottor have, and how should they be split?",
@@ -173,7 +201,7 @@
       }
     },
     "terms": {
-      "author": "a87df090d4a3",
+      "author": "bcff882fca72",
       "tool": "4ae1e08bbe56"
     }
   },

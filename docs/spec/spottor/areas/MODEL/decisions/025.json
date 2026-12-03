@@ -7,13 +7,13 @@
   },
   "context": {
     "summary": "A context can run from one line to several pages. This decides how its text is divided, which sets how much a reader must read to judge an item, and whether a reader who knows the item can be shown less.",
-    "overview": "Readers differ in what they already know. One saw the item yesterday; another never has. How long ago a human last saw an item is recorded (REVIEW-D031), and the viewer and the agent choose how much to show (VIEW-D008).\n\nWriters differ too. Every item is explained, whoever took part in it, and how much an item needs is the writer's judgment: a small item needs little.\n\nIt touches the bounds on length (MODEL-D037), where shapes sit (MODEL-D027), what `show` prints (VIEW-R012), the guide on writing context (GUIDE-D006), and every kind's format.",
+    "overview": "Readers differ in what they already know. One saw the item yesterday; another never has. How long ago the owner last saw an item is recorded (REVIEW-D031), and the viewer and the agent choose how much to show (VIEW-D008).\n\nWriters differ too. Every item is explained, whoever took part in it, and how much an item needs is the writer's judgment: a small item needs little.\n\nIt touches the bounds on length (MODEL-D037), where shapes sit (MODEL-D027), what `show` prints (VIEW-R012), the guide on writing context (GUIDE-D006), and every kind's format.",
     "detail": "**Scenario.** AUTO-D015, where the mode of code is recorded. A reader who saw it last week needs two sentences to recall it. A reader who never saw it needs the terms, the shared-code case, what git can and cannot say, and where the question came from.\n\n**Hard cases.**\n- A requirement whose statement says it all: any required structure must let it stop early.\n- The line between parts is a judgment, so two writers cut the same text differently.\n- A reader skimming 100 items wants the same first part from each.\n\n**Comparable forms.** An architecture decision record has fixed sections: context, decision, consequences. Rust's RFCs ask for a summary, the motivation, a guide-level and a reference-level explanation, and the alternatives. A news story puts the most important facts first, so it can be cut from the end.",
     "record": "The first batch on decision context, question 2 (2026-11-26), asked what the context must hold, with three options: fixed sections (background, question, every option with its shape, a worked hard case, what it touches); free text with a minimum length; or a fixed core with more sections as risk and lock-in rise. nikessel answered that the amount is the agent's judgment and grows with the autonomy, \"as a developer would explain an implementation to another developer\". The first draft of the context design (commit f6c6373) proposed one `background` text with a bound per rung of 300 to 800 words.",
     "refs": [
       {
         "item": "REVIEW-D031",
-        "revision": "dc32628ec8a3"
+        "revision": "de97d7f54e11"
       },
       {
         "item": "VIEW-D008",
@@ -108,6 +108,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How is the text of a context split up, so that a reader can stop once they have enough?",
@@ -119,7 +155,7 @@
     },
     "levels": {
       "summary": "Four named levels, `summary`, `overview`, `detail` and `record`, each adding to the one before.",
-      "gain": "A reader stops at any level, the depth shown can follow how long since a human saw the item, and each level can be bounded.",
+      "gain": "A reader stops at any level, the depth shown can follow how long since the owner saw the item, and each level can be bounded.",
       "cost": "The writer cuts every text into parts, where the lines are a judgment, and four fields join every kind.",
       "shapes": [
         {
@@ -162,7 +198,7 @@
   "ruling": "A context is written in four levels, summary, overview, detail and record, each adding to the one before.",
   "chosen": {
     "key": "levels",
-    "because": "A reader can stop at any level, and the depth shown can follow how long ago a human last saw the item."
+    "because": "A reader can stop at any level, and the depth shown can follow how long ago the owner last saw the item."
   },
   "rejected": {
     "free": "The reader cannot tell what to skip, and nothing signals an item that does too much.",

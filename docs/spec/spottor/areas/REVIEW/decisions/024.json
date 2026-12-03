@@ -40,6 +40,14 @@
       "revision": "398d2cedb80f"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-27",
@@ -69,6 +77,18 @@
       "date": "2026-11-27",
       "act": "context",
       "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
@@ -117,7 +137,7 @@
       }
     },
     "terms": {
-      "author": "a87df090d4a3",
+      "author": "bcff882fca72",
       "deferral": "cc0435d8e814",
       "event": "aed024976234"
     }

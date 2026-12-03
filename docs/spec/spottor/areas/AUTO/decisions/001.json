@@ -1,19 +1,19 @@
 {
-  "title": "How spottor learns when the human is active",
+  "title": "How spottor learns when the owner is active",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "summary": "How spottor learns when the human is working, so that time is measured rather than estimated (NEED-031). Active time feeds the comparison of modes by their later cost, and any check that a write claiming a human took part really had one.",
-    "overview": "An **activity log** (a file of the spec) records **periods**: spans of time in which a human was active. Something has to open and close them.\n\nMost of the human's work leaves no trace. Reading an answer, thinking it over and dictating a reply all happen before any message is sent, and the human often works in several sessions at once. The research on time (EV-005) found that nothing in reach records what the human is looking at.\n\nIt touches:\n- the totals of active time (AUTO-R017) and any report of cost by mode (AUTO-D021);\n- whether a write that needs a human waits for an active one (AUTO-D004);\n- what ends a period nobody ends (AUTO-D002).",
-    "detail": "**The data at hand** (EV-005, three days of this project):\n- Gaps between the end of an agent turn and the next prompt had a median of 11.7 minutes, spread from 10 to 56 minutes with no break between thinking and being away.\n- Depending on the threshold that joins gaps, the same days came out at about 1 to 11 hours.\n- In 11 of 51 gaps the human was writing to another container.\n\n**Comparable tools.**\n- WakaTime joins editor events with a 15-minute timeout; reading without moving the cursor may send nothing.\n- ActivityWatch and RescueTime watch the keyboard, mouse or focused window, and mark the user away after a few minutes.\n- Toggl is a timer the user starts and stops.\n- git-hours infers sessions from the gaps between commits.\n\n**Hard cases.**\n- The human reads a long brief for twenty minutes, then dictates for ten. Only the prompt shows in a transcript.\n- The human forgets. A hand-kept record loses time or invents it until the next action.\n- Two sessions in parallel: inferring from each session's gaps can count one hour twice.",
-    "record": "nikessel raised F46 on 2026-11-25, after asking how long the spec would take: time should be computed from what is logged, judged by neither the human nor the agent, with some measure of focus, since the human runs several sessions at once. The research on time (EV-005) was gathered the same day for session 2. Draft SG-ACTV-01 lists the item. EV-005 marks some of its tool descriptions as unverified, taken from search summaries.",
+    "summary": "How spottor learns when the owner is working, so that time is measured rather than estimated (NEED-031). Active time feeds the comparison of modes by their later cost, and any check that a write claiming the owner took part really had one.",
+    "overview": "An **activity log** (a file of the spec) records **periods**: spans of time in which the owner was active. Something has to open and close them.\n\nMost of the owner's work leaves no trace. Reading an answer, thinking it over and dictating a reply all happen before any message is sent, and the owner often works in several sessions at once. The research on time (EV-005) found that nothing in reach records what the owner is looking at.\n\nIt touches:\n- the totals of active time (AUTO-R017) and any report of cost by mode (AUTO-D021);\n- whether a write that needs the owner waits for an active one (AUTO-D004);\n- what ends a period nobody ends (AUTO-D002).",
+    "detail": "**The data at hand** (EV-005, three days of this project):\n- Gaps between the end of an agent turn and the next prompt had a median of 11.7 minutes, spread from 10 to 56 minutes with no break between thinking and being away.\n- Depending on the threshold that joins gaps, the same days came out at about 1 to 11 hours.\n- In 11 of 51 gaps the owner was writing to another container.\n\n**Comparable tools.**\n- WakaTime joins editor events with a 15-minute timeout; reading without moving the cursor may send nothing.\n- ActivityWatch and RescueTime watch the keyboard, mouse or focused window, and mark the user away after a few minutes.\n- Toggl is a timer the user starts and stops.\n- git-hours infers sessions from the gaps between commits.\n\n**Hard cases.**\n- The owner reads a long brief for twenty minutes, then dictates for ten. Only the prompt shows in a transcript.\n- The owner forgets. A hand-kept record loses time or invents it until the next action.\n- Two sessions in parallel: inferring from each session's gaps can count one hour twice.",
+    "record": "nikessel raised F46 on 2026-11-25, after asking how long the spec would take: time should be computed from what is logged, judged by neither the owner nor the agent, with some measure of focus, since the owner runs several sessions at once. The research on time (EV-005) was gathered the same day for session 2. Draft SG-ACTV-01 lists the item. EV-005 marks some of its tool descriptions as unverified, taken from search summaries.",
     "refs": [
       {
         "item": "NEED-031",
-        "revision": "c15b7e8e6aca"
+        "revision": "19cecf2b7095"
       },
       {
         "item": "EV-005",
@@ -26,7 +26,7 @@
       },
       {
         "item": "AUTO-D004",
-        "revision": "ce3736739cdf"
+        "revision": "5f757562722b"
       },
       {
         "item": "AUTO-D021",
@@ -34,8 +34,16 @@
       }
     ],
     "as_of": {
-      "revision": "9db9ad62374d"
+      "revision": "9dc21951b776"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "9db9ad62374d",
+        "to": "9dc21951b776"
+      }
+    ]
   },
   "writes": [
     {
@@ -145,13 +153,73 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "question": "How does spottor learn when the human is active?",
+  "question": "How does spottor learn when the owner is active?",
   "options": {
     "infer": {
-      "summary": "Take activity from what the human sends: prompts to the agent, commits, or the agent's transcripts, joined by a threshold.",
-      "gain": "Nothing to remember or press; past sessions can be measured too, including those before spottor; the human's habits stay as they are.",
+      "summary": "Take activity from what the owner sends: prompts to the agent, commits, or the agent's transcripts, joined by a threshold.",
+      "gain": "Nothing to remember or press; past sessions can be measured too, including those before spottor; the owner's habits stay as they are.",
       "cost": "A message marks the end of the work, not its start, so reading and thinking before it leave no trace, and the threshold moves a day between 1 and 11 hours. It ties spottor to one agent's transcript format.",
       "shapes": [
         {
@@ -162,9 +230,9 @@
       ]
     },
     "input": {
-      "summary": "A program on the human's machine marks them active while the keyboard, the mouse or the focused window shows use, as ActivityWatch does.",
+      "summary": "A program on the owner's machine marks them active while the keyboard, the mouse or the focused window shows use, as ActivityWatch does.",
       "gain": "Nothing to remember or press; scrolling and moving the mouse while reading count; periods open and close by themselves.",
-      "cost": "It needs a program outside spottor on every machine the human uses; reading without touching anything still looks idle; it records the human's screen, which is private.",
+      "cost": "It needs a program outside spottor on every machine the owner uses; reading without touching anything still looks idle; it records the owner's screen, which is private.",
       "shapes": [
         {
           "level": "summary",
@@ -176,12 +244,12 @@
     "telemetry": {
       "summary": "Read activity from the agent's own telemetry, such as the records Claude Code keeps of each session.",
       "gain": "Nothing to remember or install beyond the agent; every session already says when it ran, past ones included.",
-      "cost": "It measures when the agent ran, not when the human worked; it ties spottor to one agent and its format; sessions in parallel overlap."
+      "cost": "It measures when the agent ran, not when the owner worked; it ties spottor to one agent and its format; sessions in parallel overlap."
     },
     "toggle": {
-      "summary": "The human toggles activity on and off with a command bound to a key, and spottor logs each period.",
-      "gain": "It records what the human says they did, reading and thinking included, and needs no agent and no transcript format. Each period is one line a person can read and fix.",
-      "cost": "It counts only when the human remembers: a forgotten toggle on loses time, a forgotten toggle off counts hours never worked. It asks for a habit, and only the human can keep it.",
+      "summary": "The owner toggles activity on and off with a command bound to a key, and spottor logs each period.",
+      "gain": "It records what the owner says they did, reading and thinking included, and needs no agent and no transcript format. Each period is one line a person can read and fix.",
+      "cost": "It counts only when the owner remembers: a forgotten toggle on loses time, a forgotten toggle off counts hours never worked. It asks for a habit, and only the owner can keep it.",
       "shapes": [
         {
           "level": "summary",
@@ -191,20 +259,20 @@
         {
           "level": "detail",
           "lang": "json",
-          "text": "{\"period\": {\"human\": \"nikessel\", \"start\": \"2026-11-25T19:30:00Z\",\n            \"state\": {\"ended\": {\"at\": \"2026-11-25T20:10:00Z\", \"by\": \"toggle\"}}}}"
+          "text": "{\"period\": {\"owner\": \"nikessel\", \"start\": \"2026-11-25T19:30:00Z\",\n            \"state\": {\"ended\": {\"at\": \"2026-11-25T20:10:00Z\", \"by\": \"toggle\"}}}}"
         }
       ]
     }
   },
-  "ruling": "The human toggles whether the human is active, and the tool logs each period.",
+  "ruling": "The owner toggles whether they are active, and the tool logs each period.",
   "chosen": {
     "key": "toggle",
-    "because": "Reading leaves no trace that a tool can see, so only the human can say when the human is at work."
+    "because": "Reading leaves no trace that a tool can see, so only the owner can say when the owner is at work."
   },
   "rejected": {
-    "infer": "A message is not a sign of activity: the human reads and works for a long time before writing one.",
-    "input": "It needs a tool outside spottor wherever the human works, and reading that touches nothing still goes unseen.",
-    "telemetry": "It says when the agent was at work, not when the human was."
+    "infer": "A message is not a sign of activity: the owner reads and works for a long time before writing one.",
+    "input": "It needs a tool outside spottor wherever the owner works, and reading that touches nothing still goes unseen.",
+    "telemetry": "It says when the agent was at work, not when the owner was."
   },
   "lock_in": "patch",
   "grounds": {
@@ -217,7 +285,8 @@
       }
     },
     "terms": {
-      "period": "ef9f32416f5b",
+      "owner": "6c232331d24a",
+      "period": "4ab9162bb1fe",
       "tool": "4ae1e08bbe56"
     }
   }

@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "The author needs to stop a **builder**, whoever writes the code, usually the agent, from adding what it would likely add unasked. Unwanted code costs review, upkeep and attention.",
+    "summary": "The owner needs to stop a **builder**, whoever writes the code, usually the agent, from adding what it would likely add unasked. Unwanted code costs review, upkeep and attention.",
     "overview": "A non-goal names only what a builder is very likely to raise or build unless told not to; an option rejected in design belongs to its decision (F16). Each non-goal names its **guards**, sentences that say what it blocks (MODEL-R016). This spec has two: WONT-001 and WONT-002.",
     "record": "F16 (2026-11-23), on reading toulmin 0.6.0's seventeen non-goals: the agent had written them with too much automation, some mixed in a requirement, and some guarded against what no builder would try. It became N11 of the needs draft, from 0.6.0's need 005. In session 1, batch 7 (2026-11-24, F33), nikessel judged the brainstorm's candidates: a modern agent would ask before building any of them, except compatibility code.",
     "refs": [
@@ -24,7 +24,7 @@
       }
     ],
     "as_of": {
-      "revision": "e0b729a8c0b6"
+      "revision": "646f9757b695"
     }
   },
   "review": {
@@ -32,12 +32,20 @@
       {
         "from": "123d632420a7",
         "to": "e0b729a8c0b6"
+      },
+      {
+        "from": "e0b729a8c0b6",
+        "to": "646f9757b695"
       }
     ],
     "notes": [
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -99,12 +107,48 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "An author needs spottor to let them stop a builder from adding what it is likely to add unasked.",
+  "statement": "An owner needs spottor to let them stop a builder from adding what it is likely to add unasked.",
   "serves": {
     "GROUP-001": {
-      "revision": "df221598b2e8",
+      "revision": "d8fa5c4c8675",
       "grade": {
         "confidence": "high",
         "review": {
@@ -114,8 +158,8 @@
     }
   },
   "terms": {
-    "author": "a87df090d4a3",
     "builder": "b33a06d6eefd",
+    "owner": "6c232331d24a",
     "spottor": "582a21b00904"
   }
 }

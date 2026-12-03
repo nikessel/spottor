@@ -6,22 +6,22 @@
     }
   },
   "context": {
-    "summary": "Only the human can say when they are working, so a toggle the human makes opens a period in the log (F46).",
-    "overview": "`spottor active on` opens a **period**, a span in which a human is active, in the spec's `activity.log`; `active off` ends it. Toggling on while active resets the timeout rather than opening a second period. An agent's toggle is refused: it would defeat the check that a human was there.",
-    "detail": "```json\n{\"period\": {\"human\": \"nikessel\", \"start\": \"2026-11-25T19:30:00Z\",\n            \"state\": {\"open\": {\"renewed\": \"2026-11-25T19:30:00Z\"}}}}\n```\n\n`--at TIME` records a toggle at another time. `active status` shows who is active and which spec is current.",
+    "summary": "Only the owner can say when they are working, so a toggle the owner makes opens a period in the log (F46).",
+    "overview": "`spottor active on` opens a **period**, a span in which the owner is active, in the spec's `activity.log`; `active off` ends it. Toggling on while active resets the timeout rather than opening a second period. An agent's toggle is refused: it would defeat the check that the owner was there.",
+    "detail": "```json\n{\"period\": {\"owner\": \"nikessel\", \"start\": \"2026-11-25T19:30:00Z\",\n            \"state\": {\"open\": {\"renewed\": \"2026-11-25T19:30:00Z\"}}}}\n```\n\n`--at TIME` records a toggle at another time. `active status` shows who is active and which spec is current.",
     "refs": [
       {
         "item": "AUTO-D001",
-        "revision": "9db9ad62374d"
+        "revision": "9dc21951b776"
       },
       {
         "item": "NEED-031",
-        "revision": "c15b7e8e6aca"
+        "revision": "19cecf2b7095"
       }
     ],
     "as_of": {
-      "revision": "d38e2863272b",
-      "code": "47ca0e5aa5d6"
+      "revision": "640c742e17c1",
+      "code": "76b94a63c9ac"
     }
   },
   "review": {
@@ -29,12 +29,20 @@
       {
         "from": "1c2e1de83457",
         "to": "d38e2863272b"
+      },
+      {
+        "from": "d38e2863272b",
+        "to": "640c742e17c1"
       }
     ],
     "notes": [
       {
         "date": "2026-12-02",
         "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-031 and AUTO-D001 were reworded to name the owner where they named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -146,13 +154,85 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "WHEN a human toggles activity on, spottor SHALL start a period in the activity log.",
+  "statement": "WHEN the owner toggles activity on, spottor SHALL start a period in the activity log.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "c15b7e8e6aca"
+      "revision": "19cecf2b7095"
     }
   ],
   "risk": "low",
@@ -178,18 +258,23 @@
       {
         "class": "test",
         "selector": "src/auto/activity.rs::tests::toggling_on_while_active_resets_the_timeout"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/activity.rs::tests::a_period_records_its_owner"
       }
     ]
   },
   "cites": {
     "decisions": {
       "AUTO-D001": {
-        "revision": "9db9ad62374d"
+        "revision": "9dc21951b776"
       }
     },
     "terms": {
-      "activity log": "0cddafdb879a",
-      "period": "ef9f32416f5b",
+      "activity log": "24e6c6f313b7",
+      "owner": "6c232331d24a",
+      "period": "4ab9162bb1fe",
       "spottor": "582a21b00904"
     }
   }

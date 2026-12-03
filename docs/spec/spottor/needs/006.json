@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "The author needs to decide before building. A wrong assumption found after the code costs most, since code locks decisions in and other code depends on it.",
+    "summary": "The owner needs to decide before building. A wrong assumption found after the code costs most, since code locks decisions in and other code depends on it.",
     "overview": "nikessel's image: a course a few degrees off ends far from the target, and the longer the voyage, the more work it takes to correct (F24). So a requirement may be in force before anything meets it, as the intended way of working.\n\nIt does not ask for the whole spec first: code may start on an area before the spec is settled (REVIEW-D007). A requirement that no release can undo, rated `never`, rests on a decision (MODEL-R015).",
     "record": "Session 1, question 1 (2026-11-23), nikessel on the problem: \"code locks decisions in, and other code comes to depend on it. Code is liability.\" It became N6 of the needs draft, from toulmin 0.6.0's need 013 (plan before building). F40 (session 2, batch 6, 2026-11-25) let code start on an area before the spec is reviewed.",
     "refs": [
@@ -20,7 +20,7 @@
       }
     ],
     "as_of": {
-      "revision": "1ba1b8f33a30"
+      "revision": "0932fc339942"
     }
   },
   "allow": {
@@ -31,12 +31,20 @@
       {
         "from": "ea3b3a8c1a08",
         "to": "1ba1b8f33a30"
+      },
+      {
+        "from": "1ba1b8f33a30",
+        "to": "0932fc339942"
       }
     ],
     "notes": [
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -110,12 +118,48 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "An author needs spottor to let them decide and specify before anything is built.",
+  "statement": "An owner needs spottor to let them decide and specify before anything is built.",
   "serves": {
     "GROUP-001": {
-      "revision": "df221598b2e8",
+      "revision": "d8fa5c4c8675",
       "grade": {
         "confidence": "high",
         "review": {
@@ -125,7 +169,7 @@
     }
   },
   "terms": {
-    "author": "a87df090d4a3",
+    "owner": "6c232331d24a",
     "spottor": "582a21b00904"
   }
 }

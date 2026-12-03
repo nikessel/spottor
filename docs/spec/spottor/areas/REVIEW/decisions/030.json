@@ -6,14 +6,14 @@
     }
   },
   "context": {
-    "summary": "An item taken without a human stays that way until a person reviews it (REVIEW-D029). This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.",
-    "overview": "When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). The choices it is least sure of can then be found and reviewed first.\n\nEvery item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D036). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).\n\nA person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.\n\nIt touches when a human last saw an item (REVIEW-D021), who records the review (REVIEW-D020), and NEED-003: whether the agent's confidence matched what the human found.",
-    "detail": "**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.\n- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.\n- Clear: `on_behalf` is removed, and the item reads as if a human had taken it.\n- Status: the item moves to a state such as `reviewed`, beside `active`.\n- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.\n\n**Hard cases.**\n- A review that agrees and changes nothing.\n- The agent changes the item again after the review (REVIEW-D020).\n- A decision reviewed, then superseded: where does the review go?",
-    "record": "Decision-context batch 1 (2026-11-26), question 4, asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back. nikessel answered that what the human decided on review is added to the context. Part 3 of the design of context (`docs/drafts/context-writing.md`, 2026-11-26) then set out three ways to hold the review.\n\nIt was first ruled together with what counts as taken without a human, as REVIEW-D019, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "summary": "An item taken without the owner stays that way until a person reviews it (REVIEW-D029). This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.",
+    "overview": "When an agent decides for the owner, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the owner would agree (F47). The choices it is least sure of can then be found and reviewed first.\n\nEvery item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D036). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).\n\nA person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.\n\nIt touches when the owner last saw an item (REVIEW-D021), who records the review (REVIEW-D020), and NEED-003: whether the agent's confidence matched what the owner found.",
+    "detail": "**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.\n- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.\n- Clear: `on_behalf` is removed, and the item reads as if the owner had taken it.\n- Status: the item moves to a state such as `reviewed`, beside `active`.\n- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.\n\n**Hard cases.**\n- A review that agrees and changes nothing.\n- The agent changes the item again after the review (REVIEW-D020).\n- A decision reviewed, then superseded: where does the review go?",
+    "record": "Decision-context batch 1 (2026-11-26), question 4, asked what happens to the context once the owner has reviewed it: it stays, with the owner's ruling beside it; the author becomes the owner, the agent's version kept in the history; or it may be cut back. nikessel answered that what the owner decided on review is added to the context. Part 3 of the design of context (`docs/drafts/context-writing.md`, 2026-11-26) then set out three ways to hold the review.\n\nIt was first ruled together with what counts as taken without the owner, as REVIEW-D019, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
     "refs": [
       {
         "item": "NEED-003",
-        "revision": "b5c1fe3b40dc"
+        "revision": "4a6915c315f4"
       },
       {
         "item": "MODEL-D003",
@@ -37,7 +37,7 @@
       },
       {
         "item": "REVIEW-D029",
-        "revision": "9fe2653247ca"
+        "revision": "cffe4fd922cf"
       }
     ],
     "as_of": {
@@ -80,12 +80,36 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How is a person's review of an item held in the item?",
   "options": {
     "clear": {
-      "summary": "When a person reviews the item, `on_behalf` is removed, so the item reads as decided with a human.",
+      "summary": "When a person reviews the item, `on_behalf` is removed, so the item reads as decided with the owner.",
       "gain": "Nothing to add to the format; an item either carries `on_behalf` or not, and every reader sees at once which.",
       "cost": "How sure the agent was is lost, along with what the person said, so no one can later compare confidence with outcome."
     },

@@ -23,6 +23,14 @@
       "code": "4d0fb7ea4724"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "NEED-020 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -95,13 +103,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a lock-in names a value other than patch, minor, major and never, THEN spottor SHALL refuse to read it.",
   "parents": [
     {
       "parent": "NEED-020",
-      "revision": "8a81446c3f57"
+      "revision": "c809e913f3b7"
     }
   ],
   "risk": "low",

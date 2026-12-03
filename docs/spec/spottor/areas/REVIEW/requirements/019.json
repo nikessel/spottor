@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "An agent records reviews for the person it works for (REVIEW-D020); refusing any other keeps it from claiming that someone else has seen an item.",
-    "overview": "The person is taken from the write's author: an agent records a review only for the human it acts for (`--for`), and a person only for themselves. `--by` names the person and has to match; without it, that person is used. Nothing checks that the person gave the feedback: the entry rests on the agent's word.",
+    "overview": "The person is taken from the write's author: an agent records a review only for the owner it acts for (`--for`), and a person only for themselves. `--by` names the person and has to match; without it, that person is used. Nothing checks that the person gave the feedback: the entry rests on the agent's word.",
     "refs": [
       {
         "item": "REVIEW-D020",
@@ -15,7 +15,7 @@
       },
       {
         "item": "AUTO-D018",
-        "revision": "e76ca993b129"
+        "revision": "0184ab7cec62"
       }
     ],
     "as_of": {
@@ -34,6 +34,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -121,13 +125,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF an agent records a review for a person it does not act for, THEN spottor SHALL refuse the write.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",

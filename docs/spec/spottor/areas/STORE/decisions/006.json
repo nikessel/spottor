@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Where spottor keeps what belongs to one clone and is never committed: the write lock, the parse cache, the file that names the spec being worked on, and long output. The place decides whether these show in `git status`, whether each repository needs an ignore rule, and what a clone or a second working tree gets.",
-    "overview": "Besides the spec, spottor keeps state of its own:\n- the **write lock**, which stops a second run from writing at the same time (STORE-D002);\n- the **parse cache**: each source file's parsed parts, kept by the hash of its content (STORE-D007);\n- the **index** of F28: spottor's own record of current content hashes, in git's index format, which can be built again from the content at any time;\n- the **current spec**, the spec a human's active time belongs to (AUTO-D005);\n- output longer than a set limit, written to a file (F22).\n\nNone of it is part of the spec, and all of it can be lost: the lock in a crash, the rest by deletion.\n\nA **linked worktree** is a second working tree of one repository (`git worktree add`), with a git directory of its own.\n\nIt touches STORE-R010, STORE-R012, the lock (STORE-D002) and the cache (STORE-D007).",
+    "overview": "Besides the spec, spottor keeps state of its own:\n- the **write lock**, which stops a second run from writing at the same time (STORE-D002);\n- the **parse cache**: each source file's parsed parts, kept by the hash of its content (STORE-D007);\n- the **index** of F28: spottor's own record of current content hashes, in git's index format, which can be built again from the content at any time;\n- the **current spec**, the spec the owner's active time belongs to (AUTO-D005);\n- output longer than a set limit, written to a file (F22).\n\nNone of it is part of the spec, and all of it can be lost: the lock in a crash, the rest by deletion.\n\nA **linked worktree** is a second working tree of one repository (`git worktree add`), with a git directory of its own.\n\nIt touches STORE-R010, STORE-R012, the lock (STORE-D002) and the cache (STORE-D007).",
     "detail": "**Where each option puts the lock.**\n\n```text\ngit directory   .git/spottor/lock        (a linked worktree: .git/worktrees/wt/spottor/lock)\nworking tree    .spottor/lock            and `.spottor/` in .gitignore\nuser's cache    ~/.cache/spottor/<hash of the root>/lock\n```\n\n**Scenarios.**\n- A fresh clone: git never clones its own index. State in the git directory starts empty, as git's does; state in the user's cache may belong to an older clone at the same path.\n- Two linked worktrees of one repository: each has its own files, so each needs its own lock and its own current spec. A place keyed by the repository alone would share them.\n- `git clean -fdx` removes ignored files in the working tree, but not the git directory or the user's cache.\n- A directory with no git at all still needs a place.\n- A container that mounts the working tree without its git directory loses whatever lives there.\n\n**Comparable tools.** Git LFS keeps its objects in `.git/lfs`, git-annex in `.git/annex`, and git's own rerere in `.git/rr-cache`. Cargo builds into `target/` in the working tree, which each project ignores.",
     "record": "Session 1 batch 5 Q1 (2026-11-24) asked where spottor's own index should live: in the git directory, in the user's cache directory keyed by repository, or in the working tree, ignored. nikessel asked for facts before settling it: how git's index behaves on a clone, and whether other tools keep state there. F28 records those facts.\n\nDraft SG-STOR-03, in the draft spec of 2026-11-25 (EV-006), gathered the lock, the index, the parse cache and the file naming the spec worked on into one place, as a proposal that follows from rulings already made.\n\nThe index was built on 2026-11-27, settling STORE-Q004 (STORE-R018). Value judgments by the agent: spottor's own reader and writer of git's index format, not gix; the index holds whole files only, since a part's hash comes from the parse cache by the file's blob id; one index per working tree, not one per spec as the batch 11 follow-up said, since a file's hash is the same for every spec; git's own index is read first and its entry preferred, as F28 asked. On VIEW-R009's test a warm check took 0.72 to 0.75 s, against 0.77 to 0.94 s before: the check for spec ids in content still reads every governed file.",
     "refs": [
@@ -117,6 +117,18 @@
       "date": "2026-11-27",
       "act": "linked",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

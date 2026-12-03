@@ -24,7 +24,7 @@
       },
       {
         "item": "NEED-003",
-        "revision": "b5c1fe3b40dc"
+        "revision": "4a6915c315f4"
       }
     ],
     "as_of": {
@@ -43,6 +43,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-003 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-003 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `mode` was defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -166,13 +170,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record the code mode of each anchored piece of code once, however many requirements anchor it.",
   "parents": [
     {
       "parent": "NEED-003",
-      "revision": "b5c1fe3b40dc"
+      "revision": "4a6915c315f4"
     }
   ],
   "risk": "low",
@@ -205,7 +233,7 @@
     "terms": {
       "anchor": "b7ac93b5cfea",
       "code": "f61ccb9bc58e",
-      "mode": "fbf90a8b4ad7",
+      "mode": "b10dea2ca93c",
       "spottor": "582a21b00904"
     }
   }

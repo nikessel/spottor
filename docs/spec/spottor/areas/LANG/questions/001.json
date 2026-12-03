@@ -21,11 +21,11 @@
       },
       {
         "item": "GROUP-001",
-        "revision": "df221598b2e8"
+        "revision": "d8fa5c4c8675"
       },
       {
         "item": "MODEL-A001",
-        "revision": "fcb2d528be96"
+        "revision": "484c5ecb00bb"
       },
       {
         "item": "MODEL-D021",
@@ -41,6 +41,18 @@
       "date": "2026-11-26",
       "act": "created",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

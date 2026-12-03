@@ -1,6 +1,6 @@
 {
   "docs/format.md": {
-    "hash": "4edd869e625739b94e49a559fe70a2fa3578e603",
+    "hash": "71c83a08c48293f946a31f603c69f967c2d12e55",
     "mode": "autonomous"
   },
   "guides/area.md": {
@@ -12,7 +12,7 @@
     "mode": "before:autonomous"
   },
   "guides/commands.md": {
-    "hash": "4a32e5a47861d2512c69716b4c97fda89e072dd0",
+    "hash": "93935547fb44bb47db4ad2c43c71cf43b8f8e147",
     "mode": "autonomous"
   },
   "guides/commands.md#anchor": {
@@ -20,11 +20,11 @@
     "mode": "before:autonomous"
   },
   "guides/context.md": {
-    "hash": "e47947ef8794205d1a082c9ecc54aa87af77bbb2",
+    "hash": "df1bfda60dffc07ffde16f411191a7da53131463",
     "mode": "before:autonomous"
   },
   "guides/decision.md": {
-    "hash": "94936a01032f497a5f685f4c8f6860a37e484a67",
+    "hash": "8d4f0c021ceda1ce59a0fdcc22b0d7fa295c84c7",
     "mode": "before:autonomous"
   },
   "guides/dimension.md": {
@@ -32,11 +32,11 @@
     "mode": "before:autonomous"
   },
   "guides/disagree-direct.md": {
-    "hash": "59651205704e413287e969211b8734b3bb942c6b",
+    "hash": "7f4170548f0e54d68cc388ef4efa6ae5cb194ce1",
     "mode": "before:autonomous"
   },
   "guides/disagree-guided.md": {
-    "hash": "047c8b2d111e9e37d5352d169ce91e6c75705b4f",
+    "hash": "3b06e59241c3676938590563288c9dad50286c87",
     "mode": "before:autonomous"
   },
   "guides/finding.md": {
@@ -52,7 +52,7 @@
     "mode": "before:autonomous"
   },
   "guides/method.md#check-ins": {
-    "hash": "d82b2e712a364635973aad2201e8d727a0ef2f13",
+    "hash": "4e1c7955eef72fa737f5d9ae474c57c43892e252",
     "mode": "autonomous"
   },
   "guides/method.md#files-read-as-bytes": {
@@ -63,12 +63,12 @@
     "hash": "2f670a81dbc5bfe72638e58dc37cc2412529eae3",
     "mode": "autonomous"
   },
-  "guides/method.md#how-an-agent-and-a-human-work-together": {
-    "hash": "236e27e64afe8054a4bbc9ee97e838a423f58a8c",
+  "guides/method.md#how-an-agent-and-its-owner-work-together": {
+    "hash": "72a0fe0d085282fa3e3f2d5ab232477e89c84773",
     "mode": "autonomous"
   },
   "guides/method.md#how-much-to-ask-at-once": {
-    "hash": "3983051db6fc5f7d5b1e05a2511f5b0c9c0675fc",
+    "hash": "1a3821c335b0d1f78296851d2978b2362d307236",
     "mode": "autonomous"
   },
   "guides/method.md#principles-of-a-spec": {
@@ -80,7 +80,7 @@
     "mode": "autonomous"
   },
   "guides/method.md#review-points-and-deferrals": {
-    "hash": "7bcee69a6beb4ee2d47a4d472e5f2cf7b442b069",
+    "hash": "4024a4df8f7f577a4c5a86e9d163b46ea95687b6",
     "mode": "autonomous"
   },
   "guides/method.md#the-way-to-disagree": {
@@ -92,11 +92,11 @@
     "mode": "autonomous"
   },
   "guides/method.md#who-runs-spottor": {
-    "hash": "497fedab525159e98641aececc7f2ff0f07455f0",
+    "hash": "3d3579c835768780fd82886fd68526d17b04cf24",
     "mode": "autonomous"
   },
   "guides/method.md:3-7": {
-    "hash": "ea7eb13c39683e44f17e7e5cc3ef61697b0429b2",
+    "hash": "936d9f195a8bc9dc1ecd32076837ddc59acf8bbe",
     "mode": "autonomous"
   },
   "guides/need.md": {
@@ -108,7 +108,7 @@
     "mode": "before:autonomous"
   },
   "guides/question.md": {
-    "hash": "5991eb489a7c958675dd21ad585b233d3af11262",
+    "hash": "a917e7c0bebeb7f4a0ce1c043eb5556efd6d0d3d",
     "mode": "before:autonomous"
   },
   "guides/report.md": {
@@ -132,7 +132,7 @@
     "mode": "before:autonomous"
   },
   "spottor.example.toml": {
-    "hash": "91686d73c6e5913e90e4e8ee9f31a70f404f8c48",
+    "hash": "1c077ecc775eeb6acc166ec6ba7f96781f3c4e02",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -347,12 +347,12 @@
     "hash": "213efbd46b17e69945e44c3cf5587cdb52e5f7c9",
     "mode": "before:autonomous"
   },
-  "src/auto/activity.rs::active_humans": {
-    "hash": "cb22ddcfbfe8535de8f74a697cd145d9ebd3a316",
-    "mode": "before:autonomous"
+  "src/auto/activity.rs::active_owners": {
+    "hash": "ecdf9baac29193493c87051bb962f3b760ffa435",
+    "mode": "autonomous"
   },
   "src/auto/activity.rs::active_time": {
-    "hash": "1ae498915285f5c4295379aee0b08a83c3652dd3",
+    "hash": "53dd1bcebbaca9acbf052639f38e1f64e8213ee7",
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::as_of": {
@@ -372,7 +372,7 @@
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::overlaps": {
-    "hash": "5bba06c07f9fd51da30516c4e7e05e9a635d6e6c",
+    "hash": "33e7845ed773dd8ef072d02cca24865fbba6066e",
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::since_checkin": {
@@ -380,19 +380,19 @@
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::switch_to": {
-    "hash": "51e7d51e756df93d73c19f10d2db5fdbc340bc3d",
+    "hash": "1cf3ccce4d2dd11827ab98de13f45e190fb28290",
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::tests::toggling_on_while_active_resets_the_timeout": {
-    "hash": "5b69097e247167176db5b9e9703cd185f972442f",
+    "hash": "1c185aabf891c14a27d538997f0aaf20623eb497",
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::toggle_off": {
-    "hash": "639a9b76ece6e925663bb1021009b90ac36ece18",
+    "hash": "b1d52f2cb7a96ce7b08169a8e20b729f4d11fd37",
     "mode": "before:autonomous"
   },
   "src/auto/activity.rs::toggle_on": {
-    "hash": "512b648c31cdd0f0140b171f8d539ab4dca43da4",
+    "hash": "2dc308b64025521ab0106439ef11903f898b03f4",
     "mode": "before:autonomous"
   },
   "src/auto/ceiling.rs::<Limits>::is_above": {
@@ -412,7 +412,7 @@
     "mode": "before:autonomous"
   },
   "src/auto/checks.rs::activity_log": {
-    "hash": "451fa5b6ccc46da87ae6b31f1bd4488e0b8aa175",
+    "hash": "aa1a7d813a7259f894cfab2039b198c6167c2269",
     "mode": "before:autonomous"
   },
   "src/auto/checks.rs::unknown_under_ceiling": {
@@ -452,19 +452,19 @@
     "mode": "before:autonomous"
   },
   "src/auto/mod.rs::<TxState>::applied": {
-    "hash": "17255842dfa84e8306efc7ed19a0e0312db6683d",
+    "hash": "cd2c4560b67d22bbf1e94d16120f2a3fa6df434d",
     "mode": "before:autonomous"
   },
   "src/auto/mod.rs::<TxState>::checked": {
-    "hash": "39ee2770e52a4f7addf8f4d1fd5d9c502c134eb8",
+    "hash": "a9cf0653d15b9a8be18440c7aef9630143288d04",
     "mode": "before:autonomous"
   },
   "src/auto/mod.rs::<TxState>::committed": {
-    "hash": "29dd0fe6b2187b3432443295c6d15ccfc80af3fe",
+    "hash": "43bb3a9ad5689239458972b40e25ecc28cae8e0a",
     "mode": "before:autonomous"
   },
   "src/auto/mod.rs::<TxState>::open": {
-    "hash": "3572a5a97e4569777de1445b9f06b94ed3c32947",
+    "hash": "7cd0dde666151e9cfc55e315612b976cac8a8224",
     "mode": "before:autonomous"
   },
   "src/auto/stats.rs::costs": {
@@ -476,7 +476,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/commands/active.rs::run": {
-    "hash": "952cc2ef0e5c8f37e74a2e2bcba15fc63b6473dc",
+    "hash": "c8be261943323d8696aa73d16ca5795ff5508267",
     "mode": "before:autonomous"
   },
   "src/cli/commands/active.rs::save": {
@@ -636,7 +636,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/commands/stats.rs::run": {
-    "hash": "ef9525bd7b537b970935655a6458900e3172af72",
+    "hash": "24c51bae565641269934c8845111160ef7b66cb4",
     "mode": "before:autonomous"
   },
   "src/cli/commands/status.rs::StatusArgs::cause": {
@@ -672,7 +672,7 @@
     "mode": "before:autonomous"
   },
   "src/cli/env.rs::<Env>::writer": {
-    "hash": "2a23e42a18ffacd00fc2d20bbd50cc098de1a1c4",
+    "hash": "6d3a0e51812de8de385104882766c7925a9be309",
     "mode": "before:autonomous"
   },
   "src/cli/git.rs::<Git>::export": {
@@ -930,6 +930,10 @@
   "src/main.rs::main": {
     "hash": "5e6553af0f06235ffa613f08dc79e26a71d87314",
     "mode": "before:autonomous"
+  },
+  "src/model/activity.rs::tests::a_period_records_its_owner": {
+    "hash": "2f79eca7b822d8459c61e08b46ee2b77d6f21ed3",
+    "mode": "autonomous"
   },
   "src/model/allow.rs::<Allows>::insert": {
     "hash": "3433b40e1dcc8a5dddec88b9a33f5b2ff0ae2458",
@@ -1468,7 +1472,7 @@
     "mode": "before:autonomous"
   },
   "src/review/context.rs::seen": {
-    "hash": "9ac0f7732f06e44f982b8b9ddf550d73dbcb9dc3",
+    "hash": "417c26eb228bee051544afd6e25fbe9edffefe42",
     "mode": "before:autonomous"
   },
   "src/review/context.rs::tests::a_review_entry_shows_it_and_a_later_change_alone_is_marked": {
@@ -1700,7 +1704,7 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::<Page<'a>>::core_facts": {
-    "hash": "bec49f7ef4f906c88f68b940f3587cb27a00d85e",
+    "hash": "9853dc2586fd5ad5dd4a969745dbc09b0f15a2b5",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::<Page<'a>>::label": {
@@ -1712,7 +1716,7 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::decision": {
-    "hash": "d4658af85f1ee6f6d612374bdb76528072377e3c",
+    "hash": "13a0b3ce0b047015d71edcb9ba69c8e8527008f7",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::dictionary": {
@@ -1724,7 +1728,7 @@
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::index": {
-    "hash": "0af96df87b7154755f1fac1b53108520396c84af",
+    "hash": "62ced472312d60958c9cc0658a018c63298d675f",
     "mode": "before:autonomous"
   },
   "src/view/pages.rs::render_all": {
@@ -1740,7 +1744,7 @@
     "mode": "before:autonomous"
   },
   "src/view/show.rs::<Shown>::to_text": {
-    "hash": "540d21342c84881ee01acf5117f934b231237287",
+    "hash": "9c13a62f00ed43b6a0fc4c04782d74f2e13f8d39",
     "mode": "before:autonomous"
   },
   "src/view/show.rs::context_to": {
@@ -1983,9 +1987,9 @@
     "hash": "7a975412b827e3233a789a411c2f6152f601038f",
     "mode": "autonomous"
   },
-  "tests/auto.rs::active_time_is_totalled_per_human": {
-    "hash": "2c1d694bcdda6e08c7d0ee33fbd34ce32a821f41",
-    "mode": "before:autonomous"
+  "tests/auto.rs::active_time_is_totalled_per_owner": {
+    "hash": "5621ca8842a45e2521a332a9859eb4777e1ccaae",
+    "mode": "autonomous"
   },
   "tests/auto.rs::an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed": {
     "hash": "14c37f15a8697fc275c1026b40ead6489421b572",
@@ -1995,13 +1999,13 @@
     "hash": "8344bf5cec94638620a9460ff8ca25cad3dbc6fb",
     "mode": "before:autonomous"
   },
-  "tests/auto.rs::decisions_taken_for_a_human_are_listed_least_sure_first": {
-    "hash": "c417efbf36b1ff30707f0045d58038c2dd256cde",
-    "mode": "before:autonomous"
+  "tests/auto.rs::decisions_taken_for_the_owner_are_listed_least_sure_first": {
+    "hash": "46fb16de64e0f731ff44851ac353123013433325",
+    "mode": "autonomous"
   },
-  "tests/auto.rs::overlapping_periods_of_one_human_are_reported": {
-    "hash": "9bc574dfb8bb362d7050a6bee7566cca8d0b509b",
-    "mode": "before:autonomous"
+  "tests/auto.rs::overlapping_periods_of_one_owner_are_reported": {
+    "hash": "96183b47cc5305a4234eb4c3a6c9f2568cb02d82",
+    "mode": "autonomous"
   },
   "tests/auto.rs::the_code_mode_is_recorded_and_held_to_the_ceiling": {
     "hash": "795b7ade38878cf732537b894b49356864a27d7a",
@@ -2035,12 +2039,8 @@
     "hash": "81ec40831f9617a41c0eea0edce7333b61cd40a1",
     "mode": "before:autonomous"
   },
-  "tests/auto_cli.rs::a_human_whose_period_timed_out_is_not_active": {
-    "hash": "e0f715f9012f19b58e48d3295bd5aee668185c45",
-    "mode": "before:autonomous"
-  },
-  "tests/auto_cli.rs::a_mode_names_what_the_human_saw_and_answered_and_nothing_else": {
-    "hash": "ad93cea8e4ee11bdf2533a891aeced021af64acf",
+  "tests/auto_cli.rs::a_mode_names_what_the_owner_saw_and_answered_and_nothing_else": {
+    "hash": "4459688510b5d819f59a32c4debfee1667dd2ce1",
     "mode": "autonomous"
   },
   "tests/auto_cli.rs::a_reminder_comes_after_the_configured_writes_above_recommend": {
@@ -2055,9 +2055,9 @@
     "hash": "60dfbd1a6bbfb610abc55126cc48ce3916a24bd3",
     "mode": "autonomous"
   },
-  "tests/auto_cli.rs::a_write_needing_a_human_is_refused_while_none_is_active_where_enforced": {
-    "hash": "bf34db98d58fc5cf1a0fb784a9da3cb5d661638a",
-    "mode": "before:autonomous"
+  "tests/auto_cli.rs::a_write_needing_the_owner_is_refused_while_none_is_active_where_enforced": {
+    "hash": "6262f58b61a59738a78be99c7081c3345075a6f3",
+    "mode": "autonomous"
   },
   "tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse": {
     "hash": "2a48aeec36cacfc51909ae4fabc045739affd2c9",
@@ -2075,24 +2075,32 @@
     "hash": "baf324d152a77243ae46b60131abcb05d852fe97",
     "mode": "before:autonomous"
   },
-  "tests/auto_cli.rs::a_write_while_no_human_is_active_is_warned_where_configured": {
-    "hash": "57cbf55aa9728ffaefd07334ed9cb3cddb61c849",
-    "mode": "before:autonomous"
+  "tests/auto_cli.rs::a_write_while_no_owner_is_active_is_warned_where_configured": {
+    "hash": "1aa5c16ab6861c8f8e88d6ea4169c34cf93fce81",
+    "mode": "autonomous"
   },
   "tests/auto_cli.rs::an_agent_name_that_is_not_utf8_is_refused_not_read_as_a_person": {
     "hash": "25f4780720cd23a0891a9b12d48e4b1b8a9a5a5f",
     "mode": "before:autonomous"
   },
-  "tests/auto_cli.rs::an_agent_write_records_the_human_it_wrote_for": {
-    "hash": "8e5baffec4a539f9f4d8d96134ac5d8d0f76ef30",
-    "mode": "before:autonomous"
+  "tests/auto_cli.rs::an_agent_names_the_owner_it_acts_for": {
+    "hash": "76b2286b19bf2234bf5023e3023ed6894dec454d",
+    "mode": "autonomous"
+  },
+  "tests/auto_cli.rs::an_agent_write_records_the_owner_it_wrote_for": {
+    "hash": "8e95ef4459caf6586ce6b0744fa408da6359fa25",
+    "mode": "autonomous"
+  },
+  "tests/auto_cli.rs::an_owner_whose_period_timed_out_is_not_active": {
+    "hash": "cbeee478d4a6371abf8d31e010ac860efa3de6f4",
+    "mode": "autonomous"
   },
   "tests/auto_cli.rs::no_item_is_created_before_the_setup_holds_a_ceiling_and_a_working_mode": {
     "hash": "830833b3257f0c66c3df79ee85246e1b826d8372",
     "mode": "autonomous"
   },
   "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level": {
-    "hash": "4c33e794ec4fd8335ce702f1e773af87dd096587",
+    "hash": "00cd3f0e88ca84e08e291ed231a019e892d87cf5",
     "mode": "before:autonomous"
   },
   "tests/auto_cli.rs::the_reports_list_on_behalf_decisions_and_active_time": {
@@ -2104,7 +2112,7 @@
     "mode": "before:autonomous"
   },
   "tests/auto_cli.rs::toggling_on_starts_a_period_and_off_ends_it": {
-    "hash": "6e87b8215682e2880008a4de2f042bd69b03af7e",
+    "hash": "f748362752570ed945dafd4c37c8a37a715494f5",
     "mode": "before:autonomous"
   },
   "tests/cli.rs::a_flag_the_kind_does_not_have_is_refused_before_anything_runs": {
@@ -2247,13 +2255,13 @@
     "hash": "7d4cd0145789d6b500de7c12ad8f91e76795f428",
     "mode": "before:autonomous"
   },
-  "tests/context.rs::a_decision_no_human_saw_shows_its_answer_after_its_options": {
-    "hash": "6229a10057d0aa6cd08183bcb52c728d99668bb6",
-    "mode": "before:autonomous"
-  },
   "tests/context.rs::a_decision_shown_blind_leaves_out_its_choice": {
     "hash": "1213293ad4ea0110b3679ed0840e981e4a2b7b0d",
     "mode": "before:autonomous"
+  },
+  "tests/context.rs::a_decision_the_owner_has_not_seen_shows_its_answer_after_its_options": {
+    "hash": "86a7d8f8dee2272af8f2909139fc70fd1c4665e8",
+    "mode": "autonomous"
   },
   "tests/context.rs::a_persons_review_joins_the_context": {
     "hash": "6524d6cf42825f35c88b52f119a2e8947f2053a6",
@@ -2280,7 +2288,7 @@
     "mode": "before:autonomous"
   },
   "tests/context.rs::an_item_only_an_agent_wrote_alone_was_never_seen": {
-    "hash": "fddc1a726ae25c2e638a3a3363b535908b0fc361",
+    "hash": "d54fda4aa392c7bbfa9a582feff5a6a9179be5c7",
     "mode": "before:autonomous"
   },
   "tests/context.rs::context_is_written_on_command_keeps_the_revision_and_records_its_own_act": {
@@ -2295,9 +2303,9 @@
     "hash": "ab123b1bcf4ce8cd146c53ea3b902cff362c2ab1",
     "mode": "before:autonomous"
   },
-  "tests/context.rs::show_says_when_a_human_last_saw_an_item_and_whether_an_agent_changed_it_since": {
-    "hash": "247acb86aa47098a751bc9621bd136882bcac783",
-    "mode": "before:autonomous"
+  "tests/context.rs::show_says_when_the_owner_last_saw_an_item_and_whether_an_agent_changed_it_since": {
+    "hash": "e2b3cf0a47b414f464faab14d073bc101d561da5",
+    "mode": "autonomous"
   },
   "tests/context.rs::the_views_print_every_level_of_a_context": {
     "hash": "0bf4fcdbb1b6a3885c6e238ac0c1fa3dbb881099",
@@ -2339,8 +2347,8 @@
     "hash": "3e38584fb13a08928423ec4a09a9465a3686855c",
     "mode": "autonomous"
   },
-  "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work": {
-    "hash": "3971e4c39ab3ec5650121a98744404ed93b86f56",
+  "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_owner_work": {
+    "hash": "176896786535e7e162732cbf6fa647d6a4179cb5",
     "mode": "autonomous"
   },
   "tests/guide.rs::the_method_guide_prints_the_way_to_disagree_the_configuration_sets": {
@@ -2357,6 +2365,10 @@
   },
   "tests/guide.rs::the_method_guide_says_any_program_or_a_viewer_an_agent_writes_can_read_a_spec": {
     "hash": "7d318dc05cae71d498fb93bab7c79478cb643f0d",
+    "mode": "autonomous"
+  },
+  "tests/guide.rs::the_method_guide_says_owner": {
+    "hash": "a04c6a7328bf4e278db78ef701b406670077dd36",
     "mode": "autonomous"
   },
   "tests/guide.rs::there_is_a_guide_for_a_finding": {

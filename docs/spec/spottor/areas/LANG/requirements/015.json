@@ -23,6 +23,14 @@
       "code": "d4d7f91909bd"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "NEED-016 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-02",
@@ -71,13 +79,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a need does not follow the pattern of a need, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-016",
-      "revision": "cb047a18ae72"
+      "revision": "4fab72da5cde"
     }
   ],
   "risk": "low",

@@ -27,6 +27,14 @@
       "code": "5b0784e850a0"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "NEED-017 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-02",
@@ -75,13 +83,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF the subject of a need is neither the product nor a system the spec declares, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-017",
-      "revision": "d20653be7816"
+      "revision": "443f2a0ade79"
     }
   ],
   "risk": "low",

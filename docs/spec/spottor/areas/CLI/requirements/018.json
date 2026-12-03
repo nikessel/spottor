@@ -34,6 +34,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-028 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-028 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -241,13 +245,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL let an author anchor a new item to content that existed before the item.",
   "parents": [
     {
       "parent": "NEED-028",
-      "revision": "e9b438eeebdc"
+      "revision": "461bc3125808"
     }
   ],
   "risk": "low",
@@ -278,7 +294,7 @@
     },
     "terms": {
       "anchor": "b7ac93b5cfea",
-      "author": "a87df090d4a3",
+      "author": "bcff882fca72",
       "content": "89683d3d6729",
       "spottor": "582a21b00904"
     }

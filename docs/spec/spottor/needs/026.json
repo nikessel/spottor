@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "An author with a very large repository needs spottor fast enough there for every edit, push and hook. The repositories that most need a spec are often the largest.",
+    "summary": "An owner with a very large repository needs spottor fast enough there for every edit, push and hook. The repositories that most need a spec are often the largest.",
     "overview": "A lean binary with git-style caching comes first. Git is fast without a resident process because it skips work, and adds an optional file-system monitor only for very large repositories. A process that watches the files, as that monitor does, is one way to meet this need if caching is not enough. VIEW-R009 holds the bar on a repository of ten thousand files.",
     "record": "Session 1, batch 7, question 1 (2026-11-24, F33): among the non-goals the agent proposed was \"a daemon or file watcher\"; nikessel ruled it a need likely wanted later, not a non-goal. It became N25a of the needs draft, deferred, and was written as proposed for the reason given in NEED-024. On 2026-11-25 the agent set the speed bar for a repository of 1,000,000 files on nikessel's behalf (SG-VIEW-04); the need was made active with VIEW-R009, which states ten thousand files.",
     "refs": [
@@ -16,11 +16,11 @@
       },
       {
         "item": "NEED-025",
-        "revision": "b4131ea53dc9"
+        "revision": "a4eb46e9e5f7"
       }
     ],
     "as_of": {
-      "revision": "dac40c3ac5dd"
+      "revision": "f7f6fd330f25"
     }
   },
   "allow": {
@@ -31,6 +31,16 @@
       {
         "from": "400c2afa8e2a",
         "to": "dac40c3ac5dd"
+      },
+      {
+        "from": "dac40c3ac5dd",
+        "to": "f7f6fd330f25"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -80,12 +90,48 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "An author needs spottor to finish soon enough for every edit, push and hook on a repository with very many files.",
+  "statement": "An owner needs spottor to finish soon enough for every edit, push and hook on a repository with very many files.",
   "serves": {
     "GROUP-001": {
-      "revision": "df221598b2e8",
+      "revision": "d8fa5c4c8675",
       "grade": {
         "confidence": "high",
         "review": {
@@ -95,7 +141,7 @@
     }
   },
   "terms": {
-    "author": "a87df090d4a3",
+    "owner": "6c232331d24a",
     "spottor": "582a21b00904"
   }
 }

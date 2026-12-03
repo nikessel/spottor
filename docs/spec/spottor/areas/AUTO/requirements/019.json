@@ -20,12 +20,12 @@
       },
       {
         "item": "NEED-005",
-        "revision": "0c841235da99"
+        "revision": "8494cae578d4"
       }
     ],
     "as_of": {
       "revision": "a67f88effa4c",
-      "code": "42c238c2da80"
+      "code": "48556cc567b9"
     }
   },
   "review": {
@@ -43,6 +43,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -226,13 +230,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN the writes above recommend since the last check-in pass the number that the configuration sets, spottor SHALL remind the author.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",
@@ -264,8 +304,8 @@
       }
     },
     "terms": {
-      "author": "a87df090d4a3",
-      "check-in": "cd6e75d8716c",
+      "author": "bcff882fca72",
+      "check-in": "d192f6184b18",
       "spottor": "582a21b00904"
     }
   }

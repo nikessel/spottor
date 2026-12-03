@@ -6,14 +6,14 @@
     }
   },
   "context": {
-    "summary": "How spottor holds the way the agent says that something is wrong: directly, or by giving the facts and letting the human find it. The human picks the way (F4), and the agent has to know it in every session.",
-    "overview": "**Disagreeing** (F4): in any mode, the agent raises at once what it believes is wrong. The human picks how: **direct** (the agent says what and why) or **guided** (it says that something is wrong, gives the facts, and lets the human find it), with exceptions. This project is guided.\n\nF7 puts a rule in the types where it can be enforced or the trail is wanted, and in the guide otherwise. Nothing can check how the agent phrased a remark, so the question is where the way is kept, and whether writes record it.\n\nIt touches the method guide (GUIDE-R005) and the configuration.",
-    "detail": "**Scenarios.**\n- A new session starts with no memory of the last. The agent learns the way to disagree only from what it reads.\n- nikessel switches a project from guided to direct. Should past writes say which way held?\n- One human runs two projects, one guided and one direct.",
+    "summary": "How spottor holds the way the agent says that something is wrong: directly, or by giving the facts and letting the owner find it. The owner picks the way (F4), and the agent has to know it in every session.",
+    "overview": "**Disagreeing** (F4): in any mode, the agent raises at once what it believes is wrong. The owner picks how: **direct** (the agent says what and why) or **guided** (it says that something is wrong, gives the facts, and lets the owner find it), with exceptions. This project is guided.\n\nF7 puts a rule in the types where it can be enforced or the trail is wanted, and in the guide otherwise. Nothing can check how the agent phrased a remark, so the question is where the way is kept, and whether writes record it.\n\nIt touches the method guide (GUIDE-R005) and the configuration.",
+    "detail": "**Scenarios.**\n- A new session starts with no memory of the last. The agent learns the way to disagree only from what it reads.\n- nikessel switches a project from guided to direct. Should past writes say which way held?\n- One owner runs two projects, one guided and one direct.",
     "record": "nikessel raised F4 and F7 on 2026-11-23 (session 0). Draft SG-AUTO-07 (2026-11-25) put it together with check-ins, and it was first ruled with them, as AUTO-D014. On 2026-11-26 nikessel asked for that decision to be split, since its options differed only on check-ins.",
     "refs": [
       {
         "item": "NEED-005",
-        "revision": "0c841235da99"
+        "revision": "8494cae578d4"
       },
       {
         "item": "GUIDE-R005",
@@ -76,9 +76,33 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "question": "How should spottor keep the way the agent disagrees with the human?",
+  "question": "How should spottor keep the way the agent disagrees with the owner?",
   "options": {
     "each-write": {
       "summary": "The setting, and each write records which way held when it was made.",
@@ -95,11 +119,11 @@
     "fixed": {
       "summary": "The guide states one way for every project, with no setting.",
       "gain": "Nothing to configure or explain; the text of the guide is the rule.",
-      "cost": "A project that wants the other way has to tell the agent in each session; the human no longer picks, against F4."
+      "cost": "A project that wants the other way has to tell the agent in each session; the owner no longer picks, against F4."
     },
     "setting": {
       "summary": "A setting, direct or guided, that the method guide reads and prints in every session.",
-      "gain": "The agent is told the human's way in each session; one line to change; each project picks its own.",
+      "gain": "The agent is told the owner's way in each session; one line to change; each project picks its own.",
       "cost": "Nothing checks that the agent follows it; past writes do not say which way held.",
       "shapes": [
         {
@@ -117,7 +141,7 @@
   },
   "rejected": {
     "each-write": "It puts a way of working on every write, where the history of the setting already dates each change.",
-    "fixed": "The human picks the way to disagree, and one fixed way cannot follow that."
+    "fixed": "The owner picks the way to disagree, and one fixed way cannot follow that."
   },
   "lock_in": "patch",
   "grounds": {

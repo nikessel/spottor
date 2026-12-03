@@ -6,9 +6,9 @@
     }
   },
   "context": {
-    "summary": "A deferral is a choice to wait. This decides what it keeps beside the point that ends the wait: nothing more, a reason, or also who chose it and at which mode. A later reader needs that to tell a planned wait from a forgotten one, and the agent's choices from the human's (F47).",
+    "summary": "A deferral is a choice to wait. This decides what it keeps beside the point that ends the wait: nothing more, a reason, or also who chose it and at which mode. A later reader needs that to tell a planned wait from a forgotten one, and the agent's choices from the owner's (F47).",
     "overview": "A **mode** says how much the agent decided in a piece of work, as a **rung** from `facts_only` to `autonomous`. F45 compares the rungs by what they later cost, and F47 asks that every kind of choice carry a mode, since an agent may run a whole spec alone.\n\nDeferrals are many and cheap, and an agent working alone may take most of them.\n\nIt touches REVIEW-R011 (a reason in each deferral), the check that a reason is one sentence (R004), how each write records its mode and author (AUTO-D017, AUTO-D018), and every view that shows a wait.",
-    "detail": "**Shapes.** A deferral in an item file:\n\n```json\n\"deferrals\": [{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}}]\n```\n\n**Scenario.** The agent defers the build of 30 requirements overnight; the human defers two more the next morning. A year later someone asks why VIEW-R004 still waits:\n- with the point only, the file says until when, not why, nor who chose it;\n- with a reason, it says why;\n- with the mode and author too, the study of F45 can count how many of the agent's waits were later undone.\n\n**Hard cases.**\n- A reason that says nothing (\"later\").\n- A wait whose reason turns false before its point.\n- A snooze of a due review: the reason is often \"busy\", which still tells a reader the review was put off on purpose.",
+    "detail": "**Shapes.** A deferral in an item file:\n\n```json\n\"deferrals\": [{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}}]\n```\n\n**Scenario.** The agent defers the build of 30 requirements overnight; the owner defers two more the next morning. A year later someone asks why VIEW-R004 still waits:\n- with the point only, the file says until when, not why, nor who chose it;\n- with a reason, it says why;\n- with the mode and author too, the study of F45 can count how many of the agent's waits were later undone.\n\n**Hard cases.**\n- A reason that says nothing (\"later\").\n- A wait whose reason turns false before its point.\n- A snooze of a due review: the reason is often \"busy\", which still tells a reader the review was put off on purpose.",
     "record": "F47 (2026-11-25, with batch 10): every kind of choice carries a mode, and attribution is wanted too. Session 2, batch 12, question 6 (2026-11-25) asked it, with three options: only the point; the point and a reason of one sentence, linted like a ruling; and that, with who deferred it and at which mode. The question went unanswered into the agent's draft spec as draft SG-GRND-12. The automation session, which settled what carries a mode, came after it (session 8).",
     "refs": [
       {
@@ -17,11 +17,11 @@
       },
       {
         "item": "AUTO-D018",
-        "revision": "e76ca993b129"
+        "revision": "0184ab7cec62"
       },
       {
         "item": "NEED-003",
-        "revision": "b5c1fe3b40dc"
+        "revision": "4a6915c315f4"
       },
       {
         "item": "REVIEW-R011",
@@ -37,6 +37,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The terms `author`, `mode` were defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -124,13 +128,49 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What does a deferral record beside its point?",
   "options": {
     "full": {
       "summary": "The point, a reason of one sentence, and the mode and author of the write that made it.",
-      "gain": "A reader learns why it waits, and the study of each rung can tell the agent's waits from the human's.",
+      "gain": "A reader learns why it waits, and the study of each rung can tell the agent's waits from the owner's.",
       "cost": "Every deferral asks for a sentence; the mode and author add a record to each, and many deferrals are small.",
       "shapes": [
         {
@@ -143,7 +183,7 @@
     "point": {
       "summary": "The point only: the date or the event that brings the act back.",
       "gain": "Nothing to write but when; a deferral costs one flag, so authors defer freely instead of leaving warnings.",
-      "cost": "Nobody can later tell why the item waits, or whether a human or the agent decided to wait.",
+      "cost": "Nobody can later tell why the item waits, or whether the owner or the agent decided to wait.",
       "shapes": [
         {
           "level": "summary",
@@ -172,7 +212,7 @@
   },
   "rejected": {
     "point": "Nobody could later tell why it waits.",
-    "reason": "The agent takes most deferrals, and without the mode no later study can tell its waits from the human's."
+    "reason": "The agent takes most deferrals, and without the mode no later study can tell its waits from the owner's."
   },
   "lock_in": "patch",
   "grounds": {
@@ -185,9 +225,9 @@
       }
     },
     "terms": {
-      "author": "a87df090d4a3",
+      "author": "bcff882fca72",
       "deferral": "cc0435d8e814",
-      "mode": "fbf90a8b4ad7"
+      "mode": "b10dea2ca93c"
     }
   },
   "on_behalf": {

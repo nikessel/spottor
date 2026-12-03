@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "The need behind spottor as a whole. A developer building with an agent loses track of what was built and why; the spec lets them explain and defend it.",
-    "overview": "It is written for developers of complex systems who use AI well but have started to lose oversight. They understand less of what is built and why, and they take the recommended option without thinking it through. With an agent, the amount of code outpaces what a human understands; spottor trades some speed for that understanding.\n\nMost of what records the reasons rests on it: each item carries a context (MODEL-D035), and a decision keeps its options and why each lost (MODEL-D024).",
-    "record": "Session 1, question 1 (2026-11-23), nikessel on who the tool is for: \"developers of highly complex systems who have been using AI well but have started to lose oversight\". It became N1 of the session 1 needs draft, from that answer and from F4, whose guided way of disagreeing is slower but leaves the human understanding more.",
+    "overview": "It is written for developers of complex systems who use AI well but have started to lose oversight. They understand less of what is built and why, and they take the recommended option without thinking it through. With an agent, the amount of code outpaces what the owner understands; spottor trades some speed for that understanding.\n\nMost of what records the reasons rests on it: each item carries a context (MODEL-D035), and a decision keeps its options and why each lost (MODEL-D024).",
+    "record": "Session 1, question 1 (2026-11-23), nikessel on who the tool is for: \"developers of highly complex systems who have been using AI well but have started to lose oversight\". It became N1 of the session 1 needs draft, from that answer and from F4, whose guided way of disagreeing is slower but leaves the owner understanding more.",
     "refs": [
       {
         "item": "MODEL-D035",
@@ -20,7 +20,7 @@
       }
     ],
     "as_of": {
-      "revision": "ce83932fb374"
+      "revision": "2cc6a1df3b5f"
     }
   },
   "allow": {
@@ -31,12 +31,20 @@
       {
         "from": "72f4e36cfb58",
         "to": "ce83932fb374"
+      },
+      {
+        "from": "ce83932fb374",
+        "to": "2cc6a1df3b5f"
       }
     ],
     "notes": [
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -110,12 +118,48 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "An author needs spottor to let them explain, from the spec, what the product does, why, and why each decision went the way it did.",
+  "statement": "An owner needs spottor to let them explain, from the spec, what the product does, why, and why each decision went the way it did.",
   "serves": {
     "GROUP-001": {
-      "revision": "df221598b2e8",
+      "revision": "d8fa5c4c8675",
       "grade": {
         "confidence": "high",
         "review": {
@@ -125,7 +169,7 @@
     }
   },
   "terms": {
-    "author": "a87df090d4a3",
+    "owner": "6c232331d24a",
     "spec": "ccc01e7f959b",
     "spottor": "582a21b00904"
   }

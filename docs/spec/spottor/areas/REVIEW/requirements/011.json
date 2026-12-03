@@ -24,6 +24,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-001 (naming the author where it named a developer) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -123,13 +127,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold a reason in each deferral.",
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "ce83932fb374"
+      "revision": "2cc6a1df3b5f"
     }
   ],
   "risk": "low",

@@ -29,6 +29,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-029 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-029 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -116,13 +120,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL show each id in a view with the title of its item.",
   "parents": [
     {
       "parent": "NEED-029",
-      "revision": "a365d9861c9a"
+      "revision": "6f7f7b311aab"
     }
   ],
   "risk": "low",

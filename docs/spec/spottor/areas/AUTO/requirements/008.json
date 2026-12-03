@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "Lowering a ceiling does not undo what was written above it, so those items are reported for a human to look at again (F8).",
+    "summary": "Lowering a ceiling does not undo what was written above it, so those items are reported for the owner to look at again (F8).",
     "overview": "`check` reports A001 `above-ceiling`, a warning, for an item whose last content write (created or amended) is above the ceiling in force and has no review after it. A review after it, of any mode, or an amendment within the ceiling clears it.\n\nIt leaves out code records: a code mode above a lowered ceiling is refused only at the next anchoring write (AUTO-R022). Only a hand edit of the setup lowers a ceiling.",
     "refs": [
       {
@@ -38,6 +38,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-002 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-002 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -245,13 +249,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF an item was written above a ceiling that was lowered later, THEN spottor SHALL report it for review.",
   "parents": [
     {
       "parent": "NEED-002",
-      "revision": "16bf48036a45"
+      "revision": "faf2907d2521"
     }
   ],
   "risk": "low",

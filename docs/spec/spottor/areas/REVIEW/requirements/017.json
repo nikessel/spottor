@@ -38,6 +38,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-010 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -161,13 +165,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN an author defers a due review, spottor SHALL record the deferral in the item.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "1842c96a3c97"
+      "revision": "ada20524c71d"
     }
   ],
   "risk": "low",
@@ -198,7 +214,7 @@
       }
     },
     "terms": {
-      "author": "a87df090d4a3",
+      "author": "bcff882fca72",
       "defer": "7533b6f3e388",
       "deferral": "cc0435d8e814",
       "due": "94e0121abe21",

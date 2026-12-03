@@ -29,11 +29,11 @@
       },
       {
         "item": "NEED-025",
-        "revision": "b4131ea53dc9"
+        "revision": "a4eb46e9e5f7"
       },
       {
         "item": "NEED-026",
-        "revision": "dac40c3ac5dd"
+        "revision": "f7f6fd330f25"
       },
       {
         "item": "EV-006",
@@ -96,6 +96,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

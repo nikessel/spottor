@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Every item holds a **context**: an explanation in levels for a developer who was not there, written mostly by an agent. The rules for writing it have to reach that agent in any repository. This decides where those rules are given.",
-    "overview": "A context (MODEL-D036) is written in four levels, `summary`, `overview`, `detail` and `record` (MODEL-D025), and is no part of what the item means. The rules for writing one hold:\n- principles that apply to every kind, such as writing for a reader who was not there, and keeping a decision's context blind to its answer;\n- what each level holds for each kind;\n- how deep to show an item, by when a human last saw it (REVIEW-D031, VIEW-D008);\n- recording the reviews a person gives (REVIEW-D020);\n- keeping a context current.\n\nAn agent reads the method guide at the start and a kind's guide before writing an item of that kind (GUIDE-D007, GUIDE-D003).",
+    "overview": "A context (MODEL-D036) is written in four levels, `summary`, `overview`, `detail` and `record` (MODEL-D025), and is no part of what the item means. The rules for writing one hold:\n- principles that apply to every kind, such as writing for a reader who was not there, and keeping a decision's context blind to its answer;\n- what each level holds for each kind;\n- how deep to show an item, by when the owner last saw it (REVIEW-D031, VIEW-D008);\n- recording the reviews a person gives (REVIEW-D020);\n- keeping a context current.\n\nAn agent reads the method guide at the start and a kind's guide before writing an item of that kind (GUIDE-D007, GUIDE-D003).",
     "detail": "**Scenario.** An agent in another repository is asked to write the context of a decision. It has the spottor binary and nothing else.\n- With a guide of its own, the method guide names it, and the agent reads it once, about 120 lines.\n- With a part in each kind's guide, `spottor guide decision` holds what a decision's context needs, next to the other rules for a decision.\n- With a document in spottor's repository, the agent finds nothing, unless someone gives it the file.\n\n**Hard cases.**\n- **Most of the rules are shared.** Twelve principles hold for every kind; what each level holds differs by kind in a few lines.\n- **Samples are long.** The worked sample of a decision in the draft is over 60 long lines of JSON. It fits a document better than a printed guide.\n- **Revising the rules.** In the binary, a change waits for a release; in a document, it is read at once by anyone who has the repository.",
     "record": "The design of context began on 2026-11-26, when nikessel found the spec of AUTO-D009 too thin to review. The plan for that work first put how to write context into the guides of decision and question. The draft `docs/drafts/context-writing.md` (2026-11-26) set out the principles and levels; in round 1 nikessel answered: \"The principles go into the guide.\" Part 3 of the draft then listed this decision with three options.",
     "refs": [
@@ -25,7 +25,7 @@
       },
       {
         "item": "REVIEW-D031",
-        "revision": "dc32628ec8a3"
+        "revision": "de97d7f54e11"
       },
       {
         "item": "VIEW-D008",
@@ -116,6 +116,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Where should spottor give the rules for writing the context of an item?",
@@ -160,7 +196,7 @@
   "ruling": "spottor prints a guide on writing context, and the method guide points to it.",
   "chosen": {
     "key": "guide",
-    "because": "The principles hold for every kind, so one guide says them once. The agent put this option first, before the human answered."
+    "because": "The principles hold for every kind, so one guide says them once. The agent put this option first, before the owner answered."
   },
   "rejected": {
     "docs": "An agent in another repository would not find it.",

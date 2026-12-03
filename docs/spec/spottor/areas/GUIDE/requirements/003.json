@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "The method guide is what an agent reads before it works on a spec with a human: the principles of a spec, and how the two work together.",
+    "summary": "The method guide is what an agent reads before it works on a spec with the owner: the principles of a spec, and how the two work together.",
     "overview": "`spottor guide` with no topic prints it. Its sections carry several decisions: how much to ask at once (GUIDE-D005), the way to disagree and check-ins (AUTO-D019, AUTO-D020), what ends a deferral that came back (REVIEW-D015), code before the spec is settled (REVIEW-D007), hooks and CI (CLI-D013), when spottor pays off (GUIDE-D004), and reading a spec through any viewer (GUIDE-D010). It points to the guide on context.\n\nThe test checks that each section heading is there, not what the section says; whether the text matches its decisions is checked by reading.",
     "refs": [
       {
@@ -15,7 +15,7 @@
       },
       {
         "item": "GUIDE-D008",
-        "revision": "16dd48931b8c"
+        "revision": "73153779a546"
       },
       {
         "item": "GUIDE-D004",
@@ -40,7 +40,7 @@
     ],
     "as_of": {
       "revision": "3c0be01d462a",
-      "code": "d1490c4926d6"
+      "code": "86e1867ee624"
     }
   },
   "review": {
@@ -54,6 +54,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 and GUIDE-D005 and GUIDE-D008 were reworded to name the owner where they named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -369,13 +373,97 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print the method guide.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",
@@ -392,18 +480,22 @@
       "src/guide/mod.rs::method",
       "guides/method.md:3-7",
       "guides/method.md#principles-of-a-spec",
-      "guides/method.md#how-an-agent-and-a-human-work-together",
       "guides/method.md#check-ins",
       "guides/method.md#how-much-to-ask-at-once",
       "guides/method.md#review-points-and-deferrals",
       "guides/method.md#when-spottor-pays-off",
       "guides/method.md#hooks-and-ci",
-      "guides/method.md#reading-the-spec"
+      "guides/method.md#reading-the-spec",
+      "guides/method.md#how-an-agent-and-its-owner-work-together"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_human_work"
+        "selector": "tests/guide.rs::the_method_guide_prints_its_principles_and_how_agent_and_owner_work"
+      },
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_method_guide_says_owner"
       }
     ]
   },
@@ -413,13 +505,13 @@
         "revision": "5efe62f2e1f3"
       },
       "GUIDE-D005": {
-        "revision": "29f983745c1e"
+        "revision": "3475a738ffe3"
       },
       "GUIDE-D007": {
         "revision": "4618c35e67d2"
       },
       "GUIDE-D008": {
-        "revision": "16dd48931b8c"
+        "revision": "73153779a546"
       },
       "REVIEW-D007": {
         "revision": "e92aff455e9f"

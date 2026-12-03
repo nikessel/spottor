@@ -8,7 +8,7 @@
   "context": {
     "summary": "When the date or the event of a deferral arrives, its item has to come back to someone's attention. This decides how, and for how long, so that nothing deferred is forgotten (F40) while an agent working alone is not stopped by it.",
     "overview": "A deferral **comes back** when its point is reached: a date passes, an event fires, or a backstop (an event that fires by itself at a date) ends the chain (REVIEW-D025, REVIEW-D026).\n\nAn item is **due** when it is brought back for review. `check` lists each due item as a diagnostic and counts it in its last line (REVIEW-R012).\n\nThe **gate** is the check that has to pass before a push or in CI.\n\nIt touches REVIEW-R007, how due items weigh on a check (REVIEW-D018), and what ends the return: a review, a new deferral, or nothing at all.",
-    "detail": "**Scenario.** On 2026-12-01 an author runs `spottor defer MODEL-R012 --act build --until 2027-01-25 --reason \"...\"`. On 2027-01-26:\n- if the item stays due, every `check` lists it until someone reviews it or defers it again;\n- if it is reported once, the first check after that date names it, and the deferral is gone;\n- if it turns into an error after a set time, it is a warning for, say, two weeks, then fails the gate.\n\n**Hard cases.**\n- Nobody runs `check` for a month, or the first run after the date is in a CI log nobody reads.\n- An agent works overnight at `autonomous` (deciding alone). An item that turns into an error stops its pushes until a human acts.\n- Many deferrals share one date, so a whole batch comes back on the same day.\n\n**toulmin 0.6.0** had a severity of its own for due items. It held back no write, and only a strict check failed on it; the pre-push gate was strict.",
+    "detail": "**Scenario.** On 2026-12-01 an author runs `spottor defer MODEL-R012 --act build --until 2027-01-25 --reason \"...\"`. On 2027-01-26:\n- if the item stays due, every `check` lists it until someone reviews it or defers it again;\n- if it is reported once, the first check after that date names it, and the deferral is gone;\n- if it turns into an error after a set time, it is a warning for, say, two weeks, then fails the gate.\n\n**Hard cases.**\n- Nobody runs `check` for a month, or the first run after the date is in a CI log nobody reads.\n- An agent works overnight at `autonomous` (deciding alone). An item that turns into an error stops its pushes until the owner acts.\n- Many deferrals share one date, so a whole batch comes back on the same day.\n\n**toulmin 0.6.0** had a severity of its own for due items. It held back no write, and only a strict check failed on it; the pre-push gate was strict.",
     "record": "F40 (2026-11-25): nothing deferred may be forgotten. F42 (2026-11-25): how strict each check is belongs in one scheme of configuration.\n\nSession 2, batch 12, question 4 (2026-11-25) asked it, with three options: the item is due until someone acts on it or defers it again; the same, and a due item turns from warning to error after a time the configuration sets; or it is reported once and the deferral is gone. The question went unanswered into the agent's draft spec as draft SG-GRND-10.\n\nBuilt on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then only a review or a new deferral ended a deferral that came back; now doing the act ends it too (REVIEW-R024). The setting the batch kept is `[review] escalate_after`, off by default (REVIEW-R025), built in part: a deferral back by an event whose date the spec does not keep never turns, and that build is deferred to 2027-01-25.",
     "refs": [
       {
@@ -116,6 +116,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What happens to an item when a deferral of one of its acts comes back?",
@@ -135,7 +159,7 @@
     "escalate": {
       "summary": "The item is due until someone acts, and after a time the configuration sets, it turns from a warning into an error.",
       "gain": "A due item cannot be ignored for ever: past its grace it fails the gate, so someone has to act.",
-      "cost": "An error fails the gate, so an agent working alone stops until a human acts; one more setting to tune.",
+      "cost": "An error fails the gate, so an agent working alone stops until the owner acts; one more setting to tune.",
       "shapes": [
         {
           "level": "summary",
@@ -163,7 +187,7 @@
     "because": "Due is how the spec already brings work back, and a report shown once is soon missed."
   },
   "rejected": {
-    "escalate": "An error after a time fails the gate, so an agent working alone would wait on the human. The batch kept it only as a setting, off by default.",
+    "escalate": "An error after a time fails the gate, so an agent working alone would wait on the owner. The batch kept it only as a setting, off by default.",
     "once": "A missed report then loses the wait."
   },
   "lock_in": "patch",

@@ -24,6 +24,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-027 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-027 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -243,13 +247,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE a check names a base commit, spottor SHALL report only the errors that are new against the base commit.",
   "parents": [
     {
       "parent": "NEED-027",
-      "revision": "f5d1af312ddd"
+      "revision": "fbedcaa83714"
     }
   ],
   "risk": "low",

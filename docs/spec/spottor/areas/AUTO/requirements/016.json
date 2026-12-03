@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Active time belongs to one spec at a time, so a write to another spec switches the current spec, or is refused where the configuration says so.",
-    "overview": "The **current spec** is named in `.git/spottor/current-spec`, local to each clone. `[activity] other_spec` is `switch` (the default) or `refuse`. On a switch, the human's open period in the old spec ends with `by: switch` and one opens in the spec written to.",
+    "overview": "The **current spec** is named in `.git/spottor/current-spec`, local to each clone. `[activity] other_spec` is `switch` (the default) or `refuse`. On a switch, the owner's open period in the old spec ends with `by: switch` and one opens in the spec written to.",
     "refs": [
       {
         "item": "AUTO-D005",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "1c0ac563a80f",
-      "code": "d89bfe14ffdf"
+      "code": "3cff79d37a4c"
     }
   },
   "review": {
@@ -38,6 +38,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-031 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -149,13 +153,61 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write names a spec other than the current spec, THEN spottor SHALL refuse it where the configuration says so.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "c15b7e8e6aca"
+      "revision": "19cecf2b7095"
     }
   ],
   "risk": "low",
@@ -192,7 +244,7 @@
       }
     },
     "terms": {
-      "current spec": "485bf6c0ed9f",
+      "current spec": "889499fd9571",
       "spec": "ccc01e7f959b",
       "spottor": "582a21b00904"
     }

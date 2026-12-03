@@ -6,9 +6,9 @@
     }
   },
   "context": {
-    "summary": "An agent working with a human puts questions to them in batches, asks them to review items, and gives options with trade-offs. This decides whether how much it asks at once is a setting spottor holds or guidance the agent weighs. Too much at once wastes the human's attention; too little stalls the work.",
-    "overview": "F7 states a principle: a rule goes into the tool's types where it can be enforced or where the record is wanted, and into the guide as prose otherwise. It names what is at stake here:\n- how many questions in a batch;\n- how many items to review at once;\n- how many options to give, and how much detail on their trade-offs.\n\nThese depend on the person, the question and the time of day. Things to weigh: attention fades on a task, other sessions may be waiting on the same human, and switching between sessions has a cost of its own.\n\nIt touches the method guide (GUIDE-R003), the configuration, and the `options` rung, where the human answers before the agent shows its view (F25).",
-    "detail": "**Scenario.** The agent has fourteen questions ready.\n- With a setting of five per batch, it sends three batches. A human fresh in the morning would have taken all fourteen at once, and three other sessions wait on each round.\n- With guidance, the agent judges from the questions and from what the human said earlier. It may judge wrong, and the human corrects it.\n\n**Hard cases.**\n- **Nothing to check.** spottor sees the writes, not the conversation, so it cannot tell how many questions were asked.\n- **Questions differ.** Ten questions on names take less than two on the shape of a file format.\n- **The research gives no number.** Studies of sustained attention find a fall in vigilance within 10 to 30 minutes on one task, but they measure watchfulness, not deliberate decisions, and studies of decision fatigue are contested (F7).",
+    "summary": "An agent working with the owner puts questions to them in batches, asks them to review items, and gives options with trade-offs. This decides whether how much it asks at once is a setting spottor holds or guidance the agent weighs. Too much at once wastes the owner's attention; too little stalls the work.",
+    "overview": "F7 states a principle: a rule goes into the tool's types where it can be enforced or where the record is wanted, and into the guide as prose otherwise. It names what is at stake here:\n- how many questions in a batch;\n- how many items to review at once;\n- how many options to give, and how much detail on their trade-offs.\n\nThese depend on the person, the question and the time of day. Things to weigh: attention fades on a task, other sessions may be waiting on the same owner, and switching between sessions has a cost of its own.\n\nIt touches the method guide (GUIDE-R003), the configuration, and the `options` rung, where the owner answers before the agent shows its view (F25).",
+    "detail": "**Scenario.** The agent has fourteen questions ready.\n- With a setting of five per batch, it sends three batches. The owner fresh in the morning would have taken all fourteen at once, and three other sessions wait on each round.\n- With guidance, the agent judges from the questions and from what the owner said earlier. It may judge wrong, and the owner corrects it.\n\n**Hard cases.**\n- **Nothing to check.** spottor sees the writes, not the conversation, so it cannot tell how many questions were asked.\n- **Questions differ.** Ten questions on names take less than two on the shape of a file format.\n- **The research gives no number.** Studies of sustained attention find a fall in vigilance within 10 to 30 minutes on one task, but they measure watchfulness, not deliberate decisions, and studies of decision fatigue are contested (F7).",
     "record": "nikessel raised F7 in session 0 (2026-11-23), together with the research above. Draft SG-GUID-05 (2026-11-25) set it out. In the report of that day (EV-006), it was among the proposals that follow from a ruling already made, which the agent writes unless a title reads wrong. No session batch asked it.",
     "refs": [
       {
@@ -25,8 +25,16 @@
       }
     ],
     "as_of": {
-      "revision": "29f983745c1e"
+      "revision": "3475a738ffe3"
     }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "29f983745c1e",
+        "to": "3475a738ffe3"
+      }
+    ]
   },
   "writes": [
     {
@@ -88,25 +96,61 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "question": "Should how much the agent asks of the human at once be a setting, or guidance that the agent weighs?",
+  "question": "Should how much the agent asks of the owner at once be a setting, or guidance that the agent weighs?",
   "options": {
     "guidance": {
-      "summary": "The method guide gives the things to weigh, and the human's word overrides them.",
-      "gain": "It fits the person, the question and the day; nothing to configure; the human changes it by saying so.",
-      "cost": "Nothing holds the agent to it; its judgment varies, and a human who wants a fixed number has to say it again in each session.",
+      "summary": "The method guide gives the things to weigh, and the owner's word overrides them.",
+      "gain": "It fits the person, the question and the day; nothing to configure; the owner changes it by saying so.",
+      "cost": "Nothing holds the agent to it; its judgment varies, and the owner who wants a fixed number has to say it again in each session.",
       "shapes": [
         {
           "level": "summary",
           "lang": "markdown",
-          "text": "## How much to ask at once\n- Attention fades. - Others wait. - Switching costs. - The human decides."
+          "text": "## How much to ask at once\n- Attention fades. - Others wait. - Switching costs. - The owner decides."
         }
       ]
     },
     "setting": {
       "summary": "A number in the configuration, such as questions per batch, that the method guide prints and the agent keeps to.",
-      "gain": "The human states it once, and every session reads it; the agent's own judgment cannot drift.",
+      "gain": "The owner states it once, and every session reads it; the agent's own judgment cannot drift.",
       "cost": "One number fits no person on every day or every kind of question; spottor cannot check it, since it sees writes, not the conversation.",
       "shapes": [
         {
@@ -117,7 +161,7 @@
       ]
     }
   },
-  "ruling": "How many questions to ask at once is guidance with things to weigh, which the human overrides.",
+  "ruling": "How many questions to ask at once is guidance with things to weigh, which the owner overrides.",
   "chosen": {
     "key": "guidance",
     "because": "It depends on the person and the day, and nothing could check a number."
@@ -134,6 +178,9 @@
           "confidence": "medium"
         }
       }
+    },
+    "terms": {
+      "owner": "6c232331d24a"
     }
   },
   "on_behalf": {

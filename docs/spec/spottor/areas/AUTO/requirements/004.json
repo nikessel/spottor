@@ -16,11 +16,11 @@
       },
       {
         "item": "AUTO-D023",
-        "revision": "104606677de7"
+        "revision": "987514f29e00"
       },
       {
         "item": "NEED-002",
-        "revision": "16bf48036a45"
+        "revision": "faf2907d2521"
       },
       {
         "item": "AUTO-R005",
@@ -43,6 +43,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-002 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-002 and AUTO-D023 were reworded to name the owner where they named the author or a human (AUTO-D025), with the meaning kept. The term `mode` was defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -346,13 +350,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE a write names no mode, spottor SHALL record the mode autonomous.",
   "parents": [
     {
       "parent": "NEED-002",
-      "revision": "16bf48036a45"
+      "revision": "faf2907d2521"
     }
   ],
   "risk": "low",
@@ -382,14 +410,14 @@
   "cites": {
     "decisions": {
       "AUTO-D023": {
-        "revision": "104606677de7"
+        "revision": "987514f29e00"
       },
       "AUTO-D024": {
         "revision": "3ab27769abf6"
       }
     },
     "terms": {
-      "mode": "fbf90a8b4ad7",
+      "mode": "b10dea2ca93c",
       "spottor": "582a21b00904"
     }
   }

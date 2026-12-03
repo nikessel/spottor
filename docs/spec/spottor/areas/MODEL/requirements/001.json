@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A likelihood claims a probability, and the IPCC gives one only at high confidence or above (MODEL-D012). This keeps grades from claiming more than is known.",
-    "overview": "It covers every grade wherever it sits: an assumption, a report, a need's link to a group, and the grade a delegated decision gives its claim that the human would agree. The grade type has no value for a likelihood below high, so such a file does not read; a scan of the raw file reports it under its own code first, so the author sees which grade is wrong rather than only that the file is malformed. The command line refuses `medium/likely` when the grade is typed.",
+    "overview": "It covers every grade wherever it sits: an assumption, a report, a need's link to a group, and the grade a delegated decision gives its claim that the owner would agree. The grade type has no value for a likelihood below high, so such a file does not read; a scan of the raw file reports it under its own code first, so the author sees which grade is wrong rather than only that the file is malformed. The command line refuses `medium/likely` when the grade is typed.",
     "refs": [
       {
         "item": "MODEL-D012",
@@ -29,6 +29,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-008 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-008 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -124,13 +128,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a grade gives a likelihood at a confidence below high, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "67d4b602cd78"
+      "revision": "b37d13337aa6"
     }
   ],
   "risk": "low",

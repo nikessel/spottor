@@ -6,9 +6,9 @@
     }
   },
   "context": {
-    "summary": "Merged logs can say a human was in two places at once, which would count the same time twice, so spottor reports overlapping periods.",
-    "overview": "`check` reports A002 `overlapping-periods` at the level the configuration gives that code. The check compares the periods of one human only; two humans may well work at once. The statement says \"two periods\", which claims more than the code and the decision; an open question of the review pass. AUTO-D003's union merge is what lets two branches' periods meet.",
-    "record": "The rule is nikessel's, from the batch 11 follow-up (2026-11-25): logs from several branches or containers are merged, and periods that overlap say the human was in two places at once; ideally a merge conflict, else a warning or a refusal from spottor.",
+    "summary": "Merged logs can say the owner was in two places at once, which would count the same time twice, so spottor reports overlapping periods.",
+    "overview": "`check` reports A002 `overlapping-periods` at the level the configuration gives that code. The check compares the periods of one owner only; two owners may well work at once. The statement says \"two periods\", which claims more than the code and the decision; an open question of the review pass. AUTO-D003's union merge is what lets two branches' periods meet.",
+    "record": "The rule is nikessel's, from the batch 11 follow-up (2026-11-25): logs from several branches or containers are merged, and periods that overlap say the owner was in two places at once; ideally a merge conflict, else a warning or a refusal from spottor.",
     "refs": [
       {
         "item": "AUTO-D003",
@@ -16,12 +16,12 @@
       },
       {
         "item": "NEED-031",
-        "revision": "c15b7e8e6aca"
+        "revision": "19cecf2b7095"
       }
     ],
     "as_of": {
       "revision": "2af766f01897",
-      "code": "e69d88c0f1dd"
+      "code": "4dd90aa4d415"
     }
   },
   "review": {
@@ -35,6 +35,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-031 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-031 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -146,13 +150,85 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF two periods of the activity log overlap, THEN spottor SHALL report it at the level that the configuration sets.",
   "parents": [
     {
       "parent": "NEED-031",
-      "revision": "c15b7e8e6aca"
+      "revision": "19cecf2b7095"
     }
   ],
   "risk": "low",
@@ -172,11 +248,11 @@
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto.rs::overlapping_periods_of_one_human_are_reported"
+        "selector": "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level"
       },
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::overlapping_periods_are_reported_at_the_configured_level"
+        "selector": "tests/auto.rs::overlapping_periods_of_one_owner_are_reported"
       }
     ]
   },
@@ -187,8 +263,8 @@
       }
     },
     "terms": {
-      "activity log": "0cddafdb879a",
-      "period": "ef9f32416f5b",
+      "activity log": "24e6c6f313b7",
+      "period": "4ab9162bb1fe",
       "spottor": "582a21b00904"
     }
   }

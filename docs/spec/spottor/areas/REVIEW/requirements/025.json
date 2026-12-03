@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "REVIEW-D015 kept escalation as a setting, off by default: a deferral nobody acts on turns from a due warning into an error after a set time.",
-    "overview": "`[review] escalate_after = \"2w\"` sets the wait and turns on `R006 deferral-overdue`, at `deny`: a deferral still there two weeks or more after it came back fails `check`. Left out, nothing turns, since an error would stop an agent working alone until a human acts. The day it came back is the date of its point, the day its named event was fired, or the day an item reached the state it waited on.\n\nA deferral back by an event whose date the spec does not keep (a grade reached, an area built, another deferral gone) never turns.",
+    "overview": "`[review] escalate_after = \"2w\"` sets the wait and turns on `R006 deferral-overdue`, at `deny`: a deferral still there two weeks or more after it came back fails `check`. Left out, nothing turns, since an error would stop an agent working alone until the owner acts. The day it came back is the date of its point, the day its named event was fired, or the day an item reached the state it waited on.\n\nA deferral back by an event whose date the spec does not keep (a grade reached, an area built, another deferral gone) never turns.",
     "refs": [
       {
         "item": "REVIEW-D015",
@@ -37,6 +37,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-010 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -124,13 +128,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE the configuration sets a wait, spottor SHALL report as an error each deferral that came back at least that wait ago.",
   "parents": [
     {
       "parent": "NEED-010",
-      "revision": "1842c96a3c97"
+      "revision": "ada20524c71d"
     }
   ],
   "risk": "low",

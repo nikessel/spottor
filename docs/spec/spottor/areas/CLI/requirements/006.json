@@ -24,6 +24,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-025 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-025 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -231,13 +235,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a check reports a diagnostic at the deny level, THEN spottor SHALL exit with the status one.",
   "parents": [
     {
       "parent": "NEED-025",
-      "revision": "b4131ea53dc9"
+      "revision": "a4eb46e9e5f7"
     }
   ],
   "risk": "low",

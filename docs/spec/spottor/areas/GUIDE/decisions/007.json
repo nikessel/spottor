@@ -6,14 +6,14 @@
     }
   },
   "context": {
-    "summary": "The method guide is what an agent reads before it works on a spec with a human. This decides its form: principles the agent reasons from, or a list of cases with the right act for each. The agent meets cases nobody wrote down, so the form decides what it does then.",
-    "overview": "`spottor guide` with no topic prints the method guide. Most of its content comes from what nikessel found wrong while writing this spec with toulmin 0.6.0:\n- needs say why, requirements say how (F15);\n- a non-goal names what a builder would likely do unasked (F16);\n- the existing approach is one of the options (F9);\n- after the human answers, the agent says what its own advice would have been (F25);\n- an id is never given alone (F32);\n- when spottor pays off (F30).\n\nEach of these can be written as a principle with its reason, or as the cases it rules on.\n\nIt touches the guide of each kind (GUIDE-D003), how much the agent asks at once (GUIDE-D005), the way to disagree (AUTO-D019), and NEED-005, the human's need to keep knowing what was built.",
+    "summary": "The method guide is what an agent reads before it works on a spec with the owner. This decides its form: principles the agent reasons from, or a list of cases with the right act for each. The agent meets cases nobody wrote down, so the form decides what it does then.",
+    "overview": "`spottor guide` with no topic prints the method guide. Most of its content comes from what nikessel found wrong while writing this spec with toulmin 0.6.0:\n- needs say why, requirements say how (F15);\n- a non-goal names what a builder would likely do unasked (F16);\n- the existing approach is one of the options (F9);\n- after the owner answers, the agent says what its own advice would have been (F25);\n- an id is never given alone (F32);\n- when spottor pays off (F30).\n\nEach of these can be written as a principle with its reason, or as the cases it rules on.\n\nIt touches the guide of each kind (GUIDE-D003), how much the agent asks at once (GUIDE-D005), the way to disagree (AUTO-D019), and NEED-005, the owner's need to keep knowing what was built.",
     "detail": "**Scenario.** The spec of toulmin 0.6.0 held non-goals that guarded against nothing a builder would try, and one that stated a permission (F16).\n- A list of cases would name each of these after the fact: \"do not write a non-goal saying the tool lets two requirements share code\".\n- A principle states the test once: would a capable builder, reading the needs, add this unasked? The next bad non-goal fails the same test.\n\n**Hard cases.**\n- **A principle can be read too widely or too narrowly**, and two agents may read it differently.\n- **A case can be checked.** \"Write an id with its title: `MODEL-R003 (no cycle of parents)`\" is plain to follow and to verify; the principle behind it (\"a reader does not remember an id\") is not.\n- **Lists grow.** Each surprise adds a case, and a long list is read less carefully than a short one.\n- **Mixed.** A principle with one example, as the need guide gives, sits between the two.\n\n**Comparable.** toulmin 0.6.0 split its method into several guides (method, modes, adopting code). Much of it was rules for particular acts, such as how to rename an item or what to do after a merge, under short headings.",
-    "record": "The findings it draws on were raised by nikessel between 2026-11-23 and 2026-11-24 (F9, F15, F16, F25, F30, F32). F16 came from reading the old non-goals, and asked for the guidance to state the test rather than examples to copy.\n\nDraft SG-GUID-02 (2026-11-25) gathered them, together with where the rules of how an agent and a human work together are kept, as one decision. In the report of that day (EV-006), it was among the proposals that follow from a ruling already made, which the agent writes unless a title reads wrong. No session batch asked it. On 2026-11-26, writing its context showed it answered two questions; it was split, and this is the first.",
+    "record": "The findings it draws on were raised by nikessel between 2026-11-23 and 2026-11-24 (F9, F15, F16, F25, F30, F32). F16 came from reading the old non-goals, and asked for the guidance to state the test rather than examples to copy.\n\nDraft SG-GUID-02 (2026-11-25) gathered them, together with where the rules of how an agent and its owner work together are kept, as one decision. In the report of that day (EV-006), it was among the proposals that follow from a ruling already made, which the agent writes unless a title reads wrong. No session batch asked it. On 2026-11-26, writing its context showed it answered two questions; it was split, and this is the first.",
     "refs": [
       {
         "item": "NEED-005",
-        "revision": "0c841235da99"
+        "revision": "8494cae578d4"
       },
       {
         "item": "GUIDE-D003",
@@ -21,7 +21,7 @@
       },
       {
         "item": "GUIDE-D005",
-        "revision": "29f983745c1e"
+        "revision": "3475a738ffe3"
       },
       {
         "item": "AUTO-D019",
@@ -72,6 +72,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Should the method guide give principles to reason from, or a list of cases to follow?",
@@ -90,7 +114,7 @@
     },
     "principles": {
       "summary": "Principles, each with its reason, from which the agent works out what to do in a case the guide does not name.",
-      "gain": "Short, and it does not go stale: the next case falls under a principle already stated; the agent learns why, so it can explain a choice to the human.",
+      "gain": "Short, and it does not go stale: the next case falls under a principle already stated; the agent learns why, so it can explain a choice to the owner.",
       "cost": "A principle can be read in more than one way, and the agent may apply it too widely or too narrowly; nothing checks how it was applied.",
       "shapes": [
         {

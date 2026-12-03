@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "A person's feedback is what ends an item being taken without a human (REVIEW-D029); keeping it in the context puts it where a reader looks.",
+    "summary": "A person's feedback is what ends an item being taken without the owner (REVIEW-D029); keeping it in the context puts it where a reader looks.",
     "overview": "`spottor review ID --outcome agreed|changed --note TEXT` adds the date, the person, the outcome and the note to `context.reviews`. The note may be left out, although REVIEW-D030 names it. A review without `--outcome`, an author's check that the links still hold, keeps its note in the item's review notes, outside the context. An area takes no entry.",
     "detail": "```json\n\"context\": {\"reviews\": [{\"date\": \"2026-11-26\", \"by\": \"nikessel\", \"outcome\": \"changed\",\n                         \"note\": \"Options shown with the agent's choice; nikessel chose code.\"}]}\n```",
     "refs": [
@@ -35,6 +35,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -158,13 +162,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a review is recorded, spottor SHALL add an entry for it to the context of the item.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",

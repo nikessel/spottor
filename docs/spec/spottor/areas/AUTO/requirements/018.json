@@ -20,7 +20,7 @@
       },
       {
         "item": "NEED-005",
-        "revision": "0c841235da99"
+        "revision": "8494cae578d4"
       }
     ],
     "as_of": {
@@ -39,6 +39,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The terms `activity log`, `check-in` were defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -174,13 +178,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record each check-in in the activity log.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",
@@ -211,8 +239,8 @@
       }
     },
     "terms": {
-      "activity log": "0cddafdb879a",
-      "check-in": "cd6e75d8716c",
+      "activity log": "24e6c6f313b7",
+      "check-in": "d192f6184b18",
       "spottor": "582a21b00904"
     }
   }

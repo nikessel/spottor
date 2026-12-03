@@ -6,8 +6,8 @@
     }
   },
   "context": {
-    "summary": "AUTO-R014 says spottor reports any two overlapping periods of the activity log, but spottor compares the periods of one human only, and the decision it cites says nothing about overlap.",
-    "overview": "A **period** is a span in which a human was active, one line of `activity.log` (AUTO-D001). The log is merged by union (AUTO-D003), so periods from two branches meet.\n\nAUTO-R014: \"IF two periods of the activity log overlap, THEN spottor SHALL report it at the level that the configuration sets.\" The check, A002 `overlapping-periods`, compares the periods of each human with each other only, and its tests are per human. Two humans working at once is normal.\n\nAUTO-R014 cites AUTO-D003, which rules on one file merged by union, not on overlap. The overlap rule is nikessel's, from the batch 11 follow-up: overlapping periods say the human was in two places at once.\n\n**Suggested:** decision. The rule is yours and no decision records it; the rewording alone would leave the requirement resting on a decision that does not say it.\n\n**Why you:** it rewords a requirement and records a rule you gave, which the agent should not word for you.",
+    "summary": "AUTO-R014 says spottor reports any two overlapping periods of the activity log, but spottor compares the periods of one owner only, and the decision it cites says nothing about overlap.",
+    "overview": "A **period** is a span in which the owner was active, one line of `activity.log` (AUTO-D001). The log is merged by union (AUTO-D003), so periods from two branches meet.\n\nAUTO-R014: \"IF two periods of the activity log overlap, THEN spottor SHALL report it at the level that the configuration sets.\" The check, A002 `overlapping-periods`, compares the periods of each owner with each other only, and its tests are per owner. Two owners working at once is normal.\n\nAUTO-R014 cites AUTO-D003, which rules on one file merged by union, not on overlap. The overlap rule is nikessel's, from the batch 11 follow-up: overlapping periods say the owner was in two places at once.\n\n**Suggested:** decision. The rule is yours and no decision records it; the rewording alone would leave the requirement resting on a decision that does not say it.\n\n**Why you:** it rewords a requirement and records a rule you gave, which the agent should not word for you.",
     "record": "Listed by the fidelity review of the build (2026-11-25) under \"Statements that claim more than their decisions\" in `least-confident.md`. No brief was written for it.",
     "refs": [
       {
@@ -20,7 +20,7 @@
       },
       {
         "item": "AUTO-D001",
-        "revision": "9db9ad62374d"
+        "revision": "9dc21951b776"
       }
     ],
     "as_of": {
@@ -75,6 +75,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Which overlapping periods should spottor report, and what decision should the requirement rest on?",
@@ -92,26 +116,26 @@
       ]
     },
     "decision": {
-      "summary": "Reword AUTO-R014 to one human, and add a decision for the overlap rule from batch 11, which AUTO-R014 cites.",
+      "summary": "Reword AUTO-R014 to one owner, and add a decision for the overlap rule from batch 11, which AUTO-R014 cites.",
       "gain": "The rule and its reason are on record as yours, and the requirement rests on a decision that says it.",
       "cost": "One more decision to write and review, for a rule that is small and already settled.",
       "shapes": [
         {
           "level": "summary",
           "lang": "text",
-          "text": "AUTO-D0xx \"A human is in one place at a time\": overlapping periods of one human are reported."
+          "text": "AUTO-D0xx \"A person is in one place at a time\": overlapping periods of one owner are reported."
         }
       ]
     },
     "reword": {
-      "summary": "Reword AUTO-R014 to two periods of one human, still resting on AUTO-D003.",
+      "summary": "Reword AUTO-R014 to two periods of one owner, still resting on AUTO-D003.",
       "gain": "The statement matches the code and tests; one write, no further item.",
       "cost": "The requirement keeps resting on a decision that does not mention overlap; the reason for the rule stays in a draft.",
       "shapes": [
         {
           "level": "summary",
           "lang": "text",
-          "text": "IF two periods of one human overlap, THEN spottor SHALL report it at the level that the configuration sets."
+          "text": "IF two periods of one owner overlap, THEN spottor SHALL report it at the level that the configuration sets."
         }
       ]
     }

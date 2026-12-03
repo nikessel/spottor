@@ -29,7 +29,7 @@
       },
       {
         "item": "NEED-008",
-        "revision": "67d4b602cd78"
+        "revision": "b37d13337aa6"
       }
     ],
     "as_of": {
@@ -63,6 +63,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

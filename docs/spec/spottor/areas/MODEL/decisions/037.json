@@ -8,7 +8,7 @@
   "context": {
     "summary": "A context grows if nothing stops it, and a long one is a sign that its item does too much. This decides what the configured bounds on its words attach to: each level, each kind of item, the rung, the risk, or one number.",
     "overview": "A **rung** says how much the agent decided in a write, from `facts_only` to `autonomous`. A context is written in levels (MODEL-D025), each adding to the one before, and words are counted without code blocks (MODEL-R022). A bound gives a warning, not a refusal (MODEL-R021).\n\nKinds differ: a decision weighs up to five options and tells their history; a requirement states one thing. Items differ in how they were written, but every item is written in full, whoever took part.\n\nThe default numbers for kinds other than decisions and questions are a question of their own (MODEL-D038).\n\nIt touches the `[context]` section of the configuration and the example configuration that lists every default (STORE-D011).",
-    "detail": "**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.\n\n**Hard cases.**\n- A minimum makes small items pad their text; a default of none leaves it to the writer.\n- The numbers have to be set before there is content to tune them on.\n- A bound per rung gives an item decided with a human less room, though it is explained as fully.\n\n```toml\n[context]                      # words each level adds\nsummary = { max = 60 }\n[context.kinds.requirement]\nsummary = { max = 30, min = 5 }\n```",
+    "detail": "**Scenario.** A requirement whose summary runs to 90 words. Under a bound per kind it warns at 30; under one bound for every kind it passes at 60, and nobody sees that it does too much.\n\n**Hard cases.**\n- A minimum makes small items pad their text; a default of none leaves it to the writer.\n- The numbers have to be set before there is content to tune them on.\n- A bound per rung gives an item decided with the owner less room, though it is explained as fully.\n\n```toml\n[context]                      # words each level adds\nsummary = { max = 60 }\n[context.kinds.requirement]\nsummary = { max = 30, min = 5 }\n```",
     "record": "The first batch on decision context, question 3 (2026-11-26), asked how spottor knows there is enough context, with four options: required parts, an error when missing; required parts with a minimum of words, a warning below it; both scaled by risk and lock-in; or no check, with thin decisions listed first in review. On question 4 nikessel added: \"Context must not grow without bound: a configured upper limit on its length.\" The first draft of the context design (commit f6c6373) proposed `[context] max_words` per rung, with three options: an upper bound per rung only, a minimum and a maximum, or one fixed limit.\n\nIt was first ruled together with the default bounds of the other kinds, as MODEL-D026, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
     "refs": [
       {
@@ -76,6 +76,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What are the configured bounds on the words of a context set for: each level, each kind, the rung, the risk, or the whole?",
@@ -103,7 +127,7 @@
     "rung": {
       "summary": "One bound on the whole context for each rung: more words where the agent decided more alone.",
       "gain": "The most explaining where there was the least oversight, in four numbers.",
-      "cost": "Length follows how the item was written, so an item decided with a human gets less room though it is explained in full."
+      "cost": "Length follows how the item was written, so an item decided with the owner gets less room though it is explained in full."
     }
   },
   "ruling": "The configuration bounds the words each level adds for each kind, with no minimum by default.",

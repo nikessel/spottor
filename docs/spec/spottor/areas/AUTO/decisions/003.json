@@ -6,9 +6,9 @@
     }
   },
   "context": {
-    "summary": "How the **activity log**, the record of the periods in which a human was active, is stored in git. It changes often and on several branches and containers at once, so its layout decides how the repository grows and whether merges conflict.",
+    "summary": "How the **activity log**, the record of the periods in which the owner was active, is stored in git. It changes often and on several branches and containers at once, so its layout decides how the repository grows and whether merges conflict.",
     "overview": "The log belongs to the spec and lives in its git history (F46). Each toggle adds or changes a line, and work goes on in several branches and containers on one spec, so the log is changed in parallel and merged.\n\nTwo costs pull apart:\n- **growth:** git stores each version of a changed file whole until it packs them;\n- **merges:** two branches that both append to one file conflict, unless git is told to keep both sides.\n\nIt touches the report of overlapping periods (AUTO-R014), the timeout (AUTO-D002), which ends a period after the fact, and `init`, which prepares the repository.",
-    "detail": "**Facts on git** (batch 11):\n- A test appended one line per commit for 1000 commits: 68 KB of file, 12.2 MiB of loose objects, 282 KiB once `git gc` packed them as deltas. The hashing and compressing of the whole file stays a cost on every commit.\n- A directory behaves the same way: each added file writes a tree listing every entry, so a flat directory of many small files grows too. Nesting by date keeps trees small.\n- The `merge=union` attribute keeps the lines of both sides when two branches append to one file.\n- A ref of its own, or git notes, sit outside the branch, and are not pushed or fetched unless configured.\n\n**Hard cases.**\n- A period is opened on one branch and ended on another. After the merge, the log may hold two versions of one period, and the reader has to keep one.\n- Two containers record periods for the same human at the same hour; after the merge they overlap.\n- Privacy: data committed to git is shared with every clone and stays in history (EV-005).",
+    "detail": "**Facts on git** (batch 11):\n- A test appended one line per commit for 1000 commits: 68 KB of file, 12.2 MiB of loose objects, 282 KiB once `git gc` packed them as deltas. The hashing and compressing of the whole file stays a cost on every commit.\n- A directory behaves the same way: each added file writes a tree listing every entry, so a flat directory of many small files grows too. Nesting by date keeps trees small.\n- The `merge=union` attribute keeps the lines of both sides when two branches append to one file.\n- A ref of its own, or git notes, sit outside the branch, and are not pushed or fetched unless configured.\n\n**Hard cases.**\n- A period is opened on one branch and ended on another. After the merge, the log may hold two versions of one period, and the reader has to keep one.\n- Two containers record periods for the same owner at the same hour; after the merge they overlap.\n- Privacy: data committed to git is shared with every clone and stays in history (EV-005).",
     "record": "F46 (2026-11-25) asked for the log to be in git, but designed so that it does not grow as one file appended to on every commit. The growth figures came from a test the agent ran that day. Session 2, batch 11, question 1 (2026-11-25) asked where the log lives, with four layouts: a file per period under directories nested by date; a file per day, or per person and day, merged by union; a ref of its own outside the branch; or kept out of git and committed in batches. Draft SG-ACTV-03.",
     "refs": [
       {
@@ -34,6 +34,10 @@
       {
         "date": "2026-11-25",
         "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The terms `activity log`, `period` were defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -157,6 +161,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How should the activity log be kept in git?",
@@ -237,8 +265,8 @@
       }
     },
     "terms": {
-      "activity log": "0cddafdb879a",
-      "period": "ef9f32416f5b",
+      "activity log": "24e6c6f313b7",
+      "period": "4ab9162bb1fe",
       "spec": "ccc01e7f959b"
     }
   }

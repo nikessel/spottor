@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Output over `[output] limit` (200 lines by default) goes to a file, so it does not flood an agent's context (F22). Only `check` and `lint-text` apply the limit, while CLI-R004 says the output of any command. Either the limit covers more commands, or the requirement is narrowed.",
-    "overview": "Over the limit, spottor writes the whole output to `check-output.txt` (or `.jsonl`) in its own directory and prints one line with the totals, the line count and the path.\n\nCommands whose output can grow long, and print in full:\n- `show ID...`: any number of items, each with its links both ways and its context;\n- `--dry-run` on a write: a diff of every file it would change;\n- `which FILE` and `stats` (`stats on-behalf` lists every decision taken for a human);\n- `guide`: `guide method` alone is 154 lines.\n\n`show --level LEVEL` bounds the context of each item shown, not the number of items.\n\n**Suggested:** except-read-whole. It covers what grows with the spec and keeps instructions whole, which an agent has to read in full anyway.\n\n**Why you:** F22 is your rule, and this decides what you get when you run a command yourself.",
+    "overview": "Over the limit, spottor writes the whole output to `check-output.txt` (or `.jsonl`) in its own directory and prints one line with the totals, the line count and the path.\n\nCommands whose output can grow long, and print in full:\n- `show ID...`: any number of items, each with its links both ways and its context;\n- `--dry-run` on a write: a diff of every file it would change;\n- `which FILE` and `stats` (`stats on-behalf` lists every decision taken for the owner);\n- `guide`: `guide method` alone is 154 lines.\n\n`show --level LEVEL` bounds the context of each item shown, not the number of items.\n\n**Suggested:** except-read-whole. It covers what grows with the spec and keeps instructions whole, which an agent has to read in full anyway.\n\n**Why you:** F22 is your rule, and this decides what you get when you run a command yourself.",
     "detail": "**Scenarios.**\n- An agent runs `spottor show AUTO-R001 ... AUTO-R020` and gets several hundred lines, or previews a move with `--dry-run` that would rewrite 40 files. Does that land in its context, or in a file?\n- A person runs `spottor guide method` in a terminal. Do they get the guide, or a path to it?\n\n**A fact from F22.** Claude Code already saves any tool output over its own limit to a file, so one agent is partly covered either way; other agents and people are not.\n\n**Effort.** Every option but `diagnostics` routes each command's printing through `src/cli/output.rs`, names a file per command, and adds tests. `diagnostics` changes only the statement.",
     "record": "Found by the fidelity review after the build (2026-11-25): the requirement says any command, and only the diagnostics are limited. The reviewers left it to nikessel as RV-RULE-04 (`docs/drafts/review/03-rulings-a.md`). toulmin 0.6.0 had no limit. Checked against the code on 2026-11-26: the finding holds; since then contexts in levels have made `show` longer, and `show --level` was added.",
     "refs": [
@@ -21,7 +21,7 @@
       },
       {
         "item": "NEED-027",
-        "revision": "f5d1af312ddd"
+        "revision": "fbedcaa83714"
       }
     ],
     "as_of": {
@@ -43,6 +43,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

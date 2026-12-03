@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "NEED-011",
-        "revision": "e0b729a8c0b6"
+        "revision": "646f9757b695"
       },
       {
         "item": "GUIDE-D007",
@@ -87,6 +87,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

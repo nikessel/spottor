@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Every retired item records why it left force. The question is the form of that cause: a fixed list, free text, or a list with free text where nothing fits. The form decides whether retirements can be counted and whether a rare cause can be stated as it is.",
-    "overview": "An item **retires** when it leaves force: superseded by another, deleted, an answered question, a finished spike, a refuted assumption. Each retirement records a **cause** (F10).\n\nCauses are read two ways:\n- **Counted.** F6 asks whether parts the agent wrote needed more correction than parts a human wrote. Totals of superseded or deleted items by mode need causes a program can tell apart.\n- **Read.** A reader who finds a retired item wants to know what happened to it, and some endings fit no name given in advance.\n\nIt touches the status command, which takes the cause, and the retired files where the cause is kept (MODEL-R011).",
+    "overview": "An item **retires** when it leaves force: superseded by another, deleted, an answered question, a finished spike, a refuted assumption. Each retirement records a **cause** (F10).\n\nCauses are read two ways:\n- **Counted.** F6 asks whether parts the agent wrote needed more correction than parts the owner wrote. Totals of superseded or deleted items by mode need causes a program can tell apart.\n- **Read.** A reader who finds a retired item wants to know what happened to it, and some endings fit no name given in advance.\n\nIt touches the status command, which takes the cause, and the retired files where the cause is kept (MODEL-R011).",
     "detail": "**Shapes.**\n\n```text\nspottor status MODEL-D001 retired --cause superseded-by:MODEL-D029\nspottor status MODEL-S001 retired --cause other:\"the crate it tested was dropped\"\n```\n\n**Hard cases.**\n- *A cause no list foresaw*, such as an item merged into another without a successor of its own. A fixed list forces it under the nearest name; free text holds it as it is.\n- *Free text that means a listed cause.* \"replaced by D029\" and \"superseded\" count as two causes unless someone maps them.\n- *A superseded item.* The cause names the successor, which is a link and has to resolve.\n\n**Comparable tools.** 0.6.0 recorded a typed cause per retired item. Nygard's decision records mark a record superseded and name the record that replaces it.",
     "record": "F10 (2026-11-23) asked that every retirement record a reason, with retired items moved to hidden files. Session 2, batch 1, question 3 (2026-11-24) asked what retirement covers and what it records, with three options: every ending retires with a typed cause, only delete and supersede retire, and every ending retires with free text only.",
     "refs": [
@@ -77,6 +77,18 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

@@ -6,7 +6,7 @@
     }
   },
   "context": {
-    "summary": "The agent learns from the method guide how to tell the human that something is wrong, so the guide prints the way the human set (F4).",
+    "summary": "The agent learns from the method guide how to tell the owner that something is wrong, so the guide prints the way the owner set (F4).",
     "overview": "`[guide] disagree` takes `direct`, the default, or `guided`. The method guide prints the matching text in its section on disagreeing, and says whether a configuration set it or the default applies. An unknown value is an error, and `spottor guide` exits 2.\n\nIt leaves out whether the agent follows the text, which nothing can check.",
     "detail": "```toml\n[guide]\ndisagree = \"guided\"     # or \"direct\", the default\n```",
     "record": "This repository's `spottor.toml` set no way to disagree until commit ea89c8c (2026-11-26), so its method guide printed `direct` although F4 set the project to guided.",
@@ -22,7 +22,7 @@
     ],
     "as_of": {
       "revision": "c3ca26477066",
-      "code": "45e3d5761a99"
+      "code": "2b0ce8e43205"
     }
   },
   "review": {
@@ -36,6 +36,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-005 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-005 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -171,13 +175,61 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL print in the method guide the way to disagree that the configuration sets.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "0c841235da99"
+      "revision": "8494cae578d4"
     }
   ],
   "risk": "low",

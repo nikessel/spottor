@@ -15,7 +15,7 @@
       },
       {
         "item": "NEED-013",
-        "revision": "fadac3bfd02e"
+        "revision": "32e141dd1bb9"
       }
     ],
     "as_of": {
@@ -34,6 +34,10 @@
       {
         "date": "2026-12-02",
         "note": "NEED-013 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-013 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
       }
     ]
   },
@@ -157,13 +161,37 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a governed directory holds a content file that no item governs and no rule excludes, THEN spottor SHALL report a warning.",
   "parents": [
     {
       "parent": "NEED-013",
-      "revision": "fadac3bfd02e"
+      "revision": "32e141dd1bb9"
     }
   ],
   "risk": "low",
