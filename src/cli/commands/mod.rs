@@ -3,6 +3,7 @@
 pub mod active;
 pub mod allow_parser;
 pub mod amend;
+pub mod amend_setup;
 pub mod anchor;
 pub mod apply;
 pub mod check;

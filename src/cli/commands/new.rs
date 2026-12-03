@@ -1,4 +1,5 @@
-//! `new <kind>`: one subcommand per kind, each with only its own flags, all through the transaction.
+//! `new <kind>`: one subcommand per kind, each with only its own flags, all through the transaction;
+//! and `new spec`, which creates a spec as `init` does, in a named directory.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -27,7 +28,7 @@ use crate::model::kinds::{
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin};
 use crate::model::point::{Event, EventName, Point};
 use crate::model::revision::Revision;
-use crate::model::setup::Area;
+use crate::model::setup::{Area, AreaAutonomy};
 use crate::model::spec::AreaEntry;
 use crate::review::text::GradeText;
 use crate::store::layout;
@@ -36,6 +37,8 @@ use crate::write::{ChangeError, Touch, Transaction};
 /// The kinds `new` creates.
 #[derive(Debug, clap::Subcommand)]
 pub enum NewCommand {
+    /// A spec, in the directory named, leading with the autonomy setup.
+    Spec(super::init::NewSpecArgs),
     /// A need, spec-wide.
     Need(NeedArgs),
     /// A user group.
@@ -243,6 +246,12 @@ pub struct AreaArgs {
     /// An area its items may cite.
     #[arg(long, value_name = "CODE")]
     pub may_depend_on: Vec<AreaCode>,
+    /// Its own ceiling, under the spec's: facts_only, options, recommend or autonomous.
+    #[arg(long, value_name = "RUNG")]
+    pub ceiling: Option<Rung>,
+    /// Its own working mode, over the spec's.
+    #[arg(long, value_name = "WORK")]
+    pub work: Option<crate::model::history::WorkMode>,
 }
 
 /// `new requirement`.
@@ -495,7 +504,7 @@ impl NewCommand {
         match self {
             NewCommand::Need(a) => a.context.edit(),
             NewCommand::Group(a) => a.context.edit(),
-            NewCommand::Area(_) => Ok(None),
+            NewCommand::Spec(_) | NewCommand::Area(_) => Ok(None),
             NewCommand::Requirement(a) => a.context.edit(),
             NewCommand::Decision(a) => a.context.edit(),
             NewCommand::NonGoal(a) => a.context.edit(),
@@ -532,6 +541,10 @@ fn made(
 
 /// Run `new <kind>`.
 pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
+    let cmd = match cmd {
+        NewCommand::Spec(a) => return super::init::run_new(env, a),
+        other => other,
+    };
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
     let config = env.config(&repo, &dir)?;
@@ -543,6 +556,8 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     let mut created: Option<String> = None;
     let changed = match cmd {
+        // Dispatched above, before any spec is looked for.
+        NewCommand::Spec(a) => return super::init::run_new(env, a),
         NewCommand::Need(a) => tx.apply(&writer, |spec| {
             let id: crate::model::id::NeedId =
                 SpecId::new(spec.next_number(crate::model::ItemKind::Need, None)?);
@@ -596,7 +611,11 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 may_depend_on: a.may_depend_on.iter().cloned().collect::<BTreeSet<_>>(),
                 subjects: Vec::new(),
                 risk: a.risk,
-                autonomy: Default::default(),
+                autonomy: AreaAutonomy {
+                    ceiling: a.ceiling,
+                    work: a.work,
+                    ..AreaAutonomy::default()
+                },
                 conditions: BTreeMap::new(),
                 deferrals: Vec::new(),
                 writes: Vec::new(),

@@ -23,7 +23,7 @@ enforced, and is anchored to the content that implements and enforces it.
 - Name the strongest enforcer that can hold it: construction, then analysis, then test, then
   inspection. A weaker class says why a stronger one cannot hold this requirement in particular.
   A reason that holds for many requirements alike is written once, as a shared reason in
-  `spec.json`, and named `@key` (`amend ID --why test:@key --shared TEXT` adds it); a reason
+  `spec.json`, and named `@key` (`amend item ID --why test:@key --shared TEXT` adds it); a reason
   written out then marks a requirement whose case is its own.
 - Set risk relative to the area, and lock-in by the kind of release that can undo it: `patch`,
   `minor`, `major` or `never`.

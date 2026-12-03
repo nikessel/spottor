@@ -36,6 +36,7 @@ fn person(mode: Option<Mode>) -> Writer {
         author: Author::Person {
             name: "nikessel".into(),
         },
+        loosen: false,
     }
 }
 
@@ -588,4 +589,44 @@ fn a_union_merge_of_two_logs_keeps_every_period_once() {
             .values()
             .all(|p| matches!(p.state, PeriodState::Ended { .. }))
     );
+}
+
+#[test]
+fn a_working_mode_loosens_where_it_raises_the_one_in_force() {
+    use spottor::auto::loosen::loosenings;
+    let mut f = fixture();
+    f.spec.file.autonomy.work = "options:owner_first".parse().unwrap();
+    f.spec.file.autonomy.ceiling = Rung::Recommend;
+    let before = f.spec.clone();
+    let with = |change: &dyn Fn(&mut Spec)| {
+        let mut after = before.clone();
+        change(&mut after);
+        loosenings(&before, &after)
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+    };
+    fn area(s: &mut Spec) -> &mut spottor::model::setup::AreaAutonomy {
+        &mut s.areas.get_mut(&code("CORE")).unwrap().area.autonomy
+    }
+    // An area's own working mode above the spec's loosens; one below it does not.
+    assert_eq!(
+        with(&|s| area(s).work = Some("autonomous".parse().unwrap())),
+        ["the working mode of area CORE, unset to autonomous"]
+    );
+    assert!(with(&|s| area(s).work = Some(WorkMode::FactsOnly)).is_empty());
+    // A ceiling raised where a stricter layer holds still loosens: it holds once that layer goes.
+    let mut tight = before.clone();
+    area(&mut tight).ceiling = Some(Rung::Options);
+    let mut raised = tight.clone();
+    area(&mut raised).ceiling = Some(Rung::Autonomous);
+    assert_eq!(
+        loosenings(&tight, &raised)
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>(),
+        ["the ceiling of area CORE, options to autonomous"]
+    );
+    // A new area's ceiling is a layer more, and loosens nothing.
+    assert!(loosenings(&Spec::new(before.file.clone()), &before).is_empty());
 }

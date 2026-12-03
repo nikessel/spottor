@@ -45,8 +45,12 @@ pub fn help_of(path: &[&str]) -> Help {
             "assumption" => kind_rules(Topic::Assumption),
             "spike" => kind_rules(Topic::Spike),
             "area" => kind_rules(Topic::Area),
+            // `new spec` is `init` in a named directory.
+            "spec" => command_rules("init"),
             _ => Help::Unknown,
         },
+        // Each subcommand of `amend` keeps the rules of its command.
+        ["amend", "item" | "area" | "spec"] => command_rules("amend"),
         [
             name @ ("init" | "new" | "amend" | "link" | "unlink" | "status" | "review" | "defer"
             | "fire" | "move" | "term" | "word" | "fmt" | "render" | "active" | "checkin"

@@ -44,7 +44,8 @@ fn init(dir: &Path) {
     let o = spottor(
         dir,
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",
@@ -60,7 +61,7 @@ fn init(dir: &Path) {
 #[test]
 fn init_refuses_without_the_autonomy_setup() {
     let d = repo();
-    let o = spottor(d.path(), &["init", "spec", "--title", "Demo"]);
+    let o = spottor(d.path(), &["new", "spec", "spec", "--title", "Demo"]);
     assert_eq!(o.status.code(), Some(2));
     assert!(text(&o).contains("--work"), "{}", text(&o));
     assert!(!d.path().join("spec/spec.json").exists());
@@ -71,7 +72,15 @@ fn init_needs_a_ceiling_and_a_working_mode() {
     let d = repo();
     let o = spottor(
         d.path(),
-        &["init", "spec", "--title", "Demo", "--ceiling", "autonomous"],
+        &[
+            "new",
+            "spec",
+            "spec",
+            "--title",
+            "Demo",
+            "--ceiling",
+            "autonomous",
+        ],
     );
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     assert!(text(&o).contains("--work"), "{}", text(&o));
@@ -79,7 +88,8 @@ fn init_needs_a_ceiling_and_a_working_mode() {
     let o = spottor(
         d.path(),
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",
@@ -414,4 +424,106 @@ fn a_flag_the_kind_does_not_have_is_refused_before_anything_runs() {
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     assert!(text(&o).contains("--lock-in"), "{}", text(&o));
     assert!(!d.path().join("spec/groups").exists());
+}
+
+#[test]
+fn init_sets_up_the_spec_where_it_runs() {
+    let d = repo();
+    let here = d.path().join("docs/spec");
+    fs::create_dir_all(&here).unwrap();
+    let setup = [
+        "init",
+        "--title",
+        "Demo",
+        "--ceiling",
+        "autonomous",
+        "--work",
+        "autonomous",
+    ];
+    let o = spottor(&here, &setup);
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(here.join("spec.json").is_file());
+    assert!(d.path().join("spottor.toml").is_file());
+    // A second spec where one is, or inside one, is refused.
+    let o = spottor(&here, &setup);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(text(&o).contains("already holds a spec"), "{}", text(&o));
+    let inner = here.join("notes");
+    fs::create_dir_all(&inner).unwrap();
+    let o = spottor(&inner, &setup);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("inside the spec in docs/spec"),
+        "{}",
+        text(&o)
+    );
+    assert!(!inner.join("spec.json").exists());
+}
+
+#[test]
+fn new_spec_sets_up_the_spec_in_the_named_directory() {
+    let d = repo();
+    let o = spottor(
+        d.path(),
+        &[
+            "new",
+            "spec",
+            "docs/spec",
+            "--title",
+            "Demo",
+            "--ceiling",
+            "recommend",
+            "--work",
+            "options:owner_first",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    assert!(
+        text(&o).contains("created the spec in docs/spec"),
+        "{}",
+        text(&o)
+    );
+    assert!(!d.path().join("spec.json").exists());
+    let spec: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(d.path().join("docs/spec/spec.json")).unwrap())
+            .unwrap();
+    assert_eq!(
+        spec["autonomy"],
+        serde_json::json!({"ceiling": "recommend", "work": "options:owner_first"})
+    );
+}
+
+#[test]
+fn a_new_area_starts_with_its_setup() {
+    let d = repo();
+    init(d.path());
+    let o = spottor(
+        d.path(),
+        &[
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "high",
+            "--ceiling",
+            "options",
+            "--work",
+            "options:owner_first",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(0), "{}", text(&o));
+    let area: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(d.path().join("spec/areas/CORE/area.json")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(
+        area["autonomy"],
+        serde_json::json!({"ceiling": "options", "work": "options:owner_first"})
+    );
+    // The write that creates it is held to the spec's ceiling, not to the one it sets.
+    assert_eq!(area["writes"][0]["mode"], "autonomous");
 }

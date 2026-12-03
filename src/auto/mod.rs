@@ -9,6 +9,7 @@ pub mod ceiling;
 pub mod checks;
 pub mod code_mode;
 pub mod config;
+pub mod loosen;
 pub mod stats;
 
 use std::io;

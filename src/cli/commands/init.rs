@@ -1,8 +1,9 @@
-//! `init`: create `spottor.toml` (if absent) and a spec, leading with the autonomy setup.
+//! `init` and `new spec`: create `spottor.toml` (if absent) and a spec, leading with the autonomy
+//! setup; `init` where it runs, `new spec` in a named directory.
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::super::env::Run;
 use super::super::git::{Git, GitError};
@@ -20,8 +21,24 @@ use crate::write::diff::unified;
 /// Arguments of `init`.
 #[derive(Debug, clap::Args)]
 pub struct InitArgs {
+    /// The spec's title and setup.
+    #[command(flatten)]
+    pub spec: SpecArgs,
+}
+
+/// Arguments of `new spec`.
+#[derive(Debug, clap::Args)]
+pub struct NewSpecArgs {
     /// The directory of the new spec.
     pub dir: PathBuf,
+    /// The spec's title and setup.
+    #[command(flatten)]
+    pub spec: SpecArgs,
+}
+
+/// What a new spec starts with.
+#[derive(Debug, clap::Args)]
+pub struct SpecArgs {
     /// The spec's title.
     #[arg(long)]
     pub title: String,
@@ -37,36 +54,61 @@ pub struct InitArgs {
     pub work: Option<WorkMode>,
 }
 
-const SETUP_HELP: &str = "init needs the autonomy setup before anything else:\n  \
+const SETUP_HELP: &str = "a new spec needs the autonomy setup before anything else:\n  \
 --ceiling RUNG   the highest rung a write may take: facts_only, options, recommend or autonomous\n  \
 --work WORK      how the agent works below it: facts_only, options:owner_first, options:agent_first,\n                   \
 recommend:owner_first, recommend:agent_first or autonomous";
 
-/// Run `init`.
+/// Run `init`: the spec in the directory where it runs.
 pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
-    let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
-        return Err(CliError::Usage(SETUP_HELP.to_owned()));
-    };
+    create(env, env.cwd.clone(), args.spec)
+}
+
+/// Run `new spec`: the spec in the directory named.
+pub fn run_new(env: &Env, args: NewSpecArgs) -> Result<u8, CliError> {
     let dir = if args.dir.is_absolute() {
-        args.dir.clone()
+        args.dir
     } else {
         env.cwd.join(&args.dir)
     };
-    fs::create_dir_all(&dir)?;
-    let canonical = fs::canonicalize(&dir)?;
-    let repo = match Repo::find(&canonical)? {
+    create(env, dir, args.spec)
+}
+
+/// Create a spec in `dir`, which must neither hold a spec nor lie inside one.
+fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
+    let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
+        return Err(CliError::Usage(SETUP_HELP.to_owned()));
+    };
+    let start = fs::canonicalize(&env.cwd).unwrap_or_else(|_| env.cwd.clone());
+    let repo = match Repo::find(&start)? {
         Some(r) => r,
         None => Repo {
             root: env.cwd.clone(),
             git_dir: None,
         },
     };
-    if dir.join(crate::store::repo::SPEC_FILE).exists() {
-        return Err(CliError::Usage(format!(
-            "{} already holds a spec",
-            repo.relative(&dir).display()
-        )));
+    let held = |d: &Path| d.join(crate::store::repo::SPEC_FILE).is_file();
+    let around = dir
+        .ancestors()
+        .filter(|d| d.starts_with(&repo.root) || *d == dir)
+        .find(|d| held(d));
+    if let Some(spec) = around {
+        return Err(CliError::Usage(if spec == dir {
+            format!("{} already holds a spec", shown(&repo, &dir))
+        } else {
+            format!(
+                "{} is inside the spec in {}; a spec cannot hold another",
+                shown(&repo, &dir),
+                shown(&repo, spec)
+            )
+        }));
     }
+    fs::create_dir_all(&dir)?;
+    let dir = fs::canonicalize(&dir)?;
+    let repo = match Repo::find(&dir)? {
+        Some(r) => r,
+        None => repo,
+    };
     let writer = env.writer(&repo)?;
     let file = SpecFile {
         format: FormatRecord {
@@ -131,11 +173,19 @@ pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     for (p, b) in &files {
         write_atomic(p, b)?;
     }
-    println!("created the spec in {}", repo.relative(&dir).display());
+    println!("created the spec in {}", shown(&repo, &dir));
     println!(
         "ids are final only once merged into `{main}` (set `main_branch` in [spec] of {CONFIG_FILE} to change it); a merge that brings two items with one id conflicts in git, and `spottor check` reports any id held twice"
     );
     Ok(0)
+}
+
+/// A directory as messages name it: relative to the root, `.` for the root itself.
+fn shown(repo: &Repo, dir: &Path) -> String {
+    match repo.relative(dir) {
+        p if p.as_os_str().is_empty() => ".".to_owned(),
+        p => p.display().to_string(),
+    }
 }
 
 /// The main branch to name in the configuration, commented out so that the lookup keeps running

@@ -140,7 +140,7 @@ pub fn write_options(spec: &mut Spec, id: &ItemId, file: &OptionsFile) -> Result
                 && text.trim() != q.question
             {
                 return Err(refuse(format!(
-                    "the question of {id} is what it says; reword it with `spottor amend {id} --text TEXT`"
+                    "the question of {id} is what it says; reword it with `spottor amend item {id} --text TEXT`"
                 )));
             }
             if !file.options.is_empty() {

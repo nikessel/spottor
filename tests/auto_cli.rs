@@ -52,7 +52,8 @@ fn init(root: &Path, dir: &str, ceiling: &str) {
     ok(spottor(
         root,
         &[
-            "init",
+            "new",
+            "spec",
             dir,
             "--title",
             "Demo",
@@ -642,4 +643,333 @@ fn a_delegated_decision_of_an_agent_names_whom_it_was_for() {
     );
     // A decision the owner answered is theirs: no grade on their behalf.
     ok(decision(&["--mode", "recommend:agent_first:took"]));
+}
+
+/// Area CORE (risk medium) with requirement CORE-R001 (risk high) under a need and a group.
+fn core_with_a_requirement(root: &Path) {
+    for args in [
+        &[
+            "new",
+            "area",
+            "CORE",
+            "--name",
+            "Core",
+            "--purpose",
+            "The core.",
+            "--risk",
+            "medium",
+        ][..],
+        &[
+            "new",
+            "group",
+            "--title",
+            "Author",
+            "--description",
+            "The author.",
+        ],
+        &[
+            "new",
+            "need",
+            "--title",
+            "N",
+            "--statement",
+            "An author needs Demo to do it.",
+            "--serves",
+            "GROUP-001=high/likely@2027-01-25",
+        ],
+        &[
+            "new",
+            "requirement",
+            "--area",
+            "CORE",
+            "--title",
+            "R",
+            "--statement",
+            "Demo SHALL do it.",
+            "--parent",
+            "NEED-001",
+            "--risk",
+            "high",
+            "--lock-in",
+            "patch",
+            "--enforcer",
+            "construction",
+        ],
+    ] {
+        let mut a = args.to_vec();
+        a.extend(["--mode", "facts_only"]);
+        ok(spottor(root, &a));
+    }
+}
+
+fn acts(v: &serde_json::Value) -> Vec<String> {
+    v["writes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| w["act"].as_str().unwrap().to_owned())
+        .collect()
+}
+
+#[test]
+fn raising_a_ceiling_is_refused_without_loosen() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let spec = d.path().join("spec/spec.json");
+    let before = fs::read_to_string(&spec).unwrap();
+    // The owner raises it: the mode is within the ceiling, yet the flag is still asked for.
+    let raise = [
+        "amend",
+        "spec",
+        "--ceiling",
+        "autonomous",
+        "--mode",
+        "facts_only",
+    ];
+    let o = spottor(d.path(), &raise);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("the ceiling of the spec, recommend to autonomous"),
+        "{}",
+        text(&o)
+    );
+    assert!(text(&o).contains("--loosen"), "{}", text(&o));
+    assert_eq!(fs::read_to_string(&spec).unwrap(), before);
+    // A kind's ceiling raised, and a working mode raised, are refused alike.
+    ok(spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "decision",
+            "--ceiling",
+            "options",
+            "--work",
+            "options:owner_first",
+        ],
+    ));
+    for args in [
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "decision",
+            "--ceiling",
+            "recommend",
+        ][..],
+        &["amend", "spec", "--kind", "decision", "--unset-ceiling"],
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "decision",
+            "--work",
+            "autonomous",
+        ],
+    ] {
+        let mut args = args.to_vec();
+        args.extend(["--mode", "facts_only"]);
+        let o = spottor(d.path(), &args);
+        assert_eq!(o.status.code(), Some(2), "{args:?}: {}", text(&o));
+        assert!(text(&o).contains("--loosen"), "{args:?}: {}", text(&o));
+    }
+    let mut args = raise.to_vec();
+    args.push("--loosen");
+    ok(spottor(d.path(), &args));
+    assert_eq!(json(&spec)["autonomy"]["ceiling"], "autonomous");
+}
+
+#[test]
+fn lowering_a_risk_is_refused_without_loosen() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    core_with_a_requirement(d.path());
+    for args in [
+        &["amend", "area", "CORE", "--risk", "low"][..],
+        &["amend", "item", "CORE-R001", "--risk", "medium"],
+    ] {
+        let o = spottor(d.path(), args);
+        assert_eq!(o.status.code(), Some(2), "{args:?}: {}", text(&o));
+        assert!(text(&o).contains("the risk of"), "{args:?}: {}", text(&o));
+        assert!(text(&o).contains("--loosen"), "{args:?}: {}", text(&o));
+        let mut args = args.to_vec();
+        args.push("--loosen");
+        ok(spottor(d.path(), &args));
+    }
+    assert_eq!(
+        json(&d.path().join("spec/areas/CORE/area.json"))["risk"],
+        "low"
+    );
+    assert_eq!(
+        json(&d.path().join("spec/areas/CORE/requirements/001.json"))["risk"],
+        "medium"
+    );
+    // Raising a risk tightens, and needs no flag.
+    ok(spottor(
+        d.path(),
+        &["amend", "area", "CORE", "--risk", "high"],
+    ));
+}
+
+#[test]
+fn a_loosening_is_recorded_in_the_write_and_not_printed() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    let o = ok(spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--ceiling",
+            "autonomous",
+            "--mode",
+            "facts_only",
+            "--loosen",
+        ],
+    ));
+    assert!(!text(&o).contains("loosen"), "{}", text(&o));
+    let spec = json(&d.path().join("spec/spec.json"));
+    assert_eq!(acts(&spec), ["setup", "setup", "loosened"]);
+    assert_eq!(spec["writes"][2]["mode"], "facts_only");
+    // A write that loosens nothing records no loosening, flag or not.
+    ok(spottor(
+        d.path(),
+        &["amend", "spec", "--title", "Demo 2", "--loosen"],
+    ));
+    assert_eq!(
+        acts(&json(&d.path().join("spec/spec.json"))),
+        ["setup", "setup", "loosened", "setup"]
+    );
+}
+
+#[test]
+fn an_autonomous_write_may_lower_a_ceiling() {
+    let d = repo();
+    init(d.path(), "spec", "recommend");
+    core_with_a_requirement(d.path());
+    // No mode: autonomous, above the ceiling recommend; but each write only tightens.
+    for args in [
+        &["amend", "spec", "--ceiling", "options"][..],
+        &["amend", "spec", "--context", "--ceiling", "recommend"],
+        &[
+            "amend",
+            "area",
+            "CORE",
+            "--kind",
+            "decision",
+            "--ceiling",
+            "facts_only",
+        ],
+        &[
+            "amend",
+            "area",
+            "CORE",
+            "--risk",
+            "high",
+            "--work",
+            "facts_only",
+        ],
+        &["amend", "item", "CORE-R001", "--risk", "critical"],
+    ] {
+        ok(spottor(d.path(), args));
+    }
+    let spec = json(&d.path().join("spec/spec.json"));
+    assert_eq!(spec["autonomy"]["ceiling"], "options");
+    assert_eq!(spec["writes"][1]["mode"], "autonomous");
+    // A write that changes anything else is held to the ceiling as before.
+    let o = spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--ceiling",
+            "facts_only",
+            "--title",
+            "Other",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("above its ceiling options"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn amend_spec_sets_a_kind_ceiling() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    ok(spottor(
+        d.path(),
+        &[
+            "amend",
+            "spec",
+            "--kind",
+            "non-goal",
+            "--ceiling",
+            "options",
+            "--work",
+            "options:owner_first",
+        ],
+    ));
+    let spec = json(&d.path().join("spec/spec.json"));
+    assert_eq!(
+        spec["autonomy"]["kinds"],
+        serde_json::json!({"non_goal": {"ceiling": "options", "work": "options:owner_first"}})
+    );
+    // The ceiling now holds: a non-goal written at autonomous is refused.
+    let o = spottor(
+        d.path(),
+        &[
+            "new",
+            "non-goal",
+            "--title",
+            "No server",
+            "--statement",
+            "Demo SHALL NOT run a server.",
+            "--guard",
+            "A builder adds a server for the views.",
+        ],
+    );
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("above its ceiling options"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn amend_area_unsets_a_ceiling_only_with_loosen() {
+    let d = repo();
+    init(d.path(), "spec", "autonomous");
+    core_with_a_requirement(d.path());
+    let area = d.path().join("spec/areas/CORE/area.json");
+    ok(spottor(
+        d.path(),
+        &["amend", "area", "CORE", "--ceiling", "recommend"],
+    ));
+    assert_eq!(json(&area)["autonomy"]["ceiling"], "recommend");
+    let unset = [
+        "amend",
+        "area",
+        "CORE",
+        "--unset-ceiling",
+        "--mode",
+        "facts_only",
+    ];
+    let o = spottor(d.path(), &unset);
+    assert_eq!(o.status.code(), Some(2), "{}", text(&o));
+    assert!(
+        text(&o).contains("the ceiling of area CORE, recommend to unset"),
+        "{}",
+        text(&o)
+    );
+    let mut args = unset.to_vec();
+    args.push("--loosen");
+    ok(spottor(d.path(), &args));
+    assert!(json(&area).get("autonomy").is_none(), "{}", json(&area));
+    assert_eq!(acts(&json(&area)).last().unwrap(), "loosened");
 }

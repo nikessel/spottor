@@ -609,7 +609,8 @@ fn repo() -> tempfile::TempDir {
     ok(
         d.path(),
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",

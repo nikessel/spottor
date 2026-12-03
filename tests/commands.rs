@@ -128,7 +128,8 @@ fn spec_in(dir: &Path) {
     ok(
         dir,
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",
@@ -431,6 +432,7 @@ fn amend_rewords_an_item_and_keeps_its_id() {
         dir,
         &[
             "amend",
+            "item",
             "CORE-R001",
             "--text",
             "The tool SHALL do it at once.",
@@ -743,7 +745,7 @@ fn an_old_id_still_leads_to_the_item_that_holds_it_now() {
         spec.resolve(&ItemId::parse("SHIP-D001").unwrap()),
         Resolution::Moved(now.clone())
     );
-    let out = ok(dir, &["amend", "CORE-D001", "--title", "Format"]);
+    let out = ok(dir, &["amend", "item", "CORE-D001", "--title", "Format"]);
     assert!(out.contains("amended SHIP-D002"), "{out}");
     // Every command that names an item follows an old id: review, defer, anchor, and a new
     // item's parent and citations.
@@ -935,7 +937,8 @@ fn the_main_branch_is_found_from_origin_head_then_main_then_master() {
     ok(
         dir,
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",
@@ -975,6 +978,7 @@ fn a_non_goal_that_names_no_guard_is_a_warning() {
         dir,
         &[
             "amend",
+            "item",
             &sid("WONT", 1),
             "--guard",
             "A builder would add a web server to show the views.",
@@ -984,7 +988,7 @@ fn a_non_goal_that_names_no_guard_is_a_warning() {
     assert_eq!(code, Some(0), "{out}");
     assert!(!out.contains("M013"), "{out}");
     // A blank guard is no guard: refused on the command line, and does not load from a file.
-    let o = spottor(dir, &["amend", &sid("WONT", 1), "--guard", " "]);
+    let o = spottor(dir, &["amend", "item", &sid("WONT", 1), "--guard", " "]);
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     let file = dir.join("spec/non-goals/001.json");
     let json = fs::read_to_string(&file).unwrap();
@@ -1302,13 +1306,21 @@ fn an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased() {
     // Wording only needs new wording.
     let o = spottor(
         dir,
-        &["amend", "CORE-D001", "--wording-only", "--title", "D2"],
+        &[
+            "amend",
+            "item",
+            "CORE-D001",
+            "--wording-only",
+            "--title",
+            "D2",
+        ],
     );
     assert_eq!(o.status.code(), Some(2), "{}", text(&o));
     ok(
         dir,
         &[
             "amend",
+            "item",
             "CORE-D001",
             "--text",
             "Use JSON files.",
@@ -1321,7 +1333,10 @@ fn an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased() {
         "{out}"
     );
     // An amendment not so marked is a new meaning.
-    ok(dir, &["amend", "CORE-D001", "--text", "Use JSON lines."]);
+    ok(
+        dir,
+        &["amend", "item", "CORE-D001", "--text", "Use JSON lines."],
+    );
     let (_, out) = check(dir, &[]);
     assert!(out.contains("CORE-D001 has a new revision"), "{out}");
 }

@@ -1,19 +1,33 @@
-//! `amend <ID>`: reword an item or add to it, keeping its id.
+//! `amend item <ID>`: reword an item or add to it, keeping its id; `amend area` and `amend spec`
+//! change the settings of an area or of the spec (see [`super::amend_setup`]).
 
 use super::super::{CliError, Env};
 use super::apply::{Done, current, refuse, transact};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
-use crate::model::kinds::{Enforcer, EnforcerClass};
+use crate::model::kinds::{Enforcer, EnforcerClass, Risk};
 use crate::model::revision::Revision;
 use crate::model::setup::Reason;
 use crate::write::{ChangeError, Touch};
 
-/// Arguments of `amend`.
+/// What `amend` changes.
+#[derive(Debug, clap::Subcommand)]
+pub enum AmendCommand {
+    /// Reword an item or add to it, keeping its id.
+    Item(AmendItemArgs),
+    /// Change an area: its name, purpose, risk and dependencies, and its ceilings and working
+    /// modes.
+    Area(super::amend_setup::AmendAreaArgs),
+    /// Change the spec's own settings: its title, product, criticality, and its ceilings and
+    /// working modes.
+    Spec(super::amend_setup::AmendSpecArgs),
+}
+
+/// Arguments of `amend item`.
 #[derive(Debug, clap::Args)]
 #[command(group(clap::ArgGroup::new("change").multiple(true).required(true)))]
-pub struct AmendArgs {
+pub struct AmendItemArgs {
     /// The item; it keeps this id.
     pub id: ItemId,
     /// A new title.
@@ -39,14 +53,22 @@ pub struct AmendArgs {
     /// review marked as rephrased.
     #[arg(long)]
     pub wording_only: bool,
+    /// A new risk for a requirement, relative to its area. Lowering it loosens a limit on the
+    /// agent.
+    #[arg(long, group = "change", value_enum)]
+    pub risk: Option<Risk>,
 }
 
 /// Run `amend`.
-pub fn run(env: &Env, a: AmendArgs) -> Result<u8, CliError> {
-    transact(env, |spec| amend(spec, &a))
+pub fn run(env: &Env, cmd: AmendCommand) -> Result<u8, CliError> {
+    match cmd {
+        AmendCommand::Item(a) => transact(env, |spec| amend(spec, &a)),
+        AmendCommand::Area(a) => super::amend_setup::run_area(env, &a),
+        AmendCommand::Spec(a) => super::amend_setup::run_spec(env, &a),
+    }
 }
 
-fn amend(spec: &mut Spec, a: &AmendArgs) -> Result<Done, ChangeError> {
+fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
     let id = &current(spec, &a.id)?;
     let before = spec.item(id).map(|i| i.revision());
     let core = spec
@@ -75,6 +97,18 @@ fn amend(spec: &mut Spec, a: &AmendArgs) -> Result<Done, ChangeError> {
             .get_mut(n)
             .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
         ng.guards.extend(a.guard.iter().cloned());
+    }
+    if let Some(risk) = a.risk {
+        let ItemId::Requirement(r) = id else {
+            return Err(refuse(format!(
+                "{id} is a {}; only a requirement has a risk of its own (an area's: `spottor amend area`)",
+                id.kind()
+            )));
+        };
+        spec.requirements
+            .get_mut(r)
+            .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?
+            .risk = risk;
     }
     let mut touched = vec![Touch::Item(id.clone(), WriteAct::Amended)];
     if let Some(why) = &a.why

@@ -56,6 +56,7 @@ pub fn write_act(a: WriteAct) -> &'static str {
         WriteAct::Deferred => "deferred",
         WriteAct::Moved => "moved",
         WriteAct::Setup => "setup",
+        WriteAct::Loosened => "loosened",
         WriteAct::Context => "context",
     }
 }

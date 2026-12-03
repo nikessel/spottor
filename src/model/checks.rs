@@ -223,7 +223,7 @@ fn non_goals_name_guards(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             )
             .at(at(ctx, &item))
             .help(format!(
-                "add one with `spottor amend {item} --guard TEXT`: a sentence naming what a builder would likely add unasked, which this non-goal blocks"
+                "add one with `spottor amend item {item} --guard TEXT`: a sentence naming what a builder would likely add unasked, which this non-goal blocks"
             ))
         })
         .collect()

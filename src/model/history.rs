@@ -516,6 +516,9 @@ pub enum WriteAct {
     /// Its context or its options were written, or its context marked current: no change to
     /// what the item says.
     Context,
+    /// A write loosened a limit it holds on the agent (a ceiling, a working mode, a risk), with
+    /// `--loosen`: recorded beside the write's own act.
+    Loosened,
 }
 
 /// One write to an item.

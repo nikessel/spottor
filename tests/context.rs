@@ -96,7 +96,8 @@ fn spec_in(dir: &Path) {
         p,
         DAY1,
         &[
-            "init",
+            "new",
+            "spec",
             "spec",
             "--title",
             "Demo",
@@ -271,7 +272,7 @@ fn marking_a_context_reviewed_records_what_it_explains_now() {
         dir,
         Who::Person,
         DAY2,
-        &["amend", "CORE-D001", "--text", "Use JSON files."],
+        &["amend", "item", "CORE-D001", "--text", "Use JSON files."],
     );
     let due = "the context of CORE-R001 is due for another look: CORE-D001 changed";
     let (_, out) = check(dir);
@@ -426,6 +427,7 @@ fn show_says_when_the_owner_last_saw_an_item_and_whether_an_agent_changed_it_sin
         DAY2,
         &[
             "amend",
+            "item",
             "CORE-R001",
             "--text",
             "The tool SHALL do it now.",

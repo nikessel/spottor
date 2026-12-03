@@ -462,3 +462,14 @@ fn the_method_guide_says_owner() {
         );
     }
 }
+
+#[test]
+fn the_method_guide_says_spottor_is_not_made_for_edits_by_hand() {
+    let d = tempfile::tempdir().unwrap();
+    let out = stdout(&spottor(d.path(), &["guide"]));
+    assert!(
+        out.contains("spottor is not made for edits by hand"),
+        "{out}"
+    );
+    assert!(out.contains("`spottor.toml`"), "{out}");
+}

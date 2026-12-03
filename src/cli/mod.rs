@@ -50,6 +50,10 @@ pub struct Cli {
     /// The person writing, instead of git's user.name.
     #[arg(long, global = true, value_name = "NAME")]
     pub author: Option<String>,
+    /// Let this write loosen a limit on the agent: raise or unset a ceiling, raise a working
+    /// mode, lower a risk. Check with the owner first.
+    #[arg(long, global = true)]
+    pub loosen: bool,
     /// The command.
     #[command(subcommand)]
     pub command: Command,
@@ -58,13 +62,14 @@ pub struct Cli {
 /// The commands.
 #[derive(Debug, Subcommand)]
 pub enum Command {
-    /// Create a spec, leading with the autonomy setup.
+    /// Create a spec in the directory where it runs, leading with the autonomy setup.
     Init(init::InitArgs),
-    /// Create an item; each kind has its own flags.
+    /// Create a spec in a named directory, an area, or an item; each has its own flags.
     #[command(subcommand)]
     New(Box<new::NewCommand>),
-    /// Reword an item or add to it.
-    Amend(amend::AmendArgs),
+    /// Change an item, an area or the spec's own settings.
+    #[command(subcommand)]
+    Amend(Box<amend::AmendCommand>),
     /// Add a citation, a parent or an anchor.
     Link(link::LinkArgs),
     /// Remove a citation, a parent or an anchor.
@@ -171,7 +176,7 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
         Command::New(c) => new::run(&env, *c),
         Command::Check(a) => check::run(&env, a),
         Command::Fmt(a) => fmt::run(&env, a),
-        Command::Amend(a) => amend::run(&env, a),
+        Command::Amend(c) => amend::run(&env, *c),
         Command::Link(a) => link::run_link(&env, a),
         Command::Unlink(a) => link::run_unlink(&env, a),
         Command::Status(a) => status::run(&env, a),

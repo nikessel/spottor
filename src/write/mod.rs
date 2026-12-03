@@ -60,6 +60,8 @@ pub struct Writer {
     pub mode: Option<Mode>,
     /// The author.
     pub author: Author,
+    /// Whether the write may loosen a limit on the agent (`--loosen`).
+    pub loosen: bool,
 }
 
 /// Why a transaction stopped.
@@ -93,6 +95,12 @@ pub enum TxError {
         /// The ceiling.
         ceiling: Rung,
     },
+    /// A write that loosens a limit on the agent, without `--loosen`.
+    #[error(
+        "this write loosens a limit on the agent: {}; check with the owner first, then pass --loosen",
+        .0.iter().map(ToString::to_string).collect::<Vec<_>>().join("; ")
+    )]
+    Loosens(Vec<crate::auto::loosen::Loosening>),
     /// A write naming the mode of an old record.
     #[error(
         "the write to {target} names {mode}, the mode of an old record; name its own mode with --mode"
@@ -254,16 +262,28 @@ impl<'a> Transaction<'a, Opened> {
         self
     }
 
-    /// Apply a change in memory, then record a write (date, act, mode, author) on everything it touched.
+    /// Apply a change in memory, then record a write (date, act, mode, author) on everything it
+    /// touched. A change that loosens a limit on the agent is refused unless the writer may
+    /// loosen; then each limit loosened gets a write of its own, with the act `loosened`.
     pub fn apply(
         mut self,
         writer: &Writer,
         change: impl FnOnce(&mut Spec) -> Result<Vec<Touch>, ChangeError>,
     ) -> Result<Transaction<'a, Changed>, TxError> {
-        let mut spec = self.base.loaded.spec.clone();
-        let touched = change(&mut spec)?;
+        let before = &self.base.loaded.spec;
+        let mut spec = before.clone();
+        let mut touched = change(&mut spec)?;
+        let loosened = crate::auto::loosen::loosenings(before, &spec);
+        if !loosened.is_empty() && !writer.loosen {
+            return Err(TxError::Loosens(loosened));
+        }
         // Doing an act ends the deferral of it that came back.
         crate::review::change::clear_acted(&mut spec, &touched, writer.date);
+        for l in &loosened {
+            if !touched.contains(&l.touch) {
+                touched.push(l.touch.clone());
+            }
+        }
         let mut modes = Vec::new();
         for t in touched {
             // A write or review of an item's text records the revision of each term it uses.
@@ -271,11 +291,10 @@ impl<'a> Transaction<'a, Opened> {
             {
                 crate::lang::record_terms(&mut spec, id);
             }
-            modes.push(record(&mut spec, writer, &t)?);
+            let free = crate::auto::loosen::only_tightens(before, &spec, &t, &loosened);
+            modes.push(record(before, &mut spec, writer, &t, free)?);
         }
-        self.base
-            .auto
-            .applied(&self.base.loaded.spec, &modes, &writer.author)?;
+        self.base.auto.applied(before, &modes, &writer.author)?;
         Ok(Transaction {
             base: self.base,
             state: Changed { spec },
@@ -283,18 +302,32 @@ impl<'a> Transaction<'a, Opened> {
     }
 }
 
-fn record(spec: &mut Spec, writer: &Writer, touch: &Touch) -> Result<Mode, TxError> {
+/// Record the write on what `touch` names. The write is held to the ceiling of the spec before
+/// the change (a write may not lift itself over its own ceiling, nor be stopped by the ceiling it
+/// lowers; a new area is held to the spec's), but a new item to that of the spec after, which
+/// holds its area and its risk; a write that only tightens limits (`free`) is held to none.
+fn record(
+    before: &Spec,
+    spec: &mut Spec,
+    writer: &Writer,
+    touch: &Touch,
+    free: bool,
+) -> Result<Mode, TxError> {
     let (target, act) = match touch {
         Touch::Item(id, act) => (id.to_string(), *act),
         Touch::Area(code, act) => (format!("area {code}"), *act),
         Touch::Setup(act) => ("the spec setup".to_owned(), *act),
     };
-    let limits = crate::auto::ceiling::limits(spec, touch);
+    let basis = match touch {
+        Touch::Item(id, _) if before.item(id).is_none() => &*spec,
+        _ => before,
+    };
+    let limits = crate::auto::ceiling::limits(basis, touch);
     let mode = limits.mode_of(writer.mode.as_ref());
     if !mode.is_new() {
         return Err(TxError::OldMode { target, mode });
     }
-    if limits.is_above(&mode) {
+    if !free && limits.is_above(&mode) {
         return Err(TxError::AboveCeiling {
             target,
             mode,

@@ -7,6 +7,8 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## init
 
+- `init` sets a spec up in the directory where it runs; `new spec DIR` in the directory named.
+  Neither sets one up inside another spec.
 - Set the autonomy setup first: a ceiling and a working mode (`--ceiling`, `--work`). No item can
   be written before it. A write that names no mode records `autonomous`.
 - Commit what `init` writes.
@@ -18,6 +20,13 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
 
 ## amend
 
+- `amend item ID` rewords or adds to an item, `amend area CODE` changes an area, and `amend spec`
+  the spec's own settings. `new area` gives an area its first setup; after that it is amended.
+- A write that loosens a limit on the agent (raises or unsets a ceiling, raises a working mode,
+  lowers the risk of an area or a requirement) is refused unless it passes `--loosen`. Check with
+  the owner first, and name the mode of their answer. Tightening needs no flag, at any mode.
+- `--kind KIND` or `--context` puts a ceiling or a working mode on one kind of item, or on writes
+  of context, rather than on the whole spec or area.
 - Amend to reword or add to an item; the change of meaning shows in its revision, and the items
   that cite it come back for review.
 - A rewording that changes the meaning is a new decision or a new requirement, not an amendment.

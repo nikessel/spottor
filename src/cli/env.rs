@@ -48,6 +48,7 @@ pub struct Env {
     mode: Option<Mode>,
     for_owner: Option<String>,
     author: Option<String>,
+    loosen: bool,
 }
 
 impl Env {
@@ -72,6 +73,7 @@ impl Env {
             mode: cli.mode.clone(),
             for_owner: cli.for_owner.clone(),
             author: cli.author.clone(),
+            loosen: cli.loosen,
         })
     }
 
@@ -211,6 +213,7 @@ impl Env {
             date: self.today,
             mode: self.mode.clone(),
             author,
+            loosen: self.loosen,
         })
     }
 

@@ -176,7 +176,7 @@ fn reasons(spec: &Spec, req: &Requirement, subject: &Subject, out: &mut Vec<Diag
                     ),
                 )
                 .help(format!(
-                    "add `{}` to `reasons` in `spec.json` (`spottor amend ID --why {}:@{} --shared TEXT`), or write the reason out",
+                    "add `{}` to `reasons` in `spec.json` (`spottor amend item ID --why {}:@{} --shared TEXT`), or write the reason out",
                     key.0,
                     e.class(),
                     key.0

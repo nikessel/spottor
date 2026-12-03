@@ -21,6 +21,7 @@ fn writer(mode: Option<Mode>) -> Writer {
             model: "test".into(),
             acting_for: "nikessel".into(),
         },
+        loosen: false,
     }
 }
 

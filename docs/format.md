@@ -109,7 +109,9 @@ wherever spottor runs: the nearest `.git` above, else the nearest `spottor.toml`
   reviewed hashes of its anchors; when either, or the revision of a ref, changed since, the context
   is `R005 context-due`. None of it is part of the revision.
 - `writes[].act`: `created`, `amended`, `status`, `linked`, `unlinked`, `reviewed`, `deferred`,
-  `moved`, `setup`, `context` (a write of the context or of the options alone).
+  `moved`, `setup`, `context` (a write of the context or of the options alone), `loosened` (a
+  write that loosened a limit on the agent with `--loosen`, recorded beside its own act on what it
+  loosened).
 - **Mode:** one string, naming what the owner saw and how they answered:
   `"autonomous"` (the setup let the agent choose), `"delegated"` (the owner told the agent to
   decide), `"facts_only"`, `"options:agent_first:picked|own"`,
@@ -296,7 +298,8 @@ An item cites an item of another area only when its own area lists that area in 
 (`M007`). `subjects` names systems that the requirements of this area alone may name as their
 subject, beside the product and the systems of `spec.json` (`L004`). An area's setup
 sets any of `ceiling`, `work`, `kinds` and `context`; a write's ceiling is the strictest of the
-layers (area kind, area, spec kind, spec).
+layers (area kind, area, spec kind, spec). `new area` writes the first setup, and `amend area` and
+`amend spec` change it.
 
 ## `dictionary.json`
 

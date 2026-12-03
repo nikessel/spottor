@@ -380,6 +380,20 @@ impl AutonomySetup {
             .unwrap_or(Rung::Autonomous);
         Resolved { ceiling }
     }
+
+    /// The working mode for a kind, in an area or spec-wide: the most specific layer that sets
+    /// one holds (the area's kind, the area, the spec's kind, the spec).
+    pub fn resolve_work(&self, kind: Option<ItemKind>, area: Option<&AreaAutonomy>) -> WorkMode {
+        let area_kind = area
+            .zip(kind)
+            .and_then(|(a, k)| a.kinds.get(&k))
+            .and_then(|l| l.work);
+        let spec_kind = kind.and_then(|k| self.kinds.get(&k)).and_then(|l| l.work);
+        area_kind
+            .or(area.and_then(|a| a.work))
+            .or(spec_kind)
+            .unwrap_or(self.work)
+    }
 }
 
 /// What a failure of the product costs, as the spec states it.

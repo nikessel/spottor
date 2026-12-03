@@ -24,6 +24,11 @@ the idea was theirs alone and no agent proposed anything, else the mode that say
 shown and how they answered, such as `recommend:agent_first:took` when they took an agent's pick.
 Where git's `user.name` is not theirs, they name themselves with `--author`.
 
+spottor is not made for edits by hand. Its commands record each write, check it, and refuse what
+would break the spec; an edit of a file leaves no record and is checked only at the next run.
+People can edit the files, but spottor is not built for it. The configuration is the exception:
+`spottor.toml` sits outside the spec, and people edit it by hand.
+
 ## Principles of a spec
 
 - **Needs say why; requirements say how.** A need names a user group and what it must be able to
@@ -72,6 +77,11 @@ answering. Records written before this shape hold `before:OLD`, the old value; n
 The spec sets a ceiling, for the spec and per area and kind; the strictest ceiling holds, and a
 write above it is refused (`delegated` counts as `autonomous`). A write that names no mode records
 `autonomous`, so a write the owner answered names its mode with `--mode`.
+
+The setup changes through `amend spec` and `amend area`, each a write. A write that loosens a
+limit on the agent (raises or unsets a ceiling, raises a working mode, lowers a risk) is refused
+unless it passes `--loosen`: check with the owner first. A write that only tightens them is taken
+at any mode, since asking for less autonomy needs no one's leave.
 
 - **After the owner answers an `options` question,** the agent says what it would have recommended
   and whether the answer changed its view. If it still differs, it says why, and says plainly if it
