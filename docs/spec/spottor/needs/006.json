@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The author needs to decide before building. A wrong assumption found after the code costs most, since code locks decisions in and other code depends on it.",
-    "overview": "nikessel's image: a course a few degrees off ends far from the target, and the longer the voyage, the more work it takes to correct (F24). So a requirement may be in force before anything meets it, as the intended way of working.\n\nIt does not ask for the whole spec first: code may start on an area before the spec is settled (REVIEW-D007). A one-way requirement, one that is costly to undo, rests on a decision (MODEL-R015).",
+    "overview": "nikessel's image: a course a few degrees off ends far from the target, and the longer the voyage, the more work it takes to correct (F24). So a requirement may be in force before anything meets it, as the intended way of working.\n\nIt does not ask for the whole spec first: code may start on an area before the spec is settled (REVIEW-D007). A requirement that no release can undo, rated `never`, rests on a decision (MODEL-R015).",
     "record": "Session 1, question 1 (2026-11-23), nikessel on the problem: \"code locks decisions in, and other code comes to depend on it. Code is liability.\" It became N6 of the needs draft, from toulmin 0.6.0's need 013 (plan before building). F40 (session 2, batch 6, 2026-11-25) let code start on an area before the spec is reviewed.",
     "refs": [
       {
@@ -16,7 +16,7 @@
       },
       {
         "item": "MODEL-R015",
-        "revision": "3d3c27f6b0b1"
+        "revision": "ef8b5847f82e"
       }
     ],
     "as_of": {
@@ -89,6 +89,18 @@
     },
     {
       "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
       "author": {

@@ -10,17 +10,13 @@
     "overview": "The ceiling is the stricter of the spec's and the area's entries for context, `autonomous` when neither sets one. The item's kind and its risk do not lower it.",
     "refs": [
       {
-        "item": "AUTO-D016",
-        "revision": "391131825214"
-      },
-      {
-        "item": "AUTO-R024",
-        "revision": "8c997a256baf"
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
       }
     ],
     "as_of": {
       "revision": "1ee662e53dd7",
-      "code": "d584828f708e"
+      "code": "e64f045add05"
     }
   },
   "review": {
@@ -157,6 +153,78 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a write of context records a mode above the ceiling for context, THEN spottor SHALL refuse the write.",
@@ -184,13 +252,17 @@
       {
         "class": "test",
         "selector": "tests/context.rs::a_write_of_context_above_its_ceiling_is_refused"
+      },
+      {
+        "class": "test",
+        "selector": "tests/context.rs::a_write_of_context_is_held_to_the_entry_for_context_alone"
       }
     ]
   },
   "cites": {
     "decisions": {
-      "AUTO-D016": {
-        "revision": "391131825214"
+      "AUTO-D024": {
+        "revision": "3ab27769abf6"
       }
     },
     "terms": {

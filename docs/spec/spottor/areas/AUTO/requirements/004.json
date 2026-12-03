@@ -1,18 +1,18 @@
 {
-  "title": "The default mode",
+  "title": "A write that names no mode",
   "status": {
     "active": {
       "since": "2026-11-25"
     }
   },
   "context": {
-    "summary": "A write that names no mode still records one, the setup's default, so no write goes unrecorded.",
-    "overview": "The **default** is the most specific one the setup gives: the spec's, then its kind's, then the area's, then the area's kind's, each overriding the one before (AUTO-D010). A write of context takes its default from the entry for context instead (AUTO-R024). Every default is `autonomous` (AUTO-R029): a write a human answered names what they saw and answered.",
-    "detail": "```json\n\"autonomy\": {\"default\": \"autonomous\", \"ceiling\": \"autonomous\",\n             \"kinds\": {\"decision\": {\"ceiling\": \"recommend\"}}}\n```\n\nWith this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` with none is refused, its default being above its ceiling (AUTO-R005); it names its own, as `--mode recommend:agent_first:took`.",
+    "summary": "A write that names no mode still records one, `autonomous`, so no write goes unrecorded.",
+    "overview": "No setup gives a default: a write the owner answered names what they saw and how they answered, which nothing can know beforehand (AUTO-D023). The working mode of the setup tells the agent how to work, and is never written into a record (AUTO-D024).",
+    "detail": "```json\n\"autonomy\": {\"ceiling\": \"autonomous\", \"work\": \"autonomous\",\n             \"kinds\": {\"decision\": {\"ceiling\": \"recommend\", \"work\": \"recommend:agent_first\"}}}\n```\n\nWith this setup, `spottor new requirement` with no `--mode` records `autonomous`, and `spottor new decision` with none is refused, `autonomous` being above its ceiling (AUTO-R005); it names its own, as `--mode recommend:agent_first:took`.",
     "refs": [
       {
-        "item": "AUTO-D010",
-        "revision": "f21fbc45eb29"
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
       },
       {
         "item": "AUTO-D023",
@@ -23,13 +23,13 @@
         "revision": "16bf48036a45"
       },
       {
-        "item": "AUTO-R029",
-        "revision": "86405733eccc"
+        "item": "AUTO-R005",
+        "revision": "b520a1f3108e"
       }
     ],
     "as_of": {
-      "revision": "f50258a5f6ed",
-      "code": "244e2c74055e"
+      "revision": "17eae077b45d",
+      "code": "b7c2d7a675f0"
     }
   },
   "review": {
@@ -214,9 +214,141 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "WHERE a write names no mode, spottor SHALL record the default mode of the setup.",
+  "statement": "WHERE a write names no mode, spottor SHALL record the mode autonomous.",
   "parents": [
     {
       "parent": "NEED-002",
@@ -234,32 +366,30 @@
   ],
   "anchors": {
     "implementation": [
-      "src/auto/ceiling.rs::<Limits>::mode_of",
-      "src/model/setup.rs::<AutonomySetup>::resolve"
+      "src/auto/ceiling.rs::<Limits>::mode_of"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/auto_cli.rs::a_write_naming_no_mode_records_the_default_of_the_setup"
+        "selector": "tests/auto.rs::a_write_naming_no_mode_records_autonomous_whatever_the_working_mode"
       },
       {
         "class": "test",
-        "selector": "tests/auto.rs::a_write_naming_no_mode_records_the_default_of_its_kind"
+        "selector": "tests/auto_cli.rs::a_write_naming_no_mode_records_autonomous"
       }
     ]
   },
   "cites": {
     "decisions": {
-      "AUTO-D010": {
-        "revision": "f21fbc45eb29"
-      },
       "AUTO-D023": {
         "revision": "104606677de7"
+      },
+      "AUTO-D024": {
+        "revision": "3ab27769abf6"
       }
     },
     "terms": {
       "mode": "fbf90a8b4ad7",
-      "setup": "33f039f29daf",
       "spottor": "582a21b00904"
     }
   }

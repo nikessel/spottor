@@ -8,7 +8,7 @@
   "context": {
     "summary": "When several ceilings apply to one write, the strictest holds, so a stricter limit set for an area, a kind or a risk is never loosened by another.",
     "overview": "The ceilings that reach a write: the spec's, its kind's, the area's, the area's kind's, and, through the **risk binding** (a map from a level of risk to a rung), the risk of the area and, for a requirement, its own risk. Writes of context are held to the entry for context only (AUTO-R025).\n\nNo command sets the risk binding; only a hand edit of `spec.json` does, and this spec sets none, an open question.",
-    "detail": "```json\n\"autonomy\": {\"default\": \"autonomous\", \"ceiling\": \"autonomous\"},\n\"risk_binding\": {\"high\": \"options\", \"critical\": \"facts_only\"}\n```\n\nWith this, a requirement of risk `high` in an area of risk `low` gets the ceiling `options`. The spec's criticality does not enter the ceiling.",
+    "detail": "```json\n\"autonomy\": {\"ceiling\": \"autonomous\", \"work\": \"autonomous\"},\n\"risk_binding\": {\"high\": \"options\", \"critical\": \"facts_only\"}\n```\n\nWith this, a requirement of risk `high` in an area of risk `low` gets the ceiling `options`. The spec's criticality does not enter the ceiling.",
     "refs": [
       {
         "item": "AUTO-D012",
@@ -25,7 +25,7 @@
     ],
     "as_of": {
       "revision": "03e1f50345d6",
-      "code": "75c819893fa7"
+      "code": "2ade244ba6b9"
     }
   },
   "review": {
@@ -222,6 +222,66 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL hold each write to the strictest ceiling that reaches it.",
@@ -251,7 +311,7 @@
       },
       {
         "class": "test",
-        "selector": "src/model/setup.rs::tests::the_strictest_ceiling_and_the_nearest_default_hold"
+        "selector": "src/model/setup.rs::tests::the_strictest_ceiling_holds"
       }
     ]
   },

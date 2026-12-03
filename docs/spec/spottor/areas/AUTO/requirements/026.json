@@ -10,8 +10,8 @@
     "overview": "The act `context` sets these writes apart: a study of cost need not count them as amendments, and the check-in count leaves them out.\n\nIts enforcer is construction: `context` is a value of the act type, so the act can be recorded. That shows it exists, not that the context command uses it; a test of the command does, but it is not anchored here.",
     "refs": [
       {
-        "item": "AUTO-D016",
-        "revision": "391131825214"
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
       },
       {
         "item": "AUTO-R019",
@@ -143,6 +143,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL record a write of context with an act of its own.",
@@ -170,8 +206,8 @@
   },
   "cites": {
     "decisions": {
-      "AUTO-D016": {
-        "revision": "391131825214"
+      "AUTO-D024": {
+        "revision": "3ab27769abf6"
       }
     },
     "terms": {

@@ -21,7 +21,7 @@
     ],
     "as_of": {
       "revision": "0d1987f108a2",
-      "code": "266367d52ca9"
+      "code": "94d0479fe802"
     }
   },
   "review": {
@@ -186,6 +186,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a term gets a new definition, spottor SHALL make each item that uses it due for review.",
@@ -228,6 +264,10 @@
       {
         "class": "test",
         "selector": "tests/lang.rs::a_new_definition_makes_a_need_using_the_term_due"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_new_definition_leaves_a_retired_item_alone"
       }
     ]
   },

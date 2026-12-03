@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A mode says what the human saw and how they answered, so a value that could not have happened, such as `options:agent_first:kept`, is not recorded (AUTO-D023).",
-    "overview": "Each order has its own outcomes: `options:agent_first` is `picked` or `own`, `options:human_first` is `kept` or `switched`, `recommend:agent_first` is `took`, `other` or `own`, and `recommend:human_first` is `kept`, `took` or `other`. `+discussed` goes on any of them, on `delegated` and on `facts_only`, never on `autonomous`. Any other value is refused on `--mode`, and a file that holds one does not load (S001).",
+    "overview": "Each order has its own outcomes: `options:agent_first` is `picked` or `own`, `options:owner_first` is `kept` or `switched`, `recommend:agent_first` is `took`, `other` or `own`, and `recommend:owner_first` is `kept`, `took` or `other`. `+discussed` goes on any of them, on `delegated` and on `facts_only`, never on `autonomous`. Any other value is refused on `--mode`, and a file that holds one does not load (S001).",
     "refs": [
       {
         "item": "AUTO-D023",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "85c76c703444",
-      "code": "e6fb71c69618"
+      "code": "437d98a741b7"
     }
   },
   "review": {
@@ -83,6 +83,30 @@
     {
       "date": "2026-12-02",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

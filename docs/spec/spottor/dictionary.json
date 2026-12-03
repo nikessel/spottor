@@ -408,6 +408,15 @@
     "definition": "Of an item: not retired.",
     "status": "approved"
   },
+  "lock-in": {
+    "kind": {
+      "noun": {
+        "plural": "lock-ins"
+      }
+    },
+    "definition": "The kind of release that can undo a choice: patch, minor, major or never.",
+    "status": "approved"
+  },
   "lone run": {
     "kind": {
       "noun": {
@@ -424,6 +433,13 @@
       }
     },
     "definition": "The branch whose ids are final, by default the default branch of the repository.",
+    "status": "approved"
+  },
+  "major": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of a release: its users must change their files, scripts or tools; also the first number of a version.",
     "status": "approved"
   },
   "malformed file": {
@@ -456,6 +472,13 @@
     "definition": "To get a number from a record, by a method that anyone can run again.",
     "status": "approved"
   },
+  "minor": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of a release: it adds and keeps the old way; also the second number of a version.",
+    "status": "approved"
+  },
   "mode": {
     "kind": {
       "noun": {
@@ -479,6 +502,19 @@
       "adjective": {}
     },
     "definition": "Of an item: fixed for good as soon as written data relies on it.",
+    "status": {
+      "deprecated": {
+        "replacement": "lock-in"
+      }
+    }
+  },
+  "owner": {
+    "kind": {
+      "noun": {
+        "plural": "owners"
+      }
+    },
+    "definition": "The person or the people who decide for a spec and answer for it, for whom an agent acts.",
     "status": "approved"
   },
   "parent": {
@@ -497,6 +533,15 @@
       }
     },
     "definition": "What reads one type of content file for the tool: bytes, the built-in Rust parser or a custom parser.",
+    "status": "approved"
+  },
+  "patch": {
+    "kind": {
+      "noun": {
+        "plural": "patches"
+      }
+    },
+    "definition": "A release that only fixes, and changes nothing its users rely on; also the third number of a version.",
     "status": "approved"
   },
   "period": {
@@ -590,13 +635,22 @@
     "definition": "The path of a file, with an optional part of it such as a function or a heading, that an anchor names.",
     "status": "approved"
   },
+  "semantic version": {
+    "kind": {
+      "noun": {
+        "plural": "semantic versions"
+      }
+    },
+    "definition": "A version of three numbers, major, minor and patch, where each number says the kind of release.",
+    "status": "approved"
+  },
   "setup": {
     "kind": {
       "noun": {
         "plural": "setups"
       }
     },
-    "definition": "The default mode and the ceilings that a spec sets for itself, its areas and its kinds of item.",
+    "definition": "The ceilings and the working modes that a spec sets for itself, its areas and its kinds of item.",
     "status": "approved"
   },
   "snooze": {
@@ -727,6 +781,15 @@
       }
     },
     "definition": "A run whose writes all finish.",
+    "status": "approved"
+  },
+  "working mode": {
+    "kind": {
+      "noun": {
+        "plural": "working modes"
+      }
+    },
+    "definition": "How the agent works below the ceiling, as the setup names it for a spec, an area or a kind of item.",
     "status": "approved"
   },
   "write lock": {

@@ -10,8 +10,8 @@
     "overview": "`check` reports A001 `above-ceiling`, a warning, for an item whose last content write (created or amended) is above the ceiling in force and has no review after it. A review after it, of any mode, or an amendment within the ceiling clears it.\n\nIt leaves out code records: a code mode above a lowered ceiling is refused only at the next anchoring write (AUTO-R022). Only a hand edit of the setup lowers a ceiling.",
     "refs": [
       {
-        "item": "AUTO-D010",
-        "revision": "f21fbc45eb29"
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
       },
       {
         "item": "AUTO-R022",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "fe5d8c2c1761",
-      "code": "b69d90054e17"
+      "code": "ec3088c3bb4b"
     }
   },
   "review": {
@@ -185,6 +185,66 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF an item was written above a ceiling that was lowered later, THEN spottor SHALL report it for review.",
@@ -216,8 +276,8 @@
   },
   "cites": {
     "decisions": {
-      "AUTO-D010": {
-        "revision": "f21fbc45eb29"
+      "AUTO-D024": {
+        "revision": "3ab27769abf6"
       }
     },
     "terms": {

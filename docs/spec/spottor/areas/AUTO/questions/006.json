@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "AUTO-R006 holds each write to the strictest ceiling, the risk binding included, but no command sets the binding. Nor does any command change the rest of the setup after `init`, though F8 asks that it change over time.",
-    "overview": "The **risk binding** maps a level of risk to a **ceiling**, the highest rung a write may take; through it, a risky area or requirement gets a lower ceiling (AUTO-D012). AUTO-R006 holds: its tests write a binding into the files and see the ceiling fall.\n\n`init` writes an empty binding and takes only `--default-mode` and `--ceiling`. After `init`, no command changes the binding, the spec's default or ceiling, the overrides by kind or by area, or the criticality: only a hand edit of `spec.json` or `area.json` does, which records no write and no mode. This spec sets no binding, so risk lowers no ceiling here.\n\nIt also touches AUTO-R008: an item written above a lowered ceiling is reported, but only a hand edit lowers one.\n\n**Suggested:** setup. F8 asks for changes over time with their history, and a command can record each as a write held to its ceiling.\n\n**Why you:** it adds a command, against CLI-D003's count of about twenty, and sets how the autonomy you allow is changed.",
+    "overview": "The **risk binding** maps a level of risk to a **ceiling**, the highest rung a write may take; through it, a risky area or requirement gets a lower ceiling (AUTO-D012). AUTO-R006 holds: its tests write a binding into the files and see the ceiling fall.\n\n`init` writes an empty binding and takes only `--ceiling` and `--work`. After `init`, no command changes the binding, the spec's working mode or ceiling, the layers by kind or by area, or the criticality: only a hand edit of `spec.json` or `area.json` does, which records no write and no mode. This spec sets no binding, so risk lowers no ceiling here.\n\nIt also touches AUTO-R008: an item written above a lowered ceiling is reported, but only a hand edit lowers one.\n\n**Suggested:** setup. F8 asks for changes over time with their history, and a command can record each as a write held to its ceiling.\n\n**Why you:** it adds a command, against CLI-D003's count of about twenty, and sets how the autonomy you allow is changed.",
     "detail": "**Scenario.** The area `STORE` proves critical (F8). nikessel wants `high` to cap at `options` and STORE's risk raised. With hand edits, both changes land with no record of who made them or at what mode, and nothing checks the file until the next run.\n\n**What a hand edit skips.** The write record, the ceiling check on the change itself, and the dry run with a diff that every command gives.",
     "record": "Listed by the fidelity review of the build (2026-11-25) under \"Decisions no code carries\" in `least-confident.md`. No brief was written for it. F8 (2026-11-23) asked that the default and the level of any area be raised or lowered as the project goes on.",
     "refs": [
@@ -77,6 +77,18 @@
       "date": "2026-11-26",
       "act": "context",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

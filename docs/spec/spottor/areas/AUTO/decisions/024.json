@@ -1,0 +1,191 @@
+{
+  "title": "What the setup holds besides a ceiling",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "What the **setup** of a spec says about autonomy besides the **ceiling**, the highest rung a write may take: whether it also tells the agent how to work below the ceiling. It shapes how every session asks the owner.",
+    "overview": "The setup (AUTO-D010) held a default mode and a ceiling for the spec, which an area or a kind of item may change, the strictest ceiling holding. Writes of context had their own default and ceiling (AUTO-D016).\n\nSince AUTO-D023, the default can only be `autonomous`: a write the owner answered names what they saw and how they answered, which no default can know beforehand. A default with one possible value does nothing.\n\nF1 found that nobody had asked first how the agent should work on a spec, though it shapes every session.",
+    "detail": "**A working mode is not a mode.** A mode is recorded on each write, as what happened. A working mode would be what the owner asks for ahead: `options:owner_first` means the agent asks for the owner's answer before it shows options. It has the rung and the order of a mode, without an outcome.\n\n**Context.** Context explains an item rather than deciding it, and the agent writes it without asking (AUTO-D016), so a working mode for it would say nothing a ceiling does not.\n\n**Scopes.** The spec, an area, a kind of item, and a kind within an area.",
+    "record": "Put to nikessel in chat on 2026-12-03 with pros, cons and examples, after they first asked for more context; the working mode was the agent's pick, and they took it. It supersedes AUTO-D010 and AUTO-D016.\n\nspottor's own spec set its working mode in the same change: `autonomous`, with decisions and questions putting the agent's pick first, as nikessel is asked.",
+    "refs": [
+      {
+        "item": "AUTO-D010",
+        "revision": "f21fbc45eb29"
+      },
+      {
+        "item": "AUTO-D016",
+        "revision": "391131825214"
+      },
+      {
+        "item": "AUTO-D023",
+        "revision": "104606677de7"
+      },
+      {
+        "item": "AUTO-R004",
+        "revision": "17eae077b45d"
+      },
+      {
+        "item": "AUTO-R007",
+        "revision": "b29156819d77"
+      }
+    ],
+    "as_of": {
+      "revision": "3ab27769abf6"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "The term setup was defined again, with the working mode where the default mode was (AUTO-D024). The item reads the same against it."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The term setup was defined again, with the working mode where the default mode was (AUTO-D024). The item reads the same against it."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The term setup was defined again, with the working mode where the default mode was (AUTO-D024). The item reads the same against it."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should the setup also say how the agent works below the ceiling?",
+  "options": {
+    "ceiling-only": {
+      "summary": "A ceiling only, per scope; the default goes, and the setup says nothing of how the agent works below the ceiling.",
+      "gain": "The least to hold: one value at up to four scopes, and nothing the agent might take for a record.",
+      "cost": "Nothing tells the agent which way of asking the owner prefers, so it guesses or is told in each session."
+    },
+    "default-kept": {
+      "summary": "As built: a default with one possible value, `autonomous`, beside the ceiling at each scope.",
+      "gain": "Nothing to build, and nothing on disk to migrate.",
+      "cost": "A field that cannot change, which tells the agent nothing about how to work."
+    },
+    "working-mode": {
+      "summary": "A ceiling and a working mode per scope, as `\"work\": {\"decision\": \"options:owner_first\"}`, which the guide prints in every session. It is an instruction, never a value written into records; spottor may note a write that departs from it.",
+      "gain": "The way of working is settled once and read by every session, and the owner can set it per area or kind.",
+      "cost": "Two values at up to four scopes, and a note that can be noise."
+    }
+  },
+  "ruling": "The setup holds a ceiling and a working mode for the spec, which an area or a kind may change; context holds a ceiling only.",
+  "chosen": {
+    "key": "working-mode",
+    "because": "It gives the way of working a place that every session reads, and the owner sets it first."
+  },
+  "rejected": {
+    "ceiling-only": "It leaves the way the agent asks to each session, where the owner was to set it first.",
+    "default-kept": "A field with one possible value holds nothing."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "ceiling": "7fec1e26ff70",
+      "context": "12064106e223",
+      "kind": "7df5cf60a4d5",
+      "setup": "985c089dfba3",
+      "spec": "ccc01e7f959b",
+      "working mode": "75831a2e6e97"
+    }
+  }
+}
