@@ -8,7 +8,7 @@
   "context": {
     "summary": "The form of the **format version**, the number a spec records for the shape of its files (STORE-D012), and which newer versions a build reads. spottor reads it before anything else, to tell whether it can read and write the spec.",
     "overview": "spottor handles versions in two places: the releases of a product, which its spec will record, and the format version of the spec's own files. Every version is read by the `semver` crate, as one type, `semver::Version`.\n\nThe **caret range** of a version is what cargo matches for `^0.1.0` or `^1.2.0`: the version and every newer one equal to it through its first number that is not zero. So the range of `0.1.0` is `0.1.x` and that of `1.2.0` is `1.x.x`. A newer format version within the build's range only adds what an older build can skip: the spec is read, and never written (STORE-R014). One outside it is refused (STORE-R007). An older version is read as the build's own (STORE-Q005).\n\n**How the version moves before 1.0.0.** A change older builds cannot read moves the first number that is not zero, `0.1.0` to `0.2.0`; a change that only adds moves the patch number, `0.1.0` to `0.1.1`. `1.0.0` is kept for when spottor is first published.",
-    "record": "STORE-D014 took a semantic version whose patch number is always zero, written `1.0.0` (batch 4, W0), from nikessel's answer that the format version is a semantic version and \"just add the zero\". On 2026-12-03 nikessel objected: \"I don't think the format version should be 1.0. We're not done yet.\"\n\nThe main session then ruled for nikessel: the version is `0.1.0`, any form of a semantic version is read, and a build judges a newer one by cargo's caret rule; `1.0.0` waits for the first publication. How the version moves before 1.0.0 (above) was put to nikessel as option A and is not answered yet: it stands as the main session's ruling, pending nikessel.\n\nThe spec's files moved from `1.0.0` to `0.1.0` with no migration step, since nothing is owed before spottor is first published (WONT-001).",
+    "record": "STORE-D014 took a semantic version whose patch number is always zero, written `1.0.0` (batch 4, W0), from nikessel's answer that the format version is a semantic version and \"just add the zero\". On 2026-12-03 nikessel objected: \"I don't think the format version should be 1.0. We're not done yet.\"\n\nThe main session then ruled for nikessel: the version is `0.1.0`, any form of a semantic version is read, and a build judges a newer one by cargo's caret rule; `1.0.0` waits for the first publication. How the version moves before 1.0.0 (above) was put to nikessel as option A, and nikessel took it on 2026-12-04: a change older builds cannot read moves the version up.\n\nThe spec's files moved from `1.0.0` to `0.1.0` with no migration step, since nothing is owed before spottor is first published (WONT-001).",
     "refs": [
       {
         "item": "STORE-D014",
@@ -68,6 +68,18 @@
       "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",

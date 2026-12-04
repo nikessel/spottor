@@ -4,7 +4,7 @@
   "may_depend_on": [
     "MODEL"
   ],
-  "risk": "low",
+  "risk": "high",
   "autonomy": {
     "ceiling": "autonomous"
   },
@@ -27,6 +27,18 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "act": "setup",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }

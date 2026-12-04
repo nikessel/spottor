@@ -9,7 +9,7 @@
     "summary": "What the **lock-in** of a decision or a requirement says: how hard the choice is to undo. It weighs the cost of every decision, and decides which items a release can change.",
     "overview": "Every decision and requirement carries a lock-in. It was rated `cheap` (a setting or a policy), `costly` (a format or a code rewrite) or `one_way` (public once released or cited); of 358 ratings, 287 were cheap.\n\nTwo things blur that scale. The price of undoing a choice depends on when: anything is cheap before a product has users, and a breaking change is cheap while a major release that breaks things is coming anyway. And the scale rated what a choice is, such as a policy, rather than what it fixes, such as a field on disk that users and their tools may rely on.\n\nSemantic versioning gives a point of reference: a patch, a minor and a major release each promise users a different amount of change.",
     "detail": "**Apart from risk.** Risk is how much harm a mistake would do; lock-in is about changing one's mind. The storage format is high risk and hard to undo; the rule that decides which files are hashed again is high risk and easy to undo; a licence is low risk and cannot be undone.\n\n**Where time lives.** A rating can carry its own horizon, or the spec can say once what each kind of change costs at a given time, as semantic versioning does before 1.0.0.",
-    "record": "Asked in batch 4 (2026-12-03), after nikessel found `cheap` wrong for AUTO-D012 and asked for a point of reference in semantic versioning. Put to them in chat the same day with the kind of release as the agent's pick; they took it, and asked that spottor track releases through its command line, so that CI can drive it.\n\nEvery rating was migrated as a seed, `cheap` to `patch`, `costly` to `major`, `one_way` to `never`, to be rated again.",
+    "record": "Asked in batch 4 (2026-12-03), after nikessel found `cheap` wrong for AUTO-D012 and asked for a point of reference in semantic versioning. Put to them in chat the same day with the kind of release as the agent's pick; they took it, and asked that spottor track releases through its command line, so that CI can drive it.\n\nEvery rating was migrated as a seed, `cheap` to `patch`, `costly` to `major`, `one_way` to `never`, to be rated again. The agent rated all 419 live decisions and requirements again on 2026-12-03 and read the scale so: dropping a check or a refusal is `minor`, since its lint name stays accepted as deprecated, as Rust keeps removed lints; a renamed command is `minor`, since the old name stays as an alias; removing a command, flag, JSON field, exit code or field on disk is `major`. On 2026-12-04 nikessel took that reading, the one `never` (CLI-D002), the nine old `one_way` ratings now `major`, and the rest of the ratings. They added that the promise starts only once spottor has a user besides its owner: until then no compatibility code is written (WONT-001), and spottor's own spec need not record releases.",
     "refs": [
       {
         "item": "AUTO-D012",
@@ -101,6 +101,18 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
