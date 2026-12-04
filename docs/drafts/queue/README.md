@@ -876,3 +876,25 @@ Put to nikessel in chat on 2026-12-03.
 4. **B.** The format version is a `semver::Version` too, with a patch number of 0.
 
 All of batch 4 is now answered. Next: build it in code/spottor.
+
+### After batch 4: the re-rating, area risks and the format version
+
+Put to nikessel in chat on 2026-12-03: the reading of the lock-in scale (dropping a check or
+renaming a command is minor, as deprecated lint names and aliases stay accepted), the one `never`
+(CLI-D002), the nine old `one_way` ratings now `major`, the rest of the re-rating, a risk for each
+area, and whether a change older builds cannot read moves the format version up before publication.
+
+**Answers (nikessel, 2026-12-04, in chat):**
+
+1. **A,** but the promise starts only once spottor has a user besides its owner, at the earliest
+   once it is published. Until then no backward-compatibility code is written, and spottor's own
+   spec may not need to record releases at all. Recorded in MODEL-D041.
+2. **Agreed:** CLI-D002 stays `never`.
+3. **Agreed:** the nine old `one_way` ratings are `major`.
+4. **Agreed** with the rest of the ratings.
+5. **Area risks applied as proposed:** STORE, ANCHOR and REVIEW high; MODEL, AUTO, CLI, PARSE and
+   REL medium; LANG, VIEW and GUIDE low (code/spottor 76ec4a3).
+6. **The format version:** yes, a change older builds cannot read moves the version up
+   (`0.1.0` to `0.2.0`). Recorded in STORE-D015.
+
+The 17 questions of the issue triage (`/root/spottor-build/triage/report.md`) were put again.
