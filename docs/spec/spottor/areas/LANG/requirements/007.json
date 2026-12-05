@@ -10,7 +10,7 @@
     "overview": "The list is built in: adequate, appropriate, efficient, fast, flexible, robust, simple, user-friendly and some twenty more. They are warnings, not errors, since a measure beside the word can make it precise. They are read in the statements of requirements, needs, non-goals and assumptions; not in rulings or prose.",
     "as_of": {
       "revision": "c5d9b56bc30b",
-      "code": "14749aa381f0"
+      "code": "94238b13b64a"
     }
   },
   "review": {
@@ -176,6 +176,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

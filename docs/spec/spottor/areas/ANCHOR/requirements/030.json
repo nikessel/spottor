@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "0e8ab7c89fb1",
-      "code": "ec662f111c7e"
+      "code": "63a93c4d74c8"
     }
   },
   "writes": [
@@ -88,6 +88,30 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

@@ -10,7 +10,7 @@
     "overview": "`check` exits 1 when any diagnostic is at the deny level after the configuration, `--deny-warnings` and the level of due items (`due-for-review = \"deny\"`) are applied. `lint-text` and `fmt --check` give 1 when they find something too. Which code a write turned down by the rules, a spec that does not read, and no spec should give is an open question.",
     "as_of": {
       "revision": "59bba48d20f4",
-      "code": "43d653eb8be0"
+      "code": "d498b6f2d960"
     }
   },
   "review": {
@@ -328,6 +328,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

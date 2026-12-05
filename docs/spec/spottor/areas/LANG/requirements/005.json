@@ -10,7 +10,7 @@
     "overview": "It reads the response, after `SHALL`, for \"and\" or \"or\" outside a phrase of a term. Needs take a requirement's pattern, so it reads them too. It reads words, not meaning, so \"each file and directory\" is reported as well. An allow on the item names L005 with its reason: 17 of this spec's 32 needs allow it, with the shared reason `@one-aim` (the joined words name parts of one aim).",
     "as_of": {
       "revision": "e8ddea53ec78",
-      "code": "41e508431365"
+      "code": "5f290bd155e6"
     }
   },
   "review": {
@@ -196,6 +196,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

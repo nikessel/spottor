@@ -10,7 +10,7 @@
     "overview": "`spottor lint-text TEXT` reads the text as a requirement's statement by default, or `--as need|ruling|statement|definition|prose`, in the spec's scope or an area's (`--area`). It reads the dictionaries and the vocabulary, writes nothing, and exits 1 on an error.",
     "as_of": {
       "revision": "4617c0346fbf",
-      "code": "71f55285ae0c"
+      "code": "133ae879247a"
     }
   },
   "review": {
@@ -188,6 +188,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",
