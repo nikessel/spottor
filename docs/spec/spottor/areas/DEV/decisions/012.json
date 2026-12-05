@@ -1,0 +1,81 @@
+{
+  "title": "Which code writes to standard output",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Which part of spottor's code writes to standard output and standard error. The practice is output through one module.",
+    "overview": "Five DEV requirements hold it: a row of the lint `restricted_use` for `stdout` and `stderr`, and the stock lints of clippy `print_stdout`, `print_stderr` and `dbg_macro`.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked, through the coordinator of the agents, for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; the coordinator approved it at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "as_of": {
+      "revision": "56a2313edfa8"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which of spottor's code may write to standard output and standard error, and how?",
+  "options": {
+    "one-module": {
+      "summary": "Only `cli::output` (and `cli::env`, which asks whether stdout is a terminal) names `stdout` and `stderr`; it returns a failed write, so a closed pipe ends the run quietly. No `print!`, `println!`, `eprint!`, `eprintln!` or `dbg!` anywhere.",
+      "gain": "One place decides how output is written, and a failed write is an error, not a crash.",
+      "cost": "Code that prints passes through the module."
+    },
+    "print-macros": {
+      "summary": "`println!` and `eprintln!` wherever output is made.",
+      "gain": "Short and familiar.",
+      "cost": "A closed pipe, as in `spottor check | head`, panics the run."
+    }
+  },
+  "ruling": "Only the module `cli::output` writes to standard output and standard error, and it returns a failed write as an error.",
+  "chosen": {
+    "key": "one-module",
+    "because": "The print macros panic when a write fails, and output spread over the code cannot be kept consistent."
+  },
+  "rejected": {
+    "print-macros": "A panic on a closed pipe is a crash the user did nothing to cause."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "nikessel asked for practices that keep bugs visible, and `println!` panics on a closed pipe."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "title": "No must-use value unused",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "An unused `Result` is an error that nobody looks at.",
+    "overview": "The lint `unused_must_use` of rustc flags a statement whose value is of a `#[must_use]` type, such as `Result`, or comes from a `#[must_use]` function, and is not used. It is denied in `[lints.rust]` of `Cargo.toml`.",
+    "as_of": {
+      "revision": "b1ba81fd8b78",
+      "code": "23daca627a61"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT leave a `#[must_use]` value unused.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::unused_must_use"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D006": {
+        "revision": "91e2392d2819"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

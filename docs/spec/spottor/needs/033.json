@@ -1,0 +1,89 @@
+{
+  "title": "The code keeps its practices",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A rule of how spottor's code is written holds only while something checks it. The lints of the area DEV check each rule on every lint run, before a push.",
+    "overview": "spottor's code is written by agents and people over many sessions, so a rule kept only in mind is lost. A **practice** is a wide rule for how code is written, such as parse, don't validate; it is a decision of the area DEV (MODEL-D044). Each narrow shape of code that breaks it is a requirement of DEV, held by a lint that flags that shape. Every DEV requirement refines this need.\n\nThe need is the developer's, not a user's: someone who runs spottor sees the practices only as fewer bugs.",
+    "record": "On 2026-12-05 nikessel asked, through the coordinator of the agents, for an area of general practices of development held by lints (\"a lint is sort of like a test for future code\"), and named the area DEV and its user \"the developer\". The agent's plan of that day (`groovy-baking-lerdorf`, outside the repository) proposed this one need for the area, which nikessel left to the agent. The agent wrote it for nikessel, graded high until the review of 2027-01-25.",
+    "refs": [
+      {
+        "item": "MODEL-D044",
+        "revision": "2d72e75c4b18"
+      }
+    ],
+    "as_of": {
+      "revision": "92dfbbd72805"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "A developer needs spottor to keep the practices of its code as the code changes.",
+  "serves": {
+    "GROUP-003": {
+      "revision": "3b452c782676",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "code": "f61ccb9bc58e",
+    "practice": "fa86a8a99637",
+    "spottor": "582a21b00904"
+  }
+}

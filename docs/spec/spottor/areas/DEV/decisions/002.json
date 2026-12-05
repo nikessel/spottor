@@ -1,0 +1,83 @@
+{
+  "title": "Where the lints run",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Where and when the lints that hold the DEV requirements run, since a denied lint fails only the run that loads it. spottor has no CI, and `cargo build` does not load dylint lints.",
+    "overview": "`cargo dylint` builds the lint libraries on a nightly toolchain and runs them over the workspace; a denied lint that fires fails the run. A lint is an enforcer only while it is denied (PARSE-D014), and it holds the code only when some run loads it.\n\nIt touches every DEV requirement held by a dylint lint; the stock lints of rustc and clippy run in every `cargo clippy`.",
+    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, question 4) suggested a script run by hand before every push, and GitHub Actions before the first release. At about 14:30Z that day nikessel answered, through the coordinator of the agents: no CI, `lints/run.sh` run locally before every push. The agent wrote the decision for nikessel.",
+    "refs": [
+      {
+        "item": "PARSE-D014",
+        "revision": "0c94251dbba7"
+      }
+    ],
+    "as_of": {
+      "revision": "9f6117f9850d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where do the lints run, given that spottor has no CI?",
+  "options": {
+    "github-actions": {
+      "summary": "A GitHub Actions workflow, spottor's first CI, with the nightly toolchain and dylint.",
+      "gain": "Every push is checked, whatever the developer does.",
+      "cost": "A runner to keep, and minutes spent on a private repository."
+    },
+    "pre-push-hook": {
+      "summary": "The fleet's pre-push hook runs the lints.",
+      "gain": "No push from a container skips them.",
+      "cost": "It holds only inside the fleet's containers, and every push of every repository waits for a build on the nightly."
+    },
+    "script": {
+      "summary": "`lints/run.sh` runs `cargo dylint` over the workspace, all targets and all features, on the toolchain the lints pin (nightly-2026-07-13, dylint 6.4.0), by hand before every push.",
+      "gain": "No runner to keep; the developer sees a hit before the push, and a CI added later calls the same script.",
+      "cost": "Nothing stops a push that skips it."
+    }
+  },
+  "ruling": "The developer runs `lints/run.sh` by hand before every push, and a hit fails it; no CI runs the lints yet.",
+  "chosen": {
+    "key": "script",
+    "because": "It costs nothing to keep while spottor has no CI, and nothing is lost when CI comes."
+  },
+  "rejected": {
+    "github-actions": "Not yet: it is put off until before the first release.",
+    "pre-push-hook": "It holds only where the hook runs, and slows every push."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    }
+  }
+}

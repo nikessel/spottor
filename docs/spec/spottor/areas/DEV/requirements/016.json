@@ -1,0 +1,117 @@
+{
+  "title": "No cast that loses information",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "`as` truncates, wraps and saturates without a word; `From` and `TryFrom` make a loss an error.",
+    "overview": "The lint `lossy_as_conversion` flags every `as` cast except a pure coercion, a cast to a `dyn` type, a widening that keeps the sign on every pointer width spottor builds for, and a fieldless `#[repr(int)]` enum to an integer wide enough for it. So it flags narrowing, a change of sign, and casts between integers and floats.",
+    "as_of": {
+      "revision": "8defc1b106ec",
+      "code": "b5fef8c343df"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT cast a number with `as` unless the cast widens it and keeps its sign on every pointer width.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::lossy_as_conversion"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::lossy_as_conversion"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/lossy_as_conversion/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D008": {
+        "revision": "e5cbb018e8d3"
+      }
+    },
+    "terms": {
+      "cast": "fe982c5e7f60",
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

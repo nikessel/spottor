@@ -1,0 +1,100 @@
+{
+  "title": "Each public item is documented",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "The library is changed by agents who read the docs of an item before its body.",
+    "overview": "The lint `missing_docs` of rustc flags a public item reachable from outside the crate, and the crate itself, with no doc comment. It is denied in `[lints.rust]` of `Cargo.toml`.",
+    "as_of": {
+      "revision": "d81a25644bd1",
+      "code": "535fd924684e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL document each public item of its library.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::missing_docs"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D014": {
+        "revision": "12aaedd0bf09"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

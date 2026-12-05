@@ -1,0 +1,117 @@
+{
+  "title": "The terminal is asked about in one module",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Whether output is a terminal is read once, at the edge, so output does not change with where it goes unless asked.",
+    "overview": "The row `terminal` of the lint `restricted_use` in `dylint.toml` flags `std::io::IsTerminal::is_terminal` outside `crate::cli::env` and its children, in tests too.",
+    "as_of": {
+      "revision": "15adbe6d1127",
+      "code": "6ddce16d873b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT ask whether output is a terminal outside the module `cli::env`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::restricted_use"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::restricted_use"
+      },
+      {
+        "class": "analysis",
+        "selector": "dylint.toml:15"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/restricted_use/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D009": {
+        "revision": "db9b708b2d55"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

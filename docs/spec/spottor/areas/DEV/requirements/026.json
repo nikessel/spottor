@@ -1,0 +1,114 @@
+{
+  "title": "An ignored test says why",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "An ignored test stops guarding anything; its reason, which `cargo test` shows, says what must change before it runs again.",
+    "overview": "The lint `ignored_test_without_reason` flags an `#[ignore]` on a test (a function with `#[test]`, `#[<path>::test]`, `#[rstest]` or `#[test_case(..)]`) that is bare, or whose string is empty or only spaces.",
+    "as_of": {
+      "revision": "1aa447ece472",
+      "code": "ba44e9a9a5b0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL give a reason in each `#[ignore]` it puts on a test.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::ignored_test_without_reason"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::ignored_test_without_reason"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/ignored_test_without_reason/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D013": {
+        "revision": "ebfc8b32bdec"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}

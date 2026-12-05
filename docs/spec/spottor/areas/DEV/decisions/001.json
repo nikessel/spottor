@@ -1,0 +1,81 @@
+{
+  "title": "Where the shared lints live",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Where the dylint lints that hold spottor's practices are kept, since morphstate and siglum use most of them too. The answer decides who changes a lint and how a change reaches spottor.",
+    "overview": "A **dylint library** is a crate of lints that `cargo dylint` loads, outside rustc and clippy. The shared library is `dev_lints`, with the crates `lint-utils` and `fixture-harness`; `lints/shared/NOTICE` records the open source project, under MIT OR Apache-2.0, that parts of them were copied from.\n\nIt touches every DEV requirement held by a lint of `dev_lints`.",
+    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, outside the repository, question 3) suggested spottor's repository now and a shared one once a second repository used a lint unchanged. At about 14:30Z that day nikessel answered, through the coordinator of the agents, that siglum owns a new shared repository of lints, moved between containers until it is on GitHub. The coordinator's approval of the list of lints (14:50Z) added that `lints/shared/` is a read-only copy of one commit, recorded in `lints/shared/VERSION`. The agent wrote the decision for nikessel.",
+    "as_of": {
+      "revision": "f2cb4730c772"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where do the lints that spottor shares with other repositories live, and how does spottor get them?",
+  "options": {
+    "in-spottor": {
+      "summary": "In spottor's repository, as a library of its own apart from spottor's other lints, ready to move out once a second repository uses a lint unchanged.",
+      "gain": "Nothing new to create; spottor changes a lint and the code it flags in one commit.",
+      "cost": "morphstate and siglum copy the lints by hand until they move, and their copies drift."
+    },
+    "per-repository": {
+      "summary": "Each repository writes and keeps its own lints.",
+      "gain": "No repository waits on another to change a lint.",
+      "cost": "The same lint written three times, with three sets of fixtures that drift apart."
+    },
+    "shared-repository": {
+      "summary": "A repository of their own, dev-lints, which siglum's agent keeps. spottor copies one commit of it, whole, into `lints/shared/` and records the commit in `lints/shared/VERSION`; the copy is read-only, and a change goes to dev-lints and comes back as a new copy. It becomes a git dependency once `nikessel/dev-lints` exists.",
+      "gain": "One copy of each lint and its fixtures for the three repositories: a fix lands once, and each repository takes it with the next copy.",
+      "cost": "A repository more to keep, and until it is on GitHub a copy moved between containers by hand; spottor cannot change a shared lint in its own commit."
+    }
+  },
+  "ruling": "The lints that spottor shares with other repositories live in a repository of their own, which spottor copies unchanged into `lints/shared`.",
+  "chosen": {
+    "key": "shared-repository",
+    "because": "nikessel chose it: the three repositories use most of the lints unchanged from the start, so one place to keep them pays at once."
+  },
+  "rejected": {
+    "in-spottor": "The move this option puts off was due at once, since the other repositories use the same lints from the start.",
+    "per-repository": "Most of the lints are the same in the three repositories, so three copies make three times the work."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "live": "0c3973a5bfcd",
+      "spottor": "582a21b00904"
+    }
+  }
+}

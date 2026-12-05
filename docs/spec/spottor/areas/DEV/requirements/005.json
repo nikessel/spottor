@@ -1,0 +1,114 @@
+{
+  "title": "No branch on an error's message",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A message is for people and is reworded freely; code that branches on it breaks without a word.",
+    "overview": "The lint `error_message_branch` flags, outside test code, `==` or `!=` with a message on either side; `.contains`, `.starts_with`, `.ends_with`, `.matches`, `.eq` or `.ne` called on a message; and a `match` on a message with a literal arm. A message is `e.to_string()`, `e.description()`, `e.message()` or a `format!` showing `e`, where `e` implements `std::error::Error`.",
+    "as_of": {
+      "revision": "f2fd75d29983",
+      "code": "3b343fa9aff1"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT compare the message of an error, nor match on it, outside its tests.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::error_message_branch"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::error_message_branch"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/error_message_branch/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D005": {
+        "revision": "ab30b7b4d0a2"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}

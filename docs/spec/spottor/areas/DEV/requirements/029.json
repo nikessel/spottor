@@ -1,0 +1,117 @@
+{
+  "title": "A test does not sleep or read the clock",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A test that sleeps is slow and flaky, and one that reads the clock gets a different input on every run.",
+    "overview": "The lint `real_sleep_in_test` flags a use of `std::thread::sleep`, `tokio::time::sleep`, `std::time::Instant::now` or `std::time::SystemTime::now` in test code: a `#[test]` function, a `#[cfg(test)]` module or a file of integration tests.",
+    "as_of": {
+      "revision": "552624d6d22e",
+      "code": "324b93d1bdce"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT sleep or read the clock in a test.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::real_sleep_in_test"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::real_sleep_in_test"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/real_sleep_in_test/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D013": {
+        "revision": "ebfc8b32bdec"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}

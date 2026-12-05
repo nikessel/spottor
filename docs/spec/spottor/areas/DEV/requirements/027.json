@@ -1,0 +1,114 @@
+{
+  "title": "A test asserts",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A test that asserts nothing passes whatever the code does, short of a panic.",
+    "overview": "The lint `test_without_assertion` flags a test whose body, closures included and nested items left out, has no macro whose name starts with `assert` or `debug_assert`, no call whose name starts with `assert_`, no `.assert()` and no `trybuild` case. A test with `#[should_panic]` asserts by its attribute; `.unwrap()` and a final `Ok(())` do not assert.",
+    "as_of": {
+      "revision": "707301e84410",
+      "code": "0199519d1bb8"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL assert in the body of each test.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::test_without_assertion"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::test_without_assertion"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/test_without_assertion/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D013": {
+        "revision": "ebfc8b32bdec"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}

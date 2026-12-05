@@ -1,0 +1,141 @@
+{
+  "title": "Deserializing goes through the constructor",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A derived `Deserialize` fills the fields straight from the input, so a file could hold a value the constructor refuses.",
+    "overview": "The lint `deser_bypasses_constructor` flags a struct or enum that derives `serde::Deserialize` while it has an inherent associated function without `self` that returns `Result<Self, E>` (`E` not `Infallible`) or `Option<Self>`, unless the type carries `#[serde(try_from = \"..\")]` or `#[serde(from = \"..\")]`. A hand-written `Deserialize` is not flagged.",
+    "as_of": {
+      "revision": "6ee5f08c5853",
+      "code": "1657eb89f704"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a type of the source has a constructor that refuses input, THEN the source SHALL NOT derive `Deserialize` for it without `try_from` or `from`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::deser_bypasses_constructor"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::deser_bypasses_constructor"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/deser_bypasses_constructor/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D004": {
+        "revision": "2770a4b854d5"
+      }
+    },
+    "terms": {
+      "constructor": "d896794ba7c5",
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

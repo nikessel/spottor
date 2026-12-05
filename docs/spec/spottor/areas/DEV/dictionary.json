@@ -1,0 +1,44 @@
+{
+  "cast": {
+    "kind": {
+      "noun": {
+        "plural": "casts"
+      }
+    },
+    "definition": "Code with the keyword `as` that turns a value of one type into another type with no check.",
+    "status": "approved"
+  },
+  "constructor": {
+    "kind": {
+      "noun": {
+        "plural": "constructors"
+      }
+    },
+    "definition": "A function of a type that takes no `self` and returns a value of the type; one that returns a `Result` or an `Option` of it refuses some input.",
+    "status": "approved"
+  },
+  "panic": {
+    "kind": {
+      "verb": {
+        "third": "panics",
+        "past": "panicked",
+        "past_participle": "panicked",
+        "gerund": "panicking"
+      }
+    },
+    "definition": "To stop the program at once with a message, as Rust does on `panic!`, on `unwrap` of `None` and on an index out of range.",
+    "status": "approved"
+  },
+  "source": {
+    "kind": "system",
+    "definition": "The Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "status": "approved"
+  },
+  "unsafe code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Rust code marked `unsafe`, which the compiler does not check for the rules it keeps for memory.",
+    "status": "approved"
+  }
+}

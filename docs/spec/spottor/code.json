@@ -1,7 +1,123 @@
 {
+  "Cargo.toml::lints::clippy::allow_attributes": {
+    "hash": "de6c5729ef1d490c5ad34823463d8073ab1b42a6",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::allow_attributes_without_reason": {
+    "hash": "1ec94e728043dc8901d161a4191deac72e29829b",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::dbg_macro": {
+    "hash": "2d50c51619800543c392fd0f1ca3e954d5ad18c3",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::expect_used": {
+    "hash": "9baa38dbcc1414ece1f80dd36dc59b5ae85a7046",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::indexing_slicing": {
+    "hash": "5fc9a94d9b4893f7b8a3d04d1e1832dcfa1fffa3",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::let_underscore_must_use": {
+    "hash": "0492d1be71d6ab3b591c07ad71354fbe52f584b7",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::missing_errors_doc": {
+    "hash": "7158896b4fc1a7197672a3826a28d10a5b8ad4dc",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::missing_panics_doc": {
+    "hash": "71d22c35dbb1766ed2b929971b1130de242d65c2",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::panic": {
+    "hash": "c51540ed0a03a4c9782a0eff7ebb71658a4b0e04",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::print_stderr": {
+    "hash": "7e48077d018f77f07ed9cc5d2423be6a3bcae6dc",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::print_stdout": {
+    "hash": "d907f52b9eb2bffe5ac1e3dcfc625ba21722a5ef",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::todo": {
+    "hash": "a3b2949bf33154974910d01d2730639c67bda2f4",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::unimplemented": {
+    "hash": "2e1b6cb9534c856afaf515b0f2918f106b29b29e",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::unreachable": {
+    "hash": "ae0bf9441b6a7bb4d9ffc442be6ba83579da7a84",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::clippy::unwrap_used": {
+    "hash": "595a2abde3e99747c6109f5ba57f5becde9fe5f8",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::missing_docs": {
+    "hash": "81eb7276bb25136c08227b505360f28fca4a1878",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::unsafe_code": {
+    "hash": "fe37ea1be39ef82acebe3d651a0f28b8f1c16551",
+    "mode": "delegated"
+  },
+  "Cargo.toml::lints::unused_must_use": {
+    "hash": "0e304e7aa70d3254ad236e2e3536b9f6b60c9a04",
+    "mode": "delegated"
+  },
+  "clippy.toml:1": {
+    "hash": "154626ef4e81f6aa3e7c271ef613fe017ad658f9",
+    "mode": "delegated"
+  },
+  "clippy.toml:2": {
+    "hash": "6933b8164195a21ef31133fa297065e8b0e18f7f",
+    "mode": "delegated"
+  },
+  "clippy.toml:3": {
+    "hash": "5d6230d092c07c80901e5856bf539b3616f7e99d",
+    "mode": "delegated"
+  },
+  "clippy.toml:4": {
+    "hash": "7e83868332f1c33e75ebd6468b993b16ee661198",
+    "mode": "delegated"
+  },
   "docs/format.md": {
     "hash": "26cf26a9c472e49b9502b936f25e29f8a0ee8070",
     "mode": "autonomous"
+  },
+  "dylint.toml:13": {
+    "hash": "b99a8495cb045f576daa205254ca5420467febd0",
+    "mode": "delegated"
+  },
+  "dylint.toml:14": {
+    "hash": "e17233a7a5d066734a9f2acf911a13a5807bcd27",
+    "mode": "delegated"
+  },
+  "dylint.toml:15": {
+    "hash": "42d508db173233e024fac84847f5dd0dd4724d35",
+    "mode": "delegated"
+  },
+  "dylint.toml:16": {
+    "hash": "369117c33a01374c77432f9ead43051fbb4e4731",
+    "mode": "delegated"
+  },
+  "dylint.toml:17": {
+    "hash": "f2341d0f4fdb5cf45bd58c2a04ee36cce0fc7c63",
+    "mode": "delegated"
+  },
+  "dylint.toml:4-5": {
+    "hash": "4b8a3493526ffde897418fe019d87d96046ad0f1",
+    "mode": "delegated"
+  },
+  "dylint.toml:7-9": {
+    "hash": "9d2af27f0cda1f2199640b1dd0e6bb18f86dfcc3",
+    "mode": "delegated"
   },
   "guides/area.md": {
     "hash": "f702c5991bfa8cc9d3353f09f3e9cac9c0d50572",
@@ -146,6 +262,62 @@
   "guides/spike.md": {
     "hash": "dd2d743850785aa1e82e14c4ad800a4f76c8f1c6",
     "mode": "before:autonomous"
+  },
+  "lints/shared/dev_lints/ui/bogus_allow_reason/": {
+    "hash": "8a0b7983eb0b3efcde7b0ca0ec577901363d7023",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/branch_in_test/": {
+    "hash": "c18a2b32624e442f6419d1e2ae8c6b36ab8764c1",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/deser_bypasses_constructor/": {
+    "hash": "d086949b1712a95c1d1fb784b2dcdde4cc021831",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/emptiness_refused_at_runtime/": {
+    "hash": "583431d175bc588c0d3454b9e7d494fda4d52b6b",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/error_message_branch/": {
+    "hash": "d791fbbc585fa9c8892d98e863df672fc47ccb97",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/ignored_test_without_reason/": {
+    "hash": "a2b6d33a9346d820363f044ce15b0aa4ecdf4bcf",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/lossy_as_conversion/": {
+    "hash": "5389905527d63368b6f61c45208af9ce7570fbb4",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/public_newtype_field/": {
+    "hash": "1c14716a3768c75708982fd76287c920a66310a2",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/real_sleep_in_test/": {
+    "hash": "5f3c8388c8ba84cd8b43d0e77fe96222210aea56",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/restricted_use/": {
+    "hash": "24cbaa81e392ff43c645896482423b6000df174a",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/silent_error_fallback/": {
+    "hash": "987a374f181c7411d1f5ef1da1bd4b5a660fca69",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/string_error/": {
+    "hash": "947f2eb4afbff3ddca9cc018763c8c9f9399ff7f",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/test_without_assertion/": {
+    "hash": "18e44a4ad796b4611decf2fb041f003cc615a3cd",
+    "mode": "delegated"
+  },
+  "lints/shared/dev_lints/ui/unordered_in_output/": {
+    "hash": "89016c8444c90a4dfe381ded944c098a6ba877db",
+    "mode": "delegated"
   },
   "spottor.example.toml": {
     "hash": "e91d38348cb1ca85f1c6db39c1ce1c3e33530bfd",
@@ -1206,6 +1378,118 @@
   "src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word": {
     "hash": "8c1659f7babed9600400a5c3fd4a7558cc36dc6d",
     "mode": "before:autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::bogus_allow_reason": {
+    "hash": "f36d2efc4bd1b37f2f8fe5973a2804c8c8d9c928",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::branch_in_test": {
+    "hash": "c8eb4d05b78bfe137eefa48f99833d38d22a3e6a",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::deser_bypasses_constructor": {
+    "hash": "6922e52ce307a4446824508280c855b307e5e35f",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::emptiness_refused_at_runtime": {
+    "hash": "aa5b3549321ceb8e876f68900cdcd33342529c85",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::error_message_branch": {
+    "hash": "64a34678316093f3068c7ae9a9245b249e6075e0",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::ignored_test_without_reason": {
+    "hash": "2dabde7640f4d9483f2dc70fd8b383af2763837d",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::lossy_as_conversion": {
+    "hash": "094a93fd5d5c9aff17038bb2e5af1bd85d46934e",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::public_newtype_field": {
+    "hash": "de09721c2d11d956e3c06bf954778e64b6125adb",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::real_sleep_in_test": {
+    "hash": "5d15cdeeea7ee2c30450107b477d0eef8bdf4dc2",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::restricted_use": {
+    "hash": "78d5184e70cffa519a30f2c5ba47a71dfb2aa545",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::silent_error_fallback": {
+    "hash": "f51fbe4171b84853865992b9df86ae93f71b2bc2",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::string_error": {
+    "hash": "999633d4f3b83703800d326b9702f4faf54efde2",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::test_without_assertion": {
+    "hash": "cc7055bb5bf8a758609a2ae6d2facf4a502c6010",
+    "mode": "delegated"
+  },
+  "src/lib.rs::lints::dev_lints::unordered_in_output": {
+    "hash": "b4e9d308d0551642f2de34b463257c91b6bde486",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::bogus_allow_reason": {
+    "hash": "f36d2efc4bd1b37f2f8fe5973a2804c8c8d9c928",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::branch_in_test": {
+    "hash": "c8eb4d05b78bfe137eefa48f99833d38d22a3e6a",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::deser_bypasses_constructor": {
+    "hash": "6922e52ce307a4446824508280c855b307e5e35f",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::emptiness_refused_at_runtime": {
+    "hash": "aa5b3549321ceb8e876f68900cdcd33342529c85",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::error_message_branch": {
+    "hash": "64a34678316093f3068c7ae9a9245b249e6075e0",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::ignored_test_without_reason": {
+    "hash": "2dabde7640f4d9483f2dc70fd8b383af2763837d",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::lossy_as_conversion": {
+    "hash": "094a93fd5d5c9aff17038bb2e5af1bd85d46934e",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::public_newtype_field": {
+    "hash": "de09721c2d11d956e3c06bf954778e64b6125adb",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::real_sleep_in_test": {
+    "hash": "5d15cdeeea7ee2c30450107b477d0eef8bdf4dc2",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::restricted_use": {
+    "hash": "78d5184e70cffa519a30f2c5ba47a71dfb2aa545",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::silent_error_fallback": {
+    "hash": "f51fbe4171b84853865992b9df86ae93f71b2bc2",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::string_error": {
+    "hash": "999633d4f3b83703800d326b9702f4faf54efde2",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::test_without_assertion": {
+    "hash": "cc7055bb5bf8a758609a2ae6d2facf4a502c6010",
+    "mode": "delegated"
+  },
+  "src/main.rs::lints::dev_lints::unordered_in_output": {
+    "hash": "b4e9d308d0551642f2de34b463257c91b6bde486",
+    "mode": "delegated"
   },
   "src/main.rs::main": {
     "hash": "5e6553af0f06235ffa613f08dc79e26a71d87314",

@@ -1,0 +1,117 @@
+{
+  "title": "No error is only text",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A caller can only print a `String`; it cannot match on what went wrong.",
+    "overview": "The lint `string_error` flags a function or method whose signature returns `Result<_, String>`, an alias included (a method of a trait impl is left to the trait; closures are not checked), and a variant of an exported enum that implements `std::error::Error` whose only field is a `String`. `exempt_fns` in `dylint.toml` lists functions a library outside the repository makes return text; spottor lists none.",
+    "as_of": {
+      "revision": "447d438da24f",
+      "code": "9212c5e163d4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT give a function the return type `Result<_, String>`, nor give an exported error a variant whose only field is a `String`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::string_error"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::string_error"
+      },
+      {
+        "class": "analysis",
+        "selector": "dylint.toml:7-9"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/string_error/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D005": {
+        "revision": "ab30b7b4d0a2"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}
