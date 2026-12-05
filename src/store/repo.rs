@@ -155,7 +155,10 @@ impl Repo {
 
     /// A path relative to the root, for messages; unchanged when outside the root.
     pub fn relative<'a>(&self, path: &'a Path) -> &'a Path {
-        path.strip_prefix(&self.root).unwrap_or(path)
+        match path.strip_prefix(&self.root) {
+            Ok(inside) => inside,
+            Err(_) => path,
+        }
     }
 
     /// The spec whose directory holds `dir` (or is `dir`), looking no higher than the root.

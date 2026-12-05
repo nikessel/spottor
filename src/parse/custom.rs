@@ -262,13 +262,17 @@ fn receive(r: &Running, spec: &CustomSpec) -> Result<String, ParseFailure> {
             format!("no answer within {} ms", spec.timeout.as_millis()),
         )),
         Err(RecvTimeoutError::Disconnected) => {
-            let said = r.said.recv_timeout(STDERR_WAIT).unwrap_or_default();
+            // What the parser said on stderr, if it said anything in time.
+            let said = r
+                .said
+                .recv_timeout(STDERR_WAIT)
+                .ok()
+                .filter(|s| !s.is_empty());
             Err(fail(
                 spec,
-                if said.is_empty() {
-                    "the parser exited".to_owned()
-                } else {
-                    format!("the parser exited, saying: {said}")
+                match said {
+                    None => "the parser exited".to_owned(),
+                    Some(said) => format!("the parser exited, saying: {said}"),
                 },
             ))
         }

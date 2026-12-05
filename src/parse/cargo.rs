@@ -196,9 +196,12 @@ pub fn dylint_level(src: &str, lint: &Lint) -> Option<LintLevel> {
             else {
                 continue;
             };
-            let names = set
-                .parse_args_with(Punctuated::<syn::Path, Token![,]>::parse_terminated)
-                .unwrap_or_default();
+            // A list that is not lint paths names no lint.
+            let Ok(names) =
+                set.parse_args_with(Punctuated::<syn::Path, Token![,]>::parse_terminated)
+            else {
+                continue;
+            };
             if names.iter().any(|n| n.is_ident(&lint.name)) {
                 level = Some(lv);
             }

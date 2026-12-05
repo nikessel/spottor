@@ -38,6 +38,12 @@ pub enum IndexError {
     /// The file could not be written.
     #[error("the index could not be written: {0}")]
     Write(#[from] WriteError),
+    /// A count is past what git's format holds in 32 bits.
+    #[error("the index cannot hold {what}: more than git's format holds")]
+    TooBig {
+        /// What is too big.
+        what: &'static str,
+    },
 }
 
 /// What the file system says of a file, as git's index keeps it (each number cut to 32 bits).
@@ -61,22 +67,35 @@ pub struct Stat {
     pub size: u32,
 }
 
+/// The low 32 bits of a number given by its little-endian bytes, as git keeps them.
+#[cfg(unix)]
+fn low_32(bytes: [u8; 8]) -> u32 {
+    let [a, b, c, d, ..] = bytes;
+    u32::from_le_bytes([a, b, c, d])
+}
+
 impl Stat {
     /// The stat of a file with this metadata and mode.
     pub fn of(meta: &fs::Metadata, mode: EntryMode) -> Stat {
-        // Git keeps the low 32 bits of each number; the casts cut them the same way.
+        // Git keeps the low 32 bits of each number.
         #[cfg(unix)]
         {
             use std::os::unix::fs::MetadataExt;
             Stat {
-                ctime: (meta.ctime() as u32, meta.ctime_nsec() as u32),
-                mtime: (meta.mtime() as u32, meta.mtime_nsec() as u32),
-                dev: meta.dev() as u32,
-                ino: meta.ino() as u32,
+                ctime: (
+                    low_32(meta.ctime().to_le_bytes()),
+                    low_32(meta.ctime_nsec().to_le_bytes()),
+                ),
+                mtime: (
+                    low_32(meta.mtime().to_le_bytes()),
+                    low_32(meta.mtime_nsec().to_le_bytes()),
+                ),
+                dev: low_32(meta.dev().to_le_bytes()),
+                ino: low_32(meta.ino().to_le_bytes()),
                 mode: mode.bits(),
                 uid: meta.uid(),
                 gid: meta.gid(),
-                size: meta.len() as u32,
+                size: low_32(meta.len().to_le_bytes()),
             }
         }
         #[cfg(not(unix))]
@@ -284,11 +303,18 @@ impl Index {
     }
 
     /// The bytes of the index in git's format, version 2.
-    pub fn to_bytes(&self) -> Vec<u8> {
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IndexError::TooBig` when the entries or the setup are too many to count in 32
+    /// bits.
+    pub fn to_bytes(&self) -> Result<Vec<u8>, IndexError> {
+        let too_big = |what| move |_| IndexError::TooBig { what };
         let mut out = Vec::new();
         out.extend_from_slice(b"DIRC");
         out.extend_from_slice(&2u32.to_be_bytes());
-        out.extend_from_slice(&(self.entries.len() as u32).to_be_bytes());
+        let count = u32::try_from(self.entries.len()).map_err(too_big("the entries"))?;
+        out.extend_from_slice(&count.to_be_bytes());
         for (name, e) in &self.entries {
             let start = out.len();
             let s = &e.stat;
@@ -299,7 +325,8 @@ impl Index {
                 out.extend_from_slice(&n.to_be_bytes());
             }
             out.extend_from_slice(e.id.bytes());
-            let len = name.len().min(0xFFF) as u16;
+            // The length of a name, or 0xFFF for one that long or longer.
+            let len = u16::try_from(name.len().min(0xFFF)).map_err(too_big("a name's length"))?;
             out.extend_from_slice(&len.to_be_bytes());
             out.extend_from_slice(name.as_bytes());
             // One to eight NULs, to a multiple of eight bytes.
@@ -308,12 +335,13 @@ impl Index {
         }
         if let Some(setup) = &self.setup {
             out.extend_from_slice(SETUP);
-            out.extend_from_slice(&(setup.bytes().len() as u32).to_be_bytes());
+            let size = u32::try_from(setup.bytes().len()).map_err(too_big("the setup"))?;
+            out.extend_from_slice(&size.to_be_bytes());
             out.extend_from_slice(setup.bytes());
         }
         let sum = self.format.digest(&[&out]);
         out.extend_from_slice(sum.bytes());
-        out
+        Ok(out)
     }
 
     /// Write the index to `path`, at once.
@@ -322,7 +350,7 @@ impl Index {
     ///
     /// Fails with `IndexError::Write` when the file cannot be written.
     pub fn write(&self, path: &Path) -> Result<(), IndexError> {
-        write_atomic(path, &self.to_bytes())?;
+        write_atomic(path, &self.to_bytes()?)?;
         Ok(())
     }
 }
@@ -413,7 +441,7 @@ mod tests {
                 .entries
                 .insert("z".repeat(70), entry(format, 1, 11, b"z"));
             index.setup = Some(format.blob(b"setup"));
-            let back = Index::parse(&index.to_bytes(), format).unwrap();
+            let back = Index::parse(&index.to_bytes().unwrap(), format).unwrap();
             assert_eq!(back.entries, index.entries);
             assert_eq!(back.setup, index.setup);
         }
@@ -425,7 +453,7 @@ mod tests {
         index
             .entries
             .insert("a".into(), entry(Format::Sha1, 1, 1, b"a"));
-        let mut bytes = index.to_bytes();
+        let mut bytes = index.to_bytes().unwrap();
         bytes[20] ^= 1;
         assert!(Index::parse(&bytes, Format::Sha1).is_err());
         assert!(Index::parse(b"DIRC", Format::Sha1).is_err());
