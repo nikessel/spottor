@@ -27,8 +27,9 @@ fn last_content_write(writes: &[WriteRecord]) -> Option<(&WriteRecord, bool)> {
     let i = writes
         .iter()
         .rposition(|w| matches!(w.act, WriteAct::Created | WriteAct::Amended))?;
-    let reviewed = writes[i + 1..].iter().any(|w| w.act == WriteAct::Reviewed);
-    Some((&writes[i], reviewed))
+    let (w, after) = writes.get(i..)?.split_first()?;
+    let reviewed = after.iter().any(|w| w.act == WriteAct::Reviewed);
+    Some((w, reviewed))
 }
 
 /// Each live item whose last content write is above the ceiling in force now, with no review
@@ -80,15 +81,15 @@ pub fn unknown_under_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         if core.status.is_retired() {
             continue;
         }
-        let Some(i) = core
+        let Some((w, after)) = core
             .writes
             .iter()
             .rposition(|w| matches!(w.act, WriteAct::Created | WriteAct::Amended))
+            .and_then(|i| core.writes.get(i..)?.split_first())
         else {
             continue;
         };
-        let w = &core.writes[i];
-        let known_since = core.writes[i + 1..]
+        let known_since = after
             .iter()
             .any(|r| r.act == WriteAct::Reviewed && r.mode.rung().is_some());
         if !matches!(w.mode, Mode::Unknown(_)) || known_since {

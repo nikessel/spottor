@@ -392,23 +392,23 @@ fn clear(dir: &Path) -> Result<(), GitError> {
 fn parse_batch(mut out: &[u8], expected: usize) -> Result<Vec<Vec<u8>>, String> {
     let mut found = Vec::with_capacity(expected);
     while !out.is_empty() {
-        let nl = out
-            .iter()
-            .position(|b| *b == b'\n')
-            .ok_or("a header has no end")?;
-        let header = std::str::from_utf8(&out[..nl]).map_err(|_| "a header is not UTF-8")?;
+        let mut parts = out.splitn(2, |b| *b == b'\n');
+        let (Some(header), Some(rest)) = (parts.next(), parts.next()) else {
+            return Err("a header has no end".into());
+        };
+        let header = std::str::from_utf8(header).map_err(|_| "a header is not UTF-8")?;
         let size: usize = header
             .rsplit(' ')
             .next()
             .and_then(|s| s.parse().ok())
             .ok_or_else(|| format!("a header without a size: `{header}`"))?;
-        let start = nl + 1;
-        let end = start + size;
-        if out.len() < end + 1 {
-            return Err(format!("the output ends inside `{header}`"));
-        }
-        found.push(out[start..end].to_vec());
-        out = &out[end + 1..];
+        // The object's bytes, then the `\n` that ends them.
+        let (body, next) = rest
+            .split_at_checked(size)
+            .and_then(|(body, after)| Some((body, after.split_first()?.1)))
+            .ok_or_else(|| format!("the output ends inside `{header}`"))?;
+        found.push(body.to_vec());
+        out = next;
     }
     if found.len() != expected {
         return Err(format!(

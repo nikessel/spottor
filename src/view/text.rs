@@ -211,21 +211,20 @@ pub fn verdict(v: &Verdict) -> String {
 pub fn inline(s: &str) -> String {
     let chars: Vec<char> = s.chars().collect();
     let mut out = String::with_capacity(s.len());
-    let mut i = 0;
+    let mut rest: &[char] = &chars;
     // The length of the backtick run that closes the open code span.
     let mut open: Option<usize> = None;
-    while i < chars.len() {
-        let c = chars[i];
+    while let Some((&c, tail)) = rest.split_first() {
         if c == '`' {
-            let run = chars[i..].iter().take_while(|&&b| b == '`').count();
+            let (run, after) = backtick_run(rest);
             match open {
                 Some(n) if n == run => open = None,
                 Some(_) => {}
-                None if closes(&chars[i + run..], run) => open = Some(run),
+                None if closes(after, run) => open = Some(run),
                 None => {}
             }
             out.extend(std::iter::repeat_n('`', run));
-            i += run;
+            rest = after;
             continue;
         }
         match c {
@@ -235,7 +234,7 @@ pub fn inline(s: &str) -> String {
             '>' if open.is_none() => out.push_str("&gt;"),
             other => out.push(other),
         }
-        i += 1;
+        rest = tail;
     }
     out
 }
@@ -306,20 +305,29 @@ pub fn code(s: &str) -> String {
 }
 
 /// Whether a backtick run of exactly `run` backticks comes later in `rest`.
-fn closes(rest: &[char], run: usize) -> bool {
-    let mut i = 0;
-    while i < rest.len() {
-        if rest[i] == '`' {
-            let n = rest[i..].iter().take_while(|&&b| b == '`').count();
+fn closes(mut rest: &[char], run: usize) -> bool {
+    while let Some((&c, tail)) = rest.split_first() {
+        if c == '`' {
+            let (n, after) = backtick_run(rest);
             if n == run {
                 return true;
             }
-            i += n;
+            rest = after;
         } else {
-            i += 1;
+            rest = tail;
         }
     }
     false
+}
+
+/// The length of the backtick run that starts `s`, and what follows it.
+fn backtick_run(mut s: &[char]) -> (usize, &[char]) {
+    let mut run = 0;
+    while let ['`', tail @ ..] = s {
+        run += 1;
+        s = tail;
+    }
+    (run, s)
 }
 
 #[cfg(test)]

@@ -85,8 +85,9 @@ pub fn aim(spec: &Spec, id: &ItemId, rating: LockIn) -> Option<Version> {
             .iter()
             .rposition(|w| matches!(w.act, WriteAct::Locked | WriteAct::Released))
             .map_or(0, |i| i + 1);
-        writes[since..]
+        writes
             .iter()
+            .skip(since)
             .filter_map(|w| w.release.as_ref())
             .filter(|v| can_carry(v))
             .max()
