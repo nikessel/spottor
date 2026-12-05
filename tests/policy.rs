@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use spottor::auto::ceiling::{CeilingSource, limits};
 use spottor::diag::{Code, Diagnostic};
 use spottor::model::history::{Author, Mode, Rung, WorkMode, WriteAct, WriteRecord};
-use spottor::model::id::{AreaId, ItemId};
+use spottor::model::id::{AreaId, AssumptionId, ItemId};
 use spottor::model::kinds::{Assumption, OnBehalf, Risk, Verdict};
 use spottor::model::link::ParentId;
 use spottor::write::Touch;
@@ -413,7 +413,7 @@ fn fixture(risk: Risk) -> Fixture {
     f
 }
 
-fn assumption_graded(f: &mut Fixture, grade: &str) -> ItemId {
+fn assumption_graded(f: &mut Fixture, grade: &str) -> AssumptionId {
     let id = AreaId::new(code("CORE"), n(1));
     f.spec.assumptions.insert(
         id.clone(),
@@ -425,7 +425,7 @@ fn assumption_graded(f: &mut Fixture, grade: &str) -> ItemId {
             verdict: Verdict::Open,
         },
     );
-    ItemId::Assumption(id)
+    id
 }
 
 #[test]
@@ -451,12 +451,9 @@ fn a_decision_on_weak_grounds_under_a_policy_is_an_error() {
         ),
     ] {
         let mut f = fixture(risk);
-        let ground = assumption_graded(&mut f, grade);
-        let pin = f.pin(&ground);
+        let a = assumption_graded(&mut f, grade);
+        let pin = f.pin(&ItemId::Assumption(a.clone()));
         let d = f.decision("CORE", 1);
-        let ItemId::Assumption(a) = ground else {
-            unreachable!()
-        };
         f.spec
             .decisions
             .get_mut(&d)
@@ -591,7 +588,7 @@ fn an_item_comes_due_when_its_policy_interval_passes() {
     let every = json!({"high": {"review_every": "8w"}});
     // Last written 2026-09-01: more than 8 weeks before 2026-11-25.
     let mut f = fixture(Risk::High);
-    let a = assumption_graded(&mut f, "medium@2027-06-01");
+    let a = ItemId::Assumption(assumption_graded(&mut f, "medium@2027-06-01"));
     written(&mut f, &a, &[("2026-09-01", WriteAct::Created)]);
     f.save();
     let found = due(&f, every.clone());

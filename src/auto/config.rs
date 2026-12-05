@@ -20,10 +20,7 @@ pub enum Timeout {
 
 impl Timeout {
     /// The default: thirty minutes.
-    pub const DEFAULT: Timeout = Timeout::Minutes(match NonZeroU32::new(30) {
-        Some(n) => n,
-        None => unreachable!(),
-    });
+    pub const DEFAULT: Timeout = Timeout::Minutes(NonZeroU32::MIN.saturating_add(29));
 
     /// The span, or `None` when off.
     pub fn span(self) -> Option<SignedDuration> {

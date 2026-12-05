@@ -7,6 +7,8 @@ use jiff::civil::Date;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Value, json};
 
+use crate::anchor::hash::ObjectId;
+
 use super::allow::Allows;
 use super::context::{ChoiceOption, Context};
 use super::grade::{Assessment, Grade};
@@ -512,6 +514,12 @@ impl ContentHash {
     /// The hash as hex text.
     pub fn as_str(&self) -> &str {
         &self.0
+    }
+
+    /// The hash of a git object: the lower-case hex digits of its id, 40 for SHA-1 and 64 for
+    /// SHA-256, which are always a content hash.
+    pub fn of_object(id: &ObjectId) -> ContentHash {
+        ContentHash(id.hex())
     }
 
     /// Parse a hash.

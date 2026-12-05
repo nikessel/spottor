@@ -447,7 +447,7 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
         .dictionary
         .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
     let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
-    let id = ItemId::Requirement(r);
+    let id = ItemId::Requirement(r.clone());
     spottor::lang::record_terms(&mut f.spec, &id);
     assert_eq!(lang_codes(&f), vec![]);
     assert_eq!(spottor::lang::stale_terms(&f.spec, &id), vec![]);
@@ -466,12 +466,9 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
     );
     assert_eq!(found[0].subject, Subject::Item(id.clone()));
     // A deferred review holds the warning back.
-    let ItemId::Requirement(r) = &id else {
-        unreachable!()
-    };
     f.spec
         .requirements
-        .get_mut(r)
+        .get_mut(&r)
         .unwrap()
         .core
         .deferrals
