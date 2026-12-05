@@ -46,5 +46,7 @@ pub fn is_cfg_test(attr: &Attribute) -> bool {
 /// Returns `true` when `item` is test code as written: a test function, or an item under
 /// `#[cfg(test)]` (a `mod tests`, say).
 pub fn is_test_item(item: &Item) -> bool {
-    item.attrs.iter().any(|attr| is_test_attr(attr) || is_cfg_test(attr))
+    item.attrs
+        .iter()
+        .any(|attr| is_test_attr(attr) || is_cfg_test(attr))
 }

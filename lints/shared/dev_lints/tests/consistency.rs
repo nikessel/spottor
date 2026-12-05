@@ -32,7 +32,11 @@ fn declarations(source: &str) -> Vec<(String, String)> {
     while let Some(at) = rest.find("_lint! {") {
         let (before, after) = rest.split_at(at);
         rest = &after[1..];
-        if !before.rsplit('\n').next().is_some_and(|line| line.contains("declare_") || line.contains("impl_")) {
+        if !before
+            .rsplit('\n')
+            .next()
+            .is_some_and(|line| line.contains("declare_") || line.contains("impl_"))
+        {
             continue;
         }
         let body: Vec<&str> = after
@@ -47,7 +51,10 @@ fn declarations(source: &str) -> Vec<(String, String)> {
             .and_then(|line| line.strip_prefix("pub "))
             .map(|name| name.trim_end_matches(',').to_owned())
             .unwrap_or_default();
-        let level = body.get(1).map(|l| l.trim_end_matches(',').to_owned()).unwrap_or_default();
+        let level = body
+            .get(1)
+            .map(|l| l.trim_end_matches(',').to_owned())
+            .unwrap_or_default();
         found.push((name, level));
     }
     found
@@ -73,12 +80,18 @@ fn every_lint_is_declared_deny_registered_and_has_fixtures() {
             continue;
         }
         if declared.len() != 1 {
-            problems.push(format!("{module}.rs declares {} lints, not one", declared.len()));
+            problems.push(format!(
+                "{module}.rs declares {} lints, not one",
+                declared.len()
+            ));
         }
         for (name, level) in declared {
             let lint = name.to_lowercase();
             if lint != module {
-                problems.push(format!("{module}.rs declares `{name}`, not `{}`", module.to_uppercase()));
+                problems.push(format!(
+                    "{module}.rs declares `{name}`, not `{}`",
+                    module.to_uppercase()
+                ));
             }
             if level != "Deny" {
                 problems.push(format!("`{lint}` is declared `{level}`, not `Deny`"));
@@ -92,8 +105,16 @@ fn every_lint_is_declared_deny_registered_and_has_fixtures() {
             problems.push(format!("lib.rs does not call `{module}::register_lints`"));
         }
     }
-    problems.extend(lints.difference(&ui_dirs).map(|lint| format!("`{lint}` has no ui/{lint}/")));
-    problems.extend(ui_dirs.difference(&lints).map(|dir| format!("ui/{dir}/ names no declared lint")));
+    problems.extend(
+        lints
+            .difference(&ui_dirs)
+            .map(|lint| format!("`{lint}` has no ui/{lint}/")),
+    );
+    problems.extend(
+        ui_dirs
+            .difference(&lints)
+            .map(|dir| format!("ui/{dir}/ names no declared lint")),
+    );
     assert!(lints.len() > 0, "no lint declared in {}", src.display());
     assert!(problems.is_empty(), "{}", problems.join("\n"));
 }

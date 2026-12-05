@@ -49,10 +49,16 @@ pub fn run_ui_dir(ui: &Path) {
             .filter(|fixture| read(fixture).contains(FIRE_MARKER))
             .count();
         if marked == 0 {
-            report.push(format!("{}: no fixture marks a `{FIRE_MARKER}`", dir.display()));
+            report.push(format!(
+                "{}: no fixture marks a `{FIRE_MARKER}`",
+                dir.display()
+            ));
         }
         if marked == fixtures.len() {
-            report.push(format!("{}: no clean twin (a fixture with no marker)", dir.display()));
+            report.push(format!(
+                "{}: no clean twin (a fixture with no marker)",
+                dir.display()
+            ));
         }
         let run = FixtureRun::new(&stack, lint).allowing(names.iter().copied());
         report.extend(

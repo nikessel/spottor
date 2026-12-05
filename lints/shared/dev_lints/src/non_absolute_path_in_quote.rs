@@ -2,8 +2,8 @@
 use crate::quote_tokens::{Tok, generated_code};
 use clippy_utils::diagnostics::span_lint_and_then;
 use lint_utils::test_attr::is_test_item;
-use rustc_ast::{Item, MacCall};
 use rustc_ast::token::{IdentIsRaw, Token, TokenKind};
+use rustc_ast::{Item, MacCall};
 use rustc_lint::{EarlyContext, EarlyLintPass, LintContext};
 use rustc_span::{Span, Symbol, kw};
 use serde::Deserialize;

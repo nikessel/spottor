@@ -137,12 +137,20 @@ impl FixtureRun {
             let src = aux_dir.join(format!("{name}.rs"));
             let aux_source = std::fs::read_to_string(&src)
                 .unwrap_or_else(|err| panic!("read {}: {err}", src.display()));
-            let proc_macro = aux_source.lines().any(|line| line.trim() == PROC_MACRO_HEADER);
+            let proc_macro = aux_source
+                .lines()
+                .any(|line| line.trim() == PROC_MACRO_HEADER);
             let crate_type = if proc_macro { "proc-macro" } else { "rlib" };
             let mut command = self.toolchain_command(Path::new("rustc"));
             command
                 .arg(&src)
-                .args(["--edition", EDITION, "--crate-type", crate_type, "--crate-name"])
+                .args([
+                    "--edition",
+                    EDITION,
+                    "--crate-type",
+                    crate_type,
+                    "--crate-name",
+                ])
                 .arg(&name)
                 .arg("--out-dir")
                 .arg(out_dir)
@@ -202,15 +210,13 @@ impl FixtureRun {
         if let Some(config) = config(fixture) {
             command.env("DYLINT_TOML", config);
         }
-        let output = command
-            .output()
-            .unwrap_or_else(|err| {
-                panic!(
-                    "run {} on {}: {err}",
-                    self.stack.driver().display(),
-                    fixture.display()
-                )
-            });
+        let output = command.output().unwrap_or_else(|err| {
+            panic!(
+                "run {} on {}: {err}",
+                self.stack.driver().display(),
+                fixture.display()
+            )
+        });
         check::check(fixture, &source, &DriverOutput::from(&output))
     }
 }
