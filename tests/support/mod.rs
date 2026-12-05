@@ -7,8 +7,8 @@ use std::process::{Command, Output};
 
 use crate::fixtures::{Fixture, today};
 use spottor::diag::{Code, Diagnostic};
-use spottor::model::id::RequirementId;
-use spottor::model::kinds::{CodeRecord, Requirement, Selector};
+use spottor::model::id::{NonGoalId, RequirementId, SpecId};
+use spottor::model::kinds::{CodeRecord, Guard, NonGoal, Requirement, Selector};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::ParentId;
 
@@ -129,6 +129,38 @@ impl Lab {
             .status = Lifecycle::Active { since: today() };
         self.fx.save();
         id
+    }
+
+    /// Add an active non-goal with one guard, before any command has run.
+    pub fn non_goal(&mut self, i: u32) -> NonGoalId {
+        let id = SpecId::new(crate::fixtures::n(i));
+        let mut core = crate::fixtures::core(format!("non-goal {i}"));
+        core.status = Lifecycle::Active { since: today() };
+        self.fx.spec.non_goals.insert(
+            id,
+            NonGoal {
+                core,
+                // Words the fixture's vocabulary knows, so the check stays clean.
+                statement: "fixture needs to do it.".into(),
+                guards: vec![Guard::new(
+                    "A builder adds a server.".parse().expect("text"),
+                )],
+                terms: std::collections::BTreeMap::new(),
+            },
+        );
+        self.fx.save();
+        id
+    }
+
+    /// The non-goal as on disk.
+    pub fn non_goal_of(&self, id: &NonGoalId) -> NonGoal {
+        self.fx
+            .loaded()
+            .spec
+            .non_goals
+            .get(id)
+            .expect("non-goal")
+            .clone()
     }
 
     /// Run `anchor` on a requirement.

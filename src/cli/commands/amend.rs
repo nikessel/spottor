@@ -135,7 +135,8 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
             .non_goals
             .get_mut(n)
             .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
-        ng.guards.extend(a.guard.iter().cloned());
+        ng.guards
+            .extend(a.guard.iter().cloned().map(crate::model::kinds::Guard::new));
     }
     if let Some(risk) = a.risk {
         let ItemId::Requirement(r) = id else {

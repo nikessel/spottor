@@ -408,3 +408,90 @@ fn a_custom_parser_is_spoken_to_in_lines_of_json() {
             )
     );
 }
+
+/// A crate root that sets the levels of two lints of a dylint library.
+const MAIN: &str = r#"//! A binary.
+#![cfg_attr(dylint_lib = "dev_lints", deny(string_error))]
+#![cfg_attr(dylint_lib = "dev_lints", warn(branch_in_test))]
+
+fn main() {}
+"#;
+
+#[test]
+fn a_dylint_lint_enforcer_the_crate_root_does_not_deny_is_an_error() {
+    let lab = lab();
+    lab.write("src/main.rs", MAIN);
+    lab.commit();
+    let why = "A lint is analysis.";
+    let o = lab.anchor(&[
+        "--enforcer",
+        "analysis:src/main.rs::lints::dev_lints::branch_in_test",
+        "--why",
+        why,
+    ]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(
+        text(&o).contains("is set to warn in src/main.rs"),
+        "{}",
+        text(&o)
+    );
+    let o = lab.anchor(&[
+        "--enforcer",
+        "analysis:src/main.rs::lints::dev_lints::string_error",
+        "--why",
+        why,
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.content_diags(), vec![]);
+    assert!(
+        lab.record("src/main.rs::lints::dev_lints::string_error")
+            .is_some()
+    );
+
+    // Lowered to a warning: not an enforcer any more, and the help says how to deny it.
+    lab.write(
+        "src/main.rs",
+        &MAIN.replace("deny(string_error)", "warn(string_error)"),
+    );
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::LintNotDenied), "{d:#?}");
+    let denied = d.iter().find(|x| x.code == Code::LintNotDenied).unwrap();
+    assert!(
+        denied.help.as_deref().is_some_and(
+            |h| h.contains("#![cfg_attr(dylint_lib = \"dev_lints\", deny(string_error))]")
+        ),
+        "{denied:#?}"
+    );
+
+    // Gone from the crate root: no level, so no enforcer.
+    lab.write(
+        "src/main.rs",
+        &MAIN.replace("deny(string_error)", "deny(other)"),
+    );
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::LintNotDenied), "{d:#?}");
+}
+
+#[test]
+fn an_item_at_a_lint_path_is_the_item_not_the_lint() {
+    let lab = lab();
+    let with_mod = |root: &str| {
+        format!(
+            "{root}\nmod lints {{\n    mod dev_lints {{\n        fn string_error() {{}}\n    }}\n}}\n"
+        )
+    };
+    lab.write("src/main.rs", &with_mod(MAIN));
+    lab.commit();
+    let o = lab.anchor(&["--impl", "src/main.rs::lints::dev_lints::string_error"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(
+        lab.record("src/main.rs::lints::dev_lints::string_error")
+            .is_some()
+    );
+    // The function's tokens are hashed, not the lint's level, so lowering the level is no drift.
+    lab.write(
+        "src/main.rs",
+        &with_mod(&MAIN.replace("deny(string_error)", "warn(string_error)")),
+    );
+    assert_eq!(lab.content_diags(), vec![]);
+}

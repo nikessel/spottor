@@ -761,6 +761,24 @@ fn non_goal(p: &mut Page<'_>, id: &ItemId, n: &NonGoal, rev: &Graph) {
     p.item_heading("###", id, &n.core);
     p.quote(&n.statement);
     p.core_facts(&n.core);
+    if !n.guards.is_empty() {
+        p.line("- **Guards:**");
+    }
+    for (i, g) in n.guards.iter().enumerate() {
+        let enforced = if g.enforcer.is_empty() {
+            String::new()
+        } else {
+            format!(
+                " Enforced by: {}.",
+                enforcer_anchors(p.spec, &g.enforcer, true)
+            )
+        };
+        p.line(format!(
+            "  - **{id}/g{}:** {}{enforced}",
+            i + 1,
+            inline(g.text.as_str())
+        ));
+    }
     p.refined(id, rev);
     p.context(&n.core);
     p.reviews(&n.core);

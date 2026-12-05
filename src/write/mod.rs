@@ -277,6 +277,10 @@ impl<'a> Transaction<'a, Opened> {
         let before = &self.base.loaded.spec;
         let mut spec = before.clone();
         let mut touched = change(&mut spec)?;
+        let needed = crate::model::setup::format_needed(&spec);
+        if spec.file.format.version < needed {
+            spec.file.format.version = needed;
+        }
         let loosened = crate::auto::loosen::loosenings(before, &spec);
         if !loosened.is_empty() && !writer.loosen {
             return Err(TxError::Loosens(loosened));

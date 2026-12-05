@@ -1,7 +1,7 @@
 //! `anchor <REQ>`: anchor a requirement to what implements it and what enforces it, remove an
 //! anchor, record the current content of its anchors as reviewed, or say what of it is not built
-//! yet; and the fix `check --fix`
-//! makes for anchors that moved.
+//! yet; `anchor <WONT-nnn/gN>` does the same for what enforces a guard of a non-goal; and the fix
+//! `check --fix` makes for anchors that moved.
 
 use std::path::Path;
 
@@ -15,10 +15,11 @@ use crate::anchor::{AnchorError, resolver};
 use crate::auto::code_mode::{CodeModeArg, Recorded, hold_to_ceilings, record_code};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
-use crate::model::id::{ItemId, RequirementId};
+use crate::model::id::ItemId;
 use crate::model::kinds::{
-    ContentHash, Enforcer, EnforcerAnchor, EnforcerClass, Requirement, Role, Selector,
+    Anchors, ContentHash, Enforcer, EnforcerAnchor, EnforcerClass, Role, Selector,
 };
+use crate::model::spec::Holder;
 use crate::parse::PartKind;
 use crate::store::{Config, Repo};
 use crate::write::{ChangeError, Touch, Transaction};
@@ -26,7 +27,8 @@ use crate::write::{ChangeError, Touch, Transaction};
 /// Arguments of `anchor`.
 #[derive(Debug, clap::Args)]
 pub struct AnchorArgs {
-    /// The requirement.
+    /// The requirement, or a guard of a non-goal as `WONT-nnn/gN` (N its place, from 1), which
+    /// holds enforcer anchors only.
     pub id: String,
     /// Anchor what implements it. A selector, its path read from the current directory: `DIR/`,
     /// `FILE`, `FILE:FIRST-LAST`, `FILE#heading`, `FILE::path::to::part` (a Rust symbol:
@@ -34,7 +36,9 @@ pub struct AnchorArgs {
     #[arg(long = "impl", value_name = "SELECTOR")]
     pub implementation: Vec<String>,
     /// Anchor what enforces it: `CLASS:SELECTOR`, CLASS one of construction, analysis, test,
-    /// inspection. `lint:NAME` selects a lint in the root `Cargo.toml` (`analysis:lint:clippy::unwrap_used`).
+    /// inspection. `lint:NAME` selects a lint in the root `Cargo.toml` (`analysis:lint:clippy::unwrap_used`);
+    /// `FILE::lints::LIB::NAME` a lint of a dylint library, set in the crate root `FILE`
+    /// (`analysis:src/main.rs::lints::dev_lints::string_error`).
     #[arg(long, value_name = "CLASS:SELECTOR")]
     pub enforcer: Vec<String>,
     /// Why no stronger class can enforce it, when an enforcer's class is new to the requirement.
@@ -94,7 +98,8 @@ fn check_enforcer(class: EnforcerClass, t: &Target, now: &Selected) -> Result<()
         }
         EnforcerClass::Analysis => match &now.lint {
             Some((lint, level)) if !level.denies() => Err(refused(format!(
-                "the lint {lint} is set to {level} in the manifest; a lint enforcer must be denied or forbidden"
+                "the lint {lint} is set to {level} in {}; a lint enforcer must be denied or forbidden",
+                t.path()
             ))),
             _ => Ok(()),
         },
@@ -105,11 +110,11 @@ fn check_enforcer(class: EnforcerClass, t: &Target, now: &Selected) -> Result<()
 /// Give the requirement an enforcer of `class` if it has none; a class weaker than construction
 /// needs a reason.
 fn ensure_enforcer(
-    req: &mut Requirement,
+    enforcers: &mut Vec<Enforcer>,
     class: EnforcerClass,
     why: Option<&str>,
 ) -> Result<(), ChangeError> {
-    if req.enforcers.iter().any(|e| e.class() == class) {
+    if enforcers.iter().any(|e| e.class() == class) {
         return Ok(());
     }
     let reason = match (class, why) {
@@ -121,20 +126,92 @@ fn ensure_enforcer(
             )));
         }
     };
-    req.enforcers.push(Enforcer::of(class, reason));
-    req.enforcers.sort_by_key(Enforcer::class);
+    enforcers.push(Enforcer::of(class, reason));
+    enforcers.sort_by_key(Enforcer::class);
     Ok(())
 }
 
-fn requirement_id(s: &str) -> Result<RequirementId, CliError> {
-    match ItemId::parse(s) {
-        Ok(ItemId::Requirement(r)) => Ok(r),
-        Ok(other) => Err(CliError::Usage(format!(
-            "{other} is a {}; only a requirement has anchors",
-            other.kind()
-        ))),
-        Err(e) => Err(CliError::Usage(e.to_string())),
+/// A guard holds enforcer anchors only: what catches the breach it names, with no reason asked.
+fn guard_usage(args: &AnchorArgs) -> Result<(), CliError> {
+    let flag = if !args.implementation.is_empty() {
+        "--impl"
+    } else if args.unbuilt.is_some() {
+        "--unbuilt"
+    } else if args.built {
+        "--built"
+    } else if args.why.is_some() {
+        "--why"
+    } else {
+        return Ok(());
+    };
+    Err(CliError::Usage(format!(
+        "{flag} is for a requirement; a guard holds only what enforces it (--enforcer, --remove, --review, --code-mode)"
+    )))
+}
+
+/// The anchors a holder has in the spec, and its enforcers (a guard has none).
+fn anchors_of(
+    spec: &crate::model::Spec,
+    holder: &Holder,
+) -> Result<(Anchors, Option<Vec<Enforcer>>), ChangeError> {
+    match holder {
+        Holder::Requirement(id) => {
+            let req = spec
+                .requirements
+                .get(id)
+                .ok_or_else(|| ChangeError::NoSuchItem(holder.item()))?;
+            Ok((req.anchors.clone(), Some(req.enforcers.clone())))
+        }
+        Holder::Guard(n, i) => {
+            let ng = spec
+                .non_goals
+                .get(n)
+                .ok_or_else(|| ChangeError::NoSuchItem(holder.item()))?;
+            let g = ng.guards.get(i - 1).ok_or_else(|| {
+                refused(format!(
+                    "{n} has {} guards, so no guard {holder}",
+                    ng.guards.len()
+                ))
+            })?;
+            Ok((
+                Anchors {
+                    enforcer: g.enforcer.clone(),
+                    ..Anchors::default()
+                },
+                None,
+            ))
+        }
     }
+}
+
+/// Write a holder's anchors, and its enforcers, back into the spec.
+fn set_anchors(
+    spec: &mut crate::model::Spec,
+    holder: &Holder,
+    anchors: Anchors,
+    enforcers: Option<Vec<Enforcer>>,
+) -> Result<(), ChangeError> {
+    match holder {
+        Holder::Requirement(id) => {
+            let req = spec
+                .requirements
+                .get_mut(id)
+                .ok_or_else(|| ChangeError::NoSuchItem(holder.item()))?;
+            req.anchors = anchors;
+            if let Some(e) = enforcers {
+                req.enforcers = e;
+            }
+        }
+        Holder::Guard(n, i) => {
+            let g = spec
+                .non_goals
+                .get_mut(n)
+                .and_then(|ng| ng.guards.get_mut(i - 1))
+                .ok_or_else(|| ChangeError::NoSuchItem(holder.item()))?;
+            g.enforcer = anchors.enforcer;
+        }
+    }
+    Ok(())
 }
 
 /// Keep the content of each selection in git, so a later drift can show its diff.
@@ -176,7 +253,10 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         u => u.map(str::to_owned),
     };
-    let id = requirement_id(&args.id)?;
+    let id = Holder::parse(&args.id).map_err(CliError::Usage)?;
+    if matches!(id, Holder::Guard(..)) {
+        guard_usage(&args)?;
+    }
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
     let config = env.config(&repo, &dir)?;
@@ -231,22 +311,22 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     let declared = args.code.code_mode.as_ref();
     let names_new = !new_impl.is_empty() || !new_enf.is_empty();
     let changed = tx.apply(&writer, |spec| {
-        // An old id leads to the requirement that holds it now.
-        let id = current_of(spec, &id)?;
+        // An old id leads to the item that holds it now.
+        let id = match &id {
+            Holder::Requirement(r) => Holder::Requirement(current_of(spec, r)?),
+            Holder::Guard(n, i) => Holder::Guard(current_of(spec, n)?, *i),
+        };
         held = id.clone();
-        let req = spec
-            .requirements
-            .get_mut(&id)
-            .ok_or_else(|| ChangeError::NoSuchItem(ItemId::Requirement(id.clone())))?;
+        let (mut anchors, mut enforcers) = anchors_of(spec, &id)?;
         let mut act = None;
         let mut dropped: Vec<Selector> = Vec::new();
         for (sel, forms) in &removed {
-            let before = req.anchors.implementation.len() + req.anchors.enforcer.len();
+            let before = anchors.implementation.len() + anchors.enforcer.len();
             let gone = |s: &Selector| forms.contains(&s.0);
-            dropped.extend(req.anchors.all().map(|(_, s)| s).filter(|s| gone(s)).cloned());
-            req.anchors.implementation.retain(|s| !gone(s));
-            req.anchors.enforcer.retain(|a| !gone(&a.selector));
-            if before == req.anchors.implementation.len() + req.anchors.enforcer.len() {
+            dropped.extend(anchors.all().map(|(_, s)| s).filter(|s| gone(s)).cloned());
+            anchors.implementation.retain(|s| !gone(s));
+            anchors.enforcer.retain(|a| !gone(&a.selector));
+            if before == anchors.implementation.len() + anchors.enforcer.len() {
                 return Err(refused(format!("{id} has no anchor {sel}")));
             }
             report.push(format!("removed {sel}"));
@@ -254,8 +334,8 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         // A selector may implement and enforce the same requirement (a type that enforces by
         // construction), but holds each role once.
-        let taken = |req: &Requirement, sel: &str, implements: bool| {
-            req.anchors
+        let taken = |anchors: &Anchors, sel: &str, implements: bool| {
+            anchors
                 .all()
                 .any(|(role, s)| s.0 == sel && (role == Role::Implementation) == implements)
         };
@@ -263,12 +343,12 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         let mut named: Vec<(Selector, ContentHash)> = Vec::new();
         for (t, now) in new_impl {
             let sel = t.to_string();
-            if taken(req, &sel, true) {
+            if taken(&anchors, &sel, true) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
             }
-            req.anchors.implementation.push(Selector(sel.clone()));
+            anchors.implementation.push(Selector(sel.clone()));
             report.push(format!("implemented by {sel} ({})", &now.id.hex()[..12]));
             named.push((Selector(sel), now.id.content_hash()));
             kept.push(now);
@@ -276,13 +356,15 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         for (class, t, now) in new_enf {
             let sel = t.to_string();
-            if taken(req, &sel, false) {
+            if taken(&anchors, &sel, false) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
             }
-            ensure_enforcer(req, class, args.why.as_deref())?;
-            req.anchors.enforcer.push(EnforcerAnchor {
+            if let Some(enforcers) = enforcers.as_mut() {
+                ensure_enforcer(enforcers, class, args.why.as_deref())?;
+            }
+            anchors.enforcer.push(EnforcerAnchor {
                 class,
                 selector: Selector(sel.clone()),
             });
@@ -294,16 +376,16 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             kept.push(now);
             act = Some(WriteAct::Linked);
         }
-        match (&unbuilt, args.built, req.anchors.unbuilt.is_some()) {
+        match (&unbuilt, args.built, anchors.unbuilt.is_some()) {
             (Some(text), _, _) => {
-                if req.anchors.unbuilt.as_ref() != Some(text) {
-                    req.anchors.unbuilt = Some(text.clone());
+                if anchors.unbuilt.as_ref() != Some(text) {
+                    anchors.unbuilt = Some(text.clone());
                     report.push(format!("built in part; not built yet: {text}"));
                     act = act.or(Some(WriteAct::Linked));
                 }
             }
             (None, true, true) => {
-                req.anchors.unbuilt = None;
+                anchors.unbuilt = None;
                 report.push("built in full".to_owned());
                 act = act.or(Some(WriteAct::Linked));
             }
@@ -315,12 +397,13 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             (None, false, _) => {}
         }
         // A note of what is not built stands beside code that does the rest.
-        if req.anchors.unbuilt.is_some() && req.anchors.implementation.is_empty() {
+        if anchors.unbuilt.is_some() && anchors.implementation.is_empty() {
             return Err(refused(format!(
                 "{id} has no implementation anchor, so nothing of it is built: anchor what exists with --impl, or clear the note with --built"
             )));
         }
-        let own: Vec<Selector> = req.anchors.all().map(|(_, s)| s.clone()).collect();
+        let own: Vec<Selector> = anchors.all().map(|(_, s)| s.clone()).collect();
+        set_anchors(spec, &id, anchors, enforcers)?;
         if args.review {
             for sel in &own {
                 let t = Target::parse(&sel.0).map_err(|e| refused(format!("{sel}: {e}")))?;
@@ -341,9 +424,9 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             }
             act = act.or(Some(WriteAct::Reviewed));
         }
-        // Code drops out of `code.json` once no requirement names it.
+        // Code drops out of `code.json` once no requirement or guard names it.
         for sel in &dropped {
-            if spec.naming(sel).next().is_none() && spec.code.remove(sel).is_some() {
+            if spec.holders_naming(sel).next().is_none() && spec.code.remove(sel).is_some() {
                 report.push(format!("dropped the record of {sel}"));
             }
         }
@@ -363,7 +446,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             }
         }
         for (sel, hash) in &named {
-            let line = match record_code(spec, &id, sel, hash.clone(), declared, &writer) {
+            let line = match record_code(spec, &id.item(), sel, hash.clone(), declared, &writer) {
                 Recorded::New(m) => format!("code {sel}: mode {m}"),
                 Recorded::Kept(m) => {
                     let drifted = spec.code.get(sel).is_some_and(|r| r.hash != *hash);
@@ -381,7 +464,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         hold_to_ceilings(spec, named.iter().map(|(s, _)| s))?;
         Ok(match act {
-            Some(a) => vec![Touch::Item(ItemId::Requirement(id.clone()), a)],
+            Some(a) => vec![Touch::Item(id.item(), a)],
             None => Vec::new(),
         })
     })?;
@@ -426,7 +509,7 @@ pub fn fix_moved(
     let spec = tx.spec();
     let mut moves: Vec<(Selector, Selector)> = Vec::new();
     for (sel, record) in &spec.code {
-        let live = spec.naming(sel).any(|(_, r)| !r.core.status.is_retired());
+        let live = spec.holders_naming(sel).any(|h| !h.retired);
         let Ok(t) = Target::parse(&sel.0) else {
             continue;
         };
@@ -462,8 +545,28 @@ pub fn fix_moved(
                     touched.push(t);
                 }
             }
-            // A retired requirement keeps the old selector, and so the record under it.
-            let still_named = spec.naming(from).next().is_some();
+            for (id, ng) in spec.non_goals.iter_mut() {
+                if ng.core.status.is_retired() {
+                    continue;
+                }
+                for (i, g) in ng.guards.iter_mut().enumerate() {
+                    let mut moved = false;
+                    for e in g.enforcer.iter_mut().filter(|e| e.selector == *from) {
+                        e.selector = to.clone();
+                        moved = true;
+                    }
+                    if !moved {
+                        continue;
+                    }
+                    lines.push(format!("{id}/g{}: the anchor {from} moved to {to}", i + 1));
+                    let t = Touch::Item(ItemId::NonGoal(*id), WriteAct::Linked);
+                    if !touched.contains(&t) {
+                        touched.push(t);
+                    }
+                }
+            }
+            // A retired item keeps the old selector, and so the record under it.
+            let still_named = spec.holders_naming(from).next().is_some();
             let record = if still_named {
                 spec.code.get(from).cloned()
             } else {

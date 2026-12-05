@@ -120,6 +120,17 @@ pub enum LinkState {
     Missing,
 }
 
+/// A guard of the non-goal shown.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct GuardShown {
+    /// How `anchor` names it: `WONT-NNN/gN`.
+    pub id: String,
+    /// The sentence.
+    pub text: String,
+    /// What enforces it: `CLASS: SELECTOR` each.
+    pub enforcers: Vec<String>,
+}
+
 /// A link from the item shown.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct LinkOut {
@@ -308,6 +319,9 @@ pub struct Shown {
     /// How far a requirement is built.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub build: Option<BuildState>,
+    /// The guards of a non-goal, with what enforces each.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub guards: Vec<GuardShown>,
     /// The lock-in of a decision or a requirement, whether it is locked, and what a change costs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lock: Option<LockShown>,
@@ -596,6 +610,23 @@ pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown
             ItemRef::Requirement(r) => Some(build_of(r).into()),
             _ => None,
         },
+        guards: match item {
+            ItemRef::NonGoal(n) => n
+                .guards
+                .iter()
+                .enumerate()
+                .map(|(i, g)| GuardShown {
+                    id: format!("{id}/g{}", i + 1),
+                    text: g.text.as_str().to_owned(),
+                    enforcers: g
+                        .enforcer
+                        .iter()
+                        .map(|e| format!("{}: {}", e.class, e.selector))
+                        .collect(),
+                })
+                .collect(),
+            _ => Vec::new(),
+        },
         lock: lock_shown(spec, &id, &item.revision()),
         watches: watches(spec, item, today),
         writes: core.writes.clone(),
@@ -742,6 +773,18 @@ impl Shown {
             }
             Some(BuildState::Built) => line("Built: yes".into()),
             None => {}
+        }
+        if !self.guards.is_empty() {
+            line("Guards:".into());
+        }
+        for g in &self.guards {
+            line(format!("  {} {}", g.id, g.text));
+            if g.enforcers.is_empty() {
+                line("    enforced by nothing anchored".into());
+            }
+            for e in &g.enforcers {
+                line(format!("    enforced by {e}"));
+            }
         }
         line("Links:".into());
         if self.links.is_empty() {

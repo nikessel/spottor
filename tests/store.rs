@@ -148,12 +148,12 @@ fn a_spec_in_a_newer_format_is_refused_with_a_clear_message() {
 }
 
 #[test]
-fn a_spec_in_format_0_2_is_refused_by_a_build_of_format_0_1() {
-    for v in ["0.2.0", "0.2.0-rc.1", "1.0.0"] {
+fn a_spec_in_format_0_3_is_refused_by_a_build_of_format_0_2() {
+    for v in ["0.3.0", "0.3.0-rc.1", "1.0.0"] {
         match populated_in(v).outcome() {
             Outcome::Unreadable(d) => {
                 assert_eq!(codes(&d), vec![Code::NewerFormat], "{v}");
-                assert!(d[0].message.contains("0.1.x"), "{}", d[0].message);
+                assert!(d[0].message.contains("0.2.x"), "{}", d[0].message);
             }
             Outcome::Loaded(_) => panic!("format version {v} loaded"),
         }
@@ -178,7 +178,7 @@ fn a_stray_file_is_a_warning() {
 
 #[test]
 fn a_spec_in_a_newer_compatible_format_is_read_skipping_unknown_fields() {
-    let f = populated_in("0.1.9");
+    let f = populated_in("0.2.9");
     let group = f
         .read("groups/901.json")
         .replace("\"description\"", "\"colour\": \"red\",\n  \"description\"");
@@ -188,7 +188,7 @@ fn a_spec_in_a_newer_compatible_format_is_read_skipping_unknown_fields() {
     assert_eq!(loaded.spec.groups.len(), 1);
     assert_eq!(
         loaded.newer_in_range.map(|v| v.to_string()),
-        Some("0.1.9".into())
+        Some("0.2.9".into())
     );
 }
 

@@ -23,8 +23,8 @@ use crate::model::id::{
 };
 use crate::model::kinds::{
     Assumption, CheckIn, CheckInOf, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer,
-    Group, LockIn, Need, NonGoal, OnBehalf, OptionKey, Question, Report, Requirement, Risk, Spike,
-    Understanding, Verdict,
+    Group, Guard, LockIn, Need, NonGoal, OnBehalf, OptionKey, Question, Report, Requirement, Risk,
+    Spike, Understanding, Verdict,
 };
 use crate::model::lifecycle::Lifecycle;
 use crate::model::link::{Citations, FirstParent, GroupLink, LaterParent, ParentId, Parents, Pin};
@@ -845,7 +845,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 NonGoal {
                     core: Core::proposed(a.title.clone(), today),
                     statement: a.statement.clone(),
-                    guards: a.guard.clone(),
+                    guards: a.guard.iter().cloned().map(Guard::new).collect(),
                     terms: BTreeMap::new(),
                 },
             );

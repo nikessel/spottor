@@ -1,6 +1,6 @@
-//! The check of each requirement's anchors: drift, moves, lost content, unreadable files, test and
-//! lint enforcers, reasons of weaker enforcers, active requirements neither built nor deferred or
-//! built only in part, and code records missing or named by no requirement.
+//! The check of each requirement's anchors, and each guard's: drift, moves, lost content,
+//! unreadable files, test and lint enforcers, reasons of weaker enforcers, active requirements
+//! neither built nor deferred or built only in part, and code records missing or named by nothing.
 
 use std::collections::BTreeMap;
 
@@ -10,11 +10,12 @@ use super::selector::Target;
 use super::{Build, build_deferred, build_of, resolver};
 use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::Spec;
-use crate::model::id::{ItemId, RequirementId};
+use crate::model::id::ItemId;
 use crate::model::kinds::{ContentHash, EnforcerClass, Requirement, Role, Selector};
 use crate::model::lifecycle::Lifecycle;
 use crate::model::point::Act;
 use crate::model::setup::Reason;
+use crate::model::spec::Holder;
 use crate::parse::{ParseFailure, PartKind};
 use crate::store::layout::CODE_JSON;
 
@@ -61,7 +62,7 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         }
     }
     records(spec, ctx, &mut out);
-    if spec.requirements.values().all(|r| r.anchors.is_empty()) {
+    if spec.anchored().all(|a| a.anchors.is_empty()) {
         return out;
     }
     let res = match resolver(ctx.repo, ctx.config) {
@@ -75,13 +76,14 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
             return out;
         }
     };
-    // Each piece of code is resolved once, however many requirements name it.
+    // Each piece of code is resolved once, however many requirements and guards name it.
     let mut seen: BTreeMap<&Selector, Result<Found, String>> = BTreeMap::new();
-    for (id, req) in &spec.requirements {
-        if req.core.status.is_retired() {
+    for a in spec.anchored() {
+        if a.retired {
             continue;
         }
-        for (role, sel) in req.anchors.all() {
+        let id = &a.holder;
+        for (role, sel) in a.anchors {
             let Some(record) = spec.code.get(sel) else {
                 continue;
             };
@@ -92,7 +94,7 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                 Ok(found) => check_anchor(&res, id, role, sel, &record.hash, found, &mut out),
                 Err(e) => out.push(Diagnostic::new(
                     Code::BadSelector,
-                    Subject::Item(ItemId::Requirement(id.clone())),
+                    Subject::Item(id.item()),
                     format!("{id}: {e}"),
                 )),
             }
@@ -107,16 +109,17 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
     out
 }
 
-/// Every selector a requirement names has a record, and every record is named by a requirement
-/// (live or retired: a retired requirement keeps its anchors).
+/// Every selector a requirement or guard names has a record, and every record is named by one
+/// (live or retired: a retired item keeps its anchors).
 fn records(spec: &Spec, ctx: &Ctx<'_>, out: &mut Vec<Diagnostic>) {
-    for (id, req) in &spec.requirements {
-        for (_, sel) in req.anchors.all() {
+    for a in spec.anchored() {
+        let id = &a.holder;
+        for (_, sel) in a.anchors {
             if !spec.code.contains_key(sel) {
                 out.push(
                     Diagnostic::new(
                         Code::CodeRecordMissing,
-                        Subject::Item(ItemId::Requirement(id.clone())),
+                        Subject::Item(id.item()),
                         format!("{id} names the code {sel}, which has no record in {CODE_JSON}"),
                     )
                     .help(format!(
@@ -128,17 +131,17 @@ fn records(spec: &Spec, ctx: &Ctx<'_>, out: &mut Vec<Diagnostic>) {
     }
     let file = ctx.spec_dir.join(CODE_JSON);
     for sel in spec.code.keys() {
-        if spec.naming(sel).next().is_none() {
+        if spec.holders_naming(sel).next().is_none() {
             out.push(
                 Diagnostic::new(
                     Code::CodeRecordOrphan,
                     Subject::File(file.clone()),
                     format!(
-                        "no requirement names the code {sel}, which has a record in {CODE_JSON}"
+                        "no requirement or guard names the code {sel}, which has a record in {CODE_JSON}"
                     ),
                 )
                 .at(file.clone())
-                .help("anchor a requirement to it, or remove the record"),
+                .help("anchor a requirement or guard to it, or remove the record"),
             );
         }
     }
@@ -220,14 +223,14 @@ fn reasons(spec: &Spec, req: &Requirement, subject: &Subject, out: &mut Vec<Diag
 
 fn check_anchor(
     res: &Resolver<'_>,
-    id: &RequirementId,
+    id: &Holder,
     role: Role,
     sel: &Selector,
     hash: &ContentHash,
     found: &Found,
     out: &mut Vec<Diagnostic>,
 ) {
-    let subject = Subject::Item(ItemId::Requirement(id.clone()));
+    let subject = Subject::Item(id.item());
     let t = &found.t;
     let at = t.path().as_str().to_owned();
     let d = |code, msg: String| Diagnostic::new(code, subject.clone(), msg).at(at.clone());
@@ -278,7 +281,7 @@ fn check_anchor(
             if lint_missing && role == Role::Enforcer(EnforcerClass::Analysis) {
                 out.push(d(
                     Code::LintNotDenied,
-                    format!("{id}: the lint enforcer {sel} is not set in the manifest; {e}"),
+                    format!("{id}: the lint enforcer {sel} has no level; {e}"),
                 ));
             } else {
                 out.push(
@@ -308,7 +311,7 @@ fn check_anchor(
 
 /// A test enforcer is a test function; a lint enforcer is a lint the manifest denies.
 fn enforcer_kind(
-    id: &RequirementId,
+    id: &Holder,
     role: Role,
     t: &Target,
     now: &Selected,
@@ -341,7 +344,7 @@ fn enforcer_kind(
                             "{id}: the lint enforcer {lint} is set to {level}, so it does not fail the build"
                         ),
                     )
-                    .help("set it to \"deny\" or \"forbid\" in the manifest's [lints]"),
+                    .help(lint.how_to_deny(t.path().as_str())),
                 );
             }
         }

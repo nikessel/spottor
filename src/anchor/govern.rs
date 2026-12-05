@@ -146,15 +146,15 @@ pub fn ids_in(bytes: &[u8], given: &BTreeSet<String>) -> Vec<(String, usize)> {
     v
 }
 
-/// The paths every live requirement's anchors name, and the directories they name.
+/// The paths every live requirement's and guard's anchors name, and the directories they name.
 fn anchored(spec: &Spec) -> (BTreeSet<String>, Vec<String>) {
     let mut files = BTreeSet::new();
     let mut dirs = Vec::new();
-    for r in spec.requirements.values() {
-        if r.core.status.is_retired() {
+    for h in spec.anchored() {
+        if h.retired {
             continue;
         }
-        for (_, a) in r.anchors.all() {
+        for (_, a) in h.anchors {
             match Target::parse(&a.0) {
                 Ok(Target::Dir(d)) => dirs.push(d.as_str().to_owned()),
                 Ok(t) => {

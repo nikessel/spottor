@@ -15,7 +15,7 @@ use super::id::{
 };
 use super::kinds::{
     Assumption, CheckIn, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal,
-    Question, Report, Requirement, Selector, Spike,
+    Question, Report, Requirement, Role, Selector, Spike,
 };
 use super::lifecycle::{Lifecycle, RetireCause};
 use super::revision::Revision;
@@ -250,6 +250,35 @@ impl Spec {
             .filter(move |(_, r)| r.anchors.names(sel))
     }
 
+    /// Every holder of anchors, live or retired: each requirement, then each guard of each
+    /// non-goal, with its anchors.
+    pub fn anchored(&self) -> impl Iterator<Item = Anchored<'_>> {
+        let reqs = self.requirements.iter().map(|(id, r)| Anchored {
+            holder: Holder::Requirement(id.clone()),
+            retired: r.core.status.is_retired(),
+            title: &r.core.title,
+            anchors: r.anchors.all().collect(),
+        });
+        let guards = self.non_goals.iter().flat_map(|(id, n)| {
+            n.guards.iter().enumerate().map(move |(i, g)| Anchored {
+                holder: Holder::Guard(*id, i + 1),
+                retired: n.core.status.is_retired(),
+                title: g.text.as_str(),
+                anchors: g.all().collect(),
+            })
+        });
+        reqs.chain(guards)
+    }
+
+    /// The holders, live or retired, whose anchors name a selector.
+    pub fn holders_naming<'a>(
+        &'a self,
+        sel: &'a Selector,
+    ) -> impl Iterator<Item = Anchored<'a>> + 'a {
+        self.anchored()
+            .filter(move |a| a.anchors.iter().any(|(_, s)| *s == sel))
+    }
+
     /// The item with this id, live or retired.
     pub fn item(&self, id: &ItemId) -> Option<ItemRef<'_>> {
         match id {
@@ -378,4 +407,74 @@ impl Spec {
             .max();
         Ok(given.map_or(Number::FIRST, Number::next))
     }
+}
+
+/// What holds anchors: a requirement, or a guard of a non-goal, written `WONT-NNN/gN` (the
+/// guard's place among the non-goal's guards, from 1).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Holder {
+    /// A requirement.
+    Requirement(RequirementId),
+    /// A guard of a non-goal.
+    Guard(NonGoalId, usize),
+}
+
+impl Holder {
+    /// The item: the requirement, or the non-goal of the guard.
+    pub fn item(&self) -> ItemId {
+        match self {
+            Holder::Requirement(r) => ItemId::Requirement(r.clone()),
+            Holder::Guard(n, _) => ItemId::NonGoal(*n),
+        }
+    }
+
+    /// Parse a holder: a requirement id, or a non-goal id with `/gN`.
+    pub fn parse(s: &str) -> Result<Holder, String> {
+        if let Some((ng, n)) = s.split_once("/g") {
+            let id = match ItemId::parse(ng).map_err(|e| e.to_string())? {
+                ItemId::NonGoal(id) => id,
+                other => {
+                    return Err(format!(
+                        "{other} is a {}; only a non-goal has guards",
+                        other.kind()
+                    ));
+                }
+            };
+            return match n.parse::<usize>() {
+                Ok(n) if n >= 1 => Ok(Holder::Guard(id, n)),
+                _ => Err(format!(
+                    "`{s}` names no guard: write the non-goal and the guard's place from 1, as `{id}/g1`"
+                )),
+            };
+        }
+        match ItemId::parse(s).map_err(|e| e.to_string())? {
+            ItemId::Requirement(r) => Ok(Holder::Requirement(r)),
+            other => Err(format!(
+                "{other} is a {}; only a requirement, or a guard of a non-goal (`WONT-nnn/gN`), has anchors",
+                other.kind()
+            )),
+        }
+    }
+}
+
+impl std::fmt::Display for Holder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Holder::Requirement(r) => write!(f, "{r}"),
+            Holder::Guard(n, i) => write!(f, "{n}/g{i}"),
+        }
+    }
+}
+
+/// A holder of anchors in a spec, with its anchors.
+#[derive(Debug, Clone)]
+pub struct Anchored<'a> {
+    /// The holder.
+    pub holder: Holder,
+    /// Whether its item is retired.
+    pub retired: bool,
+    /// The requirement's title, or the guard's sentence.
+    pub title: &'a str,
+    /// Its anchors, with their roles.
+    pub anchors: Vec<(Role, &'a Selector)>,
 }

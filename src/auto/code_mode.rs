@@ -3,7 +3,7 @@
 
 use crate::model::Spec;
 use crate::model::history::{Mode, WriteAct};
-use crate::model::id::{ItemId, RequirementId};
+use crate::model::id::ItemId;
 use crate::model::kinds::{CodeRecord, ContentHash, Selector};
 use crate::write::{ChangeError, Touch, Writer};
 
@@ -43,15 +43,16 @@ impl Recorded {
     }
 }
 
-/// Record the code a requirement names, inside a write's change.
+/// Record the code a requirement or guard names, inside a write's change; `item` is the
+/// requirement, or the guard's non-goal.
 ///
 /// New code gets the mode declared, else the mode the write names, else the default of the setup
-/// for the requirement, with the hash given. Code that already has a record keeps its hash, and
+/// for the item, with the hash given. Code that already has a record keeps its hash, and
 /// keeps its mode unless one is declared. The ceilings are held by [`hold_to_ceilings`] once the
 /// change is made.
 pub fn record_code(
     spec: &mut Spec,
-    id: &RequirementId,
+    item: &ItemId,
     sel: &Selector,
     hash: ContentHash,
     declared: Option<&Mode>,
@@ -72,7 +73,7 @@ pub fn record_code(
     let mode = match declared {
         Some(m) => m.clone(),
         None => {
-            let touch = Touch::Item(ItemId::Requirement(id.clone()), WriteAct::Linked);
+            let touch = Touch::Item(item.clone(), WriteAct::Linked);
             limits(spec, &touch).mode_of(writer.mode.as_ref())
         }
     };
@@ -87,7 +88,7 @@ pub fn record_code(
 }
 
 /// Refuse a change that leaves the mode of any of this code above the ceiling of a live
-/// requirement that names it.
+/// requirement or guard that names it.
 pub fn hold_to_ceilings<'a>(
     spec: &Spec,
     code: impl IntoIterator<Item = &'a Selector>,
@@ -96,11 +97,12 @@ pub fn hold_to_ceilings<'a>(
         let Some(record) = spec.code.get(sel) else {
             continue;
         };
-        for (id, req) in spec.naming(sel) {
-            if req.core.status.is_retired() {
+        for h in spec.holders_naming(sel) {
+            if h.retired {
                 continue;
             }
-            let touch = Touch::Item(ItemId::Requirement(id.clone()), WriteAct::Linked);
+            let id = &h.holder;
+            let touch = Touch::Item(id.item(), WriteAct::Linked);
             let l = limits(spec, &touch);
             if l.is_above(&record.mode) {
                 return Err(ChangeError::Refused(format!(

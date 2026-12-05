@@ -6,7 +6,7 @@ use super::content::{ContentError, Worktree};
 use super::hash::ObjectId;
 use super::selector::{RelPath, Target, slugify};
 use crate::model::kinds::ContentHash;
-use crate::parse::cargo::{CargoError, Lint, LintLevel, lint_level};
+use crate::parse::cargo::{CargoError, Lint, LintLevel, dylint_level, lint_level};
 use crate::parse::{ParseFailure, Part, PartKind, Session};
 
 /// What a selector selects now.
@@ -86,10 +86,10 @@ pub enum ResolveError {
         /// Why.
         failure: ParseFailure,
     },
-    /// The lint is not in the manifest.
+    /// The manifest, or the crate root for a dylint lint, sets no level for the lint.
     #[error("{file} sets no level for the lint {lint}")]
     NoLint {
-        /// The manifest.
+        /// The manifest or crate root.
         file: String,
         /// The lint.
         lint: String,
@@ -484,6 +484,25 @@ impl<'a> Resolver<'a> {
                     return Ok(s);
                 }
                 let parts = self.parts(file)?;
+                // `lints::LIB::NAME` in a Rust file is a lint of a dylint library, set in the
+                // crate root, unless an item has that very path.
+                if let Some(lint) = (file.as_str().ends_with(".rs"))
+                    .then(|| Lint::dylint_from_path(path))
+                    .flatten()
+                    .filter(|_| !parts.iter().any(|p| p.path == *path))
+                {
+                    let bytes = self.read_file(file)?;
+                    let level =
+                        dylint_level(&String::from_utf8_lossy(&bytes), &lint).ok_or_else(|| {
+                            ResolveError::NoLint {
+                                file: file.to_string(),
+                                lint: lint.to_string(),
+                            }
+                        })?;
+                    let mut s = blob(lint.text(level).into_bytes(), None);
+                    s.lint = Some((lint, level));
+                    return Ok(s);
+                }
                 let p = find_part(&parts, path, file.as_str())?;
                 let mut s = blob(
                     p.text.clone().into_bytes(),
@@ -495,14 +514,23 @@ impl<'a> Resolver<'a> {
         }
     }
 
+    /// Whether a part selector names a lint rather than a part: a lint of the manifest's
+    /// `[lints]`, or `lints::LIB::NAME` in a Rust file where no item has that path.
+    fn names_lint(&self, file: &RelPath, path: &[String]) -> Result<bool, ResolveError> {
+        if file.file_name() == "Cargo.toml" {
+            return Ok(path.first().is_some_and(|p| p == "lints"));
+        }
+        if !file.as_str().ends_with(".rs") || Lint::dylint_from_path(path).is_none() {
+            return Ok(false);
+        }
+        Ok(!self.parts(file)?.iter().any(|p| p.path == path))
+    }
+
     /// The canonical selector of what a selector selects now (a part's full path, a heading's
     /// slug), so the spec holds one spelling.
     pub fn canonical(&self, t: &Target) -> Result<Target, ResolveError> {
         match t {
-            Target::Part { file, path }
-                if !(file.file_name() == "Cargo.toml"
-                    && path.first().is_some_and(|p| p == "lints")) =>
-            {
+            Target::Part { file, path } if !self.names_lint(file, path)? => {
                 let parts = self.parts(file)?;
                 let p = find_part(&parts, path, file.as_str())?;
                 Ok(Target::Part {

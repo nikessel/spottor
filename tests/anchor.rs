@@ -1060,3 +1060,181 @@ fn show_and_the_views_say_what_is_not_built() {
     let out = lab.ok(&["show", &id]);
     assert!(out.contains("Built: yes"), "{out}");
 }
+
+#[test]
+fn a_guard_holds_enforcer_anchors_that_check_reads_as_a_requirements() {
+    let mut lab = lab_with_content();
+    // A spec written before guards held anchors.
+    lab.fx.spec.file.format.version = "0.1.0".parse().unwrap();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    // A write that 0.1.0 can hold keeps the version.
+    assert!(lab.fx.read("spec.json").contains("\"version\": \"0.1.0\""));
+    let out = lab.ok(&[
+        "anchor",
+        &guard,
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(
+        out.contains(&format!(
+            "{guard}: enforced (test) by src/lib.rs::tests::grows"
+        )),
+        "{out}"
+    );
+    let g = &lab.non_goal_of(&ng).guards[0];
+    assert_eq!(g.enforcer.len(), 1);
+    assert_eq!(g.enforcer[0].class, EnforcerClass::Test);
+    assert!(lab.record("src/lib.rs::tests::grows").is_some());
+    // The record is named, by the guard; nothing else is wrong.
+    assert_eq!(lab.content_diags(), vec![]);
+    // A guard with an anchor needs format 0.2.0, which the write recorded.
+    let spec_json = lab.fx.read("spec.json");
+    assert!(spec_json.contains("\"version\": \"0.2.0\""), "{spec_json}");
+
+    // Its anchor drifts, and is reported against the guard.
+    lab.write(
+        "src/lib.rs",
+        &LIB.replace(
+            "assert_eq!(f.size, 1);",
+            "assert_eq!(f.size, 1);\n        f.grow();",
+        ),
+    );
+    let d = lab.with(&[Code::AnchorDrift]);
+    assert_eq!(d.len(), 1, "{d:#?}");
+    assert!(
+        d[0].message.starts_with(&format!("{guard}: ")),
+        "{}",
+        d[0].message
+    );
+    lab.ok(&["anchor", &guard, "--review"]);
+    assert_eq!(lab.with(&[Code::AnchorDrift]), vec![]);
+
+    // `which` names the guard among what governs the file.
+    let out = lab.ok(&["which", "src/lib.rs"]);
+    assert!(out.contains(&guard), "{out}");
+
+    // Removing its last anchor drops the record and writes the guard as a sentence again.
+    let out = lab.ok(&["anchor", &guard, "--remove", "src/lib.rs::tests::grows"]);
+    assert!(
+        out.contains("dropped the record of src/lib.rs::tests::grows"),
+        "{out}"
+    );
+    let file = lab.fx.read(&format!("non-goals/{:03}.json", 1));
+    assert!(
+        file.contains("\"guards\": [\n    \"A builder adds a server.\"\n  ]"),
+        "{file}"
+    );
+}
+
+#[test]
+fn a_guard_takes_only_what_enforces_it() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    for args in [
+        vec!["--impl", "src/lib.rs::pick"],
+        vec!["--enforcer", "test:src/lib.rs::tests::grows", "--why", "w"],
+        vec!["--unbuilt", "all of it"],
+    ] {
+        let mut all = vec!["anchor", guard.as_str()];
+        all.extend(args);
+        let o = lab.run(&all);
+        assert_eq!(o.status.code(), Some(2), "{all:?}: {}", text(&o));
+        assert!(text(&o).contains("for a requirement"), "{}", text(&o));
+    }
+    let o = lab.run(&[
+        "anchor",
+        &format!("{ng}/g2"),
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(!o.status.success());
+    assert!(text(&o).contains("has 1 guards"), "{}", text(&o));
+    let o = lab.run(&[
+        "anchor",
+        &ng.to_string(),
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(!o.status.success());
+    assert!(
+        text(&o).contains("only a requirement, or a guard"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn check_fix_moves_a_guards_anchor() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    lab.ok(&["anchor", &guard, "--enforcer", "analysis:src/util/more.rs"]);
+    lab.commit();
+    git(
+        &lab.root(),
+        &["mv", "src/util/more.rs", "src/util/moved.rs"],
+    );
+    lab.commit();
+    let out = lab.ok(&["check", "--fix"]);
+    assert!(
+        out.contains(&format!(
+            "{guard}: the anchor src/util/more.rs moved to src/util/moved.rs"
+        )),
+        "{out}"
+    );
+    let g = &lab.non_goal_of(&ng).guards[0];
+    assert_eq!(g.enforcer[0].selector.0, "src/util/moved.rs");
+}
+
+#[test]
+fn show_and_the_views_list_each_guard_with_its_enforcers() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    let out = lab.ok(&["show", &ng.to_string()]);
+    assert!(
+        out.contains(&format!(
+            "Guards:\n  {guard} A builder adds a server.\n    enforced by nothing anchored"
+        )),
+        "{out}"
+    );
+    lab.ok(&["render"]);
+    let views = lab.fx.spec_dir().join("views");
+    let needs = fs::read_to_string(views.join("needs.md")).unwrap();
+    assert!(
+        needs.contains(&format!("- **{guard}:** A builder adds a server.\n")),
+        "{needs}"
+    );
+    lab.ok(&[
+        "anchor",
+        &guard,
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    let out = lab.ok(&["show", &ng.to_string()]);
+    assert!(
+        out.contains(&format!(
+            "  {guard} A builder adds a server.\n    enforced by test: src/lib.rs::tests::grows"
+        )),
+        "{out}"
+    );
+    let json: serde_json::Value =
+        serde_json::from_str(&lab.ok(&["--format", "json", "show", &ng.to_string()])).unwrap();
+    assert_eq!(json["guards"][0]["id"], guard.as_str(), "{json}");
+    assert_eq!(
+        json["guards"][0]["enforcers"][0], "test: src/lib.rs::tests::grows",
+        "{json}"
+    );
+    lab.ok(&["render"]);
+    let needs = fs::read_to_string(views.join("needs.md")).unwrap();
+    assert!(
+        needs.contains(&format!(
+            "- **{guard}:** A builder adds a server. Enforced by: test: "
+        )),
+        "{needs}"
+    );
+}

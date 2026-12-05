@@ -14,7 +14,26 @@ use super::point::{Deferral, NamedEvents};
 use super::policy::Policies;
 
 /// The format version this build writes and reads.
-pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 1, 0));
+pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 2, 0));
+
+/// The first format version with a guard that holds anchors (a guard written as an object).
+pub const GUARD_ANCHORS: FormatVersion = FormatVersion(semver::Version::new(0, 2, 0));
+
+/// The oldest format version that holds everything in a spec: a write raises the spec's
+/// recorded version to it, and never lowers it, so a build too old for what was written refuses
+/// the spec instead of misreading it.
+pub fn format_needed(spec: &crate::model::Spec) -> FormatVersion {
+    let anchored_guard = spec
+        .non_goals
+        .values()
+        .flat_map(|n| &n.guards)
+        .any(|g| !g.enforcer.is_empty());
+    if anchored_guard {
+        GUARD_ANCHORS
+    } else {
+        FormatVersion(semver::Version::new(0, 1, 0))
+    }
+}
 
 /// A format version: a semantic version of any form, pre-release and build parts included.
 ///
@@ -523,7 +542,7 @@ mod tests {
 
     #[test]
     fn a_format_version_is_any_semantic_version() {
-        assert_eq!("0.1.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
+        assert_eq!("0.2.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
         for good in ["0.1.3", "0.1.0-rc.1", "1.0.0+build.5", "2.3.4-alpha.1+b"] {
             assert_eq!(good.parse::<FormatVersion>().unwrap().to_string(), good);
         }
@@ -557,7 +576,12 @@ mod tests {
                 "{build} reads {file}"
             );
         }
-        assert_eq!(FORMAT_VERSION.caret_range(), "0.1.x");
+        assert_eq!(FORMAT_VERSION.caret_range(), "0.2.x");
+        // A 0.1.x build refuses a spec this build writes, rather than misread a guard.
+        assert_eq!(
+            FORMAT_VERSION.compatibility_with(&v("0.1.0")),
+            NewerOutOfRange
+        );
         assert_eq!(v("1.2.0").caret_range(), "1.x.x");
         assert_eq!(v("0.0.3").caret_range(), "0.0.3");
     }
@@ -569,7 +593,7 @@ mod tests {
         };
         assert_eq!(
             serde_json::to_string(&record).unwrap(),
-            r#"{"version":"0.1.0"}"#
+            r#"{"version":"0.2.0"}"#
         );
     }
 

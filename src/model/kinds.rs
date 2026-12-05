@@ -205,9 +205,9 @@ pub struct NonGoal {
     /// The statement.
     pub statement: String,
     /// Guards: each a sentence naming what a builder would likely add unasked, which this
-    /// non-goal blocks (not part of the revision).
+    /// non-goal blocks, with what catches it (not part of the revision).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub guards: Vec<crate::model::text::NonEmptyText>,
+    pub guards: Vec<Guard>,
     /// The dictionary terms the statement uses, with their revisions.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub terms: TermPins,
@@ -223,6 +223,76 @@ impl Item for NonGoal {
     }
     fn terms_mut(&mut self) -> Option<&mut TermPins> {
         Some(&mut self.terms)
+    }
+}
+
+/// A guard of a non-goal: a sentence naming what a builder would likely add unasked, and the
+/// anchors of what catches it, such as a lint. Written as its sentence alone when nothing is
+/// anchored, as before format 0.2.0.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Guard {
+    /// The sentence.
+    pub text: crate::model::text::NonEmptyText,
+    /// The anchors of what catches the breach, each with its class.
+    pub enforcer: Vec<EnforcerAnchor>,
+}
+
+impl Guard {
+    /// A guard with nothing anchored.
+    pub fn new(text: crate::model::text::NonEmptyText) -> Guard {
+        Guard {
+            text,
+            enforcer: Vec::new(),
+        }
+    }
+
+    /// Every anchor, with its role.
+    pub fn all(&self) -> impl Iterator<Item = (Role, &Selector)> {
+        self.enforcer
+            .iter()
+            .map(|e| (Role::Enforcer(e.class), &e.selector))
+    }
+}
+
+/// The two forms a guard is written in.
+#[derive(Serialize, Deserialize)]
+#[serde(untagged)]
+enum GuardForm {
+    Text(crate::model::text::NonEmptyText),
+    Anchored(AnchoredGuard),
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AnchoredGuard {
+    text: crate::model::text::NonEmptyText,
+    #[serde(default)]
+    enforcer: Vec<EnforcerAnchor>,
+}
+
+impl Serialize for Guard {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        if self.enforcer.is_empty() {
+            self.text.serialize(s)
+        } else {
+            AnchoredGuard {
+                text: self.text.clone(),
+                enforcer: self.enforcer.clone(),
+            }
+            .serialize(s)
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for Guard {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        Ok(match GuardForm::deserialize(d)? {
+            GuardForm::Text(text) => Guard::new(text),
+            GuardForm::Anchored(g) => Guard {
+                text: g.text,
+                enforcer: g.enforcer,
+            },
+        })
     }
 }
 
@@ -918,6 +988,32 @@ mod tests {
         assert!(ratings.windows(2).all(|w| w[0] < w[1]), "{ratings:?}");
         for old in ["cheap", "costly", "one_way"] {
             assert!(read(old).is_err(), "{old}");
+        }
+    }
+
+    #[test]
+    fn a_guard_is_written_as_its_sentence_until_it_holds_an_anchor() {
+        let plain: Guard = serde_json::from_str(r#""A builder adds a server.""#).unwrap();
+        assert!(plain.enforcer.is_empty());
+        assert_eq!(
+            serde_json::to_string(&plain).unwrap(),
+            r#""A builder adds a server.""#
+        );
+        let object = r#"{"text":"A builder adds a server.","enforcer":[{"class":"analysis","selector":"src/main.rs::lints::dev_lints::no_server"}]}"#;
+        let anchored: Guard = serde_json::from_str(object).unwrap();
+        assert_eq!(anchored.text, plain.text);
+        assert_eq!(anchored.enforcer.len(), 1);
+        assert_eq!(serde_json::to_string(&anchored).unwrap(), object);
+        // An object with no anchor reads, and is written as the sentence.
+        let bare: Guard = serde_json::from_str(r#"{"text":"A builder adds a server."}"#).unwrap();
+        assert_eq!(bare, plain);
+        for bad in [
+            r#""""#,
+            r#"{"text":"x","why":"y"}"#,
+            r#"{"enforcer":[]}"#,
+            "3",
+        ] {
+            assert!(serde_json::from_str::<Guard>(bad).is_err(), "{bad}");
         }
     }
 }

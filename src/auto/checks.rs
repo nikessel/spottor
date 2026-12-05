@@ -111,11 +111,11 @@ pub fn unknown_under_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         if !matches!(record.mode, Mode::Unknown(_)) {
             continue;
         }
-        for (rid, req) in spec.naming(sel) {
-            if req.core.status.is_retired() {
+        for h in spec.holders_naming(sel) {
+            if h.retired {
                 continue;
             }
-            let id = ItemId::Requirement(rid.clone());
+            let id = h.holder.item();
             if let Some(ceiling) = below(Touch::Item(id.clone(), WriteAct::Linked)) {
                 out.push(unknown(
                     ctx,

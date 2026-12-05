@@ -378,7 +378,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     let declared = mode("recommend:agent_first:took");
     let r = record_code(
         &mut f.spec,
-        &req(),
+        &ItemId::Requirement(req()),
         &sel("src/a.rs"),
         hash.clone(),
         Some(&declared),
@@ -394,11 +394,18 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     );
     let mut spec = f.loaded().spec;
     // Linking again without a mode keeps the record's; declaring one changes it.
-    let r = record_code(&mut spec, &req(), &sel("src/a.rs"), hash.clone(), None, &w);
+    let r = record_code(
+        &mut spec,
+        &ItemId::Requirement(req()),
+        &sel("src/a.rs"),
+        hash.clone(),
+        None,
+        &w,
+    );
     assert_eq!(r, Recorded::Kept(mode("recommend:agent_first:took")));
     let r = record_code(
         &mut spec,
-        &req(),
+        &ItemId::Requirement(req()),
         &sel("src/a.rs"),
         hash.clone(),
         Some(&Mode::Autonomous),
@@ -409,7 +416,14 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     assert!(err.to_string().contains("above the ceiling"), "{err}");
     // New code with no mode declared: the setup's default.
     name(&mut spec, "src/b.rs");
-    let r = record_code(&mut spec, &req(), &sel("src/b.rs"), hash, None, &w);
+    let r = record_code(
+        &mut spec,
+        &ItemId::Requirement(req()),
+        &sel("src/b.rs"),
+        hash,
+        None,
+        &w,
+    );
     assert_eq!(r, Recorded::New(Mode::Autonomous));
 }
 
