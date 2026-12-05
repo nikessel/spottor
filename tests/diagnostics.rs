@@ -54,7 +54,11 @@ fn reported(lab: &Lab) -> Vec<String> {
 
 /// The need the requirement refines.
 fn first(lab: &Lab) -> ParentId {
-    lab.fx.spec.requirements[&lab.req]
+    lab.fx
+        .spec
+        .requirements
+        .get(&lab.req)
+        .expect("the lab's requirement")
         .parents
         .first
         .parent
@@ -240,7 +244,7 @@ fn arrange(wanted: Code) -> Lab {
         }
         Code::UngradedGroupLink => {
             let mut v: serde_json::Value = serde_json::from_str(&lab.fx.read("needs/901.json")).unwrap();
-            v["serves"]["GROUP-901"].as_object_mut().unwrap().remove("grade");
+            v.pointer_mut("/serves/GROUP-901").and_then(serde_json::Value::as_object_mut).unwrap().remove("grade");
             lab.fx.write_raw("needs/901.json", &serde_json::to_string_pretty(&v).unwrap());
         }
         Code::NeedWithoutGroup => {

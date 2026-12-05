@@ -131,11 +131,11 @@ fn levels(dir: &Path, code: &str) -> Vec<(String, String)> {
     String::from_utf8_lossy(&o.stdout)
         .lines()
         .filter_map(|l| serde_json::from_str::<Value>(l).ok())
-        .filter(|v| v["code"] == code)
+        .filter(|v| v.get("code").is_some_and(|c| *c == code))
         .map(|v| {
             (
-                v["subject"].as_str().unwrap().to_owned(),
-                v["level"].as_str().unwrap().to_owned(),
+                v.get("subject").and_then(Value::as_str).unwrap().to_owned(),
+                v.get("level").and_then(Value::as_str).unwrap().to_owned(),
             )
         })
         .collect()
@@ -400,8 +400,9 @@ fn the_method_guide_prints_the_policies() {
 /// them, so the spec is read the way `check` reads it.
 fn with_policies(f: &Fixture, policies: Value) -> Vec<Diagnostic> {
     let path = f.spec_dir().join("spec.json");
-    let mut spec: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
-    spec["policies"] = policies;
+    let mut spec: serde_json::Map<String, Value> =
+        serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    spec.insert("policies".to_owned(), policies);
     fs::write(&path, serde_json::to_string_pretty(&spec).unwrap() + "\n").unwrap();
     f.check()
 }

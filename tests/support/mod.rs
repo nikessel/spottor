@@ -114,7 +114,12 @@ impl Lab {
 
     /// Add another active requirement under the same need, before any command has run.
     pub fn another(&mut self, i: u32) -> RequirementId {
-        let need = self.fx.spec.requirements[&self.req]
+        let need = self
+            .fx
+            .spec
+            .requirements
+            .get(&self.req)
+            .expect("the lab's requirement")
             .parents
             .first
             .parent

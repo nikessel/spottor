@@ -161,7 +161,12 @@ impl Fixture {
         let serves = groups
             .iter()
             .map(|g| {
-                let revision = self.spec.groups[g].revision();
+                let revision = self
+                    .spec
+                    .groups
+                    .get(g)
+                    .expect("a declared group")
+                    .revision();
                 (
                     *g,
                     GroupLink {
@@ -175,10 +180,8 @@ impl Fixture {
         let group = groups
             .first()
             .or(self.spec.groups.keys().next())
-            .map_or_else(
-                || "group 901".to_owned(),
-                |g| self.spec.groups[g].core.title.clone(),
-            );
+            .and_then(|g| self.spec.groups.get(g))
+            .map_or_else(|| "group 901".to_owned(), |g| g.core.title.clone());
         self.spec.needs.insert(
             id,
             Need {

@@ -161,7 +161,10 @@ fn json_file(dir: &Path, rel: &str) -> Value {
 fn revision(dir: &Path, id: &str) -> String {
     let o = ok(dir, &["--format", "json", "show", id]);
     let v: Value = serde_json::from_str(&o).unwrap();
-    v["revision"].as_str().unwrap().to_owned()
+    v.get("revision")
+        .and_then(Value::as_str)
+        .unwrap()
+        .to_owned()
 }
 
 fn last_write(item: &Value) -> &Value {
