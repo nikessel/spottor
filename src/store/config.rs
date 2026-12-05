@@ -89,7 +89,7 @@ pub struct SpecSection {
 pub struct OutputSection {
     /// Output longer than this many lines goes to a file.
     #[serde(default = "default_limit")]
-    pub limit: usize,
+    pub(crate) limit: usize,
 }
 
 fn default_limit() -> usize {

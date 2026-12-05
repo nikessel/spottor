@@ -190,7 +190,7 @@ impl Lab {
             .loaded()
             .spec
             .code
-            .get(&Selector(sel.to_owned()))
+            .get(&Selector::new(sel).unwrap())
             .cloned()
     }
 

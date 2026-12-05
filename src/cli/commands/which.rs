@@ -16,7 +16,7 @@ use crate::store::load::{Outcome, load};
 #[derive(Debug, clap::Args)]
 pub struct WhichArgs {
     /// The file, relative to the current directory, with an optional `:LINE`.
-    pub file: String,
+    pub(crate) file: String,
 }
 
 fn split_line(s: &str) -> (&str, Option<usize>) {

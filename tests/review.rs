@@ -160,7 +160,7 @@ fn a_changed_citation_makes_the_citing_item_due() {
 #[test]
 fn a_changed_term_makes_each_item_using_it_due() {
     let (mut fx, ids) = base();
-    let term = TermName("backstop".into());
+    let term = TermName::parse("backstop").unwrap();
     let mut t = Term {
         kind: TermKind::Noun { plural: None },
         definition: "A date by which a wait ends.".into(),

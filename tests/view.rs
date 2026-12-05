@@ -185,7 +185,7 @@ fn the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area() {
         status: TermStatus::Approved,
     };
     f.spec.dictionary.insert(
-        TermName("backstop".into()),
+        TermName::parse("backstop").unwrap(),
         term("A date an event fires by itself."),
     );
     f.spec
@@ -194,7 +194,7 @@ fn the_dictionary_view_lists_the_terms_of_the_spec_and_of_each_area() {
         .unwrap()
         .dictionary
         .insert(
-            TermName("anchor".into()),
+            TermName::parse("anchor").unwrap(),
             term("A pointer from an item to content."),
         );
     let dict = view(&f, "views/dictionary.md");
@@ -217,7 +217,7 @@ fn an_enforcer_naming_a_shared_reason_shows_its_text() {
     let mut f = sample();
     let id = AreaId::new(code("CORE"), n(1));
     f.spec.file.reasons.insert(
-        ReasonKey("runs".into()),
+        ReasonKey::parse("runs").unwrap(),
         "It shows only when it runs.".into(),
     );
     f.spec.requirements.get_mut(&id).unwrap().enforcers = vec![Enforcer::Test {
@@ -242,15 +242,15 @@ fn the_trace_table_lists_each_requirement_with_its_anchors() {
             hash: ContentHash::parse("0123456789ab").unwrap(),
             mode,
         };
-        f.spec.code.insert(Selector(s.into()), record);
+        f.spec.code.insert(Selector::new(s).unwrap(), record);
     }
     let r = f.spec.requirements.get_mut(&id).unwrap();
     r.anchors
         .implementation
-        .push(Selector("src/model/checks.rs".into()));
+        .push(Selector::new("src/model/checks.rs").unwrap());
     r.anchors.enforcer.push(EnforcerAnchor {
         class: EnforcerClass::Test,
-        selector: Selector("tests/model.rs::a_cycle".into()),
+        selector: Selector::new("tests/model.rs::a_cycle").unwrap(),
     });
     let trace = view(&f, "views/trace.md");
     let row = trace

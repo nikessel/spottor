@@ -91,7 +91,7 @@ pub struct Lexicon<'a> {
 
 /// Each form a term may be written in: its name, then its inflections.
 pub fn forms(name: &TermName, term: &Term) -> Vec<String> {
-    let mut out = vec![name.0.clone()];
+    let mut out = vec![name.as_str().to_owned()];
     match &term.kind {
         TermKind::Noun { plural } => out.extend(plural.iter().cloned()),
         TermKind::Verb {
@@ -217,7 +217,7 @@ impl<'a> Lexicon<'a> {
                 self.add(&form, entry);
             }
             if term.kind == TermKind::System {
-                self.systems.insert(split(&name.0));
+                self.systems.insert(split(name.as_str()));
             }
         }
     }

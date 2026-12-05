@@ -482,7 +482,7 @@ fn each_section_of_the_guides_is_anchored_by_a_live_requirement() {
         .values()
         .filter(|r| matches!(r.core.status, Lifecycle::Active { .. }))
         .flat_map(|r| &r.anchors.implementation)
-        .map(|s| Target::parse(&s.0).unwrap())
+        .map(|s| Target::parse(s.as_str()).unwrap())
         .collect();
     let mut guides: Vec<_> = fs::read_dir(root.join("guides"))
         .unwrap()

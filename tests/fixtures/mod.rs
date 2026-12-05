@@ -248,15 +248,18 @@ impl Fixture {
             core: core(format!("decision {i}")),
             question: "Do we do it?".into(),
             options: BTreeMap::from([
-                (OptionKey("so".into()), option("So.")),
-                (OptionKey("otherwise".into()), option("Otherwise.")),
+                (OptionKey::parse("so").unwrap(), option("So.")),
+                (OptionKey::parse("otherwise").unwrap(), option("Otherwise.")),
             ]),
             ruling: "We do it so.".into(),
             chosen: Chosen {
-                key: OptionKey("so".into()),
+                key: OptionKey::parse("so").unwrap(),
                 because: "It does.".into(),
             },
-            rejected: BTreeMap::from([(OptionKey("otherwise".into()), "It does not.".into())]),
+            rejected: BTreeMap::from([(
+                OptionKey::parse("otherwise").unwrap(),
+                "It does not.".into(),
+            )]),
             lock_in: LockIn::Patch,
             locked: None,
             grounds: Citations::default(),
@@ -273,8 +276,8 @@ impl Fixture {
             core: core(format!("question {i}")),
             question: "Which way?".into(),
             options: BTreeMap::from([
-                (OptionKey("this".into()), option("This way.")),
-                (OptionKey("that".into()), option("That way.")),
+                (OptionKey::parse("this").unwrap(), option("This way.")),
+                (OptionKey::parse("that").unwrap(), option("That way.")),
             ]),
             answer: None,
         };

@@ -9,7 +9,7 @@ use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::context::ReviewOutcome;
-use crate::model::link::TermName;
+use crate::model::link::{TermName, TermNameError};
 use crate::model::point::{Event, Point};
 use crate::review::change::{self, PersonReview, ReviewRequest};
 use crate::review::due::Cited;
@@ -87,10 +87,11 @@ fn usage(e: impl std::fmt::Display) -> CliError {
     CliError::Usage(e.to_string())
 }
 
-fn parse_link(s: &str) -> Cited {
+/// An item id, else a term name.
+fn parse_link(s: &str) -> Result<Cited, TermNameError> {
     match crate::model::id::ItemId::parse(s) {
-        Ok(id) => Cited::Item(id),
-        Err(_) => Cited::Term(TermName(s.to_owned())),
+        Ok(id) => Ok(Cited::Item(id)),
+        Err(_) => TermName::parse(s).map(Cited::Term),
     }
 }
 
@@ -159,7 +160,12 @@ pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
         note: args.note,
         next,
         grade: args.grade,
-        only: args.only.as_deref().map(parse_link),
+        only: args
+            .only
+            .as_deref()
+            .map(parse_link)
+            .transpose()
+            .map_err(usage)?,
         person: None,
     };
     let declared_point = req

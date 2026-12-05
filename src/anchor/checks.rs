@@ -155,7 +155,7 @@ struct Found {
 
 /// Parse and resolve one selector; the error when it does not parse.
 fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found, String> {
-    let t = Target::parse(&sel.0).map_err(|e| e.to_string())?;
+    let t = Target::parse(sel.as_str()).map_err(|e| e.to_string())?;
     let status = status(res, &t, hash).map_err(|e| e.to_string());
     Ok(Found { t, status })
 }
@@ -165,7 +165,19 @@ fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found,
 /// a shared reason the spec does not hold gives none either.
 fn reasons(spec: &Spec, req: &Requirement, subject: &Subject, out: &mut Vec<Diagnostic>) {
     for e in &req.enforcers {
-        if let Some(Reason::Shared(key)) = e.reason()
+        if let Some(Err(bad)) = e.reason() {
+            out.push(
+                Diagnostic::new(
+                    Code::EnforcerWithoutReason,
+                    subject.clone(),
+                    format!("the {} enforcer's reason does not read: {bad}", e.class()),
+                )
+                .help(
+                    "name a shared reason as `@key`, or write the reason out without a leading `@`",
+                ),
+            );
+        }
+        if let Some(Ok(Reason::Shared(key))) = e.reason()
             && !spec.file.reasons.contains_key(&key)
         {
             out.push(
@@ -175,14 +187,14 @@ fn reasons(spec: &Spec, req: &Requirement, subject: &Subject, out: &mut Vec<Diag
                     format!(
                         "the {} enforcer names the shared reason `@{}`, which `spec.json` does not hold",
                         e.class(),
-                        key.0
+                        key.as_str()
                     ),
                 )
                 .help(format!(
                     "add `{}` to `reasons` in `spec.json` (`spottor amend item ID --why {}:@{} --shared TEXT`), or write the reason out",
-                    key.0,
+                    key.as_str(),
                     e.class(),
-                    key.0
+                    key.as_str()
                 )),
             );
         }

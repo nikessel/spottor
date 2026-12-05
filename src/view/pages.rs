@@ -270,7 +270,7 @@ impl<'a> Page<'a> {
         for (k, o) in options {
             self.line(format!(
                 "- **Option** {}: {}",
-                code(&k.0),
+                code(k.as_str()),
                 inline(&o.summary)
             ));
             if !o.gain.is_empty() {
@@ -307,7 +307,7 @@ impl<'a> Page<'a> {
             self.line(format!("- **{name}:** {}", self.ids(items)));
         }
         if !c.terms.is_empty() {
-            let terms: Vec<String> = c.terms.keys().map(|t| code(&t.0)).collect();
+            let terms: Vec<String> = c.terms.keys().map(|t| code(t.as_str())).collect();
             self.line(format!("- **Terms:** {}", terms.join(", ")));
         }
     }
@@ -353,8 +353,8 @@ fn grade(p: &Page<'_>, g: &Grade) -> String {
 /// A selector, with the mode of its code when asked for and recorded.
 fn selector(spec: &Spec, s: &Selector, mode: bool) -> String {
     match spec.code.get(s) {
-        Some(r) if mode => format!("{} ({})", code(&s.0), inline(&r.mode.to_string())),
-        _ => code(&s.0),
+        Some(r) if mode => format!("{} ({})", code(s.as_str()), inline(&r.mode.to_string())),
+        _ => code(s.as_str()),
     }
 }
 
@@ -957,7 +957,7 @@ fn reason(spec: &Spec, r: &crate::model::setup::Reason) -> String {
         crate::model::setup::Reason::Text(t) => t.clone(),
         crate::model::setup::Reason::Shared(k) => match spec.file.reasons.get(k) {
             Some(t) => t.clone(),
-            None => format!("@{} (no such shared reason)", k.0),
+            None => format!("@{} (no such shared reason)", k.as_str()),
         },
     }
 }
@@ -980,9 +980,10 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Graph) {
         .iter()
         .map(|e| {
             let class = text::enforcer_class(e);
-            inline(&match e.reason() {
-                Some(r) => format!("{class} ({})", reason(p.spec, &r)),
-                None => class.to_owned(),
+            inline(&match (e.reason(), e.why_not_stronger()) {
+                (Some(Ok(r)), _) => format!("{class} ({})", reason(p.spec, &r)),
+                (_, Some(text)) => format!("{class} ({text})"),
+                (_, None) => class.to_owned(),
             })
         })
         .collect();
@@ -1047,11 +1048,14 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     } else {
         format!(" Because: {}", inline(&d.chosen.because))
     };
-    p.line(format!("- **Chosen:** {}.{because}", code(&d.chosen.key.0)));
+    p.line(format!(
+        "- **Chosen:** {}.{because}",
+        code(d.chosen.key.as_str())
+    ));
     for (k, r) in &d.rejected {
         p.line(format!(
             "- **Rejected:** {}. Because: {}",
-            code(&k.0),
+            code(k.as_str()),
             inline(r)
         ));
     }
@@ -1340,7 +1344,7 @@ fn decisions(spec: &Spec) -> String {
                 "| {} | {} | {} | {} | {behalf} |",
                 p.label(&ItemId::Decision(id.clone())),
                 inline(&d.ruling),
-                text::code(&d.chosen.key.0),
+                text::code(d.chosen.key.as_str()),
                 text::state(&d.core.status),
             );
             p.line(row);
@@ -1398,13 +1402,13 @@ fn terms(p: &mut Page<'_>, d: &Dictionary) {
         let status = match &t.status {
             TermStatus::Approved => "approved".to_owned(),
             TermStatus::Deprecated { replacement } => {
-                format!("deprecated: use {}", code(&replacement.0))
+                format!("deprecated: use {}", code(replacement.as_str()))
             }
         };
         p.line(format!(
             "| <a id=\"term-{}\"></a>{} | {} | {} | {status} |",
-            name.0.replace(' ', "-"),
-            code(&name.0),
+            name.as_str().replace(' ', "-"),
+            code(name.as_str()),
             term_kind(&t.kind),
             inline(&t.definition)
         ));

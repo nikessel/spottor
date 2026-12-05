@@ -70,7 +70,7 @@ pub struct Analysis<'a> {
 #[derive(Debug, Clone, Copy)]
 pub struct Limits {
     /// The most words in a statement, or in a sentence of a ruling.
-    pub word_limit: usize,
+    pub(crate) word_limit: usize,
 }
 
 struct Scan<'l, 'a, 't> {

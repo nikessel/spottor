@@ -50,7 +50,7 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
             continue;
         }
         for (role, a) in h.anchors {
-            let Ok(t) = Target::parse(&a.0) else {
+            let Ok(t) = Target::parse(a.as_str()) else {
                 continue;
             };
             let covers = match &t {
@@ -73,7 +73,7 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
             out.push(Governing {
                 item: h.holder.clone(),
                 role,
-                selector: a.0.clone(),
+                selector: a.as_str().to_owned(),
                 lines,
                 title: h.title.to_owned(),
             });

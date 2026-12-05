@@ -99,13 +99,7 @@ impl EventName {
     /// Fails when the name is empty or is not words of lower-case letters and digits joined by
     /// single dashes.
     pub fn parse(s: &str) -> Result<EventName, EventNameError> {
-        let ok = !s.is_empty()
-            && s.split('-').all(|w| {
-                !w.is_empty()
-                    && w.bytes()
-                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
-            });
-        if ok {
+        if crate::model::text::is_key(s, &['-']) {
             Ok(EventName(s.to_owned()))
         } else {
             Err(EventNameError(s.to_owned()))

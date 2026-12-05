@@ -221,20 +221,7 @@ fn existing<'d>(
 }
 
 fn valid_name(name: &str) -> Result<TermName, ChangeError> {
-    let words: Vec<&str> = name.split(' ').collect();
-    let ok = !name.is_empty()
-        && words.iter().all(|w| {
-            w.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
-                && w.chars()
-                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
-        });
-    if ok {
-        Ok(TermName(name.to_owned()))
-    } else {
-        Err(refuse(format!(
-            "`{name}` is not a term name: words of letters, digits and inner hyphens, one space apart"
-        )))
-    }
+    TermName::parse(name).map_err(|e| refuse(e.to_string()))
 }
 
 /// Run `term`.
@@ -292,7 +279,7 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             definition,
             area,
         } => {
-            let name = TermName(name.clone());
+            let name = valid_name(name)?;
             let (dict, touch) = dictionary(spec, area.as_ref())?;
             let term = existing(dict, &name, area.as_ref())?;
             if term.definition == *definition {
@@ -307,7 +294,7 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             inflections,
             area,
         } => {
-            let name = TermName(name.clone());
+            let name = valid_name(name)?;
             let (dict, touch) = dictionary(spec, area.as_ref())?;
             let term = existing(dict, &name, area.as_ref())?;
             term.kind = inflections.kind(kind_arg(&term.kind)).map_err(refuse)?;
@@ -319,8 +306,8 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             replacement,
             area,
         } => {
-            let name = TermName(name.clone());
-            let replacement = TermName(replacement.clone());
+            let name = valid_name(name)?;
+            let replacement = valid_name(replacement)?;
             if replacement == name {
                 return Err(refuse(format!("`{name}` cannot replace itself")));
             }

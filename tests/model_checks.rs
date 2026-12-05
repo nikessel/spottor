@@ -571,12 +571,10 @@ fn an_item_without_a_summary_lacks_context_at_the_configured_level() {
 fn a_decision_option_neither_chosen_nor_rejected_lacks_context() {
     let (mut f, _) = base();
     let d = f.decision("CORE", 1);
-    f.spec
-        .decisions
-        .get_mut(&d)
-        .unwrap()
-        .options
-        .insert(OptionKey("third".into()), fixtures::option("A third way."));
+    f.spec.decisions.get_mut(&d).unwrap().options.insert(
+        OptionKey::parse("third").unwrap(),
+        fixtures::option("A third way."),
+    );
     f.save();
     let found = f.check();
     assert_eq!(codes(&found), vec![Code::MissingContext]);

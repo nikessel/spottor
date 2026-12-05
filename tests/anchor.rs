@@ -59,7 +59,7 @@ fn an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol() {
         .anchors
         .implementation
         .iter()
-        .map(|a| a.0.as_str())
+        .map(|a| a.as_str())
         .collect();
     assert_eq!(
         sels,
@@ -229,7 +229,7 @@ fn a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place() {
         text(&o)
     );
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/lib.rs:28-33"
     );
     assert!(lab.record("src/lib.rs:28-33").is_some());
@@ -250,7 +250,7 @@ fn fix_moves_the_anchors_of_one_spec_when_another_does_not_read() {
     assert!(out.contains("moved to src/lib.rs:28-33"), "{out}");
     assert!(out.contains("no anchor fixed in aaa"), "{out}");
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/lib.rs:28-33"
     );
 }
@@ -518,7 +518,7 @@ fn a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds() {
     assert!(found[0].message.contains("`@runs`"), "{}", found[0].message);
     let mut fx = lab.fx.loaded().spec;
     fx.file.reasons.insert(
-        ReasonKey("runs".into()),
+        ReasonKey::parse("runs").unwrap(),
         "It shows only when it runs.".into(),
     );
     lab.fx.spec = fx;
@@ -569,7 +569,7 @@ fn amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names() {
         loaded
             .file
             .reasons
-            .get(&ReasonKey("runs".into()))
+            .get(&ReasonKey::parse("runs").unwrap())
             .map(String::as_str),
         Some("It shows only when it runs.")
     );
@@ -734,7 +734,7 @@ fn code_that_two_requirements_anchor_has_one_record() {
     assert!(code["src/util/more.rs"]["hash"].is_string(), "{code}");
     // The requirements name the code by its selector alone.
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/util/more.rs"
     );
     assert_eq!(lab.content_diags(), vec![]);
@@ -925,7 +925,7 @@ fn a_selector_typed_in_a_subdirectory_is_read_from_there() {
         .anchors
         .implementation
         .iter()
-        .map(|a| a.0.clone())
+        .map(|a| a.as_str().to_owned())
         .collect();
     assert_eq!(sels, ["src/lib.rs::pick", "src/util/more.rs"]);
     // Removing reads the path by its text alone, so content that is gone is still named.
@@ -1196,7 +1196,7 @@ fn check_fix_moves_a_guards_anchor() {
         "{out}"
     );
     let g = &lab.non_goal_of(&ng).guards[0];
-    assert_eq!(g.enforcer[0].selector.0, "src/util/moved.rs");
+    assert_eq!(g.enforcer[0].selector.as_str(), "src/util/moved.rs");
 }
 
 #[test]

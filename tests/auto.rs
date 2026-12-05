@@ -378,7 +378,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     f.spec.requirements.get_mut(&req()).unwrap().risk = Risk::High;
     f.save();
     let w = person(None);
-    let sel = |s: &str| Selector(s.into());
+    let sel = |s: &str| Selector::new(s).unwrap();
     let hash = ContentHash::parse("0123456789ab").unwrap();
     let name = |spec: &mut Spec, s: &str| {
         let r = spec.requirements.get_mut(&req()).unwrap();
@@ -440,7 +440,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
 #[test]
 fn code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement() {
     let mut f = fixture();
-    let sel = Selector("src/a.rs".into());
+    let sel = Selector::new("src/a.rs").unwrap();
     let r = f.spec.requirements.get_mut(&req()).unwrap();
     r.anchors.implementation.push(sel.clone());
     let record = CodeRecord {

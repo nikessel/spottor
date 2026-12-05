@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Value, json};
 
 use crate::anchor::hash::ObjectId;
+use crate::anchor::selector::Target;
 
 use super::allow::Allows;
 use super::context::{ChoiceOption, Context};
@@ -20,6 +21,7 @@ use super::lock::Lock;
 use super::point::{Deferral, Point};
 use super::reviewlog::ReviewLog;
 use super::revision::Revision;
+use super::text::{EmptyText, NonEmptyText};
 
 /// The parts every kind holds: title, lifecycle, context, deferrals and the write history.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -473,8 +475,10 @@ impl Enforcer {
     }
 
     /// The reason, read as written: a sentence, or a shared reason by its key (`None` for
-    /// construction).
-    pub fn reason(&self) -> Option<crate::model::setup::Reason> {
+    /// construction), or the error when it starts with `@` and names no key.
+    pub fn reason(
+        &self,
+    ) -> Option<Result<crate::model::setup::Reason, crate::model::setup::ReasonKeyError>> {
         self.why_not_stronger()
             .map(crate::model::setup::Reason::read)
     }
@@ -490,10 +494,46 @@ impl Enforcer {
     }
 }
 
-/// A selector naming content (the content area defines its grammar).
+/// A selector naming content (the content area defines its grammar): never empty.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct Selector(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct Selector(String);
+
+impl Selector {
+    /// A selector, unless the text is empty or only white space.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is empty or only white space.
+    pub fn new(s: impl Into<String>) -> Result<Selector, EmptyText> {
+        NonEmptyText::new(s).map(|t| Selector(t.into()))
+    }
+
+    /// The selector as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+/// A parsed target prints a selector that is never empty: its path is not.
+impl From<&Target> for Selector {
+    fn from(t: &Target) -> Selector {
+        Selector(t.to_string())
+    }
+}
+
+impl TryFrom<String> for Selector {
+    type Error = EmptyText;
+    fn try_from(s: String) -> Result<Self, EmptyText> {
+        Selector::new(s)
+    }
+}
+
+impl From<Selector> for String {
+    fn from(s: Selector) -> String {
+        s.0
+    }
+}
 
 impl fmt::Display for Selector {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -696,10 +736,51 @@ impl Item for Requirement {
     }
 }
 
-/// A key naming an option of a decision or question: lower-case words joined by `-`.
+/// A key naming an option of a decision or question: lower-case words joined by `-` or `_`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct OptionKey(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct OptionKey(String);
+
+/// Why an option key does not parse.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "`{0}` is not an option key: words of lower-case letters and digits joined by single `-` or `_`, as `one-lock`"
+)]
+pub struct OptionKeyError(String);
+
+impl OptionKey {
+    /// Parse a key.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the key is not words of lower-case letters and digits joined by single `-` or
+    /// `_`.
+    pub fn parse(s: &str) -> Result<OptionKey, OptionKeyError> {
+        if crate::model::text::is_key(s, &['-', '_']) {
+            Ok(OptionKey(s.to_owned()))
+        } else {
+            Err(OptionKeyError(s.to_owned()))
+        }
+    }
+
+    /// The key as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl TryFrom<String> for OptionKey {
+    type Error = OptionKeyError;
+    fn try_from(s: String) -> Result<Self, OptionKeyError> {
+        OptionKey::parse(&s)
+    }
+}
+
+impl From<OptionKey> for String {
+    fn from(k: OptionKey) -> String {
+        k.0
+    }
+}
 
 impl fmt::Display for OptionKey {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -989,6 +1070,24 @@ impl Item for CheckIn {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_option_key_is_lower_case_words_joined_by_a_dash_or_an_underscore() {
+        for good in ["so", "one-lock", "in_preset", "v2"] {
+            assert_eq!(OptionKey::parse(good).unwrap().as_str(), good);
+        }
+        for bad in ["", "One", "a--b", "a-", "_a", "a b"] {
+            assert!(OptionKey::parse(bad).is_err(), "{bad:?} parsed");
+        }
+        assert!(serde_json::from_str::<OptionKey>("\"Bad\"").is_err());
+    }
+
+    #[test]
+    fn a_selector_is_never_blank() {
+        assert!(Selector::new(" ").is_err());
+        assert!(serde_json::from_str::<Selector>("\"\"").is_err());
+        assert_eq!(Selector::new("src/a.rs").unwrap().as_str(), "src/a.rs");
+    }
 
     #[test]
     fn a_lock_in_rating_reads_patch_minor_major_or_never() {

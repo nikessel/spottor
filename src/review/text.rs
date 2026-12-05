@@ -20,7 +20,7 @@ use crate::model::point::{Act, DeferTarget, Event, EventName, Point, StateReache
 #[error(
     "`{0}` is not a point: write a date (2027-01-25), a named event (second-user), or TARGET:WORD (MODEL-A001:high, MODEL-R001:active, EV-001:written, MODEL:built, MODEL-R001:build-back)"
 )]
-pub struct PointTextError(pub String);
+pub struct PointTextError(pub(crate) String);
 
 /// Parse an act word.
 pub fn parse_act(s: &str) -> Option<Act> {
@@ -48,7 +48,7 @@ fn parse_state(s: &str) -> Option<StateReached> {
 /// Why a deferral target does not parse.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error("`{0}` is neither an item id (MODEL-R001, NEED-001) nor an area code (MODEL)")]
-pub struct TargetTextError(pub String);
+pub struct TargetTextError(pub(crate) String);
 
 /// Parse a deferral target: an item id, else an area code.
 ///

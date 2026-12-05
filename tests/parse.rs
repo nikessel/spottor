@@ -75,7 +75,7 @@ fn a_rust_symbol_is_found_by_its_path_within_the_file() {
         let o = lab.anchor(&["--impl", written]);
         assert!(o.status.success(), "{written}: {}", text(&o));
         let req = lab.requirement();
-        assert_eq!(req.anchors.implementation.last().unwrap().0, stored);
+        assert_eq!(req.anchors.implementation.last().unwrap().as_str(), stored);
     }
     let o = lab.anchor(&["--impl", "src/lib.rs::Foo::shrink"]);
     assert!(
@@ -407,7 +407,7 @@ fn a_custom_parser_is_spoken_to_in_lines_of_json() {
     assert_eq!(lines[1]["read"]["path"], "py/a.py");
     assert_eq!(lines[1]["read"]["text"], "def main():\n    return 'a'\n");
     let req = lab.requirement();
-    assert_eq!(req.anchors.implementation[0].0, "py/a.py::main");
+    assert_eq!(req.anchors.implementation[0].as_str(), "py/a.py::main");
     // The part's hash is the blob of its tokens, one per line.
     assert!(
         lab.record("py/a.py::main")

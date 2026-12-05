@@ -345,7 +345,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         let mut dropped: Vec<Selector> = Vec::new();
         for (sel, forms) in &removed {
             let before = anchors.implementation.len() + anchors.enforcer.len();
-            let gone = |s: &Selector| forms.contains(&s.0);
+            let gone = |s: &Selector| forms.iter().any(|f| f == s.as_str());
             dropped.extend(anchors.all().map(|(_, s)| s).filter(|s| gone(s)).cloned());
             anchors.implementation.retain(|s| !gone(s));
             anchors.enforcer.retain(|a| !gone(&a.selector));
@@ -360,26 +360,26 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         let taken = |anchors: &Anchors, sel: &str, implements: bool| {
             anchors
                 .all()
-                .any(|(role, s)| s.0 == sel && (role == Role::Implementation) == implements)
+                .any(|(role, s)| s.as_str() == sel && (role == Role::Implementation) == implements)
         };
         // The code this write names, with its content now.
         let mut named: Vec<(Selector, ContentHash)> = Vec::new();
         for (t, now) in new_impl {
-            let sel = t.to_string();
-            if taken(&anchors, &sel, true) {
+            let sel = Selector::from(&t);
+            if taken(&anchors, sel.as_str(), true) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
             }
-            anchors.implementation.push(Selector(sel.clone()));
+            anchors.implementation.push(sel.clone());
             report.push(format!("implemented by {sel} ({})", &now.id.hex()[..12]));
-            named.push((Selector(sel), now.id.content_hash()));
+            named.push((sel, now.id.content_hash()));
             kept.push(now);
             act = Some(WriteAct::Linked);
         }
         for (class, t, now) in new_enf {
-            let sel = t.to_string();
-            if taken(&anchors, &sel, false) {
+            let sel = Selector::from(&t);
+            if taken(&anchors, sel.as_str(), false) {
                 return Err(refused(format!(
                     "{id} is already anchored to {sel}; record its content with --review"
                 )));
@@ -389,13 +389,13 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             }
             anchors.enforcer.push(EnforcerAnchor {
                 class,
-                selector: Selector(sel.clone()),
+                selector: sel.clone(),
             });
             report.push(format!(
                 "enforced ({class}) by {sel} ({})",
                 &now.id.hex()[..12]
             ));
-            named.push((Selector(sel), now.id.content_hash()));
+            named.push((sel, now.id.content_hash()));
             kept.push(now);
             act = Some(WriteAct::Linked);
         }
@@ -429,7 +429,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         set_anchors(spec, &id, anchors, enforcers)?;
         if args.review {
             for sel in &own {
-                let t = Target::parse(&sel.0).map_err(|e| refused(format!("{sel}: {e}")))?;
+                let t = Target::parse(sel.as_str()).map_err(|e| refused(format!("{sel}: {e}")))?;
                 let now = res
                     .select(&t)
                     .map_err(|e| refused(format!("cannot review {sel}: {e}")))?;
@@ -551,14 +551,14 @@ pub fn fix_moved(
     let mut moves: Vec<(Selector, Selector)> = Vec::new();
     for (sel, record) in &spec.code {
         let live = spec.holders_naming(sel).any(|h| !h.retired);
-        let Ok(t) = Target::parse(&sel.0) else {
+        let Ok(t) = Target::parse(sel.as_str()) else {
             continue;
         };
         if !live {
             continue;
         }
         if let Status::Moved(to) = status(&res, &t, &record.hash).map_err(AnchorError::from)? {
-            moves.push((sel.clone(), Selector(to.to_string())));
+            moves.push((sel.clone(), Selector::from(&to)));
         }
     }
     warn_index(&res)?;

@@ -71,6 +71,16 @@ impl fmt::Display for NonEmptyText {
     }
 }
 
+/// Whether `s` is a key: words of lower-case letters and digits, each joined to the next by one
+/// of `joins` (`second-user`, `no_files`).
+pub(crate) fn is_key(s: &str, joins: &[char]) -> bool {
+    s.split(joins).all(|w| {
+        !w.is_empty()
+            && w.bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

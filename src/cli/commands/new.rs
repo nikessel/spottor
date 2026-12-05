@@ -376,6 +376,10 @@ fn usage(msg: String) -> ChangeError {
     ChangeError::Refused(msg)
 }
 
+fn option_key(s: &str) -> Result<OptionKey, ChangeError> {
+    OptionKey::parse(s).map_err(|e| usage(e.to_string()))
+}
+
 fn pin(spec: &Spec, id: &ItemId) -> Result<Pin, ChangeError> {
     let item = spec
         .item(id)
@@ -771,7 +775,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         })?,
         NewCommand::Decision(a) => tx.apply(&writer, |spec| {
             area_exists(spec, &a.area)?;
-            let chosen = OptionKey(a.chosen.clone());
+            let chosen = option_key(&a.chosen)?;
             let mut options = BTreeMap::new();
             if let Some(summary) = &a.summary {
                 options.insert(chosen.clone(), ChoiceOption::summary(summary.clone()));
@@ -784,8 +788,9 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                         "`{r}`: write a rejected option as KEY::SUMMARY::BECAUSE"
                     )));
                 };
-                options.insert(OptionKey(key.to_owned()), ChoiceOption::summary(summary));
-                rejected.insert(OptionKey(key.to_owned()), because.to_owned());
+                let key = option_key(key)?;
+                options.insert(key.clone(), ChoiceOption::summary(summary));
+                rejected.insert(key, because.to_owned());
             }
             let answers = a
                 .answers
@@ -893,7 +898,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 let (key, summary) = o
                     .split_once("::")
                     .ok_or_else(|| usage(format!("`{o}`: write an option as KEY::SUMMARY")))?;
-                options.insert(OptionKey(key.to_owned()), ChoiceOption::summary(summary));
+                options.insert(option_key(key)?, ChoiceOption::summary(summary));
             }
             let id: QuestionId = AreaId::new(
                 a.area.clone(),

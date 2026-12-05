@@ -262,29 +262,30 @@ fn reword_reason(
             "construction is the strongest class, so it gives no reason".to_owned(),
         ));
     }
-    let reason = reason.trim();
-    if reason.is_empty() {
-        return Err(refuse(format!("give the reason after `{class}:`")));
-    }
+    let reason = NonEmptyText::new(reason.trim())
+        .map_err(|_| refuse(format!("give the reason after `{class}:`")))?;
     let mut setup = false;
-    match (Reason::read(reason), shared) {
+    match (
+        Reason::read(&reason).map_err(|e| refuse(e.to_string()))?,
+        shared,
+    ) {
         (Reason::Shared(key), Some(text)) => {
-            if text.trim().is_empty() {
-                return Err(refuse(format!(
+            let text = NonEmptyText::new(text).map_err(|_| {
+                refuse(format!(
                     "give the text of `@{}` with --shared",
-                    key.0
-                )));
-            }
+                    key.as_str()
+                ))
+            })?;
             match spec.file.reasons.get(&key) {
-                Some(held) if held == text => {}
+                Some(held) if held == text.as_str() => {}
                 Some(_) => {
                     return Err(refuse(format!(
                         "the spec holds another text for `@{}`; leave out --shared to use it",
-                        key.0
+                        key.as_str()
                     )));
                 }
                 None => {
-                    spec.file.reasons.insert(key, text.to_owned());
+                    spec.file.reasons.insert(key, text.into());
                     setup = true;
                 }
             }
@@ -302,7 +303,7 @@ fn reword_reason(
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     let mut found = false;
     for e in req.enforcers.iter_mut().filter(|e| e.class() == class) {
-        *e = Enforcer::of(class, reason.to_owned());
+        *e = Enforcer::of(class, reason.to_string());
         found = true;
     }
     if !found {

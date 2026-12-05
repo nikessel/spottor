@@ -123,7 +123,7 @@ pub fn unknown_under_ceiling(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
                     &id,
                     format!(
                         "{id} names {} at code mode {}, under the ceiling {}",
-                        sel.0,
+                        sel.as_str(),
                         record.mode,
                         ceiling.as_str()
                     ),

@@ -216,10 +216,51 @@ pub struct Subjects {
     pub systems: Vec<String>,
 }
 
-/// The key of a shared reason, cited as `@key`.
+/// The key of a shared reason, cited as `@key`: lower-case words joined by `-` or `_`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct ReasonKey(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct ReasonKey(String);
+
+/// Why a reason key does not parse.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "`{0}` is not a reason key: words of lower-case letters and digits joined by single `-` or `_`, as `no-files`"
+)]
+pub struct ReasonKeyError(String);
+
+impl ReasonKey {
+    /// Parse a key.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the key is not words of lower-case letters and digits joined by single `-` or
+    /// `_`.
+    pub fn parse(s: &str) -> Result<ReasonKey, ReasonKeyError> {
+        if crate::model::text::is_key(s, &['-', '_']) {
+            Ok(ReasonKey(s.to_owned()))
+        } else {
+            Err(ReasonKeyError(s.to_owned()))
+        }
+    }
+
+    /// The key as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl TryFrom<String> for ReasonKey {
+    type Error = ReasonKeyError;
+    fn try_from(s: String) -> Result<Self, ReasonKeyError> {
+        ReasonKey::parse(&s)
+    }
+}
+
+impl From<ReasonKey> for String {
+    fn from(k: ReasonKey) -> String {
+        k.0
+    }
+}
 
 /// A reason: shared (`@key`, defined once in `spec.json`) or written out.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -233,7 +274,7 @@ pub enum Reason {
 impl Serialize for Reason {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         match self {
-            Reason::Shared(k) => s.collect_str(&format_args!("@{}", k.0)),
+            Reason::Shared(k) => s.collect_str(&format_args!("@{}", k.as_str())),
             Reason::Text(t) => s.serialize_str(t),
         }
     }
@@ -241,17 +282,21 @@ impl Serialize for Reason {
 
 impl Reason {
     /// Read a reason as written: `@key` names a shared reason, anything else is the text itself.
-    pub fn read(s: &str) -> Reason {
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text starts with `@` and the rest is not a reason key.
+    pub fn read(s: &str) -> Result<Reason, ReasonKeyError> {
         match s.strip_prefix('@') {
-            Some(k) => Reason::Shared(ReasonKey(k.to_owned())),
-            None => Reason::Text(s.to_owned()),
+            Some(k) => ReasonKey::parse(k).map(Reason::Shared),
+            None => Ok(Reason::Text(s.to_owned())),
         }
     }
 }
 
 impl<'de> Deserialize<'de> for Reason {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        Ok(Reason::read(&String::deserialize(d)?))
+        Reason::read(&String::deserialize(d)?).map_err(serde::de::Error::custom)
     }
 }
 
@@ -508,6 +553,19 @@ pub struct Area {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_reason_starting_with_at_names_a_key_and_any_other_is_text() {
+        assert_eq!(
+            Reason::read("@no-files"),
+            Ok(Reason::Shared(ReasonKey::parse("no-files").unwrap()))
+        );
+        assert_eq!(
+            Reason::read("It reads no files."),
+            Ok(Reason::Text("It reads no files.".to_owned()))
+        );
+        assert!(Reason::read("@No files").is_err());
+    }
 
     #[test]
     fn the_strictest_ceiling_holds() {

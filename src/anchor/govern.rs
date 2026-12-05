@@ -156,7 +156,7 @@ fn anchored(spec: &Spec) -> (BTreeSet<String>, Vec<String>) {
             continue;
         }
         for (_, a) in h.anchors {
-            match Target::parse(&a.0) {
+            match Target::parse(a.as_str()) {
                 Ok(Target::Dir(d)) => dirs.push(d.as_str().to_owned()),
                 Ok(t) => {
                     files.insert(t.path().as_str().to_owned());
