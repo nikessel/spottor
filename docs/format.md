@@ -1,4 +1,4 @@
-# spottor's on-disk format (format version 0.1.0)
+# spottor's on-disk format (format version 0.2.0)
 
 This is the format the converter writes and spottor reads. The types in `src/model/` are the
 reference; this page says how they look on disk.
@@ -167,7 +167,11 @@ with no grade does not load: `M008`):
 
 **Non-goal**: core, `statement`, `guards` (a list of sentences, each naming what a builder would
 likely add unasked, which the non-goal blocks; 0.6.0's `inference` becomes the first; not part of
-the revision; an empty list is a warning, `M013 non-goal-without-guard`). **Group**: core, `description`. **Dimension**: core, `kind`
+the revision; an empty list is a warning, `M013 non-goal-without-guard`). A guard with no anchor is
+written as its sentence; a guard anchored to what enforces it (format 0.2.0) as an object,
+`{"text": "A builder adds a server.", "enforcer": [{"class": "analysis", "selector": "src/main.rs::lints::dev_lints::no_server"}]}`,
+whose enforcer anchors are read, checked and reviewed as a requirement's are. A guard is named
+`WONT-NNN/gN`, `N` counting from 1 in the list. **Group**: core, `description`. **Dimension**: core, `kind`
 (`load`|`fault`), `meaning`, `degrees` (list, mildest first).
 
 **Report** sidecar (`reports/NNN.json`): core, `file` (the markdown's name in the same directory,
@@ -286,7 +290,7 @@ left (the id was provisional and is the main branch's item's).
 
 ```json
 {
-  "format": {"version": "0.1.0"},
+  "format": {"version": "0.2.0"},
   "title": "spottor",
   "settings": {"word_limit": 25, "wait": "4w"},
   "subjects": {"product": "spottor", "systems": ["git"]},
@@ -318,7 +322,10 @@ build reads 0.1.7 but not 0.2.0 or 1.0.0. One outside it is refused with `S003 n
 within it only adds fields: the build reads the spec, skipping the fields it does not know, and
 refuses to write it (and `fmt` leaves it as it is). An older version is read as the build's own.
 Until spottor is first published the version stays below 1.0.0: a change older builds cannot read
-moves the second number (0.1.0 to 0.2.0), one that only adds moves the third. Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
+moves the second number (0.1.0 to 0.2.0), one that only adds moves the third. `init` records the
+build's version. A write records the oldest version that holds what the spec then holds, and never
+lowers the recorded one: a 0.1.0 spec stays 0.1.0, which 0.1.x builds still read, until a write
+gives a guard an anchor, which records 0.2.0. Core dimensions (keys of `dimensions`): `clock-jump`, `contention`, `cpu-load`,
 `disk-full`, `malformed-input`, `memory-pressure`, `power-loss`, `process-crash`. A reason written
 `@key` names a shared reason in `reasons`. `wait` is `Nd` or `Nw`. `autonomy` holds a ceiling
 and a working mode (`work`), each of which a kind may change; the working mode tells the agent how
@@ -563,7 +570,7 @@ was written at.
 
 A hash is 12 to 64 lower-case hex digits. A requirement that names a selector with no record is an
 error (`C011 code-record-missing`), and so is a record that no requirement names, live or retired
-(`C012 code-record-orphan`). `anchor` makes the record when it first names the code, with the mode
+(`C012 code-record-orphan`); a guard's enforcer anchor names its record as a requirement's does. `anchor` makes the record when it first names the code, with the mode
 `--code-mode` declares, else the mode of the write, else `autonomous`; code that already
 has a record keeps its hash and its mode unless `--code-mode` is given. A mode above the ceiling
 of any live requirement that names the code is refused. `--remove` drops the record once no
@@ -573,7 +580,8 @@ A selector names content relative to the repository root (`/` separators, no `.`
 the command line a selector is read from the directory where spottor runs, its `.` and `..`
 resolved by their text alone (`../lib.rs::f` typed in `src/cli` is stored as `src/lib.rs::f`); one
 that leads outside the root is refused, and `lint:NAME` names a lint of the root manifest wherever
-it is typed:
+it is typed. A lint of a dylint library is named in the crate root that sets its level, as
+`FILE::lints::LIB::NAME`; a real item at that path in the file is the item, not the lint:
 
 | selector | selects | hash |
 |---|---|---|
@@ -583,6 +591,7 @@ it is typed:
 | `docs/guide.md#install` | a markdown heading and its section, up to the next heading of the same or a higher level | blob id of the section's bytes |
 | `src/store/lock.rs::Lock::acquire` | a named part, found by the file's parser | blob id of the part's text |
 | `Cargo.toml::lints::clippy::unwrap_used` | a lint in the manifest's `[lints]` (`lint:clippy::unwrap_used` on the command line) | blob id of `clippy::unwrap_used = deny` |
+| `src/main.rs::lints::dev_lints::string_error` | a lint of the dylint library `dev_lints`, at the level the crate root's last `#![cfg_attr(dylint_lib = "dev_lints", LEVEL(string_error, ..))]` sets | blob id of `dev_lints::string_error = deny` |
 
 A heading slug is GitHub's: lower case, spaces to `-`, punctuation dropped; a repeated heading
 takes `-1`, `-2`. The files are those git lists (tracked and untracked, not ignored), or every
@@ -621,7 +630,9 @@ A part's text is its tokens in a fixed layout, without comments, doc comments, l
 (trailing commas, the braces round a single match-arm or closure expression, a final `;` after
 `return`, `break`, `continue`, the order of `use` and `mod x;` declarations). So a formatter run, a
 comment and a lint level are never drift. A test is a function with an attribute whose last path
-segment is `test`. A lint enforcer must be `deny` or `forbid` in `[lints]` or `[workspace.lints]`.
+segment is `test`. A lint enforcer must be `deny` or `forbid` in `[lints]` or `[workspace.lints]`,
+or, for a dylint lint, in its crate root's `cfg_attr` (`P003 lint-not-denied`, whose help gives the
+line to write); a lint at `warn` enforces nothing.
 
 **Drift.** An anchor whose content no longer matches the hash of its record has drifted, until
 `spottor anchor ID --review` records the current hashes; a record is shared, so the review clears

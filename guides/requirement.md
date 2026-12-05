@@ -29,6 +29,10 @@ enforced, and is anchored to the content that implements and enforces it.
   by the kind of release that can undo it: `patch`, `minor`, `major` or `never`. A requirement the
   owner has locked (`amend item ID --locked WHY`) needs a release of that kind to change.
 - Say how, not why: the why belongs in its parent need or in its context.
+- A broad practice, such as "parse, don't validate", is too loose for a requirement: record it as a
+  decision. Each rule a lint checks under it is a requirement that cites that decision and states
+  exactly what the lint flags, its configuration included. Where a type can make the breach
+  impossible, construction holds it, not the lint.
 
 ## Building one
 
