@@ -95,30 +95,46 @@ fn a_formatter_run_is_never_drift() {
         "--impl",
         "src/lib.rs::<Foo>::new",
     ]);
-    let squashed = LIB
-        .replace(
-            "    match x {\n        Some(v) => v,\n        None => 0,\n    }",
-            "    match x { Some(v) => { v } None => 0 }",
-        )
-        .replace(
-            "        Foo { size: 0 }\n",
-            "        Foo {\n            size: 0,\n        }\n",
-        );
+    let squashed = squashed_lib();
     lab.write("src/lib.rs", &squashed);
     assert_eq!(lab.content_diags(), vec![]);
-    // A real rustfmt run, where rustfmt is installed.
-    if std::process::Command::new("rustfmt")
+}
+
+/// `LIB` written the way no formatter leaves it.
+fn squashed_lib() -> String {
+    LIB.replace(
+        "    match x {\n        Some(v) => v,\n        None => 0,\n    }",
+        "    match x { Some(v) => { v } None => 0 }",
+    )
+    .replace(
+        "        Foo { size: 0 }\n",
+        "        Foo {\n            size: 0,\n        }\n",
+    )
+}
+
+/// A real rustfmt run: rustfmt comes with the toolchain this repository is formatted with.
+#[test]
+fn a_rustfmt_run_is_never_drift() {
+    let lab = lab();
+    lab.anchor(&[
+        "--impl",
+        "src/lib.rs::pick",
+        "--impl",
+        "src/lib.rs::<Foo>::new",
+    ]);
+    let squashed = squashed_lib();
+    lab.write("src/lib.rs", &squashed);
+    let status = std::process::Command::new("rustfmt")
         .args(["--edition", "2024"])
         .arg(lab.root().join("src/lib.rs"))
         .status()
-        .is_ok_and(|s| s.success())
-    {
-        assert_ne!(
-            fs::read_to_string(lab.root().join("src/lib.rs")).unwrap(),
-            squashed
-        );
-        assert_eq!(lab.content_diags(), vec![]);
-    }
+        .expect("rustfmt runs (`rustup component add rustfmt`)");
+    assert!(status.success(), "{status}");
+    assert_ne!(
+        fs::read_to_string(lab.root().join("src/lib.rs")).unwrap(),
+        squashed
+    );
+    assert_eq!(lab.content_diags(), vec![]);
 }
 
 #[test]

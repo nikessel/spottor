@@ -93,7 +93,7 @@ fn read(dir: &Path, rel: &str) -> String {
 /// These tests are about the commands, not the language: its checks are allowed.
 fn allow_lang(dir: &Path) {
     let path = dir.join("spottor.toml");
-    let mut config = fs::read_to_string(&path).unwrap_or_default();
+    let mut config = fs::read_to_string(&path).unwrap();
     config.push_str("\n[lints]\nlang = \"allow\"\n");
     fs::write(path, config).unwrap();
 }

@@ -19,9 +19,9 @@ mod fixtures;
 mod support;
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use spottor::anchor::hash::Format;
 use spottor::anchor::index::Index;
@@ -60,15 +60,29 @@ fn listed_by_git(lab: &Lab) -> Vec<(String, String)> {
         .collect()
 }
 
-/// Put another id in spottor's index for a file, the rest of its entry kept, written after the
-/// file's last change so the entry is not one git would call racy.
+/// Put another id in spottor's index for a file, the rest of its entry kept. The index's mtime is
+/// set a second past the file's last change, so the entry is not one git would call racy.
 fn plant(lab: &Lab, path: &str) {
     let mut index = Index::read(&index_path(lab), Format::Sha1)
         .unwrap()
         .expect("an index");
     index.entries.get_mut(path).expect("an entry").id = Format::Sha1.blob(b"planted\n");
-    std::thread::sleep(Duration::from_millis(20));
     index.write(&index_path(lab)).unwrap();
+    let changed = mtime(&lab.root().join(path));
+    set_mtime(&index_path(lab), changed + Duration::from_secs(1));
+}
+
+fn mtime(path: &Path) -> SystemTime {
+    fs::metadata(path).unwrap().modified().unwrap()
+}
+
+fn set_mtime(path: &Path, to: SystemTime) {
+    fs::File::options()
+        .write(true)
+        .open(path)
+        .unwrap()
+        .set_modified(to)
+        .unwrap();
 }
 
 #[test]
@@ -167,9 +181,14 @@ fn a_file_that_looks_unchanged_is_not_read_again() {
     // The index is trusted: a planted id is what the next check compares.
     plant(&lab, "src/new.rs");
     assert_eq!(lab.with(&[Code::AnchorDrift]).len(), 1);
-    // Written again, even with the same bytes, the file is read and hashed again.
-    std::thread::sleep(Duration::from_millis(20));
+    // Written again, even with the same bytes, the file is read and hashed again. Its mtime is
+    // moved on outright: two writes may fall in one tick of the file system's clock.
+    let before = mtime(&lab.root().join("src/new.rs"));
     lab.write("src/new.rs", "pub fn new() {}\n");
+    set_mtime(
+        &lab.root().join("src/new.rs"),
+        before + Duration::from_secs(2),
+    );
     assert_eq!(lab.content_diags(), vec![]);
 }
 

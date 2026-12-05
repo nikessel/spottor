@@ -423,6 +423,38 @@ struct Part {
     last: usize,
 }
 
+impl Part {
+    /// The part as the test names it: `path#slug`, or the lines of the opening text.
+    fn label(self, path: &str) -> String {
+        match self.slug {
+            Some(slug) => format!("{path}#{slug}"),
+            None => format!("{path}:{}-{} (the opening text)", self.first, self.last),
+        }
+    }
+}
+
+/// Whether `target` anchors `part` of the guide at `path`, whose title is `title`.
+fn anchors_part(
+    target: &spottor::anchor::selector::Target,
+    path: &str,
+    title: &Option<String>,
+    part: &Part,
+) -> bool {
+    use spottor::anchor::selector::Target;
+    match target {
+        Target::Dir(d) => path.starts_with(&format!("{d}/")),
+        Target::File(f) => f.as_str() == path,
+        Target::Heading { file, slug } => {
+            file.as_str() == path
+                && (Some(slug) == part.slug.as_ref() || Some(slug) == title.as_ref())
+        }
+        Target::Lines { file, first, last } => {
+            file.as_str() == path && *first <= part.last && part.first <= *last
+        }
+        Target::Part { .. } => false,
+    }
+}
+
 /// The opening text (when it holds more than the title) and each `##` section of a guide;
 /// headings inside fenced code are text.
 fn parts(text: &str) -> (Option<String>, Vec<Part>) {
@@ -497,26 +529,12 @@ fn each_section_of_the_guides_is_anchored_by_a_live_requirement() {
         let path = format!("guides/{name}");
         let text = fs::read_to_string(root.join(&path)).unwrap();
         let (title, parts) = parts(&text);
-        for part in parts {
-            let anchored = anchors.iter().any(|a| match a {
-                Target::Dir(d) => path.starts_with(&format!("{d}/")),
-                Target::File(f) => f.as_str() == path,
-                Target::Heading { file, slug } => {
-                    file.as_str() == path
-                        && (Some(slug) == part.slug.as_ref() || Some(slug) == title.as_ref())
-                }
-                Target::Lines { file, first, last } => {
-                    file.as_str() == path && *first <= part.last && part.first <= *last
-                }
-                Target::Part { .. } => false,
-            });
-            if !anchored {
-                unanchored.push(match part.slug {
-                    Some(slug) => format!("{path}#{slug}"),
-                    None => format!("{path}:{}-{} (the opening text)", part.first, part.last),
-                });
-            }
-        }
+        unanchored.extend(
+            parts
+                .into_iter()
+                .filter(|part| !anchors.iter().any(|a| anchors_part(a, &path, &title, part)))
+                .map(|part| part.label(&path)),
+        );
     }
     assert!(
         unanchored.is_empty(),

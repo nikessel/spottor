@@ -15,6 +15,7 @@ mod fixtures;
 mod support;
 
 use std::fs;
+use std::path::{Path, PathBuf};
 
 use spottor::anchor::resolve::split_lines;
 use spottor::anchor::{resolver, selector::Target};
@@ -879,22 +880,31 @@ fn content_of_a_repository_git_fails_on_is_an_error_not_a_walk() {
     assert!(codes(&d).contains(&Code::ContentUnreadable), "{d:#?}");
 }
 
-#[test]
-fn an_unreadable_parse_cache_entry_is_built_again() {
-    let lab = lab_with_content();
-    lab.anchor(&["--impl", "src/lib.rs::pick"]);
-    let mut entries = Vec::new();
-    let mut dirs = vec![lab.root().join(".git")];
+/// The files at any depth under `dir`.
+fn files_under(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    let mut dirs = vec![dir.to_path_buf()];
     while let Some(d) = dirs.pop() {
         for e in fs::read_dir(d).unwrap() {
             let p = e.unwrap().path();
             if p.is_dir() {
                 dirs.push(p);
-            } else if p.to_string_lossy().contains("cache/parse/") {
-                entries.push(p);
+            } else {
+                files.push(p);
             }
         }
     }
+    files
+}
+
+#[test]
+fn an_unreadable_parse_cache_entry_is_built_again() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    let entries: Vec<PathBuf> = files_under(&lab.root().join(".git"))
+        .into_iter()
+        .filter(|p| p.to_string_lossy().contains("cache/parse/"))
+        .collect();
     assert!(!entries.is_empty(), "the anchor left a cache entry");
     for p in &entries {
         fs::write(p, "{ broken").unwrap();

@@ -59,8 +59,11 @@ fn reported(lab: &Lab) -> Vec<String> {
         fs::remove_file(&file).unwrap();
     }
     let o = lab.run(&["--format", "json", "check"]);
-    let out = fs::read_to_string(&file)
-        .unwrap_or_else(|_| String::from_utf8_lossy(&o.stdout).into_owned());
+    let out = if file.exists() {
+        fs::read_to_string(&file).unwrap()
+    } else {
+        String::from_utf8_lossy(&o.stdout).into_owned()
+    };
     out.lines()
         .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
         .filter_map(|v| v.get("code").and_then(|c| c.as_str()).map(str::to_owned))

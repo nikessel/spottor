@@ -26,7 +26,6 @@ mod fixtures;
 mod support;
 
 use std::fs;
-use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 use std::process::Command;
 use std::sync::OnceLock;
@@ -110,59 +109,59 @@ fn governed(root: &Path) {
 
 /// Run spottor in `dir` and return its exit status and the CPU time it used: its own and that of
 /// the processes it waited for (git). Its output goes to files, so a full pipe never stops it.
+///
+/// A shell runs it and, once it has waited for it, prints the shell's own `/proc/<pid>/stat`. The
+/// shell's cutime and cstime then hold just spottor's user and system time, its own and its
+/// waited-for children's. CPU time, not wall-clock time, so that other work on a shared machine
+/// does not count against the check.
 fn run(dir: &Path, args: &[&str]) -> (std::process::ExitStatus, Duration) {
-    let (out, err) = (tempfile::tempfile().unwrap(), tempfile::tempfile().unwrap());
-    let mut child = Command::new(env!("CARGO_BIN_EXE_spottor"))
+    let files = tempfile::tempdir().unwrap();
+    let (out, err) = (files.path().join("out"), files.path().join("err"));
+    let o = Command::new("sh")
+        .args([
+            "-c",
+            r#""$@" >"$OUT" 2>"$ERR"; s=$?; cat /proc/$$/stat; exit $s"#,
+            "sh",
+            env!("CARGO_BIN_EXE_spottor"),
+        ])
         .args(args)
         .args(["--date", "2026-11-25"])
         .current_dir(dir)
+        .env("OUT", &out)
+        .env("ERR", &err)
         .env_remove("SPOTTOR_AGENT")
         .env("NO_COLOR", "1")
-        .stdout(out.try_clone().unwrap())
-        .stderr(err.try_clone().unwrap())
-        .spawn()
+        .output()
         .expect("run spottor");
-    let took = cpu_time_at_exit(child.id());
-    let status = child.wait().unwrap();
-    assert!(status.success(), "{}{}", read(out), read(err));
-    (status, took)
+    let (out, err) = (
+        fs::read_to_string(out).unwrap(),
+        fs::read_to_string(err).unwrap(),
+    );
+    assert!(o.status.success(), "{out}{err}");
+    (
+        o.status,
+        children_cpu_time(&String::from_utf8(o.stdout).unwrap()),
+    )
 }
 
-fn read(mut f: fs::File) -> String {
-    let mut s = String::new();
-    f.seek(SeekFrom::Start(0)).unwrap();
-    f.read_to_string(&mut s).unwrap();
-    s
+/// The CPU time of the waited-for children in a `/proc/<pid>/stat` line: cutime and cstime.
+fn children_cpu_time(stat: &str) -> Duration {
+    // The command name is in parentheses and may hold spaces; the fields follow the last ')'.
+    let fields: Vec<&str> = stat[stat.rfind(')').unwrap() + 1..]
+        .split_whitespace()
+        .collect();
+    // cutime and cstime: fields 16 and 17 of the file, 13 and 14 here.
+    let ticks: u64 = fields
+        .get(13..15)
+        .expect("the CPU times")
+        .iter()
+        .map(|f| f.parse::<u64>().unwrap())
+        .sum();
+    Duration::from_secs(ticks) / clock_ticks_per_second()
 }
 
-/// Wait until process `pid` has exited, without reaping it, and read the CPU time it used from
-/// `/proc/<pid>/stat`: user and system time, its own and its waited-for children's. A process
-/// that has exited but is not yet reaped keeps these counts. CPU time, not wall-clock time, so
-/// that other work on a shared machine does not count against the check.
-fn cpu_time_at_exit(pid: u32) -> Duration {
-    let path = format!("/proc/{pid}/stat");
-    loop {
-        let stat = fs::read_to_string(&path).unwrap();
-        // The command name is in parentheses and may hold spaces; the fields follow the last ')'.
-        let fields: Vec<&str> = stat[stat.rfind(')').unwrap() + 1..]
-            .split_whitespace()
-            .collect();
-        if fields.first() == Some(&"Z") {
-            // utime, stime, cutime and cstime: fields 14 to 17 of the file, 11 to 14 here.
-            let ticks: u64 = fields
-                .get(11..15)
-                .expect("the CPU times")
-                .iter()
-                .map(|f| f.parse::<u64>().unwrap())
-                .sum();
-            return Duration::from_secs_f64(ticks as f64 / clock_ticks_per_second() as f64);
-        }
-        std::thread::sleep(Duration::from_millis(1));
-    }
-}
-
-fn clock_ticks_per_second() -> u64 {
-    static TICKS: OnceLock<u64> = OnceLock::new();
+fn clock_ticks_per_second() -> u32 {
+    static TICKS: OnceLock<u32> = OnceLock::new();
     *TICKS.get_or_init(|| {
         let o = Command::new("getconf").arg("CLK_TCK").output().unwrap();
         String::from_utf8(o.stdout).unwrap().trim().parse().unwrap()

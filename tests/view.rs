@@ -126,6 +126,14 @@ fn the_index_lists_what_comes_back_and_on_behalf_decisions_least_sure_first() {
     assert!(feb < mar, "earliest first:\n{index}");
 }
 
+/// The text after an id, past the link target `](…)` written after a linked id.
+fn after_id(rest: &str) -> &str {
+    match rest.strip_prefix("](") {
+        Some(r) => &r[r.find(')').unwrap() + 1..],
+        None => rest,
+    }
+}
+
 /// Each place an id of the spec appears in a view, it is followed by its item's title.
 #[test]
 fn each_id_in_a_view_is_shown_with_its_title() {
@@ -139,12 +147,7 @@ fn each_id_in_a_view_is_shown_with_its_title() {
     for (path, page) in views(&f) {
         for (id, title) in &titles {
             for (at, _) in page.match_indices(id.as_str()) {
-                let rest = &page[at + id.len()..];
-                // Skip the link target `](…)` written after a linked id.
-                let rest = match rest.strip_prefix("](") {
-                    Some(r) => &r[r.find(')').unwrap() + 1..],
-                    None => rest,
-                };
+                let rest = after_id(&page[at + id.len()..]);
                 assert!(
                     rest.starts_with(&format!(" {title}")),
                     "{id} in {} is not followed by its title: {:?}",

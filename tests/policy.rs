@@ -92,7 +92,7 @@ fn repo() -> tempfile::TempDir {
     );
     // The words of the test items are no concern here.
     let config = p.join("spottor.toml");
-    let mut c = fs::read_to_string(&config).unwrap_or_default();
+    let mut c = fs::read_to_string(&config).unwrap();
     c.push_str("\n[lints]\nlang = \"allow\"\n");
     fs::write(config, c).unwrap();
     for (area, risk) in [("CORE", "high"), ("MISC", "low")] {
@@ -478,15 +478,16 @@ fn a_decision_on_weak_grounds_under_a_policy_is_an_error() {
             .filter(|d| d.code == Code::GroundsBelowPolicy)
             .collect();
         assert_eq!(!hits.is_empty(), found, "{grade} {risk:?}: {found_now:?}");
-        if found {
-            assert!(hits[0].message.contains("CORE-A001"), "{}", hits[0].message);
-        }
+        assert!(
+            hits.iter().all(|h| h.message.contains("CORE-A001")),
+            "{hits:?}"
+        );
     }
 }
 
 #[test]
 fn a_decision_for_the_owner_under_a_policy_is_an_error() {
-    for (risk, found) in [(Risk::High, true), (Risk::Medium, false)] {
+    for (risk, want) in [(Risk::High, vec!["CORE-D001"]), (Risk::Medium, vec![])] {
         let mut f = fixture(risk);
         let d = f.decision("CORE", 1);
         let own = f.decision("CORE", 2);
@@ -507,7 +508,6 @@ fn a_decision_for_the_owner_under_a_policy_is_an_error() {
             .filter(|x| x.code == Code::DecidedForOwner)
             .map(|x| x.subject.to_string())
             .collect();
-        let want = if found { vec![d.to_string()] } else { vec![] };
         assert_eq!(subjects, want, "{risk:?}");
         assert!(!subjects.contains(&own.to_string()));
     }
