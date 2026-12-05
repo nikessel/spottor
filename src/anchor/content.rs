@@ -110,6 +110,18 @@ pub fn object_format(repo: &Repo) -> Format {
     Format::Sha1
 }
 
+/// The bytes of a file outside the working tree, or none where it is not there.
+fn read_if_there(path: &Path) -> Result<Vec<u8>, ContentError> {
+    match fs::read(path) {
+        Ok(bytes) => Ok(bytes),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Vec::new()),
+        Err(source) => Err(ContentError::Io {
+            path: path.display().to_string(),
+            source,
+        }),
+    }
+}
+
 fn mode_of(meta: &fs::Metadata) -> EntryMode {
     if meta.file_type().is_symlink() {
         return EntryMode::Symlink;
@@ -239,19 +251,21 @@ impl<'a> Worktree<'a> {
                 ],
             )?;
             parts.push(config);
-            let mut extra: Vec<PathBuf> = Vec::new();
-            if let Some(common) = self.repo.common_dir() {
-                extra.push(common.join("info").join("attributes"));
-            }
-            let home = std::env::var_os("HOME").map(PathBuf::from);
-            let xdg = std::env::var_os("XDG_CONFIG_HOME")
-                .map(PathBuf::from)
-                .or_else(|| home.as_ref().map(|h| h.join(".config")));
-            if let Some(x) = xdg {
-                extra.push(x.join("git").join("attributes"));
-            }
+            // The repository's own attributes file and the user's: a file that is not there, or a
+            // user's directory that is unknown, counts as empty.
+            let extra = [
+                self.repo
+                    .common_dir()
+                    .map(|c| c.join("info").join("attributes")),
+                self.repo
+                    .user_config()
+                    .map(|x| x.join("git").join("attributes")),
+            ];
             for p in extra {
-                parts.push(fs::read(&p).unwrap_or_default());
+                parts.push(match p {
+                    Some(p) => read_if_there(&p)?,
+                    None => Vec::new(),
+                });
             }
             for f in self.files()? {
                 if f == ".gitattributes" || f.ends_with("/.gitattributes") {
@@ -391,7 +405,10 @@ impl<'a> Worktree<'a> {
                 Some(input.as_bytes()),
             )?;
             let ids: Vec<&str> = std::str::from_utf8(&raw)
-                .unwrap_or_default()
+                .map_err(|_| ContentError::Git {
+                    args: "hash-object --stdin-paths".into(),
+                    message: "gave output that is not UTF-8".into(),
+                })?
                 .lines()
                 .collect();
             for (n, i) in batch.iter().enumerate() {

@@ -240,7 +240,14 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
     let config = env.config(&repo, &dir)?;
     let registry = Registry::standard();
     let writer = env.writer(&repo)?;
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let mut done = String::new();
     let changed = tx.apply(&writer, |spec| match &args.command {
         TermCommand::Add {

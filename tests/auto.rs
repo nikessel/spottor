@@ -26,7 +26,7 @@ use spottor::store::Config;
 use spottor::store::load::Outcome;
 use spottor::write::{Touch, Transaction, TxError, Writer};
 
-use fixtures::{Fixture, code, codes, mode, n, today};
+use fixtures::{Fixture, code, codes, mode, n, now, today};
 
 fn person(mode: Option<Mode>) -> Writer {
     Writer {
@@ -97,7 +97,7 @@ fn open(f: &Fixture) -> (Config, Registry) {
 /// Amend CORE-R001 at a mode, through the transaction.
 fn amend_requirement(f: &Fixture, mode: Mode) -> Result<(), TxError> {
     let (config, registry) = open(f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false)?;
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now())?;
     tx.apply(&person(Some(mode)), |spec| {
         let id = req();
         spec.requirements.get_mut(&id).unwrap().core.title = "Renamed".into();
@@ -124,7 +124,7 @@ fn a_write_naming_no_mode_records_autonomous_whatever_the_working_mode() {
     );
     f.save();
     let (config, registry) = open(&f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let d: ItemId = "CORE-D001".parse().unwrap();
     let dd = d.clone();
     tx.apply(&person(None), move |spec| {
@@ -292,7 +292,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
 
     // Lowering the ceiling is a write like any other: reported, not refused.
     let (config, registry) = open(&f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     tx.apply(&person(Some(mode("facts_only"))), |spec| {
         spec.file.autonomy.ceiling = Rung::Recommend;
         Ok(vec![Touch::Setup(WriteAct::Setup)])

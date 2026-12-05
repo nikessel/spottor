@@ -3,7 +3,7 @@
 
 mod fixtures;
 
-use fixtures::{Fixture, code, n, today};
+use fixtures::{Fixture, code, n, now, today};
 use spottor::diag::{Code, Registry};
 use spottor::model::history::{Author, Mode, Rung, WriteAct};
 use spottor::model::id::{AreaId, ItemId};
@@ -60,7 +60,7 @@ fn a_write_that_adds_an_error_is_refused_and_nothing_is_written() {
     let before = f.read("areas/CORE/requirements/001.json");
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let err = tx
         .apply(&writer(None), cite_across)
         .unwrap()
@@ -85,7 +85,7 @@ fn an_error_already_there_does_not_block_another_write() {
     f.save();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let id = spottor::model::id::GroupId::new(n(902));
     let written = tx
         .apply(&writer(None), |spec| {
@@ -118,7 +118,7 @@ fn a_second_error_with_the_code_and_subject_of_one_already_there_is_refused() {
     f.save();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let err = tx
         .apply(&writer(None), |spec| {
             let r = AreaId::new(code("CORE"), n(1));
@@ -151,7 +151,7 @@ fn a_write_records_date_act_mode_and_author() {
     let f = fixture();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let r: ItemId = "CORE-R001".parse().unwrap();
     let rr = r.clone();
     tx.apply(&writer(None), move |spec| {
@@ -182,7 +182,7 @@ fn a_write_naming_the_mode_of_an_old_record_is_refused() {
     let f = fixture();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let r: ItemId = "CORE-R001".parse().unwrap();
     let old: Mode = "before:recommend:agent_first".parse().unwrap();
     let err = tx
@@ -206,7 +206,7 @@ fn a_write_above_its_ceiling_is_refused() {
     f.save();
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let r: ItemId = "CORE-R001".parse().unwrap();
     let err = tx
         .apply(&writer(Some(Mode::Autonomous)), |_| {
@@ -233,7 +233,7 @@ fn a_dry_run_shows_the_diff_and_writes_nothing() {
     let registry = Registry::standard();
     let _held = LockGuard::acquire(&f.repo().lock_path()).unwrap();
     // A dry run takes no lock, so it runs while another run holds it.
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, true).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, true, now()).unwrap();
     let r: ItemId = "CORE-R001".parse().unwrap();
     let written = tx
         .apply(&writer(None), move |spec| {
@@ -266,7 +266,8 @@ fn a_write_while_the_lock_is_held_is_refused_at_once() {
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
     let _held = LockGuard::acquire(&f.repo().lock_path()).unwrap();
-    let err = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap_err();
+    let err =
+        Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap_err();
     assert!(matches!(err, TxError::Lock(_)), "{err}");
 }
 
@@ -280,7 +281,7 @@ fn a_spec_in_a_newer_compatible_format_is_not_written() {
     f.write_raw("spec.json", &text);
     let config = Config::load(&f.repo(), &f.spec_dir()).unwrap();
     let registry = Registry::standard();
-    match Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false) {
+    match Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()) {
         Err(TxError::NewerFormat(v)) => assert_eq!(v.to_string(), "0.2.9"),
         Err(other) => panic!("refused for another reason: {other}"),
         Ok(_) => panic!("opened a newer minor format for writing"),

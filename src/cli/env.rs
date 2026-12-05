@@ -4,6 +4,7 @@ use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
+use jiff::Timestamp;
 use jiff::civil::Date;
 
 use super::{Cli, CliError};
@@ -41,6 +42,8 @@ pub struct Env {
     pub spec: Option<PathBuf>,
     /// Today.
     pub today: Date,
+    /// Now, as the clock read once at the start of the run.
+    pub now: Timestamp,
     /// Write or dry run.
     pub run: Run,
     /// Output format.
@@ -50,25 +53,25 @@ pub struct Env {
     author: Option<String>,
     loosen: bool,
     release: Option<semver::Version>,
+    user_config: Option<PathBuf>,
 }
 
 impl Env {
     /// Resolve from the parsed command line.
     pub fn from_cli(cli: &Cli) -> Result<Env, CliError> {
         // Canonical, as the root is: a symlinked directory then still lies inside the root.
-        let cwd = std::env::current_dir()?;
-        let cwd = std::fs::canonicalize(&cwd).unwrap_or(cwd);
+        let cwd = std::fs::canonicalize(std::env::current_dir()?)?;
+        let now = Timestamp::now();
         let today = match cli.date {
             Some(d) => d,
-            None => jiff::Timestamp::now()
-                .to_zoned(jiff::tz::TimeZone::UTC)
-                .date(),
+            None => now.to_zoned(jiff::tz::TimeZone::UTC).date(),
         };
         Ok(Env {
             cwd,
             repo: cli.repo.clone(),
             spec: cli.spec.clone(),
             today,
+            now,
             run: if cli.dry_run { Run::DryRun } else { Run::Write },
             format: cli.format,
             mode: cli.mode.clone(),
@@ -76,6 +79,7 @@ impl Env {
             author: cli.author.clone(),
             loosen: cli.loosen,
             release: cli.release.clone(),
+            user_config: user_config_dir(),
         })
     }
 
@@ -86,7 +90,12 @@ impl Env {
 
     /// The repository.
     pub fn repo(&self) -> Result<Repo, CliError> {
-        Ok(Repo::discover(self.start())?)
+        self.repo_at(self.start())
+    }
+
+    /// The repository at or above `start`.
+    pub fn repo_at(&self, start: &Path) -> Result<Repo, CliError> {
+        Ok(Repo::discover(start)?.with_user_config(self.user_config.clone()))
     }
 
     /// How to print diagnostics: colour only on a terminal (and never with `NO_COLOR`).
@@ -157,10 +166,11 @@ impl Env {
     /// Where the run is, relative to the root (`""` at the root, or when it runs outside it): the
     /// directory a typed selector is read from.
     pub fn here(&self, repo: &Repo) -> String {
-        self.cwd
-            .strip_prefix(&repo.root)
-            .map(|p| p.to_string_lossy().replace('\\', "/"))
-            .unwrap_or_default()
+        match self.cwd.strip_prefix(&repo.root) {
+            Ok(p) => p.to_string_lossy().replace('\\', "/"),
+            // Outside the root, a selector is read from the root.
+            Err(_) => String::new(),
+        }
     }
 
     /// The configuration for a spec directory.
@@ -236,5 +246,16 @@ impl Env {
             ));
         }
         Ok(name)
+    }
+}
+
+/// The user's configuration directory: `$XDG_CONFIG_HOME`, else `$HOME/.config`; an empty variable
+/// counts as unset. `None` where neither is set.
+fn user_config_dir() -> Option<PathBuf> {
+    let set = |name| std::env::var_os(name).filter(|v| !v.is_empty());
+    match (set("XDG_CONFIG_HOME"), set("HOME")) {
+        (Some(x), _) => Some(PathBuf::from(x)),
+        (None, Some(h)) => Some(PathBuf::from(h).join(".config")),
+        (None, None) => None,
     }
 }

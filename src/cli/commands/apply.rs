@@ -43,7 +43,14 @@ pub fn transact_why(
         why,
         ..env.writer(&repo)?
     };
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let mut said = String::new();
     let changed = tx.apply(&writer, |spec| {
         let done = change(spec)?;

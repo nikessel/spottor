@@ -3,7 +3,6 @@
 //! yet; `anchor <WONT-nnn/gN>` does the same for what enforces a guard of a non-goal; and the fix
 //! `check --fix` makes for anchors that moved.
 
-use crate::cli::output::{stderrln, stdout, stdoutln};
 use std::path::Path;
 
 use super::super::env::Run;
@@ -14,6 +13,7 @@ use crate::anchor::resolve::{Resolver, Selected, Selection};
 use crate::anchor::selector::{SelectorError, Target, rebase};
 use crate::anchor::{AnchorError, resolver};
 use crate::auto::code_mode::{CodeModeArg, Recorded, hold_to_ceilings, record_code};
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
@@ -306,7 +306,14 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         removed.push((written, forms));
     }
 
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let mut kept: Vec<Selected> = Vec::new();
     let mut report: Vec<String> = Vec::new();
     let mut held = id.clone();
@@ -512,7 +519,14 @@ pub fn fix_moved(
 ) -> Result<Vec<String>, CliError> {
     let registry = Registry::standard();
     let res = resolver(repo, config)?;
-    let tx = Transaction::open(repo, dir, config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        repo,
+        dir,
+        config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let spec = tx.spec();
     let mut moves: Vec<(Selector, Selector)> = Vec::new();
     for (sel, record) in &spec.code {

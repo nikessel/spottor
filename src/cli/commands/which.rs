@@ -1,7 +1,6 @@
 //! `which FILE[:LINE]`: the items that govern a file or one of its lines; for a file none governs,
 //! the items that govern the files beside it.
 
-use crate::cli::output::{stderrln, stdoutln};
 use std::path::Path;
 
 use serde_json::json;
@@ -10,6 +9,7 @@ use super::super::{CliError, Env, OutputFormat};
 use crate::anchor::resolver;
 use crate::anchor::selector::RelPath;
 use crate::anchor::which::{Governing, Which, which};
+use crate::cli::output::{stderrln, stdoutln};
 use crate::store::load::{Outcome, load};
 
 /// Arguments of `which`.

@@ -216,13 +216,14 @@ fn run_checks(spec: &Spec, base: &Base<'_>, today: Date) -> Vec<Diagnostic> {
 }
 
 impl<'a> Transaction<'a, Opened> {
-    /// Load the spec in `dir` for a write.
+    /// Load the spec in `dir` for a write that happens at `now` (for the activity log).
     pub fn open(
         repo: &Repo,
         dir: &Path,
         config: &'a Config,
         registry: &'a Registry,
         dry_run: bool,
+        now: jiff::Timestamp,
     ) -> Result<Self, TxError> {
         let access = if dry_run {
             Access::DryRun
@@ -238,7 +239,7 @@ impl<'a> Transaction<'a, Opened> {
             return Err(TxError::NewerFormat(v));
         }
         let before = render(&loaded.spec)?;
-        let auto = crate::auto::TxState::open(repo, dir, config)?;
+        let auto = crate::auto::TxState::open(repo, dir, config, now)?;
         Ok(Transaction {
             base: Base {
                 repo: repo.clone(),
@@ -258,12 +259,6 @@ impl<'a> Transaction<'a, Opened> {
     /// The spec as loaded.
     pub fn spec(&self) -> &Spec {
         &self.base.loaded.spec
-    }
-
-    /// Set the time of the write, for the activity log (the clock by default).
-    pub fn at(mut self, now: jiff::Timestamp) -> Self {
-        self.base.auto.at(now);
-        self
     }
 
     /// Apply a change in memory, then record a write (date, act, mode, author) on everything it

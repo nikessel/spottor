@@ -358,7 +358,7 @@ fn render_into(seq: &[Tok], depth: usize, out: &mut String) {
 mod tests {
     use super::*;
 
-    fn same(a: &str, b: &str) {
+    fn assert_same(a: &str, b: &str) {
         assert_eq!(
             fixed_text(a).unwrap(),
             fixed_text(b).unwrap(),
@@ -366,7 +366,7 @@ mod tests {
         );
     }
 
-    fn differ(a: &str, b: &str) {
+    fn assert_differ(a: &str, b: &str) {
         assert_ne!(
             fixed_text(a).unwrap(),
             fixed_text(b).unwrap(),
@@ -376,7 +376,7 @@ mod tests {
 
     #[test]
     fn layout_comments_and_docs_do_not_count() {
-        same(
+        assert_same(
             "/// Adds.\nfn add(a: u8, b: u8) -> u8 { a + b }",
             "// a note\nfn add(\n    a: u8, // first\n    b: u8,\n) -> u8 {\n    /* sum */ a + b\n}",
         );
@@ -384,19 +384,19 @@ mod tests {
 
     #[test]
     fn what_rustfmt_adds_does_not_count() {
-        same(
+        assert_same(
             "fn f(x: Option<u8>) -> u8 { match x { Some(v) => { v } None => 0, } }",
             "fn f(x: Option<u8>) -> u8 {\n    match x {\n        Some(v) => v,\n        None => 0,\n    }\n}",
         );
-        same(
+        assert_same(
             "fn f() -> u8 { loop { return 1 } }",
             "fn f() -> u8 { loop { return 1; } }",
         );
-        same(
+        assert_same(
             "fn f() { let g = |x: u8| { x + 1 }; }",
             "fn f() { let g = |x: u8| x + 1; }",
         );
-        same(
+        assert_same(
             "mod m { use b::{y, x}; use a::{c}; mod q; mod p; }",
             "mod m { use a::c; use b::{x, y,}; mod p; mod q; }",
         );
@@ -404,17 +404,17 @@ mod tests {
 
     #[test]
     fn lint_levels_do_not_count_but_other_attributes_do() {
-        same(
+        assert_same(
             "#[allow(dead_code)]\nfn f() {}",
             "#[expect(clippy::x)]\n#[deny(warnings)]\nfn f() {}",
         );
-        differ("#[cfg(test)]\nfn f() {}", "fn f() {}");
+        assert_differ("#[cfg(test)]\nfn f() {}", "fn f() {}");
     }
 
     #[test]
     fn a_change_of_meaning_counts() {
-        differ("fn f() -> u8 { 1 }", "fn f() -> u8 { 2 }");
-        differ("fn f() { a(); b(); }", "fn f() { b(); a(); }");
-        differ("fn f() -> (u8,) { (1,) }", "fn f() -> (u8) { (1) }");
+        assert_differ("fn f() -> u8 { 1 }", "fn f() -> u8 { 2 }");
+        assert_differ("fn f() { a(); b(); }", "fn f() { b(); a(); }");
+        assert_differ("fn f() -> (u8,) { (1,) }", "fn f() -> (u8) { (1) }");
     }
 }

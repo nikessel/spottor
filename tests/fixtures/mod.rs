@@ -55,6 +55,11 @@ pub fn today() -> Date {
     Date::constant(2026, 11, 25)
 }
 
+/// The time a write in a test happens at: noon of [`today`], UTC.
+pub fn now() -> jiff::Timestamp {
+    "2026-11-25T12:00:00Z".parse().expect("a valid timestamp")
+}
+
 /// A repository in a temporary directory with one spec at `spec/`.
 pub struct Fixture {
     pub dir: tempfile::TempDir,

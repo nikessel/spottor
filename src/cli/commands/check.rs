@@ -1,12 +1,12 @@
 //! `check`: load the specs a run covers, run the registry, print, set the exit code.
 //! With `--base REV`, only what is new against that commit is reported.
 
-use crate::cli::output::{stderrln, stdoutln};
 use std::collections::BTreeSet;
 
 use super::super::git::{Git, Snapshot};
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
+use crate::cli::output::{stderrln, stdoutln};
 use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Floor, Level, Registry, Subject};
 use crate::model::Spec;
 use crate::model::spec::Resolution;

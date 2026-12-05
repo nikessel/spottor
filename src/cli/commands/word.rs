@@ -2,13 +2,13 @@
 //! shared by every spec that names it; a removal that leaves a spec with a word it no longer
 //! knows is refused, as a write that adds an error is.
 
-use crate::cli::output::{stdout, stdoutln};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use super::super::env::Run;
 use super::super::output::print_refusal;
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::{Code, Level, Leveled, Subject};
 use crate::lang::check_with;
 use crate::lang::token::{TokenKind, tokenize};

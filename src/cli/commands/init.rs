@@ -1,14 +1,16 @@
 //! `init` and `new spec`: create `spottor.toml` (if absent) and a spec, leading with the autonomy
 //! setup; `init` where it runs, `new spec` in a named directory.
 
-use crate::cli::output::{stdout, stdoutln};
 use std::collections::BTreeMap;
+use std::ffi::OsStr;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 use super::super::env::Run;
 use super::super::git::{Git, GitError};
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::model::Spec;
 use crate::model::history::{Mode, Rung, WorkMode, WriteAct, WriteRecord};
 use crate::model::setup::{
@@ -86,14 +88,7 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
             ceiling.as_str()
         )));
     }
-    let start = fs::canonicalize(&env.cwd).unwrap_or_else(|_| env.cwd.clone());
-    let repo = match Repo::find(&start)? {
-        Some(r) => r,
-        None => Repo {
-            root: env.cwd.clone(),
-            git_dir: None,
-        },
-    };
+    let repo = env.repo_at(&env.cwd)?;
     let held = |d: &Path| d.join(crate::store::repo::SPEC_FILE).is_file();
     let around = dir
         .ancestors()
@@ -110,10 +105,10 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
             )
         }));
     }
-    fs::create_dir_all(&dir)?;
-    let dir = fs::canonicalize(&dir)?;
+    // The directory is made by the first write into it, under the lock; a dry run makes none.
+    let dir = canonical_to_be(&dir)?;
     let repo = match Repo::find(&dir)? {
-        Some(r) => r,
+        Some(r) => r.with_user_config(repo.user_config().map(Path::to_owned)),
         None => repo,
     };
     let writer = env.writer(&repo)?;
@@ -189,6 +184,26 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
         "ids are final only once merged into `{main}` (set `main_branch` in [spec] of {CONFIG_FILE} to change it); a merge that brings two items with one id conflicts in git, and `spottor check` reports any id held twice"
     )?;
     Ok(0)
+}
+
+/// `dir` made canonical, where its last parts may not exist yet: the nearest ancestor that exists
+/// is resolved, and the parts below it are kept as they are.
+fn canonical_to_be(dir: &Path) -> io::Result<PathBuf> {
+    let mut below: Vec<&OsStr> = Vec::new();
+    let mut at = dir;
+    loop {
+        match fs::canonicalize(at) {
+            Ok(found) => return Ok(below.iter().rev().fold(found, |p, part| p.join(part))),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => match (at.file_name(), at.parent()) {
+                (Some(part), Some(parent)) => {
+                    below.push(part);
+                    at = parent;
+                }
+                _ => return Err(e),
+            },
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 /// A directory as messages name it: relative to the root, `.` for the root itself.

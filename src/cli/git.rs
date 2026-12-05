@@ -3,13 +3,12 @@
 //! git is needed for history only. Every call runs the `git` program in the working tree's root;
 //! a command that needs history in a directory with no repository says that it needs git.
 
-use std::fs;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use crate::store::Repo;
 use crate::store::load::{Outcome, load};
+use crate::store::{Repo, Scratch, ScratchError};
 
 /// Why git could not answer.
 #[derive(Debug, thiserror::Error)]
@@ -56,14 +55,8 @@ pub enum GitError {
     #[error(transparent)]
     Load(#[from] crate::store::load::LoadError),
     /// A file could not be written while copying the spec out of git.
-    #[error("cannot write {}: {source}", path.display())]
-    Io {
-        /// The path.
-        path: PathBuf,
-        /// The cause.
-        #[source]
-        source: io::Error,
-    },
+    #[error(transparent)]
+    Scratch(#[from] ScratchError),
 }
 
 /// Where the main branch was found.
@@ -226,7 +219,7 @@ impl Git {
 
     /// Copy the files under `path` (relative to the root) at `commit` into `into`, keeping their
     /// paths. Returns whether the commit holds anything there.
-    pub fn export(&self, commit: &Commit, path: &Path, into: &Path) -> Result<bool, GitError> {
+    pub fn export(&self, commit: &Commit, path: &Path, into: &Scratch) -> Result<bool, GitError> {
         let rel = path.to_string_lossy().into_owned();
         let mut ls_args = vec!["ls-tree", "-r", "-z", commit.0.as_str()];
         // A spec at the root of the working tree takes the whole tree.
@@ -257,15 +250,7 @@ impl Git {
         }
         let contents = self.cat_blobs(&blobs)?;
         for ((_, file), bytes) in blobs.iter().zip(contents) {
-            let dest = into.join(file);
-            let io_err = |source| GitError::Io {
-                path: dest.clone(),
-                source,
-            };
-            if let Some(dir) = dest.parent() {
-                fs::create_dir_all(dir).map_err(io_err)?;
-            }
-            fs::write(&dest, bytes).map_err(io_err)?;
+            into.write(file, &bytes)?;
         }
         Ok(true)
     }
@@ -323,15 +308,15 @@ impl Git {
         rel: &Path,
         scratch: &str,
     ) -> Result<Option<Outcome>, GitError> {
-        let into = repo.state_dir().join("history").join(scratch);
-        clear(&into)?;
+        let into = Scratch::fresh(repo, scratch)?;
         let found = self.export(commit, rel, &into)?;
-        let outcome = if found && into.join(rel).join("spec.json").is_file() {
-            Some(load(&into.join(rel), rel)?)
+        let at = into.root().join(rel);
+        let outcome = if found && at.join("spec.json").is_file() {
+            Some(load(&at, rel)?)
         } else {
             None
         };
-        clear(&into)?;
+        into.remove()?;
         Ok(outcome)
     }
 }
@@ -343,13 +328,8 @@ impl Git {
 pub struct Snapshot {
     /// The copied tree, as a repository.
     pub repo: Repo,
-}
-
-impl Drop for Snapshot {
-    fn drop(&mut self) {
-        // A copy left behind is cleared again before the next snapshot of the same name.
-        let _ = fs::remove_dir_all(&self.repo.root);
-    }
+    /// The directory it is copied into, held so the copy lasts as long as the snapshot.
+    _copy: Scratch,
 }
 
 impl Git {
@@ -360,31 +340,12 @@ impl Git {
         commit: &Commit,
         scratch: &str,
     ) -> Result<Snapshot, GitError> {
-        let into = repo.state_dir().join("history").join(scratch);
-        clear(&into)?;
-        fs::create_dir_all(&into).map_err(|source| GitError::Io {
-            path: into.clone(),
-            source,
-        })?;
-        let snapshot = Snapshot {
-            repo: Repo {
-                root: into,
-                git_dir: None,
-            },
-        };
-        self.export(commit, Path::new(""), &snapshot.repo.root)?;
-        Ok(snapshot)
-    }
-}
-
-fn clear(dir: &Path) -> Result<(), GitError> {
-    match fs::remove_dir_all(dir) {
-        Ok(()) => Ok(()),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
-        Err(source) => Err(GitError::Io {
-            path: dir.to_owned(),
-            source,
-        }),
+        let tree = Scratch::fresh(repo, scratch)?;
+        self.export(commit, Path::new(""), &tree)?;
+        Ok(Snapshot {
+            repo: repo.without_git(tree.root().to_owned()),
+            _copy: tree,
+        })
     }
 }
 

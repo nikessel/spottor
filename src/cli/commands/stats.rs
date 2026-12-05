@@ -1,13 +1,13 @@
 //! `stats on-behalf|active`: the decisions an agent took for an owner (least sure first), and the
 //! active time of each owner.
 
-use crate::cli::output::stdoutln;
 use serde::Serialize;
 
 use super::super::{CliError, Env, OutputFormat};
 use crate::auto::activity;
 use crate::auto::config::ActivitySection;
 use crate::auto::stats::{hours_minutes, on_behalf};
+use crate::cli::output::stdoutln;
 use crate::model::Spec;
 use crate::store::load::{Outcome, load};
 
@@ -80,7 +80,8 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
         }
         Report::Active => {
             let log = activity::readable(&spec.activity)?;
-            let time = activity::active_time(log, settings.timeout, activity::now()?);
+            let time =
+                activity::active_time(log, settings.timeout, activity::to_the_second(env.now)?);
             for (owner, d) in &time {
                 if json {
                     json_line(&serde_json::json!({"owner": owner, "seconds": d.as_secs()}))?;

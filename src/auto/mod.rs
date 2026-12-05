@@ -112,8 +112,14 @@ pub struct TxState {
 }
 
 impl TxState {
-    /// On opening a write: read `[activity]` and refuse a write to another spec where configured.
-    pub fn open(repo: &Repo, dir: &Path, config: &Config) -> Result<TxState, AutoError> {
+    /// On opening a write at `now`: read `[activity]` and refuse a write to another spec where
+    /// configured.
+    pub fn open(
+        repo: &Repo,
+        dir: &Path,
+        config: &Config,
+        now: Timestamp,
+    ) -> Result<TxState, AutoError> {
         let settings = ActivitySection::of(config)?;
         let other = activity::other_than_current(repo, dir)?;
         if let (Some(current), OtherSpec::Refuse) = (&other, settings.other_spec) {
@@ -126,16 +132,11 @@ impl TxState {
             settings,
             repo: repo.clone(),
             dir: dir.to_owned(),
-            now: activity::now()?,
+            now: activity::to_the_second(now)?,
             other,
             owner: None,
             notes: Vec::new(),
         })
-    }
-
-    /// Set the time the write happens at (the clock by default).
-    pub fn at(&mut self, now: Timestamp) {
-        self.now = now;
     }
 
     /// After the change is made in memory: hold writes needing an owner to an active one, where

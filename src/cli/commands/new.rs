@@ -1,7 +1,6 @@
 //! `new <kind>`: one subcommand per kind, each with only its own flags, all through the transaction;
 //! and `new spec`, which creates a spec as `init` does, in a named directory.
 
-use crate::cli::output::{stdout, stdoutln};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
@@ -13,6 +12,7 @@ use super::super::{CliError, Env};
 use super::apply::{current, current_of};
 use super::context::{ContextEdit, ContextFile, write_context};
 use super::options::{OptionsFile, write_options};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::ItemKind;
 use crate::model::Spec;
@@ -622,7 +622,14 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let today = env.today;
     let context = cmd.context()?;
     let options_file = cmd.options()?;
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let mut created: Option<String> = None;
     let changed = match cmd {
         // Dispatched above, before any spec is looked for.

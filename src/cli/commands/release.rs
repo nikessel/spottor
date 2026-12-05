@@ -1,7 +1,6 @@
 //! `spottor release VERSION`: record a release, after the release check, and start the review of
 //! the items it ships that are not locked; `release plan|unplan VERSION`; `release answer CHK-NNN`.
 
-use crate::cli::output::{stderrln, stdout, stdoutln};
 use std::collections::{BTreeMap, BTreeSet};
 
 use semver::Version;
@@ -9,6 +8,7 @@ use semver::Version;
 use super::super::env::Run;
 use super::super::{CliError, Env, OutputFormat};
 use super::apply::{Done, refuse, transact};
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::history::{Answer, Author, Mode, WriteAct};
@@ -141,7 +141,14 @@ fn record(env: &Env, version: &Version) -> Result<u8, CliError> {
         .ok()
         .and_then(|g| g.find_commit("HEAD").ok().flatten())
         .map(|c| c.0);
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     if let Err(refused) = crate::rel::check(tx.spec(), version) {
         print_refused(env.format, version, &refused)?;
         return Ok(1);

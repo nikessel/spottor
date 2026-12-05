@@ -26,9 +26,8 @@ pub fn owner_of(author: &Author) -> &str {
     }
 }
 
-/// Now, to the second (the log keeps whole seconds).
-pub fn now() -> Result<Timestamp, AutoError> {
-    let t = Timestamp::now();
+/// `t` to the second (the log keeps whole seconds).
+pub fn to_the_second(t: Timestamp) -> Result<Timestamp, AutoError> {
     Ok(Timestamp::from_second(t.as_second())?)
 }
 

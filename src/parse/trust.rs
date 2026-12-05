@@ -69,16 +69,9 @@ struct List {
     allowed: Vec<Allowed>,
 }
 
-/// The file that lists the allowed parsers.
-pub fn list_path() -> Result<PathBuf, TrustError> {
-    let base = match (
-        std::env::var_os("XDG_CONFIG_HOME"),
-        std::env::var_os("HOME"),
-    ) {
-        (Some(x), _) if !x.is_empty() => PathBuf::from(x),
-        (_, Some(h)) if !h.is_empty() => PathBuf::from(h).join(".config"),
-        _ => return Err(TrustError::NoHome),
-    };
+/// The file that lists the allowed parsers, in the user's configuration directory.
+pub fn list_path(repo: &Repo) -> Result<PathBuf, TrustError> {
+    let base = repo.user_config().ok_or(TrustError::NoHome)?;
     Ok(base.join("spottor").join("allowed-parsers.json"))
 }
 
@@ -127,7 +120,7 @@ fn entry(repo: &Repo, spec: &CustomSpec) -> Result<Allowed, TrustError> {
 
 /// Whether the user allowed this parser, as its programs are now.
 pub fn is_allowed(repo: &Repo, spec: &CustomSpec) -> Result<bool, TrustError> {
-    let list = read_list(&list_path()?)?;
+    let list = read_list(&list_path(repo)?)?;
     let want = entry(repo, spec)?;
     Ok(list.allowed.contains(&want))
 }
@@ -135,7 +128,7 @@ pub fn is_allowed(repo: &Repo, spec: &CustomSpec) -> Result<bool, TrustError> {
 /// Allow a parser (replacing an earlier entry for the same repository and extension); the list is
 /// written only when `write` is set (a dry run checks the parser and writes nothing).
 pub fn allow(repo: &Repo, spec: &CustomSpec, write: bool) -> Result<(), TrustError> {
-    let path = list_path()?;
+    let path = list_path(repo)?;
     let mut list = read_list(&path)?;
     let want = entry(repo, spec)?;
     list.allowed
@@ -150,7 +143,7 @@ pub fn allow(repo: &Repo, spec: &CustomSpec, write: bool) -> Result<(), TrustErr
 /// Withdraw the allowance of the parser for an extension in a repository; the list is written only
 /// when `write` is set.
 pub fn revoke(repo: &Repo, ext: &str, write: bool) -> Result<bool, TrustError> {
-    let path = list_path()?;
+    let path = list_path(repo)?;
     let mut list = read_list(&path)?;
     let before = list.allowed.len();
     list.allowed

@@ -2,13 +2,13 @@
 //! is rewritten and the old id leads to the item. `move --collisions` renumbers the items of this
 //! branch whose ids the main branch gives to other items.
 
-use crate::cli::output::stdoutln;
 use std::collections::BTreeSet;
 
 use super::super::git::Git;
 use super::super::rename::{OldId, Renamed, rename};
 use super::super::{CliError, Env};
 use super::apply::{Done, refuse, transact};
+use crate::cli::output::stdoutln;
 use crate::model::id::{AreaCode, AreaId, ItemId, Number, ReportId, SpecId};
 use crate::model::spec::Fate;
 use crate::model::{ItemKind, Spec};

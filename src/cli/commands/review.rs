@@ -1,11 +1,11 @@
 //! `review <ID|AREA>`: record the revisions an item now rests on, its next review point and a note.
 
-use crate::cli::output::{stdout, stdoutln};
 use jiff::civil::Date;
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
 use super::apply::{current, current_target};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::context::ReviewOutcome;
@@ -100,7 +100,14 @@ pub fn write_change(
     let config = env.config(&repo, &dir)?;
     let registry = Registry::standard();
     let writer = env.writer(&repo)?;
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let changed = tx.apply(&writer, |spec| change(spec, &config))?;
     let written = changed.check(env.today)?.commit()?;
     super::super::output::print_notes(&written.notes)?;

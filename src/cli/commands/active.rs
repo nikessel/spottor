@@ -1,6 +1,5 @@
 //! `active on|off|status`: the owner toggles whether they are active; each period is logged.
 
-use crate::cli::output::{stdout, stdoutln};
 use std::path::Path;
 
 use jiff::Timestamp;
@@ -10,6 +9,7 @@ use super::super::{CliError, Env};
 use crate::auto::activity::{self, On};
 use crate::auto::config::ActivitySection;
 use crate::auto::{AutoError, activity::owner_of};
+use crate::cli::output::{stdout, stdoutln};
 use crate::model::activity::{ACTIVITY_LOG, ActivityLog, PeriodState};
 use crate::model::history::Author;
 use crate::store::{LockGuard, Repo};
@@ -73,7 +73,7 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
     let settings = ActivitySection::of(&config)?;
     let now = match args.at {
         Some(t) => t,
-        None => activity::now()?,
+        None => activity::to_the_second(env.now)?,
     };
     if args.toggle == Toggle::Status {
         return status(&repo, &dir, &settings, now);
