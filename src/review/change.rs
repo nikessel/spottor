@@ -16,6 +16,7 @@ use crate::model::link::{Citations, Pin};
 use crate::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
 use crate::model::reviewlog::ReviewNote;
 use crate::model::spec::ItemRef;
+use crate::model::text::NonEmptyText;
 use crate::model::{ItemKind, grade::Grade};
 use crate::write::{ChangeError, Touch};
 
@@ -506,22 +507,17 @@ pub fn defer(
 ///
 /// # Errors
 ///
-/// Fails with `ChangeError::Refused` when the event is already declared, the way to know it is
-/// empty, or the backstop is not after today.
+/// Fails with `ChangeError::Refused` when the event is already declared or the backstop is not
+/// after today.
 pub fn declare(
     spec: &mut Spec,
     name: &EventName,
-    how_you_will_know: String,
+    how_you_will_know: NonEmptyText,
     backstop: Date,
     today: Date,
 ) -> Result<Vec<Touch>, ChangeError> {
     if spec.file.events.contains_key(name) {
         return Err(refused(format!("event `{name}` is already declared")));
-    }
-    if how_you_will_know.trim().is_empty() {
-        return Err(refused(format!(
-            "say how you will know that `{name}` happened"
-        )));
     }
     if backstop <= today {
         return Err(refused(format!(

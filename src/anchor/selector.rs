@@ -11,6 +11,8 @@
 
 use std::fmt;
 
+use crate::model::text::NonEmptyText;
+
 /// A path relative to the repository root, written with `/`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct RelPath(String);
@@ -214,12 +216,11 @@ impl Target {
             });
         }
         if let Some((file, slug)) = s.rsplit_once('#') {
-            if slug.is_empty() {
-                return Err(SelectorError::BadHeading(s.to_owned()));
-            }
+            let slug =
+                NonEmptyText::new(slug).map_err(|_| SelectorError::BadHeading(s.to_owned()))?;
             return Ok(Target::Heading {
                 file: RelPath::parse(file)?,
-                slug: slug.to_owned(),
+                slug: slug.into(),
             });
         }
         if let Some((file, range)) = s.rsplit_once(':') {

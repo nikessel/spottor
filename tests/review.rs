@@ -26,6 +26,7 @@ use spottor::model::id::{AreaId, AssumptionId, DecisionId, ItemId, RequirementId
 use spottor::model::kinds::{Assumption, Verdict};
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
+use spottor::model::text::NonEmptyText;
 use spottor::review::deferral::{Holder, deferred};
 use spottor::review::points::Clock;
 use spottor::store::Config;
@@ -128,7 +129,7 @@ fn named(fx: &mut Fixture, name: &str, backstop: &str, fired: Option<&str>) -> P
     fx.spec.file.events.insert(
         name.clone(),
         NamedEvent {
-            how_you_will_know: "A user opens an issue.".into(),
+            how_you_will_know: NonEmptyText::new("A user opens an issue.").unwrap(),
             backstop: date(backstop),
             fired: fired.map(date),
         },

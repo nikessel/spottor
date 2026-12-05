@@ -341,7 +341,10 @@ fn a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it() {
         .unwrap()
         .core
         .allow
-        .insert(Code::JoinedActs, "The two are one aim.".into())
+        .insert(
+            Code::JoinedActs,
+            spottor::model::text::NonEmptyText::new("The two are one aim.").unwrap(),
+        )
         .unwrap();
     assert_eq!(lang_codes(&f), vec![]);
     // A need's response, what follows `to`, is held to one act as well.

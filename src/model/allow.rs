@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::diag::{Code, Floor};
+use crate::model::text::NonEmptyText;
 
 /// The codes an item allows on itself, each with the reason (a sentence, or `@key` naming a
 /// shared reason of the spec). A code that does not exist, a code that always stays an error, or an
@@ -12,7 +13,7 @@ use crate::diag::{Code, Floor};
 ///
 /// On disk, a map from code id (`L005`) to reason; a code's name is read too, and written as its id.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Allows(BTreeMap<Code, String>);
+pub struct Allows(BTreeMap<Code, NonEmptyText>);
 
 impl Allows {
     /// No code allowed.
@@ -22,21 +23,17 @@ impl Allows {
 
     /// The reason the item gives for `code`, if it allows it.
     pub fn reason(&self, code: Code) -> Option<&str> {
-        self.0.get(&code).map(String::as_str)
+        self.0.get(&code).map(NonEmptyText::as_str)
     }
 
-    /// Allow `code` with `reason`; a code that always stays an error, or an empty reason, is refused.
+    /// Allow `code` with `reason`; a code that always stays an error is refused.
     ///
     /// # Errors
     ///
-    /// Fails with `AllowError::Fixed` when the code always stays an error, and with
-    /// `AllowError::NoReason` when the reason is blank.
-    pub fn insert(&mut self, code: Code, reason: String) -> Result<(), AllowError> {
+    /// Fails with `AllowError::Fixed` when the code always stays an error.
+    pub fn insert(&mut self, code: Code, reason: NonEmptyText) -> Result<(), AllowError> {
         if code.floor() == Floor::Fixed {
             return Err(AllowError::Fixed(code.id()));
-        }
-        if reason.trim().is_empty() {
-            return Err(AllowError::NoReason(code.id()));
         }
         self.0.insert(code, reason);
         Ok(())
@@ -67,7 +64,8 @@ pub enum AllowError {
 impl Serialize for Allows {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         // Sorted by id, as every map keyed by name is on disk.
-        let by_id: BTreeMap<&str, &String> = self.0.iter().map(|(c, r)| (c.id(), r)).collect();
+        let by_id: BTreeMap<&str, &NonEmptyText> =
+            self.0.iter().map(|(c, r)| (c.id(), r)).collect();
         s.collect_map(by_id)
     }
 }
@@ -79,6 +77,8 @@ impl<'de> Deserialize<'de> for Allows {
         for (key, reason) in raw {
             let code = Code::find(&key)
                 .ok_or_else(|| serde::de::Error::custom(AllowError::UnknownCode(key.clone())))?;
+            let reason = NonEmptyText::new(reason)
+                .map_err(|_| serde::de::Error::custom(AllowError::NoReason(code.id())))?;
             out.insert(code, reason).map_err(serde::de::Error::custom)?;
         }
         Ok(out)
@@ -110,7 +110,7 @@ mod tests {
         assert!(serde_json::from_str::<Allows>(r#"{"M001": "It is fine."}"#).is_err());
         let mut a = Allows::default();
         assert_eq!(
-            a.insert(Code::IdHeldTwice, "It is fine.".into()),
+            a.insert(Code::IdHeldTwice, NonEmptyText::new("It is fine.").unwrap()),
             Err(AllowError::Fixed("M002"))
         );
     }

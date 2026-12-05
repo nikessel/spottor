@@ -20,6 +20,7 @@ use super::selector::Target;
 use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::Spec;
 use crate::model::id::ItemId;
+use crate::model::text::NonEmptyText;
 use crate::store::{Config, ConfigError};
 
 /// `[govern]`.
@@ -31,10 +32,10 @@ pub struct GovernSection {
     pub dirs: Vec<String>,
     /// Patterns of files no item needs to govern, each with its reason.
     #[serde(default)]
-    pub exclude: BTreeMap<String, String>,
+    pub exclude: BTreeMap<String, NonEmptyText>,
     /// Patterns of files that may hold spec ids, each with its reason.
     #[serde(default)]
-    pub ids_allowed: BTreeMap<String, String>,
+    pub ids_allowed: BTreeMap<String, NonEmptyText>,
 }
 
 impl GovernSection {
@@ -42,21 +43,13 @@ impl GovernSection {
     ///
     /// # Errors
     ///
-    /// Fails with `ConfigError::Section` when the section does not deserialize, a pattern gives no
-    /// reason, or a directory is not relative to the root.
+    /// Fails with `ConfigError::Section` when the section does not deserialize (a pattern with a
+    /// blank reason does not) or a directory is not relative to the root.
     pub fn from_config(config: &Config) -> Result<GovernSection, ConfigError> {
         let Some(mut g) = config.section::<GovernSection>("govern")? else {
             // No section: no governed directories and no exclusions.
             return Ok(GovernSection::default());
         };
-        for (pattern, reason) in g.exclude.iter().chain(&g.ids_allowed) {
-            if reason.trim().is_empty() {
-                return Err(ConfigError::Section {
-                    section: "govern".into(),
-                    message: format!("`{pattern}` gives no reason"),
-                });
-            }
-        }
         for d in &g.dirs {
             if d.is_empty() || d.starts_with('/') || d.split('/').any(|c| c == "..") {
                 return Err(ConfigError::Section {

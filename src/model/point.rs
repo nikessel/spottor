@@ -135,7 +135,7 @@ impl<'de> Deserialize<'de> for EventName {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NamedEvent {
     /// Where to look to know it happened.
-    pub how_you_will_know: String,
+    pub how_you_will_know: NonEmptyText,
     /// The date by which whatever waits on it comes back anyway.
     pub backstop: Date,
     /// When it was fired, once it is.

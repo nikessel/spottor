@@ -11,6 +11,7 @@ use crate::model::Spec;
 use crate::model::context::ReviewOutcome;
 use crate::model::link::{TermName, TermNameError};
 use crate::model::point::{Event, Point};
+use crate::model::text::NonEmptyText;
 use crate::review::change::{self, PersonReview, ReviewRequest};
 use crate::review::due::Cited;
 use crate::review::text::{GradeText, parse_point, parse_target};
@@ -50,7 +51,7 @@ pub struct ReviewArgs {
 pub struct DeclareArgs {
     /// How you will know the named event happened (declares it).
     #[arg(long, value_name = "TEXT", requires = "backstop")]
-    pub know: Option<String>,
+    pub know: Option<NonEmptyText>,
     /// The date by which whatever waits on the named event comes back anyway (declares it).
     #[arg(long, value_name = "DATE", requires = "know")]
     pub backstop: Option<Date>,

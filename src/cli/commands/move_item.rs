@@ -197,6 +197,13 @@ fn collisions(env: &Env, onto: Option<&str>) -> Result<u8, CliError> {
             .filter(|id| !held_at_base.contains(id) && held_on_main.contains(id))
             .filter(|id| !same_item(&mine_files, &main_files, id))
             .collect();
+        #[cfg_attr(
+            dylint_lib = "dev_lints",
+            expect(
+                emptiness_refused_at_runtime,
+                reason = "the items to renumber are found by comparing branches, not taken as input"
+            )
+        )]
         if mine.is_empty() {
             return Err(refuse(format!(
                 "no item of this branch holds an id that {main} gives to another item; nothing to renumber"

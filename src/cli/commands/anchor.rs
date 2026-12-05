@@ -455,6 +455,13 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         }
         // A declared mode is for the code this write names, else for all the requirement's code.
         if declared.is_some() && !names_new {
+#[cfg_attr(
+                dylint_lib = "dev_lints",
+                expect(
+                    emptiness_refused_at_runtime,
+                    reason = "the code the requirement names is read from the spec, not taken as input"
+                )
+            )]
             if own.is_empty() {
                 return Err(refused(format!(
                     "{id} names no code; anchor it first, with --code-mode beside --impl or --enforcer"

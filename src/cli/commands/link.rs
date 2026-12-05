@@ -319,13 +319,14 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
             if let Some(parent) = as_parent(to) {
                 let parents = &mut req.parents;
                 if parents.first.parent == parent {
-                    if parents.later.is_empty() {
+                    // The next parent becomes the first, which needs no reason.
+                    let mut later = std::mem::take(&mut parents.later).into_iter();
+                    let Some(next) = later.next() else {
                         return Err(refuse(format!(
                             "{to} is the only parent of {from}; a requirement needs one, so link another first"
                         )));
-                    }
-                    // The next parent becomes the first, which needs no reason.
-                    let next = parents.later.remove(0);
+                    };
+                    parents.later = later.collect();
                     parents.first = FirstParent {
                         parent: next.parent,
                         pin: next.pin,
