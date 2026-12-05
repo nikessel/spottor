@@ -146,14 +146,22 @@ pub fn parts(
         Err(e) => {
             r.failures_in_a_row += 1;
             if r.failures_in_a_row >= FAILURES_TO_STOP {
-                // Stopping a parser that is already gone has nothing left to report.
-                let _ = r.child.kill();
-                let _ = r.child.wait();
+                stop(&mut r.child);
                 parsers.insert(key, State::Stopped);
             }
             Err(e)
         }
     }
+}
+
+/// Stop a parser for good: kill it and reap it.
+#[expect(
+    clippy::let_underscore_must_use,
+    reason = "a parser being stopped already failed, and one that is already gone has nothing left to report"
+)]
+fn stop(child: &mut Child) {
+    let _ = child.kill();
+    let _ = child.wait();
 }
 
 fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
@@ -209,7 +217,10 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
             let over = kept.len().saturating_sub(STDERR_KEPT);
             kept.drain(..over);
         }
-        // Nobody listens once the run is over.
+        #[expect(
+            clippy::let_underscore_must_use,
+            reason = "once the run is over nobody listens for what the parser said"
+        )]
         let _ = said_tx.send(String::from_utf8_lossy(&kept).trim().to_owned());
     });
     let mut r = Running {
@@ -226,8 +237,7 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
         serde_json::from_str(&line).map_err(|e| fail(spec, format!("a malformed hello: {e}")))?;
     if hello["hello"]["protocol"] != json!(PROTOCOL) {
         // A parser that speaks another protocol never answers right; stop it now.
-        let _ = r.child.kill();
-        let _ = r.child.wait();
+        stop(&mut r.child);
         return Err(fail(
             spec,
             format!("the parser answered hello with {hello}, not protocol {PROTOCOL}"),

@@ -385,8 +385,11 @@ pub struct Snapshot {
 }
 
 impl Drop for Snapshot {
+    #[expect(
+        clippy::let_underscore_must_use,
+        reason = "drop cannot report an error, and a copy left behind is cleared again before the next snapshot of the same name"
+    )]
     fn drop(&mut self) {
-        // A copy left behind is cleared again before the next snapshot of the same name.
         let _ = fs::remove_dir_all(&self.repo.root);
     }
 }

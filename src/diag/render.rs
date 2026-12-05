@@ -1,7 +1,5 @@
 //! Output of diagnostics: as rustc prints them for people, one JSON object per line for programs.
 
-use std::fmt::Write as _;
-
 use serde_json::json;
 
 use super::{Code, Level, Leveled};
@@ -101,7 +99,7 @@ pub fn render(diags: &[Leveled], format: Format) -> Rendered {
                     "path": d.path.as_ref().map(|p| p.display().to_string()),
                     "help": d.help,
                 });
-                let _ = writeln!(text, "{obj}");
+                text.push_str(&format!("{obj}\n"));
             }
             Format::Human { color } => {
                 let (c, b, blue, r) = match (color, l.level) {
@@ -109,19 +107,18 @@ pub fn render(diags: &[Leveled], format: Format) -> Rendered {
                     (true, Level::Deny) => (RED, BOLD, BLUE, RESET),
                     (true, _) => (YELLOW, BOLD, BLUE, RESET),
                 };
-                let _ = writeln!(
-                    text,
-                    "{c}{}[{}]{r}{b}: {} ({}){r}",
+                text.push_str(&format!(
+                    "{c}{}[{}]{r}{b}: {} ({}){r}\n",
                     l.level.label(),
                     d.code.id(),
                     d.message,
                     d.code.name()
-                );
+                ));
                 if let Some(p) = &d.path {
-                    let _ = writeln!(text, "  {blue}-->{r} {}", p.display());
+                    text.push_str(&format!("  {blue}-->{r} {}\n", p.display()));
                 }
                 if let Some(h) = &d.help {
-                    let _ = writeln!(text, "   {blue}={r} {b}help{r}: {h}");
+                    text.push_str(&format!("   {blue}={r} {b}help{r}: {h}\n"));
                 }
                 text.push('\n');
             }

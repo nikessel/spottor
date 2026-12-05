@@ -55,7 +55,9 @@ fn base() -> Lab {
 /// output limit).
 fn reported(lab: &Lab) -> Vec<String> {
     let file = lab.root().join(".git/spottor/check-output.jsonl");
-    let _ = fs::remove_file(&file);
+    if file.exists() {
+        fs::remove_file(&file).unwrap();
+    }
     let o = lab.run(&["--format", "json", "check"]);
     let out = fs::read_to_string(&file)
         .unwrap_or_else(|_| String::from_utf8_lossy(&o.stdout).into_owned());
