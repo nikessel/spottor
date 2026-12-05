@@ -1,6 +1,7 @@
 //! `spottor release VERSION`: record a release, after the release check, and start the review of
 //! the items it ships that are not locked; `release plan|unplan VERSION`; `release answer CHK-NNN`.
 
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use std::collections::{BTreeMap, BTreeSet};
 
 use semver::Version;
@@ -142,7 +143,7 @@ fn record(env: &Env, version: &Version) -> Result<u8, CliError> {
         .map(|c| c.0);
     let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
     if let Err(refused) = crate::rel::check(tx.spec(), version) {
-        print_refused(env.format, version, &refused);
+        print_refused(env.format, version, &refused)?;
         return Ok(1);
     }
     let mut shipped = None;
@@ -159,7 +160,7 @@ fn record(env: &Env, version: &Version) -> Result<u8, CliError> {
     let Some(s) = shipped else {
         return Ok(0);
     };
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     let dry = env.run == Run::DryRun;
     match env.format {
         OutputFormat::Json => {
@@ -173,16 +174,16 @@ fn record(env: &Env, version: &Version) -> Result<u8, CliError> {
                 "dropped": s.dropped.iter().map(ToString::to_string).collect::<Vec<_>>(),
                 "dry_run": dry,
             });
-            println!("{v}");
+            stdoutln!("{v}")?;
         }
         OutputFormat::Human => {
             if dry {
-                print!("{}", written.diff);
+                stdout!("{}", written.diff)?;
             }
-            println!("{}", said(version, &s, dry));
+            stdoutln!("{}", said(version, &s, dry))?;
             if !dry {
                 for f in written.files {
-                    println!("  wrote {}", f.display());
+                    stdoutln!("  wrote {}", f.display())?;
                 }
             }
         }
@@ -224,22 +225,27 @@ fn words(refused: &[Refusal]) -> String {
 }
 
 /// Print why a release was refused: one JSON object, or a line for each reason.
-fn print_refused(format: OutputFormat, version: &Version, refused: &[Refusal]) {
+fn print_refused(
+    format: OutputFormat,
+    version: &Version,
+    refused: &[Refusal],
+) -> Result<(), CliError> {
     match format {
         OutputFormat::Json => {
             let v = serde_json::json!({"version": version.to_string(), "refused": refused});
-            println!("{v}");
+            stdoutln!("{v}")?;
         }
         OutputFormat::Human => {
-            eprintln!("error: release {version} is refused:");
+            stderrln!("error: release {version} is refused:")?;
             for r in refused {
                 match &r.item {
-                    Some(i) => eprintln!("  {i}: {}", r.why),
-                    None => eprintln!("  {}", r.why),
+                    Some(i) => stderrln!("  {i}: {}", r.why)?,
+                    None => stderrln!("  {}", r.why)?,
                 }
             }
         }
     }
+    Ok(())
 }
 
 fn plan(env: &Env, version: Version) -> Result<u8, CliError> {

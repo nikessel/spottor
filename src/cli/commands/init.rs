@@ -1,6 +1,7 @@
 //! `init` and `new spec`: create `spottor.toml` (if absent) and a spec, leading with the autonomy
 //! setup; `init` where it runs, `new spec` in a named directory.
 
+use crate::cli::output::{stdout, stdoutln};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -168,14 +169,14 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     ));
     if env.run == Run::DryRun {
         for (p, b) in &files {
-            print!(
+            stdout!(
                 "{}",
                 unified(
                     &repo.relative(p).display().to_string(),
                     None,
                     Some(&String::from_utf8_lossy(b))
                 )
-            );
+            )?;
         }
         return Ok(0);
     }
@@ -183,10 +184,10 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     for (p, b) in &files {
         write_atomic(p, b)?;
     }
-    println!("created the spec in {}", shown(&repo, &dir));
-    println!(
+    stdoutln!("created the spec in {}", shown(&repo, &dir))?;
+    stdoutln!(
         "ids are final only once merged into `{main}` (set `main_branch` in [spec] of {CONFIG_FILE} to change it); a merge that brings two items with one id conflicts in git, and `spottor check` reports any id held twice"
-    );
+    )?;
     Ok(0)
 }
 

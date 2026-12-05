@@ -1,5 +1,6 @@
 //! `active on|off|status`: the owner toggles whether they are active; each period is logged.
 
+use crate::cli::output::{stdout, stdoutln};
 use std::path::Path;
 
 use jiff::Timestamp;
@@ -50,14 +51,14 @@ pub(super) fn save(
             let new = after.render().map_err(AutoError::from)?;
             let name = repo.relative(dir).join(ACTIVITY_LOG);
             let had = dir.join(ACTIVITY_LOG).is_file();
-            print!(
+            stdout!(
                 "{}",
                 unified(
                     &name.display().to_string(),
                     had.then_some(old.as_str()),
                     Some(&new)
                 )
-            );
+            )?;
         }
         Run::Write => activity::write_log(dir, after)?,
     }
@@ -91,11 +92,11 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
         && let Some(old) = activity::other_than_current(&repo, &dir)?
     {
         activity::switch_to(&repo, &dir, &owner, settings.timeout, now)?;
-        println!(
+        stdoutln!(
             "the current spec is now {} (it was {})",
             repo.relative(&dir).display(),
             old.display()
-        );
+        )?;
     }
     let before = activity::read_log(&dir)?;
     let mut log = before.clone();
@@ -106,8 +107,10 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
             if env.run == Run::Write {
                 activity::set_current_spec(&repo, &dir)?;
                 match what {
-                    On::Started => println!("{owner} is active from {now}"),
-                    On::Renewed => println!("{owner} is still active; the timeout runs from {now}"),
+                    On::Started => stdoutln!("{owner} is active from {now}")?,
+                    On::Renewed => {
+                        stdoutln!("{owner} is still active; the timeout runs from {now}")?
+                    }
                 }
             }
         }
@@ -115,7 +118,7 @@ pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
             let ended = activity::toggle_off(&mut log, &owner, settings.timeout, now)?;
             save(env, &repo, &dir, &before, &log)?;
             if env.run == Run::Write {
-                println!("{owner} was active from {} to {now}", ended.start);
+                stdoutln!("{owner} was active from {} to {now}", ended.start)?;
             }
         }
         Toggle::Status => {}
@@ -131,21 +134,23 @@ fn status(
 ) -> Result<u8, CliError> {
     let log = activity::read_log(dir)?;
     match activity::current_spec(repo)? {
-        Some(c) => println!("current spec: {}", c.display()),
-        None => println!("current spec: none yet"),
+        Some(c) => stdoutln!("current spec: {}", c.display())?,
+        None => stdoutln!("current spec: none yet")?,
     }
     let mut any = false;
     for p in log.periods.values() {
         if let PeriodState::Open { renewed } = activity::as_of(p, settings.timeout, now) {
             any = true;
-            println!(
+            stdoutln!(
                 "{} is active since {} (last toggled on {renewed}; timeout {})",
-                p.owner, p.start, settings.timeout
-            );
+                p.owner,
+                p.start,
+                settings.timeout
+            )?;
         }
     }
     if !any {
-        println!("no owner is active");
+        stdoutln!("no owner is active")?;
     }
     Ok(0)
 }

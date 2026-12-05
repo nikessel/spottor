@@ -96,13 +96,10 @@ impl LockGuard {
 
 impl Drop for LockGuard {
     fn drop(&mut self) {
-        // Nothing can be reported from a drop; a lock left behind is reported as stale next run.
-        if let Err(e) = fs::remove_file(&self.path) {
-            eprintln!(
-                "warning: could not remove the write lock {}: {e}",
-                self.path.display()
-            );
-        }
+        // Nothing can be reported from a drop, and the store prints nothing: a lock left behind is
+        // reported as stale next run, with how to remove it.
+        let removed = fs::remove_file(&self.path);
+        drop(removed);
     }
 }
 

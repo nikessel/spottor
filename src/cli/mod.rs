@@ -205,11 +205,11 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
     }
 }
 
-/// Print an error the way the binary does, and give its exit code.
+/// Print an error the way the binary does, and give its exit code. Standard output closed by its
+/// reader is not reported.
 pub fn report_error(e: &CliError, format: OutputFormat) -> u8 {
-    if let CliError::Tx(TxError::Refused(new)) = e {
-        output::print_refusal(new, format);
+    if !output::is_closed_pipe(e) {
+        output::print_last_error(e, format);
     }
-    eprintln!("error: {e}");
     EXIT_CANNOT_RUN
 }

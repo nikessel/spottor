@@ -3,6 +3,7 @@
 //! yet; `anchor <WONT-nnn/gN>` does the same for what enforces a guard of a non-goal; and the fix
 //! `check --fix` makes for anchors that moved.
 
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use std::path::Path;
 
 use super::super::env::Run;
@@ -57,6 +58,7 @@ pub struct AnchorArgs {
     /// Clear the note of what is not built: the anchored code does all the statement says.
     #[arg(long)]
     pub built: bool,
+    /// The mode the anchored code was written at (`--code-mode`).
     #[command(flatten)]
     pub code: CodeModeArg,
 }
@@ -469,29 +471,34 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         })
     })?;
     let written = changed.check(env.today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     match env.run {
-        Run::DryRun => print!("{}", written.diff),
+        Run::DryRun => stdout!("{}", written.diff)?,
         Run::Write => {
             keep(&res, &kept)?;
             for r in &report {
-                println!("{held}: {r}");
+                stdoutln!("{held}: {r}")?;
             }
             for f in written.files {
-                println!("  wrote {}", f.display());
+                stdoutln!("  wrote {}", f.display())?;
             }
         }
     }
-    warn_index(&res);
+    warn_index(&res)?;
     Ok(0)
 }
 
 /// Write spottor's index of content hashes back; a problem with it only costs time, so it is a
 /// warning.
-pub fn warn_index(res: &Resolver<'_>) {
+///
+/// # Errors
+///
+/// [`CliError::Output`] when the warning cannot be written.
+pub fn warn_index(res: &Resolver<'_>) -> Result<(), CliError> {
     for p in res.wt.save_index() {
-        eprintln!("warning: {p}");
+        stderrln!("warning: {p}")?;
     }
+    Ok(())
 }
 
 /// `check --fix`: record the new place of each piece of code whose content is found once
@@ -520,7 +527,7 @@ pub fn fix_moved(
             moves.push((sel.clone(), Selector(to.to_string())));
         }
     }
-    warn_index(&res);
+    warn_index(&res)?;
     if moves.is_empty() {
         return Ok(Vec::new());
     }
@@ -580,9 +587,9 @@ pub fn fix_moved(
         Ok(touched)
     })?;
     let written = changed.check(env.today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     if env.run == Run::DryRun {
-        print!("{}", written.diff);
+        stdout!("{}", written.diff)?;
     }
     Ok(lines)
 }

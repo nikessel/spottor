@@ -2,6 +2,7 @@
 //! shared by every spec that names it; a removal that leaves a spec with a word it no longer
 //! knows is refused, as a write that adds an error is.
 
+use crate::cli::output::{stdout, stdoutln};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
@@ -152,7 +153,7 @@ pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
             .map(|(_, l)| l)
             .collect();
         if !new.is_empty() {
-            print_refusal(&new, env.format);
+            print_refusal(&new, env.format)?;
             return Err(CliError::Usage(format!(
                 "the removal adds {} error(s): a spec still uses the word; nothing was written",
                 new.len()
@@ -162,16 +163,16 @@ pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
     let after_text = vocab::render(&after)?;
     let shown = repo.relative(&file).display().to_string();
     match env.run {
-        Run::DryRun => print!(
+        Run::DryRun => stdout!(
             "{}",
             unified(&shown, before_text.as_deref(), Some(&after_text))
-        ),
+        )?,
         Run::Write => {
             if before_text.as_deref() != Some(after_text.as_str()) {
                 write_atomic(&file, after_text.as_bytes())?;
             }
-            println!("{done}");
-            println!("  wrote {shown}");
+            stdoutln!("{done}")?;
+            stdoutln!("  wrote {shown}")?;
         }
     }
     Ok(0)

@@ -163,7 +163,6 @@ fn warm_check(root: &Path) -> Duration {
 fn a_warm_check_of_a_spec_of_500_items_takes_under_a_second() {
     let f = five_hundred_items();
     let took = warm_check(&f.root());
-    eprintln!("warm check, 500 items: {took:?} of CPU time");
     assert!(took < LIMIT, "{took:?}");
 }
 
@@ -174,6 +173,10 @@ fn a_warm_check_of_a_spec_of_500_items_takes_under_a_second() {
 /// would be a flaky test.
 #[test]
 #[ignore = "on demand: CPU time near the limit varies between runs; run by name"]
+#[expect(
+    clippy::print_stderr,
+    reason = "this test is run on demand, to see the time it measured"
+)]
 fn a_warm_check_in_a_repository_of_10000_files_takes_under_a_second() {
     let f = five_hundred_items();
     ten_thousand_files(&f.root());

@@ -4,6 +4,7 @@
 use super::super::env::Run;
 use super::super::{CliError, Env};
 use crate::anchor::AnchorError;
+use crate::cli::output::stdoutln;
 use crate::parse::{Parser, ParserMap, trust};
 
 /// Arguments of `allow-parser`.
@@ -24,12 +25,12 @@ pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
     if args.revoke {
         let removed = trust::revoke(&repo, &args.ext, write).map_err(AnchorError::from)?;
         if removed {
-            println!(
+            stdoutln!(
                 "{dry}the parser for .{} files is no longer allowed here",
                 args.ext
-            );
+            )?;
         } else {
-            println!("{dry}no parser for .{} files was allowed here", args.ext);
+            stdoutln!("{dry}no parser for .{} files was allowed here", args.ext)?;
         }
         return Ok(0);
     }
@@ -42,11 +43,11 @@ pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
         )));
     };
     trust::allow(&repo, spec, write).map_err(AnchorError::from)?;
-    println!(
+    stdoutln!(
         "{dry}allowed `{}` to parse .{} files in {} (until its program files change)",
         spec.command.join(" "),
         args.ext,
         repo.root.display()
-    );
+    )?;
     Ok(0)
 }

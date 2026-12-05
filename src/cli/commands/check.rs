@@ -1,6 +1,7 @@
 //! `check`: load the specs a run covers, run the registry, print, set the exit code.
 //! With `--base REV`, only what is new against that commit is reported.
 
+use crate::cli::output::{stderrln, stdoutln};
 use std::collections::BTreeSet;
 
 use super::super::git::{Git, Snapshot};
@@ -61,11 +62,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             match super::anchor::fix_moved(env, &repo, &dir, &config) {
                 Ok(lines) => {
                     for line in lines {
-                        println!("fixed: {line}");
+                        stdoutln!("fixed: {line}")?;
                     }
                 }
                 Err(e) => {
-                    eprintln!("no anchor fixed in {}: {e}", shown.display());
+                    stderrln!("no anchor fixed in {}: {e}", shown.display())?;
                     failed = true;
                 }
             }
@@ -86,11 +87,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             diags.retain(|d| !old.contains(&d.key()));
             let hidden = before - diags.len();
             if hidden > 0 {
-                eprintln!(
+                stderrln!(
                     "{hidden} finding(s) in {} already at {} are not shown",
                     shown.display(),
                     b.rev
-                );
+                )?;
             }
         }
         if args.due {
@@ -115,8 +116,8 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             && s.active > 0
         {
             match env.format {
-                super::super::OutputFormat::Human => println!("{}", s.summary()),
-                super::super::OutputFormat::Json => println!(
+                super::super::OutputFormat::Human => stdoutln!("{}", s.summary())?,
+                super::super::OutputFormat::Json => stdoutln!(
                     "{}",
                     serde_json::json!({
                         "built": s.built,
@@ -124,13 +125,13 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                         "active": s.active,
                         "planned": s.planned(),
                     })
-                ),
+                )?,
             }
         }
         // The areas due a check-in, where the spec's setting says a note.
         if let (Some(spec), super::super::OutputFormat::Human) = (spec, env.format) {
             for note in crate::auto::checkin::notes(spec, false) {
-                println!("{note}");
+                stdoutln!("{note}")?;
             }
         }
         failed |= tally.errors > 0;

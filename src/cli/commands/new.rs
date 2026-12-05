@@ -1,6 +1,7 @@
 //! `new <kind>`: one subcommand per kind, each with only its own flags, all through the transaction;
 //! and `new spec`, which creates a spec as `init` does, in a named directory.
 
+use crate::cli::output::{stdout, stdoutln};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
@@ -994,15 +995,15 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         })?,
     };
     let written = changed.check(today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     match env.run {
-        Run::DryRun => print!("{}", written.diff),
+        Run::DryRun => stdout!("{}", written.diff)?,
         Run::Write => {
             if let Some(c) = created {
-                println!("created {c}");
+                stdoutln!("created {c}")?;
             }
             for f in written.files {
-                println!("  wrote {}", f.display());
+                stdoutln!("  wrote {}", f.display())?;
             }
         }
     }

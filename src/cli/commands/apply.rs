@@ -3,6 +3,7 @@
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::Spec;
 use crate::model::id::ItemId;
@@ -50,18 +51,18 @@ pub fn transact_why(
         Ok(done.touched)
     })?;
     let written = changed.check(env.today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     match env.run {
-        Run::DryRun => print!("{}", written.diff),
+        Run::DryRun => stdout!("{}", written.diff)?,
         Run::Write => {
-            println!("{said}");
+            stdoutln!("{said}")?;
             for f in written.files {
                 let verb = if repo.root.join(&f).exists() {
                     "wrote"
                 } else {
                     "removed"
                 };
-                println!("  {verb} {}", f.display());
+                stdoutln!("  {verb} {}", f.display())?;
             }
         }
     }

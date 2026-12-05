@@ -1,6 +1,7 @@
 //! `stats on-behalf|active`: the decisions an agent took for an owner (least sure first), and the
 //! active time of each owner.
 
+use crate::cli::output::stdoutln;
 use serde::Serialize;
 
 use super::super::{CliError, Env, OutputFormat};
@@ -29,7 +30,7 @@ pub struct StatsArgs {
 
 fn json_line(v: &impl Serialize) -> Result<(), CliError> {
     let line = serde_json::to_string(v).map_err(crate::auto::AutoError::from)?;
-    println!("{line}");
+    stdoutln!("{line}")?;
     Ok(())
 }
 
@@ -63,18 +64,18 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
                     let risk = r.area_risk.map_or_else(String::new, |k| {
                         format!(", area risk {}", format!("{k:?}").to_lowercase())
                     });
-                    println!(
+                    stdoutln!(
                         "{} {}{likelihood} for {}{risk}: {}\n    {}",
                         r.id,
                         r.assessment.confidence().as_str(),
                         r.of,
                         r.title,
                         r.why
-                    );
+                    )?;
                 }
             }
             if !json {
-                println!("{} decision(s) taken for the owner", rows.len());
+                stdoutln!("{} decision(s) taken for the owner", rows.len())?;
             }
         }
         Report::Active => {
@@ -84,11 +85,11 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
                 if json {
                     json_line(&serde_json::json!({"owner": owner, "seconds": d.as_secs()}))?;
                 } else {
-                    println!("{owner} active {}", hours_minutes(*d));
+                    stdoutln!("{owner} active {}", hours_minutes(*d))?;
                 }
             }
             if !json && time.is_empty() {
-                println!("no activity recorded");
+                stdoutln!("no activity recorded")?;
             }
         }
     }

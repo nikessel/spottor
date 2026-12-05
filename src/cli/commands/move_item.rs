@@ -2,6 +2,7 @@
 //! is rewritten and the old id leads to the item. `move --collisions` renumbers the items of this
 //! branch whose ids the main branch gives to other items.
 
+use crate::cli::output::stdoutln;
 use std::collections::BTreeSet;
 
 use super::super::git::Git;
@@ -165,7 +166,7 @@ fn collisions(env: &Env, onto: Option<&str>) -> Result<u8, CliError> {
     let base = git.merge_base(&head, &main_commit)?;
     let rel = repo.relative(&dir).to_owned();
     let Some(on_main) = loaded(git.spec_at(&repo, &main_commit, &rel, "main")?, &main)? else {
-        println!("{main} has no spec at {}; nothing collides", rel.display());
+        stdoutln!("{main} has no spec at {}; nothing collides", rel.display())?;
         return Ok(0);
     };
     let at_base = match &base {

@@ -3,6 +3,7 @@
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::lang::{Scope, resolve};
 use crate::model::Spec;
@@ -324,13 +325,13 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
         }
     })?;
     let written = changed.check(env.today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     match env.run {
-        Run::DryRun => print!("{}", written.diff),
+        Run::DryRun => stdout!("{}", written.diff)?,
         Run::Write => {
-            println!("{done}");
+            stdoutln!("{done}")?;
             for f in written.files {
-                println!("  wrote {}", f.display());
+                stdoutln!("  wrote {}", f.display())?;
             }
         }
     }

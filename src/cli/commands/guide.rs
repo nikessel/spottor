@@ -1,6 +1,7 @@
 //! `guide`: print the method guide, or the guide of a kind. Needs no repository.
 
 use super::super::{CliError, Env};
+use crate::cli::output::stdout;
 use crate::guide::{self, Topic};
 use crate::model::Spec;
 use crate::store::layout;
@@ -57,6 +58,6 @@ pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
         }
         other => other.text().to_owned(),
     };
-    print!("{text}");
+    stdout!("{text}")?;
     Ok(0)
 }

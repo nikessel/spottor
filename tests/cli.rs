@@ -527,3 +527,19 @@ fn a_new_area_starts_with_its_setup() {
     // The write that creates it is held to the spec's ceiling, not to the one it sets.
     assert_eq!(area["writes"][0]["mode"], "autonomous");
 }
+
+#[test]
+fn output_to_a_closed_pipe_ends_quietly() {
+    let d = repo();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_spottor"))
+        .arg("guide")
+        .current_dir(d.path())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("run spottor");
+    // The reader closes the pipe before spottor writes, as `spottor guide | head -0` does.
+    drop(child.stdout.take());
+    let o = child.wait_with_output().unwrap();
+    assert!(o.stderr.is_empty(), "{}", text(&o));
+}

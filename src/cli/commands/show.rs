@@ -1,6 +1,7 @@
 //! `show`: items with their links both ways, revisions, writes and what comes back when.
 
 use super::super::{CliError, Env, OutputFormat};
+use crate::cli::output::{stdout, stdoutln};
 use crate::model::context::ContextLevel;
 use crate::model::id::ItemId;
 use crate::store::load::{Outcome, load};
@@ -42,16 +43,16 @@ pub fn run(env: &Env, args: ShowArgs) -> Result<u8, CliError> {
     for id in &args.ids {
         let item = show(&loaded.spec, id, env.today, depth)?;
         match env.format {
-            OutputFormat::Json => println!(
+            OutputFormat::Json => stdoutln!(
                 "{}",
                 serde_json::to_string(&item)
                     .map_err(crate::view::show::ShowError::from_json(id))?
-            ),
+            )?,
             OutputFormat::Human => {
                 if !first {
-                    println!();
+                    stdoutln!()?;
                 }
-                print!("{}", item.to_text());
+                stdout!("{}", item.to_text())?;
             }
         }
         first = false;

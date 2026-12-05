@@ -2,6 +2,7 @@
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use crate::diag::{Code, EXIT_DENIED};
 use crate::store::atomic::{remove, write_atomic};
 use crate::store::load::{Outcome, load};
@@ -32,19 +33,19 @@ pub fn run(env: &Env, args: FmtArgs) -> Result<u8, CliError> {
         let loaded = match load(&dir, &shown)? {
             Outcome::Loaded(l) => l,
             Outcome::Unreadable(_) => {
-                eprintln!(
+                stderrln!(
                     "error: {} cannot be read; run `spottor check` for the reasons",
                     shown.display()
-                );
+                )?;
                 unreadable = true;
                 continue;
             }
         };
         if let Some(v) = loaded.newer_in_range {
-            eprintln!(
+            stderrln!(
                 "error: {} is in format version {v}, newer than this spottor writes; it is left as it is",
                 shown.display()
-            );
+            )?;
             unreadable = true;
             continue;
         }
@@ -53,10 +54,10 @@ pub fn run(env: &Env, args: FmtArgs) -> Result<u8, CliError> {
             .iter()
             .any(|d| d.code == Code::MalformedFile)
         {
-            eprintln!(
+            stderrln!(
                 "warning: malformed files in {} are left as they are; run `spottor check`",
                 shown.display()
-            );
+            )?;
         }
         let rendered = render(&loaded.spec)?;
         let mut changes: Vec<(std::path::PathBuf, Option<&Vec<u8>>)> = rendered
@@ -75,23 +76,23 @@ pub fn run(env: &Env, args: FmtArgs) -> Result<u8, CliError> {
             unformatted += 1;
             let path = shown.join(&rel);
             if args.check {
-                println!("{}", path.display());
+                stdoutln!("{}", path.display())?;
             } else if env.run == Run::DryRun {
                 let old = loaded
                     .disk
                     .get(&rel)
                     .map(|b| String::from_utf8_lossy(b).into_owned());
                 let new = bytes.map(|b| String::from_utf8_lossy(b).into_owned());
-                print!(
+                stdout!(
                     "{}",
                     unified(&path.display().to_string(), old.as_deref(), new.as_deref())
-                );
+                )?;
             } else {
                 match bytes {
                     Some(b) => write_atomic(&dir.join(&rel), b)?,
                     None => remove(&dir.join(&rel))?,
                 }
-                println!("formatted {}", path.display());
+                stdoutln!("formatted {}", path.display())?;
             }
         }
     }
