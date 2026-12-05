@@ -1,30 +1,216 @@
 {
-  "title": "The kinds of grounds",
+  "title": "Which kinds of grounds an item can rest on",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "context": {
+    "summary": "Which kinds of item can serve as the grounds of another: what a decision or a requirement may rest on. toulmin 0.6.0 had two kinds beside reports and assumptions, measurements and waivers, and each kind costs types, checks and commands.",
+    "overview": "An item's **grounds** are what it rests on and cites: a decision rests on reports and assumptions, a requirement on decisions.\n\ntoulmin 0.6.0 had, beside these:\n- a **measurement**: a number that is measured, with the method that gets it;\n- a **waiver**: the product does not hold one requirement in one place, for a while.\n\nA **report** (MODEL-D019) holds evidence, research or a spike's results, with a grade. An **assumption** is a graded claim. A requirement in force can have its build put off with a deferral (REVIEW-D008).\n\nIt touches the kinds of item (MODEL area), the checks and commands for each, and how a known gap between spec and code is written down.",
+    "detail": "**Scenarios.**\n- A load goal: \"a check of 2,000 items runs in under a second\". As a measurement, a number with its method; as a spike, a report holding the numbers and how they were found.\n- A requirement that the product knowingly does not meet in one place. As a waiver, an exception beside it; as a deferral of its build, a wait with a point and a reason.\n\n**Hard cases.**\n- A number whose meaning depends on the machine and the load it was measured under.\n- A waiver that outlives its reason, with nothing to bring it back.\n\n**The shapes:**\n\n```text\nmeasurement:  MEAS-001  check_time_ms = 640  (method: hyperfine, 2,000 items)\nwaiver:       WAIV-001  waives STORE-R004 in src/store/lock.rs, until 2027-03-01\ndeferral:     spottor defer STORE-R004 --act build --until 2027-03-01 --reason \"...\"\n```",
+    "record": "In session 1 (2026-11-23), the agent's notes on the 27 old needs counted 0 waivers and 0 measurements in the old spec, and session 1 weighed whether to keep waivers until one is needed.\n\nSession 2, batch 1, question 1 (2026-11-24) asked which kinds of item to keep, measurement among them, over three rounds; nikessel asked how a spike differs from a measurement. Draft SG-GRND-01 (2026-11-25) states the item.",
+    "refs": [
+      {
+        "item": "MODEL-D019",
+        "revision": "1912ba710369"
+      },
+      {
+        "item": "REVIEW-D008",
+        "revision": "5e2c1572294a"
+      },
+      {
+        "item": "EV-001",
+        "revision": "bd531c8351d1",
+        "quote": "Measurements and waivers have machinery and checks, but no item of either exists."
+      }
+    ],
+    "as_of": {
+      "revision": "bc2fce68f450"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Measurements or waivers can be added as kinds beside the others."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which kinds of item can a decision or a requirement rest on?",
+  "options": {
+    "keep": {
+      "summary": "Keep measurements and waivers as kinds of their own, beside reports, assumptions and decisions.",
+      "gain": "A bare number and a known exception each have a precise home, with checks fitted to them; a spec that needs either has it at once.",
+      "cost": "Two kinds to learn, build and check, with types and commands, that no item of the old spec used.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "grounds = report | assumption | decision | measurement | waiver"
+        }
+      ]
+    },
+    "measurements": {
+      "summary": "Keep measurements, drop waivers: a number that is measured is a kind of its own; a known gap is a deferral.",
+      "gain": "A load goal rests on a number with its method, checked on its own; the unused waiver goes.",
+      "cost": "A kind no item of the old spec used, and a number cut off from the context that gives it meaning.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "grounds = report | assumption | decision | measurement"
+        }
+      ]
+    },
+    "no-waivers": {
+      "summary": "Reports, assumptions, decisions and other items; no measurements and no waivers.",
+      "gain": "Two kinds fewer; a number lives in a report with its context; a known gap is a deferral of a build, which comes back at a point.",
+      "cost": "A spec that needs a bare number or a standing exception writes a report or a deferral; either kind can come back when a real case needs it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "grounds = report | assumption | decision | item"
+        }
+      ]
+    }
+  },
   "ruling": "An item rests on reports, assumptions, decisions and other items, and the spec has no measurements and no waivers.",
   "chosen": {
     "key": "no-waivers",
-    "summary": "Reports, assumptions and decisions; no measurements, no waivers.",
     "because": "No item of the old spec used measurements or waivers, and a deferral of a build says what a waiver said."
   },
   "rejected": {
-    "keep": {
-      "summary": "Keep measurements and waivers.",
-      "because": "Each adds a kind to learn and to check, with no item that needs it."
+    "keep": "Each adds a kind to learn and to check, with no item that needs it.",
+    "measurements": "A requirement that rests on a bare number has a thin reference, and a report holds the numbers with their context."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "rest": "64490c57d397",
+      "spec": "ccc01e7f959b"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A001": "4c360d43e14f"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-01."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

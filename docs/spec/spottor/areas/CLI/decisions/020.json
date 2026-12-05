@@ -1,0 +1,181 @@
+{
+  "title": "Whether spottor prints JSON for programs as well as text for people",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How spottor prints what it finds, for a person at a terminal and for a program. A person scans prose for the file and the fix, while a program or a hook needs fields it can parse without breaking when the wording changes.",
+    "overview": "A **diagnostic** is a finding of `check`, with a code, a level, a subject, a message, a path and a help line.\n\nTwo kinds of caller read diagnostics:\n- a person at a terminal, who scans for the file and the fix;\n- a program, a hook or a CI step, which parses them, for instance to count errors.\n\nAn agent reads text, as a person does, but can also parse.\n\nIt touches JSON for programs (CLI-R005), a spec that others read without spottor (NEED-021), the handling of long output (CLI-D021), and the views, which are markdown files rather than output.",
+    "detail": "**Scenario.** A CI step wants to fail when `check` reports an error of code S001 and pass on warnings. With text only, it greps prose; a reworded message breaks the step.\n\n**Shapes.** In the style of rustc:\n\n```text\nwarning[M015]: ANCHOR-D001 lacks part of its context: a summary, ... (missing-context)\n  --> docs/spec/spottor/areas/ANCHOR/decisions/001.json\n   = help: write the summary with `spottor context ANCHOR-D001`, ...\n```\n\nAs a JSON line:\n\n```json\n{\"code\":\"M015\",\"name\":\"missing-context\",\"level\":\"warn\",\"subject\":\"ANCHOR-D001\",\"message\":\"...\",\"path\":\"...\",\"help\":\"...\"}\n```\n\n**Comparable tools.** rustc and clippy print a code, a message, the file and a help line, with colour only on a terminal, and JSON with `--message-format=json`. ESLint has formatters, JSON among them.",
+    "record": "Draft SG-CLI-05 (2026-11-25), in the review group of EV-006, set the forms of output and a limit on long output.\n\nWriting the context of CLI-D007 on 2026-11-26 showed it answered two questions: whether there is a form for programs, and what happens to long output. It was split, and this is the first.",
+    "refs": [
+      {
+        "item": "CLI-D021",
+        "revision": "af6450dc02eb"
+      },
+      {
+        "item": "CLI-R005",
+        "revision": "fba2852991c9"
+      },
+      {
+        "item": "NEED-021",
+        "revision": "60451ded98aa"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "8576bac21f67"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Programs parse the JSON lines; dropping them breaks hooks and CI."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does spottor print its diagnostics as text only, or also as JSON lines for programs?",
+  "options": {
+    "both": {
+      "summary": "Text in the style of rustc for people, and one JSON object per diagnostic, one per line, when the caller asks.",
+      "gain": "A person scans the text; a program parses fields that stay put when the wording of a message changes.",
+      "cost": "Two forms to build, test and keep in step; the JSON fields become a contract.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor check --json   # one object per line"
+        }
+      ]
+    },
+    "text": {
+      "summary": "Text only, in the style of rustc, for every caller.",
+      "gain": "One form to build, test and document; what a person sees is what a program sees.",
+      "cost": "A program must parse prose that may change, and breaks when a message is reworded."
+    }
+  },
+  "ruling": "Diagnostics print as rustc prints them, and as JSON lines on request.",
+  "chosen": {
+    "key": "both",
+    "because": "A program then parses fields rather than prose."
+  },
+  "rejected": {
+    "text": "A program would parse prose."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "diagnostic": "238b7188ef61"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of CLI-D007; it split CLI-D007 on 2026-11-26."
+  }
+}

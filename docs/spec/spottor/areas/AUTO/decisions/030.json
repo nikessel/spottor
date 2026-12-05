@@ -1,0 +1,98 @@
+{
+  "title": "What a level of risk does",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "What a **level of risk** does in spottor: lower a ceiling, make the checks more strict by a fixed rule, or apply a **policy** that each spec sets for it.",
+    "overview": "An area and a requirement each carry a risk: `low`, `medium`, `high` or `critical`. AUTO-D012 let risk lower the ceiling through a binding, a map from each level to a ceiling, and nothing else. No spec set one: every risk in this spec was `low` and the binding was empty, so risk did nothing here.\n\nnikessel leaned to strict, or strict as a setting: what risk means depends on the project, so spottor should not fix it. In a personal project nothing is safety-critical, yet one area can still be marked as able to break everything, relative to the rest.\n\nThis decision replaces AUTO-D012. AUTO-D031 says what a policy may set, and AUTO-D032 where it is kept; MODEL-D042 says what risk means.",
+    "detail": "**A policy in `spec.json`.**\n\n```json\n\"policies\": {\n  \"high\": {\"ceiling\": \"recommend\", \"work\": \"options:owner_first\",\n           \"lints\": {\"requirement-not-built\": \"deny\"},\n           \"evidence\": {\"grounds\": \"medium\", \"owner_decides\": true},\n           \"review_every\": \"8w\"}\n}\n```\n\nAn area of risk `high` takes this policy, and so does a requirement of risk `high` in an area of lower risk. Where two policies reach an item, each field takes the more strict of the two. A level of risk the spec sets no policy for is a label for readers.\n\n**The levels spottor gives each check.** Each check has a level, `allow`, `warn` or `deny`, under `[lints]` in `spottor.toml`. A policy may raise a level for the items it reaches: a requirement no code builds yet (C008) can be a warning in most areas and an error in a high-risk one. A policy never lowers a level.",
+    "record": "Put to nikessel in chat on 2026-12-03 (batch 4, AUTO-D012). They asked for more context first, on strict and the other options; with it, they took the suggested option, a policy for each level set by each spec. The first wording let a level ask for a least number of enforcers; their answer on what a level may set dropped it (AUTO-D031).",
+    "refs": [
+      {
+        "item": "AUTO-D012",
+        "revision": "38795fe182cb"
+      },
+      {
+        "item": "AUTO-R006",
+        "revision": "03e1f50345d6"
+      },
+      {
+        "item": "NEED-004",
+        "revision": "69b68f13bd1f"
+      }
+    ],
+    "as_of": {
+      "revision": "9c82ff4dfbd4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What should a level of risk do?",
+  "options": {
+    "ceiling": {
+      "summary": "Lower the ceiling only, as AUTO-D012 ruled: a binding in the setup maps a level of risk to a ceiling, such as `\"risk_binding\": {\"high\": \"options\"}`.",
+      "gain": "One value for each level, and nothing more to build.",
+      "cost": "A high-risk area is checked no harder than any other."
+    },
+    "flat": {
+      "summary": "Flat: one risk for each item, and none for areas or the spec.",
+      "gain": "One place to look for the risk of an item.",
+      "cost": "An area cannot be marked as a whole, against F6 and nikessel's example."
+    },
+    "policy": {
+      "summary": "A policy for each level, set by each spec: a level may set a ceiling, lint levels, a review interval and whether check-ins cover it. A level the spec says nothing about does nothing.",
+      "gain": "Strict as a setting: the spec gives each level its meaning, and with nothing set a level is a label for readers.",
+      "cost": "The most to build, since every check must know the risk of what it reports on; one spec reports the same problem as an error in one area and as a warning in another, on purpose."
+    },
+    "strict": {
+      "summary": "Strict, with meanings spottor fixes: `high` denies every warning, and `critical` also asks for two enforcers for each requirement.",
+      "gain": "Nothing to set: a level of risk means the same in every spec.",
+      "cost": "One reading of risk is imposed on every project."
+    }
+  },
+  "ruling": "A spec may set a policy for each level of risk, and a level with no policy changes nothing.",
+  "chosen": {
+    "key": "policy",
+    "because": "It is strict as a setting, as nikessel asked, and fixes no reading of risk for a project."
+  },
+  "rejected": {
+    "ceiling": "It leaves the checks as they are where a mistake costs the most.",
+    "flat": "nikessel's example marks a whole area as able to break everything.",
+    "strict": "nikessel asked that spottor not fix one reading of risk for every project, since what it means depends on the project."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "risk": "7529d6913830",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Which release a version is before 1.0.0",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Before 1.0.0, a version reads as cargo reads it: the first number that is not zero counts as the major.",
+    "overview": "From 1.0.0 on, 1.2.3 to 1.2.4 is a patch, to 1.3.0 a minor and to 2.0.0 a major. Before it, 0.4.1 to 0.4.2 is a minor (a minor and a patch in one), 0.4.1 to 0.5.0 or to 1.0.0 a major, and 0.0.3 to 0.0.4, 0.1.0 or 1.0.0 a major. A release of a kind carries a change to a locked item rated that kind or lower.",
+    "record": "Asked in batch 4 (2026-12-03), \"releases, the rest\", proposed, not asked: \"Before 1.0.0, the kind of a release follows cargo's rule: the first number that is not zero counts as the major.\" Not objected to; taken on nikessel's behalf.",
+    "refs": [
+      {
+        "item": "REL-D001",
+        "revision": "1790f48dacf2"
+      },
+      {
+        "item": "MODEL-D041",
+        "revision": "f37a8acffd21"
+      }
+    ],
+    "as_of": {
+      "revision": "225ed83d0451"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Before 1.0.0, which kind of release is a version after the last?",
+  "options": {
+    "cargo": {
+      "summary": "Cargo's rule: 0.4.1 to 0.4.2 is a minor and a patch in one, and 0.4.1 to 0.5.0 or 1.0.0 a major. Under 0.1.0, every release is a major.",
+      "gain": "Releases read as cargo and the crates around spottor read them.",
+      "cost": "A product before 1.0.0 has no patch that is only a patch."
+    },
+    "semver": {
+      "summary": "The standard as written: before 1.0.0 anything may change, so every release is a major.",
+      "gain": "The rule as the standard states it.",
+      "cost": "A planned 0.4.2 would carry a change that breaks users, and the check says nothing."
+    }
+  },
+  "ruling": "Before 1.0.0, the first number of a version that is not zero counts as its major, as cargo reads it.",
+  "chosen": {
+    "key": "cargo",
+    "because": "Proposed, and not objected to."
+  },
+  "rejected": {
+    "semver": "It gives up the check where products spend much of their life."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "REL-D001": {
+        "revision": "1790f48dacf2"
+      }
+    },
+    "terms": {
+      "major": "7a66ddba491e"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-06-03"
+      }
+    },
+    "why": "Proposed to nikessel in batch 4 (\"releases, the rest\") and not objected to."
+  }
+}

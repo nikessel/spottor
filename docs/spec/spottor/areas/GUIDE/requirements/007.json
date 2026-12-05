@@ -1,0 +1,141 @@
+{
+  "title": "Build a requirement in full",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "An agent reads the guides before it builds, so the rule to build a requirement in full, or to mark what is missing, is where it reads.",
+    "overview": "The requirement guide has a section on building one; the method guide and the rules of `anchor` say the same in a sentence each.",
+    "as_of": {
+      "revision": "e9b344530a11",
+      "code": "987863460ed9"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-007 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-007 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print in the requirement guide the rule to build each requirement in full.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "a81c25a68a51"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "guides/requirement.md#building-one",
+      "guides/method.md#before-building",
+      "guides/commands.md#anchor"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_guides_say_to_build_a_requirement_in_full"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "ANCHOR-D012": {
+        "revision": "edc0508112df"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

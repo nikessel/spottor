@@ -1,27 +1,241 @@
 {
-  "title": "No logic for test files or features",
+  "title": "How spottor tells test code from product code",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Whether spottor works out which Rust files and items are test code, and which cargo features a test needs. toulmin 0.6.0 did, by rebuilding part of the compiler's logic, and the plan for spottor named that the strained part of reading Rust.",
+    "overview": "A **feature** is a named switch of a Rust crate that turns code on or off (`#[cfg(feature = \"watch\")]`). **Test code** is compiled only for `cargo test`: files under `tests/`, and items under `#[cfg(test)]`, including whole modules declared elsewhere as `#[cfg(test)] mod tests;`.\n\nTo know this for any layout, 0.6.0 built each crate's module tree: it followed `mod` declarations from the crate root, with `#[path]` and the `cfg` on each declaration. It used the answer to count lines of product code for density budgets, and to run tests.\n\nAn anchor names a part within its file (`src/store/lock.rs::Lock::acquire`) under every option; that is not in question.\n\nIt touches what a test enforcer is (PARSE-D008), and the scope of spottor, which runs no tests and no build (F33).",
+    "detail": "**Scenario.** `src/store/mod.rs` declares `#[cfg(test)] mod tests;`, and `src/store/tests.rs` holds the tests, with no attribute of its own.\n- Built from the module tree, `tests.rs` is test code.\n- Read file by file, it looks like product code unless it starts with `#![cfg(test)]`; `check` could say so and name the line to add.\n- Asked of the compiler, it is test code, after a build.\n- With no notion of test code, the question does not arise: a test enforcer that names `tests::grows` is judged by its own attributes (PARSE-D008).\n\n**What would use the answer.**\n- Counting lines of product code, for budgets of how much code a requirement may govern.\n- Running the tests that enforce a requirement.\n- Saying which feature a test needs, so that a test that runs only under `--features watch` is not taken for one that always runs.\n\n**Hard cases.** `#[path = \"...\"]` moves a module's file; a `cfg` on a `mod` declaration; build scripts that generate modules; workspaces of many crates. The module tree has to follow each, and a Rust release may add another.",
+    "record": "The plan for spottor named the module and `cfg` logic of 0.6.0 as the strained part of its Rust profile. The spec the agent drafted on 2026-11-25 (EV-006) put the question as draft SG-RUST-02, with three options: from each file alone; from the crate's module tree, as 0.6.0; or by asking the compiler which files a test build reads. The draft noted that the answer fixes what an author writes in Rust files for spottor to read them.",
+    "refs": [
+      {
+        "item": "PARSE-D008",
+        "revision": "2a6f2d15cee1"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "a81c25a68a51"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "15b69c347f3c"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Telling tests from product code can be added later."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does spottor tell test code from product code, and which features a test needs?",
+  "options": {
+    "compiler": {
+      "summary": "Ask the compiler: compare the files cargo reads for a test build with those it reads for a normal one.",
+      "gain": "Exact for any layout, with no rules of spottor's own to keep in step with Rust.",
+      "cost": "Each answer needs a build, far slower than a check of the spec; it runs the project's build scripts; Rust only.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "files(cargo test --no-run) - files(cargo build) = test code"
+        }
+      ]
+    },
+    "file": {
+      "summary": "From each file alone: a file under `tests/`, `benches/` or `examples/`, one that starts with `#![cfg(test)]`, or an item under `#[cfg(test)]`.",
+      "gain": "Simple and fast; features come from attributes in the same file; the one case it misses is reported with the line to add.",
+      "cost": "A test module declared in another file counts as product code until its file says otherwise, so authors add a line for spottor; still logic for Rust alone.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#![cfg(test)]   // first line of src/store/tests.rs, added for spottor"
+        }
+      ]
+    },
+    "none": {
+      "summary": "No notion of test code: a parser marks which parts are tests, and spottor reads nothing more.",
+      "gain": "No compiler logic to rebuild or keep in step with Rust; the same in every language; nothing for authors to add.",
+      "cost": "spottor cannot count product code, run tests or name the feature a test needs; a capability 0.6.0 had is gone, and adding it later means choosing again.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[test] fn grows() { .. }   // a test, wherever its file sits"
+        }
+      ]
+    },
+    "tree": {
+      "summary": "Each crate's module tree, followed from its root with `#[path]` and `cfg`, as 0.6.0 did.",
+      "gain": "Exact for any layout, including a test module declared in another file; features come with it.",
+      "cost": "It rebuilds part of the compiler's logic, which has to follow each change to Rust; Rust only; it strained 0.6.0.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lib.rs -> mod store; -> src/store/mod.rs -> #[cfg(test)] mod tests; -> src/store/tests.rs: test"
+        }
+      ]
+    }
+  },
   "ruling": "The tool has no logic of its own for which files hold tests or which features a test needs.",
   "chosen": {
     "key": "none",
-    "summary": "A parser says which parts are tests, and nothing more.",
-    "because": "Nothing else in the spec needs more."
+    "because": "Nothing else in the spec needs more: spottor counts no lines of code for a limit and runs no tests."
   },
   "rejected": {
-    "tree": {
-      "summary": "The module tree, as the old tool built it.",
-      "because": "It rebuilt the logic of the compiler."
+    "compiler": "Each answer needs a build, which is much more slow than a check of the spec.",
+    "file": "It keeps rules for Rust alone, for uses that nothing in the spec has. The agent put this option first.",
+    "tree": "It rebuilt the logic of the compiler, for Rust alone."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "test": "9f230da938a1",
+      "tool": "4ae1e08bbe56"
     }
-  },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-RUST-02."
-  ]
+  }
 }

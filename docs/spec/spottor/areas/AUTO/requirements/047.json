@@ -1,0 +1,153 @@
+{
+  "title": "A covered item that changes makes the check-in stale",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A check-in says what the owner understood of an item as it was (AUTO-D033). Once the item changes, the check-in no longer speaks for it, and spottor says so.",
+    "overview": "`show CHK-NNN` lists each covered item with its revision then and now, `stale` where they differ; the page `check-ins.md` of the views marks each such item. A covered item is not a citation: its change never makes the check-in due, and the check-in is never rewritten; a new check-in covers the item again.",
+    "refs": [
+      {
+        "item": "AUTO-D033",
+        "revision": "9a75cd924e2a"
+      },
+      {
+        "item": "AUTO-R046",
+        "revision": "9ed0dda35d35"
+      }
+    ],
+    "as_of": {
+      "revision": "05d0f9ac7051",
+      "code": "17c9d578be12"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF an item that a check-in covers changes, THEN spottor SHALL show the check-in as stale for that item.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::<CheckIn>::stale",
+      "src/model/graph.rs::links_of",
+      "src/view/pages.rs::check_in",
+      "src/view/pages.rs::check_ins"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/checkin.rs::a_covered_item_that_changes_makes_the_check_in_stale"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D033": {
+        "revision": "9a75cd924e2a"
+      }
+    },
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -2,46 +2,241 @@
   "title": "One lifecycle",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Every kind shares one lifecycle (MODEL-D003): proposed, active, later, or retired with a cause. One state per item is what views, events and checks read.",
+    "overview": "The lifecycle is a single field of the shared part of every item's type, so an item cannot be in two states or in none. It holds for the ten kinds stored as items. An area is not an item but a directory with its setup that groups items (MODEL-D040), so it has no state. A finding has none either: findings are lines in a file, though MODEL-D001 counts them among the kinds.",
+    "refs": [
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "MODEL-D001",
+        "revision": "dc168ec5ba2f"
+      },
+      {
+        "item": "MODEL-D040",
+        "revision": "f8792a587d2e"
+      }
+    ],
+    "as_of": {
+      "revision": "f89a833c7ba9",
+      "code": "ecb2e8d1bd60"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "MODEL-D001 now says an area is not a kind (MODEL-D040); the requirement holds as written, and its context says so."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-019 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-019 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): The state of each item is on disk and read by views and scripts (MODEL-D003)."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-019",
-        "revision": "e1e6832a65d7"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL hold each item in one state of the one lifecycle.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold each item in one state of the one lifecycle.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
-      }
+      "parent": "NEED-019",
+      "revision": "4973b61ab7c3"
     }
   ],
-  "decisions": {
-    "MODEL-D001": "11c043d3d1c5",
-    "MODEL-D002": "489fbb7d54e0",
-    "MODEL-D003": "59d03f9eeefc",
-    "MODEL-D019": "7720fa28677c",
-    "MODEL-D020": "77e9df6b299f"
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    "construction"
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/lifecycle.rs::Lifecycle"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/lifecycle.rs::Lifecycle"
+      }
+    ]
   },
-  "terms": {
-    "lifecycle": "6d6e128099e6",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "MODEL-D001": {
+        "revision": "dc168ec5ba2f"
+      },
+      "MODEL-D002": {
+        "revision": "cdff7ca07641"
+      },
+      "MODEL-D003": {
+        "revision": "00ca5ba6e873"
+      },
+      "MODEL-D019": {
+        "revision": "1912ba710369"
+      },
+      "MODEL-D033": {
+        "revision": "1a09eee70f28"
+      }
+    },
+    "terms": {
+      "lifecycle": "967c06ea3f2b",
+      "spottor": "582a21b00904"
     }
   }
 }

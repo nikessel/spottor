@@ -1,27 +1,236 @@
 {
-  "title": "What belongs to an area",
+  "title": "Which kinds of item sit in an area, and which in the whole spec",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Which kinds of item live in an **area**, and which belong to the whole spec. The split decides where an author files each item, which words its text is read against, and which links between the parts of a spec can be checked.",
+    "overview": "An **area** is one part of a spec, such as MODEL or STORE. It has its own requirements, its own words where it needs them (F38), and a list of the areas it may depend on. An item in an area carries the area's code in its id (`MODEL-R001`); a spec-wide one does not (`NEED-001`).\n\nSome items are about one part: a requirement on how files are stored. Some are about the whole: a need, which a user states without caring which part meets it, or the choice of which areas to make. Others can go either way: an assumption under a need, a question that spans two parts.\n\nIt touches the ids, the check on links between areas (MODEL-D018), how a spec gets its first area (MODEL-D017), the words an area reads (F38), and whether a requirement can belong to the whole spec, which MODEL-D039 answered no.",
+    "detail": "**Scenarios.**\n- The decision on which areas to make. No area exists before it, so it cannot sit in one.\n- An assumption under a need, \"agents run commands in parallel\". F34 notes it need not sit in an area; an assumption under a requirement probably sits in the requirement's area.\n- A spike that answers a question on storage. It goes where the question goes.\n\n**Hard cases.**\n- An item that starts vague and becomes specific has to move, and a move changes its id.\n- If the author decides, two authors file the same kind of item in different places.\n\n**Comparable tools.**\n- toulmin 0.6.0 put requirements, decisions, assumptions, questions and spikes each in one area, and needs, non-goals and dimensions in the spec as a whole (EV-003).\n- Doorstop groups items into documents that form a tree; every item sits in exactly one document.",
+    "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds and where an assumption lives, with four options: as 0.6.0; areas hold requirements only; area or spec-wide by the author's call, with some kinds fixed; or no areas, with the subject of each item (session 1) grouping them. It came with F34, which said the assumption under a need need not sit in an area. The item also carries a second option, every item in an area, written when the ruling became an item.",
+    "refs": [
+      {
+        "item": "MODEL-D017",
+        "revision": "12f55c87b715"
+      },
+      {
+        "item": "MODEL-D018",
+        "revision": "c60598f05dde"
+      },
+      {
+        "item": "MODEL-D039",
+        "revision": "c384568bc312"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69"
+      }
+    ],
+    "as_of": {
+      "revision": "9c56b0141f93"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "nikessel kept the rule that a requirement always belongs to an area on 2026-12-02, in batch 3 of the queue, by answering MODEL-Q001 (MODEL-D039)."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Which kinds sit in an area or in the spec is the on-disk layout and the id form."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which kinds of item belong to an area, and which belong to the whole spec?",
+  "options": {
+    "all-areas": {
+      "summary": "Every item sits in an area, needs and spec-wide decisions included.",
+      "gain": "One rule with no exceptions: every item has an area code, reads its area's words and follows its area's dependencies.",
+      "cost": "A need, which no one part owns, and a decision on which areas to make must be filed in an area that does not fit them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL-N001, MODEL-R001, MODEL-D001   (no spec-wide ids)"
+        }
+      ]
+    },
+    "by-kind": {
+      "summary": "Fixed where it is clear: needs and non-goals belong to the spec, requirements to an area. Decisions and questions go in an area or the spec, as the author judges.",
+      "gain": "Each item sits where its scope is, and a choice that spans parts can stay spec-wide.",
+      "cost": "Two places to look for a decision; two authors may file alike items differently; spottor checks only the fixed part.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "NEED-001, WONT-001 (spec) · MODEL-R001 (area) · a decision: in an area or spec-wide"
+        }
+      ]
+    },
+    "fixed": {
+      "summary": "As 0.6.0: needs, non-goals and dimensions belong to the spec; requirements, decisions, assumptions, questions and spikes each to one area.",
+      "gain": "No judgement: the place follows from the kind, and readers of 0.6.0 know it.",
+      "cost": "An assumption under a need, or a choice that spans parts, must be forced into one area."
+    },
+    "no-areas": {
+      "summary": "No areas: the subject of each item says which part it is about, and filters group the items.",
+      "gain": "No area to choose, move or depend on, and one vocabulary for the whole spec.",
+      "cost": "It loses the words of each part and the check on what a part may rely on."
+    },
+    "requirements-only": {
+      "summary": "Areas hold requirements only; every other kind belongs to the whole spec.",
+      "gain": "A simple rule, and an area is exactly the unit that is built and reviewed.",
+      "cost": "A part's decisions sit away from the requirements they shape, and its words cover none of them."
+    }
+  },
   "ruling": "Needs and non-goals belong to the spec, requirements always belong to an area, and decisions and questions can be either.",
   "chosen": {
     "key": "by-kind",
-    "summary": "Fixed where it is clear, and left to the author where it is not.",
     "because": "A user does not care which area meets a need, and anything specific belongs to an area."
   },
   "rejected": {
-    "all-areas": {
-      "summary": "Everything in an area.",
-      "because": "Needs belong to the whole spec, and some decisions, such as which areas to make, belong to no area."
+    "all-areas": "Needs belong to the whole spec, and some decisions, such as which areas to make, belong to no area.",
+    "fixed": "It forces the assumption under a need, and a choice about more than one part, into an area where it does not belong.",
+    "no-areas": "An area holds its own words, since two parts of one spec can mean different things by one word.",
+    "requirements-only": "It would take the decisions of a part away from the requirements they shape."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b"
     }
-  },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 3. A spike goes where the question it answers goes. nikessel is not highly sure that requirements of the whole spec should be ruled out."
-  ]
+  }
 }

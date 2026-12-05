@@ -1,10 +1,160 @@
 {
   "title": "A reader can tell built from planned",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let a reader tell which requirements something meets and which nothing meets yet.",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "A reader needs to tell which requirements something meets and which nothing meets yet. Requirements come before code (NEED-006), so a plan must not read as a product.",
+    "overview": "A requirement is built once it is **anchored**: pointed at the code that implements it and at its **enforcer**, the test, type or other thing that keeps it true. spottor reports the share of active requirements that are built (ANCHOR-R013), warns of an active one with no anchor and no deferral (ANCHOR-R015), and a trace table lists each requirement with its anchors (VIEW-R007).",
+    "record": "Session 1 (2026-11-23), N7 of the needs draft, joining toulmin 0.6.0's needs 013 (plan before building) and 017 (show the items that still wait). The briefing on 0.6.0 noted that several of its needs stayed proposed while requirements under them were built (EV-001).",
+    "refs": [
+      {
+        "item": "NEED-006",
+        "revision": "0932fc339942"
+      },
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      },
+      {
+        "item": "ANCHOR-R015",
+        "revision": "b2e20515c211"
+      },
+      {
+        "item": "VIEW-R007",
+        "revision": "39b642a8ad1e"
+      },
+      {
+        "item": "EV-001",
+        "revision": "bd531c8351d1",
+        "quote": "Several needs stayed `proposed` while their requirements were built and active."
+      }
+    ],
+    "as_of": {
+      "revision": "a81c25a68a51"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ba1fec8c5ffd",
+        "to": "4096da621dc9"
+      },
+      {
+        "from": "4096da621dc9",
+        "to": "a81c25a68a51"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "An owner needs spottor to let them tell which requirements something meets and which nothing meets yet.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "d8fa5c4c8675",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "owner": "6c232331d24a",
+    "spottor": "582a21b00904"
   }
 }

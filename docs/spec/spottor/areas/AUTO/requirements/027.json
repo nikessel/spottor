@@ -1,0 +1,252 @@
+{
+  "title": "A write of unknown mode under a ceiling",
+  "status": {
+    "active": {
+      "since": "2026-11-30"
+    }
+  },
+  "context": {
+    "summary": "Under a ceiling below `autonomous`, a write whose mode nobody knows is shown to the owner, rather than refused outright or let through unseen (AUTO-D022).",
+    "overview": "`check` reports A004 `unknown-mode-under-ceiling`, a warning by default, for a live item whose last content write is at an unknown mode with no review at a known mode after it, and for a live requirement naming code whose record has an unknown mode. Set to \"deny\" in `[lints]`, it is an error, and a write that adds it is refused (CLI-R001).",
+    "refs": [
+      {
+        "item": "AUTO-D022",
+        "revision": "b202422ba88f"
+      },
+      {
+        "item": "AUTO-R005",
+        "revision": "b520a1f3108e"
+      },
+      {
+        "item": "CLI-R001",
+        "revision": "55aa99278a05"
+      },
+      {
+        "item": "CLI-R003",
+        "revision": "e517d561d38e"
+      }
+    ],
+    "as_of": {
+      "revision": "ab81f50f2efb",
+      "code": "c2ccafcca8f0"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-002 (naming the author where it named the human) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-002 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `mode` was defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the report loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-30",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF an item or a piece of code is written at an unknown mode under a ceiling below autonomous, THEN spottor SHALL report it.",
+  "parents": [
+    {
+      "parent": "NEED-002",
+      "revision": "faf2907d2521"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/auto/checks.rs::unknown_under_ceiling"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/auto.rs::code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement"
+      },
+      {
+        "class": "test",
+        "selector": "tests/auto_cli.rs::a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_refuse"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D022": {
+        "revision": "b202422ba88f"
+      }
+    },
+    "terms": {
+      "ceiling": "7fec1e26ff70",
+      "code": "f61ccb9bc58e",
+      "mode": "b10dea2ca93c",
+      "spottor": "582a21b00904"
+    }
+  }
+}

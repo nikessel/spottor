@@ -1,0 +1,168 @@
+{
+  "title": "The strictest of the policies that reach an item",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An item may be reached by two policies: its area's risk and, for a requirement, its own. The more strict holds in each field, so neither loosens the other.",
+    "overview": "The policies that reach an item are that of its area's risk and, for a requirement, that of its own risk; a decision takes its area's. The ceiling and the working mode take the lower, a lint level and the confidence of grounds the higher, a flag holds where either sets it, the review interval takes the shorter, and who answers release reviews takes the owner over the agent, the agent over none. An area is reached by the policy of its risk; a file and the spec by none.",
+    "refs": [
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
+      },
+      {
+        "item": "AUTO-R006",
+        "revision": "03e1f50345d6"
+      }
+    ],
+    "as_of": {
+      "revision": "dc1724e3f5a9",
+      "code": "0b9486f04415"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL hold each item to the strictest of the policies that reach it, field by field.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/policy.rs::<Policy>::strictest",
+      "src/model/policy.rs::levels_of",
+      "src/model/policy.rs::reaching"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_requirement_takes_the_strictest_of_its_own_and_its_area_policy"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/policy.rs::tests::two_policies_meet_in_the_strictest_of_each_field"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D030": {
+        "revision": "9c82ff4dfbd4"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "spottor": "582a21b00904"
+    }
+  }
+}

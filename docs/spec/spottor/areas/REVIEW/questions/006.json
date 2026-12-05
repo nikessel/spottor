@@ -1,0 +1,79 @@
+{
+  "title": "What spottor does when a report's markdown does not read",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A report's text lives in a markdown file beside its JSON, and an edit to that file brings back the items that cite the report. When the file is missing or does not read, spottor treats the report as having no text, and says nothing.",
+    "overview": "A **report** (EV-001 and so on) is evidence: a JSON item and a markdown file with its text. A review records a hash of the markdown, and when the file changes, the items that cite the report are **due**: brought back for review.\n\nWhat spottor does today: a markdown file that does not read, because it was moved, renamed or lost, counts as no text. The report is then neither due for an edit, nor re-hashed by a review, which leaves the old hash as it was. Only a context that quotes the report says \"the markdown of EV-002 does not read\". A trial in a copy of this spec, with the markdown of EV-002 moved away, gave the same `check` output as before: no error.\n\nThe review pass found the wider rule unstated: content that does not read is an error, never an absence.\n\n**Suggested:** error. A report whose text is gone backs nothing, and a missing file is almost always a rename or a loss, which an error finds at once.\n\n**Why you:** an error blocks every write in the spec until the file is back, which is a level of strictness for you to weigh (F42, F43).",
+    "detail": "**Scenarios.**\n- An author renames `research-02-time.md` and forgets the JSON. Every decision that rests on EV-005 still cites it as if nothing happened.\n- A clone without the large research files: every report reads as empty.\n\n**Hard cases.**\n- A file that exists but is not valid text.\n- A review run while the file is missing: it should not record an empty text as reviewed.\n\n**The shapes:**\n\n```text\nerror:  error[M0xx]: the markdown of EV-002 (briefing-01b-subjects.md) does not read\ndue:    warning[R001]: MODEL-D004 is due: the markdown of EV-002 does not read\nas-is:  (nothing)\n```",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "d3192579b383"
+      },
+      {
+        "item": "REVIEW-R001",
+        "revision": "1912b7fb092d"
+      }
+    ],
+    "as_of": {
+      "revision": "d38c4b0756c1"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does spottor do when the markdown file of a report cannot be read?",
+  "options": {
+    "as-is": {
+      "summary": "Leave it as it is: a markdown file that does not read counts as no text, and nothing is reported.",
+      "gain": "Nothing to build; a clone or a tool that leaves the files out still checks clean.",
+      "cost": "A lost or renamed report goes unseen, and the items resting on it keep citing text that no longer exists.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "(no output)"
+        }
+      ]
+    },
+    "due": {
+      "summary": "The items that cite the report come due, as for an edit, with a reason that says the markdown does not read.",
+      "gain": "The items that rest on the report are brought back where they are read; no new code; the level follows the due items.",
+      "cost": "A warning by default, so a write goes through; the report itself is not named as broken, and a review could record its text as empty.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[R001]: MODEL-D004 is due: the markdown of EV-002 does not read"
+        }
+      ]
+    },
+    "error": {
+      "summary": "An error that names the file: a report whose markdown does not read is a broken spec, as a broken link is.",
+      "gain": "The rename or loss is found on the next run; one rule for any content that does not read.",
+      "cost": "A write anywhere in the spec is refused until the file is back or the report fixed; a clone without the files is red.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[M0xx]: the markdown of EV-002 (briefing-01b-subjects.md) does not read"
+        }
+      ]
+    }
+  }
+}

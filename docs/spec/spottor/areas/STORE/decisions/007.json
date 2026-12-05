@@ -1,30 +1,189 @@
 {
-  "title": "A cache keyed by content hash",
+  "title": "How a run avoids repeating work on unchanged files",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "How spottor keeps each run short when most files have not changed since the last one. An author runs spottor on every edit, push and hook only if it is fast (NEED-025), also on a very large repository (NEED-026).",
+    "overview": "A run reads every spec file, and hashes the content that items **anchor**: tie to code or documents, by a selector and a hash. To hash a part of a file alone, such as one function, it parses the file into **parts** (functions, tests, sections). A **parser** does that: built in for Rust, or a program the user names for another language, which spottor runs.\n\nParsing is the costly step. Reading and hashing a file is cheap; running the Rust parser or a custom program over 10,000 files is not.\n\nF12: in nikessel's use, toulmin 0.6.0 took a long time to load its files, although its documents claimed about 150 ms for each check.\n\nVIEW-R009 sets the bar: a warm check within one second on a repository of ten thousand files.\n\nIt touches NEED-025, NEED-026, where the state lives (STORE-D006), what happens to a broken entry (STORE-R012), and custom parsers (PARSE).",
+    "detail": "**Scenario.** A repository of 10,000 files, with 500 anchored Rust functions. The author edits one file and runs `spottor check` from a hook.\n- With a cache keyed by content, the run reads and hashes every anchored file, finds 9,999 hashes it has seen before, and parses one file.\n- With a daemon, a process started earlier holds the parsed spec and the parts in memory and watches the files. It parses the one changed file and answers the run from memory.\n\n**Hard cases.**\n- A changed parser must not reuse old entries: the key has to name the parser and its version, and for a custom parser the program itself.\n- A broken entry, cut short by a crash, has to be built again, not trusted.\n- A daemon has to notice every change, those git makes included (checkout, rebase), and has to be started, found and stopped; two clones need two daemons.\n- A cache grows with every version of every file, so it has to be safe to delete at any time.\n\n**Comparable tools.** git skips work without a daemon: its index keeps each file's size and time, so it reads only the files that look changed, and it adds an optional file-system monitor only for very large repositories (F33). rust-analyzer is a long-running server that keeps the parsed project in memory.",
+    "record": "F12 (nikessel, 2026-11-23) made speed a need, not a non-goal. In session 1 batch 7 (2026-11-24), judging candidate non-goals, nikessel wrote that git is fast without a daemon by skipping work, that spottor's extra cost is parsing (spec files, source structure, item text), and that a daemon or file watcher is likely wanted later, as a deferred need rather than a non-goal (F33).\n\nDraft SG-STOR-04, in the draft spec of 2026-11-25 (EV-006), proposed the answer for review.",
+    "refs": [
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      },
+      {
+        "item": "NEED-026",
+        "revision": "f7f6fd330f25"
+      },
+      {
+        "item": "VIEW-R009",
+        "revision": "c05312fa9130"
+      },
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      },
+      {
+        "item": "STORE-R012",
+        "revision": "e219bfd3276e"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "3b18819fdb4b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does spottor keep a run short when most files have not changed?",
+  "options": {
+    "daemon": {
+      "summary": "A daemon holds the parsed spec and content in memory, watches the files, and answers each run.",
+      "gain": "A warm run answers in milliseconds, with no rereading or rehashing; it opens the way to a language server later.",
+      "cost": "A process that outlives the run has to be started, found, stopped and kept in step with every change, git's included.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor daemon &      spottor check   # asks the daemon over a socket"
+        }
+      ]
+    },
+    "hash": {
+      "summary": "Each parsed file's parts are cached by the hash of its content, so a run parses again only what changed.",
+      "gain": "No process outlives the run; the cache is plain files, safe to delete; a changed parser gets entries of its own.",
+      "cost": "Every run still reads and hashes every anchored file; the cache grows until someone deletes it; the first run on a clone starts cold.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": ".git/spottor/cache/parse/rust-1/<blob id>.json   -> the parts of one file"
+        }
+      ]
+    }
+  },
   "ruling": "Each parsed file is cached by its content hash, so a run parses again only what changed.",
   "chosen": {
     "key": "hash",
-    "summary": "A cache keyed by content hash.",
-    "because": "It is the main way to keep each run short without a daemon."
+    "because": "It is the main way to keep each run short without a daemon, and parsing is the main cost of a run."
   },
   "rejected": {
-    "daemon": {
-      "summary": "A daemon that holds the spec.",
-      "because": "A process that outlives the run adds state that can go wrong."
+    "daemon": "A process that outlives the run adds state that can go wrong, and none is needed yet."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "content": "89683d3d6729"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "STORE-A003": "fb06f9182d79"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-STOR-04."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

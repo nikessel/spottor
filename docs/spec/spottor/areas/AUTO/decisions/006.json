@@ -1,30 +1,250 @@
 {
-  "title": "Automation is an area",
+  "title": "Where the rules of autonomy sit in the spec",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Where the rules on how far the agent goes sit in spottor's own spec: modes, ceilings, risk, the activity log and check-ins. It sets which areas cite which, and whether the subject can be read, or left aside, as one piece.",
+    "overview": "spottor's spec is split into **areas**, each a subject with its own decisions, requirements and terms. MODEL holds the item model: what every item is made of. An area may cite only areas it depends on (MODEL-R005), and MODEL depends on none.\n\nThe subject in question:\n- a **mode** on each write: how much the agent decided;\n- a **ceiling**: the highest rung a write may take, from the setup and from risk;\n- the **activity log** and **check-ins**, which record the owner's time and attention.\n\nEvery write of every kind carries a mode (F47), so some of it has to be in MODEL. The question is how much.",
+    "detail": "**Hard cases.**\n- MODEL-R005 runs one way. An area that holds the ceilings may cite MODEL, but MODEL may not cite it back, so whatever stays in MODEL can only say that a write has a place for a mode and an author.\n- A user with no agent has no use for modes, ceilings or check-ins. Kept together, the subject can be described, or skipped, as one piece.\n- The activity log is about the owner's time, not the agent's autonomy. It could stand alone, or sit with the modes because a check on writes ties them (AUTO-D004).\n\n**What it changes.** Mostly where items live and which area each cites. Items can be moved between areas later (`spottor move`), so the lock-in is low.",
+    "record": "Session 8, batch 1, question 6 (2026-11-25, draft SG-AREA-02) asked it, with three options: an area of its own; modes in MODEL with the log and check-ins in a small area of their own; or all of it in MODEL. The facts were F47 and MODEL-R005.",
+    "refs": [
+      {
+        "item": "MODEL-R005",
+        "revision": "7a9d2d018a77"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D004",
+        "revision": "5f757562722b"
+      }
+    ],
+    "as_of": {
+      "revision": "35c4de15cfcf"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The terms `author`, `mode` were defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where in the spec do modes, ceilings, risk, the activity log and check-ins live?",
+  "options": {
+    "area": {
+      "summary": "An area of its own for modes, ceilings, risk, the activity log and check-ins; MODEL holds only the place for a mode and an author on each write.",
+      "gain": "One subject with its own words (rung, ceiling, active) in one place; it cites MODEL and never the reverse; a project with no agent can leave it aside.",
+      "cost": "One more area, and a reader of the item model has to look in a second place to learn what a mode means.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "AUTO: rungs, setup, ceilings, risk, activity log, check-ins   MODEL: a place for mode and author"
+        }
+      ]
+    },
+    "model": {
+      "summary": "All of it in the item model, MODEL, beside the other parts of an item.",
+      "gain": "One area to read for everything an item holds, its mode included; what a mode is and where it is stored sit together.",
+      "cost": "MODEL grows by a whole subject, and every area that touches modes or ceilings cites MODEL for them, mixing autonomy into the core of the model.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL: items, writes, modes, setup, ceilings, risk, activity log, check-ins"
+        }
+      ]
+    },
+    "split": {
+      "summary": "Modes and ceilings in MODEL; the activity log and check-ins in a small area of their own.",
+      "gain": "What a write records sits with the item model that holds writes, and the owner's time stands apart as a subject of its own.",
+      "cost": "Ceilings and risk land in MODEL, which grows; the rules on how far the agent goes are spread over two areas and cannot be left aside as one.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL: modes, setup, ceilings, risk   ACTV: activity log, check-ins"
+        }
+      ]
+    }
+  },
   "ruling": "Automation is an area of its own, and the item model holds only the place for the mode and the author of each write.",
   "chosen": {
     "key": "area",
-    "summary": "An area of its own.",
-    "because": "It is one subject with its own words, and a user with no agent can turn it off as a whole."
+    "because": "It is one subject with its own words, and a user with no agent can ignore it as a whole."
   },
   "rejected": {
-    "model": {
-      "summary": "All of it in the item model.",
-      "because": "Every area would cite the item model for it."
+    "model": "Every area would cite the item model for it.",
+    "split": "It puts one subject in two areas, and the item model grows by the ceilings and risk."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "mode": "b10dea2ca93c"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "AUTO-A001": "073c390fb7f2"
-  },
-  "context": [
-    "Session 8, batch 1, question 6. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AREA-02."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
 }

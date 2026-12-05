@@ -1,30 +1,311 @@
 {
-  "title": "The choices of the agent, graded",
+  "title": "How a decision taken for the owner is recorded",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
-  "ruling": "A decision the agent takes for a human holds the human it was for, a grade that the human agrees, and a reason.",
+  "context": {
+    "summary": "How a decision that the agent took on the owner's behalf says so, and how sure the agent was. The owner reviews these later, least sure first, so the record has to make them easy to find and to sort.",
+    "overview": "When the owner delegates, the agent decides in their place, resting each choice on its own claim: \"the owner would have chosen this\". F47 asked that this claim be graded, so the decisions the agent is least sure of fall out of the method and come first in a review.\n\nA **grade** is the IPCC measure (MODEL-D030): a confidence, and a likelihood only at high confidence or above.\n\n0.6.0 could hold the claim as an **assumption** item, which already carries a grade, and have the decision cite it. That was the interim rule while the spec was in 0.6.0 (F47).\n\nIt touches the list of decisions taken for the owner (AUTO-R009), the grounds of a decision, and the review dates.",
+    "detail": "**Scale.** In this spec, 67 of the 89 decisions written on 2026-11-25 were taken by the agent for nikessel (least-confident.md). Each needs whom it was for, a grade, and a sentence on why.\n\n**Hard cases.**\n- An assumption per decision has exactly one citer, its decision, and doubles the number of items to keep.\n- An assumption can be cited by several decisions; a field cannot. A claim shared by many decisions (\"nikessel prefers fewer settings\") is written once as an assumption, or repeated in each field.\n- When the owner reviews, the claim is settled: the owner decided. An assumption is then retired; a field is replaced or dropped.\n- A grade is also a date: a medium-confidence claim is due for review by a set day.",
+    "record": "F47 (2026-11-25, raised with batch 10) asked that every kind carry a mode, and that the agent's decisions for the owner rest on a graded claim, so the least sure can be found and reviewed first. Until the automation topic was settled, each such decision in 0.6.0 cited an assumption. Draft SG-AUTO-04 (2026-11-25) put the question; session 8 had planned it for a later batch.",
+    "refs": [
+      {
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
+      },
+      {
+        "item": "AUTO-R009",
+        "revision": "f6ef56fbeeb6"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      }
+    ],
+    "as_of": {
+      "revision": "2565bb0a01e3"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "5ef67521d9a7",
+        "to": "2565bb0a01e3"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Who a decision was taken for, its grade and reason are fields of users' decision files."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a decision record that the agent took it for the owner?",
+  "options": {
+    "assumption": {
+      "summary": "An assumption item for each decision, \"nikessel would choose X\", graded, which the decision cites.",
+      "gain": "It uses a kind that already holds a graded claim, with its own review and history; one assumption can back several decisions.",
+      "cost": "One extra item per delegated decision, each with one citer; the least sure decisions are found through their assumptions.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "AUTO-A001 \"nikessel would choose X\" (confidence medium)  <-  cited by AUTO-D0xx"
+        }
+      ]
+    },
+    "field": {
+      "summary": "A graded field on the decision: whom it was taken for, a grade that the owner agrees, and one sentence on why.",
+      "gain": "No extra item per decision; the list reads one field across all decisions; the grade sits where the review happens.",
+      "cost": "A claim shared by several decisions is repeated in each; a second place, beside assumptions, holds a graded claim; one more format field to keep.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"on_behalf\": {\"of\": \"nikessel\", \"grade\": {\"confidence\": \"medium\", \"review\": {\"date\": \"2027-01-25\"}}, \"why\": \"...\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "A decision the agent takes for the owner holds the owner it was for, a grade that the owner agrees, and a reason.",
   "chosen": {
     "key": "field",
-    "summary": "A graded field on the decision.",
     "because": "An assumption for each decision would have one citer each, and the field is listed the same way."
   },
   "rejected": {
-    "assumption": {
-      "summary": "An assumption for each decision.",
-      "because": "It doubles the items, each with one citer."
+    "assumption": "It doubles the items, each with one citer."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "owner": "6c232331d24a"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "AUTO-A006": "5e99ede7825f"
-  },
-  "context": [
-    "F47. While the spec is held by toulmin 0.6.0, each such decision cites an assumption instead. Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-AUTO-04."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
 }

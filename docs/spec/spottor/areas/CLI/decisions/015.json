@@ -1,33 +1,175 @@
 {
-  "title": "spottor reads its own spec first",
+  "title": "When spottor takes over its own spec",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "At what point in the build spottor starts holding and checking its own spec, so that toulmin 0.6.0 leaves it. It sets the order of the build, and how early spottor's faults show, since its own spec is its first real user.",
+    "overview": "spottor's spec was written in toulmin 0.6.0's format while spottor did not exist. At some point in the build the spec moves to spottor's format (CLI-D002), and spottor becomes the tool that checks it.\n\nBefore it can, spottor needs the item model, files read and written under a lock, the lint of the language, revisions and due items, and the commands to write and check. Anchors to code, automation and the views can come before the switch or after it.\n\nIt touches the order in which areas are built, the gate in hooks and CI (CLI-D016), and how much of the spec is written through spottor's own commands.",
+    "detail": "**Two orders**, in outline:\n\n```text\nearly:  MODEL -> STORE -> LANG -> REVIEW -> commands to write and check -> switch -> the rest\nlate:   every area built and tested -> switch at the end\n```\n\n**Hard cases.**\n- After an early switch, the spec is held by a tool that lacks parts the spec describes, such as anchors, so for a while no requirement can be anchored.\n- Before a late switch, every item written during the build is written in 0.6.0's format and converted later.\n- A fault in spottor that damages the spec hits the project's own record.\n\n**Comparable tools.** Compilers bootstrap: a compiler builds itself as soon as it can, as rustc is built by an earlier rustc.",
+    "record": "Draft SG-BOOT-01 (2026-11-25), in the review group of EV-006, set out the order of the build. Bootstrapping had been planned as a session of its own (session 14) before the change of plan that day.",
+    "refs": [
+      {
+        "item": "CLI-D002",
+        "revision": "2c26ce6cca17"
+      },
+      {
+        "item": "CLI-D016",
+        "revision": "4dc38d40889b"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "Silence lets it stand."
+      }
+    ],
+    "as_of": {
+      "revision": "94ff58c5d5a3"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "At what point in the build does spottor take over its own spec?",
+  "options": {
+    "last": {
+      "summary": "Build every area first, then move the spec once, at the end.",
+      "gain": "The switch happens once, to a complete tool; the spec never sits in a half-built one.",
+      "cost": "Faults show late, on the real spec, when they cost more to fix; the spec stays in the old format for the whole build.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "every area  ->  switch"
+        }
+      ]
+    },
+    "self-first": {
+      "summary": "Build first what spottor needs to hold and check its own spec, switch the spec to it, and build the rest on top.",
+      "gain": "The work moves to spottor soon, uses its features day to day, and finds its faults early, on a real spec.",
+      "cost": "For a while the spec is held by a tool that lacks parts the spec describes; a fault can damage the project's own record.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "MODEL, STORE, LANG, REVIEW, CLI basics  ->  switch  ->  CONTENT, RUST, AUTO, VIEW, GUIDE"
+        }
+      ]
+    }
+  },
   "ruling": "The first goal of the build is spottor holding its own spec, after which toulmin 0.6.0 leaves it.",
   "chosen": {
     "key": "self-first",
-    "summary": "Its own spec first.",
-    "because": "The work then moves to spottor soon, and its faults show early."
+    "because": "The work then moves to spottor soon, and its faults show early. nikessel had asked for this order in the change of plan of 2026-11-25."
   },
   "rejected": {
-    "last": {
-      "summary": "Move the spec at the end.",
-      "because": "Faults would show late."
+    "last": "Faults would show late."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904",
+      "toulmin": "e88df6541ffc"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "CLI-A013": "7a6d10244457"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-BOOT-01."
-  ],
-  "allow": {
-    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
   }
 }

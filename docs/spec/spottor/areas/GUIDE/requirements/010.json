@@ -1,0 +1,253 @@
+{
+  "title": "The method guide says an agent runs spottor",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "A write by hand can leave a wrong record, so the method guide says an agent runs spottor and a person writing by hand names the mode (GUIDE-D009).",
+    "overview": "The method guide's section \"Who runs spottor\" says that an agent runs spottor, and gives three ways a write by hand goes wrong: no `--mode` records `autonomous`; a command an agent proposed and a person ran names the person alone; and git's `user.name` can name the wrong person. It tells a person who writes by hand to name the mode of every write with `--mode`, `facts_only` when the idea was theirs alone. The readme says it in short. It also says spottor is not made for edits by hand (GUIDE-R013).\n\nThe test checks the section, not that anyone follows it.",
+    "refs": [
+      {
+        "item": "GUIDE-D009",
+        "revision": "59e3426737de"
+      },
+      {
+        "item": "AUTO-D023",
+        "revision": "987514f29e00"
+      },
+      {
+        "item": "AUTO-R029",
+        "revision": "86405733eccc"
+      },
+      {
+        "item": "GUIDE-R013",
+        "revision": "9e7d87d0988d"
+      }
+    ],
+    "as_of": {
+      "revision": "e3084facf544",
+      "code": "c305508566bc"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-003 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-003 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print in the method guide that an agent runs spottor.",
+  "parents": [
+    {
+      "parent": "NEED-003",
+      "revision": "4a6915c315f4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "guides/method.md#who-runs-spottor"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_method_guide_says_an_agent_runs_spottor_and_a_person_names_the_mode"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "GUIDE-D009": {
+        "revision": "59e3426737de"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

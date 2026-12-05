@@ -2,42 +2,225 @@
   "title": "A deprecated term names its replacement",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A deprecated term still reads, but its meaning has moved to another term, so each use is reported with the term to write instead.",
+    "overview": "It reads every text the check reads, prose included. `spottor term deprecate` marks a term with its replacement, which has to be defined where the dictionary is read (L015). Deprecating changes no revision, so the items that use the term do not come due (LANG-R009); they warn until reworded.\n\nFive texts are never read: a non-goal's guards, the reason of a later parent, a named event's `how_you_will_know`, the criticality's cost and the spec's title. An open question of the review pass.",
+    "refs": [
+      {
+        "item": "LANG-R009",
+        "revision": "0d1987f108a2"
+      }
+    ],
+    "as_of": {
+      "revision": "9330cf21e38b",
+      "code": "aefbb5f970b4"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "7b43e9c34b94",
+        "to": "9330cf21e38b"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-017 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-017 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the warning loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-017",
-        "revision": "1823df9dddab"
-      }
+  ],
+  "statement": "IF a text uses a deprecated term, THEN spottor SHALL report a warning that names its replacement.",
+  "parents": [
+    {
+      "parent": "NEED-017",
+      "revision": "443f2a0ade79"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a text uses a deprecated term, THEN the tool SHALL report a warning that names its replacement.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "LANG-D002": "6e16d29651b8"
+  "anchors": {
+    "implementation": [
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::entry",
+      "src/lang/lexicon.rs::<TermRef<'_>>::replacement",
+      "src/cli/commands/term.rs::run"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_deprecated_term_in_use_is_a_warning_that_names_its_replacement"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_term_deprecated_through_the_command_warns_with_its_replacement"
+      }
+    ]
   },
-  "terms": {
-    "term": "0b8ff1bbf2f5",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "LANG-D002": {
+        "revision": "bf118e35a889"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904",
+      "term": "0c8d54d63571"
     }
   }
 }

@@ -1,0 +1,110 @@
+{
+  "title": "What picks the parser of a file",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "How the configuration says which parser reads which file: by the file's extension, or by a pattern of paths. It sets how a repository with two kinds of file under one extension is read, and how short the configuration stays.",
+    "overview": "A **parser** reads one type of file and gives its named parts; spottor has one built in for Rust and runs a program a user names for any other language (PARSE-D012). A file with no parser is read as bytes.\n\nSomething has to pick the parser of each file:\n- an **extension**, such as `py`, mapped once for the whole repository;\n- a **pattern of paths**, such as `tools/**/*.py`, which can give two directories of the same extension two parsers.\n\nIt touches the `[parsers]` section of the configuration, which becomes a public format once parsers exist, and the requirements on reading each file (PARSE-R001, PARSE-R002).",
+    "detail": "**Shapes.**\n\n```toml\n[parsers]                     # by extension\nrs = { builtin = \"rust\" }\npy = { custom = [\"tools/parse-py\"] }\n\n[[parsers]]                   # by pattern\npaths = \"tools/**/*.py\"\ncustom = [\"tools/parse-py\"]\n```\n\n**Hard cases.**\n- **One extension, two languages:** `.h` holds C or C++; `.md` holds plain markdown or a dialect with its own parts.\n- **A file with no extension**, such as `Makefile` or a script with a shebang line.\n- **Patterns that overlap:** with patterns, two rules can match one file, and an order or a priority has to settle it.\n\n**Comparable tools.** Editors pick a grammar by extension, with a pattern or a first line as an override; `.gitattributes` maps patterns of paths to filters and diff drivers.",
+    "record": "The agent proposed the map by extension in draft SG-RUST-06 (2026-11-25), as part of how a further language is added, and it was kept with that ruling. No pattern of paths was put to nikessel as an option; the area writers named it as a hard case of the map on 2026-11-26.\n\nIt was first ruled together with how spottor reads the parts of files, as PARSE-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "PARSE-D001",
+        "revision": "3aa2a4abf58b"
+      },
+      {
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
+      },
+      {
+        "item": "PARSE-R001",
+        "revision": "73fc17ddb60c"
+      },
+      {
+        "item": "PARSE-R002",
+        "revision": "49db56d0d3b9"
+      }
+    ],
+    "as_of": {
+      "revision": "0acc3cf804a1"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What in the configuration picks the parser that reads a file?",
+  "options": {
+    "extension": {
+      "summary": "Each file extension maps to one parser for the whole repository.",
+      "gain": "One short line per language, read at a glance; a file's parser follows from its name alone.",
+      "cost": "Two kinds of file under one extension cannot get two parsers, and a file with no extension gets none.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[parsers]\npy = { custom = [\"tools/parse-py\"] }"
+        }
+      ]
+    },
+    "pattern": {
+      "summary": "Patterns of paths map to parsers, as `.gitattributes` maps them to filters.",
+      "gain": "Two directories of the same extension can get two parsers, and a file with no extension can still get one.",
+      "cost": "Rules can overlap, so an order has to settle which one wins; a longer configuration for the common case.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[[parsers]]\npaths = \"tools/**/*.py\"\ncustom = [\"tools/parse-py\"]"
+        }
+      ]
+    }
+  },
+  "ruling": "The configuration maps file extensions to parsers.",
+  "chosen": {
+    "key": "extension",
+    "because": "It keeps the configuration to one line for each language, and one parser for each extension is enough for the code in sight."
+  },
+  "rejected": {
+    "pattern": "Rules that overlap need an order, for a case that no code in sight has."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "parser": "ccc5ee768bcc"
+    }
+  }
+}

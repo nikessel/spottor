@@ -1,27 +1,210 @@
 {
-  "title": "What carries a grade",
+  "title": "Which items and links carry a grade",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "context": {
+    "summary": "A grade says how sure the spec is of a claim (MODEL-D030). The question is what carries one: every item, only claims about the world, or grades on items alone or on links alone. It decides where an author must grade and where a grade would only repeat another.",
+    "overview": "A grade can sit in two places:\n- **on an item**, for its own soundness: an assumption's likelihood, a report whose spike may have had a bug;\n- **on a link**, for how far one item supports another: how much a group needs a need.\n\nNot every item states something that could be wrong. A decision is a choice, a term a definition, a spike a plan. Grading them asks an author for a number that says nothing, or copies the grades of their grounds.\n\nThe case that shapes it: one need, two user groups. The author certainly needs it; open-source users may not (F39). One grade on the need cannot hold both.",
+    "detail": "**Shapes.**\n\n```rust\nstruct Assumption { statement: Text, grade: Grade, .. }\nstruct GroupLink  { group: GroupId, pin: Revision, grade: Grade }     // need -> group\nstruct Cites<T>   { target: T, pin: Revision }                        // no grade\n```\n\n**Candidates, item by item.** Assumption: a claim the spec rests on. Report once written: its findings may be wrong. Need: graded per group it serves. Requirement, decision, non-goal: choices. Question, spike, area, group, finding: open, a plan, a definition, or temporary. A citation: the target holds the grade.\n\n**Hard cases.**\n- *A decision on weak grounds.* Its grade is its grounds' grades; a grade of its own may disagree with them.\n- *A report cited by ten decisions.* Its soundness is one fact; copied onto ten links it can drift.\n- *An agent deciding for the owner.* What the decision rests on is a claim that the owner would choose so, which can be graded.",
+    "record": "Session 2, batch 6, question 3 (2026-11-25) asked where grades sit, with three options: on items, on links, or both. nikessel asked for examples and a code sketch before answering. Batch 7 set out the agent's design of the grade types, with a table of the things graded, and asked in question 1 whether its rule holds.",
+    "refs": [
+      {
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
+      },
+      {
+        "item": "MODEL-D014",
+        "revision": "b1eabd530e39"
+      },
+      {
+        "item": "MODEL-R006",
+        "revision": "7875bd8c5a19"
+      }
+    ],
+    "as_of": {
+      "revision": "36f200218581"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which items and links carry a grade?",
+  "options": {
+    "all": {
+      "summary": "A grade on every item, of every kind.",
+      "gain": "One rule, and every item shows how sure its author is.",
+      "cost": "A grade on a choice or a plan repeats its grounds' grades or says nothing, and authors grade by habit.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "// every item: \"grade\": \"medium\""
+        }
+      ]
+    },
+    "items": {
+      "summary": "Grades on items only: an assumption, a report and a need carry their own.",
+      "gain": "A grade is found on the item it describes; links stay plain.",
+      "cost": "One need holds one grade, so the author's group and the open-source group cannot differ.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "// NEED-001: \"grade\": \"low\""
+        }
+      ]
+    },
+    "links": {
+      "summary": "Grades on links only: a grade always says how far one item supports another.",
+      "gain": "One place for grades, and each says something about a pair of items.",
+      "cost": "A report's soundness is copied onto every link that cites it, and the copies can drift.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grounds\": {\"reports\": {\"EV-003\": {\"grade\": \"high\"}}}"
+        }
+      ]
+    },
+    "world": {
+      "summary": "A claim about the world that the spec relies on carries a grade, on the item or the link that states it; a choice, a definition or a plan does not.",
+      "gain": "A grade is asked for only where it says something, and its type says which kinds need one.",
+      "cost": "An author must tell a claim from a choice for each kind; a decision's strength is read off its grounds.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "graded: assumption, active report, need -> group link"
+        }
+      ]
+    }
+  },
   "ruling": "A statement about the world that the spec relies on carries a grade, and a choice, a definition or a plan does not.",
   "chosen": {
     "key": "world",
-    "summary": "Grade claims about the world, and nothing else.",
     "because": "A choice rests on its grounds, so its grade is theirs, and a grade is never forced where it has no use."
   },
   "rejected": {
-    "all": {
-      "summary": "A grade on every item.",
-      "because": "A grade on a choice or a plan repeats the grades of its grounds, or says nothing."
+    "all": "A grade on a choice or a plan repeats the grades of its grounds, or says nothing.",
+    "items": "A grade on the need cannot hold a different confidence for each group it serves.",
+    "links": "The grade of a report would be copied onto every link that cites it."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "spec": "ccc01e7f959b",
+      "statement": "c52391ab87fb"
     }
-  },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 7. Graded: an assumption, an active report, and the link from a need to a user group. When the agent decides for the human, it rests the decision on its own graded claim that the human would have chosen so (F47)."
-  ]
+  }
 }

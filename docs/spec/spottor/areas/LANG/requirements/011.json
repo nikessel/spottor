@@ -2,40 +2,234 @@
   "title": "One text checked alone",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "An author, usually an agent, can test a sentence before writing it, rather than learn of an error from a refused write.",
+    "overview": "`spottor lint-text TEXT` reads the text as a requirement's statement by default, or `--as need|ruling|statement|definition|prose`, in the spec's scope or an area's (`--area`). It reads the dictionaries and the vocabulary, writes nothing, and exits 1 on an error.",
+    "as_of": {
+      "revision": "4617c0346fbf",
+      "code": "71f55285ae0c"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "2b5226b017cb",
+        "to": "4617c0346fbf"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-016 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Agents call lint-text before each write; removing it breaks them."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-016",
-        "revision": "fcd46c7bb94b"
-      }
+  ],
+  "statement": "spottor SHALL let an author check one text against the language of a spec without a write.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "4fab72da5cde"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL let an author check one text against the language of a spec without a write.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "terms": {
-    "author": "2b932c3d64c9",
-    "spec": "5054a40a064c",
-    "tool": "45a1e872c953"
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/lint_text.rs::run",
+      "src/lang/text.rs::analyse"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::lint_text_checks_one_text_and_writes_nothing"
+      }
+    ]
   },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "terms": {
+      "author": "bcff882fca72",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
     }
   }
 }

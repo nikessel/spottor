@@ -2,44 +2,217 @@
   "title": "A Rust symbol by its path",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A named part keeps its selector through edits elsewhere in its file, which a range of lines does not, so Rust code is anchored by its path within the file.",
+    "overview": "The path is within the file, not the crate (PARSE-D004). `Type::method` also finds a method in an impl block of `Type`, an inherent impl before a trait impl, and generic arguments may be left out. A path that two parts share is refused as ambiguous, never guessed. Definitions of one path under different `cfg`s are one part, from the first one's first line to the last one's last line, and a test only if each is.",
+    "detail": "```text\nsrc/store/lock.rs::Lock                    a struct\nsrc/store/lock.rs::Lock::path              a field\nsrc/store/lock.rs::<Lock>::acquire         a method of the inherent impl\nsrc/store/lock.rs::<Lock as Drop>::drop    a method of a trait impl\nsrc/store/lock.rs::stale::is_stale         a function in an inline module\nsrc/store/lock.rs::Kind::Shared            an enum variant\n```",
+    "refs": [
+      {
+        "item": "PARSE-D004",
+        "revision": "15b69c347f3c"
+      },
+      {
+        "item": "PARSE-D005",
+        "revision": "86ba75948bdd"
+      }
+    ],
+    "as_of": {
+      "revision": "364e40ec41d3",
+      "code": "9c787f913b30"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "c76919180dc3",
+        "to": "364e40ec41d3"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-015 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-015 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): The path of a Rust symbol is the selector stored in users' anchors."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-015",
-        "revision": "935b72308900"
-      }
+  ],
+  "statement": "spottor SHALL locate a named part of a Rust file by its path within the file.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL locate a named part of a Rust file by its path within the file.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "PARSE-D005": "0b29b80e1381"
+  "anchors": {
+    "implementation": [
+      "src/parse/rust.rs::parts",
+      "src/parse/rust.rs::merge_same_paths",
+      "src/anchor/resolve.rs::find_part"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_rust_symbol_is_found_by_its_path_within_the_file"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/rust.rs::tests::each_named_part_is_found_by_its_path"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/rust.rs::tests::definitions_of_one_path_under_each_cfg_are_one_part"
+      }
+    ]
   },
-  "terms": {
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-003": "holds"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "PARSE-D005": {
+        "revision": "86ba75948bdd"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
     }
   }
 }

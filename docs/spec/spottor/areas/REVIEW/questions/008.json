@@ -1,0 +1,125 @@
+{
+  "title": "What a due item in another area blocks",
+  "status": {
+    "proposed": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "A gate is a check that has to pass before a change is pushed. This asks whether a due item in an area the change does not touch should fail that gate, so that an author is not held up by work elsewhere, without letting that work wait for good.",
+    "overview": "An item is **due** when something brings it back for review (REVIEW-D004, REVIEW-D005). Every `check` reports each due item as a warning, and the levels configuration decides whether due items fail a gate (REVIEW-D018). toulmin 0.6.0's strict gate failed on any due item in the spec, whatever area the change touched.\n\nWhen an author hears of such an item (REVIEW-Q007) and how spottor knows the areas in focus (REVIEW-Q009) are asked apart.\n\n**Suggested:** any, as the levels set. Due items are warnings by default, so nothing blocks unless a spec asks for it.\n\n**Why you:** it sets what holds your pushes back, and you deferred it yourself until it is a real problem.",
+    "detail": "**Scenarios.**\n- An author fixes a typo in a view's guide. An assumption in the item model came due yesterday. Should the push wait?\n- An area nobody works in collects due items for months.\n\n**Hard cases.**\n- A due item in an area the change depends on: it may matter to the work at hand.\n- An agent working alone: holding back too much stops it on the owner.",
+    "record": "Session 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any; only in areas the change touches; nothing; or touched areas, plus anything overdue past a grace period everywhere. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25.\n\nIt was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-D018",
+        "revision": "e6cc88b7cbc8"
+      },
+      {
+        "item": "REVIEW-Q001",
+        "revision": "6126526283a0"
+      },
+      {
+        "item": "REVIEW-Q007",
+        "revision": "22deeba22687"
+      },
+      {
+        "item": "REVIEW-Q009",
+        "revision": "fa66a4baa125"
+      }
+    ],
+    "as_of": {
+      "revision": "8bf21cac58fa"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "decide",
+      "until": {
+        "date": "2027-01-25"
+      },
+      "reason": "Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "deferred",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What should a due item block when it is in an area that a change leaves alone?",
+  "options": {
+    "any": {
+      "summary": "Any due item, as the levels configuration sets, whatever area it is in.",
+      "gain": "Nothing to build; one rule for every area, set in one place.",
+      "cost": "A spec that makes due items fail its gate holds a change back for work in an area it does not touch."
+    },
+    "nothing": {
+      "summary": "Nothing: a due item never fails a gate.",
+      "gain": "No push is ever held back by a review.",
+      "cost": "Due items rest on the author's will alone, and pile up unseen."
+    },
+    "touched": {
+      "summary": "Only due items in the areas the change touches.",
+      "gain": "An author is held up only by work in the areas at hand.",
+      "cost": "An area nobody works in never blocks, so its due items can wait for good."
+    },
+    "touched-overdue": {
+      "summary": "Due items in the areas the change touches, and anything overdue past a grace period everywhere.",
+      "gain": "Focus is kept, and the grace period is the backstop for an area nobody works in.",
+      "cost": "A grace period to build and set, and a notion of which areas a change touches."
+    }
+  }
+}

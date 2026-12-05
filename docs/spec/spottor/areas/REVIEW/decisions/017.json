@@ -1,30 +1,272 @@
 {
   "title": "What a deferral records",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "A deferral is a choice to wait. This decides what it keeps beside the point that ends the wait: nothing more, a reason, or also who chose it and at which mode. A later reader needs that to tell a planned wait from a forgotten one, and the agent's choices from the owner's (F47).",
+    "overview": "A **mode** says how much the agent decided in a piece of work, as a **rung** from `facts_only` to `autonomous`. F45 compares the rungs by what they later cost, and F47 asks that every kind of choice carry a mode, since an agent may run a whole spec alone.\n\nDeferrals are many and cheap, and an agent working alone may take most of them.\n\nIt touches REVIEW-R011 (a reason in each deferral), the check that a reason is one sentence (R004), how each write records its mode and author (AUTO-D017, AUTO-D018), and every view that shows a wait.",
+    "detail": "**Shapes.** A deferral in an item file:\n\n```json\n\"deferrals\": [{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}}]\n```\n\n**Scenario.** The agent defers the build of 30 requirements overnight; the owner defers two more the next morning. A year later someone asks why VIEW-R004 still waits:\n- with the point only, the file says until when, not why, nor who chose it;\n- with a reason, it says why;\n- with the mode and author too, the study of F45 can count how many of the agent's waits were later undone.\n\n**Hard cases.**\n- A reason that says nothing (\"later\").\n- A wait whose reason turns false before its point.\n- A snooze of a due review: the reason is often \"busy\", which still tells a reader the review was put off on purpose.",
+    "record": "F47 (2026-11-25, with batch 10): every kind of choice carries a mode, and attribution is wanted too. Session 2, batch 12, question 6 (2026-11-25) asked it, with three options: only the point; the point and a reason of one sentence, linted like a ruling; and that, with who deferred it and at which mode. The question went unanswered into the agent's draft spec as draft SG-GRND-12. The automation session, which settled what carries a mode, came after it (session 8).",
+    "refs": [
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "0184ab7cec62"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      },
+      {
+        "item": "REVIEW-R011",
+        "revision": "eaa515ad38a5"
+      }
+    ],
+    "as_of": {
+      "revision": "cecf34655b15"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The terms `author`, `mode` were defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): The point, reason, mode and author of a deferral are on disk."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does a deferral record beside its point?",
+  "options": {
+    "full": {
+      "summary": "The point, a reason of one sentence, and the mode and author of the write that made it.",
+      "gain": "A reader learns why it waits, and the study of each rung can tell the agent's waits from the owner's.",
+      "cost": "Every deferral asks for a sentence; the mode and author add a record to each, and many deferrals are small.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}, \"reason\": \"Waits on the store's layout.\"}\n+ writes: {\"date\": \"2026-12-01\", \"act\": \"deferred\", \"mode\": \"autonomous\", \"author\": {\"agent\": {...}}}"
+        }
+      ]
+    },
+    "point": {
+      "summary": "The point only: the date or the event that brings the act back.",
+      "gain": "Nothing to write but when; a deferral costs one flag, so authors defer freely instead of leaving warnings.",
+      "cost": "Nobody can later tell why the item waits, or whether the owner or the agent decided to wait.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}}"
+        }
+      ]
+    },
+    "reason": {
+      "summary": "The point and a reason of one sentence, with nothing on who chose it or at which mode.",
+      "gain": "A reader learns why it waits; the deferral stays small, and the reason is checked like any other text.",
+      "cost": "A study of what the agent decided cannot count deferrals, so a rung that defers much and builds little looks cheap.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}, \"reason\": \"Waits on the store's layout.\"}"
+        }
+      ]
+    }
+  },
   "ruling": "A deferral records its point, a reason of one sentence, and the mode and author of its write.",
   "chosen": {
     "key": "full",
-    "summary": "The point, a reason, the mode and the author.",
     "because": "A deferral is a choice, and the agent takes many of them."
   },
   "rejected": {
-    "point": {
-      "summary": "The point only.",
-      "because": "Nobody could later tell why it waits."
+    "point": "Nobody could later tell why it waits.",
+    "reason": "The agent takes most deferrals, and without the mode no later study can tell its waits from the owner's."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "deferral": "cc0435d8e814",
+      "mode": "b10dea2ca93c"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A008": "2b032a910633"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-GRND-12."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

@@ -1,0 +1,110 @@
+{
+  "title": "How the way to disagree is kept",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "How spottor holds the way the agent says that something is wrong: directly, or by giving the facts and letting the owner find it. The owner picks the way (F4), the agent has to know it in every session, and the question is whether one way holds for a whole spec.",
+    "overview": "**Disagreeing** (F4): in any mode, the agent raises at once what it believes is wrong. **Direct**: it says what and why, and suggests the fix. **Guided**: it says that something is wrong and gives the facts, and the owner finds it; an obvious error is named, and an answer that is only a matter of finding information is given straight away. This project is guided.\n\nAUTO-D019 kept the way as one setting, `[guide] disagree` in `spottor.toml`, which the method guide prints (GUIDE-R005). Guided costs time and teaches; direct is fast. The check-ins of batch 4 follow what the owner must know: understanding where it matters, speed elsewhere.",
+    "detail": "**Scenarios.**\n- An owner wants to learn the store in depth, and to move fast on the output.\n- An area is renamed or removed, and the setting still names it.\n- A new session starts with no memory of the last; the agent learns the way only from what it reads.\n\n**Where an area's way would live.** In the configuration beside the spec's way, which edits by hand, or in the spec's setup, recorded with a mode.",
+    "record": "Asked as AUTO-D019 in batch 4 (2026-12-03): nikessel asked for more context first, then was asked again in chat with the area override as the agent's pick, kept in `spottor.toml` with the rest of the configuration, and took it. It supersedes AUTO-D019.",
+    "refs": [
+      {
+        "item": "AUTO-D019",
+        "revision": "ad59ebb2a0f6"
+      },
+      {
+        "item": "GUIDE-R005",
+        "revision": "4284b7f9532a"
+      },
+      {
+        "item": "NEED-005",
+        "revision": "8494cae578d4"
+      }
+    ],
+    "as_of": {
+      "revision": "32a8e42dd39d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should spottor keep the way the agent disagrees with the owner, and may it differ by area?",
+  "options": {
+    "each-write": {
+      "summary": "The setting, and each write records which way held when it was made.",
+      "gain": "Past writes say how the agent was told to disagree, so a review can weigh them.",
+      "cost": "A field on every write for a way of working nothing checks; the history of the setting already dates each change."
+    },
+    "fixed": {
+      "summary": "The guide states one way for every project, with no setting.",
+      "gain": "Nothing to configure or explain; the text of the guide is the rule.",
+      "cost": "A project that wants the other way tells the agent in each session; the owner no longer picks."
+    },
+    "per-area": {
+      "summary": "The setting for the spec, and a table in which an area sets its own way; the method guide prints both.",
+      "gain": "Guided where the owner must know the detail, direct elsewhere, as check-ins weigh areas.",
+      "cost": "One more layered value; the agent checks the area before it phrases a remark; a table can name an area that is gone.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[guide]\ndisagree = \"guided\"\n[guide.areas]\nSTORE = \"direct\""
+        }
+      ]
+    },
+    "setting": {
+      "summary": "One setting for the spec, `[guide] disagree`, that the method guide prints in every session.",
+      "gain": "One line to change, read by every session; each project picks its own way.",
+      "cost": "One way for the whole spec: the owner learns slowly where speed would do, or fast where they wanted to understand."
+    }
+  },
+  "ruling": "The way to disagree is a setting of the configuration that the guide prints, and an area may set its own.",
+  "chosen": {
+    "key": "per-area",
+    "because": "It lets the owner learn the detail where it matters and take less time on the other areas, at the cost of one table."
+  },
+  "rejected": {
+    "each-write": "It puts a way of working on every write, where the history of the setting already dates each change.",
+    "fixed": "The owner picks the way to disagree, and one fixed way cannot follow that.",
+    "setting": "It holds one way for the whole spec, where the owner wants to know some areas in detail and to take less time on others."
+  },
+  "lock_in": "minor"
+}

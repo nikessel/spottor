@@ -1,30 +1,246 @@
 {
-  "title": "Move and renumber",
+  "title": "What a move does to an item's id",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "What happens when an item must leave its area, or take another number: whether it gets a new id, and what becomes of the old one. Ids are cited in other items, commits and documents, so this decides which of those citations still lead somewhere (NEED-018).",
+    "overview": "Ids are per area: `STORE-R004` lives in STORE. An item moves when areas are split or merged, when it was filed in the wrong area, or when its id clashes with another branch's (CLI-D023).\n\nA **tombstone** is a record, kept in the spec's hidden files, that an id was given and what became of it (F10). Ids are never given twice: the next id counts every id ever given (MODEL-R007).\n\nMentions live in link fields (citations, parents, the answer to a question) and in prose. Citations outside the spec, in commit messages and pull requests, cannot be rewritten.\n\nIt touches `check --base`, which must match an item across a move (CLI-D011), and every command that takes an id.",
+    "detail": "**Scenario.** `MOVE-R002` is moved to the area `FILE` and becomes `FILE-R002`. Three places name it: a decision's citation inside the spec, a commit message \"fix MOVE-R002 drift\", and a sentence in another item's context.\n\n**Hard cases.**\n- **Chains.** An item moved twice: the oldest id must still lead to it.\n- **Erased ids.** An id whose item was deleted leads nowhere, and should say so.\n- **On purpose.** Prose that names the old id deliberately, such as \"was MOVE-R002 until the split\".\n\n**Comparable tools.** toulmin 0.6.0 had `renumber` and `move`, and recorded the old ids it took away. A wiki keeps a redirect under a page's old name.",
+    "record": "F10 (nikessel, 2026-11-23): an item can be deleted, its id is never reused, and a tombstone records that the id was used. Draft SG-IDEN-04 (2026-11-25), in the auto group of EV-006, following F10 and the rule on ids that clash across branches (SG-IDEN-02), which needs a renumber too.",
+    "refs": [
+      {
+        "item": "NEED-018",
+        "revision": "199a01bdeba5"
+      },
+      {
+        "item": "MODEL-R007",
+        "revision": "39333c136ecd"
+      },
+      {
+        "item": "CLI-D023",
+        "revision": "24a45b273fa5"
+      },
+      {
+        "item": "CLI-D011",
+        "revision": "08b7b5bdd549"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "The agent writes it unless a title reads wrong to you."
+      }
+    ],
+    "as_of": {
+      "revision": "c4c73dd89e9f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Not recording old ids changes later moves only; the records on disk stay readable."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does a move to another area or number do to an item's id?",
+  "options": {
+    "record": {
+      "summary": "A new id in the other area; every link in the spec that names the old id is rewritten; the old id stays as a tombstone that leads to the item and is never given again.",
+      "gain": "A citation made before the move, inside or outside the spec, still leads to the item; the spec's own links name the new id.",
+      "cost": "A hidden file of tombstones grows with every move; every command that takes an id must follow them; outside the spec the old id lives on, so a reader meets two ids for one item.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"tombstones\": {\"MOVE-R002\": {\"since\": \"2026-11-25\", \"fate\": {\"moved_to\": \"FILE-R002\"}}}"
+        }
+      ]
+    },
+    "rewrite": {
+      "summary": "A new id, with every mention in the spec rewritten and nothing kept of the old id.",
+      "gain": "No tombstones to keep or follow; the spec names each item one way.",
+      "cost": "A citation outside the spec, in a commit or a document, leads nowhere; the old id could later be given to another item unless something else records it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor show MOVE-R002    # error: MOVE-R002 does not exist"
+        }
+      ]
+    }
+  },
   "ruling": "Moving an item gives it a new id, rewrites each mention, and records the old id so it still leads to the item.",
   "chosen": {
     "key": "record",
-    "summary": "A new id, with the old one recorded.",
     "because": "A citation made before the move still leads to the item."
   },
   "rejected": {
-    "rewrite": {
-      "summary": "Rewrite mentions, with no record.",
-      "because": "A link from outside the spec would break."
+    "rewrite": "A link from outside the spec would break."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "id": "381722304d3d"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "CLI-A008": "faf5cfaecf3e"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-IDEN-04."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

@@ -5,7 +5,7 @@
         "plural": "activity logs"
       }
     },
-    "definition": "The file in a spec that holds each period in which a human was active, and each check-in.",
+    "definition": "The file in a spec that holds each period in which the owner was active.",
     "status": "approved"
   },
   "amend": {
@@ -18,6 +18,27 @@
       }
     },
     "definition": "To reword an item or add to it, with no change to what it is for and no new id.",
+    "status": "approved"
+  },
+  "anchor": {
+    "kind": {
+      "verb": {
+        "third": "anchors",
+        "past": "anchored",
+        "past_participle": "anchored",
+        "gerund": "anchoring"
+      }
+    },
+    "definition": "To point a requirement at the place in the code that implements it or enforces it.",
+    "status": "approved"
+  },
+  "author": {
+    "kind": {
+      "noun": {
+        "plural": "authors"
+      }
+    },
+    "definition": "Who made a write: a person, or an agent that acts for an owner.",
     "status": "approved"
   },
   "backstop": {
@@ -38,6 +59,15 @@
     "definition": "The commit that a check compares the spec against, so that it reports only what is new.",
     "status": "approved"
   },
+  "binding": {
+    "kind": {
+      "noun": {
+        "plural": "bindings"
+      }
+    },
+    "definition": "The map from each level of risk to a ceiling that the setup held before each level had a policy.",
+    "status": "approved"
+  },
   "blob": {
     "kind": {
       "noun": {
@@ -47,6 +77,15 @@
     "definition": "The object in which git holds the content of one file, named by its hash.",
     "status": "approved"
   },
+  "builder": {
+    "kind": {
+      "noun": {
+        "plural": "builders"
+      }
+    },
+    "definition": "Whoever writes the code that a spec asks for, a person or an agent.",
+    "status": "approved"
+  },
   "canonical form": {
     "kind": {
       "noun": {
@@ -54,6 +93,15 @@
       }
     },
     "definition": "The one layout of a spec file that the tool writes: fields in the order of their type, two spaces for each level and a line break at the end.",
+    "status": "approved"
+  },
+  "caret range": {
+    "kind": {
+      "noun": {
+        "plural": "caret ranges"
+      }
+    },
+    "definition": "Of a semantic version, by cargo's rule: itself and newer semantic versions equal to it through its first number that is not zero.",
     "status": "approved"
   },
   "ceiling": {
@@ -71,7 +119,53 @@
         "plural": "check-ins"
       }
     },
-    "definition": "A session in which the human says from memory what was built and why, and the agent gives the facts but not the answers.",
+    "definition": "A session in which the owner says from memory what was built and why, and the item that records it with the revision of each item it covers.",
+    "status": "approved"
+  },
+  "citation": {
+    "kind": {
+      "noun": {
+        "plural": "citations"
+      }
+    },
+    "definition": "A link from one item to another by its id, holding the revision of the cited item at its last review.",
+    "status": "approved"
+  },
+  "cite": {
+    "kind": {
+      "verb": {
+        "third": "cites",
+        "past": "cited",
+        "past_participle": "cited",
+        "gerund": "citing"
+      }
+    },
+    "definition": "To point to another item through its id.",
+    "status": "approved"
+  },
+  "claim": {
+    "kind": {
+      "noun": {
+        "plural": "claims"
+      }
+    },
+    "definition": "An assumption or a non-goal: a statement about the world that can stop being true.",
+    "status": "approved"
+  },
+  "code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Any file in the repository outside the directories of the specs.",
+    "status": "approved"
+  },
+  "code record": {
+    "kind": {
+      "noun": {
+        "plural": "code records"
+      }
+    },
+    "definition": "The hash and the mode of a piece of anchored code, held once however many requirements name it.",
     "status": "approved"
   },
   "concurrent run": {
@@ -90,6 +184,15 @@
     "definition": "The IPCC measure of how strong the evidence for a statement is, and how much its sources agree on it: very low, low, medium, high or very high.",
     "status": "approved"
   },
+  "construction": {
+    "kind": {
+      "noun": {
+        "plural": "constructions"
+      }
+    },
+    "definition": "The enforcer class in which the shape of the code, such as a type, leaves no way to write the wrong state.",
+    "status": "approved"
+  },
   "content": {
     "kind": {
       "noun": {}
@@ -106,6 +209,15 @@
     "definition": "A file of a repository other than a spec file: a file whose content an item governs, or one that no item governs yet.",
     "status": "approved"
   },
+  "context": {
+    "kind": {
+      "noun": {
+        "plural": "contexts"
+      }
+    },
+    "definition": "The account an item carries of why it exists, what was weighed and what it touches, kept outside its meaning so that a change to it changes no revision.",
+    "status": "approved"
+  },
   "converter": {
     "kind": {
       "noun": {
@@ -119,7 +231,7 @@
     "kind": {
       "noun": {}
     },
-    "definition": "What a failure of the product costs, as a spec says once.",
+    "definition": "What a failure of the product costs its users, for the use that the spec is written for.",
     "status": "approved"
   },
   "current spec": {
@@ -128,7 +240,7 @@
         "plural": "current specs"
       }
     },
-    "definition": "The spec that a file in the git directory names, to which the active time of a human counts.",
+    "definition": "The spec that a file in the git directory names, to which the active time of the owner counts.",
     "status": "approved"
   },
   "custom parser": {
@@ -179,6 +291,38 @@
     "definition": "One finding of a check, with a code, a level, a message and the item or file it is about.",
     "status": "approved"
   },
+  "dictionary": {
+    "kind": {
+      "noun": {
+        "plural": "dictionaries"
+      }
+    },
+    "definition": "The list of the terms of a spec, where each term has one definition only.",
+    "status": "approved"
+  },
+  "drift": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "What has changed in anchored code, or in its requirement, since the last review.",
+    "status": "approved"
+  },
+  "due": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: brought back for review, because a citation changed, a grade fell, or a review point or an event came.",
+    "status": "approved"
+  },
+  "enforcer": {
+    "kind": {
+      "noun": {
+        "plural": "enforcers"
+      }
+    },
+    "definition": "A thing that keeps a requirement true, such as a test or a type, in one of four classes.",
+    "status": "approved"
+  },
   "event": {
     "kind": {
       "noun": {
@@ -214,6 +358,40 @@
     "definition": "How sure the spec is of a statement about the world: an IPCC confidence and, at high confidence or above, an optional IPCC likelihood.",
     "status": "approved"
   },
+  "grounds": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "The reports, assumptions and decisions that an item rests on.",
+    "status": "approved"
+  },
+  "guard": {
+    "kind": {
+      "noun": {
+        "plural": "guards"
+      }
+    },
+    "definition": "A sentence of a non-goal that names something a builder would likely add unasked, which the non-goal blocks.",
+    "status": "approved"
+  },
+  "id": {
+    "kind": {
+      "noun": {
+        "plural": "ids"
+      }
+    },
+    "definition": "The short name that one item alone has in a spec, which other items use to cite it.",
+    "status": "approved"
+  },
+  "kind": {
+    "kind": {
+      "noun": {
+        "plural": "kinds"
+      }
+    },
+    "definition": "The type of an item, for example a decision, an assumption or a requirement.",
+    "status": "approved"
+  },
   "lifecycle": {
     "kind": {
       "noun": {
@@ -232,6 +410,22 @@
     "definition": "How a diagnostic counts in a run: allow, warning or deny.",
     "status": "approved"
   },
+  "live": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: not retired.",
+    "status": "approved"
+  },
+  "lock-in": {
+    "kind": {
+      "noun": {
+        "plural": "lock-ins"
+      }
+    },
+    "definition": "The kind of release that can undo a choice: patch, minor, major or never.",
+    "status": "approved"
+  },
   "lone run": {
     "kind": {
       "noun": {
@@ -241,6 +435,18 @@
     "definition": "A run while no other run of the tool or of git uses its files.",
     "status": "approved"
   },
+  "loosen": {
+    "kind": {
+      "verb": {
+        "third": "loosens",
+        "past": "loosened",
+        "past_participle": "loosened",
+        "gerund": "loosening"
+      }
+    },
+    "definition": "To make a limit on the agent less strict: a ceiling or a working mode higher, a risk lower, or a policy less strict.",
+    "status": "approved"
+  },
   "main branch": {
     "kind": {
       "noun": {
@@ -248,6 +454,13 @@
       }
     },
     "definition": "The branch whose ids are final, by default the default branch of the repository.",
+    "status": "approved"
+  },
+  "major": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of a release: its users must change their files, scripts or tools; also the first number of a version.",
     "status": "approved"
   },
   "malformed file": {
@@ -268,13 +481,32 @@
     "definition": "The file at the root of a Rust package that names the package and what it depends on.",
     "status": "approved"
   },
+  "measure": {
+    "kind": {
+      "verb": {
+        "third": "measures",
+        "past": "measured",
+        "past_participle": "measured",
+        "gerund": "measuring"
+      }
+    },
+    "definition": "To get a number from a record, by a method that anyone can run again.",
+    "status": "approved"
+  },
+  "minor": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of a release: it adds and keeps the old way; also the second number of a version.",
+    "status": "approved"
+  },
   "mode": {
     "kind": {
       "noun": {
         "plural": "modes"
       }
     },
-    "definition": "How an item, a write or the code of a requirement was written: the rung of the agent and the order in which the human and the agent answered.",
+    "definition": "How an item, a write or the code of a requirement was written: the rung of the agent and the order in which the owner and the agent answered.",
     "status": "approved"
   },
   "named event": {
@@ -286,6 +518,35 @@
     "definition": "An event that an author declares and fires by hand, with how the author knows of it and a backstop.",
     "status": "approved"
   },
+  "one-way": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Of an item: fixed for good as soon as written data relies on it.",
+    "status": {
+      "deprecated": {
+        "replacement": "lock-in"
+      }
+    }
+  },
+  "owner": {
+    "kind": {
+      "noun": {
+        "plural": "owners"
+      }
+    },
+    "definition": "The person or the people who decide for a spec and answer for it, for whom an agent acts.",
+    "status": "approved"
+  },
+  "parent": {
+    "kind": {
+      "noun": {
+        "plural": "parents"
+      }
+    },
+    "definition": "A need or a requirement above another requirement, which says more about how to meet it.",
+    "status": "approved"
+  },
   "parser": {
     "kind": {
       "noun": {
@@ -295,13 +556,22 @@
     "definition": "What reads one type of content file for the tool: bytes, the built-in Rust parser or a custom parser.",
     "status": "approved"
   },
+  "patch": {
+    "kind": {
+      "noun": {
+        "plural": "patches"
+      }
+    },
+    "definition": "A release that only fixes, and changes nothing its users rely on; also the third number of a version.",
+    "status": "approved"
+  },
   "period": {
     "kind": {
       "noun": {
         "plural": "periods"
       }
     },
-    "definition": "A time in which a human was active, from a toggle on to a toggle off or a timeout.",
+    "definition": "A time in which the owner was active, from a toggle on to a toggle off or a timeout.",
     "status": "approved"
   },
   "petgraph": {
@@ -309,6 +579,99 @@
       "noun": {}
     },
     "definition": "The Rust crate for graphs that the code uses to hold items and their links.",
+    "status": "approved"
+  },
+  "pin": {
+    "kind": {
+      "noun": {
+        "plural": "pins"
+      }
+    },
+    "definition": "What a link holds of its target: its revision, and its grade when it has one.",
+    "status": "approved"
+  },
+  "planned release": {
+    "kind": {
+      "noun": {
+        "plural": "planned releases"
+      }
+    },
+    "definition": "A release that the spec records before it is done, so that a change to a locked item can be aimed at it.",
+    "status": "approved"
+  },
+  "policy": {
+    "kind": {
+      "noun": {
+        "plural": "policies"
+      }
+    },
+    "definition": "What a spec asks of the items at one level of risk: a ceiling, a working mode, higher lint levels, the evidence for a decision, check-ins or a review interval.",
+    "status": "approved"
+  },
+  "quote": {
+    "kind": {
+      "noun": {
+        "plural": "quotes"
+      }
+    },
+    "definition": "A sentence copied from a report into a reference, which the tool checks the report still holds.",
+    "status": "approved"
+  },
+  "reference": {
+    "kind": {
+      "noun": {
+        "plural": "references"
+      }
+    },
+    "definition": "A link from a context to an item that explains part of it, holding a pin of that item.",
+    "status": "approved"
+  },
+  "release": {
+    "kind": {
+      "noun": {
+        "plural": "releases"
+      }
+    },
+    "definition": "A version of the product given to its users, which the spec records with its date and commit.",
+    "status": "approved"
+  },
+  "rest": {
+    "kind": {
+      "verb": {
+        "third": "rests",
+        "past": "rested",
+        "past_participle": "rested",
+        "gerund": "resting"
+      }
+    },
+    "definition": "To take a cited item as the grounds for a claim.",
+    "status": "approved"
+  },
+  "review": {
+    "kind": {
+      "noun": {
+        "plural": "reviews"
+      }
+    },
+    "definition": "A record that someone read an item, or its anchored code, again and found that it still holds.",
+    "status": "approved"
+  },
+  "revision": {
+    "kind": {
+      "noun": {
+        "plural": "revisions"
+      }
+    },
+    "definition": "A hash over the parts of an item that hold its meaning, so that it changes whenever they do.",
+    "status": "approved"
+  },
+  "risk": {
+    "kind": {
+      "noun": {
+        "plural": "risks"
+      }
+    },
+    "definition": "How much harm a mistake in an area or a requirement would likely do, relative to the rest of its spec or area, over the life that the spec is written for.",
     "status": "approved"
   },
   "rung": {
@@ -320,13 +683,40 @@
     "definition": "One step of the ladder of modes, from facts only to autonomous, that says how much the agent decided.",
     "status": "approved"
   },
+  "scope": {
+    "kind": {
+      "noun": {
+        "plural": "scopes"
+      }
+    },
+    "definition": "A part of a spec that the setup may set a ceiling and a working mode for: the spec, a kind of item, an area, or a kind in an area.",
+    "status": "approved"
+  },
+  "selector": {
+    "kind": {
+      "noun": {
+        "plural": "selectors"
+      }
+    },
+    "definition": "The path of a file, with an optional part of it such as a function or a heading, that an anchor names.",
+    "status": "approved"
+  },
+  "semantic version": {
+    "kind": {
+      "noun": {
+        "plural": "semantic versions"
+      }
+    },
+    "definition": "A version of three numbers, major, minor and patch, where each number says the kind of release.",
+    "status": "approved"
+  },
   "setup": {
     "kind": {
       "noun": {
         "plural": "setups"
       }
     },
-    "definition": "The default mode and the ceilings that a spec sets for itself, its areas and its kinds of item.",
+    "definition": "The ceilings and the working modes that a spec sets for itself, its areas and its kinds of item, and the policy of each level of risk.",
     "status": "approved"
   },
   "snooze": {
@@ -339,6 +729,15 @@
       }
     },
     "definition": "To defer a review that is due, which the tool records as a deferral.",
+    "status": "approved"
+  },
+  "spec": {
+    "kind": {
+      "noun": {
+        "plural": "specs"
+      }
+    },
+    "definition": "A directory that holds the needs and the requirements of one product, with their grounds.",
     "status": "approved"
   },
   "spec file": {
@@ -355,6 +754,15 @@
     "definition": "The program that this spec is about, written to take the place of toulmin.",
     "status": "approved"
   },
+  "statement": {
+    "kind": {
+      "noun": {
+        "plural": "statements"
+      }
+    },
+    "definition": "The single main sentence of an item: the demand, the act or the claim it makes.",
+    "status": "approved"
+  },
   "status": {
     "kind": {
       "noun": {
@@ -362,6 +770,36 @@
       }
     },
     "definition": "The state of an item in its lifecycle.",
+    "status": "approved"
+  },
+  "term": {
+    "kind": {
+      "noun": {
+        "plural": "terms"
+      }
+    },
+    "definition": "A word, or a group of words, whose single meaning a dictionary fixes.",
+    "status": "approved"
+  },
+  "test": {
+    "kind": {
+      "noun": {
+        "plural": "tests"
+      }
+    },
+    "definition": "The enforcer class that runs the code and checks its output against the requirement.",
+    "status": "approved"
+  },
+  "tighten": {
+    "kind": {
+      "verb": {
+        "third": "tightens",
+        "past": "tightened",
+        "past_participle": "tightened",
+        "gerund": "tightening"
+      }
+    },
+    "definition": "To make a limit on the agent more strict: a ceiling or a working mode lower, a risk higher, or a policy more strict.",
     "status": "approved"
   },
   "timeout": {
@@ -375,7 +813,7 @@
   },
   "tool": {
     "kind": {
-      "system": {
+      "noun": {
         "plural": "tools"
       }
     },
@@ -396,6 +834,15 @@
     "definition": "A markdown file that the tool writes from a spec for a person to read.",
     "status": "approved"
   },
+  "vocabulary": {
+    "kind": {
+      "noun": {
+        "plural": "vocabularies"
+      }
+    },
+    "definition": "The common words, outside any dictionary, that all specs use.",
+    "status": "approved"
+  },
   "well-formed file": {
     "kind": {
       "noun": {
@@ -412,6 +859,15 @@
       }
     },
     "definition": "A run whose writes all finish.",
+    "status": "approved"
+  },
+  "working mode": {
+    "kind": {
+      "noun": {
+        "plural": "working modes"
+      }
+    },
+    "definition": "How the agent works below the ceiling, as the setup names it for a spec, an area or a kind of item.",
     "status": "approved"
   },
   "write lock": {

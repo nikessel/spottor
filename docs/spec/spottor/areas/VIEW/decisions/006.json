@@ -1,33 +1,241 @@
 {
-  "title": "The dependency budget",
+  "title": "Which crates spottor may depend on",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "context": {
+    "summary": "What rule governs the crates spottor is built from. Each crate is code its author neither wrote nor reviewed, while too strict a rule makes spottor write hard things itself, with bugs of its own; speed pulls toward more crates.",
+    "overview": "A **crate** is a Rust library, usually from crates.io. A crate spottor names in `Cargo.toml` is a direct dependency; the crates those pull in make the dependency tree, all compiled into the binary.\n\nEach crate adds build time, binary size, licences to check, upgrades to follow, and supply-chain risk: a compromised release reaches every user.\n\nAlready set by other items:\n- no network access (WONT-002);\n- markdown views with no server (VIEW-D002), so nothing needs an async runtime;\n- Rust read with syn; tree-sitter was set aside because it needs a dependency written in another language (PARSE-D005);\n- petgraph for the graph of items (MODEL-D010), accepted with the note that a dependency rule would count it.\n\nIt touches the speed requirements (VIEW-R009), how spottor reads git, and every later feature that a crate would make cheap.",
+    "detail": "**Scenario.** A builder wants a faster cold check and adds rayon, for parallel hashing, and gix, to read git's index in the process rather than run the `git` program. Does that need a decision, a review, or nothing?\n\n**Reading git.** Anchors use git's hashes (F28). spottor can get them from a git library, from the `git` program (one `git cat-file --batch` serves many objects, but git must be installed), or by computing them itself from SHA-1. Each choice moves crates in or out.\n\n**toulmin 0.6.0** used gix (a full git library), rayon, tokio and hyper for its server, and a crate from a private git repository for its lenses. Its lockfile lists 263 packages.\n\n**Enforcing a list.** cargo-deny can fail a build when a crate outside a list, or with a known advisory, enters the tree. Crates deep in the tree change on routine updates, so a list of every crate needs edits at each upgrade; a list of direct crates does not.",
+    "record": "SG-VIEW-06 in the draft spec of 2026-11-25 (EV-006) listed serde and serde_json, toml, clap, petgraph, low-level gix crates (gix-hash, gix-object, gix-index, gix-status), syn, blake3 for revisions and thiserror; no async runtime, no network crates, no C dependencies; a new dependency is a decision.\n\nEarlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through \"gix, low-level crates only\", not the whole gix set. Session 2, batch 2, question 5 (2026-11-24) accepted petgraph, with the final call left to the dependency rule of plan session 12. The overnight run reached the topic first. The blind brief RV-VIEW-D006 laid out the four rules below.",
+    "refs": [
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      },
+      {
+        "item": "VIEW-D002",
+        "revision": "7b5671f5356f"
+      },
+      {
+        "item": "PARSE-D005",
+        "revision": "86ba75948bdd"
+      },
+      {
+        "item": "MODEL-D010",
+        "revision": "d927c64e8101"
+      },
+      {
+        "item": "VIEW-R009",
+        "revision": "c05312fa9130"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "d0a702bed380"
+    }
+  },
+  "allow": {
+    "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to patch as if released (batch 4): Which crates spottor depends on is invisible to users."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What rule governs which crates spottor depends on?",
+  "options": {
+    "allowlist": {
+      "summary": "A written list of allowed crates, enforced: a check over `Cargo.lock`, or cargo-deny's list, fails when any other crate appears, even deep in the tree.",
+      "gain": "The rule cannot drift unseen; each new crate is a visible choice.",
+      "cost": "Crates deep in the tree change on routine updates and have to be listed each time; friction on every upgrade; one more file to keep.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "# deny.toml\n[bans]\nallow = [{ name = \"serde\" }, { name = \"clap\" }, ...]"
+        }
+      ]
+    },
+    "budget": {
+      "summary": "A short list of direct crates and three bans (no async runtime, no network crate, no code in another language); a new crate is a decision, judged in review.",
+      "gain": "Light: the bans catch the costly cases and leave room inside them; each new direct crate gets a reason on the record.",
+      "cost": "No check enforces it, so drift shows only when someone looks; \"short\" is not defined.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[dependencies]   # each line a decision\nblake3 = { version = \"1.8\", default-features = false, features = [\"std\", \"pure\"] }"
+        }
+      ]
+    },
+    "fewest": {
+      "summary": "The fewest possible: serde, serde_json and clap, with the rest written by hand (a TOML subset, git's hashes, dates).",
+      "gain": "The smallest tree, easy to audit, and a fast build.",
+      "cost": "A hand-written TOML or date parser is a source of bugs; syn cannot be avoided for Rust; time goes to plumbing instead of the product.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[dependencies]\nserde = \"1\"\nserde_json = \"1\"\nclap = \"4\""
+        }
+      ]
+    },
+    "free": {
+      "summary": "Any crate that does the job well, with only licences and security advisories checked, for example by cargo-deny.",
+      "gain": "Features come fastest; the best tools (rayon, gix, a diff crate, a file walker) are at hand.",
+      "cost": "The tree grows (0.6.0 reached 263 packages); builds slow; more code nobody on the project knows; C code can arrive through a crate's own dependencies.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "# deny.toml: licences and advisories only\n[advisories]\nyanked = \"deny\""
+        }
+      ]
+    }
+  },
   "ruling": "The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.",
   "chosen": {
     "key": "budget",
-    "summary": "A short list of crates.",
     "because": "Each crate is code that the author does not know."
   },
   "rejected": {
-    "free": {
-      "summary": "Any crate.",
-      "because": "The build would grow and slow down."
+    "allowlist": "Crates lower in the tree change with each new version, so an enforced list would need edits at each upgrade.",
+    "fewest": "Parsers of TOML and dates written by hand would be a source of bugs, and time would go to small parts rather than the product.",
+    "free": "The build would grow and slow down."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "VIEW-A005": "9d7b4acc3fa7"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-VIEW-06."
-  ],
-  "allow": {
-    "H21": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
   }
 }

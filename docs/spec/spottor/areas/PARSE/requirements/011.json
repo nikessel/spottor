@@ -2,45 +2,216 @@
   "title": "A failing parser is stopped",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A parser that fails or hangs on every file would cost a timeout per file, hours on a large repository, so spottor stops it after a few failures (NEED-025).",
+    "overview": "Three failures in a row stop a parser for the rest of the run: an error answer, a malformed answer, no answer within its timeout (10 s by default, `timeout_ms` in `[parsers]`), or an exit. A success resets the count. A parser that fails to start, or answers the hello with another protocol version, is stopped at once. Its remaining files are reported unreadable, and when it exits, the end of what it wrote on standard error is shown.",
+    "refs": [
+      {
+        "item": "PARSE-D010",
+        "revision": "f21f5cbd50aa"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      }
+    ],
+    "as_of": {
+      "revision": "c928143a736a",
+      "code": "150bd9558db5"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "839809ddd443",
+        "to": "c928143a736a"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-025 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-025 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-025",
-        "revision": "021197449f1f"
-      }
+  ],
+  "statement": "IF a custom parser fails on several files in a row, THEN spottor SHALL stop it for the run.",
+  "parents": [
+    {
+      "parent": "NEED-025",
+      "revision": "a4eb46e9e5f7"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a custom parser fails on several files in a row, THEN the tool SHALL stop it for the run.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "PARSE-D007": "6ef38bf925c5"
+  "anchors": {
+    "implementation": [
+      "src/parse/custom.rs::parts",
+      "src/parse/custom.rs::FAILURES_TO_STOP"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped"
+      }
+    ]
   },
-  "terms": {
-    "custom parser": "b2c51ba04e78",
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-003": "holds"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "PARSE-D010": {
+        "revision": "f21f5cbd50aa"
+      }
+    },
+    "terms": {
+      "custom parser": "8bdb64bea5dc",
+      "spottor": "582a21b00904"
     }
   }
 }

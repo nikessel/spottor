@@ -1,0 +1,146 @@
+{
+  "title": "How a finding is kept until it is done with",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "A **finding** is knowledge that comes up while working, before anyone knows whether it goes into the spec, gets researched, or is dropped. This decides where such a note lives and what becomes of it when it is done with, so that it leaves a record without the weight of a full item.",
+    "overview": "F41 asked for a place for these notes: written down so a record exists, and removed without much fuss.\n\nThe kinds of item have one shared lifecycle, and retire into hidden files that keep them (MODEL-D003, MODEL-D004, MODEL-D005). A finding could be one more kind in that lifecycle, a file outside what `check` reads, or a note that is deleted when done with, with git's history as its record.\n\nWhether a finding has an id is a question of its own (MODEL-D034).\n\nIt touches storage (one file for many notes, or one each), the lifecycle, and the guide.",
+    "detail": "**Scenario.** In a session, \"the ids of deleted notes\" comes up as an aside. It is written down. A week later it has become a question with options, and the note is done with.\n\n**Shapes.**\n\n```markdown\n<spec>/findings.md\n- The ids of deleted notes: does a deleted note's id come back?\n```\n\n**Hard cases.**\n- Most notes are dropped. A record of each in the retired files grows with every passing aside.\n- A note that people cite for weeks. This project's list of old-tool notes is such a case.\n\n**This project.** 0.6.0 has no such kind, so the notes were kept in a markdown file among the drafts outside the spec, numbered by hand (F1, F2, …).",
+    "record": "nikessel raised F41 in session 2, batch 4 (2026-11-25), and pointed to the list of F-numbers as an example. Batch 5, question 5 (2026-11-25) asked how to keep them, with three options: a kind in the one lifecycle, retired when taken up or dropped; a plain markdown file that `check` does not read; or the kind, with all of them in one file.\n\nIt was first ruled together with whether a finding has an id, as MODEL-D020, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "MODEL-D020",
+        "revision": "747ce95d8696"
+      },
+      {
+        "item": "MODEL-D034",
+        "revision": "fb25a413d576"
+      }
+    ],
+    "as_of": {
+      "revision": "1a09eee70f28"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Keeping findings can be added; those deleted so far stay in git, so the past can be repaired."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does the spec keep a finding, from when it is written down until it is done with?",
+  "options": {
+    "deleted": {
+      "summary": "Notes in one file of the spec, kept until done with and then deleted, with git as the record.",
+      "gain": "The lightest form: nothing to retire or keep in step, and git still holds every note that was ever written.",
+      "cost": "A note done with is gone from the spec, so finding it again means searching git's history."
+    },
+    "file": {
+      "summary": "A plain markdown list in the drafts, numbered by hand; `check` does not read it.",
+      "gain": "Nothing to learn or build, and any editor will do.",
+      "cost": "Ids, links and states are all kept by hand, and nothing checks them."
+    },
+    "retire": {
+      "summary": "A kind in the one lifecycle: written active, retired when taken up or dropped, then hidden.",
+      "gain": "Links to what a note became, and a record kept in the retired file.",
+      "cost": "A passing note carries the weight of an item, and retired notes pile up in the record."
+    }
+  },
+  "ruling": "A finding is kept until it is done with and then deleted, with git as the record.",
+  "chosen": {
+    "key": "deleted",
+    "because": "A finding is temporary by nature, and git keeps the record."
+  },
+  "rejected": {
+    "file": "Ids, links and states would all be kept by hand, with nothing to check them.",
+    "retire": "A finding is not part of the record as a need or a requirement is."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "git": "339d6d987d32"
+    }
+  }
+}

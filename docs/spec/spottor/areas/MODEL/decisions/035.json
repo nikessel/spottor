@@ -1,0 +1,194 @@
+{
+  "title": "Which items carry a context",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Every item needs an explanation of what it is, why it exists and what was weighed, for a reader who was not there. This decides which items carry that explanation, the **context**: every kind, decisions only, or only what was taken without the owner.",
+    "overview": "The spec held two thin fields for this: a `rationale` list on each kind, and a `context` list on a decision, often one line naming the session and the draft. The fuller account, 33 blind briefs of 150 to 400 words each, lived in drafts outside the spec. 67 of the 117 decisions were taken by the agent for nikessel overnight, and requirements, needs and reports were written the same way.\n\nWhere the context is kept is a question of its own (MODEL-D036).\n\nIt touches NEED-001 (a developer can explain and defend the product), how a person's review is recorded (REVIEW-D019), what is shown first (VIEW-D007), who may write context (AUTO-D016), and every kind's file.",
+    "detail": "**Scenarios.**\n- A requirement written by the agent overnight. Months later a reader asks why it says what it says, and which decision it serves.\n- A decision nikessel ruled in a session. The reasons were spoken, then forgotten; when the decision proves wrong, nobody can tell how.\n\n**Hard cases.**\n- An item reviewed by the owner: does its account stay, or may it be cut back?\n- A small item, such as a term or a plain need: an account in full is padding.\n\n**Comparable tools.** An architecture decision record (Nygard's form) keeps the context, the decision and its consequences together, for decisions only. sphinx-needs and Doorstop let any item hold free text beside its fields.",
+    "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and found the spec itself too thin to review: \"If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision ... we should figure out a way to put that into the spec itself.\"\n\nThe first batch on decision context (2026-11-26) asked, among others, what counts as decided without the owner (question 1) and what the context must hold (question 2). The answer to question 2 asked for context on decisions made with the owner too.\n\nIt was first ruled together with where the context is kept, as MODEL-D023, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-001",
+        "revision": "2cc6a1df3b5f"
+      },
+      {
+        "item": "REVIEW-D019",
+        "revision": "8bad7ce14318"
+      },
+      {
+        "item": "VIEW-D007",
+        "revision": "88defe88dfbb"
+      },
+      {
+        "item": "AUTO-D016",
+        "revision": "391131825214"
+      },
+      {
+        "item": "MODEL-D023",
+        "revision": "c746c387c94f"
+      },
+      {
+        "item": "MODEL-D036",
+        "revision": "47c0295673bf"
+      }
+    ],
+    "as_of": {
+      "revision": "6934d74c2f1f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Asking context of fewer kinds only loosens; the contexts on disk stay readable."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which items hold an account of what they are and why?",
+  "options": {
+    "decisions": {
+      "summary": "A context on decisions only, where options are weighed and chosen.",
+      "gain": "The account sits where choices are made, and the other kinds stay lean and keep their format.",
+      "cost": "A requirement, a need or a report written by the agent alone has no account of why it says what it says."
+    },
+    "every": {
+      "summary": "A context on every kind of item: needs, requirements, decisions, questions, reports and the rest.",
+      "gain": "Every item is explained, whoever wrote it and however it was taken.",
+      "cost": "Every kind's file grows, and every kind needs its own rules for what its context holds."
+    },
+    "unattended": {
+      "summary": "A context only on items taken without the owner, kept until a person has reviewed them.",
+      "gain": "The effort goes where no owner knows the item, and items the owner decided stay short.",
+      "cost": "An item decided with the owner keeps no account, so if it proves wrong, nobody can trace how."
+    }
+  },
+  "ruling": "Every item holds a context.",
+  "chosen": {
+    "key": "every",
+    "because": "Every kind is read later by a developer who was not there."
+  },
+  "rejected": {
+    "decisions": "Requirements, needs and the other kinds are also written without the owner, and need the same account.",
+    "unattended": "An item decided with the owner needs its account too, so that it is clear later how a wrong choice came about."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "context": "12064106e223"
+    }
+  }
+}

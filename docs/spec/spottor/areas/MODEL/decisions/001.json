@@ -1,31 +1,226 @@
 {
-  "title": "The kinds of item",
+  "title": "Which kinds of item a spec holds",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
-  "ruling": "The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area.",
-  "chosen": {
-    "key": "twelve",
-    "summary": "The twelve kinds, with no kind for a measurement.",
-    "because": "Each kind holds something the others do not hold, and a bare number is rarely useful without the report that gives it context."
+  "context": {
+    "summary": "A spec is made of items, each of one **kind**: a need, a requirement, a decision, and so on. Which kinds exist sets what an author can say, what every command and check must handle, and how much a reader has to learn. toulmin 0.6.0 had ten kinds plus areas, and some of them overlapped or went unused.",
+    "overview": "A **kind** is a sort of item with its own fields and rules: a need says what a user asks for, a requirement what a system does, a decision a choice with the options it turned down. Each kind costs code in every command, check and view that handles any item, and one more thing for a reader to learn.\n\nThe strain in 0.6.0 (EV-003):\n- **Overlap:** an open question and a proposed decision are both a choice not yet made.\n- **Unused:** measurement and waiver had full machinery and no items in 0.6.0's own spec; spikes and questions were used a handful of times.\n- **Missing:** evidence was a markdown file with no id or status, and the users a need serves were one sentence inside one need.\n\nWhether an **area**, a part of the spec with its own words (F38), counts as a kind is part of the question.",
+    "detail": "**0.6.0's kinds**, with the items of each in its own spec (EV-003): need 27, non-goal 17, requirement 246, decision 49, assumption 30, question 6, spike 4, measurement 0, waiver 0, dimension 2.\n\n**Hard cases.**\n- *A question and a decision.* One kind makes one thread from question to ruling; two kinds keep an open choice from reading like a weak ruling.\n- *A spike and a measurement.* Both end in numbers that others cite. A number with no method says little; a report holds the numbers with how they were found.\n- *A non-goal.* It blocks something a builder would likely add unasked. Folded into needs, it becomes a need said in the negative, and that blocking role has to be read from its wording.\n- *An assumption and evidence.* An assumption is believed, with a likelihood; evidence is found. One kind told apart by a grade loses that difference.\n- *Reports, user groups, findings.* Each could be a kind: a report with an id that links can pin, a group a need names (F39), a loose finding or idea (F41).\n\n**Comparable tools.** sphinx-needs and StrictDoc let a project declare its own kinds and their fields. Doorstop has one item type for everything. ReqIF and DOORS define the types per project.\n\n**What it touches.** Each kind needs a type in the code (MODEL-D002), a place in the lifecycle (MODEL-D003), an id form, and an arm in every view of any item.",
+    "record": "Session 2, batch 1, question 1 (2026-11-24) asked which kinds of item exist, with four options: the old set minus waivers (dropped in session 1), fold the overlaps, fewer still, or kinds the spec declares. The facts were in briefing 2 (EV-003). Because the question was about purpose, nikessel answered before seeing the agent's options (F25).\n\nBefore settling, nikessel asked how the kinds relate to one another and how a spike differs from a measurement, and the question ran over three rounds the same day. Later questions of session 2 weighed reports (batch 3, question 3), user groups (batch 4, question 3) and loose findings (batch 5, question 5) as kinds, and batch 3, question 2 asked what an area holds. Dimensions were left to session 7.\n\nMODEL-D040 (2026-12-02) answered MODEL-Q002: an area groups items and is not one. The ruling was reworded from twelve kinds to eleven the same day.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69",
+        "quote": "`src/item.rs` alone has 13 ten-armed matches."
+      },
+      {
+        "item": "MODEL-D002",
+        "revision": "cdff7ca07641"
+      },
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "MODEL-D040",
+        "revision": "f8792a587d2e"
+      }
+    ],
+    "as_of": {
+      "revision": "dc168ec5ba2f"
+    }
   },
-  "rejected": {
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which kinds of item does a spec hold?",
+  "options": {
+    "declared": {
+      "summary": "Kinds the spec declares: spottor ships a default set, and a spec may add kinds of its own with their fields, as sphinx-needs and StrictDoc do.",
+      "gain": "Each project models what it needs, and spottor need not guess every kind in advance.",
+      "cost": "A large addition: kinds and fields in data, checks written against declarations, and specs that differ in shape.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[kinds.hazard]  fields = [\"severity\", \"mitigation\"]"
+        }
+      ]
+    },
+    "fewer": {
+      "summary": "Fewer still: need, requirement, decision and grounds. A non-goal is a need said in the negative; assumptions and evidence are one kind told apart by a grade.",
+      "gain": "Four kinds to learn and to handle in each view, the smallest model that still separates what is wanted from why.",
+      "cost": "A non-goal's guard against what a builder would add unasked has no home; a belief and a finding look alike.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "kinds: need | requirement | decision | grounds"
+        }
+      ]
+    },
     "fold-questions": {
-      "summary": "Fold questions into decisions.",
-      "because": "A question is open and a decision is a choice, and keeping them apart keeps each one simple to read."
+      "summary": "Fold questions into decisions: a question is a decision not yet made, and spikes and measurements become one kind of evidence.",
+      "gain": "Fewer kinds, and one thread from question through options to ruling, which is how this project already works.",
+      "cost": "An open choice and a weak ruling look alike; a reader cannot list what is still undecided without reading each decision's state.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"kind\": \"decision\", \"status\": \"proposed\", \"ruling\": null}   // a question"
+        }
+      ]
     },
     "measurement": {
-      "summary": "Keep measurement as a kind.",
-      "because": "A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context."
+      "summary": "Keep measurement as a kind: a number that is measured, with the method that gets it.",
+      "gain": "A load goal or a limit can rest on a number with an id of its own, cited directly and checked again when it changes.",
+      "cost": "A requirement can rest on a bare number with little context; the kind had machinery and no items in 0.6.0.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"id\": \"VIEW-M001\", \"value\": \"0.8 s\", \"method\": \"check on 10 000 files\"}"
+        }
+      ]
+    },
+    "twelve": {
+      "summary": "Twelve kinds: need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding, dimension and area. No kind for a measurement.",
+      "gain": "Each kind holds something no other holds; evidence, users and loose ideas get ids and links; a load goal is met by a spike and its report.",
+      "cost": "Twelve kinds to learn and to handle in each view; a question and a decision stay two kinds for one thread; an area is listed as a kind though it groups the others.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "NEED-001  WONT-001  GROUP-001  MODEL-R001  MODEL-D001  MODEL-Q001  MODEL-A001  ..."
+        }
+      ]
     }
   },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
+  "ruling": "The kinds of item are need, non-goal, user group, requirement, decision, question, assumption, spike, report, finding and dimension; an area is not one.",
+  "chosen": {
+    "key": "twelve",
+    "because": "Each kind holds something the others do not, and a bare number is rarely useful without the report that gives it context."
   },
-  "context": [
-    "Ruled by nikessel in session 2, batch 1, rounds 1 to 3, and batch 3 (reports) and 5 (findings). How a dimension works is left to the topic of conditions and dimensions."
-  ]
+  "rejected": {
+    "declared": "It is a large change that no need asks for.",
+    "fewer": "A non-goal blocks what a builder would add unasked, which a need does not do, and an assumption is held true where evidence is found.",
+    "fold-questions": "A question is open and a decision is a choice, and keeping them apart keeps each simple to read. The agent put this option first.",
+    "measurement": "A requirement that rests on a bare number cites thin grounds, and a report holds the numbers with their context."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "kind": "7df5cf60a4d5"
+    }
+  }
 }

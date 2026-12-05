@@ -1,0 +1,173 @@
+{
+  "title": "Where a user reads the default of every option",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Where a user finds the default of every configuration option, and how that stays true as the code changes (NEED-032). A default written in one place and coded in another drifts, and a user then sets an option to what they believe is its default.",
+    "overview": "The configuration has about ten sections (STORE-D009) and one level for each of more than sixty checks. Each default lives in the code: the value the code takes when the option is not set.\n\nThree places could show them:\n- a document, `docs/format.md`;\n- an example file that sets each option to its default;\n- the tool itself, printing the defaults it holds.\n\nThe trouble is **drift**: a change to a default in the code that the document does not follow.\n\nIt touches NEED-032, STORE-R017, the configuration (STORE-D009) and the levels of checks (F42).",
+    "detail": "**Shapes.**\n\n```toml\n# spottor.example.toml (an excerpt)\n[output]\n# Output longer than this many lines goes to a file.\nlimit = 200\n\n[lints]\nstray-file = \"warn\"                      # S005\n```\n\n```text\n$ spottor config --defaults      # prints the same, from the code\n```\n\n**Hard cases.**\n- An option with no default, such as `[spec] vocabulary`: a file can show it only as a comment, with an example.\n- A test both ways: the example's values equal the code's, and every option the code reads is in the example.\n- A repository's own configuration sets values that differ from the defaults; it is not the example.\n\n**Comparable tools.** rustfmt prints its defaults with `rustfmt --print-config default`. Cargo documents its configuration in a book.",
+    "record": "It came up in the design of context, round 1 (2026-11-26), while the defaults of the `[context]` section were being set. The same day, two settings the spec asked for were found missing from the configuration, `[guide] disagree` and `[activity] checkin_after` (`docs/drafts/options/decision-context-batch-1.md`).",
+    "refs": [
+      {
+        "item": "NEED-032",
+        "revision": "687808104875"
+      },
+      {
+        "item": "STORE-R017",
+        "revision": "bbda0478d78f"
+      },
+      {
+        "item": "STORE-D009",
+        "revision": "337f2bb365bb"
+      }
+    ],
+    "as_of": {
+      "revision": "abab1b7c4fc3"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where does a user find the default value of every option of the configuration?",
+  "options": {
+    "docs": {
+      "summary": "The defaults written in the format document only.",
+      "gain": "One document describes every file of spottor; no file and no command to add.",
+      "cost": "Nothing holds the document to the code, so a changed default drifts unseen.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/format.md: \"[output] limit, default 200 lines\""
+        }
+      ]
+    },
+    "example": {
+      "summary": "An example configuration, `spottor.example.toml`, sets every option to its default, held to the code by a test both ways.",
+      "gain": "A user reads every default, with a comment, in one file and without the tool; the test fails when the file and the code differ.",
+      "cost": "One more file to keep, and a test that has to learn each new section; an option with no default shows only as a comment.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[output]\nlimit = 200   # spottor.example.toml"
+        }
+      ]
+    },
+    "printed": {
+      "summary": "A command prints the defaults from the code.",
+      "gain": "Nothing can drift: the output is the code's own values.",
+      "cost": "No file to read without the tool; the comment on each option lives in the code; a user cannot browse it on GitHub.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor config --defaults"
+        }
+      ]
+    }
+  },
+  "ruling": "The repository of spottor holds an example configuration that sets every option to its default, held to the code by a test.",
+  "chosen": {
+    "key": "example",
+    "because": "A user reads every default in one file, and the test fails when the file and the code differ."
+  },
+  "rejected": {
+    "docs": "Nothing holds them to the code, so they drift.",
+    "printed": "There is no file to read without the tool, and the comment on each option would live in the code."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "spottor": "582a21b00904",
+      "test": "9f230da938a1"
+    }
+  }
+}

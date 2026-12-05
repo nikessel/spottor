@@ -1,0 +1,217 @@
+# spottor's configuration with every option at the value it takes when not set.
+#
+# Copy the lines you change into `spottor.toml` at the root of the repository (or
+# `.config/spottor.toml`); an option left out keeps the value written here. A `spottor.toml` in a
+# subdirectory overrides key by key for the specs below it. An option that has no value until you
+# set one is shown commented out, with an example. A test holds this file to the code.
+
+[spec]
+# The repository's plain vocabulary file, relative to the root. Unset: none.
+# vocabulary = "docs/spec/words.json"
+# The branch whose ids are final. Unset: origin/HEAD, then a branch `main`, then `master`.
+# main_branch = "main"
+
+[output]
+# Output longer than this many lines goes to a file in spottor's state directory.
+limit = 200
+
+[lints]
+# The level of each check: "allow", "warn" or "deny". A key is a code (M015), a name
+# (missing-context) or a group (model, store, review, lang, anchor, parse, auto, release, strict,
+# pedantic); a code's own entry beats its groups, so a group set here changes only the codes whose
+# lines you leave out. A group has no level of its own until set.
+# model = "warn"
+malformed-file = "deny"                  # S001; cannot be lowered
+non-canonical = "warn"                   # S002
+newer-format = "deny"                    # S003; cannot be lowered
+level-cannot-be-lowered = "warn"         # S004
+stray-file = "warn"                      # S005
+index-problem = "warn"                   # S006
+broken-link = "deny"                     # M001; cannot be lowered
+id-held-twice = "deny"                   # M002; cannot be lowered
+likelihood-below-high = "deny"           # M003
+parent-cycle = "deny"                    # M004
+parent-without-reason = "deny"           # M005
+requirement-without-area = "deny"        # M006
+citation-across-areas = "deny"           # M007
+ungraded-group-link = "deny"             # M008
+need-without-group = "warn"              # M009
+unknown-area-dependency = "deny"         # M010
+never-without-decision = "deny"          # M012
+non-goal-without-guard = "warn"          # M013
+one-sided-answer = "deny"                # M014
+missing-context = "warn"                 # M015
+context-length = "warn"                  # M016
+context-ref-unknown = "deny"             # M017
+quote-not-found = "deny"                 # M018
+above-ceiling = "warn"                   # A001
+overlapping-periods = "warn"             # A002
+activity-config = "deny"                 # A003
+unknown-mode-under-ceiling = "warn"      # A004: "deny" refuses such a write
+grounds-below-policy = "deny"            # A006: only where a risk policy sets evidence.grounds
+decided-for-owner = "deny"               # A007: only where a risk policy sets owner_decides
+checkin-due = "warn"                     # A008: only where the spec sets check-ins due to warn
+locked-change-unplanned = "warn"         # V001: "deny" refuses a change no planned release carries
+unknown-word = "deny"                    # L001
+too-many-words = "deny"                  # L002
+not-a-requirement-pattern = "deny"       # L003
+undeclared-subject = "deny"              # L004
+joined-acts = "warn"                     # L005
+modal-word = "deny"                      # L006
+vague-word = "warn"                      # L007
+deprecated-term = "warn"                 # L008
+term-redefined = "warn"                  # L009
+term-of-another-area = "deny"            # L010
+normative-keyword-in-prose = "warn"      # L011
+undeclared-stakeholder = "deny"          # L012
+unrecorded-term = "warn"                 # L013
+vocabulary-unreadable = "deny"           # L014
+unknown-replacement = "deny"             # L015
+not-a-need-pattern = "deny"              # L016
+due-for-review = "warn"                  # R001
+chain-without-backstop = "warn"          # R002
+weak-grounds = "warn"                    # R003
+deferral-reason = "warn"                 # R004
+context-due = "warn"                     # R005
+deferral-overdue = "deny"                # R006
+anchor-drift = "warn"                    # C001
+anchor-moved = "warn"                    # C002
+anchor-lost = "deny"                     # C003
+bad-selector = "deny"                    # C004
+enforcer-without-reason = "deny"         # C005
+ungoverned-file = "warn"                 # C006
+spec-id-in-content = "deny"              # C007
+requirement-not-built = "warn"           # C008
+bad-content-configuration = "deny"       # C009
+content-unreadable = "deny"              # C010
+code-record-missing = "deny"             # C011
+code-record-orphan = "deny"              # C012
+requirement-partly-built = "warn"        # C013
+unreadable-anchor = "deny"               # P001
+not-a-test = "deny"                      # P002
+lint-not-denied = "deny"                 # P003
+parser-not-allowed = "deny"              # P004
+parse-cache-problem = "warn"             # P005
+
+[govern]
+# The directories whose every file an item governs or a rule excludes. Unset: none.
+dirs = []
+# Patterns of files no item needs to govern, each with its reason.
+exclude = {}
+# Patterns of files that may hold spec ids, each with its reason.
+ids_allowed = {}
+
+[parsers]
+# The parser of each file extension: "bytes", { builtin = "rust" }, or a program allowed with
+# `spottor allow-parser EXT`, as { custom = ["tools/parser", "--fast"], timeout_ms = 10000 }.
+# An extension not named is read as bytes.
+rs = { builtin = "rust" }
+
+[activity]
+# An open period ends this long after the last toggle on: Nm, Nh or "off".
+timeout = "30m"
+# A write at a mode other than autonomous while no owner is active: "off", "warn" or "refuse".
+enforce = "off"
+# A write to a spec other than the current one: "switch" or "refuse".
+other_spec = "switch"
+# Check-ins are set in the spec, not here: `spottor amend spec --checkins-...`.
+
+[review]
+# A cited assumption or report graded below this confidence is a weak ground.
+weak_below = "medium"
+# A deferral that came back this long ago and is still there is an error. Unset: never.
+# escalate_after = "2w"
+
+[review.points]
+# The wait before a grade comes back when its author names no point, by confidence.
+very_low = "2w"
+low = "4w"
+medium = "12w"
+high = "26w"
+very_high = "52w"
+
+[review.kinds]
+# The same for one kind, over [review.points]. Unset: none.
+# assumption = { low = "1w" }
+
+[guide]
+# How the agent says that something is wrong: "direct" (what and why) or "guided" (that something
+# is, with the facts, for the owner to find).
+disagree = "direct"
+# The areas that set their own way, by code, over the one above (a table `[guide.areas]`, or
+# inline as here). Unset: none.
+# areas = { STORE = "guided" }
+
+[context]
+# The words each level of a context adds, for decisions and questions; a level also takes `min`
+# (unset: none). Every other kind takes half of each bound unless its own table below sets one.
+summary = { max = 60 }
+overview = { max = 200 }
+detail = { max = 400 }
+record = { max = 600 }
+
+[context.kinds.need]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.non_goal]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.group]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.dimension]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.report]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.requirement]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.decision]
+summary = { max = 60 }
+overview = { max = 200 }
+detail = { max = 400 }
+record = { max = 600 }
+
+[context.kinds.question]
+summary = { max = 60 }
+overview = { max = 200 }
+detail = { max = 400 }
+record = { max = 600 }
+
+[context.kinds.assumption]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.spike]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }
+
+[context.kinds.check_in]
+summary = { max = 30 }
+overview = { max = 100 }
+detail = { max = 200 }
+record = { max = 300 }

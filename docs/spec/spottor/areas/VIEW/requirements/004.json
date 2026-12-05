@@ -2,43 +2,203 @@
   "title": "An id with its title",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "An id alone says nothing to a reader (F32), so a view shows the title beside every id it prints.",
+    "overview": "Every link field (parents, citations, grounds, a context's references) is shown as a link with the item's title, or with what became of the id: retired, moved to another id, erased, or missing. An id written inside prose (a context, a ruling, a reason, a note) is printed as written, without its title, which falls short of the statement; an open question asks how it should be shown. The test passes because its sample spec has no ids in prose.",
+    "detail": "```markdown\n- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote\n- **Rejected:** `dated`. Because: The views would change with the date, against VIEW-D005.\n```",
+    "as_of": {
+      "revision": "1ee1c5ad63e8",
+      "code": "8f52ba24d700"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "2471a7500617",
+        "to": "1ee1c5ad63e8"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-029 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-029 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): How ids show in pages is visible to readers only."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-029",
-        "revision": "ae3b631910d3"
-      }
+  ],
+  "statement": "spottor SHALL show each id in a view with the title of its item.",
+  "parents": [
+    {
+      "parent": "NEED-029",
+      "revision": "6f7f7b311aab"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL show each id in a view with the title of its item.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "VIEW-D004": "8a62c220412a"
+  "anchors": {
+    "implementation": [
+      "src/view/pages.rs::<Page<'a>>::label"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/view.rs::each_id_in_a_view_is_shown_with_its_title"
+      }
+    ]
   },
-  "terms": {
-    "id": "49f74e5ff8e7",
-    "tool": "45a1e872c953",
-    "view": "150de11db1aa"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "VIEW-D004": {
+        "revision": "168b82319a30"
+      }
+    },
+    "terms": {
+      "id": "381722304d3d",
+      "spottor": "582a21b00904",
+      "view": "b7ff42c75f24"
     }
   }
 }

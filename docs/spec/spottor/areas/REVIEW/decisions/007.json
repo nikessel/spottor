@@ -1,27 +1,207 @@
 {
-  "title": "Code can start before the spec is settled",
+  "title": "Whether code can start before the spec is reviewed",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Whether code on an area can start before the spec it builds on is reviewed. Code written to an unsettled spec may be wasted; a spec settled before any code misses what building shows.",
+    "overview": "A **review** of the spec here means a person reading it and accepting it as the ground for code. An **area** is a part of the spec with its own items, built as a unit.\n\nThe problem: this project planned one review of the whole spec before any code (phase 2 of its plan). Code built to a spec that later changes is rework; a spec that waits for every part to be settled delays code that could already teach something. Requirements, needs and areas change as a project goes on: needs are found, areas come and go, requirements are added and deleted.\n\nIt touches deferral (REVIEW-D023): areas not yet reviewed wait on something, and the guide, which says how far to settle a requirement before building it.",
+    "detail": "**Scenarios.**\n- The store area is reviewed; the views area is not. May the store's code start?\n- Code on an area finds that a requirement cannot be met as stated. The spec changes after the code started.\n- An area's code is written, then its need is dropped.\n\n**Hard cases.**\n- A requirement that depends on another area's requirement, not yet reviewed.\n- Reference code that already exists, as for this project, makes a full spec first cheaper than it would be from nothing.\n\n**The shapes:**\n\n```text\nadvise:     spottor guide build      # \"settle a requirement and its grounds with reasonable confidence first\"\narea gate:  error: code anchored to VIEW-R004, whose area VIEW is not reviewed\nwhole gate: error: code anchored before the spec is reviewed\n```",
+    "record": "Session 2, batch 5, question 3 (2026-11-25) asked, beside what can be deferred, whether code may start on an area before the whole spec is reviewed, since the plan's phase 2 was one review of the whole spec before any code. It was left unanswered, and asked again as batch 6, question 1, the same day. F40 had noted that code often starts before the spec is finished.",
+    "refs": [
+      {
+        "item": "REVIEW-D023",
+        "revision": "64932e138e5e"
+      }
+    ],
+    "as_of": {
+      "revision": "e92aff455e9f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A gate on code before review could be added as a setting; advice changes nothing on disk."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Can code on an area start before the spec of the area is reviewed?",
+  "options": {
+    "advise": {
+      "summary": "Code can start at any time; spottor advises, and does not enforce, that a requirement and what it depends on be settled with reasonable confidence first.",
+      "gain": "Building can show early what nobody foresaw, and the spec changes with it; nothing blocks a team that knows its aim.",
+      "cost": "Code can be written to a requirement that changes, and that code is rework; the advice holds only if it is read.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor guide build   # settle a requirement and its grounds first"
+        }
+      ]
+    },
+    "area-gate": {
+      "summary": "Code can start on an area once it and the areas it depends on are reviewed; the other areas wait on deferrals.",
+      "gain": "Code starts early where the spec is settled, and an area is the unit that is built and reviewed.",
+      "cost": "An area waits on every area it depends on; a gate to check, and a review to record per area.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: code anchored to VIEW-R004, whose area VIEW is not reviewed"
+        }
+      ]
+    },
+    "gate": {
+      "summary": "No code until the whole spec is reviewed: spottor refuses code before a review of the spec.",
+      "gain": "No code is written to a spec that later changes; one clear line between spec and code.",
+      "cost": "The whole spec waits on its slowest part, and what only building shows comes late.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: the spec is not reviewed; no code may be anchored yet"
+        }
+      ]
+    }
+  },
   "ruling": "Code can start on an area before a review of the spec, and spottor advises settling a requirement and its grounds first.",
   "chosen": {
     "key": "advise",
-    "summary": "Advise, do not enforce.",
-    "because": "A spec is a living document, and building shows what nobody foresaw."
+    "because": "A spec is a living document, and building shows what nobody foresaw. This project wrote much of its spec before code only because reference code exists and the aim is clear."
   },
   "rejected": {
-    "gate": {
-      "summary": "Refuse code until a review of the spec.",
-      "because": "Needs, areas and requirements change all the time in a project."
+    "area-gate": "It still blocks code, where spottor only advises on when to start it. This option was put first.",
+    "gate": "Needs, areas and requirements change all the time in a project, so a spec never stays reviewed as a whole."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "grounds": "1888dfa48fc9",
+      "review": "c2a1ec96b178",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
     }
-  },
-  "evidence": {
-    "briefing-02-item-model.md": "747d2e68acf3"
-  },
-  "context": [
-    "Ruled by nikessel in session 2, batch 6. This project specs this far ahead only because reference code exists and the aim is clear."
-  ]
+  }
 }

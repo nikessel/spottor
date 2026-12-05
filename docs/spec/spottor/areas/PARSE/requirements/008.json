@@ -2,46 +2,238 @@
   "title": "A lint enforcer is denied",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A lint that only warns lets the build pass, so it enforces nothing; a lint enforcer has to fail the build when broken.",
+    "overview": "spottor reads the level from the root manifest's `[lints]`, then `[workspace.lints]`, as a string or a table with `level`. `deny` and `forbid` pass; `allow`, `warn` or no entry is P003 `lint-not-denied` in `check`, and `anchor` refuses the enforcer. A level set in the source (`#![deny(..)]`) or only through a group such as `clippy::pedantic` is not read, so such a lint cannot be an enforcer.",
+    "refs": [
+      {
+        "item": "PARSE-D009",
+        "revision": "fd3c1907a159"
+      }
+    ],
+    "as_of": {
+      "revision": "1df10bb0d908",
+      "code": "eef6d8f6a018"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ad3ca61cd174",
+        "to": "1df10bb0d908"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-007 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-007 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the error loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-007",
-        "revision": "6f2da1e1c06f"
-      }
+  ],
+  "statement": "IF a lint enforcer names a lint that the manifest does not deny, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "a81c25a68a51"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a lint enforcer names a lint that the manifest does not deny, THEN the tool SHALL report an error.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "PARSE-D006": "387c566e3ca7"
+  "anchors": {
+    "implementation": [
+      "src/parse/cargo.rs::lint_level",
+      "src/parse/cargo.rs::<LintLevel>::denies",
+      "src/anchor/checks.rs::enforcer_kind"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_lint_enforcer_the_manifest_does_not_deny_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/cargo.rs::tests::a_lint_level_is_read_from_lints_then_workspace_lints"
+      }
+    ]
   },
-  "terms": {
-    "enforcer": "d8b98285a622",
-    "manifest": "2885f44976a6",
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-003": "holds"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "PARSE-D009": {
+        "revision": "fd3c1907a159"
+      }
+    },
+    "terms": {
+      "enforcer": "0634e4bf2df3",
+      "manifest": "449d4cb43608",
+      "spottor": "582a21b00904"
     }
   }
 }

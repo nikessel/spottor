@@ -1,0 +1,919 @@
+{
+  "items": {
+    "AUTO-Q001": {
+      "title": "Where a write of unknown mode stands against a ceiling",
+      "status": {
+        "retired": {
+          "since": "2026-11-30",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "A write may record its mode as `unknown:WHY` when nobody can say how much the agent decided. A ceiling check has to place it: treated as below every ceiling it is a loophole; treated as above, nobody under a ceiling can record an honest \"not known\".",
+        "overview": "A **mode** records how much the agent decided: the rungs `facts_only`, `options`, `recommend`, `autonomous`, or `unknown` with a reason. A **ceiling** is the highest rung a write may take; spottor refuses a write above it (AUTO-R005). AUTO-D007 lists `unknown` but does not place it.\n\nspottor ranks `unknown` above every ceiling below `autonomous` (`Mode::is_above`). Such a write is refused under any lower ceiling, `init` refuses an unknown default under one, and A001 reports an item last written as unknown once a lower ceiling covers it. The types review found that `unknown` passed every ceiling, and the fix placed it there.\n\nWhere it comes from: history from toulmin 0.6.0; a session nobody recorded; existing code anchored to a requirement, whose mode nobody knows (CLI-R018).\n\n**Suggested:** above. It keeps the refusal F6 asked for with no loophole, and keeps `unknown` for history and for autonomous specs.\n\n**Why you:** it decides whether an honest \"I don't know\" can be written under a ceiling, a rule about your record, with a costly lock-in.",
+        "detail": "**Scenario.** The area `STORE` has risk high, and a risk binding caps it at `options`. An agent runs `spottor new requirement --area STORE ... --mode unknown:\"pairing, not recorded\"`. Is the write recorded, recorded with a warning, or refused?\n\n**Code of unknown origin.** Anchoring code written before spottor with `spottor anchor REQ --impl src/x.rs::f --code-mode unknown:\"written before spottor\"` is refused under any ceiling below `autonomous`, since the code record is held to the ceiling of each requirement that names it (AUTO-R022). Under such a ceiling, the only way to anchor it is to pick a rung.\n\n**In this spec.** The ceiling is `autonomous` and there is no risk binding, so every `unknown` write would pass here; none exists. The placeholder `unknown: not built yet`, once given to a requirement with no code, is gone with the code records.\n\n**The cost study.** F45's totals count every unknown mode as one row, so each unknown write is one the comparison cannot use.\n\n**Effort to change.** `warn` is one comparison in `Mode::is_above` and a warning code. `history-only` splits the mode type, which changes the `--mode` parser and the write path.",
+        "record": "Found by the review pass after the build (2026-11-25): the types review saw that `unknown` was below every ceiling, so `--mode unknown:x` got past all of them. The agent fixed it in code the same day, ranking `unknown` above every ceiling below `autonomous`, and left the placement to nikessel as RV-RULE-01, naming the history-only rule as the alternative (`docs/drafts/review/03-rulings-a.md`). toulmin 0.6.0 gave a warning (M02) for an unknown mode wherever a ceiling held, so `--deny-warnings` failed until someone said how the item was written.",
+        "refs": [
+          {
+            "item": "AUTO-D007",
+            "revision": "591c159a1c6c"
+          },
+          {
+            "item": "AUTO-R005",
+            "revision": "b520a1f3108e"
+          },
+          {
+            "item": "AUTO-R022",
+            "revision": "0c8faacfd0b2"
+          },
+          {
+            "item": "CLI-R018",
+            "revision": "78a34fc92060"
+          }
+        ],
+        "as_of": {
+          "revision": "d4b1cb180656"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "linked",
+          "mode": "recommend:agent_first:own",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "act": "status",
+          "mode": "recommend:agent_first:own",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "How should a write of unknown mode compare with a ceiling?",
+      "options": {
+        "above": {
+          "summary": "`unknown` counts as above every ceiling below `autonomous`: refused under any lower ceiling, accepted where the ceiling is `autonomous`.",
+          "gain": "One rule closes the loophole and keeps `unknown` for history and for autonomous specs; nothing to split in the types.",
+          "cost": "Under a lower ceiling an honest \"not known\" cannot be written at all, so code of unknown origin cannot be anchored as such; the ladder reads as if `unknown` were more than `recommend`.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "rust",
+              "text": "None => ceiling < Rung::Autonomous   // Mode::is_above for unknown"
+            }
+          ]
+        },
+        "history-only": {
+          "summary": "No command takes `--mode unknown`; the value is only read, in old files and in imports.",
+          "gain": "No loophole, and every write names a rung, which F45's study needs.",
+          "cost": "Someone who does not know has to pick a rung anyway, so a guess is recorded as fact; imports need a way in past the write path; the model needs one type of mode for writes and another for history.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor new decision ... --mode unknown:x   ->  error: a write names a rung"
+            },
+            {
+              "level": "detail",
+              "lang": "rust",
+              "text": "enum WriteMode { FactsOnly, Options(Order), Recommend(Order), Autonomous }\nenum Mode { Rung(WriteMode), Unknown(String) }   // read from history only"
+            }
+          ]
+        },
+        "warn": {
+          "summary": "The write goes through, and `check` warns while an unknown mode sits under a lower ceiling, as 0.6.0 did.",
+          "gain": "The record stays honest and nothing is blocked; a human sees the warning and records the real mode later.",
+          "cost": "A warning is the only guard: in a spec that lets warnings pass, an agent steps past any ceiling by writing `unknown`, which is not the refusal F6 asks for.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning: STORE-R020 was written at unknown:pairing under the ceiling options"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "AUTO-D022"
+      }
+    },
+    "AUTO-Q006": {
+      "title": "How the risk binding and the rest of the setup are changed",
+      "status": {
+        "retired": {
+          "since": "2026-12-03",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "AUTO-R006 holds each write to the strictest ceiling, the risk binding included, but no command sets the binding. Nor does any command change the rest of the setup after `init`, though F8 asks that it change over time.",
+        "overview": "The **risk binding** maps a level of risk to a **ceiling**, the highest rung a write may take; through it, a risky area or requirement gets a lower ceiling (AUTO-D012). AUTO-R006 holds: its tests write a binding into the files and see the ceiling fall.\n\n`init` writes an empty binding and takes only `--ceiling` and `--work`. After `init`, no command changes the binding, the spec's working mode or ceiling, the layers by kind or by area, or the criticality: only a hand edit of `spec.json` or `area.json` does, which records no write and no mode. This spec sets no binding, so risk lowers no ceiling here.\n\nIt also touches AUTO-R008: an item written above a lowered ceiling is reported, but only a hand edit lowers one.\n\n**Suggested:** setup. F8 asks for changes over time with their history, and a command can record each as a write held to its ceiling.\n\n**Why you:** it adds a command, against CLI-D003's count of about twenty, and sets how the autonomy you allow is changed.",
+        "detail": "**Scenario.** The area `STORE` proves critical (F8). nikessel wants `high` to cap at `options` and STORE's risk raised. With hand edits, both changes land with no record of who made them or at what mode, and nothing checks the file until the next run.\n\n**What a hand edit skips.** The write record, the ceiling check on the change itself, and the dry run with a diff that every command gives.",
+        "record": "Listed by the fidelity review of the build (2026-11-25) under \"Decisions no code carries\" in `least-confident.md`. No brief was written for it. F8 (2026-11-23) asked that the default and the level of any area be raised or lowered as the project goes on.",
+        "refs": [
+          {
+            "item": "AUTO-R006",
+            "revision": "03e1f50345d6"
+          },
+          {
+            "item": "AUTO-D012",
+            "revision": "38795fe182cb"
+          },
+          {
+            "item": "AUTO-D010",
+            "revision": "f21fbc45eb29"
+          },
+          {
+            "item": "AUTO-R008",
+            "revision": "fe5d8c2c1761"
+          },
+          {
+            "item": "CLI-D003",
+            "revision": "60dfddd01dd5"
+          }
+        ],
+        "as_of": {
+          "revision": "81006604209b"
+        }
+      },
+      "review": {
+        "rephrases": [
+          {
+            "from": "e75cc096dc04",
+            "to": "81006604209b"
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "recommend:agent_first:own+discussed",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "recommend:agent_first:own+discussed",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "How should the owner set which ceiling each risk gives, and change the setup after it is made?",
+      "options": {
+        "hand": {
+          "summary": "Keep it to a hand edit of `spec.json`, and say so in the guide and in AUTO-D012's context.",
+          "gain": "No command to build or name; the format is plain JSON that the owner can read and edit.",
+          "cost": "Changes to how far the agent may go leave no write record and no mode, against F8; a typo is caught only on the next run.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "\"risk_binding\": {\"high\": \"options\", \"critical\": \"facts_only\"}   // edited by hand"
+            }
+          ]
+        },
+        "init": {
+          "summary": "`init` takes the binding, the criticality and the overrides as flags; later changes stay hand edits.",
+          "gain": "The whole setup can be given at the start, which F1 asks for, with little to build.",
+          "cost": "Nothing changes after the start with a record, so F8 is still unmet; `init` grows several flags.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor init --default-mode options:owner_first --ceiling autonomous --risk-binding high=options"
+            }
+          ]
+        },
+        "setup": {
+          "summary": "A `spottor setup` command that changes the binding, ceilings, defaults and criticality after `init`, each change recorded as a write with its mode.",
+          "gain": "Every change of autonomy has a record and a mode, as F8 asks; the dry run and the checks of other writes apply.",
+          "cost": "One more command, against about twenty; a write to the setup needs its own ceiling rule, since it can raise the ceiling it is held to.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor setup --risk-binding high=options --area STORE --ceiling recommend"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "AUTO-D027"
+      }
+    },
+    "MODEL-Q001": {
+      "title": "Requirements of the whole spec",
+      "status": {
+        "retired": {
+          "since": "2026-12-02",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "Every requirement belongs to an area, and its id carries the area's code. Some requirements concern the whole tool rather than one part, such as how fast it runs. The question is whether such a requirement may belong to the spec itself, outside every area.",
+        "overview": "An **area** is a part of the spec with its own words, its risk and autonomy setup, and the list of areas it may depend on. A requirement's area decides which items it may cite (MODEL-R005), which words its statement may use, and which ceiling its writes meet.\n\nspottor gives every requirement an id of the form `AREA-R001`, and `new requirement` refuses an area that does not exist (MODEL-R004). Spec-wide ids exist only for needs, non-goals, dimensions, user groups and reports. Decisions and questions are also always in an area in the code, though MODEL-D016 lets them be either.\n\n**Suggested:** area-only. Each of the 171 requirements in this spec sits in an area, and a second id form for requirements is hard to take back once items cite it.\n\n**Why you:** you raised it and are unsure of your own rule (MODEL-D016); the answer changes the id grammar or confirms a ruling you made.",
+        "detail": "**Scenario.** VIEW-R009 says a warm check of a repository of ten thousand files finishes within one second. It refines NEED-026, about speed on a very large repository. Speed is a property of the whole tool: loading (STORE), anchors (ANCHOR), the language checks (LANG). It sits in VIEW. Under `area-only` it stays there, or moves to an area made for cross-cutting goals; under `spec-wide` it becomes `REQ-001`; under `shared-area` it moves to an area every other area may depend on.\n\n**Hard cases.**\n- *Words.* A spec-wide requirement can use only the spec's own terms, not an area's.\n- *Ceiling and risk.* An area sets them; a spec-wide requirement takes the spec's.\n- *Citations.* A spec-wide item may be cited from anywhere; a requirement that many areas rest on then bypasses the dependency lists.\n- *Code.* Anchors and the `built` event are per area; a spec-wide requirement needs a rule for when it counts as built.",
+        "record": "Session 2, batch 3, question 2 (2026-11-24) asked what an area holds. nikessel's framing: anything specific belongs to an area, anything vague or open-ended may sit in an area or at the spec level, and requirements always belong to an area. At the check-in after batch 8 (2026-11-25), nikessel added to the answer on the first requirement that they are not highly confident spec-wide requirements should be ruled out: the rule stands for now and may be revised. nikessel raised this question then.",
+        "refs": [
+          {
+            "item": "MODEL-D016",
+            "revision": "9c56b0141f93"
+          },
+          {
+            "item": "MODEL-D017",
+            "revision": "12f55c87b715"
+          },
+          {
+            "item": "MODEL-R004",
+            "revision": "c5ab4b414c1c"
+          },
+          {
+            "item": "MODEL-R005",
+            "revision": "7a9d2d018a77"
+          },
+          {
+            "item": "VIEW-R009",
+            "revision": "c05312fa9130"
+          }
+        ],
+        "as_of": {
+          "revision": "a08595a19474"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:options:owner_first",
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "linked",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "status",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Can a requirement belong to the whole spec, outside every area?",
+      "options": {
+        "area-only": {
+          "summary": "Every requirement belongs to an area. A requirement about the whole tool goes to the area that does most of the work, or to an area made for such goals.",
+          "gain": "One id form and one set of rules for words, ceilings and citations; nothing to change.",
+          "cost": "A requirement about the whole tool sits in one part, or in an area that exists only to hold it, which has no words or code of its own.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW-R009   (stays in VIEW)"
+            }
+          ]
+        },
+        "shared-area": {
+          "summary": "Every requirement stays in an area, and an area may be marked shared: every other area may depend on it without listing it.",
+          "gain": "Requirements about the whole tool have a home with one id form, and no dependency list grows to name it.",
+          "cost": "A new setting on areas and a rule in the citation check; the shared area still needs a code, words and a ceiling.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "areas/CORE/area.json: {\"name\": \"Core\", \"shared\": true, ...}"
+            }
+          ]
+        },
+        "spec-wide": {
+          "summary": "A requirement may belong to the spec: it has an id with no area code, uses the spec's words and setup, and may be cited from any area.",
+          "gain": "A requirement about the whole tool says so in its id and sits with the needs it refines.",
+          "cost": "A second id form, rules for its words, ceiling and built state, and a path around the area dependency lists.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor new requirement --spec-wide ...   ->   REQ-001"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "MODEL-D039"
+      }
+    },
+    "MODEL-Q002": {
+      "title": "Whether an area has a lifecycle",
+      "status": {
+        "retired": {
+          "since": "2026-12-02",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "MODEL-D001 counts the area among the kinds of item, and MODEL-R010 holds every item in one state of the lifecycle. An area has no state: `area.json` holds no status. Either the decision is reworded or areas get a lifecycle.",
+        "overview": "An **area** splits a spec into parts (MODEL, LANG, VIEW, ...). Its file `areas/CODE/area.json` holds its name, purpose, the areas it may depend on, risk, autonomy setup, dimension checklist, deferrals and write records. The **lifecycle** is the set of states every item goes through: proposed, active, later, and retired with a cause (MODEL-D003).\n\nspottor's `Area` type has no lifecycle field, and the ten item kinds in the code do not include it. An area is made with `new area`, is in force at once, and is never retired. \"Not yet\" for an area is a deferral of one act (decide, build, review or refine). `spottor status` refuses an area code, since it is not an item id.\n\n**Suggested:** container. It matches what spottor and 0.6.0 do, and keeps an area what F38 asked for: a way to split the spec and own its words.\n\n**Why you:** both ways change something you ruled: the container rewords MODEL-D001, whose lock-in is costly; a lifecycle changes the format.",
+        "detail": "**Scenario, an area that goes.** Suppose spottor drops its views, so VIEW goes. Each of its items retires with a cause. `areas/VIEW/area.json` stays, with nothing saying the area is done; other areas may still list it in `may_depend_on`; the event `VIEW:built`, which fires once every active requirement of the area is built, never fires, because none is left.\n\n**Scenario, an area that comes.** An agent runs `spottor new area`. An item it made would stay proposed until a human accepts it; an area is in force at once.\n\n**Effort.**\n- *container:* reword MODEL-D001 to eleven kinds plus areas; no code.\n- *lifecycle:* a `status` on `Area`, the converter, `status` extended to areas, and checks that tie an area's state to its items' (an active requirement in a retired area). The `later` state overlaps area deferrals.\n- *derived:* a function over the items, read by views and the `built` event; MODEL-D001 still reworded.",
+        "record": "In session 2, batch 1, question 1 (2026-11-24), one option said areas group items and are not items; nikessel's answers listed the kinds without areas. In batch 3, question 2 nikessel ruled that areas stay, to split a complex spec and give each part its own words (F38). The written ruling of MODEL-D001 counts the area among twelve kinds. The fidelity review after the build (finding 25) found the mismatch and left it open as RV-FMT-03 (`docs/drafts/review/05-format.md`). Checked against the code on 2026-11-26: it still holds. Findings, also among the twelve kinds, have no state either.",
+        "refs": [
+          {
+            "item": "MODEL-D001",
+            "revision": "e01ac96036bd"
+          },
+          {
+            "item": "MODEL-R010",
+            "revision": "f89a833c7ba9"
+          },
+          {
+            "item": "MODEL-D003",
+            "revision": "00ca5ba6e873"
+          }
+        ],
+        "as_of": {
+          "revision": "dfdd59e462bf"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "linked",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "act": "status",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Is an area an item that goes through the lifecycle, or a group whose items do?",
+      "options": {
+        "container": {
+          "summary": "An area is a container, not an item: MODEL-D001 is reworded to the kinds of item plus areas that group them, and MODEL-R010 then covers every item.",
+          "gain": "No format or code change, and an area stays a way to split the spec and hold its words, not a claim to review.",
+          "cost": "A costly ruling is reworded; an area an agent makes has no proposed state; an emptied area stays until someone removes it.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "MODEL-D001: \"... and dimension; an area groups items and is not one.\""
+            }
+          ]
+        },
+        "derived": {
+          "summary": "No field: spottor shows an area as retired when every item in it is retired, and as proposed while every item is proposed.",
+          "gain": "No format change, and the state shown can never disagree with the items.",
+          "cost": "An empty new area has no state; an area cannot be retired on purpose while one item lives; MODEL-D001 still needs rewording.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "VIEW: retired (all 14 items retired)"
+            }
+          ]
+        },
+        "lifecycle": {
+          "summary": "Areas share the lifecycle: `area.json` gains a `status`, moved by `spottor status`, and a retired area needs all its items retired.",
+          "gain": "MODEL-D001 and MODEL-R010 hold as written; a human accepts the areas an agent proposes; views can hide retired areas.",
+          "cost": "A format change to every `area.json`, rules tying an area's state to its items', and a later state that overlaps area deferrals.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "json",
+              "text": "areas/VIEW/area.json: {\"name\": \"Views\", \"status\": {\"retired\": {\"cause\": \"deleted\"}}, ...}"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "MODEL-D040"
+      }
+    },
+    "REVIEW-Q001": {
+      "title": "Due items from other areas",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": {
+            "other": "split into REVIEW-Q007, REVIEW-Q008 and REVIEW-Q009"
+          }
+        }
+      },
+      "context": {
+        "summary": "Whether an author working in one area should be shown, and held up by, items due for review in other areas. Events fire for areas the author is not working on, and switching to them costs focus; saving them for later risks forgetting them.",
+        "overview": "An item is **due** when something brings it back for review: an item it cites changed, a grade fell, a review point or a deferral came (REVIEW-D004, REVIEW-D005). A **gate** is a check that has to pass before a change is pushed.\n\nWhat spottor does today:\n- every `check` lists every due item in the spec, in every area, as a warning (REVIEW-D018); the levels configuration decides whether a gate fails on them;\n- `check --base REV` reports only what is new against a commit, so an item already due there is not shown.\n\nThe problem (F44): working in one area, the author sees items come due in unrelated ones, and \"save them for later\" leaves open how much later. It holds three parts: when the author hears of such an item, what it blocks, and how spottor knows which areas are in focus.\n\n**Suggested:** as-is. Due items are warnings by default, `--base` already hides what was due before the change, and an author can defer or snooze an item; build more once the churn shows.\n\n**Why you:** it turns on your working habits and the churn you accept, and you deferred it yourself until it is a real problem.",
+        "detail": "**Scenarios.**\n- An author works on the views. An assumption in the item model reaches its review point. Every `check` of the views now shows it.\n- A report is rewritten, and twelve requirements in four areas come due in one run.\n- Nobody works on the language area for two months; its due items pile up.\n\n**Hard cases.**\n- A change that spans several areas, or starts a new one with no items yet.\n- A due item in an area the change depends on: it may matter to the work at hand.\n- An agent working alone: holding back too much stops it on the human; showing too much pulls it off its task.\n\n**The shapes:**\n\n```text\nas-is:       warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came   (one line per item)\nfocus:       VIEW: 2 due (shown in full)      MODEL: 3 due      LANG: 1 due\nsession:     spottor check --due              # run on a schedule, say weekly\nnext-touch:  LANG-R004 due since 2026-11-01, overdue past 30 days: shown everywhere\n```",
+        "record": "nikessel raised F44 on 2026-11-25, after the session 2 check-in: events firing for unrelated areas pull an author out of focus, and the author also chooses when to run spottor and can set a review further out or defer longer. toulmin 0.6.0 had a third severity, due, that held back no write; its strict gate failed on any due item in the spec, whatever area the change touched.\n\nSession 2, batch 8 (2026-11-25) put three questions: when an author hears of a due item in another area (at once; in full only for focus areas, a count for others; at a review session on a schedule; when someone next works there, everywhere once overdue past a grace period); what a due item blocks (any; only in areas the change touches; nothing; touched areas, plus overdue past a grace period everywhere); and how spottor knows the focus (from the change; declared; both).\n\nnikessel deferred all three unanswered, with no research, until it is a real problem, or until the churn itself is the reminder, with a review on 2027-01-25. 0.6.0 could not hold the question as an item, so the date lived in the findings.",
+        "refs": [
+          {
+            "item": "REVIEW-D004",
+            "revision": "bc1462888819"
+          },
+          {
+            "item": "REVIEW-D005",
+            "revision": "41f66219c616"
+          },
+          {
+            "item": "REVIEW-D018",
+            "revision": "e6cc88b7cbc8"
+          }
+        ],
+        "as_of": {
+          "revision": "6126526283a0"
+        }
+      },
+      "deferrals": [
+        {
+          "act": "decide",
+          "until": {
+            "date": "2027-01-25"
+          },
+          "reason": "Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder."
+        }
+      ],
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:options:owner_first",
+          "author": {
+            "person": {
+              "name": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": "before:recommend:agent_first",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Should spottor keep the due items of other areas from pulling an author out of the area they work on?",
+      "options": {
+        "as-is": {
+          "summary": "Build nothing for it: every check lists every due item as a warning, and the levels configuration decides whether due items fail a gate.",
+          "gain": "Nothing to build; nothing is hidden; the author already chooses when to run spottor, and can set a later point, defer, or snooze a review.",
+          "cost": "A session in one area shows due items from every area, and the agent judges alone how long to leave them.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came"
+            }
+          ]
+        },
+        "focus": {
+          "summary": "Due items in the areas in focus show in full, the others as one line per area with a count. A gate fails only on focus areas, and on anything overdue past a grace period.",
+          "gain": "The author stays aware without being pulled over; the grace period is the backstop for an area nobody works in.",
+          "cost": "A notion of focus, taken from the change against the base and widened by a flag, plus a grace period to build and set.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "spottor check --focus VIEW     # VIEW in full; MODEL: 3 due; LANG: 1 due"
+            }
+          ]
+        },
+        "next-touch": {
+          "summary": "A due item shows when someone next works in its area, and everywhere once it is overdue past a grace period.",
+          "gain": "Each due item reaches an author who is already in its context, where settling it costs least.",
+          "cost": "An area nobody works in hides its due items until the grace period runs out; a grace period to set.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[review]\ngrace = \"30d\""
+            }
+          ]
+        },
+        "session": {
+          "summary": "Due items are held back from ordinary checks and shown at a review session on a schedule, say weekly, which is itself the backstop.",
+          "gain": "One planned switch of context a week instead of many small ones; a clear time to settle due items.",
+          "cost": "What is cheap to settle at once waits for the session; a schedule to keep, and a session nobody holds lets items wait.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[review]\nsession = \"weekly\""
+            }
+          ]
+        }
+      }
+    },
+    "STORE-Q004": {
+      "title": "Whether spottor keeps an index of content hashes",
+      "status": {
+        "retired": {
+          "since": "2026-11-27",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "STORE-R012 says an unreadable index is built again from the content. spottor has no index; the parse cache holds the requirement instead. Either the statement and STORE-D006 speak of the cache, or the index that F28 describes is built.",
+        "overview": "F28 (nikessel, 2026-11-24) designed **spottor's own index**: where git's index has a hash spottor can trust, use it; else hash the file and keep the hash in an index of spottor's own, in git's index format, which can be built again from the content at any time. Session 1 batch 6 put it in the git directory, and the batch 11 follow-up keyed it by spec.\n\nWhat exists is the **parse cache** (STORE-D007): each source file's parts, kept by its git blob id under `.git/spottor/cache/parse/`. An entry that does not read is parsed again and rewritten, with a warning (P005). Every run reads and hashes every anchored file; nothing keeps sizes and times to skip unchanged files. STORE-D006's ruling names \"the index\" too.\n\n**Suggested:** cache. It states what holds and costs no code; the index can come back as a decision of its own when a measured run needs it.\n\n**Why you:** the index is your design, in F28; setting it aside changes what you asked for.",
+        "detail": "**What the index would add.** On a repository of 10,000 files with one edit, a run would read one file instead of every anchored one, as `git status` does. It needs a library that writes git's index format (gix-index can), and care with files written in the same tick of the clock as their entry, which git hashes again.\n\n**Speed.** VIEW-R009 asks for a warm check within one second on ten thousand files. Whether reading every anchored file is too slow has not been measured in this work (not run).\n\n```text\ncache   .git/spottor/cache/parse/rust-1/<blob id>.json    the parts of one file\nindex   .git/spottor/index                                path -> size, time, blob id\n```",
+        "record": "Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R012 among statements that claim more than their decisions, noting that STORE-D006 changes too if the index goes (`least-confident.md`, spec rewordings). The build of 2026-11-25 made the parse cache and no index. No brief was written for it.\n\nAnswered on 2026-11-27 by nikessel's answer 2 to batch 1: build what each ruling says, unless the agent judges the ruling wrong. STORE-D006 names the index, and the agent judged it right, so the answer is `index`: the index was built (STORE-R018) and STORE-R012 holds as written.",
+        "refs": [
+          {
+            "item": "STORE-R012",
+            "revision": "e219bfd3276e"
+          },
+          {
+            "item": "STORE-D006",
+            "revision": "35561a52b95c"
+          },
+          {
+            "item": "STORE-D007",
+            "revision": "3b18819fdb4b"
+          },
+          {
+            "item": "NEED-026",
+            "revision": "400c2afa8e2a"
+          },
+          {
+            "item": "VIEW-R009",
+            "revision": "c05312fa9130"
+          }
+        ],
+        "as_of": {
+          "revision": "fb82b42c81e6"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Should spottor build its own index of content hashes, or should the requirement on a broken index speak of the parse cache?",
+      "options": {
+        "cache": {
+          "summary": "Reword STORE-R012 to the parse cache, and leave the index out of STORE-D006's ruling.",
+          "gain": "The spec says what holds; no code; the cache already rebuilds a broken entry.",
+          "cost": "F28's index is set aside, so every run reads and hashes every anchored file; a changed ruling means a new decision that supersedes STORE-D006.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "IF an entry of its parse cache does not read, THEN spottor SHALL parse the file again."
+            }
+          ]
+        },
+        "index": {
+          "summary": "Build F28's index: the current hashes of content, kept by size and time, built again when it does not read.",
+          "gain": "STORE-R012 and STORE-D006 hold as written; unchanged files are not read again, which helps a very large repository (NEED-026).",
+          "cost": "A new dependency and a file format to keep; files written in the same tick to handle; code for a gain nobody has measured.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": ".git/spottor/index   (git's index format: path, size, time, blob id)"
+            }
+          ]
+        },
+        "retire": {
+          "summary": "Retire STORE-R012, and leave the index out of STORE-D006: a broken cache entry only costs time.",
+          "gain": "One requirement fewer, for state that only saves time; the warning P005 stays.",
+          "cost": "Nothing then states that state kept between runs is built again rather than trusted, so a later cache could trust a broken entry unseen."
+        }
+      },
+      "answer": {
+        "decision": "STORE-D006"
+      }
+    }
+  },
+  "tombstones": {}
+}

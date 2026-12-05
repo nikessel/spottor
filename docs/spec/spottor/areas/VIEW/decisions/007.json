@@ -1,0 +1,263 @@
+{
+  "title": "What a decision shows first",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Whether a reader meets a decision's answer first, or its question and options first with the answer folded behind them. A reader who sees the answer first tends to judge the options by it; a reader who already knows the answer has to dig for it (NEED-001).",
+    "overview": "A decision holds its **context**, its **question** and its **options** apart from its **answer**: the ruling, the chosen option and why, why each other option was rejected, and the reviews (MODEL-D024). Reading a decision **blind** means reading the first part without the second.\n\nThe owner has **seen** an item when a person wrote it, an agent wrote it at a rung below `autonomous` (with the owner taking part), or a person's review was recorded (REVIEW-D031). On 2026-11-25 the agent took 67 decisions for nikessel alone.\n\nIt touches:\n- the views (VIEW-D004) and `show`, which has `--blind` to leave the answer out;\n- the viewer kept outside spottor;\n- the neutral title of a decision, shown with the blind part.",
+    "detail": "**Scenario.** AUTO-D009, which the agent took alone, held a one-line context and one rejected option. Read with the answer first, it looked settled; read blind, it showed how little it gave a reviewer to judge by.\n\n**Second scenario.** nikessel ruled VIEW-D001 in a session. Shown blind, a reader would unfold a ruling they gave themselves.\n\n**Hard cases.**\n- An agent changes a decision at `autonomous` after the owner saw it: the owner saw an earlier version (REVIEW-D032 marks it changed since).\n- \"The owner has seen it\" says nothing about whether this reader has.\n- A table of every decision on one page shows each ruling in a row, which no fold can hide.\n\n**Shape.** Markdown folds only with HTML, which GitHub renders as a closed block:\n\n```markdown\n**Question.** Where does spottor record the mode ...\n- **Option** `code`: ...\n<details><summary>The answer</summary>\n> The ruling.\n- **Chosen:** `code`. Because: ...\n</details>\n```",
+    "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and asked that a decision taken without the owner carry enough context to bring the owner up to speed, in the spec itself (decision context, batch 1). At that point the 33 blind briefs in `docs/drafts/review/` put the answer last, while the viewer showed a decision's answer first with a link to its brief. Question 5 of the batch asked whether a decision keeps its question and options apart from its answer, so that `show`, the views and the viewer can present it blind; MODEL-D024 records that answer. Question 1 asked what \"decided without a human\" means.\n\nThe design of context was then agreed in three rounds on the same day (`docs/drafts/context-writing.md`).",
+    "refs": [
+      {
+        "item": "NEED-001",
+        "revision": "2cc6a1df3b5f"
+      },
+      {
+        "item": "MODEL-D024",
+        "revision": "909dee992ba0"
+      },
+      {
+        "item": "REVIEW-D031",
+        "revision": "de97d7f54e11"
+      },
+      {
+        "item": "REVIEW-D032",
+        "revision": "cbce69b6e3f8"
+      },
+      {
+        "item": "VIEW-D004",
+        "revision": "168b82319a30"
+      },
+      {
+        "item": "AUTO-D009",
+        "revision": "570f81435470"
+      },
+      {
+        "item": "VIEW-D001",
+        "revision": "d23ef7406cae"
+      }
+    ],
+    "as_of": {
+      "revision": "88defe88dfbb"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "875785096e93",
+        "to": "88defe88dfbb"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): The order a decision is shown in is visible to readers; no file must change."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When a person reads a decision, is its answer shown before or after its question and options?",
+  "options": {
+    "answer": {
+      "summary": "Always the answer first: the ruling, then the context, the question and the options.",
+      "gain": "A reader sees at once what was decided; one layout for every decision, with nothing folded.",
+      "cost": "Where nobody checked the choice, the reader meets it before the options and tends to agree with it; a thin list of options is easy to miss.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "ruling > context > question > options > chosen, rejected, reviews"
+        }
+      ]
+    },
+    "blind": {
+      "summary": "Always blind first: the context, the question and the options, with the answer folded after them.",
+      "gain": "Every reader weighs the options before the choice; one layout, which nothing in the history changes.",
+      "cost": "A reader who gave the answer unfolds it every time; a quick look at what was decided takes a click.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "context > question > options > [folded: ruling, chosen, rejected, reviews]"
+        }
+      ]
+    },
+    "follow": {
+      "summary": "Blind first while the owner has not seen the decision; the answer first once the owner has.",
+      "gain": "The reader weighs the options where nobody checked the choice, and reads the answer at once where someone did.",
+      "cost": "Two layouts, and the layout changes when the owner reviews; it follows whether any owner saw it, not whether this reader did.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "never seen: blind first        seen: ruling first"
+        }
+      ]
+    }
+  },
+  "ruling": "A decision the owner has not seen shows its context, question and options first, with its choice, reasons and reviews folded after them.",
+  "chosen": {
+    "key": "follow",
+    "because": "The reader weighs the options before the choice where nobody checked it, and reads the answer first where someone did. A decision counts as taken without the owner until the owner reviews it."
+  },
+  "rejected": {
+    "answer": "A choice nobody checked would steer the reader before they weigh the options.",
+    "blind": "A decision the reader took part in would hide an answer they already know."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "context": "12064106e223",
+      "owner": "6c232331d24a",
+      "review": "c2a1ec96b178"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "title": "How a decision holds its options against its answer",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A decision that someone reviews should first be read blind: the question and the options, then the answer. This decides how a decision stores the options it weighed against its choice, which sets whether spottor and other readers can show it blind.",
+    "overview": "A decision held `chosen` (key, summary, reason) and `rejected` (for each key, a summary and a reason), and no question of its own. A question held options with a summary only. To show a decision blind, a reader had to rebuild the options from those two places and strip the reasons.\n\nIt touches what is shown first (VIEW-D007), `show --blind` (VIEW-R011), the viewer's review flow, the check that every option is chosen or rejected (MODEL-R027), and the question kind, which weighs options before any answer.",
+    "detail": "**Scenario.** `spottor show AUTO-D015 --blind`, and the viewer's review page, print the question and the five options, then stop. Each must not reveal which option won.\n\n**Hard cases.**\n- Order: if the chosen option is stored first, printing in stored order gives it away.\n- A question later answered by a decision: its options carry over only if the two share one shape.\n- A reader that is not spottor, such as a script over the JSON (NEED-021), must know what to hide.\n\n**The two layouts.**\n\n```json\n\"chosen\": {\"key\": \"code\", \"summary\": \"…\", \"because\": \"…\"},\n\"rejected\": {\"link\": {\"summary\": \"…\", \"because\": \"…\"}}\n```\n\n```json\n\"question\": \"…\", \"options\": {\"code\": {\"summary\": \"…\"}, \"link\": {\"summary\": \"…\"}},\n\"chosen\": {\"key\": \"code\", \"because\": \"…\"}, \"rejected\": {\"link\": \"…\"}\n```",
+    "record": "The first batch on decision context, question 5 (2026-11-26), asked whether the item should keep the question and options apart from the answer, with two options: a block of its own for the background, question and options, or no change to the format, with the viewer hiding the choice and the ruling until asked. Before it, the viewer showed the answer first, with a banner pointing to the brief.",
+    "refs": [
+      {
+        "item": "VIEW-D007",
+        "revision": "88defe88dfbb"
+      },
+      {
+        "item": "VIEW-R011",
+        "revision": "11280ac151ac"
+      },
+      {
+        "item": "MODEL-R019",
+        "revision": "29cf1a2f8fa9"
+      },
+      {
+        "item": "MODEL-R027",
+        "revision": "f4c11b52c7d4"
+      },
+      {
+        "item": "NEED-021",
+        "revision": "60451ded98aa"
+      }
+    ],
+    "as_of": {
+      "revision": "909dee992ba0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a decision hold the options it weighed, so that they can be read before its answer?",
+  "options": {
+    "apart": {
+      "summary": "The question and every option sit in fields of their own; the choice and each rejection name an option by key, with its reason.",
+      "gain": "Any reader shows the blind part by printing two fields in order, and a question and a decision share one shape.",
+      "cost": "A format change for every decision, and each reason sits apart from the option it is about, joined only by its key.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"options\": {\"code\": {…}, \"link\": {…}}, \"chosen\": {\"key\": \"code\", \"because\": \"…\"}, \"rejected\": {\"link\": \"…\"}"
+        }
+      ]
+    },
+    "inline": {
+      "summary": "Each option's summary stays inside `chosen` or `rejected`, beside its reason; a reader hides the answer when showing it blind.",
+      "gain": "No format change, and each option reads together with its reason in one place.",
+      "cost": "Every reader must know which fields to strip and rebuild the list from two places, and a question keeps a shape of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"chosen\": {\"key\": \"code\", \"summary\": \"…\", \"because\": \"…\"}, \"rejected\": {\"link\": {\"summary\": \"…\", \"because\": \"…\"}}"
+        }
+      ]
+    }
+  },
+  "ruling": "A decision holds its question and its options apart from its choice, and a question holds options of the same shape.",
+  "chosen": {
+    "key": "apart",
+    "because": "The question and the options can then be shown before the answer, and a question and a decision share one shape."
+  },
+  "rejected": {
+    "inline": "The options could not be shown without the answer beside them."
+  },
+  "lock_in": "major"
+}

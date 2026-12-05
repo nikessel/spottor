@@ -2,45 +2,336 @@
   "title": "Only known words",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A word that no list holds has no fixed meaning to look up, so the check refuses it rather than let a statement read two ways (NEED-017).",
+    "overview": "It covers every text read word by word: statements, rulings and the reasons of a decision, a dimension's meaning, an assumption's signpost, a spike's aim, and definitions. Titles, context and options are prose and are not held to it.\n\nA word is known when it is a term of the spec's dictionary or of the item's area, in any of its forms; a built-in word; the product or a declared system; or a plain word of the vocabulary.",
+    "detail": "Not words: item ids, numbers, and spans in backticks or double quotes. A word with an inner hyphen is known when each part is; a possessive `'s`, and a capital at the start of a sentence, are read past. A letter outside ASCII ends a word.\n\nWhen the vocabulary file does not read, L014 reports it, and unknown words are held back until it does; every other check runs.",
+    "refs": [
+      {
+        "item": "NEED-017",
+        "revision": "443f2a0ade79"
+      },
+      {
+        "item": "LANG-D002",
+        "revision": "bf118e35a889"
+      }
+    ],
+    "as_of": {
+      "revision": "6c6be6409725",
+      "code": "41c9eac43e7e"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "99aae6d3a3a7",
+        "to": "6c6be6409725"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-017 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-017 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the error loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-017",
-        "revision": "1823df9dddab"
-      }
+  ],
+  "statement": "IF a statement holds a word that is in no dictionary and no vocabulary, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-017",
+      "revision": "443f2a0ade79"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a statement holds a word that is in no dictionary and no vocabulary, THEN the tool SHALL report an error.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "LANG-D002": "6e16d29651b8",
-    "LANG-D009": "6e8c2626b73e"
+  "anchors": {
+    "implementation": [
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::word",
+      "src/lang/text.rs::<Scan<'_,'a,'_>>::unknown",
+      "src/lang/lexicon.rs::<Lexicon<'a>>::new",
+      "src/lang/check.rs::check"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::a_word_in_no_dictionary_and_no_vocabulary_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::ids_numbers_code_and_quoted_literals_are_not_words"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::an_unreadable_vocabulary_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "src/lang/token.rs::tests::ids_numbers_spans_and_keywords_are_not_words"
+      },
+      {
+        "class": "test",
+        "selector": "src/lang/token.rs::tests::inner_hyphens_and_apostrophes_stay_in_the_word"
+      },
+      {
+        "class": "test",
+        "selector": "tests/lang.rs::an_unreadable_vocabulary_holds_back_only_unknown_words"
+      }
+    ]
   },
-  "terms": {
-    "dictionary": "2fb7bb893acd",
-    "statement": "adbe4b3ffef8",
-    "tool": "45a1e872c953",
-    "vocabulary": "120b9ea4f248"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "LANG-D002": {
+        "revision": "bf118e35a889"
+      },
+      "LANG-D009": {
+        "revision": "f0719321bf61"
+      }
+    },
+    "terms": {
+      "dictionary": "5da8776f1383",
+      "spottor": "582a21b00904",
+      "statement": "c52391ab87fb",
+      "vocabulary": "520363bb9c8b"
     }
   }
 }

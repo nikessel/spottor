@@ -1,0 +1,106 @@
+{
+  "title": "A spec is read through any viewer",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "How a person reads a spec whose items are JSON files, and what the guides tell them about it.",
+    "overview": "Each item is a JSON file of its own (STORE-D001). Its prose is one escaped line, hard to read in a file or a diff. `spottor render` writes markdown views of the whole spec, and `spottor show` prints one item.\n\nThe views were the way to read the spec on GitHub, which meant keeping them in the repository. Markdown item files would let GitHub show each item, at the cost of two formats in one file.\n\nnikessel kept JSON, and asked that the guides say a viewer for a spec is a program an agent writes on request.",
+    "detail": "**Why JSON helps here.** Any language reads JSON with no parser of spottor's, so a viewer needs only the files and `spottor show ID --format json` for the links both ways (NEED-021).\n\n**What a person without an agent has.** `spottor render` and `spottor show` still print the spec, so no reader is left without a way in.\n\n**Where the link goes.** A spec viewer is to be published; the readme holds a place for its link, which stays empty until it is.",
+    "record": "On seeing the directory of a spec, nikessel raised that the spec ought to read well on GitHub, and that markdown would do it. The agent laid out four formats of an item's file in batch 3 of the queue and first chose JSON with the views; after nikessel remarked that this means committing generated files, it chose markdown with a JSON block and no committed views. nikessel answered in chat on 2026-12-02 in their own way: keep JSON, since rendering the markdown is not a perfect solution either; the spec viewer will be open-sourced; and the documentation says that an agent can live-code ways to see a spec.",
+    "refs": [
+      {
+        "item": "STORE-D001",
+        "revision": "fd3866835796"
+      },
+      {
+        "item": "NEED-021",
+        "revision": "60451ded98aa"
+      },
+      {
+        "item": "VIEW-R003",
+        "revision": "625a78e899a0"
+      },
+      {
+        "item": "GUIDE-D009",
+        "revision": "59e3426737de"
+      }
+    ],
+    "as_of": {
+      "revision": "8a4f72e76206"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a person read a spec in the form they want, when the items are JSON files?",
+  "options": {
+    "agent-viewer": {
+      "summary": "The items stay JSON, and the readme and the method guide say that any program can read a spec and that an agent can write a viewer of it on request.",
+      "gain": "No change to the format or the code; each person sees the spec in the way that suits them, and nothing generated is kept in the repository for reading.",
+      "cost": "A person reading on GitHub with no agent and no spottor sees raw JSON."
+    },
+    "markdown-items": {
+      "summary": "Each item is a markdown file, its prose under fixed headings and its fields in one JSON block, so that GitHub shows each item.",
+      "gain": "A single item reads well in a file and in a diff on GitHub.",
+      "cost": "Two formats in one file, a splitter for every program that reads it, and a rewrite of every item file; a folder still lists items by number, not by title."
+    },
+    "views": {
+      "summary": "The items stay JSON, and the markdown views are kept in the repository as the way to read the spec on GitHub.",
+      "gain": "A person reads the whole spec on GitHub, one page per area, with no tool at all.",
+      "cost": "Generated files in the repository: each change shows twice in a pull request, and two branches that touch one area clash in its view."
+    }
+  },
+  "ruling": "A spec stays JSON. The guides say that any program can read it, and that an agent can write a viewer for a person on request.",
+  "chosen": {
+    "key": "agent-viewer",
+    "because": "It keeps one format that every program reads, and leaves how a spec is shown to whoever reads it."
+  },
+  "rejected": {
+    "markdown-items": "Markdown items do not fix the reading of a spec either, and they cost every read and write.",
+    "views": "It keeps files that spottor writes in the repository, which nikessel ruled out."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

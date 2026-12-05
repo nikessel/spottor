@@ -2,52 +2,201 @@
   "title": "Atomic writes",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A run cut short must leave each spec file whole, old or new (NEED-030), so every file is written beside the old one and renamed over it.",
+    "overview": "It covers every file a write changes or removes: items, `code.json`, the views, and `fmt`; the parse cache and the current spec are written the same way. The temporary file, `.NAME.spottor-tmp-PID`, is synced before the rename, and the directory after it on Unix. A command that writes several files is not atomic as a whole (STORE-D002): a run stopped between two files leaves some new and some old, which `check` and git show.",
+    "detail": "A run killed before it removes its temporary file leaves it behind. Inside a kind directory, `check` reports it as a stray file (S005); at the top of a spec nothing reports it.",
+    "refs": [
+      {
+        "item": "STORE-D002",
+        "revision": "fbe971586ff8"
+      },
+      {
+        "item": "NEED-030",
+        "revision": "e4a63df1e3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "f32af8e9cec8",
+      "code": "c83f9a407b57"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "db05aaa258ae",
+        "to": "f32af8e9cec8"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-030 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-030 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-030",
-        "revision": "49d5d35d5d80"
-      }
+  ],
+  "statement": "spottor SHALL write each spec file through a temporary file that it renames over the old one.",
+  "parents": [
+    {
+      "parent": "NEED-030",
+      "revision": "e4a63df1e3d3"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL write each spec file through a temporary file that it renames over the old one.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "STORE-D002": "5011105c95bd"
+  "anchors": {
+    "implementation": [
+      "src/store/atomic.rs::write_atomic",
+      "src/store/atomic.rs::write_with"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/store/atomic.rs::tests::a_write_cut_before_the_rename_leaves_the_old_file"
+      },
+      {
+        "class": "test",
+        "selector": "src/store/atomic.rs::tests::a_write_cut_after_the_rename_leaves_the_new_file"
+      },
+      {
+        "class": "test",
+        "selector": "src/store/atomic.rs::tests::a_whole_write_replaces_the_file"
+      }
+    ]
   },
-  "terms": {
-    "spec file": "d39a923365c8",
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-001": "holds",
-    "DIM-002": "holds",
-    "DIM-003": {
-      "not_applicable": "@no-read"
-    }
-  },
-  "reasons": {
-    "no-read": "848035533e90"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "STORE-D002": {
+        "revision": "fbe971586ff8"
+      }
+    },
+    "terms": {
+      "spec file": "fc2de8caafd1",
+      "spottor": "582a21b00904"
     }
   }
 }

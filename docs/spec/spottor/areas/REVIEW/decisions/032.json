@@ -1,0 +1,196 @@
+{
+  "title": "How a change by the agent alone after the owner saw an item counts",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "The owner saw an item at a recorded point (REVIEW-D031); later the agent changes it alone. This decides whether the owner still counts as having seen it, and whether the change is shown, so that a fix the owner has not read is not taken as known.",
+    "overview": "The date the owner last saw an item sets how much of its context the viewer shows (VIEW-D008), and a decision the owner has not seen is shown blind (VIEW-D007). A write at `autonomous` is not the owner seeing the item.\n\nThree answers: the date stays and the item is marked changed since; the item counts as never seen, as if it were new; or the date stays with no mark.\n\nIt touches REVIEW-R021, which shows the mark, and what the viewer shows first.",
+    "detail": "**Scenario.** nikessel reviewed MODEL-D023 on 2026-11-26. On 2026-11-27 the agent rewords its overview at `autonomous`.\n- Marked: \"last seen by the owner 2026-11-26, changed since\"; the viewer shows it from `overview` at least.\n- Never seen: the decision shows blind again, everything unfolded.\n- No mark: it shows as seen on 2026-11-26, and the change may pass unnoticed.\n\n**Hard cases.**\n- A small fix to an item the owner knows well: as never seen, it reopens in full.\n- Many small changes in a row: the mark stays until the owner looks again.",
+    "record": "Round 3 of the design of context (2026-11-26, `docs/drafts/context-writing.md`, question 4) asked how a change by the agent at `autonomous` after the owner last saw the item counts, with three options: the date stays and the item is marked \"changed since you last saw it\", the viewer showing it from `overview` at least; as never seen; or the date stays with no mark. nikessel agreed to the first.\n\nIt was first ruled together with what counts as the owner having seen an item, as REVIEW-D021, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D021",
+        "revision": "dc32628ec8a3"
+      },
+      {
+        "item": "REVIEW-D031",
+        "revision": "de97d7f54e11"
+      },
+      {
+        "item": "REVIEW-R021",
+        "revision": "bbd5549865f0"
+      },
+      {
+        "item": "VIEW-D007",
+        "revision": "88defe88dfbb"
+      },
+      {
+        "item": "VIEW-D008",
+        "revision": "dc26d47c5b81"
+      }
+    ],
+    "as_of": {
+      "revision": "cbce69b6e3f8"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "c3b1c9d4f776",
+        "to": "cbce69b6e3f8"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Worked out from the record, not stored; another rule changes a mark shown."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When an agent changes an item at autonomous after the owner last saw it, how does the change count?",
+  "options": {
+    "marked": {
+      "summary": "The date stays, and the item is marked changed since the owner last saw it; the viewer shows it from `overview` at least.",
+      "gain": "The owner sees that something changed, with no need to read it all again.",
+      "cost": "One more state to show."
+    },
+    "never-seen": {
+      "summary": "The item counts as never seen: blind first, everything shown.",
+      "gain": "No change by the agent alone can pass as known.",
+      "cost": "A small fix to an item the owner knows well reopens it in full."
+    },
+    "no-mark": {
+      "summary": "The date stays, with no mark of the change.",
+      "gain": "Nothing more to record or show, and the item reads as seen.",
+      "cost": "The owner may not notice the change, and may take a version they never read as known."
+    }
+  },
+  "ruling": "A change by an agent at autonomous after the owner last saw an item keeps the date, and marks the item changed since.",
+  "chosen": {
+    "key": "marked",
+    "because": "The owner then sees the change without reading the whole item again."
+  },
+  "rejected": {
+    "never-seen": "A small fix would show in full again an item the owner knows well.",
+    "no-mark": "The owner might not see that the item changed."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "owner": "6c232331d24a"
+    }
+  }
+}

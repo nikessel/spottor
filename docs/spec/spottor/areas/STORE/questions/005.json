@@ -1,0 +1,176 @@
+{
+  "title": "When the migration of a spec's format is built",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "STORE-D013 rules that `check --fix` moves a spec in an older format to the binary's version. Nothing does: `--fix` only moves anchors, and no requirement states a migration. The only format is 0.1.0, so nothing needs one yet; the question is how the promise is held until then.",
+    "overview": "A spec records `format.version` (a semantic version, 0.1.0) in `spec.json` (STORE-D015). A newer one outside the binary's caret range is refused (STORE-R007), and a newer one within it is read but never written (STORE-R014). An older version is read as if it were the binary's own: no step rewrites it, and nothing warns that it is older, which F29 asked for.\n\nUntil spottor is first published, no compatibility on disk is owed (WONT-001), so the first migration is needed at the first change of format after the first release.\n\nA ruling cannot change in place: a change of meaning is a new decision that supersedes STORE-D013.\n\n**Suggested:** defer. The promise stays on record and comes back at the event that makes it real, with no code for a case that cannot happen yet.\n\n**Why you:** STORE-D013 is your ruling (F17, F29); what it promises, and when, is yours to change.",
+    "detail": "**What each option leaves in the spec.**\n\n```text\ndefer   STORE-Rxxx: WHEN check runs with --fix on a spec in an older format, spottor\n        SHALL rewrite the spec in the format of the binary.\n        deferred: build, until the first change of format after the first release\nbuild   code: a list of migration steps (empty), `check --fix` writes the record,\n        a warning when a spec is older\nnarrow  STORE-D013 retires; STORE-D012 alone says a spec records its format version\n```\n\n**F29's warning.** F29 also asked that `check` warn when a spec was written by an older version. Any option can add it; while there is one format version, it never fires.\n\n**Deferral.** A deferral holds one act on an item, such as building it, until a point: a date, or a named event with a backstop (REVIEW). \"The first change of format after the first release\" would be an event someone fires by hand.",
+    "record": "Found by the fidelity review after the build (2026-11-25), as an extra to finding 46: STORE-D003 says `check --fix` migrates the format, and no code and no requirement do. It went to `least-confident.md` under decisions no code carries. No brief was written for it. Before that, F17 (2026-11-23) asked for a `migrate` command and a record the tool writes, F29 settled on the record and a fix, and F31 (2026-11-24) made fixes a flag on `check`.",
+    "refs": [
+      {
+        "item": "STORE-D013",
+        "revision": "150cff15c054"
+      },
+      {
+        "item": "STORE-R007",
+        "revision": "63b6862dca23"
+      },
+      {
+        "item": "STORE-R014",
+        "revision": "d86f9ec399ee"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "STORE-D015",
+        "revision": "4b9447d06f07"
+      }
+    ],
+    "as_of": {
+      "revision": "ef7625f5b36e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should the migration that STORE-D013 rules be built, held as a deferred requirement, or left out of the spec until a format changes?",
+  "options": {
+    "build": {
+      "summary": "Build the path now: an empty list of migration steps, `check --fix` writing the binary's version, and a warning when a spec is older.",
+      "gain": "The first change of format only adds a step; F29's warning exists from the start.",
+      "cost": "Code and tests with nothing to migrate, before WONT-001 asks for any compatibility.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "const MIGRATIONS: &[(FormatVersion, fn(&mut Value))] = &[];   // check --fix runs each newer step"
+        }
+      ]
+    },
+    "defer": {
+      "summary": "Write the migration as a requirement now, deferred until the first change of format after the first release.",
+      "gain": "The promise is on record and comes back by itself; no code for a case that cannot happen yet.",
+      "cost": "One more deferred item, and an event someone has to fire; STORE-D013 stays ahead of the code until then.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new requirement --area STORE ... && spottor defer STORE-Rxxx --act build --until EVENT"
+        }
+      ]
+    },
+    "narrow": {
+      "summary": "Retire STORE-D013, so that STORE-D012 alone rules on the format, and leave migration to a decision of its own when a format first changes.",
+      "gain": "No ruling says more than the code holds, and no item waits on an event.",
+      "cost": "F17's wish for migration has no item until someone remembers it; a decision to write later.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor status STORE-D013 retired --cause \"other:...\"   (STORE-D012 stays)"
+        }
+      ]
+    }
+  }
+}

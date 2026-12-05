@@ -1,0 +1,196 @@
+{
+  "title": "Where the rules of working with the owner are kept",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "An agent that works on a spec with the owner follows rules about how the two work together: when it asks, how it gives options, what it says after the owner answers. This decides where those rules are kept, so that the agent has them whenever it works.",
+    "overview": "The rules are about the method, not about one item. Among them:\n- at the `options` rung the agent gives options without its advice; after the owner answers, it says what its advice would have been and whether the answer changed it (F25);\n- how much the agent asks at once (GUIDE-D005);\n- the way the agent disagrees with the owner (AUTO-D019).\n\nThey act on the agent, and an agent has two places it reads from. One is spottor itself: its guides, printed by `spottor guide`. The other is the agent's own setup: an instructions file or a memory it loads in every session, which the owner writes or the agent keeps.\n\nIt touches the form of the method guide (GUIDE-D007), the requirement that prints it (GUIDE-R003), and NEED-005, the owner's need to keep knowing what was built.",
+    "detail": "**Scenario.** The owner works on one spec with an agent, then sets up a second agent for another part, or the first one again in a fresh setup.\n- With the rules in spottor, the new agent reads them on its first `spottor guide`, at the version of spottor in use.\n- With the rules in the agent's setup, the new agent has them only if the owner copies them over; until then it acts by its own defaults.\n\n**Hard cases.**\n- **Rules of taste.** Some rules are one owner's preference, such as asking every question in one long list because the owner answers by voice. These fit the agent's setup, whatever holds for the method.\n- **Who may change them.** In spottor, a change to a rule is a change to the tool, reviewed and released. In the agent's setup, the owner or the agent changes it at once.\n- **What a reviewer can see.** Rules in spottor are in the repository and the guide; rules in an agent's memory are visible only where that agent runs.\n- **Settings.** A rule can be fixed in the guide and tuned by a setting the guide reads, as the way to disagree is.\n\n**Comparable.** Many coding agents read a project instructions file at the root of a repository, and keep per-user memory beside it. Tools that ship with agent guidance carry it in their own documentation.",
+    "record": "F25 was raised by nikessel on 2026-11-23: after the owner answers at the `options` rung, the agent says what it would have advised, and says plainly if it thinks the owner is wrong. The same finding set down where that rule should live. This project's agent kept its working notes in its own memory at the time.\n\nDraft SG-GUID-02 (2026-11-25) gathered the rule with the form of the method guide, as one decision. In the report of that day (EV-006) it was among the proposals the agent writes unless a title reads wrong. No session batch asked it. On 2026-11-26, writing its context showed it answered two questions; it was split, and this is the second.",
+    "refs": [
+      {
+        "item": "NEED-005",
+        "revision": "8494cae578d4"
+      },
+      {
+        "item": "GUIDE-D007",
+        "revision": "4618c35e67d2"
+      },
+      {
+        "item": "GUIDE-D005",
+        "revision": "3475a738ffe3"
+      },
+      {
+        "item": "AUTO-D019",
+        "revision": "ad59ebb2a0f6"
+      },
+      {
+        "item": "GUIDE-R003",
+        "revision": "3c0be01d462a"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "73153779a546"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "16dd48931b8c",
+        "to": "73153779a546"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where should the rules of how an agent and its owner work together on a spec be kept?",
+  "options": {
+    "guide": {
+      "summary": "In spottor's method guide, shipped with the tool and printed by `spottor guide`.",
+      "gain": "Every agent that runs spottor reads the same rules, at the version it runs; a change to them is reviewed like any change to spottor, and the owner can read what the agent was told.",
+      "cost": "One set of rules for every team and owner; one who wants the agent to act otherwise has only the settings the guide reads, and the guide grows with each rule.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "guides/method.md: ## How an agent and its owner work together"
+        }
+      ]
+    },
+    "memory": {
+      "summary": "In the agent's own setup: an instructions file or a memory that it loads in every session.",
+      "gain": "Each owner tunes how their own agent works, with no release of spottor; the rules sit where the agent already looks, and can cover work beyond spottor.",
+      "cost": "Another agent, or the same one set up again, lacks them; the rules drift between agents, and nothing in the repository shows a reviewer what the agent was told.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "markdown",
+          "text": "the agent's instructions file: - After the owner answers, say what you would have advised."
+        }
+      ]
+    }
+  },
+  "ruling": "The method guide holds the rules of how an agent and its owner work together.",
+  "chosen": {
+    "key": "guide",
+    "because": "The rules are part of how spottor is used, so every agent that uses it reads them from the tool, whatever its own setup. nikessel put these rules in the guide, not in the agent's own memory, in the finding that first asked for them."
+  },
+  "rejected": {
+    "memory": "Another agent, or the same one set up again, would lack the rules, so two of them on one spec would act in two ways."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "owner": "6c232331d24a"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47), as half of GUIDE-D002; it split GUIDE-D002 on 2026-11-26. nikessel had put these rules in the guide on 2026-11-23 (F25)."
+  }
+}

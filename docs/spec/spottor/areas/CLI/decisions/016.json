@@ -1,33 +1,155 @@
 {
-  "title": "One gate at a time",
+  "title": "Which tool gates this spec while it moves to spottor",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "While the spec moves from toulmin 0.6.0 to spottor, which tool's check stops a bad push: one tool at a time, or both together for a while. Two gates that disagree can block every push; a gap with none lets a broken spec through.",
+    "overview": "A **gate** is a check that must pass before a push or a merge: a pre-push hook locally, a CI step on the server. Before the move the gate is 0.6.0's `check`; after it, spottor's (CLI-D015).\n\nThe two tools have different rules: a new rule in spottor is unknown to 0.6.0, and the reverse.\n\nIt touches the move of the spec (CLI-D002), which turns it into spottor's format once, and this repository's hook and CI files.",
+    "detail": "**Scenario.** spottor gains a rule that every decision has a neutral title. If both tools gate, the spec in 0.6.0's format and its converted copy must pass both; a fix made for one may break the other.\n\n**Hard case.** A window between the two, with no gate, or with the old gate on a spec already in the new format.\n\n**Comparable tools.** A team moving from one linter to another often runs the new one in a report-only mode first, then switches.",
+    "record": "Draft SG-BOOT-03 (2026-11-25), in the auto group of EV-006, following the ruling the same day that a converter moves the spec (SG-BOOT-02).",
+    "refs": [
+      {
+        "item": "CLI-D002",
+        "revision": "2c26ce6cca17"
+      },
+      {
+        "item": "CLI-D015",
+        "revision": "94ff58c5d5a3"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "The agent writes it unless a title reads wrong to you."
+      }
+    ],
+    "as_of": {
+      "revision": "4dc38d40889b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which tool gates this spec while it moves from toulmin 0.6.0 to spottor?",
+  "options": {
+    "one": {
+      "summary": "toulmin 0.6.0 gates until the switch, with spottor run read-only on a converted copy to compare; at the switch, hooks and CI move to spottor in one commit.",
+      "gain": "There is always exactly one gate and no conflict between rules; the comparison shows differences before they matter.",
+      "cost": "Until the switch, spottor's rules block nothing; the switch is one large commit to review.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "before: toulmin check (gate) + spottor check on a converted copy (report)   after: spottor check (gate)"
+        }
+      ]
+    },
+    "two": {
+      "summary": "Both tools gate for a while: the spec must pass 0.6.0's check and spottor's.",
+      "gain": "No single moment of switch; each tool's faults show while the other still guards.",
+      "cost": "They disagree on each new rule, so a fix for one can fail the other, and a push can be blocked by either.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "sh",
+          "text": "toulmin check && spottor check"
+        }
+      ]
+    }
+  },
   "ruling": "Until the switch, toulmin 0.6.0 is the gate, and at the switch the hooks and CI move to spottor in one commit.",
   "chosen": {
     "key": "one",
-    "summary": "One gate at a time.",
     "because": "Two gates that disagree would block each other."
   },
   "rejected": {
-    "two": {
-      "summary": "Both gates at once.",
-      "because": "They would disagree on each new rule."
+    "two": "They would disagree on each new rule."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904",
+      "toulmin": "e88df6541ffc"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "CLI-A014": "1ddf566595dd"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-BOOT-03."
-  ],
-  "allow": {
-    "O03": "A decision about how spottor is built, not about what the product does, so no requirement carries it."
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
   }
 }

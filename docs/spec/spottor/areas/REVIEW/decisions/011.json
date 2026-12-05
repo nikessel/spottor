@@ -1,30 +1,211 @@
 {
-  "title": "A rephrase brings citations back",
+  "title": "Whether a rephrase brings citing items back",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Whether the items that cite an item come back for review when only its wording changed. A rephrase keeps the meaning, so a review should find nothing; but the tool cannot tell a rephrase from a new meaning.",
+    "overview": "A **revision** is a hash of the fields that carry an item's meaning. An item that **cites** another pins its revision; when the revision moves, the citing item is **due**: brought back for review (REVIEW-D004).\n\nA **rephrase** changes the words of an item and keeps its meaning. A change of meaning takes a new item with a new id (F18), so editing an item in place is meant to rephrase only. Both still move the revision.\n\nThe problem: a rephrase that brings back every citing item costs reviews that find nothing; one that brings back none lets a change of meaning, by mistake or not, pass unseen.\n\nIt touches the command that rewords an item (CLI-D009) and what a due item says.",
+    "detail": "**Scenarios.**\n- MODEL-D009's ruling is reworded for clarity. Twelve requirements cite it.\n- A ruling is reworded, and the new words also narrow what it allows. The author calls it a rephrase.\n\n**Hard cases.**\n- Two rephrases, then a change of meaning, between two reviews of a citing item: which mark does it see?\n- An author who marks a change of meaning as a rephrase.\n\n**The shapes:**\n\n```text\nmarked:    warning: MODEL-R003 is due: MODEL-D009 was rephrased (wording only)\nunmarked:  warning: MODEL-R003 is due: MODEL-D009 has a new revision\nsilent:    (nothing; MODEL-R003 keeps the old revision pinned)\n```",
+    "record": "F18 (2026-11-23) found that toulmin 0.6.0 rewrote an item in place under the same id, with each link storing a hash of what it cites as the only safeguard, and left open whether the items that cite a rephrased item are told. Draft SG-GRND-03 (2026-11-25) put it to nikessel as a proposal to read.",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "CLI-D009",
+        "revision": "3e17a207c3cf"
+      }
+    ],
+    "as_of": {
+      "revision": "641e62e1f030"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Not marking rephrases loosens; --wording-only can stay accepted."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When only the wording of an item changes, do the items that cite it come back for review?",
+  "options": {
+    "marked": {
+      "summary": "Every new revision brings the citing items back, and the due item says when the author marked the change as wording only.",
+      "gain": "A change of meaning cannot slip through, and the mark tells the reviewer a quick read will do.",
+      "cost": "Every rephrase still costs a review in each citing item; the mark is only as true as the author who set it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor amend MODEL-D009 --text \"...\" --wording-only"
+        }
+      ]
+    },
+    "silent": {
+      "summary": "A change marked as a rephrase brings nothing back; the citing items keep the old revision pinned.",
+      "gain": "No review for a change that keeps the meaning; a large rewording costs nothing downstream.",
+      "cost": "A rephrase that changes the meaning, by mistake or not, passes unseen in every item that cites it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor amend MODEL-D009 --text \"...\" --wording-only   # citations re-pinned"
+        }
+      ]
+    },
+    "unmarked": {
+      "summary": "Every new revision brings the citing items back, with nothing to tell a rephrase from a change of meaning.",
+      "gain": "One rule, no flag, nothing for the author to claim; the reviewer reads every change the same way.",
+      "cost": "Each reviewer reads the change in full to find out whether the meaning moved, though most rewordings change nothing.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: MODEL-R003 is due: MODEL-D009 has a new revision"
+        }
+      ]
+    }
+  },
   "ruling": "A new revision brings back each citing item, and the due item says when only the wording changed.",
   "chosen": {
     "key": "marked",
-    "summary": "Bring citations back, marked as rephrased.",
     "because": "The tool is unable to tell a rephrase from a new meaning, and the mark makes the review short."
   },
   "rejected": {
-    "silent": {
-      "summary": "Bring nothing back on a rephrase.",
-      "because": "A rephrase that changes the meaning would then pass unseen."
+    "silent": "A rephrase that changes the meaning would then pass unseen.",
+    "unmarked": "A reviewer who cannot tell a rephrase from a new meaning reads every change in full, and the mark makes most of these reviews short."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "cite": "365950c154d5",
+      "due": "94e0121abe21",
+      "revision": "67ef9658aeda"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A002": "ceb181230077"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-03."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
 }

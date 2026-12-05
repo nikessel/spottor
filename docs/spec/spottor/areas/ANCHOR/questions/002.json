@@ -1,0 +1,81 @@
+{
+  "title": "When a listed enforcer class with no anchor is reported",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A requirement lists how it is enforced, and anchors the code and the enforcers that exist. Nothing compares the two, so a requirement can be built, pass every check, and never get the test it promised. Reporting it at the wrong time makes noise on every requirement still being built.",
+    "overview": "An **enforcer** keeps a requirement true, in classes from construction (the shape of the code leaves no way to write the wrong state) through analysis and test to inspection. A requirement lists its classes in `enforcers`, and holds `anchors.implementation` and `anchors.enforcer`, each enforcer anchor tagged with a class.\n\nspottor reports a weaker class with no reason, and an enforcer anchor of an unlisted class (C005, ANCHOR-R014), and an active requirement with no anchor at all (C008, ANCHOR-R015). It does not report a listed class with no anchor, and accepts a class listed twice. In this spec all 171 active requirements are built and every listed class has an anchor, so such a check would fire nowhere here.\n\n**Suggested:** built. It catches the gap when it matters, as 0.6.0 did and as F43's strict defaults lean, and is silent while a requirement is only planned.\n\n**Why you:** it sets what \"done\" means for a requirement, and how much noise you accept while one is built.",
+    "detail": "**Scenario.**\n1. `spottor new requirement ... --enforcer \"test:Files are read at run time.\"` lists `test`, and the requirement is made active.\n2. `spottor anchor CORE-R004 --impl src/parse.rs::parse` anchors the code; C008 is satisfied.\n3. No test is ever anchored.\n\n**Timing.** An active requirement not yet built has no anchors, so a check on every listed class would fire beside C008 on each one. A write that adds an error is refused, so at error level such a check would refuse making a requirement active before its test exists. A deferral of the build holds back the warnings about building.\n\n**Built and counted.** A requirement counts as built once it has an implementation anchor (ANCHOR-R013), but any anchor satisfies C008, so one with only an enforcer anchor is neither warned nor counted.\n\n**Effort.** `built` or `with-c008` is one function in the anchor checks and a test; refusing duplicates is a load check or a set type, with no change to the file format.",
+    "record": "Found by the invalid-states review after the build (2026-11-25, finding 11): a listed class can stay unanchored, and a class can be listed twice. The reviewers left the timing to nikessel as RV-RULE-12 (`docs/drafts/review/04-rulings-b.md`). toulmin 0.6.0 warned when an implemented requirement's enforcer was still planned. Checked against the code on 2026-11-26: the finding holds; the count of requirements grew from 138 to 171.",
+    "refs": [
+      {
+        "item": "ANCHOR-D005",
+        "revision": "1a6c880259fc"
+      },
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      },
+      {
+        "item": "ANCHOR-R014",
+        "revision": "d7d7a21ff0d4"
+      },
+      {
+        "item": "ANCHOR-R015",
+        "revision": "b2e20515c211"
+      }
+    ],
+    "as_of": {
+      "revision": "505815659e27"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When does spottor report an enforcer class that a requirement lists but has no anchor for?",
+  "options": {
+    "built": {
+      "summary": "Once built: a requirement with an implementation anchor is reported for each listed class with no anchor of that class, in a new warning that a deferral holds back. A class listed twice does not load.",
+      "gain": "Catches the scenario when it matters, as 0.6.0 did; silent while a requirement is only planned.",
+      "cost": "A new diagnostic code; a requirement built in two steps, code first and test in the next commit, warns in between.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: CORE-R004 is built, but lists the enforcer class test with no test anchored"
+        }
+      ]
+    },
+    "never": {
+      "summary": "Never: `enforcers` states the plan and its reasons, and the anchors show what exists. A class listed twice is harmless.",
+      "gain": "No new check and no noise while building; nothing to refuse.",
+      "cost": "A requirement can be built and pass every check without the test its spec promised; the trace table shows the gap only to a reader who looks."
+    },
+    "with-c008": {
+      "summary": "Folded into C008: an active requirement whose build is not deferred is reported for each listed class with no anchor, as well as for having no anchor at all.",
+      "gain": "One code for \"not fully built\"; one deferral silences both.",
+      "cost": "C008 fires until the last enforcer is anchored, which is noisier during a build; ANCHOR-R015 says \"no anchor\" and needs rewording.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[C008]: CORE-R004 has no anchor of the listed class test, and its build is not deferred"
+        }
+      ]
+    }
+  }
+}

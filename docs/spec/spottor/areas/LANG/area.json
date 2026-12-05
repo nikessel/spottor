@@ -4,6 +4,7 @@
   "may_depend_on": [
     "MODEL"
   ],
+  "risk": "low",
   "conditions": {
     "DIM-001": {
       "excluded": "@no-files"
@@ -14,5 +15,19 @@
     "DIM-003": {
       "excluded": "@no-files"
     }
-  }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ]
 }

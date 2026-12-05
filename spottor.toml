@@ -1,0 +1,11 @@
+# spottor's configuration. Written by the converter from toulmin.toml.
+[spec]
+vocabulary = "docs/spec/words.json"
+
+[govern]
+ids_allowed = { "tests/**" = "Tests build specs of their own, whose ids match this spec's by chance.", "docs/format.md" = "The format document shows ids as examples.", "guides/**" = "The guides show ids as examples." }
+
+[guide]
+# nikessel set this project to guided disagreement (F4): the agent says something is wrong, not why.
+disagree = "guided"
+

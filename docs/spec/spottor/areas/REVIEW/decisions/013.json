@@ -1,30 +1,277 @@
 {
-  "title": "Review points come from the author or the configuration",
+  "title": "Where review points come from",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Every grade comes back for review at a point (REVIEW-D005). This decides where that point comes from when a grade is written. Too soon, and reviews become churn; too late, and a claim that turned false stays unseen (F36).",
+    "overview": "A **grade** says how sure the spec is of a claim about the world: an IPCC confidence from very low to very high, and at high or above a likelihood (MODEL-D030). Assumptions, reports, a need's link to a user group, and a decision an agent took for the owner carry one.\n\nA **review point** is when the grade comes back: a date, a named event, or a state another item reaches, such as `MODEL-A001:high`.\n\nF36 splits drift in two. Content that changes is found by its hash, at once. A review point is for what no content can show false, and its author knows best how likely the claim is to change and what it costs if it does.\n\nIt touches REVIEW-R015, the `[review]` section of the configuration, `review --grade` and `--next`, and every grade the agent writes on someone's behalf.",
+    "detail": "**Scenario.** An agent writes 60 decisions overnight on the owner's behalf, each graded by how sure it is the owner would agree: some low, most medium, a few high. Each grade needs a point.\n- If only the author sets points, the agent picks 60 dates, or leaves some out.\n- With a default by confidence, the low ones come back in weeks and the high ones in months.\n- With one wait for all, the 60 come back on the same day.\n\n**Hard cases.**\n- A grade whose point came is reviewed and the author names no new point. Does it get another, or stay without one?\n- The right point is an event, such as a report being written. A default can only give a date.\n- Kinds differ: an assumption about users may change faster than a report of a measurement.\n\n**toulmin 0.6.0** gave every proposed item a date it comes back at, four weeks after it was written, from one spec-wide wait. An assumption came back at a date, when a named spike concluded, or when a named need came into force.",
+    "record": "F36 (2026-11-24, session 2 check-in): the author of a claim sets its review time from how likely it is to change and what that costs. Session 2, batch 4, question 2 (2026-11-25): nikessel wants \"an event where one can settle the confidence, a time only as a last resort\".\n\nSession 2, batch 7, question 7 (2026-11-25) asked whether every grade has a review point, with three options: every grade; only grades below high; only where the author sets one. nikessel's answer, \"a backstop for everything\", is REVIEW-D005. Where the point comes from when none is given was not asked; draft SG-GRND-05 of the agent's draft spec of 2026-11-25 stated it as a proposal for nikessel to read.",
+    "refs": [
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
+      },
+      {
+        "item": "NEED-010",
+        "revision": "ada20524c71d"
+      },
+      {
+        "item": "REVIEW-R015",
+        "revision": "c83345da0b26"
+      }
+    ],
+    "as_of": {
+      "revision": "c54fc1987160"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Review points from the author alone leaves the keys accepted as deprecated."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where does the review point of a grade come from when its author gives none?",
+  "options": {
+    "author-only": {
+      "summary": "A grade has a review point only where its author sets one; there is no default.",
+      "gain": "Every point is a judgment about its claim, and can be an event; nothing comes back on a date nobody chose.",
+      "cost": "A grade written in haste has no point and never comes back, unless a rule outside the grade catches it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new assumption ... --grade medium@2027-03-01   # the point is part of the grade, or absent"
+        }
+      ]
+    },
+    "config": {
+      "summary": "The author may set each point; where none is given, the configuration gives a wait for the kind and the confidence of the grade.",
+      "gain": "Every grade comes back, and sooner when it is less sure; a project tunes the waits once, per kind where it matters.",
+      "cost": "A default is a date picked by a table, not by thought; most grades end up with it, and it can never be an event.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review.points]\nlow = \"4w\"\nhigh = \"26w\""
+        },
+        {
+          "level": "detail",
+          "lang": "toml",
+          "text": "[review.kinds.assumption]    # over [review.points], for one kind\nlow = \"2w\""
+        }
+      ]
+    },
+    "fixed": {
+      "summary": "One wait for every grade that has no point of its own, set once for the spec, as 0.6.0 had.",
+      "gain": "One number to understand and to set; every grade comes back, and nothing depends on a table of confidences.",
+      "cost": "A sure measurement and a guess come back on the same day, so the guess waits too long or the measurement too little.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[review]\nwait = \"12w\""
+        }
+      ]
+    }
+  },
   "ruling": "The author sets each review point, and where none is given, the configuration gives one for the kind and its confidence.",
   "chosen": {
     "key": "config",
-    "summary": "A default point for each kind and confidence.",
     "because": "A lower confidence asks for a sooner review, and an author forgets to set one."
   },
   "rejected": {
-    "fixed": {
-      "summary": "One wait for every item.",
-      "because": "A sure report and a guess would then come back at the same time."
+    "author-only": "A grade with no point never comes back, and nothing deferred may be forgotten.",
+    "fixed": "A sure report and a guess would then come back at the same time."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "confidence": "33341afa196b",
+      "kind": "7df5cf60a4d5",
+      "review": "c2a1ec96b178"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "REVIEW-A004": "0d77325593d2"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence medium; draft SG-GRND-05."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
 }

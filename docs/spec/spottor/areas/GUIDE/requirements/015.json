@@ -1,0 +1,132 @@
+{
+  "title": "The guide says how releases lock items",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An agent and an owner learn from the method guide how releases, reviews and locks work, and how an existing code base starts (REL-D005, REL-D006).",
+    "overview": "The section \"Releases and lock-in\" says what a lock-in rating and a lock mean, to run `release` before the tag, how planned releases carry changes, that each release starts a review whose automation follows the risk policies, and that an existing code base records its version, grows high risk first, and is split into several specs when large. The commands guide gives the flags of `release`.",
+    "refs": [
+      {
+        "item": "REL-D005",
+        "revision": "4f3b2589ea1b"
+      },
+      {
+        "item": "REL-D006",
+        "revision": "e85fe88a5327"
+      }
+    ],
+    "as_of": {
+      "revision": "e8eeb1a6055c",
+      "code": "fce865157720"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL print in the method guide how a release review locks items.",
+  "parents": [
+    {
+      "parent": "NEED-028",
+      "revision": "461bc3125808"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "guides/method.md#releases-and-lock-in",
+      "guides/commands.md#release",
+      "src/guide/help.rs::help_of"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::the_method_guide_says_how_releases_lock_items"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D005": {
+        "revision": "4f3b2589ea1b"
+      },
+      "REL-D006": {
+        "revision": "e85fe88a5327"
+      }
+    },
+    "terms": {
+      "release": "a589ff5aca47",
+      "review": "c2a1ec96b178",
+      "spottor": "582a21b00904"
+    }
+  }
+}

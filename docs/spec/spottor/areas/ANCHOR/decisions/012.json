@@ -1,0 +1,205 @@
+{
+  "title": "How a requirement built in part is marked",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "How spottor tells a requirement whose code does all its statement says from one whose code does only part. An **anchor** ties a requirement to the code that implements it, and any implementation anchor counts the requirement as built, so a requirement built in part reads as done.",
+    "overview": "A requirement is **built** once it has an implementation anchor, and **planned** while it has none; an active requirement with no anchor and no deferral of its build is a warning (ANCHOR-R015), and `check` prints the share of built requirements (ANCHOR-R013). Nothing tells a requirement whose code does all of it from one whose code does a little.\n\nThe gap is real in this spec: nine rulings said more than the code held (gix, an index, fixtures per diagnostic), and the area writers found requirements worded wider than their code, in MODEL, REVIEW, CLI, LANG and VIEW.\n\nIt touches the requirement file, `anchor`, `check`, the share, the views, the guides, and a **deferral** (an act put off to a point, with a reason).",
+    "detail": "**Scenarios.**\n- A requirement says spottor hashes with the repository's object format and git's filters; the code hashes with SHA-1 and no filters. It is anchored, so it counts as built.\n- An agent builds most of a requirement in one session and the rest in the next. Between the two, `check` should say what is left.\n- The rest waits on a question to the owner; the gap should stay visible without failing every push.\n\n**What has to hold.** The mark says what is missing, in words; it can be cleared when the rest is built; `check --deny-warnings`, which this project runs before a push, stops on it unless the build is deferred; the share does not count it as built.\n\n**Shapes.**\n\n```json\n\"anchors\": {\"implementation\": [\"src/anchor/hash.rs\"],\n            \"unbuilt\": \"git's filters are not applied.\"}\n```\n\n```sh\nspottor anchor ANCHOR-R002 --impl src/anchor/hash.rs --unbuilt \"git's filters are not applied.\"\nspottor anchor ANCHOR-R002 --built\n```",
+    "record": "Asked by nikessel in batch 1 of the queue (2026-11-27), answering question 2 (rulings that claim more than the code holds): \"update the guidance for the tool to say always to fully implement a requirement. Otherwise, we need some way to mark it as partially implemented ... figure out a good place to put it such that we can easily flag requirements that have not been fully written.\" The options were drawn up then.",
+    "refs": [
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      },
+      {
+        "item": "ANCHOR-R015",
+        "revision": "b2e20515c211"
+      },
+      {
+        "item": "NEED-007",
+        "revision": "a81c25a68a51"
+      }
+    ],
+    "as_of": {
+      "revision": "edc0508112df"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): The note of what is not built is a field of requirement files, set by a flag."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should a requirement be marked when the code anchored to it does only part of what it says?",
+  "options": {
+    "defer": {
+      "summary": "A deferral of the build on the anchored requirement, its reason saying what is missing.",
+      "gain": "No new field: the deferral holds the act, the reason and the point it comes back at.",
+      "cost": "The requirement still counts as built, and nothing warns once the deferral is gone, so the gap is visible only while it is deferred.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "sh",
+          "text": "spottor defer ANCHOR-R002 --act build --until 2027-01-25 --reason \"git's filters are not applied.\""
+        }
+      ]
+    },
+    "narrow": {
+      "summary": "No mark: narrow the statement to what the anchored code holds, and keep the rest as a finding or a question.",
+      "gain": "Every requirement says only what holds; nothing new to read or keep.",
+      "cost": "A ruling then reads as less than its choice, and the rest lives outside the spec's checks.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL hash each anchored file with the blob hash of git.   (SHA-1 only)"
+        }
+      ]
+    },
+    "note": {
+      "summary": "A note on the requirement's anchors saying what is not built; `check` warns until it is cleared or the build is deferred, and the share counts it apart.",
+      "gain": "The gap is said in words beside the code that exists; a deferral of the build holds it back as it does a requirement with no anchor; nothing else in the item changes.",
+      "cost": "A field that lives outside the requirement's meaning, so changing it does not bring back what cites the requirement; it is only as true as its author keeps it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"anchors\": {\"implementation\": [\"src/x.rs\"], \"unbuilt\": \"What is not built yet.\"}"
+        }
+      ]
+    },
+    "split": {
+      "summary": "Split the requirement: one for what the anchored code holds, which is built, and a new one for the rest, which is planned.",
+      "gain": "No new field or status: each requirement is built or planned, and the warning for a planned one covers the rest.",
+      "cost": "Statements are cut along the line of what code happens to exist; the parts are merged again once all is built; a ruling cited by one requirement is then cited by two.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "ANCHOR-R002 (built) + ANCHOR-R021 (planned: the rest)"
+        }
+      ]
+    },
+    "status": {
+      "summary": "A status in the requirement's lifecycle, such as `partial`, between active and built, with a reason.",
+      "gain": "It shows wherever the status shows, and a filter by status finds every one.",
+      "cost": "The lifecycle says whether a requirement is in force, not how far its code is; a status change is a write that every view and count of statuses has to learn.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"status\": {\"partial\": {\"since\": \"2026-11-27\", \"unbuilt\": \"What is not built yet.\"}}"
+        }
+      ]
+    }
+  },
+  "ruling": "A requirement built in part keeps a note on its anchors of what is not built. Check warns about it until the rest is built or its build is deferred.",
+  "chosen": {
+    "key": "note",
+    "because": "It says what is missing where the anchors are. The warning holds a push back, with no change to the lifecycle or the statement."
+  },
+  "rejected": {
+    "defer": "The requirement would still count as built, and nothing would warn about what is missing once its deferral came back.",
+    "narrow": "It records the choices as less than they were, and nikessel asked for a mark on what is not built instead.",
+    "split": "A statement is split by the state of the code, and the two are merged again once the rest is built.",
+    "status": "The lifecycle says whether a requirement holds, and a second meaning in it would join two questions in one field."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "defer": "7533b6f3e388",
+      "rest": "64490c57d397"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "nikessel asked for a way to mark a requirement that is not built in full and left its design to the agent."
+  }
+}

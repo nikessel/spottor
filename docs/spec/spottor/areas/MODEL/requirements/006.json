@@ -2,45 +2,215 @@
   "title": "A grade on each link from a need to a group",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "One need can be certain for the author and weak for open-source users (MODEL-D032), so the grade sits on each link from a need to a group.",
+    "overview": "`spottor link NEED-001 GROUP-002` refuses a link without `--grade`. A file with an ungraded group link does not read, and a scan of the raw file names the link first.",
+    "refs": [
+      {
+        "item": "MODEL-D032",
+        "revision": "f854271af514"
+      },
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      }
+    ],
+    "as_of": {
+      "revision": "7875bd8c5a19",
+      "code": "9f1c3bc9d681"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-008 (naming the author where it named a reader) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-008 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-008",
-        "revision": "50041340fae2"
-      }
-    }
-  },
-  "lock_in": "costly",
-  "statement": "The tool SHALL hold a grade in each link from a need to a user group.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold a grade in each link from a need to a user group.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
+      "parent": "NEED-008",
+      "revision": "b37d13337aa6"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
       }
     }
   ],
-  "decisions": {
-    "MODEL-D015": "4841a61477f4"
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::Need::serves",
+      "src/model/link.rs::group_links_without_grade"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/link.rs::GroupLink"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::a_need_links_a_group_only_with_a_grade"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_link_from_a_need_to_a_group_without_a_grade_is_an_error"
+      }
+    ]
   },
-  "terms": {
-    "grade": "9cfa0d074d0b",
-    "need": "e2a93fdc38a7",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "MODEL-D032": {
+        "revision": "f854271af514"
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "spottor": "582a21b00904"
     }
   }
 }

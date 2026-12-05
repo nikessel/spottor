@@ -1,30 +1,242 @@
 {
-  "title": "Length, modal words and vague words",
+  "title": "How the length and the wording of a statement are held",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "cheap",
+  "context": {
+    "summary": "Three checks on how a statement is worded: a maximum number of words, no modal word but `SHALL`, and vague words reported. Each guards against a statement read more than one way, or one that claims less than it seems, so together they set how far the language holds NEED-017.",
+    "overview": "A **modal word** says how strongly something holds: may, must, should, would, can, will. A **vague word** says less than it seems: fast, easy, appropriate, user-friendly. A **normative keyword** is a modal in upper case, such as `MUST` or `SHOULD`, as RFC 2119 uses them.\n\nEach check has its own questions: how long is too long, which words count as modal or vague, and which texts are held to it. A **statement** is the one main sentence of an item; other texts, such as a decision's ruling, its context or a title, may be held to less.\n\nIt touches LANG-R002, R006, R007 and R013, the limit in the spec's settings, and MODEL-D008 (a requirement is specific at every level).",
+    "detail": "**Scenario.** \"spottor SHALL report drift quickly where it can.\" \"quickly\" gives nothing to test; \"can\" makes the demand optional. A statement that also lists its exceptions grows past what one reading holds.\n\n**Strictness by text.** A statement could be held to all three checks; a ruling to its words and the length of each sentence; prose, such as titles and context, only to deprecated terms and normative keywords. 0.6.0 had three levels like these.\n\n**Hard cases.**\n- A vague word with a measure beside it (\"fast: under one second\") is precise, yet a word list flags it.\n- A modal inside a quoted literal or a code span names a word, not an obligation.\n- A limit set per spec lets one spec allow what another refuses.\n\n**Comparable rules** (from memory, not checked). ASD Simplified Technical English caps a procedural sentence at 20 words and a descriptive one at 25. RFC 2119 fixes what `MUST`, `SHOULD` and `MAY` mean in a specification. Prose linters such as Vale flag weasel words.",
+    "record": "Draft SG-LANG-07 of the draft spec (EV-006, 2026-11-25) put it, drawing on 0.6.0's rules. No session asked it.",
+    "refs": [
+      {
+        "item": "NEED-017",
+        "revision": "443f2a0ade79"
+      },
+      {
+        "item": "MODEL-D008",
+        "revision": "6746ff45eefb"
+      },
+      {
+        "item": "LANG-R002",
+        "revision": "d449cce8f625"
+      },
+      {
+        "item": "LANG-R006",
+        "revision": "ac8da3efdd42"
+      },
+      {
+        "item": "LANG-R007",
+        "revision": "c5d9b56bc30b"
+      },
+      {
+        "item": "LANG-R013",
+        "revision": "4605043cf56e"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "07d1038b675e"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Configurable lints and a limit per spec: loosening breaks nothing, a stricter default can be set back."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Is a statement held to a length, with no modal word and no vague word?",
+  "options": {
+    "checked": {
+      "summary": "A statement has at most the words its spec allows (25 by default), no modal word but `SHALL`, and each vague word is a warning.",
+      "gain": "Each statement makes one claim in words that can be tested, and an agent's first draft is caught before it is written.",
+      "cost": "Lists of modal and vague words to keep; a precise statement that needs 26 words is split; a measured \"fast\" still warns.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "spec.json: \"settings\": {\"word_limit\": 25}"
+        }
+      ]
+    },
+    "loose": {
+      "summary": "No limits: how long a statement is, and which modal or vague words it holds, is left to the author and the guide.",
+      "gain": "Nothing to tune or allow; an author writes the clearest sentence, however long.",
+      "cost": "A long statement can carry two claims, \"should\" makes a demand optional, and \"fast\" passes as if it were a measure.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL report drift quickly where it can.   -> passes"
+        }
+      ]
+    }
+  },
   "ruling": "A statement has at most the words its spec allows and no modal word, and each vague word in it is a warning.",
   "chosen": {
     "key": "checked",
-    "summary": "Limits on length, modal words and vague words.",
     "because": "Each makes a statement harder to read one way."
   },
   "rejected": {
-    "loose": {
-      "summary": "No limits.",
-      "because": "Long statements in the old spec held two claims."
+    "loose": "Long statements in the old spec held two claims."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "statement": "c52391ab87fb"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "LANG-A006": "335aad65d35f"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-LANG-07."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

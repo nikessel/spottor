@@ -1,0 +1,88 @@
+{
+  "title": "Planned releases",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Several releases may be **planned** at once, a patch, a minor and a major, and each is done on its own; a change to a locked item records the planned release it is aimed at.",
+    "overview": "`release plan VERSION` plans a next release of the last; `release unplan` drops one. A write that changes a locked item records `release` on the write: the one `--release` names (refused if not planned or too small), else the smallest planned release that can carry it. `release X` refuses while a change is aimed at a later planned release, so the patch can ship while the major is built, but not with its changes. Recording X drops the planned releases at or below it.",
+    "detail": "The rulings' `--for 2.0.0` is `--release 2.0.0`: `--for` names the owner an agent acts for. An aim at a release no longer planned does not count, and the change goes to the smallest planned release that can carry it. Any write that changes a locked item is aimed (its revision moves, or it is retired); a move is not a change.",
+    "record": "Asked in batch 4 (2026-12-03), \"tracking releases\", 3: agreed with two changes: \"Several releases can be planned at once, a patch, a minor and a major, and each is marked done on its own.\" Asked in batch 4 (2026-12-03), \"releases, the rest\", 2: A, the version only, or B, the version and the changes aimed at it. nikessel: \"B.\"",
+    "refs": [
+      {
+        "item": "REL-D001",
+        "revision": "1790f48dacf2"
+      },
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      }
+    ],
+    "as_of": {
+      "revision": "ec24bd523fd0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does a planned release record?",
+  "options": {
+    "aimed": {
+      "summary": "The version, and the changes aimed at it. A change to a locked item goes in the smallest planned release that can carry it, or the one `--release VERSION` names. The views list each planned release's changes.",
+      "gain": "It refuses a patch that would ship a breaking change, and each planned release keeps a list of what it changes.",
+      "cost": "One more field on every write to a locked item."
+    },
+    "version": {
+      "summary": "The version only (`release plan 2.0.0`): a release checks that every change since the last fits its kind.",
+      "gain": "Nothing more to record.",
+      "cost": "Nothing records which change was meant for which release; that is left to git."
+    }
+  },
+  "ruling": "Several releases may be planned at once, each done on its own, and each records the changes aimed at it.",
+  "chosen": {
+    "key": "aimed",
+    "because": "It was suggested, and nikessel took it."
+  },
+  "rejected": {
+    "version": "nikessel took the changes aimed at each."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      },
+      "REL-D001": {
+        "revision": "1790f48dacf2"
+      }
+    },
+    "terms": {
+      "release": "a589ff5aca47"
+    }
+  }
+}

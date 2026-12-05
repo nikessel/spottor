@@ -1,31 +1,171 @@
 {
-  "title": "Deferral and later are two things",
+  "title": "How a deferral relates to the later state",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "context": {
+    "summary": "Whether putting an item off and marking it as wanted later are one thing or two. The lifecycle has a state for an item that is not wanted yet; a deferral makes an item wait. The answer decides whether a deferred item leaves its state.",
+    "overview": "**Later** is one of the states of the one lifecycle that every item goes through (MODEL-D003): the item is wanted, but not yet, as a need's horizon was in toulmin 0.6.0. A **deferral** records that an act on an item waits until a point, a date or an event (REVIEW-D024).\n\nThe problem: different things wait. An answer to a question, a decision to be taken, a requirement to be built, a review that is due, the spec of a whole area. Some of these items are accepted and in force; some are not wanted yet at all.\n\nIt touches the lifecycle (MODEL-D003), what a deferral names (REVIEW-D014), what a deferred item holds back while it waits (REVIEW-D016), and the state that requirements count from when a check asks whether they are built.",
+    "detail": "**Scenarios.**\n- An accepted requirement whose build is put off until another area is built. Is it still in force?\n- A need nobody wants yet, but that is likely to come: \"a second user's needs\".\n- A decision whose answer waits on a report, while it is still proposed.\n\n**Hard cases.**\n- A deferred item that is also in the later state: two dates that say the same thing.\n- A check that every accepted requirement is built: a requirement whose build waits should not fail it, nor stop being a requirement.\n\n**The shapes:**\n\n```text\none:            REVIEW-R004  state: later  (until: STORE:built)\ntwo:            REVIEW-R004  state: accepted, deferrals: [{act: build, until: STORE:built}]\nonly deferral:  NEED-040     state: proposed, deferrals: [{act: decide, until: second-user}]\n```",
+    "record": "After REVIEW-D001, D002 and D003 and MODEL-D003, session 2, batch 12 (2026-11-25) asked what those rulings left open. Its question 1 asked whether a deferral and the later state are one thing or two, with three options: one thing, where deferring moves an item to later; two things, a state and a wait on one act; only deferral, with no later state. Draft SG-GRND-07 holds the same text.\n\nFacts given with the batch: 0.6.0 gave every proposed item a date to come back four weeks after it was proposed, so every proposal was deferred by default; its needs carried a horizon.",
+    "refs": [
+      {
+        "item": "MODEL-D003",
+        "revision": "00ca5ba6e873"
+      },
+      {
+        "item": "REVIEW-D023",
+        "revision": "64932e138e5e"
+      },
+      {
+        "item": "REVIEW-D014",
+        "revision": "f7b627ecd96c"
+      },
+      {
+        "item": "REVIEW-D016",
+        "revision": "9186872592c0"
+      }
+    ],
+    "as_of": {
+      "revision": "5e2c1572294a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Are a deferral and the later state of the lifecycle one thing or two?",
+  "options": {
+    "one": {
+      "summary": "One thing: deferring an item moves it to the later state, and the date or event that brings it back is held beside the state.",
+      "gain": "One idea to learn; a deferred item reads as such from its state alone; no item is both later and deferred.",
+      "cost": "An accepted requirement whose build is put off leaves the accepted state while it waits, so it drops out of force.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"state\": {\"later\": {\"until\": {\"date\": \"2027-02-01\"}}}}"
+        }
+      ]
+    },
+    "only-deferral": {
+      "summary": "Only deferral: no later state; an item not wanted yet is a proposal deferred to a point.",
+      "gain": "One idea and one fewer state; every wait names what brings it back.",
+      "cost": "An item not wanted yet reads as a proposal waiting for a choice, and a need's horizon has no place of its own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"state\": \"proposed\", \"deferrals\": [{\"act\": \"decide\", \"until\": {\"date\": \"2027-02-01\"}}]}"
+        }
+      ]
+    },
+    "two": {
+      "summary": "Two things: later is a state, for an item not wanted yet; a deferral is a wait on one act (decide, build, review, refine) of an item in any state.",
+      "gain": "An accepted requirement whose build waits stays accepted and in force; each act waits on its own point.",
+      "cost": "Two ideas to learn, and an item can be both later and deferred, which an author has to keep apart.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"state\": \"active\", \"deferrals\": [{\"act\": \"build\", \"until\": {\"date\": \"2027-02-01\"}, \"reason\": \"...\"}]}"
+        }
+      ]
+    }
+  },
   "ruling": "Later is a state of an item that is not needed now, and a deferral waits on one act of an item in any state.",
   "chosen": {
     "key": "two",
-    "summary": "Two things: a state, and a wait on one act.",
-    "because": "Not wanted now and wanted but not done yet are different claims, and the second keeps an accepted item in force."
+    "because": "Not wanted yet and wanted but not done are different claims, and the second keeps an accepted item in force."
   },
   "rejected": {
-    "one": {
-      "summary": "One thing: a deferral moves the item to later.",
-      "because": "An accepted requirement whose build waits would leave force."
+    "one": "An accepted requirement whose build waits would leave force.",
+    "only-deferral": "An item not wanted yet would read as a proposal."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
     },
-    "only-deferral": {
-      "summary": "No later state.",
-      "because": "An item not wanted now would read as a proposal."
+    "terms": {
+      "deferral": "cc0435d8e814"
     }
-  },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25 (batch 12, question 1). Draft SG-GRND-07."
-  ]
+  }
 }

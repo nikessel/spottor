@@ -1,0 +1,74 @@
+{
+  "title": "Briefing 2: the item model",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "How toulmin 0.6.0 models its items, beside comparable tools, gathered for session 2: kinds, statuses, levels, parents, links as a graph, and grades.",
+    "overview": "It was read from 0.6.0's guides, its help, its model types and its own spec, and from the public documents of comparable tools. It ends with the strains worth deciding on purpose. Most of the first decisions of the item model rest on it, from the kinds of item to what carries a grade (MODEL-D001, MODEL-D013).",
+    "refs": [
+      {
+        "item": "MODEL-D001",
+        "revision": "dc168ec5ba2f"
+      },
+      {
+        "item": "MODEL-D013",
+        "revision": "36f200218581"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69",
+        "quote": "Each kind has its own words for the same few states: active, accepted, held, valid, concluded all mean \"in force\"."
+      }
+    ],
+    "as_of": {
+      "revision": "8fce09504e69"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "briefing-02-item-model.md",
+  "grade": {
+    "confidence": "high",
+    "review": {
+      "date": "2027-01-25"
+    }
+  },
+  "content": "f5a79e005099"
+}

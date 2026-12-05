@@ -1,0 +1,96 @@
+{
+  "title": "The rustfmt rewrites that the fixed form of Rust does not undo",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A Rust part is hashed over its tokens in a **fixed form** that undoes what rustfmt adds or removes, so that a formatter run is never drift (PARSE-R004). Some default rewrites of rustfmt are not undone, so a `cargo fmt` run can still drift an anchor.",
+    "overview": "**Drift** is a change to anchored content since its last review; a drifted anchor comes back for someone to review. PARSE-D002 rules that a change by rustfmt, Rust's standard formatter, is no drift, and PARSE-R004 states it.\n\nThe fixed form undoes trailing commas, the commas between match arms, braces round a single expression after `=>` or `|`, the `;` after a final `return`, `break` or `continue`, the order of `use` and `mod x;` runs, and braces round a single import. `docs/format.md` concludes that a formatter run is never drift.\n\nrustfmt 1.9.0 with its defaults also makes these rewrites, which the fixed form does not undo:\n- `((a + b))` becomes `(a + b)`;\n- `#[derive(Debug)]` above `#[derive(Clone)]` becomes `#[derive(Debug, Clone)]`;\n- a bare `extern` becomes `extern \"C\"`;\n- a leading `|` in a match arm goes;\n- a run of `extern crate` lines is sorted.\n\n**Suggested:** extend. A few rules keep the ruling true, and F23 owes no compatibility before the first release.\n\n**Why you:** it decides whether your ruling holds with exceptions, and how much code that imitates rustfmt spottor keeps.",
+    "detail": "**Scenario.** An agent writes a struct with `#[derive(Debug)]` above `#[derive(Clone, PartialEq)]`, and anchors a construction enforcer to it. Before committing, the owner runs `cargo fmt`, which merges the two lines. `spottor check` reports drift. Someone has to look and run `spottor anchor ID --review`, though the struct behaves as before. Each false drift costs a review, and trains readers to wave drift through.\n\n**How often.** Rarely. Hand-written code seldom has stacked derives, doubled parentheses or leading pipes, and spottor's own `src/` has none of them.\n\n**What a new form costs.** The fixed form has a version, `rust-1`, which keys spottor's parse cache in the git directory, so a new version parses every Rust file once more. A stored hash changes only for parts whose text holds a pattern the new form rewrites. Those anchors drift once after the upgrade, unless the same change hashes them again.\n\n**Related.** toulmin 0.6.0 hashed tokens without whitespace, comments, doc comments and lint attributes, and undid no rustfmt rewrite. F43: churn is cheaper when an agent runs the tool, so defaults lean to \"a few false positives over one missed review\". PARSE-D003 rules that spottor runs no formatter, which bears on running rustfmt itself.",
+    "record": "The fidelity review after the build (2026-11-25, finding 42) found the nested parentheses and the merged derives, and left the fix open because it needs a new version of the form; its note said a new form hashes every Rust anchor again, while in the code the version keys only the parse cache. The review pass on 2026-11-26 named the bare `extern` as a likely third, untested, and left the choice to nikessel as RV-FMT-05 (`docs/drafts/review/05-format.md`). Writing this question on 2026-11-26, the agent ran rustfmt 1.9.0 with its defaults on a sample: it confirmed all three and found two more, the leading `|` and the order of `extern crate`. That the fixed form misses them was read in the code, not run.",
+    "refs": [
+      {
+        "item": "PARSE-R004",
+        "revision": "e7e860d06b9e"
+      },
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      },
+      {
+        "item": "PARSE-D003",
+        "revision": "030cff6049bd"
+      }
+    ],
+    "as_of": {
+      "revision": "f5259ec445c2"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does spottor do about the rustfmt rewrites that its fixed form of Rust does not undo?",
+  "options": {
+    "extend": {
+      "summary": "Undo the five rewrites in the fixed form, move it to `rust-2`, and in the same change hash again the anchors whose text they alter.",
+      "gain": "The ruling holds for every default rewrite of rustfmt known so far, and nobody reviews a false drift after the upgrade.",
+      "cost": "More code that imitates rustfmt, and each rustfmt release may add a rewrite to chase; a one-off hashing again of the anchors affected.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "const RUST_FORM: &str = \"rust-2\";   // ((x)) -> (x), stacked derives merged, extern -> extern \"C\", ..."
+        }
+      ]
+    },
+    "narrow": {
+      "summary": "Keep `rust-1`; `format.md` and the guide list the rewrites that still drift, and PARSE-R004 is narrowed to those the form undoes.",
+      "gain": "Nothing to build or migrate, for a case that rarely occurs; the spec stops promising more than the code does.",
+      "cost": "An occasional false drift after `cargo fmt`; the ruling holds with exceptions, and users learn which rewrites count.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/format.md: \"These rustfmt rewrites still drift: nested parentheses, merged derives, ...\""
+        }
+      ]
+    },
+    "rustfmt": {
+      "summary": "Run rustfmt on each part's text before hashing, so the fixed form is whatever rustfmt makes of it.",
+      "gain": "An exact match with rustfmt, with no list of rewrites to keep in step.",
+      "cost": "rustfmt at one version wherever the spec is checked; an upgrade of it, or a `rustfmt.toml`, moves hashes; a process per file; spottor runs a formatter, which PARSE-D003 rules out.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(rustfmt --emit stdout < part text)"
+        }
+      ]
+    }
+  }
+}

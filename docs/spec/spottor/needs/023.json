@@ -1,13 +1,200 @@
 {
   "title": "An upgrade never silently breaks a spec",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The tool SHALL let an author upgrade the tool without breaking or losing a spec unnoticed.",
-  "rationale": [
-    "Applies from the first release on crates.io. Before it, the non-goal on compatibility on disk holds."
-  ],
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "An owner needs to upgrade spottor without a spec breaking or getting lost unnoticed. Once spottor is released, specs outlive any one version of it.",
+    "overview": "A spec records the version of its format; a binary refuses a format newer than it reads (STORE-R007), and `check --fix` moves an older spec forward (STORE-D013). It applies from the first release on crates.io. Until then the non-goal WONT-001 holds: no compatibility with what an earlier build wrote.",
+    "record": "Session 1 (2026-11-23), N24 of the needs draft, from toulmin 0.6.0's need 020 (a version pin). F17 reversed 0.6.0's non-goal \"no support for old files\": semantic versioning, format changes marked compatible or breaking, migration. F29 dropped the pin set by hand. Batch 5 (2026-11-24) settled that an older binary refuses a spec in a later format (NEED-024).",
+    "refs": [
+      {
+        "item": "STORE-R007",
+        "revision": "63b6862dca23"
+      },
+      {
+        "item": "STORE-D012",
+        "revision": "cccc8ee39523"
+      },
+      {
+        "item": "STORE-D013",
+        "revision": "150cff15c054"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "NEED-024",
+        "revision": "19fc7e573a7e"
+      }
+    ],
+    "as_of": {
+      "revision": "a669f9b85480"
+    }
+  },
   "allow": {
-    "L21": "@one-aim",
-    "H25": "@one-user"
+    "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "6107ae7991c3",
+        "to": "f39839dd5cec"
+      },
+      {
+        "from": "f39839dd5cec",
+        "to": "a669f9b85480"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "An owner needs spottor to let them upgrade spottor without breaking or losing a spec unnoticed.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "d8fa5c4c8675",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "owner": "6c232331d24a",
+    "spec": "ccc01e7f959b",
+    "spottor": "582a21b00904"
   }
 }

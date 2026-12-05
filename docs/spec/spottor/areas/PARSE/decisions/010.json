@@ -1,0 +1,196 @@
+{
+  "title": "How long a process of a custom parser lives",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How long spottor keeps a **custom parser** running: a program a user names to read a language spottor has no parser for. It decides how fast a check is with one, how far a bug in it can spread, and the form of the protocol every parser author writes to.",
+    "overview": "A custom parser is any executable named in the configuration for a file extension, such as `py = { custom = \"tools/spottor-python\" }` (PARSE-D012, PARSE-D013). spottor sends it a file's text as a line of JSON on its standard input, and reads the file's parts (lines, whether each is a test, its tokens) from its standard output. Answers are cached by the file's git hash, so a warm run sends only the files that changed.\n\nLeft open by that: when the program starts, and how many files it serves before it exits.\n\nIt touches speed and robustness (NEED-025, NEED-026), whether the user must allow the program first (PARSE-D011), and the protocol (PARSE-R012), a public promise whose version is fixed once parsers exist.",
+    "detail": "**Speed.** The spike of the protocol (2026-11-25) measured about 0.3 ms per file over an open process. For a parser of Python over 575 files, a process for each file took about 30 ms per file, against about 6 ms with one process kept open.\n\n**Robustness.** A parser has a bug and fails or hangs on every file. With 2,000 Python files and a timeout of 10 seconds each, one check takes over five hours unless spottor stops asking it (PARSE-R011).\n\n**Hard cases.**\n- A parser that keeps state can carry a bug from one file to the next.\n- A parser that answers after spottor gave up on a file must not have that answer taken for the next file.\n- A process that outlives the run keeps running after spottor is upgraded, and may speak an older protocol.\n\n**Comparable tools.** git's filters come in both forms: a command per file, and a long-running filter process started once per git command. Language servers stay up across many requests, and Bazel's persistent workers across builds.",
+    "record": "On 2026-11-25 nikessel ruled that a further language is read through a parser per file type, one kind being a program spottor runs (draft SG-RUST-06). The agent's spike of the program option, the same day, ran one process per run, and listed a way to stop a parser that hangs as an open point. Draft SG-RUST-06 then listed how the program runs as points for nikessel to review.\n\nF33 (nikessel, 2026-11-24): git is fast without a daemon because it skips work, and a daemon or file watcher is likely wanted later, as a deferred need and not a non-goal.\n\nPARSE-D007 is on the list of the least sure decisions (`least-confident.md`), with blind brief RV-PARSE-D007 (2026-11-26). Writing its context that day showed it answered two questions, how long the parser lives and whether the user allows it; it was split, and this is the first.",
+    "refs": [
+      {
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
+      },
+      {
+        "item": "PARSE-D011",
+        "revision": "a139f819c3be"
+      },
+      {
+        "item": "PARSE-R011",
+        "revision": "c928143a736a"
+      },
+      {
+        "item": "PARSE-R012",
+        "revision": "5ff04a6bce0a"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      },
+      {
+        "item": "NEED-026",
+        "revision": "f7f6fd330f25"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "The protocol adds about 0.3 ms per file; starting a process per file would cost about 5 times as much, so one per run."
+      }
+    ],
+    "as_of": {
+      "revision": "f21f5cbd50aa"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does spottor start a custom parser for each file, once for each run, or once for many runs?",
+  "options": {
+    "daemon": {
+      "summary": "A process that outlives the run: started on first use, left running, and reused by later runs over a socket.",
+      "gain": "No start cost on any run; the parser keeps its own index in memory; suits very large repositories.",
+      "cost": "A process lifetime to manage, stale processes after an upgrade, sockets that differ by operating system, harder debugging; F33's deferred need, which no parser shows yet.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "$XDG_RUNTIME_DIR/spottor/parser-py.sock   # reused by every later run"
+        }
+      ]
+    },
+    "once": {
+      "summary": "One process per run, started when first needed and kept open for every later file of that run; after several failures in a row it is stopped for the run.",
+      "gain": "The start cost is paid once per run; a broken parser costs a few timeouts, not thousands; nothing is left running after spottor exits.",
+      "cost": "The protocol needs a handshake and an id on each request; a parser with state can carry a bug across files; a cold run still pays one start per parser.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "-> {\"hello\":{\"protocol\":1}}\n<- {\"hello\":{\"protocol\":1}}\n-> {\"read\":{\"id\":1,\"path\":\"tools/a.py\",\"text\":\"...\"}}\n-> {\"read\":{\"id\":2,\"path\":\"tools/b.py\",\"text\":\"...\"}}   # the same process, for the run"
+        }
+      ]
+    },
+    "per-file": {
+      "summary": "A process for each file: the program reads one file's text, answers with its parts, and exits.",
+      "gain": "The simplest contract for a parser author, a script that reads standard input; a crash affects one file; no state carries between files.",
+      "cost": "About five times the cost per file on a cold run, more for a language slow to start such as Python; a parser that hangs costs a timeout per file unless failures are counted.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "tools/spottor-python < {\"path\": \"tools/a.py\", \"text\": \"...\"}   # started once per file"
+        }
+      ]
+    }
+  },
+  "ruling": "A custom parser runs as one process for each run of spottor, kept open for the rest of it.",
+  "chosen": {
+    "key": "once",
+    "because": "The spike showed that a process for each file costs five times as much. No parser yet shows a need for one that outlives the run."
+  },
+  "rejected": {
+    "daemon": "No parser yet shows the need.",
+    "per-file": "The spike showed that a process for each file costs about five times as much as one kept open."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "custom parser": "8bdb64bea5dc",
+      "rest": "64490c57d397",
+      "spottor": "582a21b00904"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47), as part of PARSE-D007; it split PARSE-D007 on 2026-11-26."
+  }
+}

@@ -2,45 +2,240 @@
   "title": "A default review point",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Authors forget review points, and a grade with none would never come back; the configuration gives one, sooner for a lower confidence.",
+    "overview": "The wait comes from the kind's entry in `[review.kinds]`, else `[review.points]`, else the built-in waits: 2, 4, 12, 26 and 52 weeks from very low to very high, counted from the day of the write. It also applies when a review finds that a grade's point has come and names no new one. The statement names only the confidence; the kind is used too (REVIEW-D013). A need holds one grade per group link, so `review --grade` is refused there; each link is graded with `link`.",
+    "refs": [
+      {
+        "item": "REVIEW-D013",
+        "revision": "c54fc1987160"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      }
+    ],
+    "as_of": {
+      "revision": "c83345da0b26",
+      "code": "7f12a646b43d"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ad5339272494",
+        "to": "c83345da0b26"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-010 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A different default point is visible; the configuration stays."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-010",
-        "revision": "3e54c301b596"
-      }
+  ],
+  "statement": "WHEN an author gives a grade with no review point, spottor SHALL set the point that the configuration gives for its confidence.",
+  "parents": [
+    {
+      "parent": "NEED-010",
+      "revision": "ada20524c71d"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "WHEN an author gives a grade with no review point, the tool SHALL set the point that the configuration gives for its confidence.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "REVIEW-D013": "111da8008b89"
+  "anchors": {
+    "implementation": [
+      "src/review/config.rs::<ReviewSection>::default_point",
+      "src/review/config.rs::<ReviewSection>::wait",
+      "src/review/change.rs::set_grades"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_grade_given_with_no_review_point_gets_the_configured_one"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::reviewing_a_grade_whose_point_came_moves_the_point_on"
+      },
+      {
+        "class": "test",
+        "selector": "src/review/config.rs::tests::a_kind_entry_beats_the_spec_entry_which_beats_the_built_in_wait"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::a_grade_given_with_no_review_point_gets_the_configured_one"
+      }
+    ]
   },
-  "terms": {
-    "author": "2b932c3d64c9",
-    "confidence": "890c90553b82",
-    "grade": "9cfa0d074d0b",
-    "review": "e8730de9493a",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "REVIEW-D013": {
+        "revision": "c54fc1987160"
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "confidence": "33341afa196b",
+      "grade": "b68966bb5767",
+      "review": "c2a1ec96b178",
+      "spottor": "582a21b00904"
     }
   }
 }

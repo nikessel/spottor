@@ -2,8 +2,40 @@
 
 Say it like "spotter".
 
-spottor is the rewrite of toulmin. Nothing is built yet: the spec comes first, in
-[`docs/spec/spottor`](docs/spec/spottor), and it is written and checked with toulmin 0.6.0.
+spottor is the rewrite of toulmin. The spec came first, in
+[`docs/spec/spottor`](docs/spec/spottor), written with toulmin 0.6.0 and converted once to
+spottor's own format by [`tools/convert`](tools/convert). spottor now checks its own spec, with
+every requirement anchored to the code and tests that implement and enforce it:
+
+```sh
+cargo remote build
+./target/host/debug/spottor check --deny-warnings
+```
+
+To read the spec as markdown, render its views locally; they land in `docs/spec/spottor/views`,
+which git ignores:
+
+```sh
+./target/host/debug/spottor render
+```
+
+## Run it through an agent
+
+spottor is meant to be run by a coding agent, which writes the spec with you and records, on each
+write, what you saw and how you answered. You are not meant to type its commands yourself: a write
+by hand can leave a wrong record. A decision you made with no `--mode` is recorded as
+`autonomous`, as if the agent had chosen and no owner had seen it; a command the agent proposed
+and you ran is recorded as yours alone. If you do run it by hand, name the mode of every write with
+`--mode`, as `--mode facts_only` for an idea that was yours alone. `spottor guide` gives the rest,
+in "Who runs spottor".
+
+## Read it your way
+
+A spec is JSON, one file per item, so that any program can read it without spottor. You are not
+bound to the views spottor renders: ask your agent for a way to see the spec that suits you, such
+as a page per area, a graph of what rests on what, or the open questions first, and it can write
+that viewer for you on the spot.
+<!-- Link the spec viewer here once it is published. -->
 
 ## The name
 

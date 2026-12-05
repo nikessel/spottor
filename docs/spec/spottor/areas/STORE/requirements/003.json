@@ -2,55 +2,175 @@
   "title": "A stale lock is reported",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A crash leaves the write lock behind, and every later write would be refused, so spottor tells a stale lock from a held one and says how to remove it.",
+    "overview": "The lock holds its holder's process id. On Linux, spottor looks for that process under `/proc`; when it is gone, the message names the lock and gives `rm PATH`. spottor never removes a lock itself. On other systems, and when another process has since taken the same id, a stale lock is reported as held, still with its path.",
+    "refs": [
+      {
+        "item": "STORE-R002",
+        "revision": "3556da30113b"
+      }
+    ],
+    "as_of": {
+      "revision": "b460a7787db6",
+      "code": "c5eb2f43abce"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "0bf1d87de770",
+        "to": "b460a7787db6"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-030 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-030 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-030",
-        "revision": "49d5d35d5d80"
-      }
+  ],
+  "statement": "IF the write lock outlives its run, THEN spottor SHALL report how to remove it.",
+  "parents": [
+    {
+      "parent": "NEED-030",
+      "revision": "e4a63df1e3d3"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF the write lock outlives its run, THEN the tool SHALL report how to remove it.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "STORE-D002": "5011105c95bd"
+  "anchors": {
+    "implementation": [
+      "src/store/lock.rs::<LockGuard>::acquire"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/store/lock.rs::tests::a_stale_lock_is_reported_with_how_to_remove_it"
+      }
+    ]
   },
-  "terms": {
-    "tool": "45a1e872c953",
-    "write lock": "499760fb7cd0"
-  },
-  "conditions": {
-    "DIM-001": {
-      "not_applicable": "@no-write"
+  "cites": {
+    "decisions": {
+      "STORE-D002": {
+        "revision": "fbe971586ff8"
+      }
     },
-    "DIM-002": "holds",
-    "DIM-003": {
-      "not_applicable": "@no-read"
-    }
-  },
-  "reasons": {
-    "no-read": "848035533e90",
-    "no-write": "51bf31bc23ed"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+    "terms": {
+      "spottor": "582a21b00904",
+      "write lock": "13a6cec3b7ce"
     }
   }
 }

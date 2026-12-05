@@ -2,58 +2,216 @@
   "title": "A cache by content hash",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Parsing is the costly part of a run (F33), so a file is parsed again only when its content changed (NEED-025).",
+    "overview": "It covers content files read by a parser: the built-in Rust parser or a custom program. The key is the parser and the file's git blob id; the Rust parser's form (`rust-1`) and a custom parser's program are part of it, so a changed parser parses again. Spec files are read and parsed on every run, although the statement and STORE-D007 speak of each file. Entries are never removed; the cache may be deleted at any time.",
+    "refs": [
+      {
+        "item": "STORE-D007",
+        "revision": "3b18819fdb4b"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      }
+    ],
+    "as_of": {
+      "revision": "20001c73cad1",
+      "code": "d06148870dec"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "9dc5efdd5656",
+        "to": "20001c73cad1"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-025 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-025 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-025",
-        "revision": "021197449f1f"
-      }
+  ],
+  "statement": "spottor SHALL parse each file again only when its content hash changed.",
+  "parents": [
+    {
+      "parent": "NEED-025",
+      "revision": "a4eb46e9e5f7"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL parse each file again only when its content hash changed.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "The behaviour depends on files read at run time, where the compiler does not reach."
+        "why_not_stronger": "@runtime-files"
       }
     }
   ],
-  "decisions": {
-    "STORE-D007": "eca6561a2cb9"
+  "anchors": {
+    "implementation": [
+      "src/parse/cache.rs::Cache",
+      "src/parse/mod.rs::<Session<'a>>::parts"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/parse/cache.rs::tests::a_file_is_parsed_again_only_when_its_content_changed"
+      }
+    ]
   },
-  "terms": {
-    "content": "d031807e98c7",
-    "tool": "45a1e872c953"
-  },
-  "conditions": {
-    "DIM-001": {
-      "not_applicable": "@no-write"
+  "cites": {
+    "decisions": {
+      "STORE-D007": {
+        "revision": "3b18819fdb4b"
+      }
     },
-    "DIM-002": {
-      "not_applicable": "@no-lock"
-    },
-    "DIM-003": {
-      "not_applicable": "@no-read"
-    }
-  },
-  "reasons": {
-    "no-lock": "03a21f618942",
-    "no-read": "848035533e90",
-    "no-write": "51bf31bc23ed"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+    "terms": {
+      "content": "89683d3d6729",
+      "spottor": "582a21b00904"
     }
   }
 }

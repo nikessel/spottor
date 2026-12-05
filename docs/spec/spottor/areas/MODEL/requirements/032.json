@@ -1,0 +1,127 @@
+{
+  "title": "Only decisions and requirements are locked",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Only decisions and requirements carry a lock-in (MODEL-D041), so only they can be locked (MODEL-D043).",
+    "overview": "The field `locked` exists on those two types alone, so a lock on any other kind does not read; `amend item --locked` on another kind is refused.",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "MODEL-D041",
+        "revision": "f37a8acffd21"
+      }
+    ],
+    "as_of": {
+      "revision": "52c7b786f373",
+      "code": "93d2e47d86be"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL hold a lock only on an item that has a lock-in.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    "construction"
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/lock.rs::slot",
+      "src/model/lock.rs::of"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/kinds.rs::Decision"
+      },
+      {
+        "class": "construction",
+        "selector": "src/model/kinds.rs::Requirement"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "lock-in": "5236adfba344",
+      "spottor": "582a21b00904"
+    }
+  }
+}

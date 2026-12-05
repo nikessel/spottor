@@ -1,34 +1,202 @@
 {
-  "title": "A converter moves the spec",
+  "title": "How this spec moves from toulmin 0.6.0 to spottor",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "one_way",
+  "context": {
+    "summary": "How this spec, written in toulmin 0.6.0's format, is moved to spottor's format once spottor can read and check a spec. The move cannot be undone: after it, 0.6.0 no longer checks the spec, so whatever is lost or garbled in the move stays lost.",
+    "overview": "toulmin 0.6.0 is the tool spottor replaces. Its format differs from spottor's:\n- other kinds and other fields;\n- `toulmin.toml` where spottor reads `spottor.toml` (F27);\n- statements whose subject is \"The tool\", where spottor's name the product;\n- per-area condition answers, which spottor has no place for.\n\nWhat has to survive: every item with its id, its dates, its links with the revisions they pin, and the mode each was written at, since F45 compares modes with their later cost.\n\nIt touches the non-goal of compatibility on disk before the first release (WONT-001), and when spottor takes over its own spec (CLI-D015).",
+    "detail": "**What a move involves**, for each item:\n\n```text\nread the 0.6.0 file  ->  map its kind and fields  ->  rewrite the subject of its statement\ncarry dates, modes, links and their pins          ->  write spottor's JSON\n```\n\n**Hard cases.**\n- A field with no counterpart must be dropped or turned into something else, by a rule written down once.\n- Pins: a link records the revision of what it cites. If revisions are computed differently, every pin must be computed again, or every citation comes back for review at once.\n- The result is large, and has to be reviewable as a whole.\n- Others may hold specs in 0.6.0's format too; whether they can move is a separate promise.",
+    "record": "Draft SG-BOOT-02 (2026-11-25) put this to nikessel as a question to decide, since it is the step that cannot be undone, at which 0.6.0 stops being the gate. It gave three ways: a one-off converter in `tools/`, outside the product; by hand, with the agent writing each item again through spottor's commands; or an `import` command in spottor that reads any 0.6.0 spec. F27 (2026-11-23) had named the rename of `toulmin.toml` as the first migration.",
+    "refs": [
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "CLI-D015",
+        "revision": "94ff58c5d5a3"
+      },
+      {
+        "item": "CLI-D016",
+        "revision": "4dc38d40889b"
+      }
+    ],
+    "as_of": {
+      "revision": "2c26ce6cca17"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does this spec move from the format of toulmin 0.6.0 to the format of spottor?",
+  "options": {
+    "converter": {
+      "summary": "A one-off converter in `tools/`, outside the product, run once and reviewed as one commit.",
+      "gain": "Fast; dates, modes and links carry over by rule; the product keeps no code for an old format.",
+      "cost": "A program written to run once, with bugs of its own that nothing checks afterwards; its rules for fields with no counterpart are a judgement made once.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "tools/convert/run.sh    # reads the 0.6.0 spec, writes spottor's"
+        }
+      ]
+    },
+    "hand": {
+      "summary": "By hand: the agent writes each item again through spottor's own commands.",
+      "gain": "No converter to write; every item passes spottor's checks as it is written; nothing outside the product.",
+      "cost": "Slow for hundreds of items, and easy to lose a date, a mode or a link on the way.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new requirement --area STORE --title ... --statement ...    # once per item"
+        }
+      ]
+    },
+    "import": {
+      "summary": "An `import` command in spottor that reads any 0.6.0 spec.",
+      "gain": "Other users of 0.6.0 could move too, with the same tool; tested like the rest of spottor.",
+      "cost": "A promise of compatibility with an old format, kept in the product, before the first release.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor import --from-toulmin docs/spec/spottor"
+        }
+      ]
+    }
+  },
   "ruling": "A converter outside the product moves this spec from the format of toulmin 0.6.0 to the format of spottor once.",
   "chosen": {
     "key": "converter",
-    "summary": "A converter used once.",
     "because": "Moving by hand loses dates and links, and an import command is a promise of compatibility."
   },
   "rejected": {
-    "hand": {
-      "summary": "By hand.",
-      "because": "Slow, and dates and links get lost."
+    "hand": "Slow, and dates and links get lost.",
+    "import": "A promise against the first non-goal."
+  },
+  "lock_in": "never",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
     },
-    "import": {
-      "summary": "An import command.",
-      "because": "A promise against the first non-goal."
+    "terms": {
+      "converter": "095e4c956c8a",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904",
+      "toulmin": "e88df6541ffc"
     }
-  },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "context": [
-    "Ruled by nikessel on 2026-11-25. Draft SG-BOOT-02."
-  ],
-  "allow": {
-    "O03": "The converter is outside the product and runs once, so no requirement of the product carries it."
   }
 }

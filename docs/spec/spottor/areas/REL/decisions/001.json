@@ -1,0 +1,88 @@
+{
+  "title": "How a release is recorded",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A **release** is recorded by `spottor release VERSION`: its version, date and commit go in the spec, and the version must be the next patch, minor or major of the last release.",
+    "overview": "`spec.json` holds `\"releases\": {\"done\": [{\"version\", \"date\", \"base\"}], \"planned\": [...]}`. `base` is the commit git's HEAD named when the release was recorded; run `release` before the tag, and tag the commit that adds the record. The first release takes any version; a later one only the next patch, minor or major. The release is refused while a locked item changed that it cannot carry (MODEL-D043), with each reason, and `--format json` prints them for CI.",
+    "detail": "A refusal is not a diagnostic code: it is an object `{\"refused\": [{\"item\", \"why\"}]}` with exit code 1. `--dry-run` runs the check alone. The record is a write like any other, so the ceiling of the spec holds for it.",
+    "record": "Asked in batch 4 (2026-12-03), \"tracking releases\", 1: A, `spottor release VERSION`, or B, read git tags. nikessel: \"A, spottor release VERSION.\" The main session then ruled that `release` runs before tagging and records the HEAD commit it ran on as `base`.",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "MODEL-D041",
+        "revision": "f37a8acffd21"
+      }
+    ],
+    "as_of": {
+      "revision": "1790f48dacf2"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a spec learn of a release of its product, and of its kind?",
+  "options": {
+    "command": {
+      "summary": "`spottor release VERSION`, run before the tag, records the version, the date and the commit in the spec. It refuses a version that skips, and a release too small for the changes to locked items it would ship.",
+      "gain": "The spec says which kind of release its changes need, and CI can stop one that is too small.",
+      "cost": "One more command, which CI or the owner must run at each release."
+    },
+    "git-tags": {
+      "summary": "Read the releases from git tags such as `v1.2.0`, and write nothing.",
+      "gain": "Nothing to run: the tags are there already.",
+      "cost": "Tag conventions differ, several specs in one repository share the tags, and nothing checks the kind of a release."
+    }
+  },
+  "ruling": "A release is recorded by a command, with its version, date and commit, and only the next patch, minor or major release is taken.",
+  "chosen": {
+    "key": "command",
+    "because": "It was suggested, and nikessel took it."
+  },
+  "rejected": {
+    "git-tags": "nikessel took the command."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "major": "7a66ddba491e",
+      "minor": "6a07990f251d",
+      "patch": "d8a2dc5f8e02",
+      "release": "a589ff5aca47"
+    }
+  }
+}

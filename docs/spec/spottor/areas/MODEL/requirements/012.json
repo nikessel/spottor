@@ -2,41 +2,220 @@
   "title": "A cause for each retired item",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Why an item left force is part of the record: for a reader who finds it, and for counting retirements by cause (MODEL-D005).",
+    "overview": "`spottor status ID retired` takes `--cause`: `superseded-by:ID` (another item in force, not itself), `deleted`, `answered` (a question that holds an answer), `finished` (a spike), `refuted` (an assumption), `abandoned`, or `other:TEXT`. The free text may not be blank, and a file with a blank one does not read. `abandoned` is meant for a spike but is taken for any kind.",
+    "refs": [
+      {
+        "item": "MODEL-D005",
+        "revision": "85d35330c232"
+      }
+    ],
+    "as_of": {
+      "revision": "af8cc5c5c7be",
+      "code": "109db65cd104"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-019 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-019 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): The cause is a field of each retired item on disk (MODEL-D005)."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-019",
-        "revision": "e1e6832a65d7"
-      }
-    }
-  },
-  "lock_in": "cheap",
-  "statement": "The tool SHALL hold a cause in each retired item.",
-  "enforced_by": [
+  ],
+  "statement": "spottor SHALL hold a cause in each retired item.",
+  "parents": [
     {
-      "construction": {
-        "by": "compiler"
+      "parent": "NEED-019",
+      "revision": "4973b61ab7c3"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "The type holds it in memory; this test proves that a file on disk without it does not load, which the compiler does not see."
       }
     }
   ],
-  "decisions": {
-    "MODEL-D005": "8e2ae51d2f5a"
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/status.rs::StatusArgs::cause",
+      "src/cli/commands/status.rs::check_cause",
+      "src/model/lifecycle.rs::Lifecycle::Retired",
+      "src/model/lifecycle.rs::RetireCause"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/lifecycle.rs::Lifecycle::Retired"
+      },
+      {
+        "class": "construction",
+        "selector": "src/model/text.rs::NonEmptyText"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_retired_item_whose_cause_in_words_is_empty_does_not_load"
+      }
+    ]
   },
-  "terms": {
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": "autonomous",
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "MODEL-D005": {
+        "revision": "85d35330c232"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
     }
   }
 }

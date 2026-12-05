@@ -1,0 +1,223 @@
+{
+  "title": "An agent runs spottor",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "Who is meant to type spottor's commands, and what a person who types them by hand must add so that the record of each write stays true.",
+    "overview": "Each write records a **mode**: what the owner saw and how they answered (AUTO-D023). No setup holds a default mode (AUTO-D024): a write that names no `--mode` records `autonomous`, which says the setup let the agent choose and the owner did not see it (AUTO-R004).\n\nThe author of a write is an agent when `SPOTTOR_AGENT` is set, else a person named by `--author` or git's `user.name`.\n\nSo a person who writes with no `--mode` is recorded as an agent's unseen choice, and a command an agent proposed that a person ran is recorded as the person's alone.",
+    "detail": "**Where the wrong record comes from.** Only a write that the owner answered can name an outcome, and no setup knows it ahead, so the default cannot be a seen mode (AUTO-D023). The old ladder had the same gap, hidden while this spec's default was `options:human_first`.\n\n**What a person alone would honestly name.** With no agent in the work, every idea with an effect was the person's, which is what `facts_only` says.\n\n**What changes with each answer.** A default that depends on the author changes the setup and the file format. Saying in the guides who runs spottor changes no code, and leaves the default as AUTO-R029 has it.",
+    "record": "After building AUTO-D023, the agent told nikessel that a person writing with no `--mode` records `autonomous`, and listed two fixes without a pick: a person's default of `facts_only`, or a default that depends on the author. nikessel answered in chat on 2026-12-02 in their own way: the documentation says that spottor is meant to be run through an agent, that using it by hand can lead to wrong records, with examples, and that a person who uses it by hand sets the mode explicitly.",
+    "refs": [
+      {
+        "item": "AUTO-D023",
+        "revision": "987514f29e00"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "0184ab7cec62"
+      },
+      {
+        "item": "GUIDE-D008",
+        "revision": "73153779a546"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      },
+      {
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
+      },
+      {
+        "item": "AUTO-R004",
+        "revision": "17eae077b45d"
+      }
+    ],
+    "as_of": {
+      "revision": "59e3426737de"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "The term `mode` was defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A default mode for a person's write would change the modes recorded later; nothing of users' must change."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should a write by a person, made with no mode named, keep from being recorded as the agent's choice?",
+  "options": {
+    "author-default": {
+      "summary": "The setup holds one default for an agent's writes and another for a person's.",
+      "gain": "Each team sets what a person's write records, in one place.",
+      "cost": "A change to the setup and its file format, and a default for a person that is still a guess."
+    },
+    "person-default": {
+      "summary": "A write by a person, with no `--mode`, records `facts_only` instead of the setup's default.",
+      "gain": "A write by hand records the person's own idea without them naming a mode.",
+      "cost": "A person who ran a command an agent proposed is recorded as having had the idea alone; the default depends on who writes, which the setup does not show."
+    },
+    "say-agent-runs-it": {
+      "summary": "The readme and the method guide say that an agent runs spottor, show how a write by hand goes wrong, and tell a person who writes by hand to name the mode of each write with `--mode`.",
+      "gain": "No change to the code, the setup or the format; the default stays `autonomous`, and the reader learns why a write by hand needs a mode.",
+      "cost": "Nothing stops a person who has not read it: a write by hand with no `--mode` still records `autonomous`."
+    }
+  },
+  "ruling": "spottor is run by an agent. The guides say that a write by hand can leave a wrong record, and that a person who writes by hand names its mode.",
+  "chosen": {
+    "key": "say-agent-runs-it",
+    "because": "spottor is built to be run by an agent. The fix belongs where a person learns to use it, with no new rule in the setup."
+  },
+  "rejected": {
+    "author-default": "It adds a setting to the format for a case the guides can stop.",
+    "person-default": "It records a mode no one named, and is wrong whenever an agent took part."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "mode": "b10dea2ca93c",
+      "spottor": "582a21b00904"
+    }
+  }
+}

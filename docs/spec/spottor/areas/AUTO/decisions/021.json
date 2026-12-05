@@ -1,0 +1,229 @@
+{
+  "title": "Whether spottor reports the later cost of each mode",
+  "status": {
+    "active": {
+      "since": "2026-11-30"
+    }
+  },
+  "context": {
+    "summary": "Whether spottor itself reports what each **mode** later cost: how much of what was written at each rung needed rework or removal afterwards. It is what F45 asked a mode on every write to make possible.",
+    "overview": "F45 wants an honest record so that, over time, modes can be compared by their cost: how much of what was written at a higher rung had to be revised or deleted, against what was written with more oversight. This project is the first test: close oversight in its first sessions, autonomous work after.\n\nThe record exists either way: every write holds its mode and author (AUTO-D017, AUTO-D018), and the activity log holds the owner's time (AUTO-D001). The question is whether spottor turns it into a report, or leaves that to a script.\n\nIt touches the write records, the causes recorded when an item is retired, the code's mode (AUTO-D015) and active time (AUTO-R017).",
+    "detail": "**What could be totalled, per rung.**\n- items created, how many were later amended or retired, and by which cause;\n- code written, and how much of it later changed (this needs a mode per piece of code);\n- the owner's active time in the periods in which items were written.\n\n**Hard cases.**\n- The mode is usually chosen by how hard the item is, so a plain comparison is confounded (EV-005). Totals give numbers, not causes.\n- An item amended for its wording only is not a defect.\n- Active time belongs to the owner; tying it to a rung needs the periods matched to the writes.\n\n**Comparable measures.** GitClear counts lines changed within two weeks of being written; one study found relative churn predicted defects better than absolute churn. EV-005 marks both as unverified.",
+    "record": "F45 (2026-11-25) asked for the comparison when nikessel changed the plan so that the rest of the spec would be written autonomously and reviewed after. F46, the same day, asked for time to be measured, which such a comparison could use. Draft SG-AUTO-06 (2026-11-25) put the question.\n\nThe agent first took it for nikessel as AUTO-D013 (2026-11-25), which ruled for a report by rung, built as `stats modes` (AUTO-R010, AUTO-R023). nikessel answered it afresh in batch 2 of the queue (2026-11-30), after reading that ruling, and this decision supersedes AUTO-D013.",
+    "refs": [
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      },
+      {
+        "item": "EV-005",
+        "revision": "6b94bc838eec",
+        "quote": "the mode is usually chosen by how hard the item is, so the comparison is confounded"
+      },
+      {
+        "item": "AUTO-D013",
+        "revision": "0ce38ac68a5c"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "0184ab7cec62"
+      },
+      {
+        "item": "AUTO-D001",
+        "revision": "9dc21951b776"
+      },
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "AUTO-R017",
+        "revision": "b29327bf6662"
+      }
+    ],
+    "as_of": {
+      "revision": "446002e23dbb"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "The terms `activity log`, `mode` were defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A report of each mode's later cost can be added beside what exists."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-30",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should spottor itself compare the modes by what they cost later?",
+  "options": {
+    "export": {
+      "summary": "An export of the write records and the log as one table, for analysis in another tool.",
+      "gain": "Any question can be asked with the tools made for it, and the export follows the format so scripts need not.",
+      "cost": "Every comparison still needs work outside spottor, so few are run; the numbers live away from the spec they describe.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor stats export > writes.csv   # date, item, act, mode, author"
+        }
+      ]
+    },
+    "fuller": {
+      "summary": "The report by rung, with the share of each rung's code that changed later, read from git, and the active time split by rung.",
+      "gain": "It answers more of F45 at once: churn of code beside churn of items, and time beside both.",
+      "cost": "Churn walks git history, which is slow; splitting time by rung needs a rule that is a guess; more numbers that invite trust."
+    },
+    "none": {
+      "summary": "No report: the write records and the log are there, and comparisons are made by script or by hand when needed.",
+      "gain": "Nothing to build or maintain; each question gets the analysis it needs, with its own caveats, rather than one fixed table.",
+      "cost": "Each comparison needs a script that reads the format, so few are run, and two scripts can count the same thing differently."
+    },
+    "report": {
+      "summary": "A report by rung: items written, how many were later amended or retired, the code of each mode, and the active time.",
+      "gain": "Anyone can ask with one command, the totals follow the same rules every time, and the numbers sit beside the spec they describe.",
+      "cost": "It fixes one meaning of cost (amended, retired) that may be the wrong one; its numbers invite more trust than a confounded comparison deserves; it has to keep up with the format.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor stats modes   ->   mode  items  amended  retired  changed  code"
+        }
+      ]
+    }
+  },
+  "ruling": "spottor makes no report of what each mode cost later; the write records and the activity log stay for a study made outside it.",
+  "chosen": {
+    "key": "none",
+    "because": "nikessel wants no study of spottor's own history yet, and a report can be added once one is wanted."
+  },
+  "rejected": {
+    "export": "It serves the same study of spottor's own history, which waits until someone asks for it.",
+    "fuller": "It reports more than any other option, and the study it serves waits until someone asks for it.",
+    "report": "It studies spottor's own history, which waits until someone asks for it."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "activity log": "b258d65951e1",
+      "mode": "b10dea2ca93c",
+      "spottor": "582a21b00904"
+    }
+  }
+}

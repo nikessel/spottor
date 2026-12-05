@@ -2,48 +2,234 @@
   "title": "Every chain ends in a backstop",
   "status": {
     "active": {
-      "implementation": {
-        "planned": {
-          "since": "2026-11-25",
-          "next": "2026-12-23"
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "An event can fail to come, and a chain that ends in no date leaves whatever waits on it waiting for good (REVIEW-D025).",
+    "overview": "A chain is bounded when an event in it has a date: a named event's backstop; for an event on an item, that item's review points, deferrals and a spike's end. A cycle and an undeclared named event are reported with their cause. An event that names an item that does not exist is reported as a chain with no date, with no word that the item is missing, which an open question asks about.",
+    "refs": [
+      {
+        "item": "REVIEW-D025",
+        "revision": "6e0a34b956d0"
+      },
+      {
+        "item": "REVIEW-D026",
+        "revision": "d8284cfa30b5"
+      }
+    ],
+    "as_of": {
+      "revision": "ecb31480ba9f",
+      "code": "ea4a943d8e91"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-010 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-010 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A configurable lint; dropping it loosens."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
-  },
-  "level": {
-    "system": {
-      "refines": {
-        "parent": "NEED-010",
-        "revision": "3e54c301b596"
-      }
+  ],
+  "statement": "IF a chain of events does not end in a backstop, THEN spottor SHALL report it at the level that the configuration sets.",
+  "parents": [
+    {
+      "parent": "NEED-010",
+      "revision": "ada20524c71d"
     }
-  },
-  "lock_in": "cheap",
-  "statement": "IF a chain of events does not end in a backstop, THEN the tool SHALL report it at the level that the configuration sets.",
-  "enforced_by": [
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
     {
       "test": {
-        "why_not_construction": "A chain is a property of the events of the whole spec, which no type can rule out."
+        "why_not_stronger": "A chain is a property of the events of the whole spec, which no type can rule out."
       }
     }
   ],
-  "decisions": {
-    "REVIEW-D003": "d079013574d4"
+  "anchors": {
+    "implementation": [
+      "src/review/points.rs::<Clock<'a>>::ending",
+      "src/review/checks.rs::chains_end_in_backstops"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_chain_without_a_backstop_is_reported"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_cycle_of_events_is_reported_through_each_event"
+      },
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_chain_ends_at_the_review_point_of_the_grade_it_waits_on"
+      }
+    ]
   },
-  "terms": {
-    "backstop": "1400b2350990",
-    "event": "fdecad064235",
-    "tool": "45a1e872c953"
-  },
-  "spec_mode": {
-    "options": "human_first"
-  },
-  "code_mode": {
-    "unknown": {
-      "reason": "not built yet"
+  "cites": {
+    "decisions": {
+      "REVIEW-D025": {
+        "revision": "6e0a34b956d0"
+      },
+      "REVIEW-D026": {
+        "revision": "d8284cfa30b5"
+      }
+    },
+    "terms": {
+      "backstop": "1de535873527",
+      "event": "aed024976234",
+      "spottor": "582a21b00904"
     }
-  },
-  "rationale": [
-    "A backstop is a date set for a choice, or a review on a schedule. The configuration sets whether the tool refuses such a chain or warns about it."
-  ]
+  }
 }

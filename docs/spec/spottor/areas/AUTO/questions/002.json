@@ -1,0 +1,168 @@
+{
+  "title": "Writes to the shared vocabulary and the record of modes",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Adding a plain word to the vocabulary widens what every statement may say, yet it is the one write in spottor with no mode, no author and no ceiling. The file is shared by specs, so a record has no single home.",
+    "overview": "The **vocabulary** is the list of plain words, outside any dictionary, that statements may use: one JSON file at the path `[spec] vocabulary` names, here `docs/spec/words.json` with 1,241 words. Several specs may read one file. A word in a statement that is in neither is an error (L001).\n\n`spottor word add` and `word remove` write that file outside the write transaction. They take the lock, refuse a removal that adds an error to any spec that reads the file, and show a diff under `--dry-run`. They record no mode or author and check no ceiling. `term add`, the other way past L001, is a recorded write. AUTO-R001 says every write records its mode.\n\n**Suggested:** each-spec. It reuses the records and ceilings that exist, needs no change to the file's format, and puts the write where the owner already looks.\n\n**Why you:** it is a format change and an exception, or not, to F47's \"everything else\", which is yours to rule.",
+    "detail": "**Scenario.** An agent works under a ceiling of `options`. It writes \"IF the lock is stale, THEN spottor SHALL reclaim it\", and L001 reports `reclaim`. `spottor term add reclaim ...` is a write held to the ceiling and recorded; `spottor word add reclaim reclaims` makes the statement lint clean with no record but git's history of `words.json`.\n\n**Which ceiling.** With two specs reading the file, a record needs a ceiling: the strictest of the readers', that of the spec the command ran in, or none. `word remove` already checks every spec that reads the file.\n\n**Size.** A history in the file adds a record to each of 1,241 words, all of mode unknown for the words already there.",
+    "record": "Found by the fidelity review of the build (finding 21), 2026-11-25, and left open as RV-FMT-02 (`docs/drafts/review/05-format.md`) because a record needs somewhere to live. The brief counted 1,168 words; the file has since grown. F47 (2026-11-25) asked that decisions carry a mode \"and so does everything else\".",
+    "refs": [
+      {
+        "item": "AUTO-R001",
+        "revision": "368a7eb5b238"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      }
+    ],
+    "as_of": {
+      "revision": "1797a22e6659"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should a write to the vocabulary record a mode and an author, and be held to a ceiling?",
+  "options": {
+    "each-spec": {
+      "summary": "`words.json` stays a plain list; `word add` runs as a write in every spec that reads it, recorded in each `spec.json` and held to each spec's ceiling.",
+      "gain": "No change to the file's format; it reuses the records and ceilings that exist; the owner sees the write where they already look.",
+      "cost": "The record says a setup write happened, not which words, unless the record gets a note; one command writes several specs; a spec that starts reading the file later sees no history.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "spec.json \"writes\": [{\"date\": \"…\", \"act\": \"setup\", \"mode\": \"options:owner_first\", \"author\": {…}}]"
+        }
+      ]
+    },
+    "in-file": {
+      "summary": "A history inside the vocabulary file: each word carries its own write records, a removed word keeps a record of its removal, and the strictest ceiling of the reading specs holds.",
+      "gain": "The record stays with the word, whichever spec reads it; a study of cost can count the words the agent added.",
+      "cost": "A format change to the vocabulary; the file grows, with a record of mode unknown on each existing word; removals need tombstones; a ceiling across specs to define and test.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"words\": {\"reclaim\": {\"writes\": [{\"date\": \"…\", \"act\": \"created\", \"mode\": \"…\", \"author\": {…}}]}}}"
+        }
+      ]
+    },
+    "none": {
+      "summary": "No record in the spec: git's history of `words.json` is the record, and AUTO-R001 is reworded to cover writes to a spec.",
+      "gain": "Nothing to build and no ceiling across specs; the vocabulary stays the plain shared list its definition describes.",
+      "cost": "An agent under a low ceiling can widen what statements may say, with no mode on record; a study of cost cannot count vocabulary changes by mode; F47 gets an exception.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "AUTO-R001: spottor SHALL record the mode in each write to a spec."
+        }
+      ]
+    }
+  }
+}

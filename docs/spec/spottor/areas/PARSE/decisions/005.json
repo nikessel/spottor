@@ -1,30 +1,202 @@
 {
-  "title": "syn reads Rust",
+  "title": "What reads Rust files",
   "status": {
-    "accepted": {
-      "on": "2026-11-25"
+    "active": {
+      "since": "2026-11-25"
     }
   },
-  "lock_in": "costly",
+  "context": {
+    "summary": "The built-in Rust parser needs a library that turns a file into its items, so that spottor can find a named part and the tokens its hash covers. The choice sets how much of Rust is understood, what a file with a syntax error gives, and what spottor depends on.",
+    "overview": "Two libraries were weighed:\n- **syn**, a Rust crate that parses the whole Rust language into a typed tree; procedural macros use it, and toulmin 0.6.0 read Rust with it;\n- **tree-sitter**, a library written in C that builds a looser syntax tree and keeps going past syntax errors; editors use it for many languages.\n\nUnder both, a file is parsed once per run and the result is cached by the file's content hash, so an unchanged file is not parsed again (NEED-025, NEED-026).\n\nIt touches the paths that name a part (PARSE-R003), what a file that does not parse gives (PARSE-R006, NEED-020), the budget of dependencies (VIEW-D006), and whether one mechanism could read other languages too (PARSE-D012).",
+    "detail": "**Scenario.** An agent is halfway through an edit to `src/store/lock.rs`, and a brace is missing. With syn, the whole file fails to parse, and every anchor in it is reported unreadable until the brace is back: an error, never a pass and never a false drift. With tree-sitter, the parts outside the broken one are still found and hashed.\n\n**The tree.** syn gives typed items: functions, impl blocks with their trait and type, trait items, attributes, and the span of each. Paths such as `<Lock as Drop>::drop`, and the attributes that mark a test, come straight from it. tree-sitter gives a concrete tree of typed nodes, read through queries; the same paths are built from node kinds and their text.\n\n**Tokens.** syn sits on proc-macro2, which splits a span into tokens: the input of the fixed layout that drift is measured on (PARSE-D002).\n\n**Speed.** In the spike of the parser protocol (2026-11-25), a Rust reader on syn read 0.6.0's 169 source files (2 MB) in about 0.22 s, about 1.3 ms per file.\n\n**Upkeep.** syn follows new Rust syntax with new releases; a tree-sitter grammar follows on its own schedule.",
+    "record": "The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-04, triaged for review: a proposal for nikessel to strike or amend, with syn and tree-sitter as the two options. No session put it to nikessel as a question.",
+    "refs": [
+      {
+        "item": "PARSE-D012",
+        "revision": "8a13a2b93ebc"
+      },
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      },
+      {
+        "item": "VIEW-D006",
+        "revision": "d0a702bed380"
+      },
+      {
+        "item": "NEED-020",
+        "revision": "c809e913f3b7"
+      },
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      },
+      {
+        "item": "NEED-026",
+        "revision": "f7f6fd330f25"
+      }
+    ],
+    "as_of": {
+      "revision": "86ba75948bdd"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does spottor use to read a Rust file?",
+  "options": {
+    "syn": {
+      "summary": "syn, the Rust crate that parses the full language, run once per file and cached by content hash.",
+      "gain": "A typed tree of all of Rust, from which paths and test attributes come directly; pure Rust; the parser 0.6.0 used, so its naming carries over.",
+      "cost": "A file with one syntax error gives no parts at all until it is fixed; a large crate to compile; it reads Rust and nothing else.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "syn = { version = \"2\", default-features = false, features = [\"full\", \"parsing\", \"printing\"] }"
+        }
+      ]
+    },
+    "tree-sitter": {
+      "summary": "tree-sitter with its grammar for Rust, run once per file and cached by content hash.",
+      "gain": "It keeps going past syntax errors, so a half-edited file still gives its other parts; one library could read other languages too.",
+      "cost": "A dependency written in C; a looser tree, in which items are found by queries; the grammar may lag new syntax.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "(function_item name: (identifier) @name)   ; a query that finds functions"
+        }
+      ]
+    }
+  },
   "ruling": "The built-in Rust parser reads each file with syn, once for each run, cached by content hash.",
   "chosen": {
     "key": "syn",
-    "summary": "syn, once for each file.",
-    "because": "syn is pure Rust and reads the full language."
+    "because": "syn is pure Rust and reads the full language. The agent put it first."
   },
   "rejected": {
-    "tree-sitter": {
-      "summary": "tree-sitter.",
-      "because": "It needs a dependency written in another language."
+    "tree-sitter": "It needs a dependency written in another language, and its tree says less of the code."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "content": "89683d3d6729",
+      "parser": "ccc5ee768bcc"
     }
   },
-  "evidence": {
-    "suggested-spec-2026-11-25.md": "dad6a277780c"
-  },
-  "assumes": {
-    "PARSE-A001": "587be83c149e"
-  },
-  "context": [
-    "Decided by the agent for nikessel on 2026-11-25, confidence high; draft SG-RUST-04."
-  ]
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
 }

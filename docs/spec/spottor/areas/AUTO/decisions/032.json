@@ -1,0 +1,89 @@
+{
+  "title": "Where the policy is kept",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Where the **policy** of each level of risk lives (AUTO-D030), and so who may change it and how a change is recorded.",
+    "overview": "`spec.json` holds `policies`, a map from a level of risk to its policy, where the risk binding was. `spottor amend spec --policy LEVEL` sets its fields, `--unset FIELD` and `--unset-lint KEY` clear one, and `--drop-policy LEVEL` drops it. Each is a write of the spec, with its author and mode. Easing or dropping a policy loosens a limit on the agent, refused without `--loosen` (AUTO-R031); making one more strict is taken at any mode.",
+    "record": "Put to nikessel in chat on 2026-12-03 (batch 4, the rest, 2b). They took the suggestion. They had ruled already that spottor is not set up for edits by hand (AUTO-Q006).",
+    "refs": [
+      {
+        "item": "AUTO-D030",
+        "revision": "9c82ff4dfbd4"
+      },
+      {
+        "item": "AUTO-D028",
+        "revision": "cee0f3ee6da4"
+      },
+      {
+        "item": "AUTO-R031",
+        "revision": "64998a640298"
+      }
+    ],
+    "as_of": {
+      "revision": "4f665e04f657"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where is the policy of each level of risk kept?",
+  "options": {
+    "config": {
+      "summary": "In `spottor.toml`, edited by hand.",
+      "gain": "Beside the lint levels it raises.",
+      "cost": "No record of who changed how far the agent goes, and a configuration shared by several specs in one repository gives them one policy."
+    },
+    "spec": {
+      "summary": "In the spec, in `spec.json`, changed by `amend spec --policy LEVEL`; each change is a write, with its author and its mode.",
+      "gain": "A record of who changed how far the agent goes, and the rule that the agent cannot loosen its own limits holds for policies too.",
+      "cost": "None beyond the format."
+    }
+  },
+  "ruling": "Each policy is kept in its spec and changed by `amend spec`, and each change is a write.",
+  "chosen": {
+    "key": "spec",
+    "because": "It decides how much the agent may do in this spec, as the rest of the setup does."
+  },
+  "rejected": {
+    "config": "It would leave the limits on the agent without a record."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "AUTO-D030": {
+        "revision": "9c82ff4dfbd4"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

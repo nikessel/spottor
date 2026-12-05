@@ -1,0 +1,92 @@
+{
+  "title": "How the reason for not waiting on weak grounds is written",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "An item on weak grounds waits for them to grow more sure or records why it does not (REVIEW-D027). spottor holds the reason in the item's file, and no command writes it: the author edits the JSON by hand.",
+    "overview": "An item's **grounds** are the assumptions and reports it cites. A ground is **weak** when its confidence is below `[review] weak_below` (medium by default). `check` reports an item on weak grounds that neither waits nor says why as `R003 weak-grounds`, a warning by default that `[lints]` can raise.\n\nThe reason is one sentence per weak ground, in the item's `review.weak_grounds`, keyed by the ground's id. R003's help tells the author to write it there. No command does; an item's `allow` list is also written only by hand. A hand edit is checked after (a key naming no item is a broken link), but it records no **mode** (how far a person took part) and no author, and no **ceiling** (the highest mode an area allows) applies to it.\n\nNo ground in this spec is below medium, so R003 fires nowhere yet.\n\n**Suggested:** review-flag. A reason that lets an item go ahead on weak grounds is a choice, and every other choice in the spec carries a mode and an author (F47).\n\n**Why you:** it weighs an audit trail against one more flag, which is your principle F7 to apply.",
+    "detail": "**Scenario.** CORE-D003 chose SQLite over Postgres and rests on assumption CORE-A002, \"one machine holds the whole load\", graded low. The author goes ahead: \"SQLite ships at once; a move to Postgres costs a week.\" How does that sentence reach the file?\n\n**Hard cases.**\n- An agent explains a weak ground away. With a hand edit, nothing records who did.\n- A ground that grows more sure: the reason stays, unused.\n\n**What the file holds:**\n\n```json\n\"review\": {\"weak_grounds\": {\"CORE-A002\": \"SQLite ships at once; a move to Postgres costs a week.\"}}\n```\n\n**Comparable tools.** toulmin 0.6.0 took a reason for a warning as a flag on its change commands (`CODE=WHY`). rustc's `#[allow(lint, reason = \"...\")]` is written by hand in the source.",
+    "record": "nikessel ruled in session 2, batch 7, question 6 (2026-11-25) that an item on weak grounds waits on their rise or records why not. The review pass found that the reason has no command, listed it among choices left for a person, and wrote it up with the reach of the check as one ruling (RV-RULE-10). F7: \"a rule goes into the tool's types when it can be enforced, or when the audit trail is wanted.\"",
+    "refs": [
+      {
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
+      },
+      {
+        "item": "REVIEW-R006",
+        "revision": "ff30e534bda7"
+      }
+    ],
+    "as_of": {
+      "revision": "f6c25b667188"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does an author record why an item does not wait on the weak grounds it rests on?",
+  "options": {
+    "allow": {
+      "summary": "One command writes every reason an item holds for a check: the reason for a weak ground and the codes it allows on itself.",
+      "gain": "Both fields written only by hand get one checked way in, with a mode and an author.",
+      "cost": "A new command with its own rules, larger than a flag; two kinds of reason under one name.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor allow CORE-D003 R003 --ground CORE-A002 --why \"SQLite ships at once.\""
+        }
+      ]
+    },
+    "hand": {
+      "summary": "A hand edit: the author types the sentence into `review.weak_grounds` in the item's file, and `check` reads it.",
+      "gain": "Nothing new to build; the format already holds the reason; weak grounds are rare.",
+      "cost": "The reason carries no mode and no author and passes no ceiling, so an agent can explain a weak ground away with no record; the author has to know the JSON shape.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"review\": {\"weak_grounds\": {\"CORE-A002\": \"SQLite ships at once.\"}}"
+        }
+      ]
+    },
+    "review-flag": {
+      "summary": "A flag on `review` writes the reason through the checked write, with a mode, an author and a ceiling.",
+      "gain": "The reason has an audit trail as any other choice; the author needs no JSON; the write is refused when the ground does not exist.",
+      "cost": "A new flag to build, test and document, for a case that fires nowhere in this spec yet.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor review CORE-D003 --weak-ground CORE-A002 --why \"SQLite ships at once.\""
+        }
+      ]
+    }
+  }
+}
