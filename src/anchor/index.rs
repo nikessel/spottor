@@ -182,7 +182,7 @@ impl Index {
     /// added) are left out. A split index is refused: its entries live in another file.
     pub fn parse(bytes: &[u8], format: Format) -> Result<Index, String> {
         let hash = format.size();
-        if bytes.len() < 12 + hash || &bytes[..4] != b"DIRC" {
+        if bytes.len() < 12 + hash || !bytes.starts_with(b"DIRC") {
             return Err("not a git index".into());
         }
         let (body, trailer) = bytes.split_at(bytes.len() - hash);
@@ -219,11 +219,12 @@ impl Index {
             };
             let name = if version == 4 {
                 let strip = r.varint()?;
-                let keep = previous
+                let mut name = std::mem::take(&mut previous);
+                let keep = name
                     .len()
                     .checked_sub(strip)
                     .ok_or("a path prefix longer than the path before it")?;
-                let mut name = previous[..keep].to_vec();
+                name.truncate(keep);
                 name.extend_from_slice(r.until_nul()?);
                 name
             } else {
@@ -317,41 +318,49 @@ struct Reader<'a> {
 }
 
 impl<'a> Reader<'a> {
+    /// The bytes not yet read; none once past the end.
+    fn rest(&self) -> &'a [u8] {
+        self.bytes.get(self.at..).unwrap_or_default()
+    }
+
     fn take(&mut self, n: usize) -> Result<&'a [u8], String> {
-        let end = self.at.checked_add(n).filter(|e| *e <= self.bytes.len());
-        let end = end.ok_or("it ends early")?;
-        let out = &self.bytes[self.at..end];
-        self.at = end;
+        let out = self.rest().get(..n).ok_or("it ends early")?;
+        self.at += n;
+        Ok(out)
+    }
+
+    fn array<const N: usize>(&mut self) -> Result<[u8; N], String> {
+        let out = *self.rest().first_chunk::<N>().ok_or("it ends early")?;
+        self.at += N;
         Ok(out)
     }
 
     fn u32(&mut self) -> Result<u32, String> {
-        let b = self.take(4)?;
-        Ok(u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+        Ok(u32::from_be_bytes(self.array()?))
     }
 
     fn u16(&mut self) -> Result<u16, String> {
-        let b = self.take(2)?;
-        Ok(u16::from_be_bytes([b[0], b[1]]))
+        Ok(u16::from_be_bytes(self.array()?))
     }
 
     fn until_nul(&mut self) -> Result<&'a [u8], String> {
-        let rest = &self.bytes[self.at..];
-        let n = rest
+        let n = self
+            .rest()
             .iter()
             .position(|b| *b == 0)
             .ok_or("a path with no end")?;
-        self.at += n + 1;
-        Ok(&rest[..n])
+        let name = self.take(n)?;
+        self.take(1)?;
+        Ok(name)
     }
 
     /// Git's offset varint: seven bits a byte, high bit set on all but the last, one added per
     /// continuation.
     fn varint(&mut self) -> Result<usize, String> {
-        let mut c = self.take(1)?[0];
+        let [mut c] = self.array()?;
         let mut val = usize::from(c & 0x7f);
         while c & 0x80 != 0 {
-            c = self.take(1)?[0];
+            [c] = self.array()?;
             val = val
                 .checked_add(1)
                 .and_then(|v| v.checked_mul(128))

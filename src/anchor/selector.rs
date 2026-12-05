@@ -37,9 +37,9 @@ impl RelPath {
     /// Whether `other` is this path or lies below it.
     pub fn contains(&self, other: &str) -> bool {
         other == self.0
-            || (other.len() > self.0.len()
-                && other.starts_with(&self.0)
-                && other.as_bytes()[self.0.len()] == b'/')
+            || other
+                .strip_prefix(self.0.as_str())
+                .is_some_and(|rest| rest.starts_with('/'))
     }
 
     /// The parent directory, if any.

@@ -95,15 +95,24 @@ fn glob(p: &[u8], s: &[u8]) -> bool {
                 // A trailing `**` matches everything below.
                 return true;
             }
-            (0..=s.len()).any(|i| (i == 0 || s[i - 1] == b'/') && glob(rest, &s[i..]))
+            splits(s).any(|(head, tail)| head.last().is_none_or(|c| *c == b'/') && glob(rest, tail))
                 || glob(rest, s)
         }
-        [b'*', rest @ ..] => (0..=s.len())
-            .take_while(|&i| i == 0 || s[i - 1] != b'/')
-            .any(|i| glob(rest, &s[i..])),
-        [b'?', rest @ ..] => s.first().is_some_and(|c| *c != b'/') && glob(rest, &s[1..]),
-        [c, rest @ ..] => s.first() == Some(c) && glob(rest, &s[1..]),
+        [b'*', rest @ ..] => splits(s)
+            .take_while(|(head, _)| head.last().is_none_or(|c| *c != b'/'))
+            .any(|(_, tail)| glob(rest, tail)),
+        [b'?', rest @ ..] => s
+            .split_first()
+            .is_some_and(|(c, tail)| *c != b'/' && glob(rest, tail)),
+        [c, rest @ ..] => s
+            .split_first()
+            .is_some_and(|(first, tail)| first == c && glob(rest, tail)),
     }
+}
+
+/// Each way to cut `s` in two, from an empty head to an empty tail.
+fn splits(s: &[u8]) -> impl Iterator<Item = (&[u8], &[u8])> {
+    (0..=s.len()).filter_map(|i| s.split_at_checked(i))
 }
 
 /// Every id the spec has given: live, retired, tombstoned, moved to, unreadable.
@@ -119,26 +128,13 @@ pub fn given_ids(spec: &Spec) -> BTreeSet<String> {
 pub fn ids_in(bytes: &[u8], given: &BTreeSet<String>) -> Vec<(String, usize)> {
     let word = |b: u8| b.is_ascii_alphanumeric() || b == b'-' || b == b'_';
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
-    let mut line = 1;
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'\n' {
-            line += 1;
-            i += 1;
-            continue;
-        }
-        if !word(bytes[i]) {
-            i += 1;
-            continue;
-        }
-        let start = i;
-        while i < bytes.len() && word(bytes[i]) {
-            i += 1;
-        }
-        let w = String::from_utf8_lossy(&bytes[start..i]);
-        let w = w.trim_end_matches(['-', '_']);
-        if given.contains(w) && ItemId::parse(w).is_ok() {
-            found.entry(w.to_owned()).or_insert(line);
+    for (n, text) in bytes.split(|b| *b == b'\n').enumerate() {
+        for w in text.split(|b| !word(*b)).filter(|w| !w.is_empty()) {
+            let w = String::from_utf8_lossy(w);
+            let w = w.trim_end_matches(['-', '_']);
+            if given.contains(w) && ItemId::parse(w).is_ok() {
+                found.entry(w.to_owned()).or_insert(n + 1);
+            }
         }
     }
     let mut v: Vec<(String, usize)> = found.into_iter().collect();

@@ -323,8 +323,8 @@ impl<'a> Worktree<'a> {
         self.usable()?;
         let mut h = self.hashes()?;
         let mut out: Vec<Option<ObjectId>> = vec![None; rels.len()];
-        let mut stale: Vec<(usize, Stat)> = Vec::new();
-        for (i, rel) in rels.iter().enumerate() {
+        let mut stale: Vec<(&mut Option<ObjectId>, &str, Stat)> = Vec::new();
+        for (slot, rel) in out.iter_mut().zip(rels) {
             let meta = fs::symlink_metadata(self.repo.root.join(rel)).map_err(|source| {
                 ContentError::Io {
                     path: (*rel).to_owned(),
@@ -337,23 +337,23 @@ impl<'a> Worktree<'a> {
                 if h.own.entries.remove(*rel).is_some() {
                     h.changed = true;
                 }
-                out[i] = Some(id);
+                *slot = Some(id);
             } else if let Some(id) = h.own.fresh(rel, &stat) {
-                out[i] = Some(id);
+                *slot = Some(id);
             } else {
-                stale.push((i, stat));
+                stale.push((slot, rel, stat));
             }
         }
         let paths: Vec<(&str, bool)> = stale
             .iter()
-            .map(|(i, stat)| (rels[*i], stat.mode == EntryMode::Symlink.bits()))
+            .map(|(_, rel, stat)| (*rel, stat.mode == EntryMode::Symlink.bits()))
             .collect();
         let ids = self.hash_files(&paths)?;
-        for ((i, stat), id) in stale.into_iter().zip(ids) {
+        for ((slot, rel, stat), id) in stale.into_iter().zip(ids) {
             // The stat taken before hashing: a file changed meanwhile looks changed next time.
-            h.own.entries.insert(rels[i].to_owned(), Entry { stat, id });
+            h.own.entries.insert(rel.to_owned(), Entry { stat, id });
             h.changed = true;
-            out[i] = Some(id);
+            *slot = Some(id);
         }
         out.into_iter()
             .zip(rels)
@@ -370,21 +370,21 @@ impl<'a> Worktree<'a> {
     /// symlink by its target.
     fn hash_files(&self, paths: &[(&str, bool)]) -> Result<Vec<ObjectId>, ContentError> {
         let mut out: Vec<Option<ObjectId>> = vec![None; paths.len()];
-        let mut by_git: Vec<usize> = Vec::new();
-        for (i, (rel, symlink)) in paths.iter().enumerate() {
+        let mut by_git: Vec<(&mut Option<ObjectId>, &str)> = Vec::new();
+        for (slot, (rel, symlink)) in out.iter_mut().zip(paths) {
             if *symlink || self.lister == Lister::Walk {
-                out[i] = Some(self.format.blob(&self.read(rel)?));
+                *slot = Some(self.format.blob(&self.read(rel)?));
             } else {
-                by_git.push(i);
+                by_git.push((slot, rel));
             }
         }
         // `--stdin-paths` reads one path a line and unquotes one that starts with a quote; any
         // other path is hashed on its own.
-        let (batch, single): (Vec<usize>, Vec<usize>) = by_git
+        let (batch, single): (Vec<_>, Vec<_>) = by_git
             .into_iter()
-            .partition(|i| !paths[*i].0.contains('\n') && !paths[*i].0.starts_with('"'));
+            .partition(|(_, rel)| !rel.contains('\n') && !rel.starts_with('"'));
         if !batch.is_empty() {
-            let input: String = batch.iter().map(|i| format!("{}\n", paths[*i].0)).collect();
+            let input: String = batch.iter().map(|(_, rel)| format!("{rel}\n")).collect();
             let raw = git_output(
                 &self.repo.root,
                 &["hash-object", "--stdin-paths"],
@@ -394,13 +394,13 @@ impl<'a> Worktree<'a> {
                 .unwrap_or_default()
                 .lines()
                 .collect();
-            for (n, i) in batch.iter().enumerate() {
-                out[*i] = ids.get(n).and_then(|h| ObjectId::parse(h));
+            for (n, (slot, _)) in batch.into_iter().enumerate() {
+                *slot = ids.get(n).and_then(|h| ObjectId::parse(h));
             }
         }
-        for i in single {
-            let raw = git_output(&self.repo.root, &["hash-object", "--", paths[i].0], None)?;
-            out[i] = ObjectId::parse(String::from_utf8_lossy(&raw).trim());
+        for (slot, rel) in single {
+            let raw = git_output(&self.repo.root, &["hash-object", "--", rel], None)?;
+            *slot = ObjectId::parse(String::from_utf8_lossy(&raw).trim());
         }
         out.into_iter()
             .zip(paths)

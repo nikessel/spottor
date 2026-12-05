@@ -187,8 +187,9 @@ pub fn sections(text: &str) -> Vec<Section> {
         let n = seen.entry(base.clone()).or_insert(0);
         let slug = if *n == 0 { base } else { format!("{base}-{n}") };
         *n += 1;
-        let last = heads[k + 1..]
+        let last = heads
             .iter()
+            .skip(k + 1)
             .find(|(_, l, _)| l <= level)
             .map_or(lines.len(), |(next, _, _)| next - 1);
         out.push(Section {
@@ -225,18 +226,19 @@ fn simplify(s: &str) -> String {
 fn impl_key(seg: &str) -> Option<(String, Option<String>)> {
     let inner = seg.strip_prefix('<')?.strip_suffix('>')?;
     let mut depth = 0;
-    let bytes = inner.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
+    for (i, b) in inner.bytes().enumerate() {
+        match b {
             b'<' => depth += 1,
             b'>' => depth -= 1,
-            b' ' if depth == 0 && inner[i..].starts_with(" as ") => {
-                return Some((inner[..i].to_owned(), Some(inner[i + 4..].to_owned())));
+            b' ' if depth == 0 => {
+                if let Some((ty, rest)) = inner.split_at_checked(i)
+                    && let Some(tr) = rest.strip_prefix(" as ")
+                {
+                    return Some((ty.to_owned(), Some(tr.to_owned())));
+                }
             }
             _ => {}
         }
-        i += 1;
     }
     Some((inner.to_owned(), None))
 }
@@ -435,16 +437,13 @@ impl<'a> Resolver<'a> {
             Target::Lines { file, first, last } => {
                 let bytes = self.read_file(file)?;
                 let lines = split_lines(&bytes);
-                if *last > lines.len() {
+                let Some(range) = first.checked_sub(1).and_then(|f| lines.get(f..*last)) else {
                     return Err(ResolveError::PastEnd {
                         file: file.to_string(),
                         lines: lines.len(),
                     });
-                }
-                Ok(blob(
-                    lines[first - 1..*last].concat(),
-                    Some((*first, *last)),
-                ))
+                };
+                Ok(blob(range.concat(), Some((*first, *last))))
             }
             Target::Heading { file, slug } => {
                 let bytes = self.read_file(file)?;
@@ -458,10 +457,12 @@ impl<'a> Resolver<'a> {
                         slug: slug.clone(),
                     })?;
                 let lines = split_lines(&bytes);
-                Ok(blob(
-                    lines[s.first - 1..s.last].concat(),
-                    Some((s.first, s.last)),
-                ))
+                let range = s.first.checked_sub(1).and_then(|f| lines.get(f..s.last));
+                let range = range.ok_or_else(|| ResolveError::PastEnd {
+                    file: file.to_string(),
+                    lines: lines.len(),
+                })?;
+                Ok(blob(range.concat(), Some((s.first, s.last))))
             }
             Target::Part { file, path } => {
                 if let Some(lint) = (file.file_name() == "Cargo.toml")
@@ -580,7 +581,11 @@ impl<'a> Resolver<'a> {
                 let lines = split_lines(&bytes);
                 let len = last - first + 1;
                 (0..lines.len().saturating_sub(len - 1))
-                    .filter(|&i| self.hashes_to(&lines[i..i + len].concat(), reviewed))
+                    .filter(|&i| {
+                        lines
+                            .get(i..i + len)
+                            .is_some_and(|range| self.hashes_to(&range.concat(), reviewed))
+                    })
                     .map(|i| Target::Lines {
                         file: here.clone(),
                         first: i + 1,
@@ -594,7 +599,12 @@ impl<'a> Resolver<'a> {
                 let lines = split_lines(&bytes);
                 sections(&text)
                     .into_iter()
-                    .filter(|s| self.hashes_to(&lines[s.first - 1..s.last].concat(), reviewed))
+                    .filter(|s| {
+                        s.first
+                            .checked_sub(1)
+                            .and_then(|f| lines.get(f..s.last))
+                            .is_some_and(|range| self.hashes_to(&range.concat(), reviewed))
+                    })
                     .map(|s| Target::Heading {
                         file: here.clone(),
                         slug: s.slug,
