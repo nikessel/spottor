@@ -53,7 +53,18 @@ struct Running {
 #[derive(Debug)]
 enum State {
     Running(Box<Running>),
-    Stopped,
+    Stopped(Stop),
+}
+
+/// Why a custom parser was stopped for the run.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum Stop {
+    /// It could not be started, or answered the hello wrongly.
+    #[error("after it failed to start")]
+    Start,
+    /// It failed on this many files in a row.
+    #[error("after failing on {0} files in a row")]
+    Failures(u32),
 }
 
 type Key = (PathBuf, CustomSpec);
@@ -127,16 +138,27 @@ pub fn parts(
         let state = match start(repo, spec) {
             Ok(r) => State::Running(Box::new(r)),
             Err(e) => {
-                parsers.insert(key, State::Stopped);
+                parsers.insert(key, State::Stopped(Stop::Start));
                 return Err(e);
             }
         };
         parsers.insert(key.clone(), state);
     }
-    let Some(State::Running(r)) = parsers.get_mut(&key) else {
-        return Err(ParseFailure::Stopped {
-            ext: spec.ext.clone(),
-        });
+    let r = match parsers.get_mut(&key) {
+        Some(State::Running(r)) => r,
+        Some(State::Stopped(stop)) => {
+            return Err(ParseFailure::Stopped {
+                ext: spec.ext.clone(),
+                stop: *stop,
+            });
+        }
+        // Never: it was inserted above.
+        None => {
+            return Err(ParseFailure::Stopped {
+                ext: spec.ext.clone(),
+                stop: Stop::Start,
+            });
+        }
     };
     match ask(r, spec, rel, text) {
         Ok(parts) => {
@@ -145,9 +167,10 @@ pub fn parts(
         }
         Err(e) => {
             r.failures_in_a_row += 1;
-            if r.failures_in_a_row >= FAILURES_TO_STOP {
+            let failures = r.failures_in_a_row;
+            if failures >= FAILURES_TO_STOP {
                 stop(&mut r.child);
-                parsers.insert(key, State::Stopped);
+                parsers.insert(key, State::Stopped(Stop::Failures(failures)));
             }
             Err(e)
         }

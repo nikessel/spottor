@@ -214,7 +214,7 @@ fn record(env: &Env, version: &Version) -> Result<u8, CliError> {
     let base = super::super::git::Git::of(&repo, "release")
         .ok()
         .and_then(|g| g.find_commit("HEAD").ok().flatten())
-        .map(|c| c.0);
+        .map(super::super::git::Commit::into_string);
     let tx = Transaction::open(
         &repo,
         &dir,

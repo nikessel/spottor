@@ -378,7 +378,7 @@ fn a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped() {
     let o = lab.run_env(&["check"], &[("PARSER_LOG", &log)]);
     let out = text(&o);
     assert!(
-        out.contains("was stopped after failing on several files in a row"),
+        out.contains("was stopped after failing on 3 files in a row"),
         "{out}"
     );
     let reads = fs::read_to_string(format!("{log}.in"))

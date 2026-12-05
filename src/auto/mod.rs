@@ -66,10 +66,12 @@ pub enum AutoError {
     #[error("a time out of range: {0}")]
     Time(#[from] jiff::Error),
     /// Toggle off with no open period.
-    #[error("{owner} is not active; toggle on with `spottor active on`")]
+    #[error("{owner} is not active at {at}; toggle on with `spottor active on`")]
     NotActive {
         /// The owner.
         owner: String,
+        /// The time asked about, after which timeouts were applied.
+        at: jiff::Timestamp,
     },
     /// Only an owner toggles their own activity.
     #[error(

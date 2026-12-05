@@ -9,12 +9,8 @@ use crate::review::change;
 #[derive(Debug, clap::Args)]
 pub struct FireArgs {
     /// The named event, as declared in spec.json.
-    #[arg(value_parser = parse_name)]
+    #[arg(value_parser = EventName::parse)]
     pub event: EventName,
-}
-
-fn parse_name(s: &str) -> Result<EventName, String> {
-    EventName::parse(s).map_err(|e| e.to_string())
 }
 
 /// Run `fire`.

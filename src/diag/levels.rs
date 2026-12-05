@@ -2,14 +2,23 @@
 
 use std::collections::BTreeMap;
 
+use super::code::did_you_mean;
 use super::{Code, Diagnostic, Floor, Group, Level, Leveled, Subject};
 
 /// Why a `[lints]` table is wrong.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum LevelError {
     /// A key that is no code, name or group.
-    #[error("`[lints]` names `{0}`, which is no diagnostic code, name or group")]
-    UnknownKey(String),
+    #[error(
+        "`[lints]` names `{key}`, which is no diagnostic code, name or group{hint}",
+        hint = did_you_mean(*.nearest)
+    )]
+    UnknownKey {
+        /// The key.
+        key: String,
+        /// The code, name or group nearest it, if one is near.
+        nearest: Option<&'static str>,
+    },
     /// A value that is no level.
     #[error("`[lints]` sets `{key}` to `{value}`; a level is allow, warn or deny")]
     BadLevel {
@@ -46,7 +55,10 @@ impl Levels {
             } else if let Some(group) = Group::ALL.iter().find(|g| g.name() == key) {
                 levels.by_group.insert(*group, level);
             } else {
-                return Err(LevelError::UnknownKey(key.clone()));
+                return Err(LevelError::UnknownKey {
+                    key: key.clone(),
+                    nearest: Code::nearest(key, true),
+                });
             }
         }
         Ok(levels)
@@ -161,7 +173,7 @@ mod tests {
     fn unknown_keys_and_levels_are_refused() {
         assert!(matches!(
             Levels::from_table(&table(&[("nope", "warn")])),
-            Err(LevelError::UnknownKey(_))
+            Err(LevelError::UnknownKey { nearest: None, .. })
         ));
         assert!(matches!(
             Levels::from_table(&table(&[("M001", "loud")])),

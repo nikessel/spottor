@@ -126,6 +126,7 @@ pub fn toggle_off(
     end_timed_out(log, timeout, now);
     end(log, owner, now, EndCause::Toggle).ok_or_else(|| AutoError::NotActive {
         owner: owner.to_owned(),
+        at: now,
     })
 }
 

@@ -468,16 +468,26 @@ impl FromStr for Mode {
 ///
 /// # Errors
 ///
-/// Fails, with the text clap shows, when `s` is not a mode or is an old record's `before:OLD`.
-pub fn new_mode(s: &str) -> Result<Mode, String> {
-    let m: Mode = s.parse().map_err(|e: ModeError| e.to_string())?;
+/// Fails with `NewModeError::Mode` when `s` is not a mode, and `NewModeError::Old` when it is an
+/// old record's `before:OLD`.
+pub fn new_mode(s: &str) -> Result<Mode, NewModeError> {
+    let m: Mode = s.parse()?;
     if m.is_new() {
         Ok(m)
     } else {
-        Err(format!(
-            "`{s}` is the mode of an old record; a new write names its own"
-        ))
+        Err(NewModeError::Old(m))
     }
+}
+
+/// Why a text is not the mode of a new write.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum NewModeError {
+    /// Not a mode.
+    #[error(transparent)]
+    Mode(#[from] ModeError),
+    /// The mode of an old record.
+    #[error("`{0}` is the mode of an old record; a new write names its own")]
+    Old(Mode),
 }
 
 impl fmt::Display for Mode {

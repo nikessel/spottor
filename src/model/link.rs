@@ -291,7 +291,7 @@ pub enum ParentsError {
     },
     /// A first parent with a reason (not canonical: the first needs none).
     #[error("the first parent ({0}) holds a reason; only later parents hold one")]
-    FirstHasReason(String),
+    FirstHasReason(ParentId),
 }
 
 impl TryFrom<Vec<RawParent>> for Parents {
@@ -300,7 +300,7 @@ impl TryFrom<Vec<RawParent>> for Parents {
         let mut it = raw.into_iter();
         let first = it.next().ok_or(ParentsError::Empty)?;
         if first.reason.is_some() {
-            return Err(ParentsError::FirstHasReason(first.parent.to_string()));
+            return Err(ParentsError::FirstHasReason(first.parent));
         }
         let later = it
             .enumerate()

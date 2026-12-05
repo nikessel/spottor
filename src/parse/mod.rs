@@ -260,10 +260,12 @@ pub enum ParseFailure {
         message: String,
     },
     /// The custom parser was stopped for this run.
-    #[error("the parser for .{ext} files was stopped after failing on several files in a row")]
+    #[error("the parser for .{ext} files was stopped {stop}")]
     Stopped {
         /// The extension.
         ext: String,
+        /// Why.
+        stop: custom::Stop,
     },
 }
 

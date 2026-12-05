@@ -118,7 +118,7 @@ impl fmt::Display for Lint {
 pub enum CargoError {
     /// Not valid TOML.
     #[error("the manifest is not valid TOML: {0}")]
-    Toml(String),
+    Toml(#[from] toml::de::Error),
     /// A level that is not a lint level.
     #[error("the manifest gives {lint} the level `{level}`, which is not a lint level")]
     BadLevel {
@@ -136,8 +136,7 @@ pub enum CargoError {
 /// Fails with `CargoError::Toml` when the manifest is not TOML, and `CargoError::BadLevel` when the
 /// level it gives the lint is not a lint level.
 pub fn lint_level(manifest: &str, lint: &Lint) -> Result<Option<LintLevel>, CargoError> {
-    let table: toml::Table =
-        toml::from_str(manifest).map_err(|e| CargoError::Toml(e.to_string()))?;
+    let table: toml::Table = toml::from_str(manifest)?;
     let lints = table.get("lints").and_then(|l| l.as_table());
     let ws = table
         .get("workspace")

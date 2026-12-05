@@ -49,8 +49,16 @@ impl Allows {
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum AllowError {
     /// No such code.
-    #[error("`{0}` is no diagnostic code; an allow names a code by its id or name")]
-    UnknownCode(String),
+    #[error(
+        "`{key}` is no diagnostic code; an allow names a code by its id or name{hint}",
+        hint = crate::diag::did_you_mean(*.nearest)
+    )]
+    UnknownCode {
+        /// The key.
+        key: String,
+        /// The code id or name nearest it, if one is near.
+        nearest: Option<&'static str>,
+    },
     /// An allow of a code that always stays an error.
     #[error(
         "{0} always stays an error and cannot be allowed: it means the spec does not read right"
@@ -75,8 +83,12 @@ impl<'de> Deserialize<'de> for Allows {
         let raw = BTreeMap::<String, String>::deserialize(d)?;
         let mut out = Allows::default();
         for (key, reason) in raw {
-            let code = Code::find(&key)
-                .ok_or_else(|| serde::de::Error::custom(AllowError::UnknownCode(key.clone())))?;
+            let code = Code::find(&key).ok_or_else(|| {
+                serde::de::Error::custom(AllowError::UnknownCode {
+                    nearest: Code::nearest(&key, false),
+                    key: key.clone(),
+                })
+            })?;
             let reason = NonEmptyText::new(reason)
                 .map_err(|_| serde::de::Error::custom(AllowError::NoReason(code.id())))?;
             out.insert(code, reason).map_err(serde::de::Error::custom)?;

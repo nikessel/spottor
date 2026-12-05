@@ -33,7 +33,7 @@ pub enum IndexError {
         /// The index.
         path: PathBuf,
         /// Why.
-        why: String,
+        why: Unindexable,
     },
     /// The file could not be written.
     #[error("the index could not be written: {0}")]
@@ -44,6 +44,41 @@ pub enum IndexError {
         /// What is too big.
         what: &'static str,
     },
+}
+
+/// Why bytes are not an index of git's format this code reads.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum Unindexable {
+    /// No signature, or too short to hold the header and checksum.
+    #[error("not a git index")]
+    NotIndex,
+    /// The trailing checksum is not that of the bytes before it.
+    #[error("its checksum does not match")]
+    Checksum,
+    /// A version other than 2 to 4.
+    #[error("version {0} is not read")]
+    Version(u32),
+    /// An entry's object id does not fit the hash.
+    #[error("a bad object id")]
+    ObjectId,
+    /// A version 4 entry strips more of the path before it than there is.
+    #[error("a path prefix longer than the path before it")]
+    Prefix,
+    /// A split index: its entries live in another file.
+    #[error("a split index is not read")]
+    Split,
+    /// An extension git needs to read, which this code does not.
+    #[error("it needs the extension {name}", name = String::from_utf8_lossy(.0))]
+    Extension([u8; 4]),
+    /// The bytes end inside a field.
+    #[error("it ends early")]
+    Short,
+    /// A path without the NUL that ends it.
+    #[error("a path with no end")]
+    Unterminated,
+    /// A varint past what a `usize` holds.
+    #[error("a varint too large")]
+    Varint,
 }
 
 /// What the file system says of a file, as git's index keeps it (each number cut to 32 bits).
@@ -210,20 +245,20 @@ impl Index {
     /// Fails, saying why, when the bytes are not a git index of version 2 to 4, end early, hold
     /// a bad entry, do not match their checksum, are a split index, or need an extension this
     /// code does not read.
-    pub fn parse(bytes: &[u8], format: Format) -> Result<Index, String> {
+    pub fn parse(bytes: &[u8], format: Format) -> Result<Index, Unindexable> {
         let hash = format.size();
         if bytes.len() < 12 + hash || !bytes.starts_with(b"DIRC") {
-            return Err("not a git index".into());
+            return Err(Unindexable::NotIndex);
         }
         let (body, trailer) = bytes.split_at(bytes.len() - hash);
         // A trailer of zeros is git's `index.skipHash`: no checksum to compare.
         if trailer.iter().any(|b| *b != 0) && format.digest(&[body]).bytes() != trailer {
-            return Err("its checksum does not match".into());
+            return Err(Unindexable::Checksum);
         }
         let mut r = Reader { bytes: body, at: 4 };
         let version = r.u32()?;
         if !(2..=4).contains(&version) {
-            return Err(format!("version {version} is not read"));
+            return Err(Unindexable::Version(version));
         }
         let count = r.u32()?;
         let mut index = Index::new(format);
@@ -240,7 +275,7 @@ impl Index {
                 gid: r.u32()?,
                 size: r.u32()?,
             };
-            let id = ObjectId::from_bytes(r.take(hash)?).ok_or("a bad object id")?;
+            let id = ObjectId::from_bytes(r.take(hash)?).ok_or(Unindexable::ObjectId)?;
             let flags = r.u16()?;
             let extended = if version >= 3 && flags & 0x4000 != 0 {
                 r.u16()?
@@ -250,10 +285,7 @@ impl Index {
             let name = if version == 4 {
                 let strip = r.varint()?;
                 let mut name = std::mem::take(&mut previous);
-                let keep = name
-                    .len()
-                    .checked_sub(strip)
-                    .ok_or("a path prefix longer than the path before it")?;
+                let keep = name.len().checked_sub(strip).ok_or(Unindexable::Prefix)?;
                 name.truncate(keep);
                 name.extend_from_slice(r.until_nul()?);
                 name
@@ -283,18 +315,15 @@ impl Index {
             }
         }
         while r.at < body.len() {
-            let sig = r.take(4)?;
+            let sig: [u8; 4] = r.array()?;
             let len = r.u32()? as usize;
             let data = r.take(len)?;
-            match sig {
-                b"link" => return Err("a split index is not read".into()),
+            match &sig {
+                b"link" => return Err(Unindexable::Split),
                 s if s == SETUP => index.setup = ObjectId::from_bytes(data),
                 // An extension git needs to read (a lower-case first letter) cannot be skipped.
                 [first, ..] if !first.is_ascii_uppercase() => {
-                    return Err(format!(
-                        "it needs the extension {}",
-                        String::from_utf8_lossy(sig)
-                    ));
+                    return Err(Unindexable::Extension(sig));
                 }
                 _ => {}
             }
@@ -366,32 +395,32 @@ impl<'a> Reader<'a> {
         self.bytes.get(self.at..).unwrap_or_default()
     }
 
-    fn take(&mut self, n: usize) -> Result<&'a [u8], String> {
-        let out = self.rest().get(..n).ok_or("it ends early")?;
+    fn take(&mut self, n: usize) -> Result<&'a [u8], Unindexable> {
+        let out = self.rest().get(..n).ok_or(Unindexable::Short)?;
         self.at += n;
         Ok(out)
     }
 
-    fn array<const N: usize>(&mut self) -> Result<[u8; N], String> {
-        let out = *self.rest().first_chunk::<N>().ok_or("it ends early")?;
+    fn array<const N: usize>(&mut self) -> Result<[u8; N], Unindexable> {
+        let out = *self.rest().first_chunk::<N>().ok_or(Unindexable::Short)?;
         self.at += N;
         Ok(out)
     }
 
-    fn u32(&mut self) -> Result<u32, String> {
+    fn u32(&mut self) -> Result<u32, Unindexable> {
         Ok(u32::from_be_bytes(self.array()?))
     }
 
-    fn u16(&mut self) -> Result<u16, String> {
+    fn u16(&mut self) -> Result<u16, Unindexable> {
         Ok(u16::from_be_bytes(self.array()?))
     }
 
-    fn until_nul(&mut self) -> Result<&'a [u8], String> {
+    fn until_nul(&mut self) -> Result<&'a [u8], Unindexable> {
         let n = self
             .rest()
             .iter()
             .position(|b| *b == 0)
-            .ok_or("a path with no end")?;
+            .ok_or(Unindexable::Unterminated)?;
         let name = self.take(n)?;
         self.take(1)?;
         Ok(name)
@@ -399,7 +428,7 @@ impl<'a> Reader<'a> {
 
     /// Git's offset varint: seven bits a byte, high bit set on all but the last, one added per
     /// continuation.
-    fn varint(&mut self) -> Result<usize, String> {
+    fn varint(&mut self) -> Result<usize, Unindexable> {
         let [mut c] = self.array()?;
         let mut val = usize::from(c & 0x7f);
         while c & 0x80 != 0 {
@@ -407,7 +436,7 @@ impl<'a> Reader<'a> {
             val = val
                 .checked_add(1)
                 .and_then(|v| v.checked_mul(128))
-                .ok_or("a varint too large")?
+                .ok_or(Unindexable::Varint)?
                 + usize::from(c & 0x7f);
         }
         Ok(val)
@@ -455,9 +484,18 @@ mod tests {
             .insert("a".into(), entry(Format::Sha1, 1, 1, b"a"));
         let mut bytes = index.to_bytes().unwrap();
         bytes[20] ^= 1;
-        assert!(Index::parse(&bytes, Format::Sha1).is_err());
-        assert!(Index::parse(b"DIRC", Format::Sha1).is_err());
-        assert!(Index::parse(&bytes[..30], Format::Sha1).is_err());
+        assert_eq!(
+            Index::parse(&bytes, Format::Sha1).err(),
+            Some(Unindexable::Checksum)
+        );
+        assert_eq!(
+            Index::parse(b"DIRC", Format::Sha1).err(),
+            Some(Unindexable::NotIndex)
+        );
+        assert_eq!(
+            Index::parse(&bytes[..30], Format::Sha1).err(),
+            Some(Unindexable::NotIndex)
+        );
     }
 
     #[test]
