@@ -25,14 +25,14 @@ fn stems(dir: &Path, want_dirs: bool) -> BTreeSet<String> {
         .collect()
 }
 
-/// The `(NAME, Level)` pairs of a file's `declare_*_lint!` calls.
+/// The `(NAME, Level)` pairs of a file's `declare_*_lint!` and `impl_*_lint!` calls.
 fn declarations(source: &str) -> Vec<(String, String)> {
     let mut found = Vec::new();
     let mut rest = source;
     while let Some(at) = rest.find("_lint! {") {
         let (before, after) = rest.split_at(at);
         rest = &after[1..];
-        if !before.rsplit('\n').next().is_some_and(|line| line.contains("declare_")) {
+        if !before.rsplit('\n').next().is_some_and(|line| line.contains("declare_") || line.contains("impl_")) {
             continue;
         }
         let body: Vec<&str> = after

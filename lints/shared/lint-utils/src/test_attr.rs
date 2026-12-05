@@ -5,6 +5,7 @@
 //! expansion: a test is a function carrying an attribute whose last path segment is one of
 //! [`TEST_ATTRS`] (`#[test]`, `#[tokio::test]`, `#[rstest]`, `#[test_case(..)]`, ...).
 use rustc_ast::{Attribute, Fn, Item, ItemKind};
+use rustc_span::sym;
 
 /// The last path segments of the attributes that make a function a test.
 pub const TEST_ATTRS: &[&str] = &["test", "rstest", "test_case"];
@@ -22,4 +23,28 @@ pub fn test_fn(item: &Item) -> Option<&Fn> {
         ItemKind::Fn(func) if item.attrs.iter().any(is_test_attr) => Some(func),
         _ => None,
     }
+}
+
+/// Returns `true` when `attr` is `#[cfg(test)]` or `#[cfg(all(.., test, ..))]`: what it carries
+/// exists only in a test build, but a pre-expansion lint sees it in every build.
+pub fn is_cfg_test(attr: &Attribute) -> bool {
+    if !attr.has_name(sym::cfg) {
+        return false;
+    }
+    let Some(list) = attr.meta_item_list() else {
+        return false;
+    };
+    list.iter().any(|entry| {
+        entry.has_name(sym::test)
+            || (entry.has_name(sym::all)
+                && entry
+                    .meta_item_list()
+                    .is_some_and(|all| all.iter().any(|inner| inner.has_name(sym::test))))
+    })
+}
+
+/// Returns `true` when `item` is test code as written: a test function, or an item under
+/// `#[cfg(test)]` (a `mod tests`, say).
+pub fn is_test_item(item: &Item) -> bool {
+    item.attrs.iter().any(|attr| is_test_attr(attr) || is_cfg_test(attr))
 }

@@ -1,6 +1,7 @@
 //! `restricted_use`: each repo's rules on where a path, type or method may be used.
 use clippy_utils::diagnostics::{span_lint_and_then, span_lint_hir_and_then};
 use clippy_utils::paths::{PathNS, lookup_path_str};
+use lint_utils::test_code::is_in_test;
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
@@ -40,11 +41,17 @@ dylint_linting::declare_late_lint! {
     /// entries cover a use, the most specific one waives it). An entry naming no module of the
     /// crate is skipped: the rules are per workspace and the crates differ.
     ///
+    /// `tests = "skip"` exempts test code from a rule: a `#[test]` function, an item under
+    /// `#[cfg(test)]`, and integration-test files (`tests/*.rs`). The default, `"check"`, holds
+    /// test code to the rule too.
+    ///
     /// ```toml
     /// [restricted_use]
     /// rules = [
     ///     { id = "clock", paths = ["std::time::Instant::now", "std::time::SystemTime::now"],
     ///       allowed_in = ["crate::watchdog"], reason = "time is read only by the watchdog" },
+    ///     { id = "fs-writes", paths = ["std::fs::write"], allowed_in = ["crate::store"],
+    ///       reason = "only the store writes files", tests = "skip" },
     /// ]
     /// ```
     ///
@@ -84,6 +91,19 @@ struct Rule {
     #[serde(default)]
     allowed_in: Vec<String>,
     reason: String,
+    #[serde(default)]
+    tests: Tests,
+}
+
+/// Whether a rule applies to test code.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+enum Tests {
+    /// Test code is held to the rule like any other.
+    #[default]
+    Check,
+    /// The rule is about the product's code: test code is skipped.
+    Skip,
 }
 
 /// A path entry, resolved.
@@ -214,7 +234,13 @@ fn check_use(cx: &LateContext<'_>, hir_id: HirId, span: Span, did: DefId, with_s
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut module = None;
+    let mut in_test = None;
     for resolved in state.iter_mut() {
+        if resolved.rule.tests == Tests::Skip
+            && *in_test.get_or_insert_with(|| is_in_test(cx.tcx, hir_id))
+        {
+            continue;
+        }
         let Some(entry) = resolved
             .entries
             .iter()

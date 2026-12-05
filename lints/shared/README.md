@@ -27,6 +27,13 @@ commit it copied in `lints/shared/VERSION`. Never edit the copy: change dev-lint
    ```rust
    #![cfg_attr(dylint_lib = "dev_lints", deny(silent_error_fallback, string_error))]
    ```
+   Every lint is declared `Deny`, so a lint the line leaves out still runs, as deny: the line
+   records what the repo relies on, it does not choose what runs. Plain cargo knows no
+   `dylint_lib` cfg; declare it in the root manifest:
+   ```toml
+   [workspace.lints.rust]  # or [lints.rust] in a single package
+   unexpected_cfgs = { level = "deny", check-cfg = ["cfg(dylint_lib, values(any()))"] }
+   ```
 3. Lints that read configuration take it from the repo's `dylint.toml`, one table per lint.
 4. Copy `templates/run.sh` to `lints/run.sh` and run it before every push.
 

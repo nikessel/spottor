@@ -1,7 +1,8 @@
 //! `non_absolute_path_in_quote`: literal paths in generated code start at an allowed root.
 use crate::quote_tokens::{Tok, generated_code};
 use clippy_utils::diagnostics::span_lint_and_then;
-use rustc_ast::MacCall;
+use lint_utils::test_attr::is_test_item;
+use rustc_ast::{Item, MacCall};
 use rustc_ast::token::{IdentIsRaw, Token, TokenKind};
 use rustc_lint::{EarlyContext, EarlyLintPass, LintContext};
 use rustc_span::{Span, Symbol, kw};
@@ -63,7 +64,7 @@ const DECLARING_KEYWORDS: &[Symbol] = &[
     kw::Union,
 ];
 
-dylint_linting::declare_pre_expansion_lint! {
+dylint_linting::impl_pre_expansion_lint! {
     /// ### What it does
     /// In the input of `quote!`, `quote_spanned!`, `parse_quote!` or `parse_quote_spanned!` (the
     /// generated code; interpolations `#x` and the span expression of the `_spanned` forms are the
@@ -79,9 +80,13 @@ dylint_linting::declare_pre_expansion_lint! {
     /// `self::`, `super::`, `crate::`, `Self`, other crates' paths (`::serde::..`), the name an
     /// item declares (`struct Vec`), and any ident not in the list are left alone.
     ///
-    /// Test builds (`--test`: unit tests and `tests/`) are skipped: a quote there builds sample
-    /// input or expected output (`parse_quote!(Vec<u8>)`), not code a caller compiles. The code
-    /// outside `#[cfg(test)]` is still checked, in the crate's plain build.
+    /// Test code is skipped: a quote there builds sample input or expected output
+    /// (`parse_quote!(Vec<u8>)`), not code a caller compiles. Test code is a test build (`--test`:
+    /// unit tests and `tests/`) and, in every build, a test function or an item under
+    /// `#[cfg(test)]` (this lint runs before `cfg` stripping, so a plain build still sees them).
+    ///
+    /// Being pre-expansion, it sees only quote calls written outside other macro calls: in
+    /// `vec![quote! { .. }]` the quote is part of `vec!`'s input and is not checked.
     ///
     /// Configuration, in `dylint.toml`:
     /// ```toml
@@ -112,7 +117,14 @@ dylint_linting::declare_pre_expansion_lint! {
     /// ```
     pub NON_ABSOLUTE_PATH_IN_QUOTE,
     Deny,
-    "a literal path in generated code does not start at an allowed root"
+    "a literal path in generated code does not start at an allowed root",
+    NonAbsolutePathInQuote::default()
+}
+
+/// The pass's state: how many test items (`#[cfg(test)]`, `#[test]`) enclose the current point.
+#[derive(Default)]
+pub struct NonAbsolutePathInQuote {
+    test_depth: usize,
 }
 
 /// The `[non_absolute_path_in_quote]` table of `dylint.toml`.
@@ -198,8 +210,20 @@ fn lint_root(cx: &EarlyContext<'_>, span: Span, root: &str) {
 }
 
 impl EarlyLintPass for NonAbsolutePathInQuote {
+    fn check_item(&mut self, _cx: &EarlyContext<'_>, item: &Item) {
+        if is_test_item(item) {
+            self.test_depth = self.test_depth.saturating_add(1);
+        }
+    }
+
+    fn check_item_post(&mut self, _cx: &EarlyContext<'_>, item: &Item) {
+        if is_test_item(item) {
+            self.test_depth = self.test_depth.saturating_sub(1);
+        }
+    }
+
     fn check_mac(&mut self, cx: &EarlyContext<'_>, mac: &MacCall) {
-        if cx.sess().is_test_crate() {
+        if self.test_depth > 0 || cx.sess().is_test_crate() {
             return;
         }
         let Some(code) = generated_code(mac) else {

@@ -12,4 +12,4 @@ cd "$root"
 
 # Separate from the repo's own target dir: the lint libraries build on a nightly.
 export CARGO_TARGET_DIR="$root/target/dylint"
-cargo dylint --all -- --all-targets --all-features "$@"
+cargo dylint --all -- --workspace --all-targets --all-features "$@"
