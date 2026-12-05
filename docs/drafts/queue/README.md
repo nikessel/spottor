@@ -898,3 +898,68 @@ area, and whether a change older builds cannot read moves the format version up 
    (`0.1.0` to `0.2.0`). Recorded in STORE-D015.
 
 The 17 questions of the issue triage (`/root/spottor-build/triage/report.md`) were put again.
+
+## For nikessel to decide: the DEV area (batch 13)
+
+Three things the DEV area and its lint fixes (code/spottor 7db328c to 325c2a7, 2026-12-05) left
+open. Each is cheap to change; the first is here because the code moved ahead of an open question
+of yours.
+
+1. **MODEL-Q003, values no requirement names: the code took part of an answer.**
+   MODEL-Q003 asks whether a value with no meaning (a malformed option key, an empty unknown reason,
+   a key both chosen and rejected, a period renewed before it starts) stops its file loading, is
+   reported by a check, or is read as written. Nothing was decided. But the lint fixes made option
+   keys, term names, reason keys and selectors types that refuse a bad value when a file is read
+   (7db328c, DEV-D004 "parse, don't validate"), and an empty unknown reason is refused since modes
+   became one word (AUTO-D023). A key both chosen and rejected, and a period renewed before it
+   starts, still load and pass `check`.
+
+   **Question:** which way do these values go?
+   - A. **Load, for all of them:** keep 7db328c, and make chosen-and-rejected and the period order
+     refuse on read too. Cost: one bad key or line drops a whole item (its citers show broken links)
+     or the whole activity log, until fixed.
+   - B. **Load for names, check for the rest:** keep 7db328c for single values with a grammar; a
+     rule across two fields (chosen vs rejected, start vs renewal) is a check under its own code.
+     Cost: two new codes and requirements; those two bad states stay representable.
+   - C. **As written:** undo the refusals of 7db328c. Cost: undoes a lint fix; DEV-D004 then needs
+     an exception for spec files.
+
+   **Suggested:** B. A name with a grammar is the case a type holds cleanly, and it is already
+   built; a rule across fields reported by a check keeps one slip from hiding a whole item.
+   **Why you:** it sets how far spottor guards what no requirement asks for, and the code already
+   chose part of it without you.
+
+2. **When a prohibition held only by lints counts as built.**
+   Each of the 36 DEV requirements says what the code SHALL NOT do, and is held by a lint. A
+   prohibition has no code that implements it, so each holds only enforcer anchors (the crate-root
+   deny line, the dylint.toml row, the lint's fixture). `check` counts them as planned (249 of 286
+   built, 36 planned), though every lint run proves them. No warning fires. A guard of a non-goal has
+   the same shape (MODEL-D045). It bears on ANCHOR-Q002, what "done" means.
+
+   **Question:** how should spottor count a requirement held by enforcers alone?
+   - A. **Leave it planned.** Cost: the count of built understates the spec by 36, and a reader
+     cannot tell "held by a lint" from "not started".
+   - B. **Anchor the implementation at the deny line or the config row.** Cost: no change to
+     spottor, but an anchor that says "implemented here" points at a config line, which bends what
+     an implementation anchor means.
+   - C. **A third state, "held":** a requirement whose statement is a prohibition and whose anchors
+     are all enforcers is counted apart from built and planned. Cost: a rule in the anchor checks,
+     a word in the dictionary, and the views and counts learn a third state.
+
+   **Suggested:** C. It says what is true: nothing is built, and the rule holds. **Why you:** it is
+   part of what "done" means for a requirement, which is yours (ANCHOR-Q002).
+
+3. **Whether a first anchor makes a context due for review.**
+   R005 (context-due) fires when a requirement's anchored code changes after its context was
+   written. It also fired on all 36 DEV requirements when they were first anchored, though no code
+   changed: the anchors were new. The agent marked each context reviewed by hand.
+
+   **Question:** should a first anchor count as "anchored code changed"?
+   - A. **Yes, as now.** Cost: every requirement written before its code is anchored asks for one
+     review it rarely needs.
+   - B. **No:** a context is due only when code it was already anchored to changes. Cost: a context
+     written before the code is never compared with that code unless someone reads it.
+
+   **Suggested:** A. The first anchor is when a context written ahead of the code meets the code,
+   which is when it most often turns out wrong; one review per requirement is cheap.
+   **Why you:** it sets how much review a spec written before its code costs you.

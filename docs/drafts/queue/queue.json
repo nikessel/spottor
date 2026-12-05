@@ -101,6 +101,20 @@
       ]
     },
     {
+      "id": "B13",
+      "title": "The DEV area: what the lints left open",
+      "mode": "think",
+      "why": "The lint fixes moved the code ahead of one of your open questions, and the DEV requirements raise what 'built' means for a rule held by lints. Each is cheap to change.",
+      "entries": [
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 1, "title": "MODEL-Q003: the code took part of an answer",
+          "why": "7db328c already refuses bad names on read; the rest of the question is still yours." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 2, "title": "When a prohibition held only by lints counts as built",
+          "why": "36 DEV requirements count as planned though every lint run proves them; ties to ANCHOR-Q002." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 3, "title": "Whether a first anchor makes a context due for review",
+          "why": "R005 fired on all 36 DEV requirements when first anchored, with no code changed." }
+      ]
+    },
+    {
       "id": "B10",
       "title": "Decided for you: anchors, parsers and the views",
       "mode": "skim",
