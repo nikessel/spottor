@@ -196,7 +196,7 @@ fn parse_entry(ext: &str, v: &toml::Value) -> Result<Parser, ConfigError> {
                     .collect::<Result<Vec<_>, _>>()?,
                 _ => return Err(bad()),
             };
-            if command.is_empty() || command[0].is_empty() {
+            if command.first().is_none_or(String::is_empty) {
                 return Err(bad());
             }
             let timeout = match t.get("timeout_ms") {

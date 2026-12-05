@@ -414,16 +414,17 @@ fn answer_in(
     let mut touched = Vec::new();
     let mut locked = 0;
     for (id, v) in &verdicts {
-        if v.locked && matches!(lock::of(spec, id), Some((_, None))) {
-            let at = covers[id].clone();
-            if let Some(slot) = lock::slot(spec, id) {
-                *slot = Some(Lock {
-                    revision: at,
-                    by: LockedBy::At(version.clone()),
-                });
-                touched.push(Touch::Item(id.clone(), WriteAct::Locked));
-                locked += 1;
-            }
+        if v.locked
+            && matches!(lock::of(spec, id), Some((_, None)))
+            && let Some(at) = covers.get(id)
+            && let Some(slot) = lock::slot(spec, id)
+        {
+            *slot = Some(Lock {
+                revision: at.clone(),
+                by: LockedBy::At(version.clone()),
+            });
+            touched.push(Touch::Item(id.clone(), WriteAct::Locked));
+            locked += 1;
         }
         let mut amended = false;
         if let Some(l) = v.lock_in {

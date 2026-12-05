@@ -145,8 +145,9 @@ fn a_write_naming_no_mode_records_autonomous_whatever_the_working_mode() {
 fn load_with_autonomy(file: &str, autonomy: serde_json::Value) -> Vec<Diagnostic> {
     let f = fixture();
     f.save();
-    let mut v: serde_json::Value = serde_json::from_str(&f.read(file)).unwrap();
-    v["autonomy"] = autonomy;
+    let mut v: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(&f.read(file)).unwrap();
+    v.insert("autonomy".to_owned(), autonomy);
     f.write_raw(file, &serde_json::to_string_pretty(&v).unwrap());
     let d = match f.outcome() {
         Outcome::Loaded(l) => l.diagnostics,

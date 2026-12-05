@@ -43,8 +43,11 @@ fn fixture() -> Fixture {
 fn cite_across(spec: &mut spottor::model::Spec) -> Result<Vec<Touch>, spottor::write::ChangeError> {
     let r = AreaId::new(code("CORE"), n(1));
     let d = AreaId::new(code("OTHER"), n(1));
-    let pin =
-        spottor::model::link::Pin::at(spottor::model::kinds::Item::revision(&spec.decisions[&d]));
+    let decision = spec
+        .decisions
+        .get(&d)
+        .ok_or_else(|| spottor::write::ChangeError::NoSuchItem(ItemId::Decision(d.clone())))?;
+    let pin = spottor::model::link::Pin::at(spottor::model::kinds::Item::revision(decision));
     spec.requirements
         .get_mut(&r)
         .unwrap()

@@ -62,11 +62,14 @@ pub fn status(
 
 fn clip(diff: String) -> String {
     let lines: Vec<&str> = diff.lines().collect();
-    if lines.len() <= DIFF_LINES {
+    let Some((shown, more)) = lines
+        .split_at_checked(DIFF_LINES)
+        .filter(|(_, more)| !more.is_empty())
+    else {
         return diff;
-    }
-    let mut out = lines[..DIFF_LINES].join("\n");
-    out.push_str(&format!("\n… {} more lines", lines.len() - DIFF_LINES));
+    };
+    let mut out = shown.join("\n");
+    out.push_str(&format!("\n… {} more lines", more.len()));
     out
 }
 

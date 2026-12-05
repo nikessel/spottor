@@ -173,7 +173,10 @@ fn json_file(dir: &Path, rel: &str) -> Value {
 fn revision(dir: &Path, id: &str) -> String {
     let o = ok(dir, &["--format", "json", "show", id]);
     let v: Value = serde_json::from_str(&o).unwrap();
-    v["revision"].as_str().unwrap().to_owned()
+    v.get("revision")
+        .and_then(Value::as_str)
+        .unwrap()
+        .to_owned()
 }
 
 fn last_write(item: &Value) -> &Value {
@@ -203,10 +206,12 @@ fn lock(dir: &Path, id: &str) {
 
 /// Change the main text of an item.
 fn change(dir: &Path, id: &str, extra: &[&str]) -> String {
-    let mut args = vec!["amend", "item", id, "--text", "Do it otherwise."];
-    if id.contains("-R") {
-        args[4] = "Demo SHALL do it otherwise.";
-    }
+    let text = if id.contains("-R") {
+        "Demo SHALL do it otherwise."
+    } else {
+        "Do it otherwise."
+    };
+    let mut args = vec!["amend", "item", id, "--text", text];
     args.extend_from_slice(extra);
     ok(dir, &args)
 }

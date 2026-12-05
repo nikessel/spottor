@@ -186,7 +186,7 @@ pub fn one_sentence(text: &str) -> bool {
     let chars: Vec<char> = t.chars().collect();
     !chars
         .windows(3)
-        .any(|w| matches!(w[0], '.' | '!' | '?') && w[1] == ' ' && w[2].is_uppercase())
+        .any(|w| matches!(w, ['.' | '!' | '?', ' ', next] if next.is_uppercase()))
 }
 
 /// Each deferral whose reason is more than one sentence (an empty reason does not load).

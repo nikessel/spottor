@@ -30,17 +30,21 @@ const LIMIT: Duration = Duration::from_secs(1);
 fn five_hundred_items() -> Fixture {
     let mut f = Fixture::new();
     let groups: Vec<_> = (1..=5).map(|i| f.group(i)).collect();
+    // Need `i` serves group `i % 5`; requirement `i` of area `a` refines need `(a * 30 + i) % 45`
+    // and cites decision `i % 15`: each list taken in turn from its second entry.
     let needs: Vec<_> = (1..=45)
-        .map(|i| f.need(i, &[groups[(i as usize) % groups.len()]]))
+        .zip(groups.iter().cycle().skip(1))
+        .map(|(i, g)| f.need(i, &[*g]))
         .collect();
+    let mut needs_in_turn = needs.iter().cycle().skip(1);
     for a in 0..10u32 {
         let code = format!("AREA{a}");
         f.area(&code, &[]);
         let decisions: Vec<_> = (1..=15).map(|i| f.decision(&code, i)).collect();
-        for i in 1..=30u32 {
-            let need = needs[((a * 30 + i) as usize) % needs.len()];
-            let r = f.requirement(&code, i, ParentId::Need(need), &[]);
-            f.cite(&r, &decisions[(i as usize) % decisions.len()]);
+        let cited = (1..=30u32).zip(decisions.iter().cycle().skip(1));
+        for ((i, d), need) in cited.zip(needs_in_turn.by_ref()) {
+            let r = f.requirement(&code, i, ParentId::Need(*need), &[]);
+            f.cite(&r, d);
         }
     }
     assert_eq!(f.spec.items().count(), 500);
@@ -130,9 +134,11 @@ fn cpu_time_at_exit(pid: u32) -> Duration {
         let fields: Vec<&str> = stat[stat.rfind(')').unwrap() + 1..]
             .split_whitespace()
             .collect();
-        if fields[0] == "Z" {
+        if fields.first() == Some(&"Z") {
             // utime, stime, cutime and cstime: fields 14 to 17 of the file, 11 to 14 here.
-            let ticks: u64 = fields[11..15]
+            let ticks: u64 = fields
+                .get(11..15)
+                .expect("the CPU times")
                 .iter()
                 .map(|f| f.parse::<u64>().unwrap())
                 .sum();

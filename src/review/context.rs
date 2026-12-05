@@ -48,7 +48,7 @@ pub fn seen(core: &Core) -> Seen {
         };
     };
     let after = at.map_or(0, |i| i + 1);
-    let changed_since = core.writes[after..].iter().any(|w| {
+    let changed_since = core.writes.iter().skip(after).any(|w| {
         matches!(w.act, WriteAct::Created | WriteAct::Amended) && !with_owner(w) && w.date >= date
     });
     Seen {

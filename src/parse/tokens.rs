@@ -88,8 +88,8 @@ fn is_ident(t: &Tok, s: &str) -> bool {
 fn strip_attrs(seq: Vec<Tok>) -> Vec<Tok> {
     let mut out = Vec::with_capacity(seq.len());
     let mut i = 0;
-    while i < seq.len() {
-        if is_punct(&seq[i], '#') {
+    while let Some(t) = seq.get(i) {
+        if is_punct(t, '#') {
             let bang = seq.get(i + 1).is_some_and(|t| is_punct(t, '!'));
             let at = if bang { i + 2 } else { i + 1 };
             if let Some(Tok::Group(Delim::Bracket, inner)) = seq.get(at)
@@ -102,7 +102,7 @@ fn strip_attrs(seq: Vec<Tok>) -> Vec<Tok> {
                 continue;
             }
         }
-        out.push(seq[i].clone());
+        out.push(t.clone());
         i += 1;
     }
     out
@@ -132,7 +132,7 @@ pub fn normalize(seq: Vec<Tok>, delim: Delim) -> Vec<Tok> {
 
 fn has_top_level_fat_arrow(seq: &[Tok]) -> bool {
     seq.windows(2)
-        .any(|w| is_punct(&w[0], '=') && is_punct(&w[1], '>'))
+        .any(|w| matches!(w, [a, b] if is_punct(a, '=') && is_punct(b, '>')))
 }
 
 fn drop_trailing_comma(seq: &mut Vec<Tok>, delim: Delim) {
@@ -149,19 +149,18 @@ fn drop_trailing_comma(seq: &mut Vec<Tok>, delim: Delim) {
 
 /// Whether a brace group's content is one expression (no statement, no `let`).
 fn single_expression(content: &[Tok]) -> bool {
-    !content.is_empty()
+    content
+        .first()
+        .is_some_and(|first| !is_ident(first, "let") && !is_punct(first, '#'))
         && !content.iter().any(|t| is_punct(t, ';'))
-        && !is_ident(&content[0], "let")
-        && !is_punct(&content[0], '#')
 }
 
 /// `=> { expr }` becomes `=> expr`, and `| .. | { expr }` becomes `| .. | expr`.
 fn unwrap_single_expression_braces(seq: Vec<Tok>) -> Vec<Tok> {
     let mut out: Vec<Tok> = Vec::with_capacity(seq.len());
     for t in seq {
-        let after_arrow = out.len() >= 2
-            && is_punct(&out[out.len() - 2], '=')
-            && is_punct(&out[out.len() - 1], '>');
+        let after_arrow =
+            matches!(out.as_slice(), [.., a, b] if is_punct(a, '=') && is_punct(b, '>'));
         let after_bar = out.last().is_some_and(|p| is_punct(p, '|'));
         match t {
             Tok::Group(Delim::Brace, inner)
@@ -177,10 +176,12 @@ fn unwrap_single_expression_braces(seq: Vec<Tok>) -> Vec<Tok> {
 
 /// A final `return x;` (or `break`, `continue`) loses its `;`, which rustfmt adds.
 fn drop_final_jump_semicolon(seq: &mut Vec<Tok>) {
-    if !seq.last().is_some_and(|t| is_punct(t, ';')) {
+    let Some((last, body)) = seq.split_last() else {
+        return;
+    };
+    if !is_punct(last, ';') {
         return;
     }
-    let body = &seq[..seq.len() - 1];
     let start = body
         .iter()
         .rposition(|t| is_punct(t, ';') || matches!(t, Tok::Group(Delim::Brace, _)))
@@ -193,8 +194,8 @@ fn drop_final_jump_semicolon(seq: &mut Vec<Tok>) {
     }
 }
 
-/// The length of a `use` or `mod NAME;` declaration starting at `i`, `;` included.
-fn declaration_at(seq: &[Tok], i: usize) -> Option<(usize, bool)> {
+/// The `use` or `mod NAME;` declaration starting at `i`, `;` included.
+fn declaration_at(seq: &[Tok], i: usize) -> Option<(&[Tok], bool)> {
     let mut j = i;
     if seq.get(j).is_some_and(|t| is_ident(t, "pub")) {
         j += 1;
@@ -214,37 +215,42 @@ fn declaration_at(seq: &[Tok], i: usize) -> Option<(usize, bool)> {
         }
         _ => return None,
     };
-    let end = seq[j..].iter().position(|t| is_punct(t, ';'))? + j;
-    Some((end + 1 - i, is_use))
+    let end = seq.get(j..)?.iter().position(|t| is_punct(t, ';'))? + j;
+    Some((seq.get(i..=end)?, is_use))
 }
 
 fn at_boundary(seq: &[Tok], i: usize) -> bool {
-    i == 0 || matches!(&seq[i - 1], Tok::Punct(';') | Tok::Group(Delim::Brace, _))
+    i.checked_sub(1).is_none_or(|p| {
+        matches!(
+            seq.get(p),
+            Some(Tok::Punct(';') | Tok::Group(Delim::Brace, _))
+        )
+    })
 }
 
 /// Sort each run of adjacent `use` declarations (and of `mod NAME;`), and the trees inside a `use`.
 fn sort_declaration_runs(seq: Vec<Tok>) -> Vec<Tok> {
     let mut out = Vec::with_capacity(seq.len());
     let mut i = 0;
-    while i < seq.len() {
+    while let Some(t) = seq.get(i) {
         let mut run: Vec<Vec<Tok>> = Vec::new();
         let mut kind = None;
         let mut j = i;
         while at_boundary(&seq, j)
-            && let Some((len, is_use)) = declaration_at(&seq, j)
+            && let Some((decl, is_use)) = declaration_at(&seq, j)
             && kind.is_none_or(|k| k == is_use)
         {
             kind = Some(is_use);
-            let decl = seq[j..j + len].to_vec();
+            j += decl.len();
+            let decl = decl.to_vec();
             run.push(if is_use {
                 normalize_use_tree(decl)
             } else {
                 decl
             });
-            j += len;
         }
         if run.is_empty() {
-            out.push(seq[i].clone());
+            out.push(t.clone());
             i += 1;
         } else {
             run.sort_by_key(|d| render(d));
@@ -267,8 +273,10 @@ fn normalize_use_tree(seq: Vec<Tok>) -> Vec<Tok> {
                     .map(|e| normalize_use_tree(e.to_vec()))
                     .collect();
                 elems.sort_by_key(|e| render(e));
-                if elems.len() == 1 && !(elems[0].len() == 1 && is_ident(&elems[0][0], "self")) {
-                    out.extend(elems.remove(0));
+                let single = matches!(elems.as_slice(),
+                    [only] if !matches!(only.as_slice(), [t] if is_ident(t, "self")));
+                if single {
+                    out.extend(elems.into_iter().flatten());
                 } else {
                     let mut joined = Vec::new();
                     for (k, e) in elems.into_iter().enumerate() {

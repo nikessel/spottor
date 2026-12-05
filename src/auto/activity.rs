@@ -172,7 +172,7 @@ pub fn overlaps(log: &ActivityLog, timeout: Timeout) -> Vec<(Period, Period)> {
                 (PeriodState::Open { renewed }, Some(span)) => renewed.checked_add(span).ok(),
                 (PeriodState::Open { .. }, None) => None,
             };
-            for b in &periods[i + 1..] {
+            for b in periods.iter().skip(i + 1) {
                 if a_end.is_none_or(|end| b.start < end) {
                     out.push(((*a).clone(), (*b).clone()));
                 }

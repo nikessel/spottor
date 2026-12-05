@@ -591,13 +591,14 @@ fn index(spec: &Spec) -> String {
     p.line("|---|---|---|---|---|---|");
     let mut counts: BTreeMap<ItemKind, [usize; 4]> = BTreeMap::new();
     for (id, item) in spec.items() {
+        let [proposed, active, later, retired] = counts.entry(id.kind()).or_insert([0; 4]);
         let slot = match item.core().status {
-            Lifecycle::Proposed { .. } => 0,
-            Lifecycle::Active { .. } => 1,
-            Lifecycle::Later { .. } => 2,
-            Lifecycle::Retired { .. } => 3,
+            Lifecycle::Proposed { .. } => proposed,
+            Lifecycle::Active { .. } => active,
+            Lifecycle::Later { .. } => later,
+            Lifecycle::Retired { .. } => retired,
         };
-        counts.entry(id.kind()).or_insert([0; 4])[slot] += 1;
+        *slot += 1;
     }
     for kind in ItemKind::ALL {
         let c = counts.get(&kind).copied().unwrap_or([0; 4]);
