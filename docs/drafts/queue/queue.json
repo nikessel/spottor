@@ -57,6 +57,7 @@
       "id": "B04",
       "title": "Risk, the setup and check-ins",
       "mode": "think",
+      "applied": "2026-12-04",
       "why": "Three of the four decisions the agent is least sure you agree with are here. Each is cheap to change, but together they set how much the agent may do alone.",
       "entries": [
         { "id": "AUTO-D012", "why": "What risk changes: low confidence, and risk sets the ceilings.", "answered": {"date": "2026-12-03", "text": "Not decided: more context asked for, on strict and the other options, and whether 'cheap' is right. You lean to strict, or strict as a setting: spottor should not impose one reading of risk. Answered in the decide items below."} },
