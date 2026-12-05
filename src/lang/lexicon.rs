@@ -117,8 +117,8 @@ fn split(form: &str) -> Vec<String> {
 /// `the`, and with its first word uncapitalised.
 pub fn group_words(words: &[String]) -> Vec<String> {
     let plain = |w: &String| uncapitalised(w).unwrap_or_else(|| w.clone());
-    let rest = match words.first().map(plain).as_deref() {
-        Some("a" | "an" | "the") => &words[1..],
+    let rest = match words.split_first() {
+        Some((first, rest)) if matches!(plain(first).as_str(), "a" | "an" | "the") => rest,
         _ => words,
     };
     let mut out = rest.to_vec();
@@ -264,7 +264,7 @@ impl<'a> Lexicon<'a> {
             .get(first)
             .or_else(|| uncapitalised(first).and_then(|l| self.phrases.get(&l)))?;
         list.iter().find_map(|(words, entry)| {
-            let tail = &words[1..];
+            let (_, tail) = words.split_first()?;
             let matches = tail.len() <= next.len() && tail.iter().zip(next).all(|(a, b)| a == b);
             matches.then_some((words.len(), *entry))
         })

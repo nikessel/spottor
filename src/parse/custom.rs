@@ -146,14 +146,16 @@ pub fn parts(
 }
 
 fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
-    let program = &spec.command[0];
+    let Some((program, args)) = spec.command.split_first() else {
+        return Err(fail(spec, "no command to start"));
+    };
     let resolved = if program.contains('/') {
         repo.root.join(program)
     } else {
         PathBuf::from(program)
     };
     let mut child = Command::new(resolved)
-        .args(&spec.command[1..])
+        .args(args)
         .current_dir(&repo.root)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -190,11 +192,11 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
     std::thread::spawn(move || {
         let mut kept = Vec::new();
         let mut buf = [0u8; 1024];
-        while let Ok(n) = stderr.read(&mut buf) {
-            if n == 0 {
-                break;
-            }
-            kept.extend_from_slice(&buf[..n]);
+        while let Ok(n) = stderr.read(&mut buf)
+            && let Some(read) = buf.get(..n)
+            && !read.is_empty()
+        {
+            kept.extend_from_slice(read);
             let over = kept.len().saturating_sub(STDERR_KEPT);
             kept.drain(..over);
         }
@@ -213,7 +215,7 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
     let line = receive(&r, spec)?;
     let hello: serde_json::Value =
         serde_json::from_str(&line).map_err(|e| fail(spec, format!("a malformed hello: {e}")))?;
-    if hello["hello"]["protocol"] != json!(PROTOCOL) {
+    if hello.pointer("/hello/protocol") != Some(&json!(PROTOCOL)) {
         // A parser that speaks another protocol never answers right; stop it now.
         let _ = r.child.kill();
         let _ = r.child.wait();
