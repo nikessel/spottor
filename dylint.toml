@@ -1,0 +1,18 @@
+# Configuration of the dev-lints (lints/shared), one table per lint. Each table is part of what the
+# lint flags, so each DEV requirement it changes anchors it.
+
+[emptiness_refused_at_runtime]
+non_empty_types = ["spottor::model::text::NonEmptyText"]
+
+[string_error]
+# clap's value parsers: clap shows the error's text and nothing matches on it.
+exempt_fns = []
+
+[restricted_use]
+rules = [
+    { id = "clock", paths = ["std::time::SystemTime::now", "std::time::Instant::now", "jiff::Timestamp::now", "jiff::Zoned::now"], allowed_in = ["crate::cli::env"], reason = "the clock is read once, at the CLI's edge, so the rest is deterministic" },
+    { id = "environment", paths = ["std::env::*"], allowed_in = ["crate::cli::env"], reason = "the environment is read once, at the CLI's edge, so the rest is deterministic" },
+    { id = "terminal", paths = ["std::io::IsTerminal::is_terminal"], allowed_in = ["crate::cli::env"], reason = "whether output is a terminal is read once, at the CLI's edge" },
+    { id = "file-writes", paths = ["std::fs::write", "std::fs::File::create", "std::fs::File::create_new", "std::fs::OpenOptions", "std::fs::create_dir", "std::fs::create_dir_all", "std::fs::rename", "std::fs::copy", "std::fs::hard_link", "std::fs::remove_file", "std::fs::remove_dir", "std::fs::remove_dir_all", "std::fs::set_permissions"], allowed_in = ["crate::store"], reason = "files are written only through the store, which writes them atomically and under its lock" },
+    { id = "network", paths = ["std::net::*"], allowed_in = [], reason = "WONT-002: spottor never reaches the network" },
+]

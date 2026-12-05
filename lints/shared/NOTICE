@@ -1,0 +1,15 @@
+dev-lints
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT license
+(LICENSE-MIT), at your option.
+
+This repository contains code from other projects, under the same MIT OR Apache-2.0 terms:
+
+- lumi-docs, `lints/oss/` (MIT OR Apache-2.0):
+  - `lint-utils/` (its `test_code` module was lumi-docs' test-context predicates, reworded and given
+    configurable testing features);
+  - `fixture-harness/` (the `// FIRE` marker matching in `src/check.rs` is copied; the driver
+    wiring, per-lint directories, clean twins and aux crates are new);
+  - `dev_lints/src/lossy_as_conversion.rs` and its fixture, from lumi-docs' `restriction` library.
+- rust-clippy (The Rust Project Developers, MIT OR Apache-2.0):
+  - `vendor/clippy_utils/`, unchanged, from rust-lang/rust 77cf889bc178ddb44d6a1c78e5a820b5abb31d8d;
+  - `lossy_as_conversion` derives from clippy's `as_conversions` lint.

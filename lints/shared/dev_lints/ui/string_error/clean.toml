@@ -1,0 +1,2 @@
+[string_error]
+exempt_fns = ["clean::value_parser"]
