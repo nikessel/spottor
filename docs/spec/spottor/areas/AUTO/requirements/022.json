@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The ceiling holds for code as for text, so code is never left at a mode above the ceiling of a requirement that names it.",
-    "overview": "After `spottor anchor` changes the code records, each record it named is checked against the ceiling of every live requirement that names it; one above any of them refuses the whole write. The refusal points to `--code-mode` to declare a lower mode.\n\nIt is checked at the anchoring write only: a ceiling lowered later is not checked against code records.",
+    "overview": "After `spottor anchor` changes the code records, each record it named is checked against the ceiling of every live requirement that names it, and of the non-goal of every guard that names it; one above any of them refuses the whole write. The refusal points to `--code-mode` to declare a lower mode.\n\nIt is checked at the anchoring write only: a ceiling lowered later is not checked against code records.",
     "refs": [
       {
         "item": "AUTO-D015",
@@ -24,7 +24,7 @@
     ],
     "as_of": {
       "revision": "0c8faacfd0b2",
-      "code": "1d890f66276b"
+      "code": "0781ef3452c7"
     }
   },
   "review": {
@@ -281,6 +281,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

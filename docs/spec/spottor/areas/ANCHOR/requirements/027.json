@@ -1,0 +1,133 @@
+{
+  "title": "A guard is anchored by its place",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A guard may hold enforcer anchors (MODEL-D045), and the anchor command reaches one by its non-goal and its place in the list, as `WONT-002/g1`.",
+    "overview": "`N` counts from 1; a number past the last guard is refused. `--enforcer CLASS:SELECTOR` adds an anchor, `lint:NAME` included; `--remove SELECTOR` takes one off; `--review` records the content of each as reviewed. The class is always given. A guard lists no enforcers, so no reason why a stronger class cannot hold it is asked: a guard names a likely breach, and anything that fails on it helps. The code an anchor selects gets a record with its mode, as for a requirement (ANCHOR-D010).",
+    "refs": [
+      {
+        "item": "MODEL-D045",
+        "revision": "1eb0132b5e8a"
+      },
+      {
+        "item": "ANCHOR-D010",
+        "revision": "a593816e0ad4"
+      }
+    ],
+    "as_of": {
+      "revision": "d2da47063672",
+      "code": "0017379271f0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "deferred",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN `spottor anchor` names a guard as `WONT-NNN/gN`, spottor SHALL write each change it gives to the enforcer anchors of that guard.",
+  "parents": [
+    {
+      "parent": "NEED-011",
+      "revision": "646f9757b695"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/anchor.rs::anchors_of",
+      "src/cli/commands/anchor.rs::set_anchors",
+      "src/model/spec.rs::Holder"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_guard_holds_enforcer_anchors_that_check_reads_as_a_requirements"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "ANCHOR-D005": {
+        "revision": "1a6c880259fc"
+      },
+      "MODEL-D045": {
+        "revision": "1eb0132b5e8a"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "enforcer": "0634e4bf2df3",
+      "guard": "3a7474d5f1e7",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -371,7 +371,7 @@
         "plural": "guards"
       }
     },
-    "definition": "A sentence of a non-goal that names something a builder would likely add unasked, which the non-goal blocks.",
+    "definition": "A sentence of a non-goal that names something a builder would likely add unasked, which the non-goal blocks. It may hold enforcer anchors at what fails when a builder adds it.",
     "status": "approved"
   },
   "id": {
@@ -606,6 +606,15 @@
       }
     },
     "definition": "What a spec asks of the items at one level of risk: a ceiling, a working mode, higher lint levels, the evidence for a decision, check-ins or a review interval.",
+    "status": "approved"
+  },
+  "practice": {
+    "kind": {
+      "noun": {
+        "plural": "practices"
+      }
+    },
+    "definition": "A wide rule for how code is written, which a decision holds and lints check in part.",
     "status": "approved"
   },
   "quote": {

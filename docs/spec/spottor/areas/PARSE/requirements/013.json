@@ -1,0 +1,141 @@
+{
+  "title": "The level a crate root gives a dylint lint",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A lint of a dylint library gets its level in a crate root, not in the manifest (PARSE-D015), so an anchor selects that level there.",
+    "overview": "spottor reads the file's inner attributes `#![cfg_attr(dylint_lib = \"LIB\", LEVEL(NAME, ..))]`, LEVEL one of `allow`, `warn`, `deny` and `forbid`, and takes the last that names the lint. `src/main.rs::lints::dev_lints::string_error` selects `dev_lints::string_error = deny`, so a change of level drifts the anchor, as `Cargo.toml::lints::clippy::unwrap_used` does in the manifest. A file that names the lint in no such attribute gives it no level, which PARSE-R014 reports. An item at that very path is selected as the item. `#![deny(..)]` for the lints of rustc and clippy is not read (PARSE-D009).",
+    "refs": [
+      {
+        "item": "PARSE-D015",
+        "revision": "36b81ded76e0"
+      },
+      {
+        "item": "PARSE-D009",
+        "revision": "fd3c1907a159"
+      }
+    ],
+    "as_of": {
+      "revision": "47c42b41e4d4",
+      "code": "60eb72841967"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "deferred",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE no item of a Rust file has the path `lints::LIB::NAME`, spottor SHALL select at that path the level the file's `cfg_attr(dylint_lib = \"LIB\", ..)` gives the lint.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
+    },
+    {
+      "parent": "NEED-007",
+      "revision": "a81c25a68a51",
+      "reason": "A lint of a dylint library can then be anchored as the enforcer of a requirement."
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/anchor/resolve.rs::<Resolver<'a>>::select",
+      "src/anchor/resolve.rs::<Resolver<'a>>::names_lint",
+      "src/parse/cargo.rs::dylint_level",
+      "src/parse/cargo.rs::<Lint>::dylint_from_path"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::an_item_at_a_lint_path_is_the_item_not_the_lint"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/cargo.rs::tests::a_dylint_level_is_read_from_the_crate_roots_cfg_attr_for_its_library"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/cargo.rs::tests::a_dylint_lint_is_named_by_lints_lib_name"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "PARSE-D015": {
+        "revision": "36b81ded76e0"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

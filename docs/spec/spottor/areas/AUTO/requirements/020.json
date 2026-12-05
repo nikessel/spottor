@@ -8,7 +8,7 @@
   "context": {
     "summary": "Code that several requirements anchor still has one mode, so the mode is recorded once per piece of code, on its record (AUTO-D015).",
     "overview": "A **code record** is an entry of `code.json`, keyed by selector, holding the hash and the mode of one anchored piece of code. Requirements name records by selector. It replaces the code mode per requirement of AUTO-R011. Where the records are kept is ANCHOR-D010.",
-    "detail": "```json\n{\"src/cli/commands/check.rs::run\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}\n```\n\nA record named by no requirement is an error (C012), and so is a requirement that names code with no record (C011). A record named only by retired requirements stays.",
+    "detail": "```json\n{\"src/cli/commands/check.rs::run\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}\n```\n\nA record named by no requirement and no guard is an error (C012), and so is a requirement that names code with no record (C011). A record named only by retired requirements stays.",
     "refs": [
       {
         "item": "AUTO-D015",
@@ -29,7 +29,7 @@
     ],
     "as_of": {
       "revision": "58c5425b6a68",
-      "code": "ffd644927ea9"
+      "code": "f5195650d7c6"
     }
   },
   "review": {
@@ -214,6 +214,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

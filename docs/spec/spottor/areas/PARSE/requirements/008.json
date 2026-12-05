@@ -1,5 +1,5 @@
 {
-  "title": "A lint enforcer is denied",
+  "title": "A lint enforcer of the manifest is denied",
   "status": {
     "active": {
       "since": "2026-11-25"
@@ -7,16 +7,20 @@
   },
   "context": {
     "summary": "A lint that only warns lets the build pass, so it enforces nothing; a lint enforcer has to fail the build when broken.",
-    "overview": "spottor reads the level from the root manifest's `[lints]`, then `[workspace.lints]`, as a string or a table with `level`. `deny` and `forbid` pass; `allow`, `warn` or no entry is P003 `lint-not-denied` in `check`, and `anchor` refuses the enforcer. A level set in the source (`#![deny(..)]`) or only through a group such as `clippy::pedantic` is not read, so such a lint cannot be an enforcer.",
+    "overview": "spottor reads the level from the root manifest's `[lints]`, then `[workspace.lints]`, as a string or a table with `level`. `deny` and `forbid` pass; `allow`, `warn` or no entry is P003 `lint-not-denied` in `check`, and `anchor` refuses the enforcer. A level set in the source (`#![deny(..)]`) or only through a group such as `clippy::pedantic` is not read, so such a lint cannot be an enforcer. A lint of a dylint library, which the manifest cannot set, is held by PARSE-R014.",
     "refs": [
       {
         "item": "PARSE-D009",
         "revision": "fd3c1907a159"
+      },
+      {
+        "item": "PARSE-R014",
+        "revision": "b6057e5dc0ac"
       }
     ],
     "as_of": {
-      "revision": "1df10bb0d908",
-      "code": "eef6d8f6a018"
+      "revision": "23fb0cf96846",
+      "code": "34b4943d6c71"
     }
   },
   "review": {
@@ -189,9 +193,81 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "IF a lint enforcer names a lint that the manifest does not deny, THEN spottor SHALL report an error.",
+  "statement": "IF a lint enforcer names a lint of the manifest that the manifest does not deny, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-007",

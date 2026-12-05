@@ -1,0 +1,132 @@
+{
+  "title": "How a guard with anchors is written",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "How a non-goal's file holds a guard that has enforcer anchors (MODEL-D045), and which builds of spottor can still read the spec. Three specs at format 0.1.0, spottor's, morphstate's and siglum's, hold guards as plain strings.",
+    "overview": "A non-goal's file holds `guards`, a list of strings. MODEL-D045 lets a guard hold enforcer anchors, each a class and a selector, as a requirement's `anchors.enforcer` does.\n\nSTORE-D015 rules the format version: a build reads a newer version only within its caret range, which below 1.0.0 is one minor number wide, and a change older builds cannot read moves that number. A newer version within the range is read with its unknown fields skipped, and never written (STORE-R014).\n\nIt touches the reading and writing of non-goals, `fmt`, and every repository that shares a spottor build.",
+    "detail": "**Scenario.** spottor anchors WONT-002's guard at a lint while morphstate's container still runs a build of 0.1.0. morphstate's own spec has no anchored guard.\n\n**Hard cases.**\n- *A spec at 0.1.0 that gains its first anchored guard.* It holds a shape a build of 0.1 cannot read, while its file still says 0.1.0.\n- *Order of guards.* Guards have no id; MODEL-D045 names one by its place in the list.\n- *An anchor removed.* A guard whose last anchor goes is a plain sentence again.",
+    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, outside the repository), which nikessel approved, listed among the points the agent would settle: format 0.2.0, with a guard written as a plain string still read, so the specs of all three repositories read unchanged.",
+    "refs": [
+      {
+        "item": "MODEL-D045",
+        "revision": "1eb0132b5e8a"
+      },
+      {
+        "item": "STORE-D015",
+        "revision": "4b9447d06f07"
+      },
+      {
+        "item": "STORE-R014",
+        "revision": "d86f9ec399ee"
+      }
+    ],
+    "as_of": {
+      "revision": "e2caa0d35fd1"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a non-goal write a guard that holds enforcer anchors, so that a binary of format 0.1 still reads what it can?",
+  "options": {
+    "always-object": {
+      "summary": "Every guard becomes an object, with an empty list where it holds no anchor.",
+      "gain": "One form to read and to write, and a guard gains anchors with no change of shape.",
+      "cost": "Every non-goal of every spec is written anew at its next write, and a build of 0.1 can read no spec that a newer build wrote.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"guards\": [{\"text\": \"A builder adds a sync service.\", \"enforcer\": []}]"
+        }
+      ]
+    },
+    "object-when-anchored": {
+      "summary": "A guard with anchors is an object of its text and its enforcer anchors; a guard with none stays a plain string. Since a build of 0.1 cannot read the object, the format version moves to 0.2.0 (STORE-D015).",
+      "gain": "Each anchor is held with the sentence it keeps; a spec with no anchored guard, as spottor's, morphstate's and siglum's are, reads and is written as before.",
+      "cost": "Two forms of guard to read; a build of 0.1 refuses a spec at 0.2.0, so a repository upgrades spottor before it anchors a guard.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"guards\": [\n  {\"text\": \"A builder lets spottor ... over the network.\",\n   \"enforcer\": [{\"class\": \"analysis\", \"selector\": \"src/main.rs::lints::spottor_lints::no_network\"}]},\n  \"A builder adds a sync service.\"\n]"
+        }
+      ]
+    },
+    "side-list": {
+      "summary": "Guards stay strings, and the non-goal gains a field `guard_anchors` keyed by each guard's place. A build of 0.1 skips the field, so the version moves only to 0.1.1.",
+      "gain": "Builds of 0.1 still read the spec, leaving the anchors out (STORE-R014).",
+      "cost": "An anchor is tied to its guard by a number, so putting guards in another order moves anchors to the wrong guard without notice; a build of 0.1 reads such a spec but cannot write it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"guards\": [\"A builder lets spottor ... over the network.\"],\n\"guard_anchors\": {\"1\": [{\"class\": \"analysis\", \"selector\": \"...\"}]}"
+        }
+      ]
+    }
+  },
+  "ruling": "A guard with enforcer anchors is written as an object of its text and its anchors, and a guard with none as a plain string.",
+  "chosen": {
+    "key": "object-when-anchored",
+    "because": "Each anchor stays with its guard, and a spec with no anchored guard reads as before."
+  },
+  "rejected": {
+    "always-object": "Every spec would change shape at its next write, for guards that hold nothing new.",
+    "side-list": "An anchor linked to its guard by a number moves to the wrong guard when the guards change order."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D045": {
+        "revision": "1eb0132b5e8a"
+      },
+      "STORE-D015": {
+        "revision": "4b9447d06f07"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "enforcer": "0634e4bf2df3",
+      "guard": "3a7474d5f1e7"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "nikessel approved a plan that named format 0.2.0 with plain-string guards still read; the shape of the object is the agent's."
+  }
+}

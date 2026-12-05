@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "When a lint counts as an enforcer of a requirement. A lint stops a build only when set to deny or forbid, and Rust lets that level be set in several places; this decides which of them spottor reads.",
-    "overview": "An analysis enforcer names a lint, such as `analysis:lint:clippy::unwrap_used`. At `deny` or `forbid` a broken lint fails the build; at `warn` it prints and the build passes, so it keeps nothing true.\n\nThe level can be set in the **manifest** (`Cargo.toml`), under `[lints]` or `[workspace.lints]`; in the source, with `#![deny(..)]` at a crate root; or for a whole group, such as `clippy::pedantic`. spottor reads files only and builds nothing (PARSE-D004).\n\nIt touches what a test enforcer must be (PARSE-D008) and whether a reader can tell built from planned (NEED-007).",
+    "overview": "An analysis enforcer names a lint, such as `analysis:lint:clippy::unwrap_used`. At `deny` or `forbid` a broken lint fails the build; at `warn` it prints and the build passes, so it keeps nothing true.\n\nThe level can be set in the **manifest** (`Cargo.toml`), under `[lints]` or `[workspace.lints]`; in the source, with `#![deny(..)]` at a crate root; or for a whole group, such as `clippy::pedantic`. spottor reads files only and builds nothing (PARSE-D004).\n\nIt touches what a test enforcer must be (PARSE-D008) and whether a reader can tell built from planned (NEED-007).\n\nA lint of a dylint library cannot be set in the manifest's `[lints]`; PARSE-D015 rules where its level is read, and PARSE-D014 that a lint set to warn never counts.",
     "detail": "**Scenario.** A requirement says no code may panic on a missing value, and is enforced by `clippy::unwrap_used`. Three packages set it in three ways:\n- `Cargo.toml` has `[lints.clippy] unwrap_used = \"deny\"`;\n- `src/lib.rs` starts with `#![deny(clippy::unwrap_used)]`;\n- `Cargo.toml` denies `clippy::restriction`, the group that holds it.\n\n**Hard cases.**\n- Any of these can be lowered for one item with `#[allow(..)]`, wherever the level was set; only `forbid` cannot be.\n- A package can have several crate roots: a library, binaries, tests, examples.\n- Which lints a group holds is known to clippy, and changes between Rust releases.\n- A command line or a CI script can pass `-D` flags that no file shows.\n\n**Comparable tools.** toulmin 0.6.0 checked that a lint enforcer was denied in the manifest.",
     "record": "The spec the agent drafted on 2026-11-25 (EV-006) listed it as draft SG-RUST-05, together with what a test enforcer must be, triaged auto: a proposal that follows from rulings already made, written unless its title read wrong. Its options weighed the test half only. On 2026-11-26, writing its context showed that PARSE-D006 answered two questions; it was split, this is the second, and the options other than the manifest were written then.",
     "refs": [
@@ -21,7 +21,7 @@
       },
       {
         "item": "PARSE-R008",
-        "revision": "1df10bb0d908"
+        "revision": "23fb0cf96846"
       },
       {
         "item": "NEED-007",
@@ -30,6 +30,14 @@
       {
         "item": "EV-006",
         "revision": "31ec2adc70ab"
+      },
+      {
+        "item": "PARSE-D015",
+        "revision": "36b81ded76e0"
+      },
+      {
+        "item": "PARSE-D014",
+        "revision": "0c94251dbba7"
       }
     ],
     "as_of": {
@@ -109,6 +117,54 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

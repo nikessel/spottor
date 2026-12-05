@@ -1,0 +1,127 @@
+{
+  "title": "A guard with no anchor is written as a string",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A spec whose guards hold no anchor keeps the form a binary of 0.1 reads, so a write by a newer binary changes no guard.",
+    "overview": "It holds for a guard that never had an anchor and for one whose last anchor was taken off. `fmt` writes the same form.",
+    "refs": [
+      {
+        "item": "STORE-D016",
+        "revision": "e2caa0d35fd1"
+      }
+    ],
+    "as_of": {
+      "revision": "feaa05e04f06",
+      "code": "1d37fdc02619"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "deferred",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL write a guard that holds no anchor as a string.",
+  "parents": [
+    {
+      "parent": "NEED-024",
+      "revision": "19fc7e573a7e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::<Guard as Serialize>::serialize"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/model/kinds.rs::tests::a_guard_is_written_as_its_sentence_until_it_holds_an_anchor"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_guard_holds_enforcer_anchors_that_check_reads_as_a_requirements"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "STORE-D016": {
+        "revision": "e2caa0d35fd1"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "guard": "3a7474d5f1e7",
+      "spottor": "582a21b00904"
+    }
+  }
+}

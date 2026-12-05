@@ -10,7 +10,7 @@
     "overview": "The requirement guide has a section on building one; the method guide and the rules of `anchor` say the same in a sentence each.",
     "as_of": {
       "revision": "e9b344530a11",
-      "code": "987863460ed9"
+      "code": "b44d087e7ff4"
     }
   },
   "review": {
@@ -89,6 +89,30 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

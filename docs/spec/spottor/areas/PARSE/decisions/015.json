@@ -1,0 +1,144 @@
+{
+  "title": "Where spottor reads the level of a dylint lint",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Where spottor reads the level of a lint of a **dylint library**, which cargo's `[lints]` cannot set. A lint is an enforcer only when denied (PARSE-D014), so spottor has to read its level from a file it can anchor.",
+    "overview": "A **dylint library** is a crate of lints that `cargo dylint` loads. cargo's `[lints]` names only the tools rust, clippy, rustdoc and cargo, so the level of a dylint lint is set where it is declared, in a crate root through `cfg_attr(dylint_lib = ..)`, or by flags in the command that runs the lints.\n\nAn anchor selects a file of the repository spottor runs in, or a part of one (ANCHOR-D013). A library of lints may live in another repository: siglum keeps the library `dev_lints` that spottor, morphstate and siglum share.\n\nIt touches PARSE-D009, which reads the manifest alone for the lints of rustc and clippy, and the enforcer anchors of every rule MODEL-D044 asks for.",
+    "detail": "**Scenario.** spottor loads `dev_lints` from siglum's repository. Its lint `string_error` holds a requirement of spottor's. spottor's code has a library and a binary, so two crate roots.\n\n**Hard cases.**\n- *A real item at the selector's path.* A module `lints` holding an item named after the library could collide with `FILE::lints::LIB::NAME`.\n- *Several attributes.* One root can set one lint several times; the last one counts, as rustc reads them.\n- *Several crates.* A level in `src/lib.rs` holds for the library alone; the binary sets its own.\n- *An attribute for rustc.* `#![deny(clippy::unwrap_used)]` in a crate root is another way to set a lint, which PARSE-D009 left unread.\n\n**Comparable tools.** dylint documents both the declared level and the crate-root `cfg_attr(dylint_lib = ..)`; lumi-docs sets levels through flags in its run script.",
+    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, outside the repository) asked nikessel where a dylint lint's level is set, with three answers: where the lint is declared together with the crate root, a warn level under a run that denies warnings, or `DYLINT_RUSTFLAGS` in a script. PARSE-D014 holds the part on warn. Writing the spec showed that the declaration of a shared library lives in another repository.",
+    "refs": [
+      {
+        "item": "PARSE-D009",
+        "revision": "fd3c1907a159"
+      },
+      {
+        "item": "PARSE-D014",
+        "revision": "0c94251dbba7"
+      },
+      {
+        "item": "ANCHOR-D013",
+        "revision": "7d1366fff9bf"
+      },
+      {
+        "item": "MODEL-D044",
+        "revision": "2d72e75c4b18"
+      }
+    ],
+    "as_of": {
+      "revision": "36b81ded76e0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "cargo's `[lints]` cannot set a lint of a dylint library: where does spottor read the level of such a lint?",
+  "options": {
+    "crate-root": {
+      "summary": "In a crate root's attributes `#![cfg_attr(dylint_lib = \"LIB\", LEVEL(NAME, ..))]`. The selector `FILE::lints::LIB::NAME` names the file and the lint, and what it selects is `LIB::NAME = LEVEL`, as a lint of the manifest is selected as `Cargo.toml::lints::TOOL::NAME`.",
+      "gain": "The level is written in the repository, where spottor anchors, even for a library of lints kept in another repository; a change of level drifts the anchor; the lints of rustc and clippy are still read from the manifest alone.",
+      "cost": "A level set in one crate root holds for that crate only, so a package with a library and binaries sets it in each root and anchors each one; spottor reads attributes in source, which PARSE-D009 avoided for the lints of rustc and clippy.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// src/main.rs\n#![cfg_attr(dylint_lib = \"dev_lints\", deny(string_error))]\n// selector: src/main.rs::lints::dev_lints::string_error   selects: dev_lints::string_error = deny"
+        }
+      ]
+    },
+    "declaration": {
+      "summary": "Where the lint is declared, from the level in `declare_late_lint!(.., Deny, ..)`, and from a crate root's `cfg_attr` where a crate changes it.",
+      "gain": "A lint declared at deny is denied in every crate that loads it, with nothing to write in each crate root.",
+      "cost": "A shared library of lints is kept in another repository (siglum keeps the shared `dev_lints`), and spottor anchors only content inside the repository; two places hold one level.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "declare_late_lint! { pub STRING_ERROR, Deny, \"a function returns Result<_, String>\" }"
+        }
+      ]
+    },
+    "manifest-only": {
+      "summary": "Only the manifest's `[lints]` is read, as PARSE-D009 rules, so a lint of a dylint library is never an enforcer.",
+      "gain": "Nothing changes, and one file holds every level spottor reads.",
+      "cost": "cargo's `[lints]` holds only rust, clippy, rustdoc and cargo, so no lint of a dylint library can hold a requirement, and most lints MODEL-D044 asks for are dylint lints."
+    },
+    "rustflags": {
+      "summary": "In `DYLINT_RUSTFLAGS`, such as `-D dev_lints::string_error`, set in a script of the repository, such as `lints/run.sh`, that spottor reads.",
+      "gain": "One place holds the level of every lint of every library, beside the command that runs them.",
+      "cost": "A third place for levels; the shape of the script becomes part of spottor's format; a run outside the script has no levels at all.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "sh",
+          "text": "DYLINT_RUSTFLAGS='-D dev_lints::string_error' cargo dylint --all"
+        }
+      ]
+    }
+  },
+  "ruling": "spottor reads the level of a dylint lint from the attributes `#![cfg_attr(dylint_lib = \"LIB\", LEVEL(NAME))]` of the Rust file its selector names.",
+  "chosen": {
+    "key": "crate-root",
+    "because": "The level is then written and checked in the repository itself, wherever the library of lints is kept."
+  },
+  "rejected": {
+    "declaration": "A shared library of lints declares its lints in another repository, where spottor cannot anchor.",
+    "manifest-only": "No lint of a dylint library could then hold a requirement.",
+    "rustflags": "The shape of a script would become part of the format, and a run outside the script loses the levels."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      },
+      "PARSE-D009": {
+        "revision": "fd3c1907a159"
+      },
+      "PARSE-D014": {
+        "revision": "0c94251dbba7"
+      }
+    },
+    "terms": {
+      "selector": "d68ce6501eab",
+      "spottor": "582a21b00904"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "nikessel took deny with the crate root among the places read; the agent left out where a lint is declared, which for a shared library is outside the repository."
+  }
+}
