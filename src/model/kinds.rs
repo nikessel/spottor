@@ -515,6 +515,10 @@ impl ContentHash {
     }
 
     /// Parse a hash.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is not 12 to 64 lower-case hex digits.
     pub fn parse(s: &str) -> Result<ContentHash, ContentHashError> {
         let ok = (12..=64).contains(&s.len())
             && s.bytes()

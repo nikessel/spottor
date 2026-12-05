@@ -21,6 +21,12 @@ pub struct LintTextArgs {
 }
 
 /// Run `lint-text`: print each finding, and exit 1 when one is at deny level.
+///
+/// # Errors
+///
+/// Fails outside a repository, without one spec, or when the configuration or the vocabulary does
+/// not read; with `CliError::Usage` when the spec cannot be read or `--area` names no area of it;
+/// and with `CliError::Output` when the findings cannot be written.
 pub fn run(env: &Env, args: LintTextArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;

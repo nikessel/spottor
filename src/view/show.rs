@@ -54,6 +54,12 @@ pub enum ShowError {
 }
 
 /// Find the item `id` names, following moves; also returns the old ids passed on the way.
+///
+/// # Errors
+///
+/// Fails with `ShowError::NoSuchItem` when no item or tombstone has the id, `ShowError::Erased`
+/// when the item was erased, `ShowError::MovedToNothing` when a move leads to an id that names no
+/// item, and `ShowError::MoveLoop` when the moves loop.
 pub fn find<'a>(
     spec: &'a Spec,
     id: &ItemId,
@@ -532,6 +538,11 @@ fn cut(
 
 /// Gather what `show` prints of the item `id` names (following moves), as of `today`, to the
 /// depth asked for.
+///
+/// # Errors
+///
+/// Fails as [`find`] does when the id names no item, and with `ShowError::Json` when the item
+/// cannot be turned into JSON.
 pub fn show(spec: &Spec, id: &ItemId, today: Date, depth: Depth) -> Result<Shown, ShowError> {
     let (id, item, moved_from) = find(spec, id)?;
     let links = out_links(item)

@@ -72,6 +72,12 @@ pub struct StatusArgs {
 }
 
 /// Run `status`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, the change refusing when the item does not exist, is retired
+/// or is in that state already, or when the cause is missing, given without `retired`, or does not
+/// fit the item.
 pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
     let today = env.today;
     transact(env, |spec| {

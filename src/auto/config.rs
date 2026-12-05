@@ -132,6 +132,10 @@ impl Default for ActivitySection {
 
 impl ActivitySection {
     /// The section in force: as configured, or every default when no file sets it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::Section` when `[activity]` is set but does not read.
     pub fn of(config: &Config) -> Result<ActivitySection, ConfigError> {
         // An absent section means its defaults; a malformed one is the error above.
         Ok(config

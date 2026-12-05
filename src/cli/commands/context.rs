@@ -87,6 +87,10 @@ pub struct RefEntry {
 
 impl ContextFile {
     /// Read a context file.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Usage` when the file cannot be read or is not a context file.
     pub fn read(path: &Path) -> Result<ContextFile, CliError> {
         let text = fs::read_to_string(path)
             .map_err(|e| CliError::Usage(format!("cannot read {}: {e}", path.display())))?;
@@ -129,6 +133,12 @@ pub struct ContextEdit {
 
 /// Apply an edit to the context of an item, then pin every reference and the item's revision and
 /// code as they are now: the context explains them as of this write.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::NoSuchItem` when the item, or an item a new reference names, does not
+/// exist, and with `ChangeError::Refused` when the item is retired, a reference to remove is not
+/// there, a quote is empty, or a reference names an erased item.
 pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<(), ChangeError> {
     let missing = || ChangeError::NoSuchItem(id.clone());
     let old = spec
@@ -209,6 +219,11 @@ fn quoted(s: &str) -> Result<(ItemId, Option<String>), CliError> {
 }
 
 /// Run `context`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the context file does not read or a quote is not ID=TEXT,
+/// and as `apply::transact` and `write_context` do otherwise.
 pub fn run(env: &Env, a: ContextArgs) -> Result<u8, CliError> {
     let mut edit = match &a.file {
         Some(p) => ContextFile::read(p)?.into_edit(),

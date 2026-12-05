@@ -140,6 +140,12 @@ impl Refusal {
 /// pre-release or build part, one that is not the next patch, minor or major of the last release
 /// done, or a changed locked item that it cannot carry or whose change waits for a later
 /// planned release. The first release takes any version, and has no kind.
+///
+/// # Errors
+///
+/// Fails with every refusal at once: one of the version when it has a pre-release or build part or
+/// is not a next release, else one per changed locked item the release cannot carry or whose change
+/// is aimed at a later planned release.
 pub fn check(spec: &Spec, version: &Version) -> Result<Option<ReleaseKind>, Vec<Refusal>> {
     if !is_plain(version) {
         return Err(vec![Refusal::version(format!(
@@ -206,6 +212,12 @@ pub enum ShipError {
 /// the planned releases at or below it, pin the lock of each changed locked item it ships at the
 /// item's revision now (a retired one loses its lock), and start the review of the items it
 /// ships that are not locked.
+///
+/// # Errors
+///
+/// Fails with `ShipError::Refused` when [`check`] refuses the release, and `ShipError::Numbers`
+/// when it starts a review but the file of retired check-ins does not read, so the next check-in
+/// number is unknown.
 pub fn ship(
     spec: &mut Spec,
     version: &Version,

@@ -91,6 +91,13 @@ const LOCK_CONFLICTS: [&str; 7] = [
 ];
 
 /// Run `amend`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact_why` does, with `ChangeError::NoSuchItem` when the item does not
+/// exist, and with `ChangeError::Refused` when the amendment does not fit the item: it is retired,
+/// its kind holds no such field, it is locked already or not locked, or an enforcer reason is
+/// malformed. `amend area` and `amend spec` fail as `run_area` and `run_spec` do.
 pub fn run(env: &Env, cmd: AmendCommand) -> Result<u8, CliError> {
     match cmd {
         AmendCommand::Item(a) => match (&a.locked, &a.unlocked) {

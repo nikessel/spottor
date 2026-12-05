@@ -110,6 +110,10 @@ pub struct Commit(pub String);
 
 impl Git {
     /// The git repository of `repo`, or an error naming the command that needs it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Absent` when the repository has no git directory.
     pub fn of(repo: &Repo, command: &'static str) -> Result<Git, GitError> {
         match &repo.git_dir {
             Some(_) => Ok(Git {
@@ -165,6 +169,12 @@ impl Git {
     }
 
     /// Whether a revision names a commit; its full id if so.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Spawn` when git cannot be started, `GitError::Failed` when it exits
+    /// with a status other than zero or one, and `GitError::Output` when the id it prints is not
+    /// UTF-8.
     pub fn find_commit(&self, rev: &str) -> Result<Option<Commit>, GitError> {
         let spec = format!("{rev}^{{commit}}");
         let args = ["rev-parse", "--verify", "--quiet", spec.as_str()];
@@ -175,12 +185,23 @@ impl Git {
     }
 
     /// The commit a revision names, or an error saying it names none.
+    ///
+    /// # Errors
+    ///
+    /// Fails as `Git::find_commit` does, and with `GitError::NoCommit` when the revision names no
+    /// commit.
     pub fn commit(&self, rev: &str) -> Result<Commit, GitError> {
         self.find_commit(rev)?
             .ok_or_else(|| GitError::NoCommit(rev.to_owned()))
     }
 
     /// The main branch: the configured one, else `origin/HEAD`, then `main`, then `master`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::NoMainBranch` when there is no configured branch, no `origin/HEAD`, no
+    /// `main` and no `master`; and with `GitError::Spawn`, `GitError::Failed` or `GitError::Output`
+    /// when git cannot be run or answers wrongly.
     pub fn main_branch(&self, configured: Option<&str>) -> Result<MainBranch, GitError> {
         if let Some(c) = configured {
             return Ok(MainBranch {
@@ -216,6 +237,12 @@ impl Git {
     }
 
     /// The best common ancestor of two commits, if they have one.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Spawn` when git cannot be started, `GitError::Failed` when it exits
+    /// with a status other than zero or one, and `GitError::Output` when the id it prints is not
+    /// UTF-8.
     pub fn merge_base(&self, a: &Commit, b: &Commit) -> Result<Option<Commit>, GitError> {
         let args = ["merge-base", a.0.as_str(), b.0.as_str()];
         match self.probe(&args)? {
@@ -226,6 +253,12 @@ impl Git {
 
     /// Copy the files under `path` (relative to the root) at `commit` into `into`, keeping their
     /// paths. Returns whether the commit holds anything there.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Spawn` or `GitError::Failed` when git cannot list or read the files,
+    /// `GitError::Output` when its output cannot be read, and `GitError::Io` when a file cannot be
+    /// written under `into`.
     pub fn export(&self, commit: &Commit, path: &Path, into: &Path) -> Result<bool, GitError> {
         let rel = path.to_string_lossy().into_owned();
         let mut ls_args = vec!["ls-tree", "-r", "-z", commit.0.as_str()];
@@ -316,6 +349,12 @@ impl Git {
     /// The spec at `rel` (relative to the root) as of a commit, copied out of git into spottor's
     /// own directory and loaded from there; `None` when the commit holds no spec at that path.
     /// The copy is removed again before this returns.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Io` when the scratch directory cannot be cleared or written,
+    /// `GitError::Load` when the spec at the commit does not load, and as `Git::export` does when
+    /// git cannot copy the files out.
     pub fn spec_at(
         &self,
         repo: &Repo,
@@ -354,6 +393,11 @@ impl Drop for Snapshot {
 
 impl Git {
     /// The whole tree of a commit, copied out of git.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `GitError::Io` when the scratch directory cannot be cleared, made or written, and
+    /// as `Git::export` does when git cannot copy the tree out.
     pub fn snapshot(
         &self,
         repo: &Repo,

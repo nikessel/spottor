@@ -14,6 +14,12 @@ use crate::write::diff::unified;
 pub struct RenderArgs {}
 
 /// Run `render`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without a spec, when the lock is held, when a spec's files or its
+/// views on disk cannot be read, or when a view cannot be written or removed. A spec that does not
+/// read gives an exit code instead.
 pub fn run(env: &Env, _args: RenderArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let _lock = if env.run == Run::Write {

@@ -19,6 +19,10 @@ pub struct EmptyText;
 
 impl NonEmptyText {
     /// The text, unless it is empty or only white space.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is empty or only white space.
     pub fn new(s: impl Into<String>) -> Result<NonEmptyText, EmptyText> {
         let s = s.into();
         if s.trim().is_empty() {

@@ -65,6 +65,13 @@ pub(super) fn save(
 }
 
 /// Run `active`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without one spec, or when `[activity]` does not read; with
+/// `AutoError::AgentToggle` when an agent toggles, and with `AutoError::NotActive` when `off`
+/// finds no open period. Fails too when the lock is held, or when the activity log or the
+/// current-spec file cannot be read or written.
 pub fn run(env: &Env, args: ActiveArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;

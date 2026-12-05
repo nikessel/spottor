@@ -70,6 +70,11 @@ struct List {
 }
 
 /// The file that lists the allowed parsers.
+///
+/// # Errors
+///
+/// Fails with `TrustError::NoHome` when neither `XDG_CONFIG_HOME` nor `HOME` is set to a non-empty
+/// value.
 pub fn list_path() -> Result<PathBuf, TrustError> {
     let base = match (
         std::env::var_os("XDG_CONFIG_HOME"),
@@ -101,6 +106,10 @@ fn read_list(path: &Path) -> Result<List, TrustError> {
 
 /// The hash over the command and each of its words that names a file in the repository.
 /// A hash of the parser's command and of each program file it names, as they are now.
+///
+/// # Errors
+///
+/// Fails with `TrustError::Program` when a program file the command names cannot be read.
 pub fn programs(repo: &Repo, spec: &CustomSpec) -> Result<String, TrustError> {
     let mut all = Vec::new();
     for word in &spec.command {
@@ -126,6 +135,12 @@ fn entry(repo: &Repo, spec: &CustomSpec) -> Result<Allowed, TrustError> {
 }
 
 /// Whether the user allowed this parser, as its programs are now.
+///
+/// # Errors
+///
+/// Fails with `TrustError::NoHome` when there is no configuration directory, `TrustError::Read` or
+/// `TrustError::Malformed` when the list cannot be read, and `TrustError::Program` when a program
+/// file cannot be read.
 pub fn is_allowed(repo: &Repo, spec: &CustomSpec) -> Result<bool, TrustError> {
     let list = read_list(&list_path()?)?;
     let want = entry(repo, spec)?;
@@ -134,6 +149,12 @@ pub fn is_allowed(repo: &Repo, spec: &CustomSpec) -> Result<bool, TrustError> {
 
 /// Allow a parser (replacing an earlier entry for the same repository and extension); the list is
 /// written only when `write` is set (a dry run checks the parser and writes nothing).
+///
+/// # Errors
+///
+/// Fails with `TrustError::NoHome` when there is no configuration directory, `TrustError::Read` or
+/// `TrustError::Malformed` when the list cannot be read, `TrustError::Program` when a program file
+/// cannot be read, and `TrustError::Write` when the list cannot be written.
 pub fn allow(repo: &Repo, spec: &CustomSpec, write: bool) -> Result<(), TrustError> {
     let path = list_path()?;
     let mut list = read_list(&path)?;
@@ -149,6 +170,12 @@ pub fn allow(repo: &Repo, spec: &CustomSpec, write: bool) -> Result<(), TrustErr
 
 /// Withdraw the allowance of the parser for an extension in a repository; the list is written only
 /// when `write` is set.
+///
+/// # Errors
+///
+/// Fails with `TrustError::NoHome` when there is no configuration directory, `TrustError::Read` or
+/// `TrustError::Malformed` when the list cannot be read, and `TrustError::Write` when it cannot be
+/// written.
 pub fn revoke(repo: &Repo, ext: &str, write: bool) -> Result<bool, TrustError> {
     let path = list_path()?;
     let mut list = read_list(&path)?;

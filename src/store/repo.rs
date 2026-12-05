@@ -44,6 +44,11 @@ fn io_err(path: &Path) -> impl FnOnce(io::Error) -> RepoError + '_ {
 impl Repo {
     /// Find the repository at or above `start`: the nearest `.git`, else the nearest `spottor.toml`,
     /// else `start` itself without git.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when `start` cannot be made canonical (it does not exist, say),
+    /// and as [`Repo::find`] does.
     pub fn discover(start: &Path) -> Result<Repo, RepoError> {
         let start = fs::canonicalize(start).map_err(io_err(start))?;
         Ok(Self::find(&start)?.unwrap_or_else(|| Repo {
@@ -56,6 +61,11 @@ impl Repo {
 
     /// The repository at or above `start` (canonical), or `None` when there is neither a `.git`
     /// nor a `spottor.toml` at or above it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when a `.git` file cannot be read, and `RepoError::BadGitFile`
+    /// when it does not start with `gitdir:`.
     pub fn find(start: &Path) -> Result<Option<Repo>, RepoError> {
         for dir in start.ancestors() {
             let dot_git = dir.join(".git");
@@ -127,6 +137,10 @@ impl Repo {
     }
 
     /// The specs at or below `under`: each directory holding `spec.json`, not looking inside a spec.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when a directory or its entries cannot be read.
     pub fn find_specs(&self, under: &Path) -> Result<Vec<PathBuf>, RepoError> {
         let mut found = Vec::new();
         let mut stack = vec![under.to_owned()];

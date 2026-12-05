@@ -27,11 +27,20 @@ pub struct WriteError {
 }
 
 /// Write `bytes` to `path` atomically: a reader sees the old file or the new one, never a mix.
+///
+/// # Errors
+///
+/// Fails when the directory cannot be made, or the temporary file cannot be written, synced or
+/// renamed over `path`; the temporary file is removed again, and the error says if that failed too.
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), WriteError> {
     write_with(path, bytes, &mut |_| Ok(()))
 }
 
 /// Remove a file, syncing its directory.
+///
+/// # Errors
+///
+/// Fails when the file cannot be removed (it is absent, say) or its directory cannot be synced.
 pub fn remove(path: &Path) -> Result<(), WriteError> {
     let err = |source| WriteError {
         path: path.to_owned(),

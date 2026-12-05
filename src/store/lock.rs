@@ -49,6 +49,12 @@ pub struct LockGuard {
 
 impl LockGuard {
     /// Take the lock at `path`, refusing at once if it exists.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `LockError::Held` when a live process holds the lock, `LockError::Stale` when the
+    /// process the lock names is gone, and `LockError::Io` when the lock cannot be created, written
+    /// or read.
     pub fn acquire(path: &Path) -> Result<LockGuard, LockError> {
         let io_err = |source| LockError::Io {
             path: path.to_owned(),

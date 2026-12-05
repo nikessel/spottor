@@ -130,6 +130,11 @@ pub enum CargoError {
 }
 
 /// The level the manifest gives a lint in `[lints]`, else in `[workspace.lints]`.
+///
+/// # Errors
+///
+/// Fails with `CargoError::Toml` when the manifest is not TOML, and `CargoError::BadLevel` when the
+/// level it gives the lint is not a lint level.
 pub fn lint_level(manifest: &str, lint: &Lint) -> Result<Option<LintLevel>, CargoError> {
     let table: toml::Table =
         toml::from_str(manifest).map_err(|e| CargoError::Toml(e.to_string()))?;

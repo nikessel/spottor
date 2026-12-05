@@ -17,6 +17,11 @@ pub struct RelPath(String);
 
 impl RelPath {
     /// Parse a relative path: no leading `/`, no `.` or `..` and no empty component.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `SelectorError::BadPath` when the path is empty, starts with `/`, holds a `\`, or
+    /// has an empty, `.` or `..` component.
     pub fn parse(s: &str) -> Result<RelPath, SelectorError> {
         let ok = !s.is_empty()
             && !s.starts_with('/')
@@ -164,6 +169,11 @@ fn split_path(s: &str) -> (&str, &str) {
 /// A selector typed in `base`, a directory relative to the root (`""` at the root), written
 /// relative to the root: its path joined to `base`, with `.` and `..` resolved by their text alone,
 /// so that it can name content that is gone.
+///
+/// # Errors
+///
+/// Fails with `SelectorError::BadPath` when the path is absolute, and with
+/// `SelectorError::LeavesRoot` when its `..` climb above the root.
 pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
     let (path, rest) = split_path(s);
     if path.starts_with('/') {
@@ -186,6 +196,12 @@ pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
 
 impl Target {
     /// Parse a selector.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `SelectorError::BadPart`, `BadHeading` or `BadLines` when the part path, the slug
+    /// or the line range is malformed, and with `SelectorError::BadPath` when the path is not a
+    /// relative path.
     pub fn parse(s: &str) -> Result<Target, SelectorError> {
         if let Some((file, rest)) = s.split_once("::") {
             let path = split_part_path(rest);

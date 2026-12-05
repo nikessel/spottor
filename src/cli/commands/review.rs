@@ -57,6 +57,11 @@ pub struct DeclareArgs {
 
 impl DeclareArgs {
     /// Declare the named event a point waits on, if asked.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ChangeError::Refused` when the point names no event, and as `change::declare`
+    /// does when the event cannot be declared.
     pub fn apply(
         &self,
         spec: &mut Spec,
@@ -89,6 +94,13 @@ fn parse_link(s: &str) -> Cited {
 }
 
 /// Open a transaction on the one spec, apply a change, check, and write (or show the diff).
+///
+/// # Errors
+///
+/// Fails outside a repository, without one spec to write to, when the configuration does not read,
+/// or when the author cannot be named. Fails with `CliError::Tx` when the spec does not load or
+/// its lock is held, when the change refuses, when the changed spec adds errors or breaks a limit
+/// on automation, or when the write does not go through.
 pub fn write_change(
     env: &Env,
     describe: &str,
@@ -116,6 +128,12 @@ pub fn write_change(
 }
 
 /// Run `review`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the target or the next point does not parse, and as
+/// `write_change` does otherwise: the change refuses when the target does not exist or is retired,
+/// the review is recorded for someone else, or it asks for what the target cannot hold.
 pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
     let target = parse_target(&args.target).map_err(usage)?;
     let next = args

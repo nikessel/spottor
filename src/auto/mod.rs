@@ -113,6 +113,13 @@ pub struct TxState {
 
 impl TxState {
     /// On opening a write: read `[activity]` and refuse a write to another spec where configured.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `AutoError::Config` when `[activity]` does not read, with `AutoError::OtherSpec`
+    /// when the write goes to another spec than the current one and that is refused, with
+    /// `AutoError::Io` when the current-spec file cannot be read, and with `AutoError::Time` when
+    /// the clock reads a time out of range.
     pub fn open(repo: &Repo, dir: &Path, config: &Config) -> Result<TxState, AutoError> {
         let settings = ActivitySection::of(config)?;
         let other = activity::other_than_current(repo, dir)?;
@@ -140,6 +147,12 @@ impl TxState {
 
     /// After the change is made in memory: hold writes needing an owner to an active one, where
     /// the configuration enforces it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `AutoError::NoOwnerActive` when the write needs an owner, none is active, and
+    /// the configuration refuses it; and with `AutoError::MalformedLog` or `AutoError::Io` when an
+    /// activity log it reads does not parse or cannot be read.
     pub fn applied(
         &mut self,
         before: &Spec,

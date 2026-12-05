@@ -274,6 +274,11 @@ fn seg_match(want: &str, have: &str) -> Option<SegMatch> {
 }
 
 /// The part a written path names: exactly, else through impl blocks (an inherent impl first).
+///
+/// # Errors
+///
+/// Fails with `ResolveError::NoPart` when no part matches the path, and with
+/// `ResolveError::Ambiguous` when several match it equally well.
 pub fn find_part<'p>(
     parts: &'p [Part],
     want: &[String],
@@ -400,6 +405,13 @@ impl<'a> Resolver<'a> {
     }
 
     /// What a selector selects now.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ResolveError::Missing` or `ResolveError::IsDir` when the path is not there as
+    /// named; with `PastEnd`, `NoHeading`, `NoPart`, `Ambiguous` or `NoLint` when the file holds no
+    /// such selection; with `Unreadable` or `Manifest` when the file does not parse; and with
+    /// `Content` when the working tree cannot be listed, read or hashed.
     pub fn select(&self, t: &Target) -> Result<Selected, ResolveError> {
         let blob = |bytes: Vec<u8>, lines| Selected {
             id: self.wt.format().blob(&bytes),
@@ -528,6 +540,11 @@ impl<'a> Resolver<'a> {
 
     /// The canonical selector of what a selector selects now (a part's full path, a heading's
     /// slug), so the spec holds one spelling.
+    ///
+    /// # Errors
+    ///
+    /// Fails, for a part selector, as `Resolver::select` does when the file is not there, does not
+    /// parse, or has no single part with the path.
     pub fn canonical(&self, t: &Target) -> Result<Target, ResolveError> {
         match t {
             Target::Part { file, path } if !self.names_lint(file, path)? => {
@@ -556,6 +573,11 @@ impl<'a> Resolver<'a> {
 
     /// Search for reviewed content that its selector no longer selects: in the same file, or in
     /// the file git saw it renamed to.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ResolveError::Content` when the working tree cannot be listed, read or hashed,
+    /// or git cannot give its renames; a file that does not parse is searched no further.
     pub fn relocate(&self, t: &Target, reviewed: &ContentHash) -> Result<Relocation, ResolveError> {
         let file = t.path();
         let here = if self.wt.is_file(file.as_str())? {

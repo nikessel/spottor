@@ -100,6 +100,11 @@ pub enum ParentId {
 
 impl ParentId {
     /// Parse an id of one of the three kinds.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and as
+    /// `ItemId::parse` does when it is no id.
     pub fn parse(s: &str) -> Result<ParentId, IdError> {
         match ItemId::parse(s)? {
             ItemId::Need(n) => Ok(ParentId::Need(n)),

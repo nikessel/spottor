@@ -608,6 +608,15 @@ fn made(
 }
 
 /// Run `new <kind>`.
+///
+/// # Errors
+///
+/// `new spec` fails as `init::run_new` does. The other kinds fail outside a repository, without one
+/// spec to write to, when the configuration does not read, or when the author cannot be named; with
+/// `CliError::Usage` when a context, options or report file cannot be read or is malformed; and
+/// with `CliError::Tx` when the spec does not load or its lock is held, a value is malformed or
+/// names an item or area that does not exist (`ChangeError`), the new item adds errors or breaks a
+/// limit on automation, or the write does not go through.
 pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
     let cmd = match cmd {
         NewCommand::Spec(a) => return super::init::run_new(env, a),

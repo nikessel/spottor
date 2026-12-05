@@ -51,6 +51,10 @@ fn parse_state(s: &str) -> Option<StateReached> {
 pub struct TargetTextError(pub String);
 
 /// Parse a deferral target: an item id, else an area code.
+///
+/// # Errors
+///
+/// Fails when the text is neither an item id nor, when it has no `-`, an area code.
 pub fn parse_target(s: &str) -> Result<DeferTarget, TargetTextError> {
     match ItemId::parse(s) {
         Ok(id) => Ok(DeferTarget::Item(id)),
@@ -62,6 +66,12 @@ pub fn parse_target(s: &str) -> Result<DeferTarget, TargetTextError> {
 }
 
 /// Parse a point.
+///
+/// # Errors
+///
+/// Fails when the text is not a date, an event name, or `TARGET:WORD` with a word the target can
+/// reach (`ACT-back`, `built` for an area, `written` for a report, a state or a confidence for an
+/// item).
 pub fn parse_point(s: &str) -> Result<Point, PointTextError> {
     let err = || PointTextError(s.to_owned());
     if s.as_bytes().first().is_some_and(u8::is_ascii_digit) {
@@ -128,6 +138,11 @@ impl FromStr for GradeText {
 impl GradeText {
     /// The grade, with the point the configuration gives an item of `kind` at this confidence
     /// when the text names none.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text names no point and the configured wait from today is past the last date
+    /// spottor can hold.
     pub fn resolve(
         &self,
         review: &ReviewSection,

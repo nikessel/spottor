@@ -465,6 +465,10 @@ impl FromStr for Mode {
 }
 
 /// Parse the mode of a new write: any mode but an old record's `before:OLD`.
+///
+/// # Errors
+///
+/// Fails, with the text clap shows, when `s` is not a mode or is an old record's `before:OLD`.
 pub fn new_mode(s: &str) -> Result<Mode, String> {
     let m: Mode = s.parse().map_err(|e: ModeError| e.to_string())?;
     if m.is_new() {

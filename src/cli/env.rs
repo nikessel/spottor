@@ -54,6 +54,10 @@ pub struct Env {
 
 impl Env {
     /// Resolve from the parsed command line.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Output` when the current directory cannot be read.
     pub fn from_cli(cli: &Cli) -> Result<Env, CliError> {
         // Canonical, as the root is: a symlinked directory then still lies inside the root.
         let cwd = std::env::current_dir()?;
@@ -85,6 +89,11 @@ impl Env {
     }
 
     /// The repository.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Repo` when the start directory cannot be resolved, or a `.git` file on
+    /// the way up cannot be read or names no `gitdir:`.
     pub fn repo(&self) -> Result<Repo, CliError> {
         Ok(Repo::discover(self.start())?)
     }
@@ -101,6 +110,11 @@ impl Env {
 
     /// The specs a run covers: `--spec`; else, with `--repo`, each spec in the repository; else the
     /// spec around where it runs, else those below it, else the one spec of the repository.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Usage` when the `--spec` directory does not exist, and with
+    /// `CliError::Repo` when a directory searched for specs cannot be read.
     pub fn specs(&self, repo: &Repo) -> Result<Vec<PathBuf>, CliError> {
         if let Some(s) = &self.spec {
             let abs = if s.is_absolute() {
@@ -128,6 +142,10 @@ impl Env {
     }
 
     /// The specs a run covers, at least one.
+    ///
+    /// # Errors
+    ///
+    /// Fails as `Env::specs` does, and with `CliError::Usage` when the run covers no spec.
     pub fn some_specs(&self, repo: &Repo) -> Result<Vec<PathBuf>, CliError> {
         let specs = self.specs(repo)?;
         if !specs.is_empty() {
@@ -144,6 +162,11 @@ impl Env {
     }
 
     /// The one spec a write goes to.
+    ///
+    /// # Errors
+    ///
+    /// Fails as `Env::some_specs` does, and with `CliError::Usage` when the run covers more than
+    /// one spec.
     pub fn one_spec(&self, repo: &Repo) -> Result<PathBuf, CliError> {
         let mut specs = self.some_specs(repo)?;
         match specs.len() {
@@ -164,12 +187,24 @@ impl Env {
     }
 
     /// The configuration for a spec directory.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Config` when the root has two configuration files, the directory lies
+    /// outside the repository, or a `spottor.toml` on the way down cannot be read or is wrong.
     pub fn config(&self, repo: &Repo, dir: &Path) -> Result<Config, CliError> {
         Ok(Config::load(repo, dir)?)
     }
 
     /// Who writes: an agent from `SPOTTOR_AGENT` (`name/model`) acting `--for` an owner, else a
     /// person from `--author` or git's `user.name`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Usage` when `SPOTTOR_AGENT` is not UTF-8 `NAME/MODEL`, when an agent
+    /// writes without `--for`, when `--for` or the mode delegated come without `SPOTTOR_AGENT`, or
+    /// when a person has neither `--author` nor git's `user.name`; and with `CliError::Output` when
+    /// git cannot be run.
     pub fn writer(&self, repo: &Repo) -> Result<Writer, CliError> {
         let author = match std::env::var("SPOTTOR_AGENT") {
             Ok(agent) => {

@@ -28,6 +28,10 @@ pub struct RetiredFile<I, T> {
 }
 
 /// Every file of the spec in canonical form, by path relative to the spec directory.
+///
+/// # Errors
+///
+/// Fails when a file cannot be serialized to JSON.
 pub fn render(spec: &Spec) -> Result<BTreeMap<PathBuf, Vec<u8>>, CanonicalError> {
     let mut out = BTreeMap::new();
     let mut put = |path: PathBuf, text: String| {

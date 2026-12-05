@@ -21,6 +21,12 @@ pub struct ShowArgs {
 }
 
 /// Run `show`.
+///
+/// # Errors
+///
+/// Fails outside a repository or without one spec; with `CliError::Load` or `CliError::Usage`
+/// when the spec cannot be read; and with `CliError::Show` when an id names no item (it was erased,
+/// or never given) or an item cannot be turned into JSON.
 pub fn run(env: &Env, args: ShowArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;

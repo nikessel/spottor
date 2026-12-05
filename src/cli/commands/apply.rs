@@ -21,6 +21,10 @@ pub struct Done {
 }
 
 /// Run one change on the spec through the transaction; exit code 0 when written.
+///
+/// # Errors
+///
+/// Fails as `transact_why` does.
 pub fn transact(
     env: &Env,
     change: impl FnOnce(&mut Spec) -> Result<Done, ChangeError>,
@@ -29,6 +33,13 @@ pub fn transact(
 }
 
 /// [`transact`], recording `why` on each write whose act names its reason (a lock, an unlock).
+///
+/// # Errors
+///
+/// Fails outside a repository, without one spec to write to, when the configuration does not read,
+/// or when the author cannot be named. Fails with `CliError::Tx` when the spec does not load or
+/// its lock is held, when the change refuses, when the changed spec adds errors or breaks a limit
+/// on automation, or when the write does not go through.
 pub fn transact_why(
     env: &Env,
     why: Option<NonEmptyText>,
@@ -74,6 +85,11 @@ pub fn refuse(msg: impl Into<String>) -> ChangeError {
 }
 
 /// The id an item holds now: an old id leads, through the moves recorded, to its item.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::Refused` when the item the id led to was erased, and with
+/// `ChangeError::NoSuchItem` when the id never named an item.
 pub fn current(spec: &Spec, id: &ItemId) -> Result<ItemId, ChangeError> {
     match spec.resolve(id) {
         Resolution::Held(now) | Resolution::Moved(now) => Ok(now),
@@ -85,6 +101,11 @@ pub fn current(spec: &Spec, id: &ItemId) -> Result<ItemId, ChangeError> {
 }
 
 /// The id an item of one kind holds now; a move keeps the kind, so another kind is a refusal.
+///
+/// # Errors
+///
+/// Fails as `current` does, and with `ChangeError::Refused` when the id leads to an item of
+/// another kind.
 pub fn current_of<T>(spec: &Spec, id: &T) -> Result<T, ChangeError>
 where
     T: Clone + std::fmt::Display + Into<ItemId> + TryFrom<ItemId, Error = ItemId>,
@@ -94,6 +115,10 @@ where
 }
 
 /// What a review or a deferral targets, an old item id followed to the id it holds now.
+///
+/// # Errors
+///
+/// Fails as `current` does for an item; an area never fails.
 pub fn current_target(spec: &Spec, target: &DeferTarget) -> Result<DeferTarget, ChangeError> {
     Ok(match target {
         DeferTarget::Item(id) => DeferTarget::Item(current(spec, id)?),

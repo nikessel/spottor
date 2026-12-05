@@ -34,6 +34,13 @@ fn json_line(v: &impl Serialize) -> Result<(), CliError> {
 }
 
 /// Run `stats`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without one spec, or when the configuration or its `[activity]`
+/// does not read; with `CliError::Usage` when the spec cannot be read; and with `CliError::Auto`
+/// when the activity log does not read, the clock is out of range, or a row cannot be turned into
+/// JSON.
 pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;

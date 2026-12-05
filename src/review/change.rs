@@ -47,6 +47,10 @@ pub struct PersonReview {
 
 /// The person a review is recorded for: an agent records it only for the person it acts for, and a
 /// person only for themselves. With no name given, that person.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::Refused` when `by` names someone other than that person.
 pub fn review_by(author: &Author, by: Option<&str>) -> Result<String, ChangeError> {
     let (own, whose) = match author {
         Author::Agent { acting_for, .. } => (acting_for, "the person you act for"),
@@ -84,6 +88,13 @@ fn live<'a>(spec: &'a Spec, id: &ItemId) -> Result<ItemRef<'a>, ChangeError> {
 
 /// Review an item or an area: re-pin the links, set the grade and the next point, clear the
 /// deferrals that came back and any put-off review, and keep the note.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::NoSuchItem` or `ChangeError::NoSuchArea` when the target does not
+/// exist, and `ChangeError::Refused` when the item is retired, the request asks for what the target
+/// cannot hold (a grade, a link, a note or a context where there is none), the next point is not a
+/// later date or a declared event, or the note is empty.
 pub fn review(
     spec: &mut Spec,
     target: &DeferTarget,
@@ -433,6 +444,13 @@ fn check_point(spec: &Spec, point: &Point, today: Date) -> Result<(), ChangeErro
 
 /// Defer an act of an item or an area to a point, with a reason of one sentence; a deferral of the
 /// same act is replaced.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::NoSuchItem` or `ChangeError::NoSuchArea` when the target does not
+/// exist, and `ChangeError::Refused` when the item is retired or has no such act, the reason is not
+/// one sentence, the point is not a later date or a declared event, or the deferral waits on its
+/// own return.
 pub fn defer(
     spec: &mut Spec,
     target: &DeferTarget,
@@ -485,6 +503,11 @@ pub fn defer(
 }
 
 /// Declare a named event: how one will know it happened, and its backstop date.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::Refused` when the event is already declared, the way to know it is
+/// empty, or the backstop is not after today.
 pub fn declare(
     spec: &mut Spec,
     name: &EventName,
@@ -517,6 +540,10 @@ pub fn declare(
 }
 
 /// Fire a named event today: whatever waits on it comes back.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::Refused` when the event is not declared or has already fired.
 pub fn fire(spec: &mut Spec, name: &EventName, today: Date) -> Result<Vec<Touch>, ChangeError> {
     let event = spec.file.events.get_mut(name).ok_or_else(|| {
         refused(format!(

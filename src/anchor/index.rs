@@ -143,6 +143,11 @@ impl Index {
     }
 
     /// The index at `path`, or `None` when there is none.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IndexError::Io` when the file exists but cannot be read, and with
+    /// `IndexError::Malformed` when it is not an index `Index::parse` reads.
     pub fn read(path: &Path, format: Format) -> Result<Option<Index>, IndexError> {
         let bytes = match fs::read(path) {
             Ok(b) => b,
@@ -180,6 +185,12 @@ impl Index {
     /// Parse an index of git's format, versions 2 to 4. Entries git does not vouch for (a
     /// conflict, a file assumed unchanged, outside a sparse checkout, or only intended to be
     /// added) are left out. A split index is refused: its entries live in another file.
+    ///
+    /// # Errors
+    ///
+    /// Fails, saying why, when the bytes are not a git index of version 2 to 4, end early, hold
+    /// a bad entry, do not match their checksum, are a split index, or need an extension this
+    /// code does not read.
     pub fn parse(bytes: &[u8], format: Format) -> Result<Index, String> {
         let hash = format.size();
         if bytes.len() < 12 + hash || &bytes[..4] != b"DIRC" {
@@ -305,6 +316,10 @@ impl Index {
     }
 
     /// Write the index to `path`, at once.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IndexError::Write` when the file cannot be written.
     pub fn write(&self, path: &Path) -> Result<(), IndexError> {
         write_atomic(path, &self.to_bytes())?;
         Ok(())

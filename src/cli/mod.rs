@@ -173,6 +173,12 @@ pub enum CliError {
 }
 
 /// Run a parsed command line; returns the exit code.
+///
+/// # Errors
+///
+/// Fails with the `CliError` of the command when it cannot run: bad usage, a repository,
+/// configuration, spec or git that cannot be read, a refused or failed write, or output that cannot
+/// be written.
 pub fn run(cli: Cli) -> Result<u8, CliError> {
     let env = Env::from_cli(&cli)?;
     match cli.command {

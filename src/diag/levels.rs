@@ -29,6 +29,11 @@ pub struct Levels {
 
 impl Levels {
     /// Read a `[lints]` table: keys are codes (`M004`), names (`parent-cycle`) or groups (`model`).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `LevelError::BadLevel` when a value is not a level, and with
+    /// `LevelError::UnknownKey` when a key names no code, lint name or group.
     pub fn from_table(table: &BTreeMap<String, String>) -> Result<Levels, LevelError> {
         let mut levels = Levels::default();
         for (key, value) in table {

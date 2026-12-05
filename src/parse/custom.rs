@@ -90,6 +90,11 @@ fn fail(spec: &CustomSpec, message: impl Into<String>) -> ParseFailure {
 
 /// Refuses a parser the user has not allowed, or whose program changed since; checked before
 /// the cache too, so a cached answer of a changed program is never used.
+///
+/// # Errors
+///
+/// Fails with `ParseFailure::NotAllowed` when the parser is not allowed or its program changed
+/// since, and `ParseFailure::Custom` when the allow list cannot be read.
 pub fn ensure_allowed(repo: &Repo, spec: &CustomSpec) -> Result<(), ParseFailure> {
     let allowed = trust::is_allowed(repo, spec).map_err(|e| fail(spec, e.to_string()))?;
     if allowed {
@@ -103,6 +108,12 @@ pub fn ensure_allowed(repo: &Repo, spec: &CustomSpec) -> Result<(), ParseFailure
 }
 
 /// The named parts of a file, from its custom parser.
+///
+/// # Errors
+///
+/// Fails with `ParseFailure::NotAllowed` when the user has not allowed the parser,
+/// `ParseFailure::Stopped` when it was stopped earlier in this run, and `ParseFailure::Custom` when
+/// it cannot start, does not speak the protocol, or fails on this file.
 pub fn parts(
     repo: &Repo,
     spec: &CustomSpec,

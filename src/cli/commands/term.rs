@@ -55,6 +55,10 @@ pub struct Inflections {
 
 impl Inflections {
     /// The kind with these inflections; a flag the kind does not have is refused.
+    ///
+    /// # Errors
+    ///
+    /// Fails, naming the flag, when an inflection is given that a term of the kind does not have.
     pub fn kind(&self, kind: KindArg) -> Result<TermKind, String> {
         let given: Vec<(&str, bool)> = vec![
             ("--plural", self.plural.is_some()),
@@ -233,6 +237,13 @@ fn valid_name(name: &str) -> Result<TermName, ChangeError> {
 }
 
 /// Run `term`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, with `ChangeError::NoSuchArea` when `--area` names no area,
+/// and with `ChangeError::Refused` when the name is malformed, the term is already there (`add`)
+/// or not there, the definition is unchanged, an inflection does not fit the kind, or the
+/// replacement is the term itself or unknown.
 pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
