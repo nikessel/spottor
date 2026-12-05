@@ -49,10 +49,29 @@ pub struct WordArgs {
 fn plain_word(w: &str) -> Result<String, CliError> {
     match tokenize(w).as_slice() {
         [t] if t.kind == TokenKind::Word && t.text == w && !w.contains('\'') => Ok(w.to_owned()),
-        _ => Err(CliError::Usage(format!(
-            "`{w}` is not one plain word: letters, digits and inner hyphens, starting with a letter, and no keyword or id"
-        ))),
+        _ => Err(CliError::usage(WordUsage::NotPlain(w.to_owned()))),
     }
+}
+
+/// What `word` cannot run with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum WordUsage {
+    /// A word that is not one plain word.
+    #[error(
+        "`{0}` is not one plain word: letters, digits and inner hyphens, starting with a letter, and no keyword or id"
+    )]
+    NotPlain(String),
+    /// No vocabulary file named in the configuration.
+    #[error(
+        "no vocabulary file is named; set `vocabulary = \"PATH\"` under `[spec]` in spottor.toml"
+    )]
+    NoFile,
+    /// A word to remove that is not in the vocabulary.
+    #[error("`{0}` is not in the vocabulary")]
+    NotThere(String),
+    /// A removal that adds this many errors.
+    #[error("the removal adds {0} error(s): a spec still uses the word; nothing was written")]
+    AddsErrors(usize),
 }
 
 /// The errors of each spec that reads this vocabulary file, keyed by code and subject.
@@ -100,11 +119,9 @@ pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
     let config = env.config(&repo, &dir)?;
-    let file = config.vocabulary_file().ok_or_else(|| {
-        CliError::Usage(
-            "no vocabulary file is named; set `vocabulary = \"PATH\"` under `[spec]` in spottor.toml".into(),
-        )
-    })?;
+    let file = config
+        .vocabulary_file()
+        .ok_or_else(|| CliError::usage(WordUsage::NoFile))?;
     let _lock = match env.run {
         Run::Write => Some(LockGuard::acquire(&repo.lock_path())?),
         Run::DryRun => None,
@@ -140,7 +157,7 @@ pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
                 .filter(|w| !before.words.contains(*w))
                 .collect();
             if let Some(w) = missing.first() {
-                return Err(CliError::Usage(format!("`{w}` is not in the vocabulary")));
+                return Err(CliError::usage(WordUsage::NotThere((*w).clone())));
             }
             for w in words {
                 after.words.remove(w);
@@ -161,10 +178,7 @@ pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
             .collect();
         if !new.is_empty() {
             print_refusal(&new, env.format)?;
-            return Err(CliError::Usage(format!(
-                "the removal adds {} error(s): a spec still uses the word; nothing was written",
-                new.len()
-            )));
+            return Err(CliError::usage(WordUsage::AddsErrors(new.len())));
         }
     }
     let after_text = vocab::render(&after)?;

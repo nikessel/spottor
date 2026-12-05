@@ -2,12 +2,30 @@
 //! however many requirements name it, and declared when a requirement is anchored to it.
 
 use crate::model::Spec;
-use crate::model::history::{Mode, WriteAct};
+use crate::model::history::{Mode, Rung, WriteAct};
 use crate::model::id::ItemId;
 use crate::model::kinds::{CodeRecord, ContentHash, Selector};
+use crate::model::spec::Holder;
 use crate::write::{ChangeError, Touch, Writer};
 
 use super::ceiling::limits;
+
+/// The recorded mode of some code is above the ceiling of a live holder that names it.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "the code mode {mode} of {code} is above the ceiling {rung} of {holder}, which names it; declare a lower one with --code-mode",
+    rung = .ceiling.as_str()
+)]
+pub struct CodeAboveCeiling {
+    /// The mode the code was written at.
+    pub mode: Mode,
+    /// The code.
+    pub code: Selector,
+    /// The ceiling of the holder.
+    pub ceiling: Rung,
+    /// The requirement or guard that names the code.
+    pub holder: Holder,
+}
 
 /// `--code-mode`, for the command that anchors a requirement to its code (flatten it in).
 #[derive(Debug, Clone, Default, clap::Args)]
@@ -110,11 +128,12 @@ pub fn hold_to_ceilings<'a>(
             let touch = Touch::Item(id.item(), WriteAct::Linked);
             let l = limits(spec, &touch);
             if l.is_above(&record.mode) {
-                return Err(ChangeError::Refused(format!(
-                    "the code mode {} of {sel} is above the ceiling {} of {id}, which names it; declare a lower one with --code-mode",
-                    record.mode,
-                    l.resolved.ceiling.as_str()
-                )));
+                return Err(ChangeError::refused(CodeAboveCeiling {
+                    mode: record.mode.clone(),
+                    code: sel.clone(),
+                    ceiling: l.resolved.ceiling,
+                    holder: id.clone(),
+                }));
             }
         }
     }

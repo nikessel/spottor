@@ -9,14 +9,14 @@ use super::super::env::Run;
 use super::super::{CliError, Env};
 use super::apply::current_of;
 use crate::anchor::drift::{Status, status};
-use crate::anchor::resolve::{Resolver, Selected, Selection};
+use crate::anchor::resolve::{ResolveError, Resolver, Selected, Selection};
 use crate::anchor::selector::{SelectorError, Target, rebase};
-use crate::anchor::{AnchorError, resolver};
+use crate::anchor::{AnchorError, EnforcerRefusal, resolver};
 use crate::auto::code_mode::{CodeModeArg, Recorded, hold_to_ceilings, record_code};
 use crate::cli::output::{stderrln, stdout, stdoutln};
 use crate::diag::Registry;
 use crate::model::history::WriteAct;
-use crate::model::id::ItemId;
+use crate::model::id::{ItemId, NonGoalId};
 use crate::model::kinds::{
     Anchors, ContentHash, Enforcer, EnforcerAnchor, EnforcerClass, Role, Selector,
 };
@@ -89,26 +89,78 @@ pub fn user_target(res: &Resolver<'_>, here: &str, written: &str) -> Result<Targ
     Ok(res.canonical(&t)?)
 }
 
-fn refused(msg: String) -> ChangeError {
-    ChangeError::Refused(msg)
+/// Why the anchor command refuses a change.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum AnchorRefusal {
+    /// A weaker enforcer with no `--why`.
+    #[error(
+        "the requirement has no {0} enforcer yet, and a {0} enforcer is weaker than construction: say why no stronger class can enforce it with --why"
+    )]
+    NoWhy(EnforcerClass),
+    /// A guard past the last of the non-goal's guards.
+    #[error("{0} has {1} guards, so no guard {2}")]
+    NoGuard(NonGoalId, usize, Holder),
+    /// A selector to remove that the holder does not name.
+    #[error("{0} has no anchor {1}")]
+    NoAnchor(Holder, String),
+    /// A selector the holder names in that role already.
+    #[error("{0} is already anchored to {1}; record its content with --review")]
+    Anchored(Holder, Selector),
+    /// `--built` on a requirement not built in part.
+    #[error("{0} is not marked as built in part; nothing to clear")]
+    NotBuiltInPart(Holder),
+    /// A note of what is not built, with no implementation anchor.
+    #[error(
+        "{0} has no implementation anchor, so nothing of it is built: anchor what exists with --impl, or clear the note with --built"
+    )]
+    UnbuiltWithoutCode(Holder),
+    /// A recorded selector that no longer parses.
+    #[error("{0}: {1}")]
+    BadSelector(Selector, SelectorError),
+    /// Code to review that selects nothing now.
+    #[error("cannot review {0}: {1}")]
+    CannotReview(Selector, ResolveError),
+    /// A code mode for a requirement that names no code.
+    #[error("{0} names no code; anchor it first, with --code-mode beside --impl or --enforcer")]
+    NoCode(Holder),
+}
+
+/// What the anchor command cannot run with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum AnchorUsage {
+    /// No flag says what to do.
+    #[error(
+        "name what to do: --impl, --enforcer, --remove, --review, --unbuilt, --built or --code-mode"
+    )]
+    NothingNamed,
+    /// `--unbuilt` with no text.
+    #[error("--unbuilt needs a text: what of the statement the code does not do yet")]
+    EmptyUnbuilt,
+    /// A flag a guard does not take.
+    #[error(
+        "{0} is for a requirement; a guard holds only what enforces it (--enforcer, --remove, --review, --code-mode)"
+    )]
+    NotForGuard(&'static str),
+    /// An enforcer not written CLASS:SELECTOR.
+    #[error("`{0}` is not CLASS:SELECTOR (classes: construction, analysis, test, inspection)")]
+    BadEnforcer(String),
 }
 
 /// A test enforcer that names a part must be a test; a lint enforcer must be denied.
-fn check_enforcer(class: EnforcerClass, t: &Target, now: &Selected) -> Result<(), ChangeError> {
+fn check_enforcer(class: EnforcerClass, t: &Target, now: &Selected) -> Result<(), EnforcerRefusal> {
     match class {
         EnforcerClass::Test
             if matches!(t, Target::Part { .. })
                 && !matches!(now.part, Some((PartKind::Function, true))) =>
         {
-            Err(refused(format!(
-                "{t} is not a test: a test is a function with an attribute whose last segment is `test`"
-            )))
+            Err(EnforcerRefusal::NotATest(t.clone()))
         }
         EnforcerClass::Analysis => match &now.lint {
-            Some((lint, level)) if !level.denies() => Err(refused(format!(
-                "the lint {lint} is set to {level} in {}; a lint enforcer must be denied or forbidden",
-                t.path()
-            ))),
+            Some((lint, level)) if !level.denies() => Err(EnforcerRefusal::LintNotDenied {
+                lint: lint.clone(),
+                level: *level,
+                file: t.path().clone(),
+            }),
             _ => Ok(()),
         },
         _ => Ok(()),
@@ -129,9 +181,7 @@ fn ensure_enforcer(
         (EnforcerClass::Construction, _) => String::new(),
         (_, Some(w)) if !w.trim().is_empty() => w.trim().to_owned(),
         _ => {
-            return Err(refused(format!(
-                "the requirement has no {class} enforcer yet, and a {class} enforcer is weaker than construction: say why no stronger class can enforce it with --why"
-            )));
+            return Err(ChangeError::refused(AnchorRefusal::NoWhy(class)));
         }
     };
     enforcers.push(Enforcer::of(class, reason));
@@ -152,9 +202,7 @@ fn guard_usage(args: &AnchorArgs) -> Result<(), CliError> {
     } else {
         return Ok(());
     };
-    Err(CliError::Usage(format!(
-        "{flag} is for a requirement; a guard holds only what enforces it (--enforcer, --remove, --review, --code-mode)"
-    )))
+    Err(CliError::usage(AnchorUsage::NotForGuard(flag)))
 }
 
 /// The anchors a holder has in the spec, and its enforcers (a guard has none).
@@ -176,10 +224,7 @@ fn anchors_of(
                 .get(n)
                 .ok_or_else(|| ChangeError::NoSuchItem(holder.item()))?;
             let g = ng.guards.get(i - 1).ok_or_else(|| {
-                refused(format!(
-                    "{n} has {} guards, so no guard {holder}",
-                    ng.guards.len()
-                ))
+                ChangeError::refused(AnchorRefusal::NoGuard(*n, ng.guards.len(), holder.clone()))
             })?;
             Ok((
                 Anchors {
@@ -256,20 +301,15 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         && !args.built
         && args.code.code_mode.is_none()
     {
-        return Err(CliError::Usage(
-            "name what to do: --impl, --enforcer, --remove, --review, --unbuilt, --built or --code-mode"
-                .into(),
-        ));
+        return Err(CliError::usage(AnchorUsage::NothingNamed));
     }
     let unbuilt = match args.unbuilt.as_deref().map(str::trim) {
         Some("") => {
-            return Err(CliError::Usage(
-                "--unbuilt needs a text: what of the statement the code does not do yet".into(),
-            ));
+            return Err(CliError::usage(AnchorUsage::EmptyUnbuilt));
         }
         u => u.map(str::to_owned),
     };
-    let id = Holder::parse(&args.id).map_err(CliError::Usage)?;
+    let id = Holder::parse(&args.id).map_err(CliError::usage)?;
     if matches!(id, Holder::Guard(..)) {
         guard_usage(&args)?;
     }
@@ -293,14 +333,10 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         let (class, sel) = s
             .split_once(':')
             .and_then(|(c, rest)| EnforcerClass::parse(c).map(|c| (c, rest)))
-            .ok_or_else(|| {
-                CliError::Usage(format!(
-                    "`{s}` is not CLASS:SELECTOR (classes: construction, analysis, test, inspection)"
-                ))
-            })?;
+            .ok_or_else(|| CliError::usage(AnchorUsage::BadEnforcer(s.clone())))?;
         let t = user_target(&res, &here, sel)?;
         let now = res.select(&t).map_err(AnchorError::from)?;
-        check_enforcer(class, &t, &now).map_err(|e| AnchorError::Refused(e.to_string()))?;
+        check_enforcer(class, &t, &now).map_err(AnchorError::from)?;
         new_enf.push((class, t, now));
     }
     // A selector to remove matches as written (read from where the run is), as parsed, or as
@@ -350,7 +386,10 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
             anchors.implementation.retain(|s| !gone(s));
             anchors.enforcer.retain(|a| !gone(&a.selector));
             if before == anchors.implementation.len() + anchors.enforcer.len() {
-                return Err(refused(format!("{id} has no anchor {sel}")));
+                return Err(ChangeError::refused(AnchorRefusal::NoAnchor(
+                    id.clone(),
+                    sel.clone(),
+                )));
             }
             report.push(format!("removed {sel}"));
             act = Some(WriteAct::Unlinked);
@@ -367,9 +406,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         for (t, now) in new_impl {
             let sel = Selector::from(&t);
             if taken(&anchors, sel.as_str(), true) {
-                return Err(refused(format!(
-                    "{id} is already anchored to {sel}; record its content with --review"
-                )));
+                return Err(ChangeError::refused(AnchorRefusal::Anchored(id.clone(), sel)));
             }
             anchors.implementation.push(sel.clone());
             report.push(format!("implemented by {sel} ({})", &now.id.hex()[..12]));
@@ -380,9 +417,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
         for (class, t, now) in new_enf {
             let sel = Selector::from(&t);
             if taken(&anchors, sel.as_str(), false) {
-                return Err(refused(format!(
-                    "{id} is already anchored to {sel}; record its content with --review"
-                )));
+                return Err(ChangeError::refused(AnchorRefusal::Anchored(id.clone(), sel)));
             }
             if let Some(enforcers) = enforcers.as_mut() {
                 ensure_enforcer(enforcers, class, args.why.as_deref())?;
@@ -413,26 +448,24 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
                 act = act.or(Some(WriteAct::Linked));
             }
             (None, true, false) => {
-                return Err(refused(format!(
-                    "{id} is not marked as built in part; nothing to clear"
-                )));
+                return Err(ChangeError::refused(AnchorRefusal::NotBuiltInPart(id.clone())));
             }
             (None, false, _) => {}
         }
         // A note of what is not built stands beside code that does the rest.
         if anchors.unbuilt.is_some() && anchors.implementation.is_empty() {
-            return Err(refused(format!(
-                "{id} has no implementation anchor, so nothing of it is built: anchor what exists with --impl, or clear the note with --built"
-            )));
+            return Err(ChangeError::refused(AnchorRefusal::UnbuiltWithoutCode(id.clone())));
         }
         let own: Vec<Selector> = anchors.all().map(|(_, s)| s.clone()).collect();
         set_anchors(spec, &id, anchors, enforcers)?;
         if args.review {
             for sel in &own {
-                let t = Target::parse(sel.as_str()).map_err(|e| refused(format!("{sel}: {e}")))?;
-                let now = res
-                    .select(&t)
-                    .map_err(|e| refused(format!("cannot review {sel}: {e}")))?;
+                let t = Target::parse(sel.as_str()).map_err(|e| {
+                    ChangeError::refused(AnchorRefusal::BadSelector(sel.clone(), e))
+                })?;
+                let now = res.select(&t).map_err(|e| {
+                    ChangeError::refused(AnchorRefusal::CannotReview(sel.clone(), e))
+                })?;
                 match spec.code.get_mut(sel) {
                     Some(r) => {
                         if !now.id.matches(&r.hash) {
@@ -463,9 +496,7 @@ pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
                 )
             )]
             if own.is_empty() {
-                return Err(refused(format!(
-                    "{id} names no code; anchor it first, with --code-mode beside --impl or --enforcer"
-                )));
+                return Err(ChangeError::refused(AnchorRefusal::NoCode(id.clone())));
             }
             for sel in &own {
                 if let Some(r) = spec.code.get(sel)

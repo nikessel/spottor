@@ -51,9 +51,7 @@ pub fn run(env: &Env, args: StatsArgs) -> Result<u8, CliError> {
     let spec: Spec = match load(&dir, &shown)? {
         Outcome::Loaded(l) => l.spec,
         Outcome::Unreadable(_) => {
-            return Err(CliError::Usage(
-                "the spec cannot be read; run `spottor check` for the reasons".into(),
-            ));
+            return Err(CliError::usage(crate::cli::Unreadable::Spec));
         }
     };
     let json = env.format == OutputFormat::Json;

@@ -2,7 +2,7 @@
 //! grade, a spike's report, a question's answer. Each link pins the target's revision (and grade).
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact};
+use super::apply::{Done, current, transact};
 use crate::model::grade::Grade;
 use crate::model::history::WriteAct;
 use crate::model::id::{DecisionId, ItemId, QuestionId};
@@ -53,7 +53,7 @@ pub fn run_link(env: &Env, a: LinkArgs) -> Result<u8, CliError> {
             let config = env.config(&repo, &env.one_spec(&repo)?)?;
             Some(
                 g.resolve(&config.review, ItemKind::Need, env.today)
-                    .map_err(|e| CliError::Usage(e.to_string()))?,
+                    .map_err(CliError::usage)?,
             )
         }
         None => None,
@@ -84,7 +84,7 @@ fn pin(spec: &Spec, id: &ItemId) -> Result<Pin, ChangeError> {
         .item(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     if item.core().status.is_retired() {
-        return Err(refuse(format!("{id} is retired; link to what replaced it")));
+        return Err(ChangeError::refused(LinkRefusal::RetiredTarget(id.clone())));
     }
     Ok(Pin {
         revision: item.revision(),
@@ -103,17 +103,11 @@ fn as_parent(id: &ItemId) -> Option<ParentId> {
 }
 
 fn cannot(from: &ItemId, to: &ItemId) -> ChangeError {
-    refuse(format!(
-        "a {} does not link to a {} ({from} to {to}); a requirement links to parents (needs, non-goals, requirements) and cites decisions, assumptions and reports; a decision cites those and answers a question; a need serves groups; a spike links its report; a question links the decision that answers it",
-        from.kind(),
-        to.kind()
-    ))
+    ChangeError::refused(LinkRefusal::Cannot(from.clone(), to.clone()))
 }
 
 fn already(from: &ItemId, to: &ItemId) -> ChangeError {
-    refuse(format!(
-        "{from} already links to {to}; to take its new revision, review the link"
-    ))
+    ChangeError::refused(LinkRefusal::Already(from.clone(), to.clone()))
 }
 
 /// Add a citation of `to` to `c`; false when it was there.
@@ -152,14 +146,13 @@ pub(crate) fn answer(spec: &mut Spec, d: &DecisionId, q: &QuestionId) -> Result<
         ));
     }
     if let Some(other) = dec.answers.as_ref().filter(|h| *h != q) {
-        return Err(refuse(format!(
-            "{d} already answers {other}; unlink it first"
+        return Err(ChangeError::refused(LinkRefusal::AnswersOther(
+            d.clone(),
+            other.clone(),
         )));
     }
     if question.answer.is_some() && !held_by_q {
-        return Err(refuse(format!(
-            "{q} is answered already; unlink the answer first"
-        )));
+        return Err(ChangeError::refused(LinkRefusal::Answered(q.clone())));
     }
     if let Some(dec) = spec.decisions.get_mut(d) {
         dec.answers = Some(q.clone());
@@ -191,7 +184,7 @@ fn unanswer(spec: &mut Spec, d: &DecisionId, q: &QuestionId) -> bool {
 fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, ChangeError> {
     let (from, to) = (&current(spec, &a.from)?, &current(spec, &a.to)?);
     if from == to {
-        return Err(refuse(format!("{from} cannot link to itself")));
+        return Err(ChangeError::refused(LinkRefusal::Itself(from.clone())));
     }
     let p = pin(spec, to)?;
     let missing = || ChangeError::NoSuchItem(from.clone());
@@ -199,15 +192,13 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
         .item(from)
         .is_some_and(|i| i.core().status.is_retired())
     {
-        return Err(refuse(format!(
-            "{from} is retired; a retired item gains no link"
-        )));
+        return Err(ChangeError::refused(LinkRefusal::Retired(from.clone())));
     }
     if a.reason.is_some() && !matches!(from, ItemId::Requirement(_)) {
-        return Err(refuse("--reason is for a requirement's later parent"));
+        return Err(ChangeError::refused(LinkRefusal::ReasonNotRequirement));
     }
     if a.grade.is_some() && !matches!((from, to), (ItemId::Need(_), ItemId::Group(_))) {
-        return Err(refuse("--grade is for a need's link to a group"));
+        return Err(ChangeError::refused(LinkRefusal::GradeNotNeed));
     }
     // An answer is held on both sides, so the target is written too.
     let mut both = false;
@@ -223,9 +214,7 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
                     .clone()
                     .and_then(|r| NonEmptyText::new(r).ok())
                     .ok_or_else(|| {
-                        refuse(format!(
-                            "{to} would be a later parent of {from}: say why with --reason TEXT"
-                        ))
+                        ChangeError::refused(LinkRefusal::LaterNoReason(to.clone(), from.clone()))
                     })?;
                 req.parents.later.push(LaterParent {
                     parent,
@@ -234,7 +223,7 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
                 });
             } else {
                 if a.reason.is_some() {
-                    return Err(refuse("--reason is for a parent, not a citation"));
+                    return Err(ChangeError::refused(LinkRefusal::ReasonForCitation));
                 }
                 match cite(&mut req.cites, to, p) {
                     Some(true) => {}
@@ -260,11 +249,7 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
             let ItemId::Group(g) = to else {
                 return Err(cannot(from, to));
             };
-            let grade = grade.ok_or_else(|| {
-                refuse(
-                    "a need's link to a group holds a grade: add --grade CONFIDENCE[/LIKELIHOOD][@POINT]",
-                )
-            })?;
+            let grade = grade.ok_or_else(|| ChangeError::refused(LinkRefusal::NoGrade))?;
             let need = spec.needs.get_mut(n).ok_or_else(missing)?;
             if need.serves.contains_key(g) {
                 return Err(already(from, to));
@@ -283,9 +268,7 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
             };
             let spike = spec.spikes.get_mut(s).ok_or_else(missing)?;
             if spike.report.is_some() {
-                return Err(refuse(format!(
-                    "{from} already links a report; unlink it first"
-                )));
+                return Err(ChangeError::refused(LinkRefusal::HasReport(from.clone())));
             }
             spike.report = Some(r.clone());
         }
@@ -310,7 +293,7 @@ fn link(spec: &mut Spec, a: &LinkArgs, grade: Option<Grade>) -> Result<Done, Cha
 
 fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeError> {
     let missing = || ChangeError::NoSuchItem(from.clone());
-    let absent = || refuse(format!("{from} does not link to {to}"));
+    let absent = || ChangeError::refused(LinkRefusal::Absent(from.clone(), to.clone()));
     // An answer is held on both sides, so the target is written too.
     let mut both = false;
     match from {
@@ -322,8 +305,9 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
                     // The next parent becomes the first, which needs no reason.
                     let mut later = std::mem::take(&mut parents.later).into_iter();
                     let Some(next) = later.next() else {
-                        return Err(refuse(format!(
-                            "{to} is the only parent of {from}; a requirement needs one, so link another first"
+                        return Err(ChangeError::refused(LinkRefusal::OnlyParent(
+                            to.clone(),
+                            from.clone(),
                         )));
                     };
                     parents.later = later.collect();
@@ -395,4 +379,58 @@ fn unlink(spec: &mut Spec, from: &ItemId, to: &ItemId) -> Result<Done, ChangeErr
         touched,
         said: format!("unlinked {from} from {to}"),
     })
+}
+
+/// Why a link or an unlink is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum LinkRefusal {
+    /// A link to a retired item.
+    #[error("{0} is retired; link to what replaced it")]
+    RetiredTarget(ItemId),
+    /// A link between kinds that do not link.
+    #[error(
+        "a {from_kind} does not link to a {to_kind} ({0} to {1}); a requirement links to parents (needs, non-goals, requirements) and cites decisions, assumptions and reports; a decision cites those and answers a question; a need serves groups; a spike links its report; a question links the decision that answers it",
+        from_kind = .0.kind(),
+        to_kind = .1.kind()
+    )]
+    Cannot(ItemId, ItemId),
+    /// A link held already.
+    #[error("{0} already links to {1}; to take its new revision, review the link")]
+    Already(ItemId, ItemId),
+    /// A decision that answers another question.
+    #[error("{0} already answers {1}; unlink it first")]
+    AnswersOther(DecisionId, QuestionId),
+    /// A question answered by another decision.
+    #[error("{0} is answered already; unlink the answer first")]
+    Answered(QuestionId),
+    /// A link of an item to itself.
+    #[error("{0} cannot link to itself")]
+    Itself(ItemId),
+    /// A link from a retired item.
+    #[error("{0} is retired; a retired item gains no link")]
+    Retired(ItemId),
+    /// `--reason` from an item not a requirement.
+    #[error("--reason is for a requirement's later parent")]
+    ReasonNotRequirement,
+    /// `--grade` on a link not from a need to a group.
+    #[error("--grade is for a need's link to a group")]
+    GradeNotNeed,
+    /// A later parent with no reason.
+    #[error("{0} would be a later parent of {1}: say why with --reason TEXT")]
+    LaterNoReason(ItemId, ItemId),
+    /// `--reason` on a citation.
+    #[error("--reason is for a parent, not a citation")]
+    ReasonForCitation,
+    /// A need's link to a group with no grade.
+    #[error("a need's link to a group holds a grade: add --grade CONFIDENCE[/LIKELIHOOD][@POINT]")]
+    NoGrade,
+    /// A spike that links a report already.
+    #[error("{0} already links a report; unlink it first")]
+    HasReport(ItemId),
+    /// An unlink of a link not held.
+    #[error("{0} does not link to {1}")]
+    Absent(ItemId, ItemId),
+    /// An unlink of a requirement's only parent.
+    #[error("{0} is the only parent of {1}; a requirement needs one, so link another first")]
+    OnlyParent(ItemId, ItemId),
 }

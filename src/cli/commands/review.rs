@@ -77,16 +77,15 @@ impl DeclareArgs {
             Some(Point::Event(Event::Named { name })) => {
                 change::declare(spec, name, know.clone(), backstop, today)
             }
-            _ => Err(ChangeError::Refused(
-                "--know and --backstop declare a named event; the point names none".into(),
-            )),
+            _ => Err(ChangeError::refused(NoEventNamed)),
         }
     }
 }
 
-fn usage(e: impl std::fmt::Display) -> CliError {
-    CliError::Usage(e.to_string())
-}
+/// `--know` and `--backstop` with a point that names no event.
+#[derive(Debug, thiserror::Error)]
+#[error("--know and --backstop declare a named event; the point names none")]
+pub(crate) struct NoEventNamed;
 
 /// An item id, else a term name.
 fn parse_link(s: &str) -> Result<Cited, TermNameError> {
@@ -145,13 +144,13 @@ pub fn write_change(
 /// `write_change` does otherwise: the change refuses when the target does not exist or is retired,
 /// the review is recorded for someone else, or it asks for what the target cannot hold.
 pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
-    let target = parse_target(&args.target).map_err(usage)?;
+    let target = parse_target(&args.target).map_err(CliError::usage)?;
     let next = args
         .next
         .as_deref()
         .map(parse_point)
         .transpose()
-        .map_err(usage)?;
+        .map_err(CliError::usage)?;
     // Who wrote decides whom the review may be recorded for; the transaction refuses the rest.
     let author = match args.outcome {
         Some(_) => Some(env.writer(&env.repo()?)?.author),
@@ -166,7 +165,7 @@ pub fn run(env: &Env, args: ReviewArgs) -> Result<u8, CliError> {
             .as_deref()
             .map(parse_link)
             .transpose()
-            .map_err(usage)?,
+            .map_err(CliError::usage)?,
         person: None,
     };
     let declared_point = req

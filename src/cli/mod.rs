@@ -158,9 +158,9 @@ pub enum CliError {
     /// An item cannot be shown.
     #[error(transparent)]
     Show(#[from] crate::view::show::ShowError),
-    /// Bad usage that clap cannot catch.
-    #[error("{0}")]
-    Usage(String),
+    /// Bad usage that clap cannot catch, as the type of the command that finds it.
+    #[error(transparent)]
+    Usage(Box<dyn std::error::Error + Send + Sync>),
     /// An anchor command failed.
     #[error(transparent)]
     Anchor(#[from] crate::anchor::AnchorError),
@@ -170,6 +170,24 @@ pub enum CliError {
     /// Output could not be written.
     #[error("cannot write output: {0}")]
     Output(#[from] std::io::Error),
+}
+
+/// A spec a command reads that cannot be read.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum Unreadable {
+    /// The spec of the run.
+    #[error("the spec cannot be read; run `spottor check` for the reasons")]
+    Spec,
+    /// The spec in this directory, as shown.
+    #[error("{path} cannot be read; run `spottor check` for the reasons", path = .0.display())]
+    At(std::path::PathBuf),
+}
+
+impl CliError {
+    /// Bad usage, typed by the command that finds it.
+    pub fn usage(e: impl std::error::Error + Send + Sync + 'static) -> CliError {
+        CliError::Usage(Box::new(e))
+    }
 }
 
 /// Run a parsed command line; returns the exit code.

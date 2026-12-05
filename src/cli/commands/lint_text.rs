@@ -35,18 +35,14 @@ pub fn run(env: &Env, args: LintTextArgs) -> Result<u8, CliError> {
     let loaded = match load(&dir, &shown)? {
         Outcome::Loaded(l) => *l,
         Outcome::Unreadable(_) => {
-            return Err(CliError::Usage(
-                "the spec cannot be read; run `spottor check` for the reasons".into(),
-            ));
+            return Err(CliError::usage(crate::cli::Unreadable::Spec));
         }
     };
     let spec = &loaded.spec;
     if let Some(a) = &args.area
         && !spec.areas.contains_key(a)
     {
-        return Err(CliError::Usage(format!(
-            "area {a} does not exist; name an area of the spec, or none for a spec-wide text"
-        )));
+        return Err(CliError::usage(NoArea(a.clone())));
     }
     let vocabulary = vocab::load(&config)?;
     let lexicon = Lexicon::new(spec, scope_of(args.area.as_ref()), vocabulary.as_ref());
@@ -68,3 +64,8 @@ pub fn run(env: &Env, args: LintTextArgs) -> Result<u8, CliError> {
     let tally = print_diagnostics(&leveled, env.diag_format(), config.output.limit, &repo)?;
     Ok(if tally.errors > 0 { EXIT_DENIED } else { 0 })
 }
+
+/// `--area` names an area the spec does not hold.
+#[derive(Debug, thiserror::Error)]
+#[error("area {0} does not exist; name an area of the spec, or none for a spec-wide text")]
+pub(crate) struct NoArea(AreaCode);

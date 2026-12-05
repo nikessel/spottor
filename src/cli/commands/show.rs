@@ -35,10 +35,7 @@ pub fn run(env: &Env, args: ShowArgs) -> Result<u8, CliError> {
     let loaded = match load(&dir, &shown)? {
         Outcome::Loaded(l) => l,
         Outcome::Unreadable(_) => {
-            return Err(CliError::Usage(format!(
-                "{} cannot be read; run `spottor check` for the reasons",
-                shown.display()
-            )));
+            return Err(CliError::usage(crate::cli::Unreadable::At(shown)));
         }
     };
     let depth = Depth {

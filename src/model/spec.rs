@@ -10,8 +10,8 @@ use super::activity::Activity;
 use super::dictionary::Dictionary;
 use super::grade::Assessment;
 use super::id::{
-    AreaCode, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId,
-    Number, QuestionId, ReportId, RequirementId, SpikeId,
+    AreaCode, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, IdError, ItemId, NeedId,
+    NonGoalId, Number, QuestionId, ReportId, RequirementId, SpikeId,
 };
 use super::kinds::{
     Assumption, CheckIn, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal,
@@ -436,35 +436,55 @@ impl Holder {
     ///
     /// # Errors
     ///
-    /// Fails, with the text to show, when the text is no id, an id other than a requirement or a
-    /// non-goal, a guard of an item other than a non-goal, or a guard whose place is not a number
-    /// from 1.
-    pub fn parse(s: &str) -> Result<Holder, String> {
+    /// Fails with `HolderError::Id` when the text is no id, `GuardOf` for a guard of an item other
+    /// than a non-goal, `GuardPlace` for a guard whose place is not a number from 1, and
+    /// `HoldsNoAnchors` for an id other than a requirement.
+    pub fn parse(s: &str) -> Result<Holder, HolderError> {
         if let Some((ng, n)) = s.split_once("/g") {
-            let id = match ItemId::parse(ng).map_err(|e| e.to_string())? {
+            let id = match ItemId::parse(ng)? {
                 ItemId::NonGoal(id) => id,
-                other => {
-                    return Err(format!(
-                        "{other} is a {}; only a non-goal has guards",
-                        other.kind()
-                    ));
-                }
+                other => return Err(HolderError::GuardOf(other)),
             };
             return match n.parse::<usize>() {
                 Ok(n) if n >= 1 => Ok(Holder::Guard(id, n)),
-                _ => Err(format!(
-                    "`{s}` names no guard: write the non-goal and the guard's place from 1, as `{id}/g1`"
-                )),
+                _ => Err(HolderError::GuardPlace {
+                    text: s.to_owned(),
+                    non_goal: id,
+                }),
             };
         }
-        match ItemId::parse(s).map_err(|e| e.to_string())? {
+        match ItemId::parse(s)? {
             ItemId::Requirement(r) => Ok(Holder::Requirement(r)),
-            other => Err(format!(
-                "{other} is a {}; only a requirement, or a guard of a non-goal (`WONT-nnn/gN`), has anchors",
-                other.kind()
-            )),
+            other => Err(HolderError::HoldsNoAnchors(other)),
         }
     }
+}
+
+/// Why text names no holder of anchors.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum HolderError {
+    /// The text is no id.
+    #[error(transparent)]
+    Id(#[from] IdError),
+    /// A guard of an item other than a non-goal.
+    #[error("{0} is a {kind}; only a non-goal has guards", kind = .0.kind())]
+    GuardOf(ItemId),
+    /// A guard whose place is not a number from 1.
+    #[error(
+        "`{text}` names no guard: write the non-goal and the guard's place from 1, as `{non_goal}/g1`"
+    )]
+    GuardPlace {
+        /// The text as written.
+        text: String,
+        /// The non-goal it names.
+        non_goal: NonGoalId,
+    },
+    /// An item that holds no anchors.
+    #[error(
+        "{0} is a {kind}; only a requirement, or a guard of a non-goal (`WONT-nnn/gN`), has anchors",
+        kind = .0.kind()
+    )]
+    HoldsNoAnchors(ItemId),
 }
 
 impl std::fmt::Display for Holder {

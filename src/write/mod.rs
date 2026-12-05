@@ -46,9 +46,24 @@ pub enum ChangeError {
     /// The next id of a kind is unknown.
     #[error(transparent)]
     NumbersUnknown(#[from] crate::model::spec::NumbersUnknown),
-    /// Anything else the change refuses, in words.
-    #[error("{0}")]
-    Refused(String),
+    /// Anything else the change refuses, as the type of the module that refuses it.
+    #[error(transparent)]
+    Refused(Box<dyn std::error::Error + Send + Sync>),
+}
+
+/// Why a write refuses its change as a whole.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum WriteRefusal {
+    /// `--release` names a release, and the write changes no locked item.
+    #[error("--release {0} aims a change to a locked item, and this write changes none")]
+    AimsNothing(semver::Version),
+}
+
+impl ChangeError {
+    /// A refusal, typed by the module that refuses.
+    pub fn refused(e: impl std::error::Error + Send + Sync + 'static) -> ChangeError {
+        ChangeError::Refused(Box::new(e))
+    }
 }
 
 /// Who writes, and at which mode.
@@ -326,10 +341,7 @@ impl<'a> Transaction<'a, Opened> {
         if let Some(v) = &writer.release
             && aimed == 0
         {
-            return Err(ChangeError::Refused(format!(
-                "--release {v} aims a change to a locked item, and this write changes none"
-            ))
-            .into());
+            return Err(ChangeError::refused(WriteRefusal::AimsNothing(v.clone())).into());
         }
         for ((scope, work, mode), targets) in departures {
             self.base.auto.note(format!(
@@ -453,7 +465,7 @@ fn aim(
     }
     match named {
         Some(v) => match crate::rel::aim_refused(after, id, rating, v) {
-            Some(why) => Err(ChangeError::Refused(why)),
+            Some(why) => Err(ChangeError::refused(why)),
             None => Ok(Some(v.clone())),
         },
         None => Ok(crate::rel::aim(after, id, rating)),

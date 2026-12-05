@@ -43,10 +43,7 @@ pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
     let config = env.config(&repo, &env.cwd)?;
     let map = ParserMap::from_config(&config)?;
     let Parser::Custom(spec) = map.for_ext(&args.ext) else {
-        return Err(CliError::Usage(format!(
-            "the configuration names no custom parser for .{} files",
-            args.ext
-        )));
+        return Err(CliError::usage(NoCustomParser(args.ext.clone())));
     };
     trust::allow(&repo, spec, write).map_err(AnchorError::from)?;
     stdoutln!(
@@ -57,3 +54,8 @@ pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
     )?;
     Ok(0)
 }
+
+/// The configuration names no custom parser for files of this extension.
+#[derive(Debug, thiserror::Error)]
+#[error("the configuration names no custom parser for .{0} files")]
+pub(crate) struct NoCustomParser(String);

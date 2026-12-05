@@ -47,9 +47,31 @@ pub enum AnchorError {
     /// The list of allowed parsers could not be used.
     #[error(transparent)]
     Trust(#[from] crate::parse::trust::TrustError),
-    /// The anchor is refused, in words.
-    #[error("{0}")]
-    Refused(String),
+    /// The code cannot enforce as the class named.
+    #[error(transparent)]
+    Enforcer(#[from] EnforcerRefusal),
+}
+
+/// Why code cannot enforce a requirement as the class named.
+#[derive(Debug, thiserror::Error)]
+pub enum EnforcerRefusal {
+    /// A test enforcer that names a part other than a test function.
+    #[error(
+        "{0} is not a test: a test is a function with an attribute whose last segment is `test`"
+    )]
+    NotATest(selector::Target),
+    /// A lint enforcer whose lint the manifest does not deny.
+    #[error(
+        "the lint {lint} is set to {level} in {file}; a lint enforcer must be denied or forbidden"
+    )]
+    LintNotDenied {
+        /// The lint.
+        lint: crate::parse::cargo::Lint,
+        /// The level the manifest gives it.
+        level: crate::parse::cargo::LintLevel,
+        /// The manifest.
+        file: selector::RelPath,
+    },
 }
 
 /// Register the checks of governed content.

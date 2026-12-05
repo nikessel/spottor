@@ -97,21 +97,47 @@ pub fn aim(spec: &Spec, id: &ItemId, rating: LockIn) -> Option<Version> {
 }
 
 /// Why the aim a write names cannot take a change to a locked item, if it cannot.
-pub fn aim_refused(spec: &Spec, id: &ItemId, rating: LockIn, at: &Version) -> Option<String> {
+pub fn aim_refused(spec: &Spec, id: &ItemId, rating: LockIn, at: &Version) -> Option<AimRefusal> {
     let releases = &spec.file.releases;
     if !releases.planned.contains(at) {
-        return Some(format!(
-            "{at} is not a planned release; plan it first with `spottor release plan {at}`"
-        ));
+        return Some(AimRefusal::NotPlanned(at.clone()));
     }
     match releases.kind_of(at) {
         Some(k) if k.carries(rating) => None,
-        Some(k) => Some(format!(
-            "{id} is rated {}, and {at} is a {k} release, which cannot carry its change",
-            lock_in(rating)
-        )),
-        None => Some(format!("{at} is no next release of the last one done")),
+        Some(k) => Some(AimRefusal::CannotCarry {
+            id: id.clone(),
+            rating,
+            at: at.clone(),
+            kind: k,
+        }),
+        None => Some(AimRefusal::NotNext(at.clone())),
     }
+}
+
+/// Why a write's aim cannot take its change to a locked item.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum AimRefusal {
+    /// The release is not planned.
+    #[error("{0} is not a planned release; plan it first with `spottor release plan {0}`")]
+    NotPlanned(Version),
+    /// The release's kind cannot carry a change of the item's rating.
+    #[error(
+        "{id} is rated {rated}, and {at} is a {kind} release, which cannot carry its change",
+        rated = lock_in(*.rating)
+    )]
+    CannotCarry {
+        /// The locked item.
+        id: ItemId,
+        /// Its rating.
+        rating: LockIn,
+        /// The release named.
+        at: Version,
+        /// Its kind.
+        kind: ReleaseKind,
+    },
+    /// The version follows no release done.
+    #[error("{0} is no next release of the last one done")]
+    NotNext(Version),
 }
 
 /// One change a release cannot ship, and why.

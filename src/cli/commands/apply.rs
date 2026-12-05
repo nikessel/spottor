@@ -87,9 +87,15 @@ pub fn transact_why(
     Ok(0)
 }
 
-/// A refusal in words.
-pub fn refuse(msg: impl Into<String>) -> ChangeError {
-    ChangeError::Refused(msg.into())
+/// Why an id leads to no item a write can change.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum IdRefusal {
+    /// The id led to an item that was erased.
+    #[error("{0} no longer names an item: {1} was erased")]
+    Erased(ItemId, ItemId),
+    /// The id leads to an item of another kind.
+    #[error("{0} leads to {1}, an item of another kind")]
+    OtherKind(ItemId, ItemId),
 }
 
 /// The id an item holds now: an old id leads, through the moves recorded, to its item.
@@ -101,9 +107,7 @@ pub fn refuse(msg: impl Into<String>) -> ChangeError {
 pub fn current(spec: &Spec, id: &ItemId) -> Result<ItemId, ChangeError> {
     match spec.resolve(id) {
         Resolution::Held(now) | Resolution::Moved(now) => Ok(now),
-        Resolution::Erased(at) => Err(refuse(format!(
-            "{id} no longer names an item: {at} was erased"
-        ))),
+        Resolution::Erased(at) => Err(ChangeError::refused(IdRefusal::Erased(id.clone(), at))),
         Resolution::Nowhere => Err(ChangeError::NoSuchItem(id.clone())),
     }
 }
@@ -119,7 +123,7 @@ where
     T: Clone + std::fmt::Display + Into<ItemId> + TryFrom<ItemId, Error = ItemId>,
 {
     T::try_from(current(spec, &id.clone().into())?)
-        .map_err(|now| refuse(format!("{id} leads to {now}, an item of another kind")))
+        .map_err(|now| ChangeError::refused(IdRefusal::OtherKind(id.clone().into(), now)))
 }
 
 /// What a review or a deferral targets, an old item id followed to the id it holds now.

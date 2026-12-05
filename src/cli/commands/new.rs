@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use jiff::civil::Date;
 
@@ -19,8 +19,8 @@ use crate::model::Spec;
 use crate::model::context::{ChoiceOption, ContextLevel};
 use crate::model::history::{Author, Mode, Rung, WriteAct};
 use crate::model::id::{
-    AreaCode, AreaId, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, ItemId, NonGoalId,
-    QuestionId, ReportId, SpecId, SpikeId,
+    AreaCode, AreaId, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, IdError, ItemId,
+    NonGoalId, QuestionId, ReportId, SpecId, SpikeId,
 };
 use crate::model::kinds::{
     Assumption, CheckIn, CheckInOf, Chosen, Core, Decision, Dimension, DimensionKind, Enforcer,
@@ -372,12 +372,91 @@ pub struct DecisionArgs {
     pub context: NewContextArgs,
 }
 
-fn usage(msg: String) -> ChangeError {
-    ChangeError::Refused(msg)
+fn option_key(s: &str) -> Result<OptionKey, ChangeError> {
+    OptionKey::parse(s).map_err(ChangeError::refused)
 }
 
-fn option_key(s: &str) -> Result<OptionKey, ChangeError> {
-    OptionKey::parse(s).map_err(|e| usage(e.to_string()))
+/// Why `new` refuses the item it is given.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum NewRefusal {
+    /// A citation of an item of a kind that is not cited.
+    #[error(
+        "{0} is a {kind}; an item cites decisions, assumptions and reports",
+        kind = .0.kind()
+    )]
+    NotCitable(ItemId),
+    /// An event the spec does not declare.
+    #[error("the spec declares no event `{0}`; declare it in spec.json under `events` first")]
+    NoEvent(EventName),
+    /// A point that is neither a date nor an event.
+    #[error("`{0}` is not a point: write a date YYYY-MM-DD or event:NAME")]
+    NotPoint(String),
+    /// A name to cover that is neither an id nor an area code.
+    #[error("`{0}` is neither an id nor an area code: {1}")]
+    NeitherIdNorArea(String, IdError),
+    /// An area to cover with no live item.
+    #[error("area {0} holds no live item to cover")]
+    NoLiveItem(AreaCode),
+    /// An id to cover that does not parse.
+    #[error("`{0}`: {1}")]
+    BadId(String, IdError),
+    /// A retired item to cover.
+    #[error("{0} is retired: a check-in covers live items")]
+    RetiredCover(ItemId),
+    /// A check-in to cover.
+    #[error("{0} is a check-in: cover the items it covered instead")]
+    CoverCheckIn(ItemId),
+    /// A weaker enforcer with no why, by its class as given.
+    #[error("enforcer `{0}` needs why a stronger class cannot: `{0}:WHY`")]
+    NeedsWhy(String),
+    /// A why for construction.
+    #[error("construction is the strongest class; it takes no why")]
+    ConstructionWhy,
+    /// A class that is not an enforcer class.
+    #[error("`{0}` is not an enforcer class: construction, analysis, test or inspection")]
+    NoClass(String),
+    /// A served group not written as GROUP=GRADE.
+    #[error("`{0}`: write a served group as GROUP-NNN=GRADE@DATE")]
+    NotServed(String),
+    /// An area that exists already.
+    #[error("area {0} already exists")]
+    AreaExists(AreaCode),
+    /// A later parent not written as ID=REASON.
+    #[error("`{0}`: a later parent needs its reason: ID=REASON")]
+    NotLater(String),
+    /// A later parent with an empty reason.
+    #[error("the later parent {0} needs a reason")]
+    LaterNoReason(ParentId),
+    /// A rejected option not written as KEY::SUMMARY::BECAUSE.
+    #[error("`{0}`: write a rejected option as KEY::SUMMARY::BECAUSE")]
+    NotRejected(String),
+    /// Some of the on-behalf flags without the rest.
+    #[error("--on-behalf-of, --on-behalf-grade and --on-behalf-why go together")]
+    OnBehalfTogether,
+    /// A decision an agent took autonomously with no on-behalf grade.
+    #[error(
+        "{acting_for} did not choose this decision (mode {mode}): say how sure you are that they would choose it with --on-behalf-of {acting_for}, --on-behalf-grade and --on-behalf-why"
+    )]
+    NotChosen {
+        /// The person the agent acts for.
+        acting_for: String,
+        /// The mode of the write.
+        mode: Mode,
+    },
+    /// An option not written as KEY::SUMMARY.
+    #[error("`{0}`: write an option as KEY::SUMMARY")]
+    NotOption(String),
+}
+
+/// A report file `new report` cannot take.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum ReportUsage {
+    /// A name that is not a plain markdown file name.
+    #[error("`{0}` is not a report file name: a plain name ending in .md, as `briefing-02.md`")]
+    NotReportName(String),
+    /// A report file that cannot be read.
+    #[error("cannot read the report {path}: {1}; write the markdown there first", path = .0.display())]
+    Read(PathBuf, std::io::Error),
 }
 
 fn pin(spec: &Spec, id: &ItemId) -> Result<Pin, ChangeError> {
@@ -407,10 +486,7 @@ fn citations(spec: &Spec, ids: &[ItemId]) -> Result<Citations, ChangeError> {
                 c.reports.insert(r.clone(), p);
             }
             other => {
-                return Err(usage(format!(
-                    "{other} is a {}; an item cites decisions, assumptions and reports",
-                    other.kind()
-                )));
+                return Err(ChangeError::refused(NewRefusal::NotCitable(other.clone())));
             }
         }
     }
@@ -420,19 +496,15 @@ fn citations(spec: &Spec, ids: &[ItemId]) -> Result<Citations, ChangeError> {
 /// A point a spike ends at: a date, or a named event the spec declares.
 fn point(spec: &Spec, text: &str) -> Result<Point, ChangeError> {
     if let Some(name) = text.strip_prefix("event:") {
-        let name = EventName::parse(name).map_err(|e| usage(e.to_string()))?;
+        let name = EventName::parse(name).map_err(ChangeError::refused)?;
         if !spec.file.events.contains_key(&name) {
-            return Err(usage(format!(
-                "the spec declares no event `{name}`; declare it in spec.json under `events` first"
-            )));
+            return Err(ChangeError::refused(NewRefusal::NoEvent(name)));
         }
         return Ok(Point::Event(Event::Named { name }));
     }
-    let date: Date = text.parse().map_err(|_| {
-        usage(format!(
-            "`{text}` is not a point: write a date YYYY-MM-DD or event:NAME"
-        ))
-    })?;
+    let date: Date = text
+        .parse()
+        .map_err(|_| ChangeError::refused(NewRefusal::NotPoint(text.to_owned())))?;
     Ok(Point::Date(date))
 }
 
@@ -443,17 +515,10 @@ fn report_content(reports_dir: &Path, file: &str) -> Result<Revision, CliError> 
         && !file.contains(['/', '\\'])
         && !file.starts_with('.');
     if !plain {
-        return Err(CliError::Usage(format!(
-            "`{file}` is not a report file name: a plain name ending in .md, as `briefing-02.md`"
-        )));
+        return Err(CliError::usage(ReportUsage::NotReportName(file.to_owned())));
     }
     let path = reports_dir.join(file);
-    let bytes = fs::read(&path).map_err(|e| {
-        CliError::Usage(format!(
-            "cannot read the report {}: {e}; write the markdown there first",
-            path.display()
-        ))
-    })?;
+    let bytes = fs::read(&path).map_err(|e| CliError::usage(ReportUsage::Read(path.clone(), e)))?;
     Ok(Revision::of_bytes(&bytes))
 }
 
@@ -464,7 +529,7 @@ fn covered(spec: &Spec, names: &[String]) -> Result<BTreeMap<ItemId, Revision>, 
     for name in names {
         if !name.contains('-') {
             let code = AreaCode::parse(name)
-                .map_err(|e| usage(format!("`{name}` is neither an id nor an area code: {e}")))?;
+                .map_err(|e| ChangeError::refused(NewRefusal::NeitherIdNorArea(name.clone(), e)))?;
             area_exists(spec, &code)?;
             let before = out.len();
             for (id, item) in spec.items() {
@@ -473,23 +538,20 @@ fn covered(spec: &Spec, names: &[String]) -> Result<BTreeMap<ItemId, Revision>, 
                 }
             }
             if out.len() == before {
-                return Err(usage(format!("area {code} holds no live item to cover")));
+                return Err(ChangeError::refused(NewRefusal::NoLiveItem(code)));
             }
             continue;
         }
-        let id = ItemId::parse(name).map_err(|e| usage(format!("`{name}`: {e}")))?;
+        let id = ItemId::parse(name)
+            .map_err(|e| ChangeError::refused(NewRefusal::BadId(name.clone(), e)))?;
         let item = spec
             .item(&id)
             .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
         if item.core().status.is_retired() {
-            return Err(usage(format!(
-                "{id} is retired: a check-in covers live items"
-            )));
+            return Err(ChangeError::refused(NewRefusal::RetiredCover(id)));
         }
         if id.kind() == ItemKind::CheckIn {
-            return Err(usage(format!(
-                "{id} is a check-in: cover the items it covered instead"
-            )));
+            return Err(ChangeError::refused(NewRefusal::CoverCheckIn(id)));
         }
         out.insert(id, item.revision());
     }
@@ -521,17 +583,11 @@ fn enforcer(text: &str) -> Result<Enforcer, ChangeError> {
         None => (text, None),
     };
     let need_why = |why: Option<String>| {
-        why.ok_or_else(|| {
-            usage(format!(
-                "enforcer `{class}` needs why a stronger class cannot: `{class}:WHY`"
-            ))
-        })
+        why.ok_or_else(|| ChangeError::refused(NewRefusal::NeedsWhy(class.to_owned())))
     };
     match class {
         "construction" if why.is_none() => Ok(Enforcer::Construction),
-        "construction" => Err(usage(
-            "construction is the strongest class; it takes no why".into(),
-        )),
+        "construction" => Err(ChangeError::refused(NewRefusal::ConstructionWhy)),
         "analysis" => Ok(Enforcer::Analysis {
             why_not_stronger: need_why(why)?,
         }),
@@ -541,9 +597,7 @@ fn enforcer(text: &str) -> Result<Enforcer, ChangeError> {
         "inspection" => Ok(Enforcer::Inspection {
             why_not_stronger: need_why(why)?,
         }),
-        _ => Err(usage(format!(
-            "`{class}` is not an enforcer class: construction, analysis, test or inspection"
-        ))),
+        _ => Err(ChangeError::refused(NewRefusal::NoClass(class.to_owned()))),
     }
 }
 
@@ -652,17 +706,15 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 SpecId::new(spec.next_number(crate::model::ItemKind::Need, None)?);
             let mut serves = BTreeMap::new();
             for s in &a.serves {
-                let (g, grade) = s.split_once('=').ok_or_else(|| {
-                    usage(format!(
-                        "`{s}`: write a served group as GROUP-NNN=GRADE@DATE"
-                    ))
-                })?;
-                let group: GroupId = g.parse().map_err(|e| usage(format!("{e}")))?;
+                let (g, grade) = s
+                    .split_once('=')
+                    .ok_or_else(|| ChangeError::refused(NewRefusal::NotServed(s.clone())))?;
+                let group: GroupId = g.parse().map_err(ChangeError::refused)?;
                 let group = current_of(spec, &group)?;
-                let grade: GradeText = grade.parse().map_err(|e| usage(format!("{e}")))?;
+                let grade: GradeText = grade.parse().map_err(ChangeError::refused)?;
                 let grade = grade
                     .resolve(&config.review, ItemKind::Need, today)
-                    .map_err(|e| usage(e.to_string()))?;
+                    .map_err(ChangeError::refused)?;
                 let revision = pin(spec, &ItemId::Group(group))?.revision;
                 serves.insert(group, GroupLink { revision, grade });
             }
@@ -692,7 +744,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
         })?,
         NewCommand::Area(a) => tx.apply(&writer, |spec| {
             if spec.areas.contains_key(&a.code) {
-                return Err(usage(format!("area {} already exists", a.code)));
+                return Err(ChangeError::refused(NewRefusal::AreaExists(a.code.clone())));
             }
             let area = Area {
                 name: a.name.clone(),
@@ -721,7 +773,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 .work
                 .and_then(|w| crate::auto::ceiling::work_refused(spec, None, Some(&a.code), w))
             {
-                return Err(usage(why));
+                return Err(ChangeError::refused(why));
             }
             created = Some(format!("area {}", a.code));
             Ok(vec![Touch::Area(a.code.clone(), WriteAct::Created)])
@@ -735,14 +787,14 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             };
             let mut later = Vec::new();
             for s in &a.also {
-                let (p, reason) = s.split_once('=').ok_or_else(|| {
-                    usage(format!("`{s}`: a later parent needs its reason: ID=REASON"))
-                })?;
-                let parent: ParentId = p.parse().map_err(|e| usage(format!("{e}")))?;
+                let (p, reason) = s
+                    .split_once('=')
+                    .ok_or_else(|| ChangeError::refused(NewRefusal::NotLater(s.clone())))?;
+                let parent: ParentId = p.parse().map_err(ChangeError::refused)?;
                 let parent = current_of(spec, &parent)?;
                 let reason = reason
                     .parse()
-                    .map_err(|_| usage(format!("the later parent {parent} needs a reason")))?;
+                    .map_err(|_| ChangeError::refused(NewRefusal::LaterNoReason(parent.clone())))?;
                 later.push(LaterParent {
                     pin: pin(spec, &parent.clone().into())?,
                     parent,
@@ -784,9 +836,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             for r in &a.rejected {
                 let parts: Vec<&str> = r.splitn(3, "::").collect();
                 let [key, summary, because] = parts[..] else {
-                    return Err(usage(format!(
-                        "`{r}`: write a rejected option as KEY::SUMMARY::BECAUSE"
-                    )));
+                    return Err(ChangeError::refused(NewRefusal::NotRejected(r.clone())));
                 };
                 let key = option_key(key)?;
                 options.insert(key.clone(), ChoiceOption::summary(summary));
@@ -802,14 +852,12 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     of: of.clone(),
                     grade: grade
                         .resolve(&config.review, ItemKind::Decision, today)
-                        .map_err(|e| usage(e.to_string()))?,
+                        .map_err(ChangeError::refused)?,
                     why: why.clone(),
                 }),
                 (None, None, None) => None,
                 _ => {
-                    return Err(usage(
-                        "--on-behalf-of, --on-behalf-grade and --on-behalf-why go together".into(),
-                    ));
+                    return Err(ChangeError::refused(NewRefusal::OnBehalfTogether));
                 }
             };
             // A choice an agent took for an owner, handed over (`delegated`) or let by the setup
@@ -820,11 +868,10 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                 && mode.rung() == Some(Rung::Autonomous)
                 && on_behalf.is_none()
             {
-                return Err(usage(format!(
-                    "{acting_for} did not choose this decision (mode {mode}): say how sure you are \
-                     that they would choose it with --on-behalf-of {acting_for}, \
-                     --on-behalf-grade and --on-behalf-why"
-                )));
+                return Err(ChangeError::refused(NewRefusal::NotChosen {
+                    acting_for: acting_for.clone(),
+                    mode,
+                }));
             }
             let id: DecisionId = AreaId::new(
                 a.area.clone(),
@@ -897,7 +944,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
             for o in &a.options {
                 let (key, summary) = o
                     .split_once("::")
-                    .ok_or_else(|| usage(format!("`{o}`: write an option as KEY::SUMMARY")))?;
+                    .ok_or_else(|| ChangeError::refused(NewRefusal::NotOption(o.clone())))?;
                 options.insert(option_key(key)?, ChoiceOption::summary(summary));
             }
             let id: QuestionId = AreaId::new(
@@ -933,7 +980,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                     grade: a
                         .grade
                         .resolve(&config.review, ItemKind::Assumption, today)
-                        .map_err(|e| usage(e.to_string()))?,
+                        .map_err(ChangeError::refused)?,
                     signpost: a.signpost.clone(),
                     verdict: Verdict::Open,
                 },
@@ -985,7 +1032,7 @@ pub fn run(env: &Env, cmd: NewCommand) -> Result<u8, CliError> {
                         grade: a
                             .grade
                             .resolve(&config.review, ItemKind::Report, today)
-                            .map_err(|e| usage(e.to_string()))?,
+                            .map_err(ChangeError::refused)?,
                         content,
                     },
                 );

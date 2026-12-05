@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact};
+use super::apply::{Done, current, transact};
 use crate::model::Spec;
 use crate::model::context::{ChoiceOption, Shape};
 use crate::model::history::WriteAct;
@@ -69,14 +69,9 @@ impl OptionsFile {
     /// Fails with `CliError::Usage` when the file cannot be read or is not an options file.
     pub fn read(path: &Path) -> Result<OptionsFile, CliError> {
         let text = fs::read_to_string(path)
-            .map_err(|e| CliError::Usage(format!("cannot read {}: {e}", path.display())))?;
-        toml::from_str(&text).map_err(|e| {
-            CliError::Usage(format!(
-                "{} is not an options file: {}",
-                path.display(),
-                e.message()
-            ))
-        })
+            .map_err(|e| CliError::usage(OptionsUsage::Read(path.to_owned(), e)))?;
+        toml::from_str(&text)
+            .map_err(|e| CliError::usage(OptionsUsage::NotOptions(path.to_owned(), e)))
     }
 
     fn options(&self) -> Options {
@@ -118,13 +113,15 @@ pub fn write_options(spec: &mut Spec, id: &ItemId, file: &OptionsFile) -> Result
             }
             let chosen = d.chosen.key.clone();
             if !file.options.contains_key(&chosen) {
-                return Err(refuse(format!(
-                    "{id} chose `{chosen}`; the options must include it"
+                return Err(ChangeError::refused(OptionsRefusal::NoChosen(
+                    id.clone(),
+                    chosen,
                 )));
             }
             if let Some(k) = d.rejected.keys().find(|k| !file.options.contains_key(*k)) {
-                return Err(refuse(format!(
-                    "{id} rejects `{k}`; the options must include it"
+                return Err(ChangeError::refused(OptionsRefusal::NoRejected(
+                    id.clone(),
+                    k.clone(),
                 )));
             }
             d.options = file.options();
@@ -141,27 +138,22 @@ pub fn write_options(spec: &mut Spec, id: &ItemId, file: &OptionsFile) -> Result
         ItemId::Question(q) => {
             let q = spec.questions.get_mut(q).ok_or_else(missing)?;
             if let Some(k) = file.options.iter().find(|(_, o)| o.because.is_some()) {
-                return Err(refuse(format!(
-                    "{id} is a question, with no choice yet; option `{}` takes no `because`",
-                    k.0
+                return Err(ChangeError::refused(OptionsRefusal::Because(
+                    id.clone(),
+                    k.0.clone(),
                 )));
             }
             if let Some(text) = &file.question
                 && text.trim() != q.question
             {
-                return Err(refuse(format!(
-                    "the question of {id} is what it says; reword it with `spottor amend item {id} --text TEXT`"
-                )));
+                return Err(ChangeError::refused(OptionsRefusal::Rewording(id.clone())));
             }
             if !file.options.is_empty() {
                 q.options = file.options();
             }
         }
         _ => {
-            return Err(refuse(format!(
-                "{id} is a {}; only a decision or a question holds options",
-                id.kind()
-            )));
+            return Err(ChangeError::refused(OptionsRefusal::NoOptions(id.clone())));
         }
     }
     Ok(())
@@ -178,9 +170,7 @@ pub fn run(env: &Env, a: OptionsArgs) -> Result<u8, CliError> {
     transact(env, |spec| {
         let id = current(spec, &a.id)?;
         if spec.item(&id).is_some_and(|i| i.core().status.is_retired()) {
-            return Err(refuse(format!(
-                "{id} is retired; its options are kept as they were"
-            )));
+            return Err(ChangeError::refused(OptionsRefusal::Retired(id)));
         }
         write_options(spec, &id, &file)?;
         Ok(Done {
@@ -188,4 +178,40 @@ pub fn run(env: &Env, a: OptionsArgs) -> Result<u8, CliError> {
             said: format!("wrote the options of {id}"),
         })
     })
+}
+
+/// An options file that does not read.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum OptionsUsage {
+    /// The file cannot be read.
+    #[error("cannot read {path}: {1}", path = .0.display())]
+    Read(PathBuf, std::io::Error),
+    /// The file is not an options file.
+    #[error("{path} is not an options file: {message}", path = .0.display(), message = .1.message())]
+    NotOptions(PathBuf, toml::de::Error),
+}
+
+/// Why a write of options is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum OptionsRefusal {
+    /// Options that leave out the decision's chosen option.
+    #[error("{0} chose `{1}`; the options must include it")]
+    NoChosen(ItemId, OptionKey),
+    /// Options that leave out an option the decision rejects.
+    #[error("{0} rejects `{1}`; the options must include it")]
+    NoRejected(ItemId, OptionKey),
+    /// A `because` in the options of a question.
+    #[error("{0} is a question, with no choice yet; option `{1}` takes no `because`")]
+    Because(ItemId, OptionKey),
+    /// Another wording of a question.
+    #[error(
+        "the question of {0} is what it says; reword it with `spottor amend item {0} --text TEXT`"
+    )]
+    Rewording(ItemId),
+    /// Options for an item neither a decision nor a question.
+    #[error("{0} is a {kind}; only a decision or a question holds options", kind = .0.kind())]
+    NoOptions(ItemId),
+    /// Options for a retired item.
+    #[error("{0} is retired; its options are kept as they were")]
+    Retired(ItemId),
 }

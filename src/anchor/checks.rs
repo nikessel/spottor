@@ -4,9 +4,10 @@
 
 use std::collections::BTreeMap;
 
+use super::content::ContentError;
 use super::drift::{Status, reviewed_diff, status};
 use super::resolve::{ResolveError, Resolver, Selected};
-use super::selector::Target;
+use super::selector::{SelectorError, Target};
 use super::{Build, build_deferred, build_of, resolver};
 use crate::diag::{Code, Ctx, Diagnostic, Subject};
 use crate::model::Spec;
@@ -77,7 +78,7 @@ pub fn anchors(spec: &Spec, ctx: &Ctx<'_>) -> Vec<Diagnostic> {
         }
     };
     // Each piece of code is resolved once, however many requirements and guards name it.
-    let mut seen: BTreeMap<&Selector, Result<Found, String>> = BTreeMap::new();
+    let mut seen: BTreeMap<&Selector, Result<Found, SelectorError>> = BTreeMap::new();
     for a in spec.anchored() {
         if a.retired {
             continue;
@@ -150,13 +151,13 @@ fn records(spec: &Spec, ctx: &Ctx<'_>, out: &mut Vec<Diagnostic>) {
 /// A selector, parsed, and the state of its content against its record.
 struct Found {
     t: Target,
-    status: Result<Status, String>,
+    status: Result<Status, ContentError>,
 }
 
 /// Parse and resolve one selector; the error when it does not parse.
-fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found, String> {
-    let t = Target::parse(sel.as_str()).map_err(|e| e.to_string())?;
-    let status = status(res, &t, hash).map_err(|e| e.to_string());
+fn look(res: &Resolver<'_>, sel: &Selector, hash: &ContentHash) -> Result<Found, SelectorError> {
+    let t = Target::parse(sel.as_str())?;
+    let status = status(res, &t, hash);
     Ok(Found { t, status })
 }
 

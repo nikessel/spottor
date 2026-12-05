@@ -2,14 +2,14 @@
 //! change the settings of an area or of the spec (see [`super::amend_setup`]).
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact, transact_why};
+use super::apply::{Done, current, transact, transact_why};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
 use crate::model::kinds::{Enforcer, EnforcerClass, LockIn, Risk};
-use crate::model::lock::Lock;
+use crate::model::lock::{Lock, LockedBy};
 use crate::model::revision::Revision;
-use crate::model::setup::Reason;
+use crate::model::setup::{Reason, ReasonKey};
 use crate::model::text::NonEmptyText;
 use crate::write::{ChangeError, Touch};
 
@@ -121,9 +121,7 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
         .core_mut(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     if core.status.is_retired() {
-        return Err(refuse(format!(
-            "{id} is retired; a retired item is not amended"
-        )));
+        return Err(ChangeError::refused(AmendRefusal::Retired(id.clone())));
     }
     if let Some(t) = &a.title {
         core.title = t.clone();
@@ -133,10 +131,7 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
     }
     if !a.guard.is_empty() {
         let ItemId::NonGoal(n) = id else {
-            return Err(refuse(format!(
-                "{id} is a {}; only a non-goal holds guards",
-                id.kind()
-            )));
+            return Err(ChangeError::refused(AmendRefusal::NoGuards(id.clone())));
         };
         let ng = spec
             .non_goals
@@ -147,10 +142,7 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
     }
     if let Some(risk) = a.risk {
         let ItemId::Requirement(r) = id else {
-            return Err(refuse(format!(
-                "{id} is a {}; only a requirement has a risk of its own (an area's: `spottor amend area`)",
-                id.kind()
-            )));
+            return Err(ChangeError::refused(AmendRefusal::NoRisk(id.clone())));
         };
         spec.requirements
             .get_mut(r)
@@ -162,10 +154,7 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
             ItemId::Decision(d) => spec.decisions.get_mut(d).map(|d| &mut d.lock_in),
             ItemId::Requirement(r) => spec.requirements.get_mut(r).map(|r| &mut r.lock_in),
             _ => {
-                return Err(refuse(format!(
-                    "{id} is a {}; only a decision or a requirement has a lock-in",
-                    id.kind()
-                )));
+                return Err(ChangeError::refused(AmendRefusal::NoLockIn(id.clone())));
             }
         };
         *at.ok_or_else(|| ChangeError::NoSuchItem(id.clone()))? = rating;
@@ -178,9 +167,7 @@ fn amend(spec: &mut Spec, a: &AmendItemArgs) -> Result<Done, ChangeError> {
     }
     if a.wording_only {
         if a.text.is_none() && a.why.is_none() {
-            return Err(refuse(
-                "--wording-only marks a new wording: give it with --text or --why".to_owned(),
-            ));
+            return Err(ChangeError::refused(AmendRefusal::NoWording));
         }
         mark_rephrase(spec, id, before)?;
     }
@@ -198,25 +185,19 @@ fn lock(spec: &mut Spec, id: &ItemId, lock: Option<&NonEmptyText>) -> Result<Don
         .item(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     if item.core().status.is_retired() {
-        return Err(refuse(format!(
-            "{id} is retired; a retired item is not locked or unlocked"
-        )));
+        return Err(ChangeError::refused(AmendRefusal::RetiredLock(id.clone())));
     }
     let revision = item.revision();
-    let slot = crate::model::lock::slot(spec, id).ok_or_else(|| {
-        refuse(format!(
-            "{id} is a {}; only a decision or a requirement is locked",
-            id.kind()
-        ))
-    })?;
+    let slot = crate::model::lock::slot(spec, id)
+        .ok_or_else(|| ChangeError::refused(AmendRefusal::NotLockable(id.clone())))?;
     let act = match (lock, slot.as_ref()) {
         (Some(_), Some(held)) => {
-            return Err(refuse(format!(
-                "{id} is {} already; to lock it anew, take that lock off first with --unlocked",
-                held.by
+            return Err(ChangeError::refused(AmendRefusal::Locked(
+                id.clone(),
+                held.by.clone(),
             )));
         }
-        (None, None) => return Err(refuse(format!("{id} is not locked"))),
+        (None, None) => return Err(ChangeError::refused(AmendRefusal::NotLocked(id.clone()))),
         (Some(why), None) => {
             *slot = Some(Lock::by_hand(revision, why.clone()));
             WriteAct::Locked
@@ -242,47 +223,27 @@ fn reword_reason(
     shared: Option<&str>,
 ) -> Result<bool, ChangeError> {
     let ItemId::Requirement(r) = id else {
-        return Err(refuse(format!(
-            "{id} is a {}; only a requirement has enforcers",
-            id.kind()
-        )));
+        return Err(ChangeError::refused(AmendRefusal::NoEnforcers(id.clone())));
     };
-    let (class, reason) = why.split_once(':').ok_or_else(|| {
-        refuse(format!(
-            "`{why}` is not CLASS:REASON, as `test:@runtime-files` or `test:A sentence.`"
-        ))
-    })?;
-    let class = EnforcerClass::parse(class.trim()).ok_or_else(|| {
-        refuse(format!(
-            "`{class}` is no enforcer class; give analysis, test or inspection"
-        ))
-    })?;
+    let (class, reason) = why
+        .split_once(':')
+        .ok_or_else(|| ChangeError::refused(AmendRefusal::NotClassReason(why.to_owned())))?;
+    let class = EnforcerClass::parse(class.trim())
+        .ok_or_else(|| ChangeError::refused(AmendRefusal::NoClass(class.to_owned())))?;
     if class == EnforcerClass::Construction {
-        return Err(refuse(
-            "construction is the strongest class, so it gives no reason".to_owned(),
-        ));
+        return Err(ChangeError::refused(AmendRefusal::Construction));
     }
     let reason = NonEmptyText::new(reason.trim())
-        .map_err(|_| refuse(format!("give the reason after `{class}:`")))?;
+        .map_err(|_| ChangeError::refused(AmendRefusal::NoReason(class)))?;
     let mut setup = false;
-    match (
-        Reason::read(&reason).map_err(|e| refuse(e.to_string()))?,
-        shared,
-    ) {
+    match (Reason::read(&reason).map_err(ChangeError::refused)?, shared) {
         (Reason::Shared(key), Some(text)) => {
-            let text = NonEmptyText::new(text).map_err(|_| {
-                refuse(format!(
-                    "give the text of `@{}` with --shared",
-                    key.as_str()
-                ))
-            })?;
+            let text = NonEmptyText::new(text)
+                .map_err(|_| ChangeError::refused(AmendRefusal::NoSharedText(key.clone())))?;
             match spec.file.reasons.get(&key) {
                 Some(held) if held == text.as_str() => {}
                 Some(_) => {
-                    return Err(refuse(format!(
-                        "the spec holds another text for `@{}`; leave out --shared to use it",
-                        key.as_str()
-                    )));
+                    return Err(ChangeError::refused(AmendRefusal::OtherShared(key)));
                 }
                 None => {
                     spec.file.reasons.insert(key, text.into());
@@ -291,9 +252,7 @@ fn reword_reason(
             }
         }
         (Reason::Text(_), Some(_)) => {
-            return Err(refuse(
-                "--shared gives the text of a shared reason; name it as `CLASS:@key`".to_owned(),
-            ));
+            return Err(ChangeError::refused(AmendRefusal::SharedForText));
         }
         (_, None) => {}
     }
@@ -307,8 +266,9 @@ fn reword_reason(
         found = true;
     }
     if !found {
-        return Err(refuse(format!(
-            "{id} lists no {class} enforcer; add one with `spottor anchor {id} --enforcer {class}:SELECTOR --why REASON`"
+        return Err(ChangeError::refused(AmendRefusal::NoEnforcer(
+            id.clone(),
+            class,
         )));
     }
     Ok(setup)
@@ -344,14 +304,82 @@ fn main_text<'a>(spec: &'a mut Spec, id: &ItemId) -> Result<&'a mut String, Chan
         ItemId::Assumption(i) => &mut spec.assumptions.get_mut(i).ok_or_else(missing)?.statement,
         ItemId::Spike(i) => &mut spec.spikes.get_mut(i).ok_or_else(missing)?.aim,
         ItemId::Report(_) => {
-            return Err(refuse(format!(
-                "{id} is a report; its text is the markdown file, so edit that and review the report"
-            )));
+            return Err(ChangeError::refused(AmendRefusal::Report(id.clone())));
         }
         ItemId::CheckIn(_) => {
-            return Err(refuse(format!(
-                "{id} is a check-in: it records what was said at the time; record a new check-in instead"
-            )));
+            return Err(ChangeError::refused(AmendRefusal::CheckIn(id.clone())));
         }
     })
+}
+
+/// Why an amendment, a lock or an unlock is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum AmendRefusal {
+    /// A retired item to amend.
+    #[error("{0} is retired; a retired item is not amended")]
+    Retired(ItemId),
+    /// Guards for an item not a non-goal.
+    #[error("{0} is a {kind}; only a non-goal holds guards", kind = .0.kind())]
+    NoGuards(ItemId),
+    /// A risk for an item not a requirement.
+    #[error(
+        "{0} is a {kind}; only a requirement has a risk of its own (an area's: `spottor amend area`)",
+        kind = .0.kind()
+    )]
+    NoRisk(ItemId),
+    /// A lock-in for an item neither a decision nor a requirement.
+    #[error("{0} is a {kind}; only a decision or a requirement has a lock-in", kind = .0.kind())]
+    NoLockIn(ItemId),
+    /// `--wording-only` with no new wording.
+    #[error("--wording-only marks a new wording: give it with --text or --why")]
+    NoWording,
+    /// A retired item to lock or unlock.
+    #[error("{0} is retired; a retired item is not locked or unlocked")]
+    RetiredLock(ItemId),
+    /// A lock for an item neither a decision nor a requirement.
+    #[error("{0} is a {kind}; only a decision or a requirement is locked", kind = .0.kind())]
+    NotLockable(ItemId),
+    /// A lock on an item locked already, by whom it says.
+    #[error("{0} is {1} already; to lock it anew, take that lock off first with --unlocked")]
+    Locked(ItemId, LockedBy),
+    /// An unlock of an item not locked.
+    #[error("{0} is not locked")]
+    NotLocked(ItemId),
+    /// A reason for an item not a requirement.
+    #[error("{0} is a {kind}; only a requirement has enforcers", kind = .0.kind())]
+    NoEnforcers(ItemId),
+    /// `--why` not in the shape CLASS:REASON.
+    #[error("`{0}` is not CLASS:REASON, as `test:@runtime-files` or `test:A sentence.`")]
+    NotClassReason(String),
+    /// A class that names no enforcer class.
+    #[error("`{0}` is no enforcer class; give analysis, test or inspection")]
+    NoClass(String),
+    /// A reason for construction.
+    #[error("construction is the strongest class, so it gives no reason")]
+    Construction,
+    /// No reason after the class.
+    #[error("give the reason after `{0}:`")]
+    NoReason(EnforcerClass),
+    /// `--shared` with no text.
+    #[error("give the text of `@{key}` with --shared", key = .0.as_str())]
+    NoSharedText(ReasonKey),
+    /// `--shared` with another text than the spec holds.
+    #[error("the spec holds another text for `@{key}`; leave out --shared to use it", key = .0.as_str())]
+    OtherShared(ReasonKey),
+    /// `--shared` beside a reason in words.
+    #[error("--shared gives the text of a shared reason; name it as `CLASS:@key`")]
+    SharedForText,
+    /// A reason for a class the requirement lists no enforcer of.
+    #[error(
+        "{0} lists no {1} enforcer; add one with `spottor anchor {0} --enforcer {1}:SELECTOR --why REASON`"
+    )]
+    NoEnforcer(ItemId, EnforcerClass),
+    /// The text of a report.
+    #[error("{0} is a report; its text is the markdown file, so edit that and review the report")]
+    Report(ItemId),
+    /// The text of a check-in.
+    #[error(
+        "{0} is a check-in: it records what was said at the time; record a new check-in instead"
+    )]
+    CheckIn(ItemId),
 }

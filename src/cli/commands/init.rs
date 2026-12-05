@@ -91,13 +91,10 @@ pub fn run_new(env: &Env, args: NewSpecArgs) -> Result<u8, CliError> {
 /// Create a spec in `dir`, which must neither hold a spec nor lie inside one.
 fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
-        return Err(CliError::Usage(SETUP_HELP.to_owned()));
+        return Err(CliError::usage(InitUsage::NoSetup));
     };
     if work.rung() > ceiling {
-        return Err(CliError::Usage(format!(
-            "the working mode {work} is above the ceiling {}, so no write could take it; name a working mode at or below the ceiling",
-            ceiling.as_str()
-        )));
+        return Err(CliError::usage(InitUsage::WorkAboveCeiling(work, ceiling)));
     }
     let repo = env.repo_at(&env.cwd)?;
     let held = |d: &Path| d.join(crate::store::repo::SPEC_FILE).is_file();
@@ -106,14 +103,10 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
         .filter(|d| d.starts_with(&repo.root) || *d == dir)
         .find(|d| held(d));
     if let Some(spec) = around {
-        return Err(CliError::Usage(if spec == dir {
-            format!("{} already holds a spec", shown(&repo, &dir))
+        return Err(CliError::usage(if spec == dir {
+            InitUsage::HoldsSpec(shown(&repo, &dir))
         } else {
-            format!(
-                "{} is inside the spec in {}; a spec cannot hold another",
-                shown(&repo, &dir),
-                shown(&repo, spec)
-            )
+            InitUsage::InsideSpec(shown(&repo, &dir), shown(&repo, spec))
         }));
     }
     // The directory is made by the first write into it, under the lock; a dry run makes none.
@@ -218,6 +211,26 @@ fn canonical_to_be(dir: &Path) -> io::Result<PathBuf> {
 }
 
 /// A directory as messages name it: relative to the root, `.` for the root itself.
+/// What `init` cannot create a spec with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum InitUsage {
+    /// No ceiling or no working mode.
+    #[error("{SETUP_HELP}")]
+    NoSetup,
+    /// A working mode above the ceiling.
+    #[error(
+        "the working mode {0} is above the ceiling {rung}, so no write could take it; name a working mode at or below the ceiling",
+        rung = .1.as_str()
+    )]
+    WorkAboveCeiling(WorkMode, Rung),
+    /// A directory that holds a spec, as shown.
+    #[error("{0} already holds a spec")]
+    HoldsSpec(String),
+    /// A directory inside a spec, and that spec's directory, as shown.
+    #[error("{0} is inside the spec in {1}; a spec cannot hold another")]
+    InsideSpec(String, String),
+}
+
 fn shown(repo: &Repo, dir: &Path) -> String {
     match repo.relative(dir) {
         p if p.as_os_str().is_empty() => ".".to_owned(),

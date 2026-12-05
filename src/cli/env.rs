@@ -137,7 +137,7 @@ impl Env {
             };
             // One spec, one path: the configuration and activity are found by its canonical form.
             let abs = std::fs::canonicalize(&abs)
-                .map_err(|e| CliError::Usage(format!("--spec {}: {e}", s.display())))?;
+                .map_err(|e| CliError::usage(EnvUsage::Spec(s.clone(), e)))?;
             return Ok(vec![abs]);
         }
         if self.repo.is_some() {
@@ -165,12 +165,8 @@ impl Env {
             return Ok(specs);
         }
         match repo.find_specs(&repo.root)?.len() {
-            0 => Err(CliError::Usage(
-                "no spec in this repository; create one with `spottor init`".into(),
-            )),
-            n => Err(CliError::Usage(format!(
-                "no spec around or below this directory, and the repository holds {n}; name one with --spec DIR"
-            ))),
+            0 => Err(CliError::usage(EnvUsage::NoSpec)),
+            n => Err(CliError::usage(EnvUsage::NoSpecHere(n))),
         }
     }
 
@@ -184,9 +180,7 @@ impl Env {
         let mut specs = self.some_specs(repo)?;
         match specs.len() {
             1 => Ok(specs.remove(0)),
-            n => Err(CliError::Usage(format!(
-                "{n} specs below this directory; name one with --spec DIR"
-            ))),
+            n => Err(CliError::usage(EnvUsage::Specs(n))),
         }
     }
 
@@ -222,14 +216,13 @@ impl Env {
     pub fn writer(&self, repo: &Repo) -> Result<Writer, CliError> {
         let author = match std::env::var("SPOTTOR_AGENT") {
             Ok(agent) => {
-                let (name, model) = agent.split_once('/').ok_or_else(|| {
-                    CliError::Usage(format!("SPOTTOR_AGENT is `{agent}`; write it as NAME/MODEL, as `claude/claude-opus-5-5`"))
-                })?;
-                let acting_for = self.for_owner.clone().ok_or_else(|| {
-                    CliError::Usage(
-                        "an agent writes for its owner: name them with --for NAME".into(),
-                    )
-                })?;
+                let (name, model) = agent
+                    .split_once('/')
+                    .ok_or_else(|| CliError::usage(EnvUsage::NotNameModel(agent.clone())))?;
+                let acting_for = self
+                    .for_owner
+                    .clone()
+                    .ok_or_else(|| CliError::usage(EnvUsage::NoOwner))?;
                 Author::Agent {
                     name: name.to_owned(),
                     model: model.to_owned(),
@@ -237,10 +230,7 @@ impl Env {
                 }
             }
             Err(std::env::VarError::NotUnicode(agent)) => {
-                return Err(CliError::Usage(format!(
-                    "SPOTTOR_AGENT is `{}`, which is not UTF-8; write it as NAME/MODEL",
-                    agent.to_string_lossy()
-                )));
+                return Err(CliError::usage(EnvUsage::NotUnicode(agent)));
             }
             Err(std::env::VarError::NotPresent) => {
                 let delegated = matches!(
@@ -251,9 +241,7 @@ impl Env {
                     })
                 );
                 if self.for_owner.is_some() || delegated {
-                    return Err(CliError::Usage(
-                        "--for and the mode delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL".into(),
-                    ));
+                    return Err(CliError::usage(EnvUsage::NoAgent));
                 }
                 Author::Person {
                     name: self.person(repo)?,
@@ -280,12 +268,47 @@ impl Env {
             .output()?;
         let name = String::from_utf8_lossy(&out.stdout).trim().to_owned();
         if !out.status.success() || name.is_empty() {
-            return Err(CliError::Usage(
-                "who is writing? set git's user.name or pass --author NAME".into(),
-            ));
+            return Err(CliError::usage(EnvUsage::NoAuthor));
         }
         Ok(name)
     }
+}
+
+/// What the run's environment and global flags cannot be run with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum EnvUsage {
+    /// `--spec` names a path that cannot be resolved.
+    #[error("--spec {path}: {1}", path = .0.display())]
+    Spec(PathBuf, std::io::Error),
+    /// No spec in the repository.
+    #[error("no spec in this repository; create one with `spottor init`")]
+    NoSpec,
+    /// No spec around or below, and this many in the repository.
+    #[error(
+        "no spec around or below this directory, and the repository holds {0}; name one with --spec DIR"
+    )]
+    NoSpecHere(usize),
+    /// This many specs, where a write needs one.
+    #[error("{0} specs below this directory; name one with --spec DIR")]
+    Specs(usize),
+    /// `SPOTTOR_AGENT` not written as NAME/MODEL.
+    #[error("SPOTTOR_AGENT is `{0}`; write it as NAME/MODEL, as `claude/claude-opus-5-5`")]
+    NotNameModel(String),
+    /// An agent with no `--for`.
+    #[error("an agent writes for its owner: name them with --for NAME")]
+    NoOwner,
+    /// `SPOTTOR_AGENT` that is not UTF-8.
+    #[error(
+        "SPOTTOR_AGENT is `{lossy}`, which is not UTF-8; write it as NAME/MODEL",
+        lossy = .0.to_string_lossy()
+    )]
+    NotUnicode(std::ffi::OsString),
+    /// `--for` or the mode delegated with no agent.
+    #[error("--for and the mode delegated describe an agent's write; set SPOTTOR_AGENT=NAME/MODEL")]
+    NoAgent,
+    /// A person with no name.
+    #[error("who is writing? set git's user.name or pass --author NAME")]
+    NoAuthor,
 }
 
 /// The user's configuration directory: `$XDG_CONFIG_HOME`, else `$HOME/.config`; an empty variable

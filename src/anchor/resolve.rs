@@ -40,10 +40,13 @@ pub enum Selection {
 pub enum ResolveError {
     /// The file or directory is not there.
     #[error("{0} does not exist")]
-    Missing(String),
+    Missing(RelPath),
+    /// The directory is not there.
+    #[error("{0}/ does not exist")]
+    MissingDir(RelPath),
     /// A directory where a file was named.
     #[error("{0} is a directory; select it as `{0}/`")]
-    IsDir(String),
+    IsDir(RelPath),
     /// The range runs past the end of the file.
     #[error("{file} has {lines} lines; the range runs past its end")]
     PastEnd {
@@ -369,9 +372,9 @@ impl<'a> Resolver<'a> {
     fn exists(&self, file: &RelPath) -> Result<(), ResolveError> {
         if !self.wt.is_file(file.as_str())? {
             return Err(if self.wt.is_dir(file.as_str())? {
-                ResolveError::IsDir(file.to_string())
+                ResolveError::IsDir(file.clone())
             } else {
-                ResolveError::Missing(file.to_string())
+                ResolveError::Missing(file.clone())
             });
         }
         Ok(())
@@ -410,7 +413,7 @@ impl<'a> Resolver<'a> {
     ///
     /// # Errors
     ///
-    /// Fails with `ResolveError::Missing` or `ResolveError::IsDir` when the path is not there as
+    /// Fails with `ResolveError::Missing`, `MissingDir` or `IsDir` when the path is not there as
     /// named; with `PastEnd`, `NoHeading`, `NoPart`, `Ambiguous` or `NoLint` when the file holds no
     /// such selection; with `Unreadable` or `Manifest` when the file does not parse; and with
     /// `Content` when the working tree cannot be listed, read or hashed.
@@ -425,7 +428,7 @@ impl<'a> Resolver<'a> {
         match t {
             Target::Dir(d) => {
                 if !self.wt.is_dir(d.as_str())? {
-                    return Err(ResolveError::Missing(format!("{d}/")));
+                    return Err(ResolveError::MissingDir(d.clone()));
                 }
                 let (id, trees) = self.wt.dir_tree(d)?;
                 Ok(Selected {

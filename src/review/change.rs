@@ -60,14 +60,12 @@ pub fn review_by(author: &Author, by: Option<&str>) -> Result<String, ChangeErro
     match by {
         None => Ok(own.clone()),
         Some(b) if b == own => Ok(own.clone()),
-        Some(b) => Err(refused(format!(
-            "a review is recorded only for {whose} ({own}), not for {b}"
-        ))),
+        Some(b) => Err(ChangeError::refused(ReviewRefusal::NotYours {
+            whose,
+            own: own.clone(),
+            by: b.to_owned(),
+        })),
     }
-}
-
-fn refused(msg: impl Into<String>) -> ChangeError {
-    ChangeError::Refused(msg.into())
 }
 
 fn no_area(code: &AreaCode) -> ChangeError {
@@ -82,7 +80,7 @@ fn live<'a>(spec: &'a Spec, id: &ItemId) -> Result<ItemRef<'a>, ChangeError> {
         .item(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     if item.core().status.is_retired() {
-        return Err(refused(format!("{id} is retired")));
+        return Err(ChangeError::refused(ReviewRefusal::Retired(id.clone())));
     }
     Ok(item)
 }
@@ -121,8 +119,8 @@ fn review_area(
         || req.only.is_some()
         || req.person.is_some()
     {
-        return Err(refused(format!(
-            "area {code} holds no grade, link, note or context; review its items, or defer the area again"
+        return Err(ChangeError::refused(ReviewRefusal::AreaHoldsNone(
+            code.clone(),
         )));
     }
     let keep = {
@@ -164,7 +162,10 @@ fn review_item(
     if let Some(only) = &req.only
         && !links.iter().any(|l| &l.target == only)
     {
-        return Err(refused(format!("{id} holds no link to {only}")));
+        return Err(ChangeError::refused(ReviewRefusal::NoLink(
+            id.clone(),
+            only.clone(),
+        )));
     }
     let fresh: Vec<(Cited, Current)> = links
         .iter()
@@ -196,7 +197,7 @@ fn review_item(
     if let Some(note) = &req.note
         && note.trim().is_empty()
     {
-        return Err(refused("the note is empty; say what the review found"));
+        return Err(ChangeError::refused(ReviewRefusal::EmptyNote));
     }
     match (&req.person, &req.note) {
         (Some(p), note) => core.context.reviews.push(ContextReview {
@@ -314,20 +315,18 @@ fn set_grades(
     let kind = id.kind();
     let grades = grades_mut(spec, id);
     if grades.is_empty() && (req.grade.is_some() || req.next.is_some()) {
-        return Err(refused(format!(
-            "{id} holds no grade, so no review point; to come back to it later, defer its review"
-        )));
+        return Err(ChangeError::refused(ReviewRefusal::NoGrade(id.clone())));
     }
     if req.grade.is_some() && grades.len() > 1 {
-        return Err(refused(format!(
-            "{id} holds {} grades, one on each group link; grade each link with `link`",
-            grades.len()
+        return Err(ChangeError::refused(ReviewRefusal::Grades(
+            id.clone(),
+            grades.len(),
         )));
     }
     let default_point = |c| {
         config
             .default_point(kind, c, today)
-            .map_err(|e| refused(e.to_string()))
+            .map_err(ChangeError::refused)
     };
     for (grade, came) in grades.into_iter().zip(came.iter().copied()) {
         if let Some(g) = &req.grade {
@@ -431,14 +430,12 @@ pub fn clear_acted(spec: &mut Spec, touched: &[Touch], today: Date) {
 /// Check that a point can be waited on now: a date still ahead, a named event declared.
 fn check_point(spec: &Spec, point: &Point, today: Date) -> Result<(), ChangeError> {
     match point {
-        Point::Date(d) if *d <= today => Err(refused(format!(
-            "{d} is not after today ({today}); a wait comes back at a later date"
-        ))),
-        Point::Event(Event::Named { name }) if !spec.file.events.contains_key(name) => {
-            Err(refused(format!(
-                "event `{name}` is not declared; declare it with --know TEXT --backstop DATE"
-            )))
+        Point::Date(d) if *d <= today => {
+            Err(ChangeError::refused(ReviewRefusal::NotAhead(*d, today)))
         }
+        Point::Event(Event::Named { name }) if !spec.file.events.contains_key(name) => Err(
+            ChangeError::refused(ReviewRefusal::Undeclared(name.clone())),
+        ),
         _ => Ok(()),
     }
 }
@@ -459,25 +456,22 @@ pub fn defer(
     today: Date,
 ) -> Result<Vec<Touch>, ChangeError> {
     if !one_sentence(&deferral.reason) {
-        return Err(refused(
-            "the reason must be one sentence on why the act waits",
-        ));
+        return Err(ChangeError::refused(ReviewRefusal::NotOneSentence));
     }
     check_point(spec, &deferral.until, today)?;
     if let Point::Event(Event::DeferralBack { target: t, act }) = &deferral.until
         && t == target
         && *act == deferral.act
     {
-        return Err(refused("a deferral cannot wait on its own return"));
+        return Err(ChangeError::refused(ReviewRefusal::OwnReturn));
     }
     let (list, touch) = match target {
         DeferTarget::Item(id) => {
             live(spec, id)?;
             if !act_fits(id.kind(), deferral.act) {
-                return Err(refused(format!(
-                    "a {} has no {} to defer",
+                return Err(ChangeError::refused(ReviewRefusal::NoAct(
                     id.kind(),
-                    act_word(deferral.act)
+                    deferral.act,
                 )));
             }
             let core: &mut Core = spec
@@ -517,11 +511,11 @@ pub fn declare(
     today: Date,
 ) -> Result<Vec<Touch>, ChangeError> {
     if spec.file.events.contains_key(name) {
-        return Err(refused(format!("event `{name}` is already declared")));
+        return Err(ChangeError::refused(ReviewRefusal::Declared(name.clone())));
     }
     if backstop <= today {
-        return Err(refused(format!(
-            "the backstop {backstop} is not after today ({today})"
+        return Err(ChangeError::refused(ReviewRefusal::BackstopNotAhead(
+            backstop, today,
         )));
     }
     spec.file.events.insert(
@@ -541,13 +535,13 @@ pub fn declare(
 ///
 /// Fails with `ChangeError::Refused` when the event is not declared or has already fired.
 pub fn fire(spec: &mut Spec, name: &EventName, today: Date) -> Result<Vec<Touch>, ChangeError> {
-    let event = spec.file.events.get_mut(name).ok_or_else(|| {
-        refused(format!(
-            "event `{name}` is not declared; declare it where something waits on it (`defer ... --until {name} --know TEXT --backstop DATE`)"
-        ))
-    })?;
+    let event = spec
+        .file
+        .events
+        .get_mut(name)
+        .ok_or_else(|| ChangeError::refused(ReviewRefusal::FireUndeclared(name.clone())))?;
     if let Some(on) = event.fired {
-        return Err(refused(format!("event `{name}` already fired on {on}")));
+        return Err(ChangeError::refused(ReviewRefusal::Fired(name.clone(), on)));
     }
     event.fired = Some(today);
     Ok(vec![Touch::Setup(WriteAct::Setup)])
@@ -556,4 +550,68 @@ pub fn fire(spec: &mut Spec, name: &EventName, today: Date) -> Result<Vec<Touch>
 /// Describe a point for a confirmation line.
 pub fn describe(point: &Point) -> String {
     PointText(point).to_string()
+}
+
+/// Why a review, a deferral or an event is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum ReviewRefusal {
+    /// A review for someone other than the author or the person the agent acts for.
+    #[error("a review is recorded only for {whose} ({own}), not for {by}")]
+    NotYours {
+        /// Whom the review may be for, in words.
+        whose: &'static str,
+        /// The name it may be for.
+        own: String,
+        /// The name given.
+        by: String,
+    },
+    /// A retired item.
+    #[error("{0} is retired")]
+    Retired(ItemId),
+    /// A grade, link, note or context for an area.
+    #[error(
+        "area {0} holds no grade, link, note or context; review its items, or defer the area again"
+    )]
+    AreaHoldsNone(AreaCode),
+    /// `--only` names a link the item does not hold.
+    #[error("{0} holds no link to {1}")]
+    NoLink(ItemId, Cited),
+    /// A note of blanks.
+    #[error("the note is empty; say what the review found")]
+    EmptyNote,
+    /// A grade or a next point for an item with no grade.
+    #[error("{0} holds no grade, so no review point; to come back to it later, defer its review")]
+    NoGrade(ItemId),
+    /// One grade for an item holding several.
+    #[error("{0} holds {1} grades, one on each group link; grade each link with `link`")]
+    Grades(ItemId, usize),
+    /// A date to wait on that is not after today.
+    #[error("{0} is not after today ({1}); a wait comes back at a later date")]
+    NotAhead(Date, Date),
+    /// An event to wait on that is not declared.
+    #[error("event `{0}` is not declared; declare it with --know TEXT --backstop DATE")]
+    Undeclared(EventName),
+    /// A reason of more or less than one sentence.
+    #[error("the reason must be one sentence on why the act waits")]
+    NotOneSentence,
+    /// A deferral waiting on its own return.
+    #[error("a deferral cannot wait on its own return")]
+    OwnReturn,
+    /// An act the kind does not have.
+    #[error("a {0} has no {act} to defer", act = act_word(*.1))]
+    NoAct(ItemKind, Act),
+    /// An event declared already.
+    #[error("event `{0}` is already declared")]
+    Declared(EventName),
+    /// A backstop not after today.
+    #[error("the backstop {0} is not after today ({1})")]
+    BackstopNotAhead(Date, Date),
+    /// An event to fire that is not declared.
+    #[error(
+        "event `{0}` is not declared; declare it where something waits on it (`defer ... --until {0} --know TEXT --backstop DATE`)"
+    )]
+    FireUndeclared(EventName),
+    /// An event fired already.
+    #[error("event `{0}` already fired on {1}")]
+    Fired(EventName, Date),
 }

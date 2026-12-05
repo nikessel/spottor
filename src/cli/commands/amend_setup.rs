@@ -8,27 +8,105 @@
 //! loosens a limit as well.
 
 use super::super::{CliError, Env};
-use super::apply::{Done, refuse, transact};
+use super::apply::{Done, transact};
 use crate::auto::ceiling::work_refused;
 use crate::model::checkins::{Checkins, DueDoes};
 use crate::model::grade::Confidence;
 use crate::model::history::{Rung, WorkMode, WriteAct};
 use crate::model::id::AreaCode;
 use crate::model::kinds::Risk;
-use crate::model::policy::{LintKey, Policy, Raised, ReleaseReviewer};
+use crate::model::policy::{LintKey, LintKeyError, Policy, Raised, RaisedError, ReleaseReviewer};
 use crate::model::setup::{ContextSetup, Criticality, Layer, SpecFile, Wait};
 use crate::model::{ItemKind, Spec};
 use crate::write::{ChangeError, Touch};
 
 /// A kind of item as `--kind` names it: `decision`, `non-goal` (or `non_goal`).
-fn kind_of(s: &str) -> Result<ItemKind, String> {
+fn kind_of(s: &str) -> Result<ItemKind, SetupArgError> {
     ItemKind::ALL
         .into_iter()
         .find(|k| k.name() == s || k.name().replace('-', "_") == s)
-        .ok_or_else(|| {
-            let names: Vec<&str> = ItemKind::ALL.iter().map(|k| k.name()).collect();
-            format!("`{s}` is no kind of item; give one of {}", names.join(", "))
-        })
+        .ok_or_else(|| SetupArgError::NoKind(s.to_owned()))
+}
+
+/// Why a value of `amend area` or `amend spec` does not parse.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum SetupArgError {
+    /// A name that is no kind of item.
+    #[error(
+        "`{0}` is no kind of item; give one of {names}",
+        names = ItemKind::ALL.iter().map(|k| k.name()).collect::<Vec<_>>().join(", ")
+    )]
+    NoKind(String),
+    /// A name that is no confidence.
+    #[error("`{0}` is no confidence; give very_low, low, medium, high or very_high")]
+    NoConfidence(String),
+    /// `--lint` with no `=`.
+    #[error("`{0}` is not KEY=LEVEL, as `requirement-not-built=deny`")]
+    NotKeyLevel(String),
+    /// The key of `--lint` names no diagnostic.
+    #[error(transparent)]
+    Key(#[from] LintKeyError),
+    /// The level of `--lint` is no level a policy raises to.
+    #[error(transparent)]
+    Level(#[from] RaisedError),
+}
+
+/// Why a change to the setup is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum SetupRefusal {
+    /// `--kind` or `--context` with no limit.
+    #[error(
+        "--kind and --context say where a limit goes: give --ceiling, --unset-ceiling, --work or --unset-work"
+    )]
+    NoLimit,
+    /// A working mode for context.
+    #[error("writes of context take a ceiling only, no working mode")]
+    ContextWork,
+    /// `--drop-policy` for a risk with no policy.
+    #[error("the spec sets no policy for risk {risk}", risk = crate::view::text::risk(*.0))]
+    NoPolicy(Risk),
+    /// A policy's working mode above the ceiling in force for it.
+    #[error(
+        "the working mode {work} is above the ceiling {rung} in force for the policy of risk {risk}, so no write could take it; name a working mode at or below the ceiling",
+        rung = .ceiling.as_str(),
+        risk = crate::view::text::risk(*.level)
+    )]
+    PolicyWork {
+        /// The policy's working mode.
+        work: WorkMode,
+        /// The ceiling in force for the policy.
+        ceiling: Rung,
+        /// The risk of the policy.
+        level: Risk,
+    },
+    /// `--checkins-off` with check-ins off.
+    #[error("check-ins are off already")]
+    CheckinsOff,
+    /// An area that does not exist.
+    #[error("area {0} does not exist")]
+    NoArea(AreaCode),
+    /// A check-in setting with check-ins off.
+    #[error("check-ins are off: turn them on with --checkins-due-after N")]
+    CheckinsOffSet,
+    /// `--checkins-drop-area` for an area not named.
+    #[error("check-ins do not name area {0}")]
+    NotNamed(AreaCode),
+    /// An amendment of an area that changes nothing.
+    #[error("this changes nothing in area {0}; name what to change")]
+    AreaUnchanged(AreaCode),
+    /// `--cost` or `--criticality` alone, with no criticality held.
+    #[error(
+        "the spec states no criticality yet: give --criticality LEVEL and --cost TEXT together"
+    )]
+    NoCriticality,
+    /// An unset of the spec's own ceiling or working mode.
+    #[error(
+        "the spec always holds a ceiling and a working mode: set another with --ceiling or --work"
+    )]
+    UnsetSpec,
+    /// An amendment of the spec that changes nothing.
+    #[error("this changes nothing in the spec's settings; name what to change")]
+    SpecUnchanged,
 }
 
 /// Where a ceiling or a working mode goes, and the new values.
@@ -89,14 +167,10 @@ impl LimitArgs {
     /// Refuse what the flags cannot mean, before anything changes.
     fn check(&self) -> Result<(), ChangeError> {
         if self.scoped() && !self.any() {
-            return Err(refuse(
-                "--kind and --context say where a limit goes: give --ceiling, --unset-ceiling, --work or --unset-work",
-            ));
+            return Err(ChangeError::refused(SetupRefusal::NoLimit));
         }
         if self.context && self.work().is_some() {
-            return Err(refuse(
-                "writes of context take a ceiling only, no working mode",
-            ));
+            return Err(ChangeError::refused(SetupRefusal::ContextWork));
         }
         Ok(())
     }
@@ -128,28 +202,23 @@ impl LimitArgs {
             .work
             .and_then(|w| work_refused(spec, self.kind, area, w))
         {
-            Some(why) => Err(refuse(why)),
+            Some(why) => Err(ChangeError::refused(why)),
             None => Ok(()),
         }
     }
 }
 
 /// A confidence as `--grounds` names it: very_low, low, medium, high or very_high.
-fn confidence_of(s: &str) -> Result<Confidence, String> {
-    Confidence::parse(s).ok_or_else(|| {
-        format!("`{s}` is no confidence; give very_low, low, medium, high or very_high")
-    })
+fn confidence_of(s: &str) -> Result<Confidence, SetupArgError> {
+    Confidence::parse(s).ok_or_else(|| SetupArgError::NoConfidence(s.to_owned()))
 }
 
 /// A diagnostic and the level a policy raises it to, as `--lint KEY=LEVEL` names them.
-fn lint_of(s: &str) -> Result<(LintKey, Raised), String> {
+fn lint_of(s: &str) -> Result<(LintKey, Raised), SetupArgError> {
     let (key, level) = s
         .split_once('=')
-        .ok_or_else(|| format!("`{s}` is not KEY=LEVEL, as `requirement-not-built=deny`"))?;
-    Ok((
-        key.parse().map_err(|e| format!("{e}"))?,
-        level.parse().map_err(|e| format!("{e}"))?,
-    ))
+        .ok_or_else(|| SetupArgError::NotKeyLevel(s.to_owned()))?;
+    Ok((key.parse::<LintKey>()?, level.parse::<Raised>()?))
 }
 
 /// A field of a risk policy that `--unset` removes.
@@ -218,10 +287,7 @@ impl PolicyArgs {
     fn apply(&self, file: &mut SpecFile, limits: &LimitArgs) -> Result<(), ChangeError> {
         if let Some(level) = self.drop_policy {
             if file.policies.remove(&level).is_none() {
-                return Err(refuse(format!(
-                    "the spec sets no policy for risk {}",
-                    crate::view::text::risk(level)
-                )));
+                return Err(ChangeError::refused(SetupRefusal::NoPolicy(level)));
             }
             return Ok(());
         }
@@ -264,7 +330,7 @@ impl PolicyArgs {
             }
         }
         if let Some(why) = work_above_policy(file.autonomy.ceiling, level, p) {
-            return Err(refuse(why));
+            return Err(ChangeError::refused(why));
         }
         if p.is_empty() {
             file.policies.remove(&level);
@@ -300,7 +366,7 @@ impl CheckinsArgs {
         let file = &mut spec.file;
         if self.checkins_off {
             if file.checkins.take().is_none() {
-                return Err(refuse("check-ins are off already"));
+                return Err(ChangeError::refused(SetupRefusal::CheckinsOff));
             }
             return Ok(());
         }
@@ -310,7 +376,7 @@ impl CheckinsArgs {
         }
         for code in &self.checkins_area {
             if !spec.areas.contains_key(code) {
-                return Err(refuse(format!("area {code} does not exist")));
+                return Err(ChangeError::refused(SetupRefusal::NoArea(code.clone())));
             }
         }
         let set = match (file.checkins.take(), self.checkins_due_after) {
@@ -321,16 +387,14 @@ impl CheckinsArgs {
                 due: DueDoes::default(),
             },
             (None, None) => {
-                return Err(refuse(
-                    "check-ins are off: turn them on with --checkins-due-after N",
-                ));
+                return Err(ChangeError::refused(SetupRefusal::CheckinsOffSet));
             }
         };
         let set = file.checkins.insert(set);
         set.areas.extend(self.checkins_area.iter().cloned());
         for code in &self.checkins_drop_area {
             if !set.areas.remove(code) {
-                return Err(refuse(format!("check-ins do not name area {code}")));
+                return Err(ChangeError::refused(SetupRefusal::NotNamed(code.clone())));
             }
         }
         if let Some(n) = self.checkins_due_after {
@@ -345,15 +409,13 @@ impl CheckinsArgs {
 
 /// Why a policy may not hold its working mode, if it may not: it is above the policy's ceiling,
 /// or the spec's, so no write could take it.
-fn work_above_policy(spec_ceiling: Rung, level: Risk, p: &Policy) -> Option<String> {
+fn work_above_policy(spec_ceiling: Rung, level: Risk, p: &Policy) -> Option<SetupRefusal> {
     let work = p.work?;
     let ceiling = p.ceiling.unwrap_or(spec_ceiling).min(spec_ceiling);
-    (work.rung() > ceiling).then(|| {
-        format!(
-            "the working mode {work} is above the ceiling {} in force for the policy of risk {}, so no write could take it; name a working mode at or below the ceiling",
-            ceiling.as_str(),
-            crate::view::text::risk(level)
-        )
+    (work.rung() > ceiling).then_some(SetupRefusal::PolicyWork {
+        work,
+        ceiling,
+        level,
     })
 }
 
@@ -431,7 +493,7 @@ fn amend_area(spec: &mut Spec, a: &AmendAreaArgs) -> Result<Done, ChangeError> {
     a.limits.check()?;
     for code in &a.may_depend_on {
         if !spec.areas.contains_key(code) {
-            return Err(refuse(format!("area {code} does not exist")));
+            return Err(ChangeError::refused(SetupRefusal::NoArea(code.clone())));
         }
     }
     let entry = spec
@@ -470,9 +532,8 @@ fn amend_area(spec: &mut Spec, a: &AmendAreaArgs) -> Result<Done, ChangeError> {
         }
     }
     if *area == before {
-        return Err(refuse(format!(
-            "this changes nothing in area {}; name what to change",
-            a.code
+        return Err(ChangeError::refused(SetupRefusal::AreaUnchanged(
+            a.code.clone(),
         )));
     }
     l.check_work(spec, Some(&a.code))?;
@@ -503,9 +564,7 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
         (Some(level), None, Some(c)) => c.level = level,
         (None, Some(cost), Some(c)) => c.cost = cost.clone(),
         (_, _, None) => {
-            return Err(refuse(
-                "the spec states no criticality yet: give --criticality LEVEL and --cost TEXT together",
-            ));
+            return Err(ChangeError::refused(SetupRefusal::NoCriticality));
         }
     }
     let l = &a.limits;
@@ -520,9 +579,7 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
         (None, true) => l.apply_context(&mut setup.context),
         (None, false) => {
             if l.unset_ceiling || l.unset_work {
-                return Err(refuse(
-                    "the spec always holds a ceiling and a working mode: set another with --ceiling or --work",
-                ));
+                return Err(ChangeError::refused(SetupRefusal::UnsetSpec));
             }
             if let Some(c) = l.ceiling {
                 setup.ceiling = c;
@@ -533,9 +590,7 @@ fn amend_spec(spec: &mut Spec, a: &AmendSpecArgs) -> Result<Done, ChangeError> {
         }
     }
     if *file == before {
-        return Err(refuse(
-            "this changes nothing in the spec's settings; name what to change",
-        ));
+        return Err(ChangeError::refused(SetupRefusal::SpecUnchanged));
     }
     if !to_policy {
         l.check_work(spec, None)?;

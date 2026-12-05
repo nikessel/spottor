@@ -68,13 +68,10 @@ pub fn run(env: &Env, args: WhichArgs) -> Result<u8, CliError> {
         env.cwd.join(file)
     };
     let abs = std::fs::canonicalize(&abs)
-        .map_err(|e| CliError::Usage(format!("cannot find {file}: {e}")))?;
-    let rel = abs.strip_prefix(&repo.root).map_err(|_| {
-        CliError::Usage(format!(
-            "{file} is outside the repository at {}",
-            repo.root.display()
-        ))
-    })?;
+        .map_err(|e| CliError::usage(WhichUsage::NotFound(file.to_owned(), e)))?;
+    let rel = abs
+        .strip_prefix(&repo.root)
+        .map_err(|_| CliError::usage(WhichUsage::Outside(file.to_owned(), repo.root.clone())))?;
     let rel = RelPath::parse(&rel.to_string_lossy().replace('\\', "/"))
         .map_err(crate::anchor::AnchorError::from)?;
     let mut any = false;
@@ -135,4 +132,15 @@ pub fn run(env: &Env, args: WhichArgs) -> Result<u8, CliError> {
         stdoutln!("no item governs {} or any file near it", args.file)?;
     }
     Ok(0)
+}
+
+/// A file `which` cannot look in.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum WhichUsage {
+    /// The file cannot be found, as given.
+    #[error("cannot find {0}: {1}")]
+    NotFound(String, std::io::Error),
+    /// The file lies outside the repository at this root.
+    #[error("{0} is outside the repository at {root}", root = .1.display())]
+    Outside(String, std::path::PathBuf),
 }
