@@ -355,6 +355,12 @@ fn is_empty(v: &Value) -> bool {
 }
 
 /// Load the spec in `dir` (absolute); `shown` is its path relative to the repository, for messages.
+///
+/// # Errors
+///
+/// Fails with `LoadError::Io` when `spec.json` is missing or a file or directory of the spec cannot
+/// be read, and `LoadError::Render` when the spec cannot be rendered to compare with the disk. A
+/// malformed file is a diagnostic in the outcome, not an error.
 pub fn load(dir: &Path, shown: &Path) -> Result<Outcome, LoadError> {
     let mut r = Reader {
         dir,

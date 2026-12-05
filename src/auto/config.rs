@@ -20,10 +20,7 @@ pub enum Timeout {
 
 impl Timeout {
     /// The default: thirty minutes.
-    pub const DEFAULT: Timeout = Timeout::Minutes(match NonZeroU32::new(30) {
-        Some(n) => n,
-        None => unreachable!(),
-    });
+    pub const DEFAULT: Timeout = Timeout::Minutes(NonZeroU32::MIN.saturating_add(29));
 
     /// The span, or `None` when off.
     pub fn span(self) -> Option<SignedDuration> {
@@ -132,6 +129,10 @@ impl Default for ActivitySection {
 
 impl ActivitySection {
     /// The section in force: as configured, or every default when no file sets it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::Section` when `[activity]` is set but does not read.
     pub fn of(config: &Config) -> Result<ActivitySection, ConfigError> {
         // An absent section means its defaults; a malformed one is the error above.
         Ok(config

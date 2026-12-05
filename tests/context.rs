@@ -1,6 +1,11 @@
 //! Context end to end: writing it and the options, recording a person's review, when the owner last
 //! saw an item, and how `show` and the views print it.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;

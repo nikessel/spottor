@@ -159,7 +159,6 @@ pub struct Evidence {
     pub full_context: bool,
 }
 
-#[allow(clippy::trivially_copy_pass_by_ref)] // serde passes a reference
 fn is_false(b: &bool) -> bool {
     !*b
 }

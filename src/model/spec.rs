@@ -385,6 +385,10 @@ impl Spec {
     ///
     /// Counts live and retired items, tombstones (moved and erased ids) and unreadable files.
     /// Refuses while the kind's retired file does not read, since it holds given numbers.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `NumbersUnknown` when the retired file of the kind does not read.
     pub fn next_number(
         &self,
         kind: ItemKind,
@@ -429,6 +433,12 @@ impl Holder {
     }
 
     /// Parse a holder: a requirement id, or a non-goal id with `/gN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails, with the text to show, when the text is no id, an id other than a requirement or a
+    /// non-goal, a guard of an item other than a non-goal, or a guard whose place is not a number
+    /// from 1.
     pub fn parse(s: &str) -> Result<Holder, String> {
         if let Some((ng, n)) = s.split_once("/g") {
             let id = match ItemId::parse(ng).map_err(|e| e.to_string())? {

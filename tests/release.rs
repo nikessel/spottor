@@ -1,6 +1,11 @@
 //! Releases: recorded with their version, date and commit, planned several at once, the check
 //! that a release can carry every change to a locked item, and the review each release starts.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;

@@ -1,6 +1,10 @@
 //! Locks: the owner's record that users rely on a decision or a requirement as it is, by hand with
 //! a reason (or by a release's review); taking one off loosens a limit on the agent.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;

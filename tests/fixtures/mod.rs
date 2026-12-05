@@ -1,5 +1,4 @@
 //! Fixture specs for the integration tests, built by small helpers in a temporary repository.
-#![allow(dead_code)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;

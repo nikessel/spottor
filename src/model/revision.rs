@@ -30,6 +30,10 @@ impl Revision {
     }
 
     /// Parse twelve hex digits.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is not twelve lower-case hex digits.
     pub fn parse(s: &str) -> Result<Revision, RevisionError> {
         if s.len() == Revision::LEN
             && s.bytes()

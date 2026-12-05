@@ -37,6 +37,13 @@ struct Base {
 }
 
 /// Run `check`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without a spec, or when a spec's configuration does not read; with
+/// `CliError::Git` when `--base` names no commit or its tree cannot be copied out; with
+/// `CliError::Load` when a spec's files cannot be read; and with `CliError::Output` when the
+/// findings cannot be written. Findings themselves, and a failed `--fix`, give an exit code.
 pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let registry = Registry::standard();

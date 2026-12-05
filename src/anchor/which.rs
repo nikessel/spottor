@@ -84,6 +84,11 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
 }
 
 /// The items that govern `file` (and `line`, when given), else those of its neighbours.
+///
+/// # Errors
+///
+/// Fails with the `ContentError` of a working tree whose files cannot be listed, read or hashed; an
+/// anchor that resolves to nothing still governs its file.
 pub fn which(
     spec: &Spec,
     res: &Resolver<'_>,

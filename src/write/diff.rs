@@ -1,7 +1,5 @@
 //! A unified diff of two texts, for `--dry-run`.
 
-use std::fmt::Write as _;
-
 const CONTEXT: usize = 3;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -87,7 +85,7 @@ pub fn unified(path: &str, old: Option<&str>, new: Option<&str>) -> String {
     } else {
         "/dev/null".to_owned()
     };
-    let _ = writeln!(out, "--- {from}\n+++ {to}");
+    out.push_str(&format!("--- {from}\n+++ {to}\n"));
     // Changed lines whose context would touch or overlap share one hunk.
     let mut hunks: Vec<(usize, usize)> = Vec::new();
     for (c, _) in ops
@@ -118,14 +116,14 @@ pub fn unified(path: &str, old: Option<&str>, new: Option<&str>) -> String {
         let b_len = hunk.clone().filter(|(op, _)| *op != Op::Del).count();
         let a_start = if a_len == 0 { a_line - 1 } else { a_line };
         let b_start = if b_len == 0 { b_line - 1 } else { b_line };
-        let _ = writeln!(out, "@@ -{a_start},{a_len} +{b_start},{b_len} @@");
+        out.push_str(&format!("@@ -{a_start},{a_len} +{b_start},{b_len} @@\n"));
         for (op, line) in hunk {
             let sign = match op {
                 Op::Same => ' ',
                 Op::Del => '-',
                 Op::Add => '+',
             };
-            let _ = writeln!(out, "{sign}{line}");
+            out.push_str(&format!("{sign}{line}\n"));
         }
     }
     out

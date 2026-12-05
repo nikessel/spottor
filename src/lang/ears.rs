@@ -217,6 +217,12 @@ fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
 }
 
 /// Parse the skeleton of a statement.
+///
+/// # Errors
+///
+/// Fails with the `ShapeError` naming the first way the statement breaks the pattern: not one
+/// sentence ending in a full stop, no SHALL or more than one, nothing before or after it, a clause
+/// keyword after it, or clauses that are out of order, empty, unclosed or an IF without THEN.
 pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
     let last = sentence(tokens)?;
     let shalls: Vec<usize> = tokens
@@ -255,6 +261,13 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
 
 /// Parse the skeleton of a need. The verb is the first `need` or `needs` that the clauses
 /// before it allow, so a clause may name a need: `WHEN a need changes, an author needs ...`.
+///
+/// # Errors
+///
+/// Fails with `ShapeError::ShallInNeed` when the need holds SHALL, `ShapeError::NoNeed` when it has
+/// no `need` or `needs`, and otherwise with the `ShapeError` of the last verb tried: no user group,
+/// no `to`, nothing between or after them, a clause keyword after the verb, or clauses that break
+/// their order.
 pub fn parse_need(tokens: &[Token<'_>]) -> Result<NeedShape, ShapeError> {
     let last = sentence(tokens)?;
     if tokens

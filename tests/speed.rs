@@ -7,9 +7,22 @@
 //! `/proc` (so these tests run on Linux only), not wall-clock time: on a shared build machine,
 //! other builds stretched a 0.6 s check past the limit, so a wall-clock limit made the tests
 //! flaky. Run with `--nocapture` to see the times.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use std::fs;

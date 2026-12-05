@@ -39,6 +39,11 @@ pub struct GovernSection {
 
 impl GovernSection {
     /// Read `[govern]`; a pattern without a reason is an error.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::Section` when the section does not deserialize, a pattern gives no
+    /// reason, or a directory is not relative to the root.
     pub fn from_config(config: &Config) -> Result<GovernSection, ConfigError> {
         let Some(mut g) = config.section::<GovernSection>("govern")? else {
             // No section: no governed directories and no exclusions.

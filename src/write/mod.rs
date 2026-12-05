@@ -217,6 +217,14 @@ fn run_checks(spec: &Spec, base: &Base<'_>, today: Date) -> Vec<Diagnostic> {
 
 impl<'a> Transaction<'a, Opened> {
     /// Load the spec in `dir` for a write that happens at `now` (for the activity log).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Lock` when the lock is held or stale (not on a dry run),
+    /// `TxError::Load` or `TxError::Unreadable` when the spec cannot be read,
+    /// `TxError::NewerFormat` when it is in a newer format this build would drop parts of,
+    /// `TxError::Render` when it cannot be rendered, and `TxError::Auto` when automation refuses a
+    /// write to this spec.
     pub fn open(
         repo: &Repo,
         dir: &Path,
@@ -264,6 +272,14 @@ impl<'a> Transaction<'a, Opened> {
     /// Apply a change in memory, then record a write (date, act, mode, author) on everything it
     /// touched. A change that loosens a limit on the agent is refused unless the writer may
     /// loosen; then each limit loosened gets a write of its own, with the act `loosened`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Change` when the change refuses (or `--release` aims at no locked item,
+    /// or at a release that cannot take the change), `TxError::Loosens` when it loosens a limit
+    /// without `--loosen`, `TxError::AboveCeiling` or `TxError::OldMode` when the mode of a write
+    /// is above its ceiling or that of an old record, and `TxError::Auto` when automation refuses
+    /// it.
     pub fn apply(
         mut self,
         writer: &Writer,
@@ -452,6 +468,12 @@ impl<'a> Transaction<'a, Changed> {
 
     /// Run the checks before and after; refuse if the change adds an error (by code and subject:
     /// a second error with the code and subject of one there before is added too).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Refused` when the change adds an error, `TxError::Render` when the spec
+    /// cannot be rendered, and `TxError::Unloaded` when the change would alter a file that did not
+    /// load.
     pub fn check(mut self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
         let base = &self.base;
         // The errors before are counted under the limits after: an error that only a policy or a
@@ -568,6 +590,11 @@ impl Transaction<'_, Checked> {
     }
 
     /// Write every changed file atomically (or, on a dry run, only report the diff).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Write` when a file cannot be written or removed; the files written
+    /// before it stay written.
     pub fn commit(self) -> Result<Written, TxError> {
         let diff = self.diff();
         let changes = self.changes();

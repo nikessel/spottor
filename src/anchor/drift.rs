@@ -33,6 +33,11 @@ pub enum Status {
 }
 
 /// The state of an anchor with this selector and reviewed hash.
+///
+/// # Errors
+///
+/// Fails with the `ContentError` of a working tree whose files cannot be listed, read or hashed; a
+/// selector that selects nothing or cannot be read is a status, not an error.
 pub fn status(
     res: &Resolver<'_>,
     t: &Target,
@@ -74,6 +79,11 @@ fn clip(diff: String) -> String {
 }
 
 /// The diff from the reviewed content to the current one, where git holds the reviewed content.
+///
+/// # Errors
+///
+/// Fails with the `ContentError` of a working tree whose files cannot be listed, read or hashed, or
+/// of git when it fails to look up or read the reviewed object.
 pub fn reviewed_diff(
     res: &Resolver<'_>,
     t: &Target,

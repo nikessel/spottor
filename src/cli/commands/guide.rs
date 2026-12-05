@@ -17,6 +17,12 @@ pub struct GuideArgs {
 }
 
 /// Run `guide`.
+///
+/// # Errors
+///
+/// For the method guide, fails when the repository or the specs in it cannot be searched, when
+/// `--spec` names no directory, when the configuration or its `[guide]` does not read, or when the
+/// areas of the one spec cannot be listed. The other topics do not fail.
 pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
     let text = match args.topic.unwrap_or(Topic::Method) {
         Topic::Method => {

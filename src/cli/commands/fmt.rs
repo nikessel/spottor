@@ -18,6 +18,12 @@ pub struct FmtArgs {
 }
 
 /// Run `fmt`.
+///
+/// # Errors
+///
+/// Fails outside a repository, when `--spec` names no directory, when the lock is held, when a
+/// spec's files cannot be read or rendered, or when a file cannot be written or removed. A spec
+/// that does not read, or one left unformatted under `--check`, gives an exit code instead.
 pub fn run(env: &Env, args: FmtArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let writes = !args.check && env.run == Run::Write;

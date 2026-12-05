@@ -58,7 +58,7 @@ pub struct AnchorArgs {
     /// Clear the note of what is not built: the anchored code does all the statement says.
     #[arg(long)]
     pub built: bool,
-    /// The mode the anchored code was written at (`--code-mode`).
+    /// The mode the anchored code was written at.
     #[command(flatten)]
     pub code: CodeModeArg,
 }
@@ -73,6 +73,12 @@ fn typed(here: &str, written: &str) -> Result<String, SelectorError> {
 }
 
 /// A selector as a user writes it in `here`, in canonical form.
+///
+/// # Errors
+///
+/// Fails with `AnchorError::Selector` when the selector does not parse or leads out of the
+/// repository, with `AnchorError::Content` when git cannot say whether its path is a file or a
+/// directory, and with `AnchorError::Resolve` when a part it names cannot be found.
 pub fn user_target(res: &Resolver<'_>, here: &str, written: &str) -> Result<Target, AnchorError> {
     let t = match Target::parse(&typed(here, written)?)? {
         Target::File(p) if !res.wt.is_file(p.as_str())? && res.wt.is_dir(p.as_str())? => {
@@ -233,6 +239,14 @@ fn keep(res: &Resolver<'_>, selections: &[Selected]) -> Result<(), AnchorError> 
 }
 
 /// Run `anchor`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when nothing to do is named, the holder or an enforcer is
+/// malformed, or a flag does not fit a guard; with `CliError::Anchor` when a new selector does not
+/// resolve or an enforcer is not a test or an undenied lint. Fails as `apply::transact` does
+/// otherwise, with `ChangeError::Refused` when an anchor is already there or not there to remove,
+/// a weaker enforcer has no `--why`, or the note of what is not built does not fit the anchors.
 pub fn run(env: &Env, args: AnchorArgs) -> Result<u8, CliError> {
     if args.implementation.is_empty()
         && args.enforcer.is_empty()
@@ -511,6 +525,12 @@ pub fn warn_index(res: &Resolver<'_>) -> Result<(), CliError> {
 /// `check --fix`: record the new place of each piece of code whose content is found once
 /// elsewhere, in its record and in each live requirement that names it. Returns what moved, one
 /// line for each requirement.
+///
+/// # Errors
+///
+/// Fails when the parsers or the author cannot be set up, with `CliError::Tx` when the spec does
+/// not load, its lock is held, or the moves would add errors or not be written, and with
+/// `CliError::Anchor` when the content of a recorded selector cannot be read.
 pub fn fix_moved(
     env: &Env,
     repo: &Repo,

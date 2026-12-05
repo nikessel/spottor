@@ -89,6 +89,11 @@ pub fn record_code(
 
 /// Refuse a change that leaves the mode of any of this code above the ceiling of a live
 /// requirement or guard that names it.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::Refused` when the recorded mode of some of the code is above the
+/// ceiling of a live requirement or guard that names it.
 pub fn hold_to_ceilings<'a>(
     spec: &Spec,
     code: impl IntoIterator<Item = &'a Selector>,

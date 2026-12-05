@@ -143,12 +143,7 @@ impl ObjectId {
 
     /// The id as a reviewed hash for the spec.
     pub fn content_hash(&self) -> ContentHash {
-        match ContentHash::parse(&self.hex()) {
-            Ok(h) => h,
-            // Forty or sixty-four lower-case hex digits are always a content hash (12 to 64 of
-            // them).
-            Err(_) => unreachable!("an object id's hex digits form a content hash"),
-        }
+        ContentHash::of_object(self)
     }
 }
 

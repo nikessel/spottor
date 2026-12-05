@@ -34,6 +34,14 @@ pub struct MoveArgs {
 }
 
 /// Run `move`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` without an item or `--collisions`, and as `apply::transact` does
+/// otherwise: the change refuses when the item or the target area does not exist, or the move does
+/// not fit the item. With `--collisions`, fails too with `CliError::Git` when git cannot find the
+/// main branch or read the spec on it, with `CliError::Usage` when that spec cannot be read, and
+/// with a refusal when no item of the branch collides.
 pub fn run(env: &Env, a: MoveArgs) -> Result<u8, CliError> {
     match (a.id, a.collisions) {
         (Some(id), false) => {

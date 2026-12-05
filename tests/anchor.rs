@@ -1,7 +1,16 @@
 //! Governed content: anchors of every kind, git's hashes, drift and its diff, moves and their fix,
 //! governed directories, spec ids in content, `which`, and the built share.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 mod support;
 

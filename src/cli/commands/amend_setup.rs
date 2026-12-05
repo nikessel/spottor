@@ -406,11 +406,23 @@ pub struct AmendSpecArgs {
 }
 
 /// Run `amend area`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, with `ChangeError::NoSuchArea` when the area does not exist,
+/// and with `ChangeError::Refused` when the limits named do not fit together, an area it may
+/// depend on does not exist, or the amendment changes nothing.
 pub fn run_area(env: &Env, a: &AmendAreaArgs) -> Result<u8, CliError> {
     transact(env, |spec| amend_area(spec, a))
 }
 
 /// Run `amend spec`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, and with `ChangeError::Refused` when the limits, policies or
+/// check-ins named do not fit the spec (a criticality without a cost to start from, a ceiling or
+/// working mode unset, check-ins of an area that does not exist), or the amendment changes nothing.
 pub fn run_spec(env: &Env, a: &AmendSpecArgs) -> Result<u8, CliError> {
     transact(env, |spec| amend_spec(spec, a))
 }

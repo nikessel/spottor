@@ -18,6 +18,11 @@ fn parse_name(s: &str) -> Result<EventName, String> {
 }
 
 /// Run `fire`.
+///
+/// # Errors
+///
+/// Fails as `review::write_change` does, the change refusing when the event is not declared or
+/// has already fired.
 pub fn run(env: &Env, args: FireArgs) -> Result<u8, CliError> {
     let today = env.today;
     let describe = format!("fired `{}` on {today}", args.event);

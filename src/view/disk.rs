@@ -41,6 +41,11 @@ pub struct ViewChange {
 
 /// The views on disk (every `.md` file under `views/`), by path relative to the spec directory;
 /// empty when the spec has no views directory.
+///
+/// # Errors
+///
+/// Fails with `ViewError::Io` when a directory, an entry or a view file under `views/` cannot be
+/// read.
 pub fn written(spec_dir: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>, ViewError> {
     let root = spec_dir.join(VIEWS_DIR);
     if !root.is_dir() {

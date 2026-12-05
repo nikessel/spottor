@@ -89,6 +89,13 @@ fn readers(repo: &Repo, file: &Path) -> Result<Vec<(PathBuf, PathBuf, Config)>, 
 }
 
 /// Run `word`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when no vocabulary file is named, a word is not one plain word, a
+/// word to remove is not there, or the removal adds errors to a spec that reads the file. Fails
+/// too outside a repository, without one spec, when a configuration does not read, when the lock
+/// is held, or when the vocabulary or a spec cannot be read or the vocabulary cannot be written.
 pub fn run(env: &Env, args: WordArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;

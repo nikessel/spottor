@@ -26,6 +26,11 @@ impl Allows {
     }
 
     /// Allow `code` with `reason`; a code that always stays an error, or an empty reason, is refused.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `AllowError::Fixed` when the code always stays an error, and with
+    /// `AllowError::NoReason` when the reason is blank.
     pub fn insert(&mut self, code: Code, reason: String) -> Result<(), AllowError> {
         if code.floor() == Floor::Fixed {
             return Err(AllowError::Fixed(code.id()));

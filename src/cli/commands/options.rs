@@ -63,6 +63,10 @@ pub struct OptionsFile {
 
 impl OptionsFile {
     /// Read an options file.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Usage` when the file cannot be read or is not an options file.
     pub fn read(path: &Path) -> Result<OptionsFile, CliError> {
         let text = fs::read_to_string(path)
             .map_err(|e| CliError::Usage(format!("cannot read {}: {e}", path.display())))?;
@@ -95,6 +99,12 @@ impl OptionsFile {
 
 /// Write the question and the options of a decision or a question. For a decision, the options must
 /// hold its chosen option and each option it rejects, and `because` sets the reasons.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::NoSuchItem` when the item does not exist, and with
+/// `ChangeError::Refused` when it is neither a decision nor a question, a decision's options leave
+/// out its chosen or a rejected option, or a question's file gives a `because` or another wording.
 pub fn write_options(spec: &mut Spec, id: &ItemId, file: &OptionsFile) -> Result<(), ChangeError> {
     let missing = || ChangeError::NoSuchItem(id.clone());
     match id {
@@ -158,6 +168,11 @@ pub fn write_options(spec: &mut Spec, id: &ItemId, file: &OptionsFile) -> Result
 }
 
 /// Run `options`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the options file does not read, and as `apply::transact`
+/// and `write_options` do otherwise; the change refuses a retired item too.
 pub fn run(env: &Env, a: OptionsArgs) -> Result<u8, CliError> {
     let file = OptionsFile::read(&a.file)?;
     transact(env, |spec| {

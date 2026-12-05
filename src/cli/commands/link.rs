@@ -40,6 +40,12 @@ pub struct UnlinkArgs {
 }
 
 /// Run `link`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when `--grade` does not resolve, and as `apply::transact` does
+/// otherwise: the change refuses when an item does not exist or is retired, the kinds do not link,
+/// the link is there already, or `--reason` or `--grade` is missing or does not fit the link.
 pub fn run_link(env: &Env, a: LinkArgs) -> Result<u8, CliError> {
     let grade = match &a.grade {
         Some(g) => {
@@ -56,6 +62,11 @@ pub fn run_link(env: &Env, a: LinkArgs) -> Result<u8, CliError> {
 }
 
 /// Run `unlink`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, the change refusing when the item that holds the link does
+/// not exist, it does not link to the other, or the link is the only parent of a requirement.
 pub fn run_unlink(env: &Env, a: UnlinkArgs) -> Result<u8, CliError> {
     transact(env, |spec| {
         let from = current(spec, &a.from)?;

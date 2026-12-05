@@ -52,6 +52,13 @@ fn json_of(g: &Governing, how: &str) -> serde_json::Value {
 }
 
 /// Run `which`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the file cannot be found or lies outside the repository;
+/// fails too when the specs cannot be searched or read, a configuration or its `[parsers]` does
+/// not read, or the working tree cannot be listed, read or hashed (`CliError::Anchor`). A spec
+/// that does not read is skipped with a warning.
 pub fn run(env: &Env, args: WhichArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let (file, line) = split_line(&args.file);

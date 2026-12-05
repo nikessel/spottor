@@ -93,6 +93,11 @@ pub struct EventNameError(String);
 
 impl EventName {
     /// Parse a name.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the name is empty or is not words of lower-case letters and digits joined by
+    /// single dashes.
     pub fn parse(s: &str) -> Result<EventName, EventNameError> {
         let ok = !s.is_empty()
             && s.split('-').all(|w| {

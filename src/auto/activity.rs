@@ -27,6 +27,10 @@ pub fn owner_of(author: &Author) -> &str {
 }
 
 /// `t` to the second (the log keeps whole seconds).
+///
+/// # Errors
+///
+/// Fails with `AutoError::Time` when `t` is a time jiff cannot hold to the second.
 pub fn to_the_second(t: Timestamp) -> Result<Timestamp, AutoError> {
     Ok(Timestamp::from_second(t.as_second())?)
 }
@@ -109,6 +113,10 @@ pub fn toggle_on(log: &mut ActivityLog, owner: &str, timeout: Timeout, now: Time
 }
 
 /// Toggle an owner off: end the open period by the toggle.
+///
+/// # Errors
+///
+/// Fails with `AutoError::NotActive` when the owner has no open period once timeouts are applied.
 pub fn toggle_off(
     log: &mut ActivityLog,
     owner: &str,
@@ -188,6 +196,10 @@ pub fn needs_owner(mode: &Mode) -> bool {
 }
 
 /// The log of a loaded spec, or why it cannot be used.
+///
+/// # Errors
+///
+/// Fails with `AutoError::MalformedLog` when the log on disk did not read.
 pub fn readable(activity: &Activity) -> Result<&ActivityLog, AutoError> {
     match activity {
         Activity::Read(log) => Ok(log),
@@ -196,6 +208,11 @@ pub fn readable(activity: &Activity) -> Result<&ActivityLog, AutoError> {
 }
 
 /// Read the log of the spec in `dir` from disk (empty when absent).
+///
+/// # Errors
+///
+/// Fails with `AutoError::Io` when the log exists but cannot be read, and with
+/// `AutoError::MalformedLog` when it does not parse.
 pub fn read_log(dir: &Path) -> Result<ActivityLog, AutoError> {
     let path = dir.join(ACTIVITY_LOG);
     match fs::read_to_string(&path) {
@@ -206,6 +223,11 @@ pub fn read_log(dir: &Path) -> Result<ActivityLog, AutoError> {
 }
 
 /// Write the log of the spec in `dir`.
+///
+/// # Errors
+///
+/// Fails with `AutoError::Json` when the log cannot be rendered, and with `AutoError::Write` when
+/// the file cannot be written.
 pub fn write_log(dir: &Path, log: &ActivityLog) -> Result<(), AutoError> {
     let text = log.render()?;
     write_atomic(&dir.join(ACTIVITY_LOG), text.as_bytes())?;
@@ -218,6 +240,10 @@ fn key(repo: &Repo, dir: &Path) -> PathBuf {
 }
 
 /// The current spec: the directory the current-spec file names, relative to the root.
+///
+/// # Errors
+///
+/// Fails with `AutoError::Io` when the current-spec file exists but cannot be read.
 pub fn current_spec(repo: &Repo) -> Result<Option<PathBuf>, AutoError> {
     let path = repo.state_dir().join(CURRENT_SPEC);
     match fs::read_to_string(&path) {
@@ -228,6 +254,10 @@ pub fn current_spec(repo: &Repo) -> Result<Option<PathBuf>, AutoError> {
 }
 
 /// Name `dir` as the current spec.
+///
+/// # Errors
+///
+/// Fails with `AutoError::Write` when the current-spec file cannot be written.
 pub fn set_current_spec(repo: &Repo, dir: &Path) -> Result<(), AutoError> {
     let text = format!("{}\n", key(repo, dir).display());
     write_atomic(&repo.state_dir().join(CURRENT_SPEC), text.as_bytes())?;
@@ -235,6 +265,10 @@ pub fn set_current_spec(repo: &Repo, dir: &Path) -> Result<(), AutoError> {
 }
 
 /// Whether `dir` is another spec than the current one (no current spec: it is not).
+///
+/// # Errors
+///
+/// Fails with `AutoError::Io` when the current-spec file exists but cannot be read.
 pub fn other_than_current(repo: &Repo, dir: &Path) -> Result<Option<PathBuf>, AutoError> {
     Ok(current_spec(repo)?.filter(|c| *c != key(repo, dir)))
 }
@@ -242,6 +276,11 @@ pub fn other_than_current(repo: &Repo, dir: &Path) -> Result<Option<PathBuf>, Au
 /// Make `dir` the current spec. An owner's open period in the spec that was current ends there
 /// (by the switch) and goes on in `dir`, so active time belongs to one spec. Returns the
 /// period's new start when one moved.
+///
+/// # Errors
+///
+/// Fails when the current-spec file or an activity log cannot be read, parsed or written, as
+/// `current_spec`, `read_log`, `write_log` and `set_current_spec` do.
 pub fn switch_to(
     repo: &Repo,
     dir: &Path,

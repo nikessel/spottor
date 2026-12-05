@@ -1,9 +1,22 @@
 //! A fixture for each diagnostic code: a spec, its configuration and its content, which `check`
 //! reports with that code. The match in [`arrange`] names every code and has no wildcard, so a new
 //! code does not compile until it has a fixture; the test runs each one through the binary.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use std::collections::BTreeMap;
@@ -42,7 +55,9 @@ fn base() -> Lab {
 /// output limit).
 fn reported(lab: &Lab) -> Vec<String> {
     let file = lab.root().join(".git/spottor/check-output.jsonl");
-    let _ = fs::remove_file(&file);
+    if file.exists() {
+        fs::remove_file(&file).unwrap();
+    }
     let o = lab.run(&["--format", "json", "check"]);
     let out = fs::read_to_string(&file)
         .unwrap_or_else(|_| String::from_utf8_lossy(&o.stdout).into_owned());

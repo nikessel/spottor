@@ -18,6 +18,12 @@ pub struct AllowParserArgs {
 }
 
 /// Run `allow-parser`.
+///
+/// # Errors
+///
+/// Fails outside a repository or when the configuration does not read; with `CliError::Usage`
+/// when the configuration names no custom parser for the extension, and with `CliError::Anchor`
+/// when the list of allowed parsers or the parser's program files cannot be read or written.
 pub fn run(env: &Env, args: AllowParserArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let write = env.run == Run::Write;

@@ -1,5 +1,9 @@
 //! The binary: init's autonomy setup, new items end to end, check's exit codes, fmt, --dry-run.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;

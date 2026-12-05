@@ -22,6 +22,10 @@ pub struct DateOverflow {
 }
 
 /// The date `wait` after `from`.
+///
+/// # Errors
+///
+/// Fails when the date is past the last date spottor can hold.
 pub fn after(from: Date, wait: Wait) -> Result<Date, DateOverflow> {
     let days = match wait {
         Wait::Days(n) => i64::from(n),
@@ -92,6 +96,10 @@ impl ReviewSection {
     }
 
     /// The review point a grade gets when its author names none.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the wait from today is past the last date spottor can hold.
     pub fn default_point(
         &self,
         kind: ItemKind,

@@ -1,7 +1,16 @@
 //! The controlled language: each check on a fixture spec that triggers it and one that does not,
 //! and the commands `lint-text`, `term` and `word` through the binary.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use std::fs;
@@ -447,7 +456,7 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
         .dictionary
         .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
     let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
-    let id = ItemId::Requirement(r);
+    let id = ItemId::Requirement(r.clone());
     spottor::lang::record_terms(&mut f.spec, &id);
     assert_eq!(lang_codes(&f), vec![]);
     assert_eq!(spottor::lang::stale_terms(&f.spec, &id), vec![]);
@@ -466,12 +475,9 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
     );
     assert_eq!(found[0].subject, Subject::Item(id.clone()));
     // A deferred review holds the warning back.
-    let ItemId::Requirement(r) = &id else {
-        unreachable!()
-    };
     f.spec
         .requirements
-        .get_mut(r)
+        .get_mut(&r)
         .unwrap()
         .core
         .deferrals

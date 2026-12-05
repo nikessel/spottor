@@ -118,6 +118,14 @@ fn rerate_of(s: &str) -> Result<(ItemId, Rerate), String> {
 }
 
 /// Run `release`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when neither a version nor an action is named, and as
+/// `apply::transact` does otherwise. The change refuses a plan that is not the next release or is
+/// planned already, an unplan of what is not planned, and an answer that does not fit the review
+/// (an item it does not ask about, one answered already or named twice, an owner's answer given
+/// by someone else). A release the release check refuses gives exit code 1 instead.
 pub fn run(env: &Env, args: ReleaseArgs) -> Result<u8, CliError> {
     match (args.action, args.version) {
         (Some(ReleaseAction::Plan { version }), _) => plan(env, version),

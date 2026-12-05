@@ -58,6 +58,11 @@ impl Number {
     }
 
     /// Parse the digits of an id (at least three, no sign).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::Number` when the digits are fewer than three, padded past three, not
+    /// all digits, zero, or too large for a number.
     pub fn parse(digits: &str, whole: &str) -> Result<Number, IdError> {
         let padded_too_far = digits.len() > 3 && digits.starts_with('0');
         if digits.len() < 3 || padded_too_far || !digits.bytes().all(|b| b.is_ascii_digit()) {
@@ -86,6 +91,11 @@ pub struct AreaCode(String);
 
 impl AreaCode {
     /// Parse an area code.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::AreaCode` when the code does not start with a capital, holds anything
+    /// but capitals and digits, is longer than six, or is the prefix of a spec-wide id.
     pub fn parse(s: &str) -> Result<AreaCode, IdError> {
         let mut chars = s.chars();
         let first_ok = chars.next().is_some_and(|c| c.is_ascii_uppercase());
@@ -255,6 +265,11 @@ impl<K: SpecScoped> SpecId<K> {
     }
 
     /// Parse `PREFIX-NNN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and otherwise with
+    /// `IdError::Shape`, `IdError::AreaCode` or `IdError::Number` when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
         let (prefix, digits) = s
             .split_once('-')
@@ -301,6 +316,11 @@ impl<K: AreaScoped> AreaId<K> {
     }
 
     /// Parse `AREA-XNNN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and otherwise with
+    /// `IdError::Shape`, `IdError::AreaCode` or `IdError::Number` when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
         let (area, rest) = s
             .rsplit_once('-')
@@ -366,6 +386,11 @@ pub enum ReportId {
 
 impl ReportId {
     /// Parse either form.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and as
+    /// `ItemId::parse` does when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
         match ItemId::parse(s)? {
             ItemId::Report(r) => Ok(r),
@@ -432,6 +457,12 @@ pub enum ItemId {
 
 impl ItemId {
     /// Parse any id.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::Shape` when the text has no `-` or no known kind letter,
+    /// `IdError::AreaCode` when its prefix is no area code, and `IdError::Number` when its digits
+    /// are no number.
     pub fn parse(s: &str) -> Result<Self, IdError> {
         let (prefix, rest) = s
             .rsplit_once('-')

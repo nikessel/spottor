@@ -42,6 +42,10 @@ pub enum Delim {
 pub struct LexError(String);
 
 /// Lex source into tokens.
+///
+/// # Errors
+///
+/// Fails when the source does not lex as Rust tokens (an unclosed delimiter or string, say).
 pub fn lex(src: &str) -> Result<Vec<Tok>, LexError> {
     let ts = TokenStream::from_str(src).map_err(|e| LexError(e.to_string()))?;
     Ok(convert(ts))
@@ -67,6 +71,10 @@ fn convert(ts: TokenStream) -> Vec<Tok> {
 }
 
 /// Lex, put in the fixed form and render: the text a symbol's hash is taken over.
+///
+/// # Errors
+///
+/// Fails when the source does not lex as Rust tokens.
 pub fn fixed_text(src: &str) -> Result<String, LexError> {
     let toks = normalize(lex(src)?, Delim::None);
     Ok(render(&toks))

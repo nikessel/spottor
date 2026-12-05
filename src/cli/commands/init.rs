@@ -63,11 +63,22 @@ const SETUP_HELP: &str = "a new spec needs the autonomy setup before anything el
 recommend:owner_first, recommend:agent_first or autonomous";
 
 /// Run `init`: the spec in the directory where it runs.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when `--ceiling` or `--work` is missing, the working mode is above
+/// the ceiling, or the directory holds a spec or lies inside one. Fails too when the repository
+/// cannot be searched, git cannot be asked for the main branch, the author cannot be named, the
+/// lock is held, or a file cannot be written.
 pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     create(env, env.cwd.clone(), args.spec)
 }
 
 /// Run `new spec`: the spec in the directory named.
+///
+/// # Errors
+///
+/// Fails as `run` does.
 pub fn run_new(env: &Env, args: NewSpecArgs) -> Result<u8, CliError> {
     let dir = if args.dir.is_absolute() {
         args.dir

@@ -59,6 +59,11 @@ pub fn register(r: &mut Registry) {
 }
 
 /// A resolver for a repository, with the parsers its configuration maps.
+///
+/// # Errors
+///
+/// Fails with `ConfigError::Section` when `[parsers]` does not read or maps an extension to
+/// something other than a parser.
 pub fn resolver<'a>(repo: &'a Repo, config: &Config) -> Result<Resolver<'a>, ConfigError> {
     let map = ParserMap::from_config(config)?;
     Ok(Resolver::new(Worktree::new(repo), Session::new(repo, map)))
