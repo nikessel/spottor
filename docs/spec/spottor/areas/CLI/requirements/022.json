@@ -1,0 +1,149 @@
+{
+  "title": "new spec sets up the spec in a named directory",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "`new spec DIR` sets up a spec in a named directory, which it creates, so that a spec can live anywhere in a repository (CLI-D024).",
+    "overview": "It takes the flags of `init` and refuses as `init` does: where the directory holds a spec, or lies inside one. A relative directory is read from where the command runs.",
+    "refs": [
+      {
+        "item": "CLI-D024",
+        "revision": "7bb37bd9595f"
+      },
+      {
+        "item": "CLI-R021",
+        "revision": "6382226bfae0"
+      }
+    ],
+    "as_of": {
+      "revision": "2bbdf48cc4db",
+      "code": "5b0f4d24cd8b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): new spec DIR can give way to another form, kept as a deprecated alias."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN an author runs new spec with a directory, spottor SHALL set up the spec in that directory.",
+  "parents": [
+    {
+      "parent": "NEED-022",
+      "revision": "eb676e944a1b"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/init.rs::run_new",
+      "src/cli/commands/init.rs::NewSpecArgs",
+      "src/cli/commands/new.rs::NewCommand::Spec"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/cli.rs::new_spec_sets_up_the_spec_in_the_named_directory"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "CLI-D024": {
+        "revision": "7bb37bd9595f"
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

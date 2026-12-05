@@ -1,0 +1,272 @@
+{
+  "title": "The protocol of a custom parser",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Lines of JSON over standard streams let a parser be written in any language with no library from spottor; the format is a public promise to every parser author.",
+    "overview": "Version 1 opens with a handshake, then sends one `read` request per file, each with an id. An answer gives the parts (path, first and last line, a `test` flag, tokens) or an error. A part's hash is the blob id of its tokens, one per line, so the parser decides what counts for drift. An answer with another id, late from a request that timed out, is skipped. A file that is not UTF-8 is never sent.",
+    "detail": "```text\n-> {\"hello\":{\"protocol\":1}}\n<- {\"hello\":{\"protocol\":1}}\n-> {\"read\":{\"id\":1,\"path\":\"tools/a.py\",\"text\":\"def main():\\n    pass\\n\"}}\n<- {\"id\":1,\"parts\":[{\"path\":[\"main\"],\"first_line\":1,\"last_line\":2,\"test\":false,\"tokens\":[\"def\",\"main\",\"(\",\")\",\":\",\"pass\"]}]}\n<- {\"id\":2,\"error\":\"line 3: unexpected indent\"}\n```\n\nThe spike's protocol also had a `lints` request; version 1 leaves it out, so a language read by a custom parser has no lint enforcers. The `test` flag is read but accepts no test enforcer yet (PARSE-R007).",
+    "refs": [
+      {
+        "item": "PARSE-D010",
+        "revision": "f21f5cbd50aa"
+      },
+      {
+        "item": "PARSE-R007",
+        "revision": "a484cd400343"
+      }
+    ],
+    "as_of": {
+      "revision": "5ff04a6bce0a",
+      "code": "f3ccc218225d"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "d6b48fb71de3",
+        "to": "5ff04a6bce0a"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-015 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-015 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from never to major as if released (batch 4): Parser authors' programs speak this protocol and would have to change; they can, so not never."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "unlinked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL speak to a custom parser in lines of JSON over its standard streams.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/parse/custom.rs::start",
+      "src/parse/custom.rs::ask",
+      "src/parse/custom.rs::send",
+      "src/parse/custom.rs::receive"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/parse.rs::a_custom_parser_is_spoken_to_in_lines_of_json"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "PARSE-D010": {
+        "revision": "f21f5cbd50aa"
+      }
+    },
+    "terms": {
+      "custom parser": "8bdb64bea5dc",
+      "spottor": "582a21b00904"
+    }
+  }
+}

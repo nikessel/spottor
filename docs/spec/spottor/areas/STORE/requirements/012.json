@@ -1,0 +1,242 @@
+{
+  "title": "A broken index is built again",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "State kept between runs can be cut short or damaged, and it only saves time, so an unreadable entry is built again, never trusted and never fatal.",
+    "overview": "Two stores hold state between runs, and both hold it. The index of content hashes (STORE-R018): when it does not read, it is built again from the content, with a warning (S006 `index-problem`). The parse cache (STORE-D007): an entry that does not read is parsed again and rewritten, with a warning (P005 `parse-cache-problem`).",
+    "refs": [
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      },
+      {
+        "item": "STORE-D007",
+        "revision": "3b18819fdb4b"
+      },
+      {
+        "item": "STORE-R018",
+        "revision": "377a45fc9187"
+      }
+    ],
+    "as_of": {
+      "revision": "e219bfd3276e",
+      "code": "542dbbe92594"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "a360efb6cef6",
+        "to": "e219bfd3276e"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-030 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-030 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF its index is unreadable, THEN spottor SHALL build the index again from the content.",
+  "parents": [
+    {
+      "parent": "NEED-030",
+      "revision": "e4a63df1e3d3"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/parse/cache.rs::<Cache>::get",
+      "src/parse/mod.rs::<Session<'a>>::parts",
+      "src/anchor/content.rs::<Worktree<'a>>::load_hashes"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_unreadable_parse_cache_entry_is_built_again"
+      },
+      {
+        "class": "test",
+        "selector": "src/parse/cache.rs::tests::an_unreadable_cache_entry_is_built_again"
+      },
+      {
+        "class": "test",
+        "selector": "tests/hash.rs::an_unreadable_index_is_built_again_with_a_warning"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "STORE-D006": {
+        "revision": "35561a52b95c"
+      }
+    },
+    "terms": {
+      "content": "89683d3d6729",
+      "spottor": "582a21b00904"
+    }
+  }
+}

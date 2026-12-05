@@ -1,0 +1,146 @@
+{
+  "title": "When a change to an item needs a release",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "When the **lock-in** of an item starts to count: once the owner records the item as locked, at a release review or by hand. A change to an unlocked item needs no particular release, whatever its rating.",
+    "overview": "The rating (MODEL-D041) says which kind of release can undo a choice, and never moves with time. What moves is whether users rely on the item yet. The spec records that as a lock: `\"locked\": {\"revision\": ..., \"at\": \"1.3.0\"}` from a release review, or `{\"revision\": ..., \"why\": \"...\"}` by hand. A locked item whose revision is not the one locked has changed since, and that change needs a release of the kind its rating names; `never` names none.\n\n`amend item ID --locked WHY` locks by hand, a tightening any mode may write; `--unlocked WHY` takes a lock off, which loosens a limit on the agent (AUTO-D028). Both record the reason on the write. `show` prints the lock and what a change costs now; the views show whether each decision and requirement is locked, and why.",
+    "detail": "Only decisions and requirements carry a lock-in, so only they are locked. A change in meaning counts (the ruling and choice, the statement and enforcers): the fields the revision hashes. Anchors, links and context do not. Releases, planned releases, the release review and the lint on a change no planned release can carry are in area REL: a planned release makes the items rated its kind or lower cheap until it ships (REL-D004).\n\nAn existing code base notes the version it is at as its first release; nothing is locked wholesale. The owner locks by hand what users rely on already, and the spec grows from the riskiest areas first.",
+    "record": "Asked in batch 4 (2026-12-03), \"tracking releases\", 2, with a named event `first-user` suggested and 1.0.0 as the other option. nikessel: \"Neither. Nothing is named first-user, and 1.0.0 marks nothing either. A release is when the spec is reviewed for what it has locked into; ... An existing code base also needs a way to say that a decision is locked already.\" Then proposed, not asked (\"releases, the rest\"): \"An item is locked once the owner records it so, at a release's review or by hand. Changing a locked item needs a release of the kind its rating names; changing an unlocked one needs no particular release.\" Not objected to. Taking a lock off counts as loosening: the agent's reading, taken on behalf of nikessel.",
+    "refs": [
+      {
+        "item": "MODEL-D041",
+        "revision": "f37a8acffd21"
+      },
+      {
+        "item": "AUTO-D028",
+        "revision": "cee0f3ee6da4"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      },
+      {
+        "item": "REL-D004",
+        "revision": "ec24bd523fd0"
+      }
+    ],
+    "as_of": {
+      "revision": "4c05fd3e504f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Uses the term release, added with area REL; the text holds."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "From when does a change to a decision or a requirement need the release that its lock-in names?",
+  "options": {
+    "first-user": {
+      "summary": "Once a release ships it after a named event, `first-user`, fired by hand or by CI.",
+      "gain": "One event says when users start to rely on the product, and every later release locks what it ships.",
+      "cost": "Someone has to fire the event, and an item shipped after it is locked whether users rely on it or not."
+    },
+    "one-zero": {
+      "summary": "Once a release from 1.0.0 on ships it: the stable interface that semantic versioning promises.",
+      "gain": "Nothing to record: the version says it.",
+      "cost": "Users often come before 1.0.0, and their files are then not protected."
+    },
+    "owner-records": {
+      "summary": "Once the owner records it as locked: at the review a release starts, or by hand with a reason (`amend item ID --locked WHY`). Until then a change needs no particular release.",
+      "gain": "The spec says whether a lock-in has happened, not only what it would cost; an existing code base records by hand what its users rely on already.",
+      "cost": "A field on each locked item, a write for each lock, and a review after each release to keep the locks true."
+    }
+  },
+  "ruling": "An item is locked once its owner records it so; a change to it then needs a release of the kind its lock-in names.",
+  "chosen": {
+    "key": "owner-records",
+    "because": "nikessel ruled that a release is when the spec is reviewed for what it has locked into. Existing code needs a way to say that an item is locked already."
+  },
+  "rejected": {
+    "first-user": "nikessel ruled that nothing is named first-user.",
+    "one-zero": "nikessel ruled that 1.0.0 marks nothing."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D041": {
+        "revision": "f37a8acffd21"
+      }
+    },
+    "terms": {
+      "kind": "7df5cf60a4d5",
+      "lock-in": "5236adfba344",
+      "owner": "6c232331d24a",
+      "release": "a589ff5aca47"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "title": "A release starts a review of its unlocked items",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Each release asks whether users now rely on the items it ships that are not locked (REL-D005).",
+    "overview": "The review is a check-in `CHK-NNN`, proposed, with `release: {\"version\", \"verdicts\"}`. It covers each live decision and requirement that is not locked, that no release review covers at its revision now, and whose policy does not set `release_review` to `none`. With none to ask about, no review is written.",
+    "refs": [
+      {
+        "item": "REL-D005",
+        "revision": "4f3b2589ea1b"
+      },
+      {
+        "item": "REL-R011",
+        "revision": "b5335a2c0857"
+      }
+    ],
+    "as_of": {
+      "revision": "33451705cf12",
+      "code": "74b2cfbbafcd"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a release is recorded, spottor SHALL start a review of each unlocked item that it ships.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/rel/mod.rs::to_review",
+      "src/rel/mod.rs::ship",
+      "src/model/kinds.rs::ReleaseReview",
+      "src/model/kinds.rs::CheckInOf",
+      "src/model/policy.rs::ReleaseReviewer",
+      "src/model/policy.rs::<Policy>::release_reviewer"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/release.rs::a_release_starts_a_review_of_its_unlocked_items"
+      },
+      {
+        "class": "test",
+        "selector": "tests/release.rs::a_policy_with_no_release_review_leaves_its_items_out"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D005": {
+        "revision": "4f3b2589ea1b"
+      }
+    },
+    "terms": {
+      "release": "a589ff5aca47",
+      "review": "c2a1ec96b178",
+      "spottor": "582a21b00904"
+    }
+  }
+}

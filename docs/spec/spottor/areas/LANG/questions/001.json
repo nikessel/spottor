@@ -1,0 +1,104 @@
+{
+  "title": "Which kinds of item record the terms they use",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "LANG-D008 and LANG-R009 say a new definition of a term brings back each item that uses it. Only requirements, decisions, needs and non-goals record which definitions they read, so an assumption, a question, a spike, a dimension or a user group never comes back for a term.",
+    "overview": "A **term** is a word or phrase whose one meaning a dictionary fixes; its **revision** is a short hash of its kind and definition. An item is **due** when something it rests on has changed.\n\nAn item comes due for a term only if its file records the term's revision:\n- a requirement in `cites.terms`, from its statement;\n- a decision in `grounds.terms`, from its ruling;\n- a need or a non-goal in `terms`, from its statement.\n\nAssumptions, questions, spikes, dimensions and groups have no such field. Their text is still checked against the dictionary; what is missing is a record of which definition it was read against.\n\n**Suggested:** every. LANG-D008 then holds as written. F43 asks defaults to lean strict, and F23 owes no compatibility, so the field costs a converter run, not a migration.\n\n**Why you:** it either narrows a decision taken for you, or changes the file format of five kinds.",
+    "detail": "**Scenario.** This spec defines `author` as the person who writes the items of a spec and edits them later. GROUP-001 reads \"The author of a spec, who designs software with spottor\"; MODEL-A001 assumes the only users of spottor are its author. Run `spottor term define author --definition \"A person or an agent who writes ...\"`: every requirement and decision whose statement or ruling uses `author` comes due. GROUP-001 and MODEL-A001 do not, though the group now takes in agents and the assumption claims something else. MODEL-D021 cites MODEL-A001 by revision, so it does not come back either: the assumption's own text did not change.\n\n**A narrower gap.** A decision records the terms of its ruling only; its question and its reasons are not read for terms.\n\n**Size.** This spec has 2 groups, 3 dimensions, 1 assumption, 8 questions and no spike, against 171 requirements and 136 decisions.\n\n**Effort.** `every`: a `terms` field on five kinds in `src/model/kinds.rs`, `recorded_text` (`src/lang/terms.rs`) and `pinned` (`src/review/due.rs`) extended, the converter, and a test per kind. `four`: two statements reworded. `notice`: a list in the output of two commands.",
+    "record": "Found by the fidelity review of the build (finding 17, 2026-11-25): a redefined term did not make every user due. The review fixed it for needs and non-goals, which gained a `terms` field in its batch F, and left the other five kinds, since a field on each is a format change. Written up as RV-FMT-01 in `docs/drafts/review/05-format.md` (2026-11-26). Checked against the code at code/spottor 22e5f7f: unchanged. toulmin 0.6.0 recorded the terms of requirements only.",
+    "refs": [
+      {
+        "item": "LANG-D008",
+        "revision": "d2177001ec18"
+      },
+      {
+        "item": "LANG-R009",
+        "revision": "0d1987f108a2"
+      },
+      {
+        "item": "GROUP-001",
+        "revision": "d8fa5c4c8675"
+      },
+      {
+        "item": "MODEL-A001",
+        "revision": "484c5ecb00bb"
+      },
+      {
+        "item": "MODEL-D021",
+        "revision": "807c99a70332"
+      }
+    ],
+    "as_of": {
+      "revision": "2ed13173a935"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which kinds of item record the revisions of the terms they use, so that a new definition brings them back?",
+  "options": {
+    "every": {
+      "summary": "Assumptions, questions, spikes, dimensions and groups each get a `terms` map, filled from their statement, question, aim, meaning or description on each write and review.",
+      "gain": "LANG-D008 holds as written; one rule covers every kind, so no reader has to ask which kinds are covered.",
+      "cost": "A field on five more kinds, with the converter and a test for each; on the first `check`, L013 warns on each such item until it is reviewed once (14 here); each new definition brings back more items.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "groups/001.json: {\"description\": \"The author of a spec, ...\", \"terms\": {\"author\": \"a87df090d4a3\"}}"
+        }
+      ]
+    },
+    "four": {
+      "summary": "Requirements, decisions, needs and non-goals record terms; the other five kinds do not, and LANG-D008 and LANG-R009 are reworded to name the four.",
+      "gain": "No format change, and fewer items come due at each new definition; in a typical spec the four kinds hold nearly all the text.",
+      "cost": "A new definition can change an assumption's claim or a group's members unseen, and the decisions resting on that assumption with it; a rule with exceptions; a decision taken for you is narrowed.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "LANG-R009: WHEN a term gets a new definition, spottor SHALL make each requirement, decision, need and non-goal that uses it due for review."
+        }
+      ]
+    },
+    "notice": {
+      "summary": "No further field: `term define` and `term deprecate` list, in their output, the items of the five kinds whose text uses the term.",
+      "gain": "No format change; whoever changes the term sees what else to read again, at the moment it matters.",
+      "cost": "Nothing is recorded, so the list is gone once the output scrolls past; a hand edit of `dictionary.json`, or a merge that changes a definition, prints nothing; the items never show as due.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "term `author` defined again; not recorded, read these again: GROUP-001, MODEL-A001"
+        }
+      ]
+    }
+  }
+}

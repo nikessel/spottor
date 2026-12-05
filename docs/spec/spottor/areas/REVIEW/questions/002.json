@@ -1,0 +1,128 @@
+{
+  "title": "Whether a delegated decision's grade and a need's grade bring citing items back",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A fall in the grade of an assumption or a report brings back the items that cite it. Two other grades bring nothing back when they fall: the grade on a decision the agent took for a person, and a need's grade for each user group.",
+    "overview": "A **grade** says how sure the spec is. A citation **pins** its target: it holds the target's revision (a hash of its meaning) and, for a graded target, its grade. The citing item is **due** when the revision moves or the grade falls (REVIEW-D004).\n\nTwo more grades:\n- a **delegated decision** (one the agent took for a person) holds in `on_behalf` the agent's confidence that the person would choose the same;\n- a need holds a grade on each link to a user group: how sure it is that the group has the need.\n\nWhat spottor does today: a decision has no grade of its own, and `on_behalf` is outside its revision; a link to a parent need pins only the need's statement. So `spottor review CLI-D021 --grade low` makes nothing due, and the weak-grounds check (REVIEW-D027) reads neither.\n\n**Suggested:** on-behalf. F47 asks that the agent's least sure choices fall out of the method, down to the code resting on them; a need's grade is about who has the need, not about the requirements under it.\n\n**Why you:** it weighs how far the agent's re-grading ripples through your spec against a re-pin of every citation of a delegated decision.",
+    "detail": "**Scenarios.**\n- CLI-D021 was delegated at medium. The agent learns the person dislikes it and lowers the grade to low. CLI-R004 rests on it. Should it come back?\n- LANG-D005 is delegated at low. A trial in a copy of this spec: `review LANG-D005 --grade very_low` left LANG-R003, which cites it, not due, and raised no weak-grounds warning.\n- NEED-008's link to GROUP-001 falls from high to low. MODEL-R001, MODEL-R006 and MODEL-R013 refine NEED-008.\n\nEach `on_behalf` grade has its own review point, at which the decision itself comes due.\n\n**Scale in this spec.** 73 of 141 live decisions are delegated (4 at low, 37 at medium, 30 at high, 2 at very high), all but ANCHOR-D011 with a review point on 2027-01-25. 90 requirements hold 99 citations of them.\n\n**Hard cases.**\n- A need with several groups: which fall counts? spottor refuses `review --grade` on such a need; each link is graded with `link`.\n- A session of re-grading brings many items back at once.\n\n**What a citation would pin:**\n\n```json\n\"cites\": {\"decisions\": {\"CLI-D021\": {\"revision\": \"af6450dc02eb\",\n                                     \"grade\": {\"confidence\": \"medium\"}}}}\n```",
+    "record": "nikessel ruled in session 2, batch 7 (2026-11-25) that an item comes back when the grade of an item it cites falls (REVIEW-D004). F39 put a grade on each link from a need to a user group. F47 (2026-11-25) asked that the agent's least sure choices \"fall out of the method, as the decisions resting on low grades\". The review pass found that REVIEW-R002 speaks of \"the grade of an item\", which these two grades do not meet, and left it for a ruling (RV-RULE-02), since counting the delegated grade means re-pinning every citation of a delegated decision.",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-R002",
+        "revision": "146c22aeb5fc"
+      },
+      {
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
+      },
+      {
+        "item": "CLI-D021",
+        "revision": "af6450dc02eb"
+      },
+      {
+        "item": "NEED-008",
+        "revision": "b37d13337aa6"
+      }
+    ],
+    "as_of": {
+      "revision": "5fc1ecc1309a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does a fall in a delegated decision's grade, or in a need's grade for a user group, bring back the items that rest on them?",
+  "options": {
+    "both": {
+      "summary": "Both count: a citation of a delegated decision pins its grade, and a requirement's link to its parent need pins the need's grades for its groups.",
+      "gain": "One rule for every grade; a fall in a delegated choice or in a need's users reaches all the way to the code.",
+      "cost": "A format change and a re-pin of 99 citations and every parent link to a need; a rule for which of a need's groups counts; many items back after a session of re-grading.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"parent\": {\"NEED-008\": {\"revision\": \"…\", \"grades\": {\"GROUP-001\": {\"confidence\": \"high\"}}}}"
+        }
+      ]
+    },
+    "neither": {
+      "summary": "Neither counts: only assumptions and reports bring citing items back by a fall in grade. A delegated decision or a need comes back alone, at its own review point.",
+      "gain": "No change to the format; an agent re-grading its own guess does not ripple through the spec.",
+      "cost": "A fall in confidence in a delegated decision leaves the requirements built on it quiet, and a need whose users turn out few keeps its requirements quiet too.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"cites\": {\"decisions\": {\"CLI-D021\": {\"revision\": \"af6450dc02eb\"}}}"
+        }
+      ]
+    },
+    "on-behalf": {
+      "summary": "Only the delegated grade counts: a citation of a delegated decision pins its grade, and a need's grades stay with the need.",
+      "gain": "It covers the case where the agent stood in for a person; a need's grade is about who has the need, not about the requirements under it.",
+      "cost": "The same re-pin of 99 citations; two kinds of grade that behave differently, for a reader to learn; the need's case stays open.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"cites\": {\"decisions\": {\"CLI-D021\": {\"revision\": \"af6450dc02eb\", \"grade\": {\"confidence\": \"medium\"}}}}"
+        }
+      ]
+    }
+  }
+}

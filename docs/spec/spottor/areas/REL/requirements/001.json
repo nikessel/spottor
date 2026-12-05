@@ -1,0 +1,118 @@
+{
+  "title": "A release records its version, date and commit",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A recorded release says what was released, when, and from which commit (REL-D001).",
+    "overview": "`release VERSION` appends `{\"version\", \"date\", \"base\"}` to `releases.done` in `spec.json`, with a write `released` on the setup. `base` is the commit git's HEAD names when it runs; outside git it is left out.",
+    "refs": [
+      {
+        "item": "REL-D001",
+        "revision": "1790f48dacf2"
+      },
+      {
+        "item": "REL-R002",
+        "revision": "72704d531b3d"
+      }
+    ],
+    "as_of": {
+      "revision": "ecb6896fd116",
+      "code": "a2ce235ad7e6"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a release is recorded, spottor SHALL record its version in the spec, dated, with the commit it was made on.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/release.rs::Releases",
+      "src/model/release.rs::Release",
+      "src/rel/mod.rs::ship",
+      "src/cli/commands/release.rs::record"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/release.rs::a_release_records_version_date_and_commit"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D001": {
+        "revision": "1790f48dacf2"
+      }
+    },
+    "terms": {
+      "release": "a589ff5aca47",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "title": "How spottor meets an agent that loosens its own limits",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "How spottor meets a write that loosens a limit on the agent: a ceiling or a working mode raised, or a risk lowered. The owner sets those limits, and the agent writes through the same commands, so it could loosen them alone.",
+    "overview": "It is not a security boundary: the agent can always edit the files with a script. It guards against an agent that loosens its limits in passing, without the owner, through the commands it uses every day.\n\nLoosening covers a ceiling raised or unset, at any layer, even where a stricter layer holds for the moment; a working mode raised where it holds; and the risk of an area or a requirement lowered. A write that only tightens is held to no ceiling, since asking for less autonomy needs no leave. Later limits (risk policies, check-ins, locks) join the list.",
+    "detail": "**Scenario.** An agent working at `autonomous` hits the ceiling `recommend` of STORE, and runs `amend area STORE --ceiling autonomous` to get on with the work. Refused, it reads that it must check with the owner first.\n\n**What the record shows.** With the flag, the write takes an act of its own, `loosened`, beside its own act, on the area or the spec. Nothing in the output mentions it, so an agent passing the flag unasked is not told how it shows.",
+    "record": "nikessel first answered (batch 4, 2026-12-03) that there is no hard rule against an agent loosening its own limits, as it is no security boundary: loosening could warn, ask the agent to confirm, or ask it to check with the owner. Put to them in chat as a warning, a refusal without `--loosen`, or both, with the refusal as the agent's pick, they took it, and added that spottor logs each use without telling the agent.",
+    "refs": [
+      {
+        "item": "AUTO-D027",
+        "revision": "8320d07eddd2"
+      },
+      {
+        "item": "AUTO-D024",
+        "revision": "3ab27769abf6"
+      },
+      {
+        "item": "AUTO-R006",
+        "revision": "03e1f50345d6"
+      }
+    ],
+    "as_of": {
+      "revision": "cee0f3ee6da4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should spottor meet a write by which the agent loosens a limit that the setup holds it to?",
+  "options": {
+    "flag": {
+      "summary": "Refused without a flag, `--loosen`, with a message to check with the owner first.",
+      "gain": "It stops the agent once, where it matters, and the mode of the write still shows whether the owner answered.",
+      "cost": "One flag; an agent can still pass it unasked."
+    },
+    "flag-and-warn": {
+      "summary": "Refused without the flag, and a warning as well when the write that loosens is at `autonomous`.",
+      "gain": "A second sign where no owner saw the write.",
+      "cost": "Both costs: a flag and a warning, and more noise."
+    },
+    "warn": {
+      "summary": "A warning: the write goes through, and the warning says what loosened and to check with the owner.",
+      "gain": "Nothing stops the work; the owner sees each loosening in the output.",
+      "cost": "Easy to miss in a long run of an agent."
+    }
+  },
+  "ruling": "A write that loosens a limit on the agent is refused without the flag to loosen, and is recorded as a loosening.",
+  "chosen": {
+    "key": "flag",
+    "because": "It stops the agent once, where it matters, at the cost of one flag."
+  },
+  "rejected": {
+    "flag-and-warn": "The record of the write already shows its mode, so a warning adds noise.",
+    "warn": "A warning is lost in a long run, where the write ought to stop once."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "loosen": "05329e2cdd30"
+    }
+  }
+}

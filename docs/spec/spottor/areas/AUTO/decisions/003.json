@@ -1,0 +1,285 @@
+{
+  "title": "How the activity log is kept in git",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "How the **activity log**, the record of the periods in which the owner was active, is stored in git. It changes often and on several branches and containers at once, so its layout decides how the repository grows and whether merges conflict.",
+    "overview": "The log belongs to the spec and lives in its git history (F46). Each toggle adds or changes a line, and work goes on in several branches and containers on one spec, so the log is changed in parallel and merged.\n\nTwo costs pull apart:\n- **growth:** git stores each version of a changed file whole until it packs them;\n- **merges:** two branches that both append to one file conflict, unless git is told to keep both sides.\n\nIt touches the report of overlapping periods (AUTO-R014), the timeout (AUTO-D002), which ends a period after the fact, and `init`, which prepares the repository.",
+    "detail": "**Facts on git** (batch 11):\n- A test appended one line per commit for 1000 commits: 68 KB of file, 12.2 MiB of loose objects, 282 KiB once `git gc` packed them as deltas. The hashing and compressing of the whole file stays a cost on every commit.\n- A directory behaves the same way: each added file writes a tree listing every entry, so a flat directory of many small files grows too. Nesting by date keeps trees small.\n- The `merge=union` attribute keeps the lines of both sides when two branches append to one file.\n- A ref of its own, or git notes, sit outside the branch, and are not pushed or fetched unless configured.\n\n**Hard cases.**\n- A period is opened on one branch and ended on another. After the merge, the log may hold two versions of one period, and the reader has to keep one.\n- Two containers record periods for the same owner at the same hour; after the merge they overlap.\n- Privacy: data committed to git is shared with every clone and stays in history (EV-005).",
+    "record": "F46 (2026-11-25) asked for the log to be in git, but designed so that it does not grow as one file appended to on every commit. The growth figures came from a test the agent ran that day. Session 2, batch 11, question 1 (2026-11-25) asked where the log lives, with four layouts: a file per period under directories nested by date; a file per day, or per person and day, merged by union; a ref of its own outside the branch; or kept out of git and committed in batches. Draft SG-ACTV-03.",
+    "refs": [
+      {
+        "item": "AUTO-D002",
+        "revision": "f07e9feab404"
+      },
+      {
+        "item": "AUTO-R014",
+        "revision": "2af766f01897"
+      },
+      {
+        "item": "EV-005",
+        "revision": "6b94bc838eec",
+        "quote": "Data committed to git is shared with everyone who clones the repo, and history keeps it after deletion."
+      }
+    ],
+    "as_of": {
+      "revision": "a2eb7b17d9a6"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The terms `activity log`, `period` were defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should the activity log be kept in git?",
+  "options": {
+    "later": {
+      "summary": "The log stays out of git until a set point, then is committed in batches, such as one file per week.",
+      "gain": "Few commits and files, each written once; work on the spec never waits on the log.",
+      "cost": "Until it is committed the log is in one clone only, which other clones cannot read; a lost container loses it; someone has to commit each batch."
+    },
+    "one-file": {
+      "summary": "One file, `activity.log`, one JSON line per period, merged by union.",
+      "gain": "One place to read and to fix by hand; `merge=union` lets branches append without conflict; nothing to nest, clean up or configure.",
+      "cost": "Each change stores the whole file again until git packs it, which is the growth F46 asked to avoid; a period ended on another branch leaves two versions of its line to reconcile.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/spec/x/activity.log      .gitattributes: activity.log merge=union"
+        }
+      ]
+    },
+    "per-day": {
+      "summary": "A file for each day, or each person and day, appended within the day and merged by union.",
+      "gain": "A commit rewrites at most one day's lines, so the cost per commit stays small however long the project runs; old days never change.",
+      "cost": "Many small files under nested directories to walk and merge; a period across midnight spans two files; the nesting has to be decided and kept.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/spec/x/activity/2026/11/25.log"
+        }
+      ]
+    },
+    "per-period": {
+      "summary": "A small file for each period, under directories nested by date.",
+      "gain": "No file is rewritten by a new period, so a commit stores only the new file, and branches never conflict.",
+      "cost": "Many small files; each new file writes new trees up the nesting; ending a period rewrites its file; the nesting has to be decided and kept.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "docs/spec/x/activity/2026/11/25/1930-nikessel.json"
+        }
+      ]
+    },
+    "ref": {
+      "summary": "The log lives on a ref of its own, outside the branch, with its own commits.",
+      "gain": "Never in a diff of the spec, and the history of the branch does not grow with it.",
+      "cost": "Not pushed or fetched unless configured, so a fresh clone easily lacks it; periods no longer travel with the branch they were spent on.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "refs/spottor/activity   (pushed only when configured)"
+        }
+      ]
+    }
+  },
+  "ruling": "The activity log is one file in the spec, one line for each period, merged by union.",
+  "chosen": {
+    "key": "one-file",
+    "because": "It is the simplest layout, and another can follow when it proves a problem."
+  },
+  "rejected": {
+    "later": "Until it is committed, the activity log is in one repository only, where no other can read it.",
+    "per-day": "More files, with no problem yet to solve.",
+    "per-period": "It adds many small files to read, for a few periods a day.",
+    "ref": "A ref is not pushed or fetched by default, so the activity log would be missing where the repository is fetched."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "activity log": "b258d65951e1",
+      "period": "4ab9162bb1fe",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

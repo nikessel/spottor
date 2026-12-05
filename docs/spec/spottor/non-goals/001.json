@@ -1,0 +1,120 @@
+{
+  "title": "No compatibility on disk before the first release",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "Before its first release, spottor reads only the spec files its own build writes. Until then only this repository holds spec files, so compatibility code would guard nothing.",
+    "overview": "A builder adds compatibility unasked: readers for each earlier format, shims for missing fields, a migration per change. Before release, a format change is instead applied once to this repository and every build writes the files again.\n\nIncluding it later costs nothing extra: from the first release on crates.io, NEED-023 holds and the version record with its migrations takes over (STORE-D012, STORE-D013).",
+    "record": "F23 (2026-11-23), amending F17, and NG1 of the session 1 needs draft. It reverses toulmin 0.6.0's non-goal \"no support for old files\" only from the first release. That old non-goal was F16's one good example, since a builder writes compatibility code unasked, and the briefing found it broken in 0.6.0 itself (EV-001). In batch 7 (2026-11-24, F33) nikessel found compatibility code the one candidate a modern agent adds without asking.",
+    "refs": [
+      {
+        "item": "NEED-023",
+        "revision": "a669f9b85480"
+      },
+      {
+        "item": "STORE-D012",
+        "revision": "cccc8ee39523"
+      },
+      {
+        "item": "EV-001",
+        "revision": "bd531c8351d1",
+        "quote": "The non-goal \"no support for old files\" sits beside schema shims for files written before modes and causes existed."
+      }
+    ],
+    "as_of": {
+      "revision": "0030ab4b7505"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The spec has no need for spottor to read spec files that an earlier build wrote, before spottor is first published.",
+  "guards": [
+    "A builder keeps spottor able to read the spec files of each earlier build, and writes code that moves them to the new format."
+  ],
+  "terms": {
+    "spec": "ccc01e7f959b",
+    "spec file": "fc2de8caafd1",
+    "spottor": "582a21b00904"
+  }
+}

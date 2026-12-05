@@ -1,0 +1,273 @@
+{
+  "title": "A moved range is found",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "An edit above a range shifts it without changing it, so a range found once elsewhere is reported as moved, not as drift.",
+    "overview": "The search covers the same file, or the file it was renamed to, as git finds an exact rename once it is staged or committed. It also applies to a heading whose section is unchanged and to a renamed part. A block found more than once is reported as drift, not guessed. A directory is never relocated. A moved anchor is C002, a warning.",
+    "refs": [
+      {
+        "item": "ANCHOR-D003",
+        "revision": "5a03f6ca7f6d"
+      },
+      {
+        "item": "ANCHOR-R007",
+        "revision": "5e1c8e873595"
+      }
+    ],
+    "as_of": {
+      "revision": "f9fad1620b23",
+      "code": "fcdf30af6810"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ed25a0c0cab5",
+        "to": "f9fad1620b23"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-012 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-012 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A moved range reported as drift instead is visible; nothing of users' must change (ANCHOR-D003)."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF the block of a range anchor is found once at another place, THEN spottor SHALL report the anchor as moved.",
+  "parents": [
+    {
+      "parent": "NEED-012",
+      "revision": "dc797b672f7f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/anchor/resolve.rs::<Resolver<'a>>::relocate",
+      "src/anchor/content.rs::<Worktree<'a>>::renames"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_block_found_at_two_places_is_drift_not_a_guess"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::a_symbol_moved_into_another_block_and_a_renamed_file_are_moved"
+      },
+      {
+        "class": "test",
+        "selector": "tests/anchor.rs::an_anchor_whose_content_is_gone_is_lost"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "ANCHOR-D003": {
+        "revision": "5a03f6ca7f6d"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "title": "The word for whom the agent acts",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "The word for the person or the people an agent acts for: who make the calls of a spec and answer for them. It is stored in the mode of every write, and read in every guide and message.",
+    "overview": "The word was `human`, as in `options:human_first:kept` and \"the human it acted for\". A spec can have several people who decide, and spottor may one day serve work that is not code.\n\n`author` was a term (\"the person who writes the items of a spec\"), the user group in every need, and the field on each write that names who wrote it, which is usually the agent.\n\nAny rename reaches the dictionary, the user group and its needs, the mode values on every write, the items, the guides and the messages.",
+    "record": "Asked in batch 4 (2026-12-03), when nikessel asked to replace `human`, which says nothing of several people. Put to them twice in chat that day with `owner` as the agent's pick; they took it.\n\nThe mode values on every write were migrated from `human_first` to `owner_first`; the words in items, guides and messages follow.",
+    "refs": [
+      {
+        "item": "AUTO-D023",
+        "revision": "987514f29e00"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "0184ab7cec62"
+      },
+      {
+        "item": "GROUP-001",
+        "revision": "d8fa5c4c8675"
+      }
+    ],
+    "as_of": {
+      "revision": "075758fe105d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which word names the person or the people the agent acts for?",
+  "options": {
+    "author": {
+      "summary": "**author**, redefined, with the field on every write that names who wrote it renamed `by`.",
+      "gain": "No new word, and the word is in every need already.",
+      "cost": "It still says the one who writes, which here is mostly the agent."
+    },
+    "maintainer": {
+      "summary": "**maintainer**, as in \"ask the maintainer first\", `maintainer_first`.",
+      "gain": "Familiar to anyone who works in open source.",
+      "cost": "Tied to code and to open source, where spottor may serve other work."
+    },
+    "owner": {
+      "summary": "**owner**, as in \"ask the owner first\", `owner_first`, \"the owners of STORE\".",
+      "gain": "A plain word for whoever makes the calls and answers for them, one person or several, in code or not.",
+      "cost": "It echoes the owners of code in some hosts, and \"product owner\"."
+    },
+    "principal": {
+      "summary": "**principal**, the exact counterpart of an agent, which acts for it.",
+      "gain": "Precise: the agent acts for its principal, as in law, with no other sense to mix up.",
+      "cost": "Jargon to most readers, who would look it up."
+    }
+  },
+  "ruling": "The person or the people an agent acts for, who decide for a spec and answer for it, are its owner.",
+  "chosen": {
+    "key": "owner",
+    "because": "It is plain, it covers one person or several, and every guide can use it for the reader."
+  },
+  "rejected": {
+    "author": "It names the one who writes, which here is most often the agent.",
+    "maintainer": "It holds spottor to code and to open source.",
+    "principal": "Few people who read a spec know the word."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "owner": "6c232331d24a",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

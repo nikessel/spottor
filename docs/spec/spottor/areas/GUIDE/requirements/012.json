@@ -1,0 +1,147 @@
+{
+  "title": "An area may set its own way to disagree",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "An owner may want guided disagreement where they must know the detail and direct elsewhere (AUTO-D026), so an area may set its own way, and the method guide prints it.",
+    "overview": "`[guide.areas]` in `spottor.toml` maps an area code to `direct` or `guided`, over the spec's `[guide] disagree`. The method guide lists each such area with its way, then the text of each way that differs from the spec's, under the areas that take it. An area the spec does not hold is listed with \"(no such area in this spec)\", so a renamed or removed area shows. A key that is not an area code is an error of the configuration, and `spottor guide` exits 2.",
+    "detail": "```toml\n[guide]\ndisagree = \"guided\"\n[guide.areas]\nSTORE = \"direct\"\n```\n\nThe guide knows the areas only when it runs for one spec; with none or several, it flags nothing.",
+    "refs": [
+      {
+        "item": "AUTO-D026",
+        "revision": "32a8e42dd39d"
+      },
+      {
+        "item": "GUIDE-R005",
+        "revision": "4284b7f9532a"
+      }
+    ],
+    "as_of": {
+      "revision": "42da1cfb3e06",
+      "code": "b2642796fd57"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE the configuration sets a way to disagree for an area, spottor SHALL print it in the method guide.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/guide/mod.rs::GuideSection",
+      "src/guide/mod.rs::Ways",
+      "src/guide/mod.rs::method",
+      "src/guide/mod.rs::areas_of",
+      "src/store/layout.rs::held_areas",
+      "src/cli/commands/guide.rs::run"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::an_area_may_set_its_own_way_to_disagree"
+      },
+      {
+        "class": "test",
+        "selector": "tests/guide.rs::an_area_the_spec_lacks_is_flagged_in_the_guide"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D026": {
+        "revision": "32a8e42dd39d"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

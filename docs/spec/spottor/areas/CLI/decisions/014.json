@@ -1,0 +1,259 @@
+{
+  "title": "When spottor supports writing a spec for code that already exists",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Whether the first release has a flow of its own for writing a spec for code that already exists: items inferred from the code, then confirmed or rejected by a person. NEED-028 asks that an author can specify existing content; this decides how much tooling that gets, and when.",
+    "overview": "toulmin 0.6.0 had an **adoption** flow: it inferred items from existing code and marked them inferred, with commands to confirm them, reject them, and list those still waiting.\n\nWithout such a flow, an author writes each item like any other, by hand or through an agent, anchors it to code that already exists (CLI-R018), and the **mode** of the write (how much the agent decided) says how it came about. How that code was written is then not known unless someone says (AUTO-D022).\n\nIt touches NEED-028, the number of commands (CLI-D003), and the mode records of code.",
+    "detail": "**Scenario.** A team brings a crate of 50,000 lines with no spec. With a flow, an agent proposes a hundred inferred requirements, and a person confirms or rejects each. Without one, the agent writes them as ordinary items at the mode it works at, and the person reviews them like any others.\n\n**Trade-offs.**\n- A flow marks inferred items apart, so nobody takes a guess for a decision; the mode of each write records part of the same.\n- A flow costs about four commands and a status, and is best designed against a real code base.\n\n**Effort to add later.** A status and a few commands, on top of anchors that already take existing content.",
+    "record": "Draft SG-CLI-09 (2026-11-25), in the later group of EV-006, which keeps NEED-028 as a need and names what would bring the flow back: a user with an existing code base, or the review of the first release.",
+    "refs": [
+      {
+        "item": "NEED-028",
+        "revision": "461bc3125808"
+      },
+      {
+        "item": "CLI-D003",
+        "revision": "60dfddd01dd5"
+      },
+      {
+        "item": "AUTO-D022",
+        "revision": "b202422ba88f"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "put off, with what brings it back."
+      }
+    ],
+    "as_of": {
+      "revision": "663f6404865b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Uses the term release, added with area REL; the text holds."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A flow for existing code can be added beside anchoring."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does the first release have a flow of its own for specifying code that already exists?",
+  "options": {
+    "later": {
+      "summary": "No flow in the first release: items for existing content are written like any other, with their mode saying how; the flow comes back when a user brings existing code.",
+      "gain": "No commands or status to design without a user to test them on; the product stays smaller.",
+      "cost": "A team with a large code base writes its spec item by item, with nothing but the mode to mark guesses apart.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor new requirement ... --mode recommend:agent_first && spottor anchor STORE-R030 --impl src/x.rs::f"
+        }
+      ]
+    },
+    "now": {
+      "summary": "Bring 0.6.0's flow into the first release: inferred items, with commands to confirm, reject and list them.",
+      "gain": "A large code base gets a spec quickly, with guesses marked until a person confirms them.",
+      "cost": "About four commands and a status, designed with no user to try them, and kept up as the rest of spottor changes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor inferred; spottor confirm STORE-R030; spottor reject STORE-R031"
+        }
+      ]
+    }
+  },
+  "ruling": "A spec for content that exists is written like any other spec, with no flow of its own in the first release.",
+  "chosen": {
+    "key": "later",
+    "because": "No user of spottor brings existing code yet."
+  },
+  "rejected": {
+    "now": "It costs four commands with no user."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "content": "89683d3d6729",
+      "release": "a589ff5aca47",
+      "spec": "ccc01e7f959b"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "title": "What a command's exit code says",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Which exit code a spottor command ends with, for hooks, CI steps and scripts to read. The split decides whether a script can tell \"the spec has errors, show them\" from \"spottor could not run, check the setup\".",
+    "overview": "Every command ends with an exit code. A **deny-level** diagnostic is an error that fails a check (CLI-D006). Most callers of spottor are scripts: a pre-push hook, a CI step, an agent's tool call. They act on the code before they read any text.\n\nThe clear cases: `check` that finds an error; bad arguments, a held write lock (one write at a time), or a failed git call.\n\nIt touches the gate in hooks and CI (CLI-D013), the guide on commands, and every test that asserts a code.",
+    "detail": "**Scenario.** A pre-commit hook runs `spottor check`. On one result it says \"fix the spec, see above\"; on another, \"spottor is broken, check the install\". A script that retries while the lock is held must not retry a result that will never change.\n\n**Comparable tools.**\n- ESLint: 0 for no errors, 1 for errors found, 2 for a bad configuration or a crash.\n- grep: 0 when it finds a line, 1 when it finds none, 2 on an error.\n- git: 1 for many failures, 128 for a fatal error.\n- toulmin 0.6.0: a failed check and a failed run both ended with 1.\n\n**Cases any split must place:** a write the rules turn down, a spec that does not parse under a command that must read it, and no spec at all.",
+    "record": "Draft SG-CLI-06 (2026-11-25), in the auto group of EV-006. No session batch asked it, and no finding of nikessel's bears on it.",
+    "refs": [
+      {
+        "item": "CLI-D006",
+        "revision": "f9c02e6c21c0"
+      },
+      {
+        "item": "CLI-D013",
+        "revision": "5efe62f2e1f3"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "The agent writes it unless a title reads wrong to you."
+      }
+    ],
+    "as_of": {
+      "revision": "51e7dd6c0d0c"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Hooks and CI read the exit codes; two codes cannot keep three meanings."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does the exit code of a spottor command say?",
+  "options": {
+    "three": {
+      "summary": "Three codes: 0 when nothing denies, 1 when something denies, 2 when the command could not run.",
+      "gain": "A hook tells a failed check from a broken run, as users of ESLint and grep expect.",
+      "cost": "Every way to fail must be sorted into 1 or 2, and some cases sit between; a third code to document and test.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "sh",
+          "text": "spottor check; echo $?    # 0 clean, 1 denied, 2 could not run"
+        }
+      ]
+    },
+    "two": {
+      "summary": "Two codes: 0 for success, 1 for any failure, as toulmin 0.6.0 had in practice.",
+      "gain": "Nothing to sort: anything that is not a success is 1; the simplest contract for a script.",
+      "cost": "A hook cannot tell a spec with errors from a broken install or a held lock, so it gives the wrong advice for one of them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "sh",
+          "text": "spottor check || echo \"failed: errors in the spec, or spottor did not run\""
+        }
+      ]
+    }
+  },
+  "ruling": "A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run.",
+  "chosen": {
+    "key": "three",
+    "because": "A hook then tells a failed check from a broken run."
+  },
+  "rejected": {
+    "two": "A hook could not tell the two apart."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
+}

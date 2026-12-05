@@ -1,0 +1,135 @@
+{
+  "title": "A policy makes check-ins cover its areas",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Check-ins follow risk where the owner asks (AUTO-D034): a policy that says check-ins cover its level covers each area of that risk, beside the areas the setting names.",
+    "overview": "`amend spec --policy LEVEL --checkins` sets the flag. It takes effect only while check-ins are on; the method guide says so where a policy asks for them and they are off. The guide and the views say why each area is covered: named, by its policy, or both.",
+    "refs": [
+      {
+        "item": "AUTO-D034",
+        "revision": "5ecbdbdec4ec"
+      },
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-R048",
+        "revision": "295354d30596"
+      }
+    ],
+    "as_of": {
+      "revision": "c2788600658c",
+      "code": "04eac0a7e5d1"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE a policy says that check-ins cover its level, spottor SHALL count each area of that level as covered.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/auto/checkin.rs::covered_areas",
+      "src/guide/mod.rs::checkins_of"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/checkin.rs::a_policy_makes_check_ins_cover_its_areas"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      },
+      "AUTO-D034": {
+        "revision": "5ecbdbdec4ec"
+      }
+    },
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "policy": "6a2ca2873e01",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Whether a retired item keeps a file of its own",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "STORE-R011 says each item is held in a file of its own. Live items are; retired items and tombstones share one file for each kind under `.retired/`. Either the statement narrows to live items, or retired items get a file each.",
+    "overview": "An item is **retired** when it is deleted or superseded; a **tombstone** records that a deleted id was used, so it is never given again. F10 ruled that retired items leave the main files for \"a hidden dot file (or files)\" that spottor still reads. The layout uses one file for each kind: `.retired/requirement.json` holds every retired requirement and tombstone, keyed by id (`src/store/layout.rs::retired_path`). STORE-D005's ruling names \"a file of retired items\".\n\nThe fidelity review found that the statement claims more than its decision.\n\n**Suggested:** live. The ruling already says so, and a file each moves every retired item for a gain git rarely needs.\n\n**Why you:** F10 left the choice between one hidden file and several open, and F10 is your ruling.",
+    "detail": "**What differs in practice.**\n- **Merges.** Two branches that each retire a requirement both edit `.retired/requirement.json`. The entries are sorted by id, so they usually land apart and merge; two ids next to each other can conflict. With a file each, they never touch.\n- **Ids that collide.** With a file each, two branches that retire under the same id meet as an add/add conflict, as live items do. In a shared file git may keep both; spottor then reports the id held twice (M002).\n- **Retiring.** With a file each, retiring is a move of one file, which git shows as a rename; in a shared file it is a removal and an edit.\n- **Count.** This spec holds retired items of two kinds, decisions and requirements.\n\n```text\nlive   .retired/decision.json          {\"items\": {\"STORE-D004\": {…}}, \"tombstones\": {…}}\neach   .retired/decisions/004.json     tombstones: in a file of their own, or one each\n```",
+    "record": "Finding 46 of the fidelity review after the build (2026-11-25) listed STORE-R011 among statements that claim more than their decisions, with the rewording left to nikessel (`least-confident.md`, spec rewordings). The blind brief RV-STORE-D005 (2026-11-26) noted the same loose end. No brief was written for it.",
+    "refs": [
+      {
+        "item": "STORE-R011",
+        "revision": "31ac7fada397"
+      },
+      {
+        "item": "STORE-D005",
+        "revision": "0824ca2ce228"
+      }
+    ],
+    "as_of": {
+      "revision": "a607b11b46c7"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should retired items also get a file each, or should the requirement on a file for each item speak of live items only?",
+  "options": {
+    "each": {
+      "summary": "Give each retired item a file of its own, `.retired/<kind>/NNN.json`, as live items have.",
+      "gain": "The statement holds as written; one rule for every item; retiring is a rename git can follow, and collisions show as conflicts.",
+      "cost": "A change of format: the layout, the loader, the writer, the converter and tests; many small hidden files; tombstones still need a place.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": ".retired/decisions/004.json   .retired/requirements/011.json"
+        }
+      ]
+    },
+    "live": {
+      "summary": "Narrow the statement to live items; retired items and tombstones keep one file for each kind.",
+      "gain": "No file moves and no change of format; the statement then says what holds, and F10's hidden file stays as it is.",
+      "cost": "Retiring in two branches edits one shared file, which can conflict; a retired id that collides is caught by spottor, not by git.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL hold each live item in a file of its own."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "title": "A run cut short never breaks a spec",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "An owner needs a spec to survive a crash, a power loss or a full disk mid-write. A half-written spec file loses work and breaks the next check.",
+    "overview": "The bar is what git does, weighed by risk: spottor is not a database and runs no service, and a failed run is seen by whoever runs it again (F35). DIM-001 says how a cut run is met and where spottor does less; DIM-002 covers two runs at once. Writes go through a temporary file renamed over the old one (STORE-R001).",
+    "record": "Session 1, batch 10, question 1 (2026-11-24): toulmin 0.6.0 would not render while eight core dimensions were unanswered. nikessel took none of the agent's options and ruled that spottor must survive a crash or power loss mid-write, at git's bar (F35). This need was written the same day with the three dimensions.",
+    "refs": [
+      {
+        "item": "DIM-001",
+        "revision": "b3ebb1964d2c"
+      },
+      {
+        "item": "DIM-002",
+        "revision": "795a66103ce6"
+      },
+      {
+        "item": "STORE-R001",
+        "revision": "f32af8e9cec8"
+      }
+    ],
+    "as_of": {
+      "revision": "e4a63df1e3d3"
+    }
+  },
+  "allow": {
+    "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "e331e1c5aea3",
+        "to": "0360f5ff596e"
+      },
+      {
+        "from": "0360f5ff596e",
+        "to": "e4a63df1e3d3"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "An owner needs spottor never to leave a spec file broken or in part when a run stops before it finishes.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "d8fa5c4c8675",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "owner": "6c232331d24a",
+    "spec file": "fc2de8caafd1",
+    "spottor": "582a21b00904"
+  }
+}

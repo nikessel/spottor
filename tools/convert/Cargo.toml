@@ -1,0 +1,26 @@
+[package]
+name = "spottor-convert"
+version = "0.1.0"
+edition = "2024"
+description = "One-off converter of the spottor spec from toulmin 0.6.0's format to spottor's. Outside the product."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "spottor-convert"
+path = "src/main.rs"
+
+[dependencies]
+spottor = { path = "../.." }
+jiff = { version = "0.2", default-features = false, features = ["std", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

@@ -1,0 +1,200 @@
+{
+  "title": "A spec is usable without the tool",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "Other programs, and people reading a diff, need to read a spec without spottor. A format only spottor reads ties every script, review and reader to the tool.",
+    "overview": "A spec is JSON, one file for each item (STORE-D001), kept in a canonical form so diffs stay small (STORE-R005). Content is hashed as git hashes it (ANCHOR-D015), so any git tool computes the same. Diagnostics come as JSON on request (CLI-R005), and an agent can write a viewer of a spec (GUIDE-D010).",
+    "record": "Session 1 (2026-11-23), N22 of the needs draft, from toulmin 0.6.0's need 019 (any program reads the files), reshaped on the agent's suggestion: the readers include people reading diffs, and the file format was left to the session on storage. nikessel ruled JSON, one file per item, on 2026-11-25 (SG-STOR-01).",
+    "refs": [
+      {
+        "item": "STORE-D001",
+        "revision": "fd3866835796"
+      },
+      {
+        "item": "STORE-R005",
+        "revision": "12334f2ed107"
+      },
+      {
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
+      },
+      {
+        "item": "GUIDE-D010",
+        "revision": "8a4f72e76206"
+      },
+      {
+        "item": "CLI-R005",
+        "revision": "fba2852991c9"
+      }
+    ],
+    "as_of": {
+      "revision": "60451ded98aa"
+    }
+  },
+  "allow": {
+    "L005": "@one-aim"
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "1f035765c9a3",
+        "to": "c3a9073b5d74"
+      },
+      {
+        "from": "c3a9073b5d74",
+        "to": "60451ded98aa"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "GROUP-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "An owner needs spottor to let other programs and people read a spec without spottor.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "d8fa5c4c8675",
+      "grade": {
+        "confidence": "high",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "owner": "6c232331d24a",
+    "spec": "ccc01e7f959b",
+    "spottor": "582a21b00904"
+  }
+}

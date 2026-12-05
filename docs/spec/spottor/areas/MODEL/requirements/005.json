@@ -1,0 +1,191 @@
+{
+  "title": "Citations follow the area dependencies",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "An area's list of dependencies says all it relies on only if every citation keeps to it (MODEL-D018); otherwise a requirement could rest on another area's assumption unseen.",
+    "overview": "It covers every pinned link: parents, cited decisions, assumptions and reports. Spec-wide items (needs, non-goals, groups, spec-wide reports) can be cited from anywhere, and a spec-wide item may cite into any area. The dependency list is read directly, not through other areas: if VIEW depends on STORE and STORE on MODEL, VIEW may not cite MODEL without listing it. A dependency on an unknown area, or on itself, is reported apart.",
+    "refs": [
+      {
+        "item": "MODEL-D018",
+        "revision": "c60598f05dde"
+      }
+    ],
+    "as_of": {
+      "revision": "7a9d2d018a77",
+      "code": "3c6f7841c1e5"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-016 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-016 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the error loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF an item cites an item of an area that its own area does not depend on, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-016",
+      "revision": "4fab72da5cde"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "The areas and their dependencies are data of a spec, which the compiler cannot see."
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/checks.rs::citations_across_areas",
+      "src/model/checks.rs::area_dependencies"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_citation_outside_the_area_dependencies_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_citation_along_the_area_dependencies_is_no_error"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D018": {
+        "revision": "c60598f05dde"
+      }
+    },
+    "terms": {
+      "cite": "365950c154d5",
+      "spottor": "582a21b00904"
+    }
+  }
+}

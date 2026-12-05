@@ -1,0 +1,287 @@
+{
+  "title": "No broken link",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A link names its target by id, and a link to nothing gives a reader a citation that cannot be followed (NEED-018).",
+    "overview": "It covers every link an item holds: parents, cited decisions, assumptions and reports, a decision's answer to a question and the question's answer, a superseded item's successor, and weak grounds. A link to a retired item is not broken, since retired items still load. A target whose file does not read is not reported here; the unreadable file is. Items named inside review points and deferral events are not checked as links. The error cannot be lowered by configuration.",
+    "refs": [
+      {
+        "item": "MODEL-D009",
+        "revision": "b5ae72b91611"
+      }
+    ],
+    "as_of": {
+      "revision": "a451d30c20dc",
+      "code": "a13eecadb766"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "914a2a00a4e9",
+        "to": "a451d30c20dc"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-018 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-018 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the error loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a link names an item that does not exist, THEN spottor SHALL report an error.",
+  "parents": [
+    {
+      "parent": "NEED-018",
+      "revision": "199a01bdeba5"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/checks.rs::broken_links"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_link_to_a_missing_item_is_an_error"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_link_to_a_retired_item_is_not_broken"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_decision_answering_a_missing_question_is_a_broken_link"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_question_answered_by_a_missing_decision_is_a_broken_link"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::a_spike_whose_report_is_missing_is_a_broken_link"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::an_item_superseded_by_a_missing_item_is_a_broken_link"
+      },
+      {
+        "class": "test",
+        "selector": "tests/model_checks.rs::weak_grounds_on_a_missing_item_are_a_broken_link"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D009": {
+        "revision": "b5ae72b91611"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

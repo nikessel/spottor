@@ -1,0 +1,222 @@
+{
+  "title": "At which confidence a likelihood may be given",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A grade has a confidence and may have a likelihood (MODEL-D030). The question is how much confidence a grade needs before it may also state a likelihood, so that a probability is never claimed on evidence too thin to bear it.",
+    "overview": "**Confidence** says how well a claim is backed; **likelihood** says how probable it is. A likelihood on thin evidence claims more than is known: \"low confidence, unlikely\" reads as if users probably do not want something, when nothing is known either way.\n\nThe IPCC guidance gives a likelihood only where the evidence allows it, and treats a finding given a likelihood as one of high or very high confidence (EV-003). With limited evidence and low agreement it gives only the evidence and agreement words.\n\nWhat is at stake: which grades can exist, whether the rule is held by the type or by a check, and what an author writes for a claim on thin evidence.",
+    "detail": "**Shapes.**\n\n```rust\n// the likelihood sits inside the confidences that allow it\nenum Grade { VeryLow, Low, Medium, High(Option<Likelihood>), VeryHigh(Option<Likelihood>) }\n```\n\n```json\n\"grade\": \"medium\"                 // allowed under every option\n\"grade\": {\"medium\": \"likely\"}     // allowed only if the line is at medium or below\n```\n\n**Hard cases.**\n- *A need for open-source users, on the author's word.* Low confidence; a likelihood would be a guess.\n- *A hand edit that writes a likelihood below the line.* If the type has no such value, the file does not load; if a check guards it, the file loads and the check reports it.\n- *At or above the line.* The likelihood may still be left out where the evidence says nothing about probability.",
+    "record": "Batch 5 of session 2 gave the open-source group \"low confidence and low likelihood\" on a need, and the agent flagged that this goes against the IPCC guidance. Session 2, batch 6, question 2 (2026-11-25) asked when a likelihood is given where the evidence is thin, with four options: both always, likelihood only from medium confidence up, the IPCC in full with evidence and agreement recorded, and a likelihood optional at any confidence. Batch 7 asked whether the likelihood is optional at high confidence.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69",
+        "quote": "A finding given a likelihood is taken to have high or very high confidence unless the text says otherwise."
+      },
+      {
+        "item": "MODEL-D030",
+        "revision": "c547eaf1a372"
+      },
+      {
+        "item": "MODEL-R001",
+        "revision": "b3ba8e2982d3"
+      }
+    ],
+    "as_of": {
+      "revision": "04217d1138d1"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Allowing a likelihood at lower confidence only loosens a check."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "From which confidence up may a grade give a likelihood?",
+  "options": {
+    "always": {
+      "summary": "Every grade holds both a confidence and a likelihood.",
+      "gain": "One shape for every grade, nothing optional, and any two grades compare on both measures.",
+      "cost": "Thin evidence is forced into a probability nobody has, such as unlikely for a need nobody has asked about.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"confidence\": \"low\", \"likelihood\": \"unlikely\"}"
+        }
+      ]
+    },
+    "any": {
+      "summary": "A likelihood is optional at any confidence, the author's call.",
+      "gain": "No rule to learn or check; an author states a probability whenever they have one in mind.",
+      "cost": "A probability on thin evidence is allowed, the claim the IPCC rules out.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"very_low\": \"likely\"}"
+        }
+      ]
+    },
+    "full": {
+      "summary": "The IPCC in full: evidence (limited, medium, robust) and agreement (low, medium, high) are recorded too; confidence where they allow it, and a likelihood only from high confidence up.",
+      "gain": "The grade shows why it stands where it does, and follows the guidance to the letter.",
+      "cost": "Two more scales for an author to set on every grade.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"evidence\": \"limited\", \"agreement\": \"low\"}"
+        }
+      ]
+    },
+    "high": {
+      "summary": "From high confidence up, as the IPCC draws the line; at or above it a likelihood is optional.",
+      "gain": "It follows the chosen source, and the type can hold the rule, so a likelihood below the line cannot be written.",
+      "cost": "Most early claims sit below high, so a probable but thinly backed claim cannot say so.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"high\": \"likely\"}"
+        }
+      ]
+    },
+    "medium": {
+      "summary": "From medium confidence up; below medium a grade has no likelihood.",
+      "gain": "A middling claim can still state a probability; one rule keeps a likelihood off a claim held on one person's word.",
+      "cost": "A likelihood at medium confidence claims more than the IPCC allows.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"medium\": \"likely\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "A likelihood is given only at high confidence or above, and is left out where the evidence allows none.",
+  "chosen": {
+    "key": "high",
+    "because": "The IPCC gives a likelihood only where the evidence allows one, and the type then has no value for one below that line."
+  },
+  "rejected": {
+    "always": "It forces a likelihood just where the IPCC rules one out.",
+    "any": "It allows the very claim that the IPCC rules out.",
+    "full": "It adds two more measures for an author to set on every grade.",
+    "medium": "It goes against the IPCC guidance that the spec chose to follow. The agent put this option first."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "confidence": "33341afa196b"
+    }
+  }
+}

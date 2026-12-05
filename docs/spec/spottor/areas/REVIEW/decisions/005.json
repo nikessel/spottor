@@ -1,0 +1,212 @@
+{
+  "title": "Which grades have a review point",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Which graded claims come back for review after a while, whatever else happens. A claim about the world can turn false with no change in the repository, so only a review on a date or an event finds it. The question is which grades get one.",
+    "overview": "A **grade** says how sure the spec is of a claim about the world: a confidence and, at high or above, a likelihood. Assumptions, reports and each link from a need to a user group hold one.\n\nA **review point** is when a graded claim comes back to be read again: a date, or an event whose chain ends in a date (REVIEW-D026).\n\nThe problem (F36): drift is found by content or by time. Content is checked wherever it can be, on every run. A review point is for what no content can show false, such as \"only one person uses spottor\". A point costs a review; a missing point costs a claim that turned false and stays unseen.\n\nIt touches where points come from when the author gives none (REVIEW-D013), the wait on a grade that rises (REVIEW-D027), and how large the spec grows.",
+    "detail": "**Scenarios.**\n- An assumption at low confidence comes back in four weeks; the author finds more evidence and raises it.\n- A report at very high confidence on a tool's behaviour: the tool ships a new version, and nothing in the repository changes.\n- A report nobody cites any more: a review asks whether it is still of use, and it is retired.\n\n**Hard cases.**\n- A virtually certain claim. A review costs a little, often; no review costs a lot, rarely.\n- A decision waits on an assumption's grade rising. If the assumption never comes back, the decision waits for good: its backstop is the assumption's own point.\n\n**The shape:**\n\n```json\n\"grade\": {\"confidence\": \"high\", \"likelihood\": \"likely\", \"review\": {\"date\": \"2027-05-25\"}}\n```",
+    "record": "F36 (2026-11-24, session 2 check-in) set the split between drift by content and drift by time: a review date is for what no content can show false.\n\nSession 2, batch 7, question 7 (2026-11-25) asked which grades get a review point, with three options: every grade; only grades below high; only where the author sets one. It came after nikessel asked how an item waiting on a grade to rise is kept from being forgotten.",
+    "refs": [
+      {
+        "item": "REVIEW-D026",
+        "revision": "d8284cfa30b5"
+      },
+      {
+        "item": "REVIEW-D013",
+        "revision": "c54fc1987160"
+      },
+      {
+        "item": "REVIEW-D027",
+        "revision": "92be7d82a7a6"
+      }
+    ],
+    "as_of": {
+      "revision": "41f66219c616"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Review points only where the author sets them loosens; points on disk stay readable."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which grades come back for review at a point, whatever else happens?",
+  "options": {
+    "author-sets": {
+      "summary": "A grade has a review point only where its author sets one.",
+      "gain": "The author, who knows the claim, decides whether it can drift; no review where none is needed, and no default to tune.",
+      "cost": "An author who forgets leaves a claim unread for good, which is the forgetting a review point exists to prevent.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"confidence\": \"medium\", \"review\": null}"
+        }
+      ]
+    },
+    "below-high": {
+      "summary": "Only grades below high confidence have a review point; a high or very high grade stands until something else brings it back.",
+      "gain": "Reviews go to the claims most likely to be wrong; sure claims cost nothing to keep.",
+      "cost": "A high grade that turned wrong goes unseen, and nothing asks whether a sure report is still of use.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"confidence\": \"high\"}            # no review point"
+        }
+      ]
+    },
+    "every": {
+      "summary": "Each grade holds a review point, and its chain ends at a date: an assumption, an active report, each link from a need to a group.",
+      "gain": "No claim goes unread for good; the review also asks whether an item is still of use, so the spec sheds what nobody needs; a wait on a rise is always bounded.",
+      "cost": "A review for every grade, high ones included; an author sets a long point for a sure claim, or takes the default.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"grade\": {\"confidence\": \"very_high\", \"review\": {\"date\": \"2027-11-25\"}}"
+        }
+      ]
+    }
+  },
+  "ruling": "Every grade comes back for review at a point, and the chain of that point ends at a date.",
+  "chosen": {
+    "key": "every",
+    "because": "A sure report grows old too, and a review also asks whether an item is still of use, which keeps the spec small."
+  },
+  "rejected": {
+    "author-sets": "It leaves each review to memory, which is the forgetting that review points exist to stop.",
+    "below-high": "A high grade that turned wrong then goes unseen."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "grade": "b68966bb5767",
+      "review": "c2a1ec96b178"
+    }
+  }
+}

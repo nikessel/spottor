@@ -1,0 +1,186 @@
+{
+  "title": "Whether every kind shares a lifecycle",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Which states an item passes through, from written to in force to ended, and whether every kind uses the same ones. The states are what a reader learns, what views filter on, and what checks and events test.",
+    "overview": "A **lifecycle** is the set of states an item goes through and the moves between them. In 0.6.0 each kind had its own words: a decision was accepted, an assumption held, a measurement valid, a spike concluded. Over them sat a **standing** (pending, live, retired) that was derived and never stored (EV-003).\n\nTwo things complicate a shared list:\n- some states really are particular to a kind: a requirement planned or built, an assumption confirmed or refuted, a spike running;\n- some items are wanted later but not yet. 0.6.0 held that apart, as a **horizon** on needs, whose values said a need was for the present, anticipated, or promoted; its own spec never used it.\n\nIt touches the status command, the retired files (MODEL-D004), retirement causes (MODEL-D005) and the events that fire when an item reaches a state.",
+    "detail": "**Shapes.**\n\n```rust\nenum Lifecycle { Proposed, Active, Later, Retired { cause: RetireCause } }   // one for all\nenum DecisionStatus { Proposed, Accepted, Superseded, Withdrawn }           // one per kind\n```\n\n**Hard cases.**\n- *A need wanted later.* It still shapes the foundation: code built first should leave room for it. A state for it says it is not in force; a separate axis says it is agreed as wanted while nothing under it is built.\n- *An assumption confirmed.* Is that the end of the assumption, or a fact beside an active one? With a shared lifecycle it is data beside the state.\n- *A requirement planned or built.* Both are in force; building is a fact about its code, not its state.\n\n**Comparable tools.** Nygard's decision records use proposed, accepted, deprecated and superseded. OpenFastTrack items are approved, proposed, draft or rejected. sphinx-needs lets the project set statuses as free text.",
+    "record": "Session 2, batch 1, question 2 (2026-11-24) asked whether every kind shares a lifecycle or each has its own, with four options: per kind as in 0.6.0, a shared lifecycle, a shared lifecycle with a later state, and a shared lifecycle with a separate horizon on needs. The facts were in briefing 2 (EV-003). nikessel answered first (F25).",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8fce09504e69",
+        "quote": "Each kind has its own words for the same few states: active, accepted, held, valid, concluded all mean \"in force\"."
+      },
+      {
+        "item": "MODEL-D004",
+        "revision": "c8fb0131417c"
+      },
+      {
+        "item": "MODEL-D005",
+        "revision": "85d35330c232"
+      }
+    ],
+    "as_of": {
+      "revision": "00ca5ba6e873"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does every kind of item share a lifecycle, or does each kind have its own?",
+  "options": {
+    "horizon": {
+      "summary": "A shared lifecycle of three states, and a separate horizon on needs alone: a need is for the present or for later, and a later need still shapes the foundation.",
+      "gain": "A later need can be agreed (active) while nothing under it is built, and still constrains the design.",
+      "cost": "A second axis to learn, on one kind only; 0.6.0 had it and its own spec never used it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"status\": {\"active\": {}}, \"horizon\": \"later\""
+        }
+      ]
+    },
+    "one": {
+      "summary": "A shared lifecycle for every kind: proposed, active, later (wanted, not yet) and retired, with no two states that mean the same. A state only one kind has is data beside it.",
+      "gain": "A reader learns the states once; views and events test one set; wanted-later is a state any kind can be in.",
+      "cost": "What is particular to a kind (built, confirmed, running) lives in separate fields that a reader must also know.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"status\": {\"active\": {\"since\": \"2026-11-25\"}}"
+        }
+      ]
+    },
+    "per-kind": {
+      "summary": "Each kind has its own states, as in 0.6.0, with a standing derived over them.",
+      "gain": "Each state is named in the words natural to its kind: an assumption is held, a spike is concluded.",
+      "cost": "The kinds name one state with different words, and every view that asks what is in force maps each kind's words.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "decision: accepted   assumption: held   spike: concluded   (all mean in force)"
+        }
+      ]
+    },
+    "plain": {
+      "summary": "A shared lifecycle of three states, proposed, active and retired, and no state for wanted later.",
+      "gain": "The fewest states, the simplest rules; wanted later is said in the text or by a deferral.",
+      "cost": "An item wanted later but not yet has no state, so it looks either proposed or in force.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "enum Lifecycle { Proposed, Active, Retired { cause } }"
+        }
+      ]
+    }
+  },
+  "ruling": "Every kind shares one lifecycle, and a state that only one kind has is held as data beside it.",
+  "chosen": {
+    "key": "one",
+    "because": "A reader learns the states once, and no state is another word for a state of another kind. Wanted later is one of the states."
+  },
+  "rejected": {
+    "horizon": "It adds a second measure on needs alone, which no need in the spec of toulmin 0.6.0 used. The agent put this option first.",
+    "per-kind": "The kinds then name one state with different words.",
+    "plain": "It has no state for an item that is wanted later but not yet."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "kind": "7df5cf60a4d5",
+      "lifecycle": "967c06ea3f2b"
+    }
+  }
+}

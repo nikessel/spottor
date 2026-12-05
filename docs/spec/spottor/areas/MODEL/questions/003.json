@@ -1,0 +1,76 @@
+{
+  "title": "How spottor guards values that no requirement names",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Some values in a spec's files load although they mean nothing valid, and no requirement mentions them: a decision whose chosen option is also rejected, an empty unknown mode, a term name of any shape. The question is a policy: whether spottor guards such values, and how.",
+    "overview": "When spottor loads a spec, each JSON file is read into typed values. A file of the wrong shape does not load (S001, an error that cannot be lowered), and the rest of the spec still loads. After loading, model checks report problems between items, each under its own code. MODEL-D002 gives each kind its own type so the code cannot build a wrong state.\n\nValues that load as written:\n- an **option key** is any text (`\"Twelve Kinds!\"`), and a decision's chosen key may also be a rejected key; `spottor new decision --chosen X --rejected \"X::...::...\"` writes such a file;\n- an unknown mode with an empty reason, `{\"unknown\": \"\"}`, though the command line refuses `--mode unknown:`;\n- term names and reason keys, of any shape;\n- a period in the activity log renewed before it starts.\n\n**Suggested:** check. The file keeps loading, each message names the value, and existing codes can carry some rules.\n\n**Why you:** it sets how far spottor guards what no requirement asks for, which decides what the spec promises.",
+    "detail": "**Scenario.** A merge leaves MODEL-D001 with the chosen key `twelve` and a rejected option also keyed `twelve`. The page shows one option as both. Citing requirements pin its revision and see nothing wrong; `spottor check` passes.\n\n**What exists.** Some rules already follow the load pattern: a likelihood below high confidence (M003), a later parent without a reason (M005) and an ungraded group link (M008) are each reported by a scan of the raw file under their own code, and the file is not loaded. The context check (M015, a warning) reports a chosen key missing from the options and a rejected key missing from them, but not a key both chosen and rejected.\n\n**Effects.**\n- A file that does not load drops all its content until fixed, so its citers show broken links (M001). One bad line makes the whole activity log unreadable.\n- A check keeps the item loaded; readers of the value must cope with the bad state.\n- Active time counts a period that ends before it starts as zero, so the totals are not thrown off by it.",
+    "record": "The invalid-states review after the build (findings 12 and 13, 2026-11-25) found these values and left them open as RV-FMT-07 (`docs/drafts/review/05-format.md`), since the review held itself to fixes that prove a requirement. Checked against the code on 2026-11-26: every case still loads as written. The brief's check M011 no longer exists; M015 holds its part. 0.6.0 read names such as terms and reasons through types that refuse a bad value on load.",
+    "refs": [
+      {
+        "item": "MODEL-D002",
+        "revision": "cdff7ca07641"
+      }
+    ],
+    "as_of": {
+      "revision": "a70637972f6e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should a value with no meaning keep its file from being read, be reported by a check, or be read as it is?",
+  "options": {
+    "as-written": {
+      "summary": "Load them as written: commands check what they take, as `--mode unknown:` is refused, and hand edits and merges are trusted.",
+      "gain": "No new codes or requirements for cases nobody has met, and the spec stays the list of what spottor promises.",
+      "cost": "A key both chosen and rejected, an empty unknown reason or a malformed key passes `check`, with no guard after a merge.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"mode\": {\"unknown\": \"\"}     // loads, and no check reports it"
+        }
+      ]
+    },
+    "check": {
+      "summary": "Checks after load: each rule is reported under a code of its own, or under an existing one such as M015 for a key both chosen and rejected, with a requirement for each.",
+      "gain": "The file keeps loading, the message names the exact value, and a team can lower a rule it does not care about.",
+      "cost": "A few new codes and requirements; the types still allow the bad state, so every reader must handle it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning[M015]: MODEL-D001 holds option `twelve` as chosen and as rejected"
+        }
+      ]
+    },
+    "load": {
+      "summary": "Shape rules at load: option keys, term names and reason keys get types that refuse a bad value, an unknown mode needs a reason, chosen may not be rejected, a period may not start after its renewal.",
+      "gain": "The types hold each rule everywhere, as MODEL-D002 intends; no reader of these values has to cope with a bad one.",
+      "cost": "One bad key drops a whole item until fixed, so its citers show broken links; one bad line drops the activity log.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "struct OptionKey(String);   // deserialised only as lower-case words joined by `-`"
+        }
+      ]
+    }
+  }
+}

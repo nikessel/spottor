@@ -1,0 +1,148 @@
+{
+  "title": "Generated files are not committed",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "Whether the files that spottor writes from a spec, such as the markdown views, are committed. nikessel ruled on 2026-12-02: \"Don't commit generated files in general.\"",
+    "overview": "The views are derived from the spec's files. VIEW-D003 had them committed beside the spec, and VIEW-R003 made a view that differs from a fresh render an error. That meant every write rewrote pages, two branches that touched one area clashed in its page, and a pull request showed each change twice.\n\nThis replaces VIEW-D003. It touches NEED-021 and NEED-029, the method guide, and GUIDE-D010, which leaves how a spec is shown to whatever viewer its reader picks.",
+    "detail": "**What goes.** `check` no longer reads the views, so the codes V001 and V002 are gone; `render --check` is gone; and a write no longer rewrites a view. `render` still writes the same views from the same spec (VIEW-R005).\n\n**Where the views go.** Into `views/` beside the spec, the place VIEW-D003 used, with a `.gitignore` there that holds `*`. Git then ignores the whole directory in any repository, with no line in the project's own ignore file. pytest and ruff keep their caches out of git the same way.\n\n**Other files.** `code.json` holds the hashes recorded at each review, which no tool can derive from the tree, so it stays. spottor's parse cache is under the git directory already.",
+    "record": "In batch 3 of the queue, nikessel remarked that keeping the views meant committing generated files, and on 2026-12-02 ruled: \"Don't commit generated files in general.\" The agent took the views out of git in spottor's own repository, and chose where `render` writes them.",
+    "refs": [
+      {
+        "item": "VIEW-D003",
+        "revision": "124581169fab"
+      },
+      {
+        "item": "VIEW-R003",
+        "revision": "625a78e899a0"
+      },
+      {
+        "item": "VIEW-R005",
+        "revision": "7177c2520b67"
+      },
+      {
+        "item": "NEED-021",
+        "revision": "60451ded98aa"
+      },
+      {
+        "item": "NEED-029",
+        "revision": "6f7f7b311aab"
+      },
+      {
+        "item": "GUIDE-D010",
+        "revision": "8a4f72e76206"
+      }
+    ],
+    "as_of": {
+      "revision": "54fd5ef96d14"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Writing the views elsewhere, still ignored, is visible but breaks nothing."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "options:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Are the files that spottor writes from a spec, such as the views, kept in git?",
+  "options": {
+    "build-dir": {
+      "summary": "`render` writes the views into a build directory such as `target/`, which the project already ignores.",
+      "gain": "Nothing new to ignore in a project that has a build directory.",
+      "cost": "Where the views land depends on the language of the project, and a project with no build directory still has to ignore them."
+    },
+    "committed": {
+      "summary": "Commit the views beside the spec, and have a check report any page that differs from a fresh render (VIEW-D003).",
+      "gain": "Reads on GitHub without spottor; a pull request shows each change as prose next to the JSON.",
+      "cost": "Every write touches the views too; branches that change one area clash in its page; a hand edit leaves the pages behind until they are rendered."
+    },
+    "ignored": {
+      "summary": "Commit nothing generated: `render` writes the views beside the spec, with a `.gitignore` that keeps them out of git.",
+      "gain": "No page to keep up to date, no clash between branches in a page, and smaller diffs; the views are where a reader looks for them, in any repository.",
+      "cost": "A reader on GitHub sees only JSON, and runs `render` or a viewer to read the spec as pages."
+    }
+  },
+  "ruling": "Nothing that spottor generates is committed: `render` writes the views where git ignores them, and no check or write keeps them up to date.",
+  "chosen": {
+    "key": "ignored",
+    "because": "It is nikessel's rule, and beside the spec the views stay where a reader looks for them."
+  },
+  "rejected": {
+    "build-dir": "The place of the views would differ from one project to the next.",
+    "committed": "It keeps generated files in git, which nikessel ruled out."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "git": "339d6d987d32",
+      "spottor": "582a21b00904",
+      "view": "b7ff42c75f24"
+    }
+  }
+}

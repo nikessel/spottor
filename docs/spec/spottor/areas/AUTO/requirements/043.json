@@ -1,0 +1,123 @@
+{
+  "title": "A decision for the owner under a policy that asks them is an error",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Where a mistake costs more, a policy may ask that the owner take every decision, and none be taken on their behalf (AUTO-D031).",
+    "overview": "`A007 decided-for-owner` names each live decision, under a policy that sets `owner_decides`, that records whom it was taken for. The way out is to put it to the owner and record their ruling in a decision that supersedes it.",
+    "refs": [
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      }
+    ],
+    "as_of": {
+      "revision": "5575f77d6301",
+      "code": "dc2cc193659a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a policy asks the owner to take each decision, THEN spottor SHALL report an error for each decision under it taken for the owner.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/auto/policy.rs::decided_for_owner"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_decision_for_the_owner_under_a_policy_is_an_error"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      }
+    },
+    "terms": {
+      "owner": "6c232331d24a",
+      "policy": "6a2ca2873e01",
+      "spottor": "582a21b00904"
+    }
+  }
+}

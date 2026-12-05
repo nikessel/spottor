@@ -1,0 +1,33 @@
+{
+  "name": "Controlled language",
+  "purpose": "The words a statement may use, the shapes of statements by kind, and the checks of each text against them.",
+  "may_depend_on": [
+    "MODEL"
+  ],
+  "risk": "low",
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ]
+}

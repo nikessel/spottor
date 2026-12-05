@@ -1,0 +1,196 @@
+{
+  "title": "What happens when an anchored range no longer matches",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "What happens when a range of lines no longer hashes as it was reviewed. An edit above a range shifts it without touching it, so a mismatch may be a change to the anchored text or only a shift. Reporting every shift as drift makes noise; guessing wrongly hides a real change.",
+    "overview": "An **anchor** ties a requirement to content, here a range of lines such as `src/lib.rs:40-62`, with a hash of those lines as they were reviewed. **Drift** is a change to anchored content since that review.\n\nA file has no index of its lines: lines are found by counting newlines, and a byte offset moves just as a line number does (F21). So a range's place goes stale on any insert above it.\n\nThe same question comes up for a heading whose section moved, a symbol that was renamed, and a file that git saw renamed.\n\nIt touches:\n- what `check` reports, and what `check --fix` may rewrite (F31: `check` alone writes nothing tracked);\n- the selector in the code records;\n- ranges in structured files, which a symbol or heading anchors more steadily (ANCHOR-D013).",
+    "detail": "**Scenario.** `docs/policy.txt:40-52` is anchored. Someone adds a paragraph at the top, so the same twelve lines are at 47 to 59. Lines 40 to 52 then hash differently.\n\n**Ways to tell a shift from a change.**\n- Search the file for a block of the same length with the reviewed hash. Found once, the anchor has moved; found twice, it cannot be told which.\n- Ask git: `git blame` or `git log -L` follow a range through history, line by line.\n- Report the mismatch and let the reviewer judge.\n\n```text\nwarning: ANCHOR-R009's anchor docs/policy.txt:40-52 has moved to docs/policy.txt:47-59\n  `spottor check --fix` records the new place\n```\n\n**Hard cases.**\n- **A block that appears twice**, such as a repeated license header: no search can say which one was meant.\n- **A shift and an edit at once:** no block matches, so the anchor drifts, which is right.\n- **Uncommitted edits:** git's history knows nothing about them, while a search of the file does.\n- **A range in Rust code:** a symbol anchor would not have moved at all.\n\n**Comparable tools.** Code review tools re-place a comment on later revisions by following the diff; `git log -L` follows a range through commits.",
+    "record": "F21 (nikessel, 2026-11-23) asked for ranges of lines, and that text added before a range shift it without triggering it, perhaps by recording the offset. The facts gathered with it: a file has no index of its lines, and a byte offset moves as a line number does. Two ways to find a range again were weighed the same day: searching the file for the same block, and asking git.\n\nThe points raised with them: recording a new start line is a write, which `check` in a hook or in CI should not make; a block that appears twice cannot be placed without guessing; a range in a structured file is better anchored by its structure. F21 settled that `check` writes nothing tracked, and F31 (2026-11-24) made fixes a flag, `check --fix`. Draft SG-CONT-04.",
+    "refs": [
+      {
+        "item": "ANCHOR-D013",
+        "revision": "7d1366fff9bf"
+      },
+      {
+        "item": "ANCHOR-R006",
+        "revision": "f9fad1620b23"
+      },
+      {
+        "item": "ANCHOR-R007",
+        "revision": "5e1c8e873595"
+      }
+    ],
+    "as_of": {
+      "revision": "5a03f6ca7f6d"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Reporting every shift as drift again is visible noise; nothing of users' must change, the moved lint can stay as deprecated."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does spottor do when an anchored range no longer matches its reviewed hash?",
+  "options": {
+    "drift": {
+      "summary": "Report every mismatch as drift, and leave it to the reviewer to see that the text only moved.",
+      "gain": "Nothing to build and nothing guessed; every mismatch is seen by a person.",
+      "cost": "Each edit above a range makes a report that needs a review and a new range by hand; reviewers learn to wave drift through.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: the content of src/lib.rs:40-62 has changed since it was reviewed"
+        }
+      ]
+    },
+    "git": {
+      "summary": "Follow the range through git's history, as `git log -L` does, to its current lines.",
+      "gain": "Git's line tracking handles a shift and a nearby edit together, and needs no search of spottor's own.",
+      "cost": "Slow on long histories, and blind to edits not yet committed; ties the check to git's history being present.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "git log -L 40,62:src/lib.rs   ->   the range's lines at HEAD"
+        }
+      ]
+    },
+    "search": {
+      "summary": "Search the file for a block with the reviewed hash. Found once, report the anchor as moved, and `check --fix` records the new place; found more than once, report drift.",
+      "gain": "An edit above a range is not reported as drift; works on uncommitted edits; one rule serves ranges, headings and parts.",
+      "cost": "A search of the file on every mismatch; a block that appears twice still drifts; a moved anchor needs a `check --fix` before it is quiet.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "warning: anchor src/lib.rs:40-62 has moved to src/lib.rs:47-69 (fix with `check --fix`)"
+        }
+      ]
+    }
+  },
+  "ruling": "When a range does not match, its block is searched for in the file, and a block found once is reported as moved.",
+  "chosen": {
+    "key": "search",
+    "because": "An edit above a range moves it, and that is not drift."
+  },
+  "rejected": {
+    "drift": "An edit above a range would then make noise.",
+    "git": "The history of git costs too much to read on each check, and misses edits not yet committed."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    }
+  }
+}

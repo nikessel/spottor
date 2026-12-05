@@ -1,0 +1,157 @@
+{
+  "title": "Where the bound of a wait sits",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "What stops a deferral that waits on an event from waiting for good when the event never comes. An event can fail to happen: a report nobody writes, an area never built. The question is where in a wait the part that is sure to bring it back sits.",
+    "overview": "An **event** is something that happens in the spec and brings back what waits on it (REVIEW-D002). A wait can name an event that is itself a wait: a decision waits on a report, and the report's writing waits on a spike. That is a **chain** of events.\n\nA **backstop** is what is sure to fire. The question is where it sits: on each deferral, at the end of each chain, or nowhere, trusting the event. What counts as a backstop is a question of its own (REVIEW-D026).\n\nIt touches what a deferral holds (REVIEW-D017), the check that reports a chain with no backstop (REVIEW-R005), and whether deciding not to do the planned work also fires the event.",
+    "detail": "**Scenarios.**\n- A decision waits on a report. The report's own deferral waits on a spike. The spike has an end date. One date bounds all three.\n- Five deferrals wait on one report. The report is never written. Each deferral had to come back somewhere.\n- The planned report is dropped. Whatever waited on it has to be told.\n\n**Hard cases.**\n- A cycle: X waits on Y, Y waits on X.\n- An event on an item that is retired, or that stays proposed for good, so the event can never happen.\n- A date on each deferral that is guessed, and moved again and again.\n\n**The shapes:**\n\n```text\nchain:     VIEW-D003 --until EV-007:written\n           EV-007    --until MODEL-S010:finished\n           MODEL-S010 ends 2027-02-01              # the backstop bounds all three\ndate each: VIEW-D003 --until EV-007:written --or 2027-02-01\n```\n\n**Comparable tools.** Make and GitHub Actions refuse a cycle among targets or jobs.",
+    "record": "F40 (2026-11-25, session 2, batch 4) asked that a deferral say for how long at the least, ideally tied to an event, a time being the last resort.\n\nBatch 5, question 4 (2026-11-25) asked what a deferral holds: an event or a time, at least one; always a time, and an event where one exists; or an event, or a time where none exists, with `check` refusing an event that can no longer happen. The second was put first. The answer chose a chain with a backstop at its end, which went past the options put to it.\n\nIt was first ruled together with what ends a chain, as REVIEW-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D002",
+        "revision": "888c8652b43c"
+      },
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      },
+      {
+        "item": "REVIEW-D017",
+        "revision": "cecf34655b15"
+      },
+      {
+        "item": "REVIEW-D026",
+        "revision": "d8284cfa30b5"
+      },
+      {
+        "item": "REVIEW-R005",
+        "revision": "ecb31480ba9f"
+      }
+    ],
+    "as_of": {
+      "revision": "6e0a34b956d0"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Event chains with backstops are declared on disk; another bound makes users' chains invalid."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What keeps a wait on an event from waiting for good when the event never comes?",
+  "options": {
+    "backstop": {
+      "summary": "Events can chain, with no cycle, and every chain ends in a backstop.",
+      "gain": "One backstop bounds every wait in the chain; a wait can name only its event; deciding not to do the planned work fires the event too.",
+      "cost": "A chain is checked as a whole; a forgotten event still waits until the backstop, which can be months away."
+    },
+    "date-each": {
+      "summary": "Every deferral holds a date, and an event where one exists; whichever comes first brings it back.",
+      "gain": "Each wait is bounded on its own and can be read alone; no chain to follow, no check across items.",
+      "cost": "A date on every wait, often a guess; five waits on one report need five dates, each moved by hand when the report slips."
+    },
+    "dead-event": {
+      "summary": "A deferral holds an event, or a date where no event exists, and `check` refuses an event that can no longer happen.",
+      "gain": "No guessed dates where an event exists; an event on a retired item is caught as soon as it can no longer come.",
+      "cost": "It catches a retired target but not one that stays proposed for good, which is the common way an event fails to come."
+    },
+    "event-alone": {
+      "summary": "A deferral holds an event or a date, at least one, and an event alone is trusted to come.",
+      "gain": "The simplest form: the author names what the wait is for, and nothing more is asked or checked.",
+      "cost": "An event can fail to come, a report never written or an area never built, and what waits on it then waits for good."
+    }
+  },
+  "ruling": "Events can form a chain with no cycle, and every chain ends in a backstop.",
+  "chosen": {
+    "key": "backstop",
+    "because": "A deferral that waits on a report that nobody has to write then still comes back."
+  },
+  "rejected": {
+    "date-each": "One backstop at the end of a chain serves every deferral that waits on it. This option was put first.",
+    "dead-event": "It finds a retired target, not one that stays proposed for good.",
+    "event-alone": "An event that never comes leaves its waits forgotten, which deferral exists to stop."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "backstop": "1de535873527",
+      "event": "aed024976234"
+    }
+  }
+}

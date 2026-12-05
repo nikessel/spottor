@@ -1,0 +1,178 @@
+{
+  "title": "How a spec records the format it is written in",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Whether a spec records the version of the format its files are in, and in what form. Without it, an older binary can misread a newer spec, or an upgrade can break a spec without anyone seeing it (NEED-023).",
+    "overview": "The **format** is the shape of the files on disk, as `docs/format.md` describes it. Two cases need care:\n- an older binary meets a spec written by a newer one, say on a CI machine nobody upgraded;\n- a newer binary meets a spec in an older format, after a field was renamed or split.\n\nTwo tools are at hand:\n- a **record**: a version that spottor writes into the spec itself;\n- a **pin**: a minimum version of the tool, set by hand in the configuration, as toulmin 0.6.0's `requires`.\n\nHow a spec in an older format is moved forward is a question of its own (STORE-D013).\n\nIt touches NEED-023, NEED-024 (a newer spec is read when nothing breaks), and the requirements on newer formats (STORE-R007, STORE-R014).",
+    "detail": "**Scenario.** A team upgrades spottor, and the new build adds a field to every decision. A CI job still runs the old build.\n- With no record, the old build meets a field it does not know. It either reports every decision as malformed, with no hint that the tool is too old, or it skips the field and may write the files back without it.\n- With a record, the old build reads the newer version first and refuses with a clear message.\n- With a pin, the team must have raised the pin by hand when it upgraded.\n\n**What a record holds.** The version of the tool that last wrote the spec, or a format version of its own, kept apart from the tool's. A format version lets two releases that did not change the format read each other's specs. Session 1 batch 5 Q4 asked this.\n\n**Who writes the record.** If `check` updated it, a hook or a CI run would change the working tree. If only write commands update it, a spec that is only checked keeps an old record.\n\n**What a pin covers that a record does not.** A newer binary whose checks are stricter, before any write has happened.\n\n**Comparable tools.** git records a format version in each repository's configuration (`core.repositoryformatversion`) and refuses one it does not know.",
+    "record": "F17 (nikessel, 2026-11-23) reversed 0.6.0's rule of reading only the files its own version writes. It asked for semantic versioning, format changes marked as compatible or breaking, and a record of the version that wrote the spec, which the tool overwrites. F23 then put compatibility off until the first release (WONT-001).\n\nSession 1 batch 3 Q3 asked how a pin and a record combine, with four options: both; the record only, an older binary refusing; the pin only; the record only, written by write commands and never by `check`. The agent put first both, with the record never written by `check`. Later follow-ups, batch 4 Q3 and batch 5 Q4, asked what an older binary does with a newer record; STORE-R007 and STORE-R014 carry those answers.\n\nIt was first ruled together with how a spec moves to a newer format, as STORE-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "NEED-023",
+        "revision": "a669f9b85480"
+      },
+      {
+        "item": "NEED-024",
+        "revision": "19fc7e573a7e"
+      },
+      {
+        "item": "STORE-R007",
+        "revision": "63b6862dca23"
+      },
+      {
+        "item": "STORE-R014",
+        "revision": "d86f9ec399ee"
+      },
+      {
+        "item": "STORE-D003",
+        "revision": "3c9b78ed21c9"
+      },
+      {
+        "item": "STORE-D013",
+        "revision": "150cff15c054"
+      }
+    ],
+    "as_of": {
+      "revision": "cccc8ee39523"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a spec record the format it is written in?",
+  "options": {
+    "both": {
+      "summary": "A pin in the configuration and a record in the spec, the record written only by write commands, never by `check`.",
+      "gain": "Each covers what the other misses, misread formats and stricter checks; `check` never changes the working tree.",
+      "cost": "Two version fields to explain and keep; the pin still goes stale by hand; a spec that is only checked keeps an old record."
+    },
+    "none": {
+      "summary": "No version record: each binary reads every spec as if it were in its own format.",
+      "gain": "Nothing to write or keep in step; no field changes on an upgrade, so an upgrade adds nothing to a diff.",
+      "cost": "An older binary misreads a newer spec, or reports every new field as an error with no hint why; nothing tells which specs need a migration."
+    },
+    "pin": {
+      "summary": "A minimum tool version set by hand in the configuration, as 0.6.0's `requires`, and no record.",
+      "gain": "It covers stricter checks too; one line, set on purpose, readable without the tool.",
+      "cost": "Kept current only by hand, so it goes stale; it says what a team wants, not which format the files are in.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "requires = \">=0.7\""
+        }
+      ]
+    },
+    "record": {
+      "summary": "The spec records the version of its format, kept right by every write.",
+      "gain": "Each binary knows what it reads before reading it, and refuses a newer format with a clear message.",
+      "cost": "A field every write keeps right; it says nothing of a newer binary's stricter checks.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"format\": \"1.2\""
+        }
+      ]
+    }
+  },
+  "ruling": "A spec records the version of its format.",
+  "chosen": {
+    "key": "record",
+    "because": "An upgrade then never breaks a spec unseen."
+  },
+  "rejected": {
+    "both": "The pin adds a field kept by hand, beside a record that already tells a binary which format it reads. The agent put this option first.",
+    "none": "A newer format would then be misread.",
+    "pin": "A pin is set by hand and goes stale, and it says nothing of which format the files are in."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

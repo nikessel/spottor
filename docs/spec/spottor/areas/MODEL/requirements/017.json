@@ -1,0 +1,246 @@
+{
+  "title": "Each item holds a context",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Every kind of item, not only decisions, is read later by someone who was not there, so every kind holds a context beside what it says.",
+    "overview": "A context holds four levels of text, references pinned at a revision, the reviews of it, and `as_of`: the revisions of the item and its code it was last written or checked against. It sits in the core every kind shares, and replaced a `rationale` list on every kind and a `context` list on decisions. A decision's question and options are held on the decision itself (MODEL-R019). Every part may be empty; which parts a kind needs is MODEL-R020's.",
+    "detail": "```json\n\"context\": {\n  \"summary\": \"…\", \"overview\": \"…\", \"detail\": \"…\", \"record\": \"…\",\n  \"refs\": [{\"item\": \"EV-005\", \"revision\": \"80fdededa846\", \"quote\": \"…\"}],\n  \"reviews\": [ … ],\n  \"as_of\": {\"revision\": \"…\", \"code\": \"…\"}\n}\n```",
+    "refs": [
+      {
+        "item": "MODEL-D035",
+        "revision": "6934d74c2f1f"
+      },
+      {
+        "item": "MODEL-D036",
+        "revision": "47c0295673bf"
+      },
+      {
+        "item": "MODEL-R019",
+        "revision": "29cf1a2f8fa9"
+      },
+      {
+        "item": "MODEL-R020",
+        "revision": "d5625e4940df"
+      }
+    ],
+    "as_of": {
+      "revision": "8e510fff199c",
+      "code": "371f8ced337f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-001 (naming the author where it named a developer) was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-001 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Making context optional loosens; contexts on disk stay readable (MODEL-D035)."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "linked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "unlinked",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL hold a context for each item.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "2cc6a1df3b5f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    "construction"
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/context.rs::Context"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/kinds.rs::Core"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D035": {
+        "revision": "6934d74c2f1f"
+      },
+      "MODEL-D036": {
+        "revision": "47c0295673bf"
+      }
+    },
+    "terms": {
+      "context": "12064106e223",
+      "spottor": "582a21b00904"
+    }
+  }
+}

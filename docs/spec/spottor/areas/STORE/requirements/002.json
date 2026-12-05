@@ -1,0 +1,228 @@
+{
+  "title": "One writer at a time",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Two runs writing at once could give out one id twice or lose a write, so a second writer is refused at once, with the lock named.",
+    "overview": "There is one lock for the whole repository (STORE-R010), so a write to one spec also stops a write to another. Reads, `check` among them, and dry runs take no lock, so a read during a write may see a command half done. A lock whose holder has not yet written its process id counts as held. spottor never waits for the lock: the caller runs the command again.",
+    "refs": [
+      {
+        "item": "STORE-D002",
+        "revision": "fbe971586ff8"
+      },
+      {
+        "item": "STORE-R010",
+        "revision": "53c4d53aeb92"
+      }
+    ],
+    "as_of": {
+      "revision": "3556da30113b",
+      "code": "6b4da640cb9b"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "ea302f7bd0b0",
+        "to": "3556da30113b"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-030 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-030 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the refusal lets a second writer through; nothing of users' must change."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHILE another run holds the write lock, spottor SHALL refuse a write with a message that names the lock.",
+  "parents": [
+    {
+      "parent": "NEED-030",
+      "revision": "e4a63df1e3d3"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/store/lock.rs::<LockGuard>::acquire"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/store/lock.rs::tests::a_second_lock_is_refused_naming_the_lock"
+      },
+      {
+        "class": "test",
+        "selector": "tests/transaction.rs::a_write_while_the_lock_is_held_is_refused_at_once"
+      },
+      {
+        "class": "test",
+        "selector": "src/store/lock.rs::tests::a_lock_whose_holder_has_not_yet_written_its_pid_is_held_not_stale"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "STORE-D002": {
+        "revision": "fbe971586ff8"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904",
+      "write lock": "13a6cec3b7ce"
+    }
+  }
+}

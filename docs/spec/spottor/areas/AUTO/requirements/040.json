@@ -1,0 +1,129 @@
+{
+  "title": "A policy raises the level of a diagnostic",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A policy may make a check more strict where a mistake costs more (AUTO-D031): a warning in most areas can be an error in a high-risk one.",
+    "overview": "A policy's `lints` map a code, its name or a group to `warn` or `deny`. A diagnostic takes the higher of the level in `[lints]` and the levels the policies of its subject set; a file and the spec have no policy. `check`, the refusal of a write that adds an error, and a deferral read the same level. A write that raises a level adds no error by that alone: errors before are counted under the policies after. An item that allows a code still drops it.",
+    "refs": [
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      }
+    ],
+    "as_of": {
+      "revision": "eed8871a15f9",
+      "code": "54710171dc1f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE a policy of its subject sets a higher level for a diagnostic than the configuration, spottor SHALL report the diagnostic at that level.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/auto/policy.rs::raise",
+      "src/auto/policy.rs::leveled",
+      "src/auto/policy.rs::level_of",
+      "src/diag/levels.rs::<Levels>::apply_with",
+      "src/diag/levels.rs::<Levels>::level_with",
+      "src/write/mod.rs::under_limits_of",
+      "src/model/policy.rs::<Policy>::raise"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/policy.rs::a_policy_raises_a_warning_to_an_error_in_its_level_only"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      }
+    },
+    "terms": {
+      "diagnostic": "238b7188ef61",
+      "policy": "6a2ca2873e01",
+      "spottor": "582a21b00904"
+    }
+  }
+}

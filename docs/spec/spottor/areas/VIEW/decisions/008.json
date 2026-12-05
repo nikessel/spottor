@@ -1,0 +1,248 @@
+{
+  "title": "How deep a context is shown, and who picks",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A context has four levels, from a short summary to the full record (MODEL-D025). This decides how many of them spottor prints, and who picks the depth: spottor, from how long ago the owner saw the item, or the reader. It sets what the committed views hold and what an agent is given (NEED-027).",
+    "overview": "The **levels** are `summary`, `overview`, `detail` and `record`, each adding to the one before. An option's shapes also sit at a level (MODEL-D027).\n\nThe rule by date: the longer since the owner last saw an item (REVIEW-D031), the more of its context a reader needs. `summary` within 7 days, `overview` within 30, `detail` within 90, everything after that or if never.\n\nThree readers:\n- a person reading the committed views on GitHub;\n- the agent, running `show` to bring an item up;\n- the viewer kept outside spottor.\n\nIt touches VIEW-D005 (what the output may depend on), VIEW-D003 (committed views), the guide on context (GUIDE-D006), and NEED-027.",
+    "detail": "**Scenario.** VIEW-D001 was last seen by the owner on 2026-11-25; AUTO-D007 never. By the rule, VIEW-D001 shows its summary until 2026-12-02, its overview until 2026-12-25, and so on; AUTO-D007 shows everything.\n\nIf the views applied the rule, `views/areas/VIEW.md` would change on 2026-12-02 with no commit, and a check comparing committed views with a fresh render would fail that morning.\n\n**The agent's case.** Bringing an item up for nikessel, the agent wants the depth nikessel needs, which can differ from what fits an unknown reader. A command that takes a level lets it ask:\n\n```text\nspottor show AUTO-D007 --level overview\n```\n\n**Hard cases.** JSON output for agents; option shapes at levels deeper than the one asked; references and quotes, which belong to no level.\n\n**Comparable tools.** `git log --oneline` against `git log`; `--help` against `-h` in clap: the reader asks for the depth.",
+    "record": "In decision context batch 1, question 4 (2026-11-26), nikessel said the interface \"shows less context by default when the human was there from the start, more the more autonomous the work was; all of it stays viewable.\" In round 1 of the design of context the same day, nikessel set the viewer's default depth by one measure, the time since the owner last looked, with never as the longest time. Round 2 agreed the 7, 30 and 90 day depths for the viewer. Round 3, question 5, asked where the rule applies: in spottor's own output, or in the viewer and the guide.",
+    "refs": [
+      {
+        "item": "MODEL-D025",
+        "revision": "1a1ad056a131"
+      },
+      {
+        "item": "MODEL-D027",
+        "revision": "3209d1f3bc67"
+      },
+      {
+        "item": "REVIEW-D031",
+        "revision": "de97d7f54e11"
+      },
+      {
+        "item": "VIEW-D005",
+        "revision": "dd2cbd9972b3"
+      },
+      {
+        "item": "VIEW-D003",
+        "revision": "124581169fab"
+      },
+      {
+        "item": "GUIDE-D006",
+        "revision": "39e9e77a9ef9"
+      },
+      {
+        "item": "NEED-027",
+        "revision": "fbedcaa83714"
+      }
+    ],
+    "as_of": {
+      "revision": "dc26d47c5b81"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): How deep views and show print is visible; the level flag can stay accepted."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How much of the context of an item does spottor print, and who picks the depth?",
+  "options": {
+    "asked": {
+      "summary": "The views print every level; `show` prints up to the level it is given, every level by default; the reader, or the agent by the guide, picks.",
+      "gain": "The views stay the same for the same spec; an agent asks for what it needs; the rule by date sits in the guide and the viewer.",
+      "cost": "Nothing in spottor applies the rule: a reader of the views gets everything, and an agent that skips the guide floods its caller.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor show ID --level overview      # views: every level"
+        }
+      ]
+    },
+    "dated": {
+      "summary": "spottor picks the depth from when the owner last saw the item, in the views and in `show`.",
+      "gain": "Every reader, the views included, gets the depth the rule gives, with nothing to remember.",
+      "cost": "The views change with the date alone, so a committed page goes out of step on a day with no commit; asking for more needs a flag.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "depth = by_days_since(last_seen, today)   # 7 / 30 / 90"
+        }
+      ]
+    },
+    "summary": {
+      "summary": "The views and `show` print the summary only; the rest on request.",
+      "gain": "Short output everywhere, and the views stay the same for the same spec.",
+      "cost": "A reader of the committed views can never see the rest; deep context written for a decision taken alone stays hidden where it matters most.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor show ID              # summary\nspottor show ID --level record"
+        }
+      ]
+    }
+  },
+  "ruling": "The views print every level, and show prints up to the level asked for, so the reader chooses the depth.",
+  "chosen": {
+    "key": "asked",
+    "because": "The views stay the same for the same spec, and the agent picks the depth by the guide. The agent runs the commands and decides what to bring up."
+  },
+  "rejected": {
+    "dated": "The views would change with the date, against VIEW-D005.",
+    "summary": "A reader of the committed views would never see the rest."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "VIEW-D005": {
+        "revision": "dd2cbd9972b3"
+      }
+    },
+    "terms": {
+      "view": "b7ff42c75f24"
+    }
+  }
+}

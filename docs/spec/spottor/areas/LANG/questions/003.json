@@ -1,0 +1,68 @@
+{
+  "title": "How a term of another area made of several words is caught",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "LANG-R010 reports an item that uses a term only another area defines. spottor looks this up word by word, so a term of several words whose words are each plain passes unseen, and where one is caught, the message names a single word, not the term.",
+    "overview": "An area reads its own terms and the spec's, never another area's (LANG-D001). A term may be a phrase: the spec's dictionary holds 18, such as `code record` and `activity log`.\n\nHow the check finds another area's term: each word of each form of another area's terms is listed with the areas that define it, and a word is looked up there only when no dictionary and no vocabulary the text reads holds it. So:\n- if `AUTO` defined `code record` and a `LANG` text wrote \"code record\", both words are plain, and nothing is reported;\n- if `AUTO` defined `rung record`, L010 reports \"`rung` is a term only area AUTO defines\", naming the word, not the term;\n- a term of one word that is also a plain word passes the same way.\n\n**Suggested:** phrase. It matches F38: an area's words are read only within it, so another area meets them only qualified.\n\n**Why you:** it decides whether plain words can be refused because another area gave them a meaning, a rule about words you set in F38.",
+    "detail": "**In this spec.** No area defines a term: every area's dictionary is empty, so L010 never fires here, and neither option changes a result today.\n\n**Where it is.** `Lexicon::new` in `src/lang/lexicon.rs` fills `elsewhere` one word at a time; `Scan::unknown` in `src/lang/text.rs` looks there only for a word that is otherwise unknown. The area's own phrases are matched first, longest first; another area's are not matched at all. The one test uses a term of one word.\n\n**Effort.** `phrase`: another area's forms go into the tables of words and phrases as entries of their own, read before plain words, and the message names the term and its areas; a test with a term of two words. `reword`: a clearer message that names each term the word belongs to, and a reworded statement.",
+    "record": "Found by the fidelity review of the build (finding 45, 2026-11-25, rated low). Listed in `least-confident.md` under spec rewordings, since fixing the lookup changes which words a spec may use across areas. No brief was written. Checked against the code at code/spottor 22e5f7f: unchanged. F38's asides of 2026-11-25 (session 2, batches 5 and 6) say an area names another area's word so that the two are told apart, and that qualifying is enforced on both sides.",
+    "refs": [
+      {
+        "item": "LANG-R010",
+        "revision": "792fddc501ed"
+      },
+      {
+        "item": "LANG-D001",
+        "revision": "242bcdfa56ae"
+      }
+    ],
+    "as_of": {
+      "revision": "53c521c07744"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does spottor check a term of several words that only another area defines?",
+  "options": {
+    "phrase": {
+      "summary": "Read another area's terms as whole forms, phrases first and before plain words; any use of one is L010, naming the term and its areas.",
+      "gain": "LANG-R010 holds as written, a reader never meets another area's term bare, and the message names what was used.",
+      "cost": "A plain word or phrase becomes an error in every other area once one area defines it, so a definition in one area can break statements in another, which then defines it too or says it otherwise.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[L010]: `code record` is a term only area AUTO defines, and this text does not read it"
+        }
+      ]
+    },
+    "reword": {
+      "summary": "Keep the lookup word by word, reword LANG-R010 to a word that only another area's terms hold and the text does not know, and name the terms in the message.",
+      "gain": "No change to which texts pass: a plain word stays usable everywhere, whatever another area defines; the message gets clearer.",
+      "cost": "Another area's term passes whenever its words are plain, so a reader can meet it bare, with the meaning that area gave it; the statement falls short of F38.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF an item uses a word that only another area's terms hold, THEN spottor SHALL report an error."
+        }
+      ]
+    }
+  }
+}

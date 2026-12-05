@@ -1,0 +1,169 @@
+{
+  "title": "Whether a non-goal says that the check of statements reads English alone",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "spottor's check of statements is built for English: its function words, its inflections and the keywords of the pattern are English. The question is whether that limit is written down as a **non-goal**, an item naming something a builder would likely add unasked, or left to the decision alone.",
+    "overview": "A non-goal guards against work nobody asked for. F16 says it names something a builder, in practice the agent, is very likely to raise or build unless told not to; it is not a record of every option rejected in design, which belongs to decisions.\n\nSo the question turns on how likely it is that a builder of spottor adds other natural languages to the check unasked. A non-goal also reaches further than a decision: a builder reads it, and its guards name what it blocks.\n\nIt touches LANG-R001 (the words a statement may use) and the two non-goals of this spec (files of earlier builds, the network).",
+    "record": "Session 1, batch 1, question 3 (2026-11-23) listed \"natural languages other than English\" among candidate non-goals. Batch 7, question 1 rated it low, together with issue trackers, an editor and items shared across repositories, and nikessel judged the candidates on 2026-11-24 (F33). Draft SG-LANG-09 of the draft spec (EV-006, 2026-11-25) listed it again, as a non-goal for nikessel to strike.",
+    "refs": [
+      {
+        "item": "LANG-R001",
+        "revision": "6c6be6409725"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "f0719321bf61"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Is the check of statements in English alone written down as a non-goal?",
+  "options": {
+    "english": {
+      "summary": "The check reads English alone, and the spec holds no non-goal for it; the decision records the limit.",
+      "gain": "The list of non-goals stays short, holding only what a builder would likely add, so each one is read.",
+      "cost": "A builder who wants another language finds no item that blocks it, only a decision to read.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "non-goals/: 001 files of earlier builds, 002 the network   (no entry for languages)"
+        }
+      ]
+    },
+    "non-goal": {
+      "summary": "A non-goal says the check reads English alone, with a guard naming what it blocks.",
+      "gain": "A builder sees the limit where the spec lists what not to build, and the guard says what to leave alone.",
+      "cost": "It guards against something no builder is likely to try, which F16 asks non-goals not to do, and a long list of non-goals is read less.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "NG: The spec has no need for spottor to check statements in a language other than English.\nguard: A builder adds dictionaries and grammar for other languages."
+        }
+      ]
+    }
+  },
+  "ruling": "The tool checks statements in English only, and the spec holds no non-goal for it.",
+  "chosen": {
+    "key": "english",
+    "because": "A builder is unlikely to add other languages, so a non-goal says nothing. An agent given the spec would ask before it built any of these, other than code for old files (`F33`)."
+  },
+  "rejected": {
+    "non-goal": "A non-goal is for what a builder would add unasked."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "statement": "c52391ab87fb",
+      "tool": "4ae1e08bbe56"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

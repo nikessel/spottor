@@ -1,0 +1,250 @@
+{
+  "title": "Where the text of the guides is kept",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Where the text of spottor's guides is kept: as strings in the source code, or as markdown files built into the binary. The guides are how the rules reach the agent, so a change to them is a change to the product, and this decides whether spottor's own spec can govern them as it governs any other content (F14).",
+    "overview": "A **guide** is a text that `spottor guide` prints for an agent or a person: the method guide, one per kind of item, one for the commands, one on context. The rules section of a kind's guide also ends the help of the command that writes that kind (GUIDE-R004).\n\nAn **anchor** ties a requirement to the content that carries it out, by a selector and a hash of that content. When the content changes, the requirement comes back for review. F14 widened anchors from code to any file, documents included, and a selector can name one markdown heading and its section.\n\nIt touches:\n- printing a guide with no repository (GUIDE-R001), which needs the text inside the binary whatever its source;\n- the method guide's part that depends on the configuration (GUIDE-R005);\n- the rule that spec ids appear in no content file (ANCHOR-D007), from which the guides need an exception, since they show ids as examples.",
+    "detail": "**Scenario.** Someone rewords the rule in the need guide on how to phrase a statement.\n- Kept as a file, the diff is a few lines of `guides/need.md`, and an anchor on its heading brings back only the requirement that names that section.\n- Kept as a string, the diff is inside a Rust constant. An anchor names the constant or the function that holds it, so any change to any rule in it brings back every requirement anchored there.\n\n**Hard cases.**\n- **Text the compiler does not see.** A file pulled in with `include_str!` fails the build when it is missing, but a missing section or a renamed heading is found only by a test.\n- **Text that depends on the configuration.** The way to disagree is filled into the method guide at run time. A string is built with `format!` beside the code that reads the setting; a file needs a marker that the code replaces.\n- **Reading without the tool.** Markdown files read on GitHub or in an editor; text inside Rust strings carries escapes and line joins.\n\n**Comparable tools.** toulmin 0.6.0 kept its guides as string constants in one Rust file of about 800 lines, joined with `concat!`. rustc keeps the long explanations that `rustc --explain` prints as markdown files built into the compiler (from memory, not checked).",
+    "record": "F14 (nikessel, 2026-11-23): an anchor could point to any file, documents included, and the same day it was widened: an item references content, not code. F2 (2026-11-23) found that toulmin 0.6.0's `guide` failed outside a repository, though its text is static.\n\nDraft SG-GUID-01 (2026-11-25) set the question out, citing F14 and the anchoring of a markdown heading (SG-CONT-03). In the report of that day (EV-006), it was in the group of proposals for nikessel to skim and strike where wrong. No session batch asked it.\n\nBuilt in full on 2026-11-27, when nikessel asked for each ruling to be built (batch 1). Until then GUIDE-R002 anchored the whole `guides/` directory and GUIDE-R003 the whole method guide, so a change to any rule brought both back; now each section is anchored by the requirement it carries out, and GUIDE-R008 holds every section to one.",
+    "refs": [
+      {
+        "item": "NEED-016",
+        "revision": "4fab72da5cde"
+      },
+      {
+        "item": "GUIDE-R001",
+        "revision": "52349d3fedf2"
+      },
+      {
+        "item": "GUIDE-R005",
+        "revision": "4284b7f9532a"
+      },
+      {
+        "item": "ANCHOR-D007",
+        "revision": "9f3d9963cd18"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "Silence lets it stand."
+      },
+      {
+        "item": "GUIDE-R008",
+        "revision": "8a0ca018a4b9"
+      }
+    ],
+    "as_of": {
+      "revision": "3be7dac0ffc0"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where should the text of the guides that spottor prints be kept?",
+  "options": {
+    "files": {
+      "summary": "Markdown files in the repository, built into the binary, each section anchored by the requirement it carries out.",
+      "gain": "spottor's spec governs its guides as it asks users to govern their documents; a change to one section brings back only the requirement on it; the guides read on GitHub without the tool.",
+      "cost": "The compiler sees the files but not their sections, so a lost heading is found only by tests; text that depends on the configuration is spliced in at a marker; the text and the code that prints it sit in two places.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "Topic::Need => include_str!(\"../../guides/need.md\"),"
+        },
+        {
+          "level": "detail",
+          "lang": "json",
+          "text": "\"anchors\": {\"implementation\": [\"guides/need.md#rules-for-writing-one\"]}"
+        }
+      ]
+    },
+    "strings": {
+      "summary": "String constants in the Rust source, beside the code that prints them, as toulmin 0.6.0 kept them.",
+      "gain": "One place for the text and the code; the compiler checks that every piece exists; text that depends on a setting is built in place; no files to keep in step.",
+      "cost": "An anchor names a constant or a function, not a section, so one change brings back every requirement on it; escapes and line joins make the text hard to read and review; spottor would not govern its own documents as it asks of users.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "const NEED_RULES: &str = concat!(\"- Name the group and what it can do ...\\n\", \"- Say why, not how ...\\n\");"
+        }
+      ]
+    }
+  },
+  "ruling": "The guides are markdown files in the repository, built into the binary, and each section is anchored by the requirement it carries out.",
+  "chosen": {
+    "key": "files",
+    "because": "spottor then governs its own documents as it governs those of a user, as the finding on anchors to any file asks."
+  },
+  "rejected": {
+    "strings": "They could not be anchored by section, so a change to one rule would bring back every requirement on the same string."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

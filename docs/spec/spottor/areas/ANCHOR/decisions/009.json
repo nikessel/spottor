@@ -1,0 +1,210 @@
+{
+  "title": "What a drift report shows",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "What a reviewer is shown when anchored content has drifted. A hash says only that something changed; to judge whether the requirement still holds, the reviewer needs to see what.",
+    "overview": "**Drift** is a change to anchored content since it was last reviewed. An **anchor** holds the hash of the content as reviewed, which is git's blob or tree hash (ANCHOR-D015). So git's object store may still hold the reviewed content under that hash, if it was staged, committed or written there.\n\nThe reviewer then reads the change, decides whether the requirement still holds, and re-reviews the anchor or fixes the code.\n\nIt touches:\n- `check`'s output, which can grow long;\n- what is written to git's object store when an anchor is reviewed;\n- directory anchors, whose reviewed content is a tree of many files.",
+    "detail": "**Shapes.**\n\n```text\nwarning[C001]: the content of src/anchor/which.rs::run has changed since it was reviewed\n  --- reviewed\n  +++ current\n  @@ -12,3 +12,4 @@\n  -    let line = None;\n  +    let line = arg.line;\n```\n\nor, with the hash alone:\n\n```text\nwarning[C001]: the content of src/anchor/which.rs::run has changed (3fa9c1e0 -> 7b21d4aa)\n```\n\n**Hard cases.**\n- **The reviewed content is gone:** it was never staged or committed, or `git gc` collected it, or this is a fresh clone.\n- **A directory:** the report has to say which files changed, and diff each.\n- **A large change:** a diff of hundreds of lines buries the rest of the report, so it needs a limit.\n\n**Comparable tools.** Code review tools always show the diff; toulmin 0.6.0 looked for the reviewed content in the project's history.",
+    "record": "Draft SG-CONT-09 raised the question, marked for review, noting that the reviewed content is usually still in git's object store, since its hash is git's. toulmin 0.6.0 had looked for it in the project's history.",
+    "refs": [
+      {
+        "item": "ANCHOR-D015",
+        "revision": "79c4c27f01c7"
+      },
+      {
+        "item": "ANCHOR-R012",
+        "revision": "4f4a73169954"
+      }
+    ],
+    "as_of": {
+      "revision": "7d9c6cff0f9b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Showing only a hash instead of the diff changes what reviewers see; no file or script must change."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does a drift report show the reviewer?",
+  "options": {
+    "diff": {
+      "summary": "Where git holds the reviewed content, the report shows the diff from it to the current content.",
+      "gain": "The reviewer sees the change at once; git's hash is already the key, so nothing new is stored.",
+      "cost": "Only where git holds the content: a fresh clone or a collected object gives no diff; long output needs a limit.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "drift: src/x.rs::run   -    let line = None;   +    let line = arg.line;"
+        }
+      ]
+    },
+    "hash": {
+      "summary": "The report says that the hash moved, with the old and new hash.",
+      "gain": "Short and the same in every clone; nothing depends on git's object store.",
+      "cost": "The reviewer has to find the change alone, in history or by memory.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "drift: src/x.rs::run  3fa9c1e0 -> 7b21d4aa"
+        }
+      ]
+    }
+  },
+  "ruling": "Where git holds the reviewed content, the drift report shows the diff from it to the current content.",
+  "chosen": {
+    "key": "diff",
+    "because": "A reviewer needs to see what changed, and the hash is already the key in git."
+  },
+  "rejected": {
+    "hash": "The reviewer then has to search for the change alone."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "content": "89683d3d6729",
+      "drift": "26a260be7b4d",
+      "git": "339d6d987d32"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "title": "The owner answers a review where the policy says so",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A policy may ask the owner to answer the release review of its items (REL-D005): an agent's answer alone is refused there.",
+    "overview": "With `release_review: owner` in the policy that reaches an item, `release answer` refuses to answer it at `autonomous` or `delegated` from an agent; a person writing, or an agent recording the owner's answer at its mode, may. `amend spec --policy LEVEL --release-review owner|agent|none` sets it, and moving it from owner towards none is a loosening.",
+    "refs": [
+      {
+        "item": "REL-D005",
+        "revision": "4f3b2589ea1b"
+      },
+      {
+        "item": "AUTO-R031",
+        "revision": "64998a640298"
+      }
+    ],
+    "as_of": {
+      "revision": "fdea40e130f6",
+      "code": "c22eef9b485a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE a policy asks the owner to answer the review of a release, spottor SHALL refuse an answer of the agent alone.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "8494cae578d4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/release.rs::owner_answers",
+      "src/cli/commands/release.rs::answer_in",
+      "src/model/policy.rs::<Policy>::strictest",
+      "src/cli/commands/amend_setup.rs::PolicyArgs"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/release.rs::an_owner_review_refuses_an_autonomous_answer"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REL-D005": {
+        "revision": "4f3b2589ea1b"
+      }
+    },
+    "terms": {
+      "owner": "6c232331d24a",
+      "policy": "6a2ca2873e01",
+      "release": "a589ff5aca47",
+      "review": "c2a1ec96b178",
+      "spottor": "582a21b00904"
+    }
+  }
+}

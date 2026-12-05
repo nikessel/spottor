@@ -1,0 +1,164 @@
+{
+  "title": "How code records are stored and named",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Where spottor keeps the record of each piece of anchored code, and how requirements name it. Two requirements can anchor the same code, and the code's mode belongs to the code (AUTO-D015), so the hash and the mode are held once per piece of code and requirements point at them.",
+    "overview": "An **anchor** ties a requirement to content, such as `src/cli/commands/check.rs::run`, by a **selector**: the path of a file with an optional part of it. A **code record** holds what spottor keeps about that piece of code: the hash it was reviewed at, and the **mode** it was written at (how much the agent decided).\n\nWhen the question was put, 56 of 543 anchored selectors were named by more than one requirement, and `check.rs::run` by seven. Each needs one record.\n\nIt touches:\n- the requirement files, which name the records;\n- `check --fix`, which rewrites a selector when its code moves;\n- `anchor --remove`, and what happens to a record nobody names;\n- merges, when two branches add records at once.",
+    "detail": "**The two shapes.** Keyed by selector, in one file at the spec root:\n\n```json\n// code.json\n{\"src/cli/commands/check.rs::run\": {\"hash\": \"cc8ece28…\", \"mode\": \"autonomous\"}}\n// a requirement\n\"anchors\": {\"implementation\": [\"src/cli/commands/check.rs::run\"]}\n```\n\nA file per record, named by an id:\n\n```json\n// code/CODE-041.json\n{\"selector\": \"src/cli/commands/check.rs::run\", \"hash\": \"cc8ece28…\", \"mode\": \"autonomous\"}\n// a requirement\n\"anchors\": {\"implementation\": [\"CODE-041\"]}\n```\n\n**Hard cases.**\n- **A move:** `check --fix` finds a part at a new place. Keyed by selector, the key and each requirement naming it are rewritten; by id, one field of one file.\n- **A merge:** two branches each add a record. Keys that are selectors only collide when both anchor the same code; ids numbered in sequence collide whenever both add one.\n- **Reading a requirement:** a selector says where the code is; an id has to be looked up.\n- **History:** git keeps the history of either file; who linked the code is in the requirement's write.\n- **A record nobody names**, left by a removed anchor, and a selector with no record, left by a hand edit.",
+    "record": "Written for the design of context (2026-11-26), after nikessel ruled that the code mode belongs to the code (AUTO-D015). The plan named selector keys against `CODE-NNN` ids, and the part on AUTO and ANCHOR in `docs/drafts/context-writing.md` listed the two options. The count of shared selectors was taken from this spec when AUTO-D009 was put again.",
+    "refs": [
+      {
+        "item": "AUTO-D015",
+        "revision": "ca35190abd39"
+      },
+      {
+        "item": "ANCHOR-R016",
+        "revision": "e0517e3afe86"
+      },
+      {
+        "item": "ANCHOR-R017",
+        "revision": "9e52c0f9730e"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      }
+    ],
+    "as_of": {
+      "revision": "a593816e0ad4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where are the code records of a spec kept, and how do requirements name them?",
+  "options": {
+    "file": {
+      "summary": "One file at the spec root, `code.json`, keyed by selector; requirements name the selector.",
+      "gain": "A requirement says where its code is; no ids to renumber on a merge; a move rewrites one key and the requirements that name it.",
+      "cost": "One file that every anchoring touches, so concurrent branches edit the same file; a move touches several requirement files.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "code.json: {\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}"
+        }
+      ]
+    },
+    "ids": {
+      "summary": "A file for each record, named by an id such as `CODE-041`, which requirements cite.",
+      "gain": "A move rewrites one field of one file; records live like items, one file each, with no shared file to conflict on.",
+      "cost": "A requirement names code by an id a reader has to look up; ids numbered on two branches collide and need renumbering.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "code/CODE-041.json: {\"selector\": \"src/x.rs::f\", \"hash\": \"…\", \"mode\": \"autonomous\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "The code records of a spec are kept in one file, keyed by selector.",
+  "chosen": {
+    "key": "file",
+    "because": "Requirement files stay readable, no ids are renumbered on a merge, and a fix rewrites one key and the requirements that name it."
+  },
+  "rejected": {
+    "ids": "Requirements would name code by an id a reader has to look up, and the ids would collide across branches."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "code record": "1371422e877e",
+      "selector": "d68ce6501eab",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

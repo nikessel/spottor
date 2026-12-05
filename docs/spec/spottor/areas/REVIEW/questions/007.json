@@ -1,0 +1,113 @@
+{
+  "title": "When an author hears of a due item in another area",
+  "status": {
+    "proposed": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Items come due in areas an author is not working on, and switching to them costs focus (F44). This asks when the author is told of such an item: at once, as a count, at a review session, or when someone next works in its area.",
+    "overview": "An item is **due** when something brings it back for review: an item it cites changed, a grade fell, a review point or a deferral came (REVIEW-D004, REVIEW-D005). Every `check` lists every due item in the spec, in every area, as a warning (REVIEW-D018); `check --base REV` reports only what is new against a commit.\n\nWhat a due item blocks (REVIEW-Q008) and how spottor knows the areas in focus (REVIEW-Q009) are asked apart.\n\n**Suggested:** at-once. `--base` already hides what was due before the change, and an author can defer or snooze an item; build more once the churn shows.\n\n**Why you:** it turns on your working habits, and you deferred it yourself until it is a real problem.",
+    "detail": "**Scenarios.**\n- An author works on the views. An assumption in the item model reaches its review point. Every `check` of the views shows it.\n- A report is rewritten, and twelve requirements in four areas come due in one run.\n- Nobody works on the language area for two months; its due items pile up.\n\n**The shapes:**\n\n```text\nat-once:     warning[R001]: MODEL-A001 is due: its review point 2026-12-25 came   (one line per item)\ncount:       VIEW: 2 due (shown in full)      MODEL: 3 due      LANG: 1 due\nsession:     spottor check --due              # run on a schedule, say weekly\nnext-touch:  LANG-R004 due since 2026-11-01, overdue past 30 days: shown everywhere\n```",
+    "record": "nikessel raised F44 on 2026-11-25, after the session 2 check-in. Session 2, batch 8 (2026-11-25), question 1 asked when an author hears of a due item in another area, with these four options. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25.\n\nIt was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D004",
+        "revision": "bc1462888819"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-D018",
+        "revision": "e6cc88b7cbc8"
+      },
+      {
+        "item": "REVIEW-Q001",
+        "revision": "6126526283a0"
+      },
+      {
+        "item": "REVIEW-Q008",
+        "revision": "8bf21cac58fa"
+      },
+      {
+        "item": "REVIEW-Q009",
+        "revision": "fa66a4baa125"
+      }
+    ],
+    "as_of": {
+      "revision": "22deeba22687"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "decide",
+      "until": {
+        "date": "2027-01-25"
+      },
+      "reason": "Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "deferred",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When should spottor show an author who works in one area an item that has come due in another area?",
+  "options": {
+    "at-once": {
+      "summary": "At once: every check lists every due item, in every area, as a warning.",
+      "gain": "Nothing to build and nothing hidden; the author chooses when to run spottor.",
+      "cost": "A session in one area shows due items from every area, and the agent judges alone how long to leave them."
+    },
+    "count": {
+      "summary": "In full for the areas in focus, and one line with a count for each other area.",
+      "gain": "The author stays aware of other areas without being pulled over.",
+      "cost": "A notion of focus to build, and the count is easy to read past."
+    },
+    "next-touch": {
+      "summary": "When someone next works in its area, and everywhere once it is overdue past a grace period.",
+      "gain": "Each due item reaches an author already in its context, where settling it costs least.",
+      "cost": "An area nobody works in hides its due items until the grace period runs out."
+    },
+    "session": {
+      "summary": "At a review session on a schedule, say weekly; ordinary checks hold due items back.",
+      "gain": "One planned switch of context a week instead of many small ones.",
+      "cost": "What is cheap to settle at once waits for the session; a session nobody holds lets items wait."
+    }
+  }
+}

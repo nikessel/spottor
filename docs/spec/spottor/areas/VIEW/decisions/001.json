@@ -1,0 +1,253 @@
+{
+  "title": "How fast a check has to be",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "How fast `spottor check` has to finish, as numbers a test can hold it to. The agent runs a check after almost every write and a hook runs one on every commit, so its speed sets whether it is run at all (NEED-025, NEED-026).",
+    "overview": "A **warm** run finds the file system cache and spottor's own index already filled by the run before it; a **cold** run finds neither, as after a fresh clone. The two can differ by ten times or more.\n\nF12: toulmin 0.6.0 claimed about 150 ms per check on about 300 items in a release build, yet in nikessel's use it was slow to load its files. The slow case was never found or measured.\n\nIt touches:\n- how much caching is built: the cache keyed by content hash (STORE-D007) and the index in the git directory (STORE-D006);\n- which crates may be used for speed, such as parallel hashing or a git library (VIEW-D006);\n- the requirements that measure it (VIEW-R008, VIEW-R009).",
+    "detail": "**Scenario.** In one session the agent writes 40 items. Each write checks the spec before it commits, and the agent runs `check` again after each. At one second a call, that is over a minute of waiting; at 100 ms, a few seconds. A person at a commit hook feels the difference between the two at once.\n\n**Hard cases.**\n- **A very large repository.** With 1,000,000 files, a check that reads every file is slow whatever the cache. Git stays fast by reading the sizes and times in its index and rereading only files that look changed; spottor can do the same and hash only anchored files.\n- **Cold runs.** The first run after a clone has no cache. A bar for it bounds how much the cache may hide.\n- **Writes.** Every write command runs the checks of the whole spec before it commits, so a write is never faster than a check.\n- **How it is measured.** Wall-clock time on a shared machine varies with other work; a benchmark needs a fixed build, a fixed machine class and a spec of known size.\n\n**A rule of thumb.** About 100 ms is where a command stops feeling instant to a person; an agent waiting on a tool call does not notice that line.",
+    "record": "nikessel raised speed in session 1 (2026-11-23, F12): speed is a need, not a non-goal, since the old tool was slow at loading its files. The old need \"answer at once\" was kept, with a number left to session 12 of the plan.\n\nThe question came up overnight in the draft spec of 2026-11-25 (EV-006), as SG-VIEW-04, with three options: tight targets (100 ms warm; under 1 s on 1,000,000 files with 2,000 anchors; a cold run at most ten times the warm one; a write under 100 ms on top of its check), looser targets to tighten once measured (500 ms warm, 5 s on the very large repository), or no numbers until F12's slow case and a first build were measured. The draft argued for the tight targets, since they decide early how much caching to build.",
+    "refs": [
+      {
+        "item": "NEED-025",
+        "revision": "a4eb46e9e5f7"
+      },
+      {
+        "item": "NEED-026",
+        "revision": "f7f6fd330f25"
+      },
+      {
+        "item": "STORE-D006",
+        "revision": "35561a52b95c"
+      },
+      {
+        "item": "STORE-D007",
+        "revision": "3b18819fdb4b"
+      },
+      {
+        "item": "VIEW-D006",
+        "revision": "d0a702bed380"
+      },
+      {
+        "item": "VIEW-R008",
+        "revision": "316b5f1d504b"
+      },
+      {
+        "item": "VIEW-R009",
+        "revision": "c05312fa9130"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "d23ef7406cae"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to patch as if released (batch 4): A speed target; a slower or faster check changes nothing users must adapt."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How soon should a check of a spec finish?",
+  "options": {
+    "loose": {
+      "summary": "One second warm and ten seconds cold, for a check of 500 items in a repository of 10,000 files.",
+      "gain": "Reachable with a simple cache and calls to git, with no resident process; an agent waits a second without harm.",
+      "cost": "A person at a commit hook notices a second; forty checks in a session add up; the very large repository and writes get no number of their own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "check, 500 items, 10,000 files:  warm < 1 s,  cold < 10 s"
+        }
+      ]
+    },
+    "measure": {
+      "summary": "No numbers yet: find and measure F12's slow case and a first build, then set targets from what was measured.",
+      "gain": "Targets rest on data; nothing is built for speed that is not needed.",
+      "cost": "The first build has no bar, so its design may fix a slow shape before anyone measures it; F12's slow case had not been found."
+    },
+    "middle": {
+      "summary": "Looser targets, tightened once measured: a warm check under 500 ms, and under 5 s on the very large repository.",
+      "gain": "Reachable without heavy caching, while still close to instant for a person; the numbers tighten as data comes in.",
+      "cost": "A target that is meant to move gives a builder little to plan against; it still asks for work on speed before any case is measured.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "check, 500 items, 10,000 files:  warm < 500 ms;  1,000,000 files: < 5 s"
+        }
+      ]
+    },
+    "tight": {
+      "summary": "Tight targets: a warm check under 100 ms; under 1 s on a repository of 1,000,000 files with 2,000 anchors; a cold run at most ten times a warm one; a write under 100 ms on top of its check.",
+      "gain": "A check feels instant to a person at a hook; the bar sets how much caching to build before the code takes its shape.",
+      "cost": "Caching, and maybe parallel work, from the first build, against a short list of crates; numbers set before anything was measured.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "check, 500 items, 10,000 files:  warm < 100 ms,  cold < 1 s"
+        }
+      ]
+    }
+  },
+  "ruling": "A check of a spec of 500 items in a repository of 10,000 files finishes within one second warm and within ten when cold.",
+  "chosen": {
+    "key": "loose",
+    "because": "The agent is the main user, and it waits a little for a call at no cost. The agent put `tight` first."
+  },
+  "rejected": {
+    "measure": "With no number, the first build has no limit, and how much caching it needs would be left open.",
+    "middle": "Half a second is worth little more than one to an agent that waits on each call.",
+    "tight": "It costs more caching than the agent needs."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

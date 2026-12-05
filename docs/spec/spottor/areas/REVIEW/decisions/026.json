@@ -1,0 +1,145 @@
+{
+  "title": "What counts as a backstop at the end of a chain",
+  "status": {
+    "active": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Every chain of waits ends in a **backstop**, which is sure to bring it back (REVIEW-D025). This decides what may serve as one: only a deadline, also a review on a schedule, a point in the project such as a release, or a list of open work that stays in sight.",
+    "overview": "A **chain** of events is a wait on an event that is itself a wait. Its backstop is the one part that does not depend on someone doing the planned work.\n\nA date fires by itself. A point in the project, such as a release, fires when the project gets there, which may be never. A list shown on every run fires nothing; it relies on someone reading it.\n\nIt touches what a review point holds (REVIEW-D005), the event fired when a backstop's date passes (REVIEW-R010), and the check on a chain with no backstop (REVIEW-R005), whose level the configuration sets.",
+    "detail": "**Shapes.**\n\n```text\ndeadline:  MODEL-S010 ends 2027-02-01\nschedule:  MODEL-A003 review every 90 days\nrelease:   VIEW-D003 --until release:1.0\nopen list: check prints \"open work: EV-007 (3 waits)\" on every run\n```\n\n**Hard cases.**\n- A release that slips for a year: everything behind it waits a year.\n- A review on a schedule that nobody holds: the date still passes, and the item is due.\n- A list read past on every run, which is the forgetting deferral exists to stop.",
+    "record": "Batch 6, question 4 (2026-11-25) asked what ends a chain: only a deadline; a deadline or a fixed point in the project, such as a release; or a deadline or a list of open work that every `check` shows. It also asked whether a chain with no backstop is refused or warned about; the answer put that level in the configuration (REVIEW-R005). The answer took a deadline or a review on a schedule.\n\nIt was first ruled together with where the bound of a wait sits, as REVIEW-D003, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-D003",
+        "revision": "c9b5304ecc48"
+      },
+      {
+        "item": "REVIEW-D005",
+        "revision": "41f66219c616"
+      },
+      {
+        "item": "REVIEW-D025",
+        "revision": "6e0a34b956d0"
+      },
+      {
+        "item": "REVIEW-R005",
+        "revision": "ecb31480ba9f"
+      },
+      {
+        "item": "REVIEW-R010",
+        "revision": "81882b7c580d"
+      }
+    ],
+    "as_of": {
+      "revision": "d8284cfa30b5"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): More kinds of backstop can be added; a date stays one."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What can end a chain of events as its backstop?",
+  "options": {
+    "date": {
+      "summary": "A date that fires by itself: a deadline, or a review on a schedule.",
+      "gain": "Every chain is sure to come back, and a review that recurs serves as a backstop with no date to move by hand.",
+      "cost": "A date to set where none is known, and a backstop months away still lets a forgotten event wait that long."
+    },
+    "deadline": {
+      "summary": "Only a deadline, a fixed date written on the chain.",
+      "gain": "One form to check and show, and always sure to fire.",
+      "cost": "An item reviewed on a schedule needs a deadline written beside it, and moved by hand at each review."
+    },
+    "open-list": {
+      "summary": "A deadline, or a list of open work that every `check` shows until it is done.",
+      "gain": "No date to guess where none is known; the open work stays in sight on every run.",
+      "cost": "A list shown on every run is soon read past, and nothing in it is sure to bring a wait back."
+    },
+    "release": {
+      "summary": "A deadline, or a fixed point in the project, such as a release.",
+      "gain": "A wait can follow the project's own milestones, with no date to guess.",
+      "cost": "A release can slip for good, so what waits on it can wait for good too."
+    }
+  },
+  "ruling": "A backstop fires by itself at a date: a fixed date, or a review on a schedule.",
+  "chosen": {
+    "key": "date",
+    "because": "A date fires by itself, and a review on a schedule is one too."
+  },
+  "rejected": {
+    "deadline": "A review on a schedule is as sure to fire as a fixed date, and would need one written beside it.",
+    "open-list": "A list that every check shows is still ignored, which is the forgetting that deferral exists to stop.",
+    "release": "A release can be put off for good, and what waits on it with it."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "8fce09504e69",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "backstop": "1de535873527",
+      "review": "c2a1ec96b178"
+    }
+  }
+}

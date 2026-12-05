@@ -1,0 +1,89 @@
+{
+  "title": "How spottor knows which areas are in focus",
+  "status": {
+    "proposed": {
+      "since": "2026-11-27"
+    }
+  },
+  "context": {
+    "summary": "Some answers to when an author hears of a due item, and what it blocks, need the areas in **focus**: those the author is working on. This asks where spottor learns them: from the change, from the author, from both, or not at all.",
+    "overview": "A change against a base touches some files, and each file belongs to an area through the items that govern it. An author may also be working on an area the change has not reached yet, or start a new area with no items.\n\nIt matters only if an answer to REVIEW-Q007 or REVIEW-Q008 needs a focus; with the answers as they stand, spottor has no notion of focus.\n\n**Suggested:** none, until an answer to the other two needs one.\n\n**Why you:** it rests on how you work across areas, and you deferred it yourself until it is a real problem.",
+    "detail": "**Shapes.**\n\n```text\nchange:    spottor check --base main        # the areas of the files changed\ndeclared:  spottor check --focus VIEW,MODEL\nboth:      the areas of the change, widened by --focus\n```\n\n**Hard cases.**\n- A change that spans several areas, or starts a new one with no items yet.\n- An agent that works on one area but edits a shared file.",
+    "record": "Session 2, batch 8 (2026-11-25), question 3 asked how spottor knows the focus: from the change; declared; or both. nikessel deferred it unanswered, with no research, until it is a real problem, with a review on 2027-01-25. No focus was an option of none of the three; it is how spottor works without one.\n\nIt was first held with the other two questions of batch 8 as REVIEW-Q001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
+    "refs": [
+      {
+        "item": "REVIEW-Q001",
+        "revision": "6126526283a0"
+      },
+      {
+        "item": "REVIEW-Q007",
+        "revision": "22deeba22687"
+      },
+      {
+        "item": "REVIEW-Q008",
+        "revision": "8bf21cac58fa"
+      }
+    ],
+    "as_of": {
+      "revision": "fa66a4baa125"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "decide",
+      "until": {
+        "date": "2027-01-25"
+      },
+      "reason": "Deferred by nikessel on 2026-11-25, with no research, to a review, or sooner if the churn itself becomes the reminder."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-27",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "deferred",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should spottor know which areas an author is working on?",
+  "options": {
+    "both": {
+      "summary": "From the change, widened by what the author declares.",
+      "gain": "Works with nothing declared, and covers the area not yet changed.",
+      "cost": "Two sources to build and explain."
+    },
+    "change": {
+      "summary": "From the change: the areas of the files and items changed against the base.",
+      "gain": "Nothing to declare; it follows the work as it is done.",
+      "cost": "An area the author starts on but has not changed yet is not in focus."
+    },
+    "declared": {
+      "summary": "Declared by the author, with a flag or a setting.",
+      "gain": "The author says exactly what is in focus, before any file changes.",
+      "cost": "One more thing to set, and a declaration left stale hides due items."
+    },
+    "none": {
+      "summary": "No notion of focus: every area is treated the same.",
+      "gain": "Nothing to build, set or explain.",
+      "cost": "No answer to the other two questions can tell areas in focus from the rest."
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "title": "Which spec active time belongs to",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "How spottor knows which spec the owner's active time belongs to when one repository holds several specs. Without an answer, the logs of two specs could claim the same hour, and totals of time per spec would count it twice.",
+    "overview": "A **period** (a span in which the owner is marked active, AUTO-D001) is kept in the activity log of a spec. One repository may hold several specs, and the owner toggles activity for themselves, not for a spec. So something has to say which spec a toggle, and the time after it, belongs to.\n\nIt also decides which log a write reads when it checks for an active owner (AUTO-D004): that of the spec written to, or that of the spec the owner is working on.\n\nIt touches the totals of active time (AUTO-R017), the report of overlapping periods (AUTO-R014), and how a run finds its spec.",
+    "detail": "**Scenarios.**\n- A repository holds `docs/spec/app` and `docs/spec/lib`. nikessel toggles on and works on `app`; the agent then writes one item to `lib` to fix a term. Does the period move, split, or stay with `app`?\n- Two containers on one repository, one on each spec. Each has its own git directory, so anything kept there is per container.\n- The owner toggles on at the root of the repository, where a run covers every spec below it.\n\n**Where a marker could live.** In the spec (shared by every clone, and merged), in the git directory (local to one clone, never committed), or nowhere, with time split afterwards from what was written.\n\n**Already settled.** Active is one state for the owner, not one per area or spec, and a period says nothing about what it was spent on; that is read from git history afterwards (batch 11).",
+    "record": "Session 2, batch 11, question 2 (2026-11-25) asked whether active is one state or one per spec; nikessel answered one state for the owner. In the follow-up that day, nikessel added that one repository may hold several specs, which raised the question of tying time to one of them. Draft SG-ACTV-05.",
+    "refs": [
+      {
+        "item": "AUTO-D001",
+        "revision": "9dc21951b776"
+      },
+      {
+        "item": "AUTO-D004",
+        "revision": "5f757562722b"
+      },
+      {
+        "item": "AUTO-R016",
+        "revision": "1c0ac563a80f"
+      },
+      {
+        "item": "AUTO-R017",
+        "revision": "b29327bf6662"
+      }
+    ],
+    "as_of": {
+      "revision": "da7270919863"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "The term `current spec` was defined again with the owner in place of a human. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the current spec loosens a refusal; the other_spec key can stay accepted."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does spottor know which spec the active time of the owner belongs to?",
+  "options": {
+    "file": {
+      "summary": "A file in the git directory names the spec being worked on; a write to another spec switches it, or is refused, by configuration.",
+      "gain": "Each period belongs to one spec, so time per spec adds up with no double counting, and the marker never enters a commit or a merge.",
+      "cost": "One more piece of local state to keep right; a write to another spec either moves the owner's period or stops the agent; each clone has its own marker.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": ".git/spottor/current-spec   ->   docs/spec/app"
+        },
+        {
+          "level": "detail",
+          "lang": "toml",
+          "text": "[activity]\nother_spec = \"switch\"   # or \"refuse\""
+        }
+      ]
+    },
+    "none": {
+      "summary": "No marker: a period belongs to the owner alone, and time is split between specs afterwards from what was written during it.",
+      "gain": "No local state and no refusals; the owner toggles once, whatever spec the agent touches.",
+      "cost": "Time spent reading one spec while the agent writes another lands on the wrong one, and the split is a guess made after the fact."
+    }
+  },
+  "ruling": "A file in the git directory names the current spec, and a write to another spec is refused or switches it.",
+  "chosen": {
+    "key": "file",
+    "because": "Active time then belongs to one spec."
+  },
+  "rejected": {
+    "none": "Time could not be split between specs."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "current spec": "889499fd9571",
+      "git": "339d6d987d32",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

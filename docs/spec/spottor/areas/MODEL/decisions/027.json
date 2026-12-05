@@ -1,0 +1,145 @@
+{
+  "title": "At which level a shape is shown",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A **shape** shows what an option or an item changes: the JSON, the TOML, the command or the code. This decides where shapes sit among the levels of detail, which sets whether a reader who stops early still sees what an option looks like.",
+    "overview": "A shape is anything a markdown code block can hold: real or pseudo code, JSON, TOML, a command line. Diagrams may come later. Prose about a data structure is not enough to judge it.\n\nAn option of a decision has a summary, a gain and a cost. A context has levels from `summary` to `record` (MODEL-D025), and a reader may stop at any of them. A one-line shape can make a summary clear; a twenty-line one crowds it.\n\nIt touches `show --level` (VIEW-R012), the views, which print every level (VIEW-R013), the word count, which leaves code blocks out (MODEL-R022), and the viewer.",
+    "detail": "**Scenario.** AUTO-D015's option `code`. One line shows the record:\n\n```json\ncode.json: {\"src/x.rs::f\": {\"hash\": \"…\", \"mode\": \"autonomous\"}}\n```\n\nA longer shape shows how a requirement then names it. A reader at `summary` wants the first; a reader at `detail` wants both.\n\n**Hard cases.**\n- An option whose shape is the whole point, such as a file layout.\n- A context, not an option: its shapes sit as code blocks inside the text of a level.\n- An option that changes no data: it needs no shape.\n\n**Comparable forms.** Rust's RFCs split the explanation into a guide-level part, with short examples, and a reference-level part, with the full detail.",
+    "record": "The first draft of the context design (commit f6c6373, 2026-11-26) gave each option one optional `shape` text, and asked every option that changes data, a file or a command to show it. In round 1 (2026-11-26), nikessel said a shape includes code, \"real or pseudo code; anything markdown can hold. Diagrams later\", and the levels of detail were agreed in the same round.",
+    "refs": [
+      {
+        "item": "MODEL-D025",
+        "revision": "1a1ad056a131"
+      },
+      {
+        "item": "VIEW-R012",
+        "revision": "f394e61fa32d"
+      },
+      {
+        "item": "VIEW-R013",
+        "revision": "b7ee445f9198"
+      },
+      {
+        "item": "MODEL-R022",
+        "revision": "3cd49c0ba0b6"
+      }
+    ],
+    "as_of": {
+      "revision": "3209d1f3bc67"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "At which level of detail is a shape shown, for an option and in a context?",
+  "options": {
+    "detail": {
+      "summary": "Shapes show from the `detail` level only; the levels above stay prose.",
+      "gain": "One rule, and the first levels stay short and quick to skim.",
+      "cost": "A reader who stops at the summary never sees the one line that makes an option clear."
+    },
+    "levelled": {
+      "summary": "Each shape names its level, and an option may hold several; a context holds its shapes as code blocks in its levels.",
+      "gain": "A one-line shape sits at `summary` and a long one at `detail`, so each reader gets what helps at their depth.",
+      "cost": "One more field per shape, and the writer judges each placement.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"shapes\": [{\"level\": \"summary\", \"lang\": \"json\", \"text\": \"…\"}, {\"level\": \"detail\", \"lang\": \"rust\", \"text\": \"…\"}]"
+        }
+      ]
+    },
+    "single": {
+      "summary": "One shape for each option, always shown with it.",
+      "gain": "Simple to write and read: every option shows its shape at every depth.",
+      "cost": "A long shape crowds the list of options, and a short one cannot show everything.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"code\": {\"summary\": \"…\", \"shape\": \"code.json: {…}\", \"gain\": \"…\", \"cost\": \"…\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "An option holds shapes, each at a level its writer chooses, and a context holds its shapes as code blocks in its levels.",
+  "chosen": {
+    "key": "levelled",
+    "because": "A short shape helps in the summary, and a long one belongs with the detail."
+  },
+  "rejected": {
+    "detail": "A one-line shape that would make the summary clear would be hidden.",
+    "single": "A long shape would crowd the options, and a short one cannot show everything."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "context": "12064106e223"
+    }
+  }
+}

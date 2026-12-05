@@ -1,0 +1,104 @@
+{
+  "title": "The settings of check-ins",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "The settings of **check-ins** (AUTO-D033): whether they are on, which areas they cover, when an area is due one, and what due does. They are kept in the spec, as the policies are.",
+    "overview": "`\"checkins\": {\"areas\": [...], \"due_after\": N, \"due\": \"note\"}` in `spec.json`; absent, check-ins are off. The areas covered are those named and those of a level of risk whose **policy** says that check-ins cover it (AUTO-D031). An area is due a check-in once N of its live items are covered by no check-in at their revision now. Due does nothing (the views show it), a note after each write and at the end of `check` (the default), or a warning, `A008 checkin-due`, which a check that denies warnings cannot pass. The owner may ask for a check-in on anything at any time. `amend spec --checkins-...` sets them; turning them off or easing them is a loosening (AUTO-D028).",
+    "detail": "\"After a number of changes in a covered area since its last check-in\" is counted as the live items of the area that no check-in covers at their current revision: an item new since the last check-in, or changed since, counts once, however often it changed. So an area turned on with no check-in yet is due at once when it holds N items. This reading is the agent's, taken on behalf of nikessel.\n\nThe settings were `[activity] checkin_after` in `spottor.toml`, a count of writes above recommend; they move into the spec beside the policies that name check-ins, so one write changes both and each change is recorded. This repository set `checkin_after = 20`; the spec sets no check-ins yet, until nikessel names the areas.",
+    "record": "Put to nikessel in chat on 2026-12-03 (batch 4, the rest, 4): \"an item, a suggestion to focus on high risk, optionally enforced. Proposed: which areas they cover (named areas, and the levels of risk whose policy says so); when one is due (after a number of changes in a covered area since its last check-in); what due does (nothing, a note, or a warning, which a push that denies warnings cannot pass); the author can ask for one on anything at any time.\" Answer: \"Agreed: the settings as proposed, a note by default.\"",
+    "refs": [
+      {
+        "item": "AUTO-D033",
+        "revision": "9a75cd924e2a"
+      },
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-D028",
+        "revision": "cee0f3ee6da4"
+      },
+      {
+        "item": "AUTO-D020",
+        "revision": "7d870cd5a1da"
+      }
+    ],
+    "as_of": {
+      "revision": "5ecbdbdec4ec"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which settings do check-ins have?",
+  "options": {
+    "enforced": {
+      "summary": "Check-ins enforced: a write in a covered area is refused while the area is due one.",
+      "gain": "No area runs ahead of what the owner understands.",
+      "cost": "The agent stops whenever the owner is away, and the owner cannot choose a lighter reminder."
+    },
+    "none": {
+      "summary": "No settings: the method guide suggests check-ins, and spottor counts nothing.",
+      "gain": "Nothing to build.",
+      "cost": "Nothing says when an area has run ahead of the last check-in on it."
+    },
+    "setting": {
+      "summary": "On or off; the areas they cover (named, and the areas of a level of risk whose policy says so); after how many changes in a covered area one is due; and what due does: nothing, a note (the default) or a warning.",
+      "gain": "Check-ins follow risk where a policy asks, and any area the owner names; a warning lets a push that denies warnings stop until the owner checks in.",
+      "cost": "Four settings to build and to explain, and a count of changes to keep for each area."
+    }
+  },
+  "ruling": "Check-ins are set in the spec: on or off, the areas they cover, after how many changes one is due, and what due does.",
+  "chosen": {
+    "key": "setting",
+    "because": "nikessel took the settings as proposed, with a note by default: check-ins on high risk are a suggestion, and a policy can enforce them."
+  },
+  "rejected": {
+    "enforced": "nikessel ruled that check-ins are not enforced: they are a setting.",
+    "none": "nikessel asked for check-ins as a setting, which says when one is due."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      },
+      "AUTO-D033": {
+        "revision": "9a75cd924e2a"
+      }
+    },
+    "terms": {
+      "check-in": "2285412a0c1d",
+      "due": "94e0121abe21",
+      "spec": "ccc01e7f959b"
+    }
+  }
+}

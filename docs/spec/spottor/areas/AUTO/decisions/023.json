@@ -1,0 +1,197 @@
+{
+  "title": "What a mode records",
+  "status": {
+    "active": {
+      "since": "2026-12-02"
+    }
+  },
+  "context": {
+    "summary": "The shape of a **mode**, the value each write records about how far the owner took part in it. It is how an issue is traced back to the decision behind it, who made that decision, and how it went through.",
+    "overview": "A **rung** is a step of the ladder `facts_only` < `options` < `recommend` < `autonomous` (AUTO-D007). `options` and `recommend` carry an order, `agent_first` or `owner_first`: whose view comes first. A ceiling compares rungs (AUTO-D010).\n\nAnswering AUTO-D007 again on 2026-11-30, nikessel asked for an enum in which only the possible states can be written, with nothing stored twice. It should also record whether the owner asked for more or argued first, and whether they took the agent's pick or chose otherwise.\n\nBeside the mode, the author records whom an agent wrote for and whether the owner handed the choice over (AUTO-D018).\n\nIt touches every write (AUTO-D017), the setup's default (AUTO-D010) and every record already written.",
+    "detail": "**What the order already says.** `agent_first` means the owner saw the agent's view before answering, so \"saw it first\" needs no field of its own.\n\n**Outcomes depend on what was shown.** \"Took the pick\" exists only where there was a pick, and \"kept my own answer\" only where the owner answered first. Each kind of question has its own outcomes.\n\n**Delegation is a grid.** Held on the author, delegation pairs with every rung: `facts_only` with a delegated author can be written but cannot happen, and `autonomous` with `kept` contradicts itself.\n\n**A default.** A write the owner answered has to name its outcome, which no setup can know ahead.\n\n**Seen after.** The owner who reads an item later is recorded by a review (REVIEW-D031), not by the mode.\n\n**Old records.** Writes made earlier hold no outcome. They can keep their old value, marked as old, or have one guessed.\n\n**Counting.** Every added value divides the same small number of items further; a count can roll values up by their prefix.",
+    "record": "nikessel answered AUTO-D007 afresh in batch 2 of the queue (2026-11-30): not a grid of axes but an enum, for accountability. The agent worked the shape through and put the three options to nikessel in chat the same day, with A as its pick; nikessel took A on 2026-12-02.\n\nThe item put to nikessel counted 22 values; the enum has 25, 13 and the 12 of them with `+discussed`. Every write before it was migrated to `before:OLD`, except the writes of batch 2's answers, which got their outcomes.",
+    "refs": [
+      {
+        "item": "AUTO-D007",
+        "revision": "591c159a1c6c"
+      },
+      {
+        "item": "AUTO-D018",
+        "revision": "0184ab7cec62"
+      },
+      {
+        "item": "AUTO-D017",
+        "revision": "e43f922551aa"
+      },
+      {
+        "item": "AUTO-D010",
+        "revision": "f21fbc45eb29"
+      },
+      {
+        "item": "REVIEW-D031",
+        "revision": "de97d7f54e11"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      }
+    ],
+    "as_of": {
+      "revision": "987514f29e00"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "104606677de7",
+        "to": "987514f29e00"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-02",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which shape should a write's mode take?",
+  "options": {
+    "enum": {
+      "summary": "One value per write naming what the owner saw and how they answered: outcomes per order under `options` and `recommend`, `delegated` apart from `autonomous`, `+discussed` on any value the owner saw. The author loses its delegation.",
+      "gain": "Only states that can happen can be written, nothing is stored twice, and a trace from an issue to who decided reads one value.",
+      "cost": "25 values plus unknown and old ones spread a count thin unless rolled up by prefix; a setup default can only be `autonomous`; every write record migrates.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "autonomous                             setup let the agent choose; you had not seen it\ndelegated                              you saw it, then told the agent \"you decide\"\nfacts_only                             your idea; the agent gave facts only\noptions:agent_first:picked|own         saw options, no pick; chose one | answered your own way\noptions:owner_first:kept|switched      answered first, saw options; kept yours | took one\nrecommend:agent_first:took|other|own   saw the agent's pick first; took it | another option | your own\nrecommend:owner_first:kept|took|other  answered first, saw the pick; kept yours | took it | another\n+discussed                             on any value you saw: you asked for more or argued first\nunknown:WHY\nbefore:OLD                             old records only (the old ladder value kept); no new write"
+        }
+      ]
+    },
+    "enum-author": {
+      "summary": "The same values, with delegation left on the author as AUTO-D018 rules, and a check that refuses the pairs that cannot happen.",
+      "gain": "AUTO-D018 stands as confirmed on 2026-11-30, and the author keeps its shape, so fewer records change.",
+      "cost": "One fact sits in two places, and only the check, not the type, rules out a delegated `facts_only`; a count must read two fields."
+    },
+    "ladder-outcome": {
+      "summary": "The old ladder kept, plus a field saying whose answer was taken: the owner's, the agent's, or unknown.",
+      "gain": "The least change: every old record stays valid and gains one field, and counts by rung keep their groups.",
+      "cost": "A grid with impossible pairs, such as `facts_only` with the agent's answer; no record of discussion; taking the pick looks like taking another option.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"mode\": {\"recommend\": \"agent_first\"}, \"outcome\": \"human\""
+        }
+      ]
+    }
+  },
+  "ruling": "A mode is one value that says what the owner saw and how they answered; writes made before keep their old value, marked as old.",
+  "chosen": {
+    "key": "enum",
+    "because": "Only its type rules out every impossible state, as the answer on AUTO-D007 asked, and `autonomous` with `kept` goes away."
+  },
+  "rejected": {
+    "enum-author": "It stores one fact twice, which the answer on AUTO-D007 asked not to do.",
+    "ladder-outcome": "It lets impossible states be written, and cannot tell whether the owner took the agent's choice."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "mode": "b10dea2ca93c",
+      "owner": "6c232331d24a"
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "title": "A rephrase is marked",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A change of wording still brings citing items back (REVIEW-D011), marked, so the reviewer knows a quick read will do.",
+    "overview": "The author marks an amendment as wording only with `spottor amend item ID --wording-only`, and the item records the step from its old revision to its new one. A due citation reads \"MODEL-D009 was rephrased (wording only)\" when a chain of such steps leads from the pinned revision to the current one. A change of meaning anywhere in the chain drops the mark. spottor trusts the author's mark: it cannot tell wording from meaning.",
+    "record": "F18 (2026-11-23) left open whether items citing a rephrased item are told. `--wording-only` was the lead's choice while building: the statement had no way to mark a rephrase but a hand edit, and CLI-D009 keeps one command for rewording (`least-confident.md`).",
+    "refs": [
+      {
+        "item": "REVIEW-D011",
+        "revision": "641e62e1f030"
+      },
+      {
+        "item": "CLI-D009",
+        "revision": "3e17a207c3cf"
+      }
+    ],
+    "as_of": {
+      "revision": "7c538c82d0e0",
+      "code": "858a34682e85"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "54e19acd8fab",
+        "to": "7c538c82d0e0"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-02",
+        "note": "NEED-018 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-018 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Not marking rephrases loosens (REVIEW-D011)."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a cited item changed only in its wording, THEN spottor SHALL mark its due citations as rephrased.",
+  "parents": [
+    {
+      "parent": "NEED-018",
+      "revision": "199a01bdeba5"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/reviewlog.rs::<ReviewLog>::rephrased",
+      "src/model/reviewlog.rs::<ReviewLog>::mark_rephrase",
+      "src/review/due.rs::current",
+      "src/cli/commands/amend.rs::mark_rephrase"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/review.rs::a_rephrase_is_marked_on_the_due_citation"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/reviewlog.rs::tests::a_chain_of_rephrases_leads_from_the_pin_to_now"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/reviewlog.rs::tests::a_change_of_meaning_after_a_rephrase_is_no_rephrase"
+      },
+      {
+        "class": "test",
+        "selector": "tests/commands.rs::an_amendment_marked_as_wording_only_brings_its_citers_back_as_rephrased"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "REVIEW-D011": {
+        "revision": "641e62e1f030"
+      }
+    },
+    "terms": {
+      "citation": "0d1c17b60d87",
+      "cite": "365950c154d5",
+      "due": "94e0121abe21",
+      "spottor": "582a21b00904"
+    }
+  }
+}

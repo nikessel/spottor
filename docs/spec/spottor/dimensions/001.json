@@ -1,0 +1,85 @@
+{
+  "title": "Runs cut short",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "context": {
+    "summary": "The fault of a run that stops before its writes finish: a crash, a power loss or a full disk. It holds spottor to git's bar for whole files (NEED-030).",
+    "overview": "A **dimension** is a condition the product runs under, with degrees from mildest to worst: here a whole run and a cut run. Each area says whether a dimension applies to it or why not. STORE meets this one; the areas that write through STORE point to it, and the areas that read and write no files are outside it.\n\nFor every dimension the bar is what git does, unless that is far out of scope, weighed by risk (F35). Where spottor does less, the context says so and why.",
+    "detail": "**How STORE meets it**, as git does: each file is written beside the old one, synced to disk, and renamed over it, so a reader finds the whole old file or the whole replacement, never part of one (STORE-R001). A full disk fails the write before the rename: the old file stays and the error is reported.\n\n```text\nwrite  items/001.json.tmp   ->  sync  ->  rename over items/001.json  ->  sync the directory\n```\n\nspottor's parse cache in the git directory can be rebuilt from the content at any time, so an entry that cannot be read is parsed again (STORE-R012).\n\n**Corner cut:** a command that writes several files is not atomic as a whole. A cut run can leave some files written and others not. `check` reports what no longer fits, and since spec files are under git, git shows and undoes the rest. Atomic commands would need a journal, which a tool whose runs are cheap to repeat does not warrant.",
+    "record": "Session 1, batch 10 (2026-11-24): toulmin 0.6.0 would not render the spec while its eight core dimensions were unanswered. nikessel ruled that spottor must survive a crash or power loss mid-write, at git's bar (F35). Process crash, power loss and full disk became this dimension; clock jump, CPU load and memory pressure are excluded in the spec's settings, each with its reason.",
+    "refs": [
+      {
+        "item": "NEED-030",
+        "revision": "e4a63df1e3d3"
+      },
+      {
+        "item": "STORE-R001",
+        "revision": "f32af8e9cec8"
+      },
+      {
+        "item": "STORE-R012",
+        "revision": "e219bfd3276e"
+      }
+    ],
+    "as_of": {
+      "revision": "b3ebb1964d2c"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "kind": "fault",
+  "meaning": "A run stops before its writes finish, because the process crashes, the host loses power or the disk is full.",
+  "degrees": [
+    "whole run",
+    "cut run"
+  ]
+}

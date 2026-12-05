@@ -1,0 +1,203 @@
+{
+  "title": "Whose active time is totalled",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "AUTO-R017 says spottor totals the active time of each spec, but spottor totals each owner's time within the one spec it runs on, and nothing ties time to a rung.",
+    "overview": "Active time is the sum of the periods in the activity log, where a **period** is a span in which the owner was active (AUTO-D001).\n\nAUTO-R017: \"spottor SHALL total the active time of each spec from the activity log.\" `spottor stats active` prints each owner's total from the log of the spec it runs on; its test is named `active_time_is_totalled_per_owner`. There is no total across owners, and no total across specs.\n\nAUTO-R017 cited AUTO-D013, which totalled per rung \"the active time of the human\", as SG-AUTO-06 drafted it. AUTO-D021 superseded it: spottor makes no report of cost by mode, so nothing ties time to a rung.\n\n**Suggested:** owner. It is what the code does, and with one owner per spec it equals the spec's total; time per rung belongs to a study of cost, which AUTO-D021 leaves out of spottor.\n\n**Why you:** it decides what the time measure of F46 reports, and rewording a requirement is yours to approve.",
+    "record": "Listed by the fidelity review of the build (2026-11-25) under \"Statements that claim more than their decisions\" in `least-confident.md`. No brief was written for it. This spec has no activity log yet, so the report has never run on real periods here.",
+    "refs": [
+      {
+        "item": "AUTO-R017",
+        "revision": "b29327bf6662"
+      },
+      {
+        "item": "AUTO-D013",
+        "revision": "0ce38ac68a5c"
+      },
+      {
+        "item": "NEED-031",
+        "revision": "19cecf2b7095"
+      },
+      {
+        "item": "AUTO-D021",
+        "revision": "446002e23dbb"
+      }
+    ],
+    "as_of": {
+      "revision": "1dc1f082abdf"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "aa76f965c258",
+        "to": "1dc1f082abdf"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Should spottor total the active time of each owner, of each spec, or of each rung?",
+  "options": {
+    "owner": {
+      "summary": "Reword AUTO-R017 to the active time of each owner in a spec.",
+      "gain": "The statement matches the code and its test; nothing to build.",
+      "cost": "Time per rung stays unbuilt, so a study of cost has to split the time itself.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL total the active time of each owner from the activity log of a spec."
+        }
+      ]
+    },
+    "rung": {
+      "summary": "Total active time per rung: the time of the periods in which writes of each mode were made, as SG-AUTO-06 drafted.",
+      "gain": "A study of cost can set time against modes, which F45 and F46 together ask for.",
+      "cost": "A period holds writes of several modes, so its time has to be split by a rule that is a guess; more code and a test; it reports by mode, which AUTO-D021 leaves out.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor stats active --by-rung\nmode                 active\noptions:owner_first  14h05m"
+        }
+      ]
+    },
+    "spec": {
+      "summary": "Keep the wording, and add the spec's total, all owners together, to `stats active`.",
+      "gain": "The statement stays; a team sees one number for the spec beside each person's.",
+      "cost": "Two people working at once count the hour twice, or overlaps across owners have to be merged; one more line of output.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "nikessel active 12h40m\nspec active 12h40m"
+        }
+      ]
+    }
+  }
+}

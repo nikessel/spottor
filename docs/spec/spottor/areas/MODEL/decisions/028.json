@@ -1,0 +1,156 @@
+{
+  "title": "How a context points into a report",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "A context should point to a report rather than repeat it, but a report can run to pages. This decides how a reference can point to the part that matters, and how spottor notices when the report no longer says it.",
+    "overview": "A **reference** is an entry in a context's `refs` that names an item. A **pin** is the revision of that item when the context was written; when the item changes, the context is due for another look (REVIEW-D022). A report's revision is a hash of its whole markdown (MODEL-D019).\n\nA pin says that the report changed, not whether the part the context relied on still holds. And a reader sent to a twenty-page report has to find the part themselves.\n\nIt touches the reports (EV-001 to EV-006), the due check, the views and the viewer, which show references, and the guide's rule to reference rather than repeat.",
+    "detail": "**Scenario.** AUTO-D001 relies on one sentence of the research on time (EV-005): that nothing records keyboard or mouse input. Later the report gains a section on input tools, and the sentence goes.\n- A copied sentence: `check` no longer finds it and says so.\n- A heading: the selector still resolves, and nothing says the sentence went.\n- The id alone: the pin changes, the context is due, and the reader rereads the whole report.\n\n**Hard cases.**\n- Line breaks and runs of spaces in the markdown differ from the copied text.\n- Markdown marks such as `**` inside the sentence.\n- A reference to an item that is not a report, which has no markdown to quote.\n\n```json\n{\"item\": \"EV-005\", \"revision\": \"…\", \"quote\": \"Nothing records keyboard or mouse input, …\"}\n```",
+    "record": "The first draft of the context design (commit f6c6373, 2026-11-26) held references as a list of ids, and asked writers to put a report's id in `refs` and say in one sentence what it shows, rather than copy it. Round 1 (2026-11-26) took up how a reference reaches into a report.",
+    "refs": [
+      {
+        "item": "REVIEW-D022",
+        "revision": "1ab6c1a4d52e"
+      },
+      {
+        "item": "MODEL-D019",
+        "revision": "1912ba710369"
+      },
+      {
+        "item": "MODEL-R023",
+        "revision": "c0466d9f131f"
+      },
+      {
+        "item": "MODEL-R024",
+        "revision": "bb95dea7f3af"
+      },
+      {
+        "item": "EV-005",
+        "revision": "6b94bc838eec"
+      }
+    ],
+    "as_of": {
+      "revision": "7d49f9781648"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a context point a reader to the part of a report that matters?",
+  "options": {
+    "id": {
+      "summary": "A reference names the report and its pin, and nothing more.",
+      "gain": "Nothing to keep in step but the pin, which spottor sets by itself.",
+      "cost": "The reader has to read the whole report to find the part that matters.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"item\": \"EV-005\", \"revision\": \"…\"}"
+        }
+      ]
+    },
+    "quote": {
+      "summary": "A reference may carry one sentence copied from the report, shown inline; `check` holds it to the report's text.",
+      "gain": "The reader sees the sentence that matters without opening the report, and `check` fails when the report no longer says it.",
+      "cost": "The copy must match the report's text and marks, and fixing it is extra work each time the report is reworded.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"item\": \"EV-005\", \"revision\": \"…\", \"quote\": \"Nothing records keyboard or mouse input, …\"}"
+        }
+      ]
+    },
+    "section": {
+      "summary": "A reference may carry a selector into the report's markdown, such as a heading.",
+      "gain": "Nothing is copied, and the selector survives rewording within the section.",
+      "cost": "It points at a section, not at the sentence, so the reader opens the report; a renamed heading breaks it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"item\": \"EV-005\", \"revision\": \"…\", \"section\": \"## What the transcripts show\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "A reference names an item with a pin, and may carry a sentence quoted from a report, which check holds to the report.",
+  "chosen": {
+    "key": "quote",
+    "because": "The reader sees the one sentence that matters, and check finds it when the report no longer says it."
+  },
+  "rejected": {
+    "id": "The reader has to read the whole report to find the part that matters.",
+    "section": "It points at a section, not at the sentence, and the reader has to open the report."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "pin": "b2330f76ed97",
+      "reference": "7ddb9ba4c29a"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "title": "A lock by hand says why",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A lock by hand has no release to point to, so it records the reason given; an unlock records its reason too, since it takes a lock away (MODEL-D043).",
+    "overview": "`--locked WHY` and `--unlocked WHY` take a reason that is not empty. The lock holds it (`\"why\"`), and the write that locked or unlocked the item holds it as well (`writes[].why`), so it stays once the lock is gone. Each is a write of its own; an unlock also needs `--loosen` (AUTO-R031).",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "MODEL-R030",
+        "revision": "3ac791ccef78"
+      },
+      {
+        "item": "AUTO-R031",
+        "revision": "64998a640298"
+      }
+    ],
+    "as_of": {
+      "revision": "47b4f12dd16e",
+      "code": "1d8dba36f80f"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN an author locks or unlocks an item by hand, spottor SHALL record why.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "69b68f13bd1f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/cli/commands/amend.rs::AmendItemArgs",
+      "src/cli/commands/amend.rs::lock",
+      "src/cli/commands/apply.rs::transact_why",
+      "src/model/history.rs::WriteRecord",
+      "src/write/mod.rs::record"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/lock.rs::locking_by_hand_needs_a_reason"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "author": "bcff882fca72",
+      "spottor": "582a21b00904"
+    }
+  }
+}

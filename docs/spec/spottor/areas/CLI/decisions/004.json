@@ -1,0 +1,211 @@
+{
+  "title": "What happens to a write that would add an error",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "What happens when a write would leave the spec with an error it did not have before: write nothing, or write it and report. It sets whether a spec can get worse through spottor's own commands, which agents run many times a day (NEED-016).",
+    "overview": "Every write goes through one **transaction**: spottor builds the spec as it would be after the write, runs every check on it, and only then writes the files. An **error** is a diagnostic at the deny level, after the configuration has set the levels (CLI-D006).\n\nThe question is what an error found at that point does. A spec may already hold errors, from a hand edit or a change of rules, so an error the write adds has to be told from one already there.\n\nIt touches the dry run (CLI-R002), renames and moves, which shift errors from one id to another (F20), and the ceiling on modes, which also turns writes away (AUTO-R005).",
+    "detail": "**Scenario.** An agent runs `spottor new need --title Fast --statement \"The user gets a report.\"`. The statement follows no requirement pattern. Either nothing is written and the error is listed, or the item is written and `check` reports the error afterwards.\n\n**Hard cases.**\n- **Errors already there.** A spec with an error from a hand edit must not block every other write; only what the write adds counts.\n- **Errors that move.** In F20, toulmin 0.6.0 turned down a rename of a spec because the errors it already had counted as new under the new path. An error that only moves with an item is the same error.\n- **A second error of a code on the same item** is new, though one of that code was there.\n- **Writes that are only right together**, such as an item and the item it must cite.\n\n**Comparable tools.** A database refuses a write that breaks a constraint and leaves the table as it was. An editor saves whatever it is given, and a linter reports later.",
+    "record": "Draft SG-CLI-02 (2026-11-25), in the auto group of EV-006: proposals that follow from a ruling already made. The draft cited F20 (2026-11-23): a spec rename in toulmin 0.6.0 was turned down for errors the spec already had, so the spec was moved by hand with `git mv`, and its old name was not recorded.",
+    "refs": [
+      {
+        "item": "NEED-016",
+        "revision": "4fab72da5cde"
+      },
+      {
+        "item": "CLI-D006",
+        "revision": "f9c02e6c21c0"
+      },
+      {
+        "item": "AUTO-R005",
+        "revision": "b520a1f3108e"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab",
+        "quote": "The agent writes it unless a title reads wrong to you."
+      }
+    ],
+    "as_of": {
+      "revision": "dec8a1c83783"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): Writing a write that adds an error, with a report, loosens a refusal."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What happens to a write that would add an error to the spec?",
+  "options": {
+    "refuse": {
+      "summary": "Check the spec as it would be; if the write adds an error, write nothing and list the errors it would add.",
+      "gain": "An agent never leaves the spec worse than it found it; each error reaches the author who caused it, when it is cheapest to fix.",
+      "cost": "Every write runs the whole check, which takes time; writes that are only right together must be made in an order that is right at each step.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: the change adds 1 error(s); nothing was written"
+        }
+      ]
+    },
+    "warn": {
+      "summary": "Write it, and report the errors it added, as `check` would.",
+      "gain": "Nothing blocks the author; writes that are only right together can come in any order; each write is cheaper.",
+      "cost": "Errors pile up when nobody reads the report, and an agent's run can end with the spec worse than it began.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "created NEED-033; warning: it adds 1 error (not-a-requirement-pattern)"
+        }
+      ]
+    }
+  },
+  "ruling": "Each write is checked before it is written, and one that adds an error writes nothing.",
+  "chosen": {
+    "key": "refuse",
+    "because": "An agent then never leaves the spec worse than it found it."
+  },
+  "rejected": {
+    "warn": "Errors would pile up."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
+}

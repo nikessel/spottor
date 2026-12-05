@@ -1,0 +1,101 @@
+{
+  "title": "Which releases start a review",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "Every release starts a **review**, a check-in, of the items it ships that are not locked; the policy of each level of risk says who answers it.",
+    "overview": "`release VERSION` writes `CHK-NNN`, proposed, covering each live decision and requirement that is not locked and that no release review covers at its revision now. `release answer CHK-NNN` answers items `--locked`, `--unlocked` or `--rerate ID=RATING|RISK`; `--rest locked|unlocked` answers the others, so `--rest unlocked` alone settles a review in one write that changes nothing. The review is active once every item is answered. A policy's `release_review` is `owner` (an answer at `autonomous` or `delegated` is refused), `agent` (anyone; also when unset) or `none` (the review leaves its items out).",
+    "detail": "A lock from a review is `{\"revision\", \"at\": VERSION}`, at the revision the release shipped. Leaving an item unlocked in a review is part of the review, not a loosening; taking a lock off outside one still is. A review counts not towards due check-ins: it asks about lock-in, not what the owner understands.",
+    "record": "Asked in batch 4 (2026-12-03), \"releases, the rest\", 1: A, only a major release; B, every release; C, a setting. nikessel: \"B, every release, and when and how a review is done is configurable. ... automated reviews at some levels, a review by the owner every time for high risk. That is up to each spec.\" The main session then ruled that no answer is the default: the write must say --rest locked or unlocked.",
+    "refs": [
+      {
+        "item": "MODEL-D043",
+        "revision": "4c05fd3e504f"
+      },
+      {
+        "item": "AUTO-D031",
+        "revision": "ff4829881d25"
+      },
+      {
+        "item": "AUTO-D033",
+        "revision": "9a75cd924e2a"
+      }
+    ],
+    "as_of": {
+      "revision": "4f3b2589ea1b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:took+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which releases start a review of what users may now rely on?",
+  "options": {
+    "every": {
+      "summary": "Every release, over the items it ships that are not locked yet. Each is answered locked, not locked or with a new lock-in or risk, and the policy of each level says who answers.",
+      "gain": "A change to what an earlier release added is checked, whatever release added it.",
+      "cost": "More reviews, each short; a patch that changed two items asks about two."
+    },
+    "major": {
+      "summary": "Only a major release.",
+      "gain": "Fewer reviews.",
+      "cost": "A field added in 1.3.0 stays unlocked until 2.0.0, so a change to it in between warns of nothing."
+    },
+    "setting": {
+      "summary": "A setting in the spec, every release by default.",
+      "gain": "Each spec sets it.",
+      "cost": "One more setting."
+    }
+  },
+  "ruling": "Every release starts a review of the items it ships that are not locked, done as the policy of each level of risk sets.",
+  "chosen": {
+    "key": "every",
+    "because": "nikessel took it, with how a review is done set by each level of risk."
+  },
+  "rejected": {
+    "major": "nikessel: \"Major releases only is wrong.\"",
+    "setting": "nikessel set how a review is done per level of risk instead."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "AUTO-D031": {
+        "revision": "ff4829881d25"
+      },
+      "MODEL-D043": {
+        "revision": "4c05fd3e504f"
+      }
+    },
+    "terms": {
+      "policy": "6a2ca2873e01",
+      "release": "a589ff5aca47",
+      "review": "c2a1ec96b178",
+      "risk": "7529d6913830"
+    }
+  }
+}

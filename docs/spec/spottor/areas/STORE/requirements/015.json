@@ -1,0 +1,201 @@
+{
+  "title": "The spec around the run",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Commands run inside a spec, such as `show` from its `needs/`, act on that spec, even when the repository holds others.",
+    "overview": "The spec around a directory is the nearest directory at or above it that holds `spec.json`, no higher than the root; a spec above the root is not the repository's. For a spec inside another's directory, the inner one counts. `--spec` and `--repo` come first.",
+    "refs": [
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      },
+      {
+        "item": "STORE-R016",
+        "revision": "7644e04d588e"
+      }
+    ],
+    "as_of": {
+      "revision": "228c0361180f",
+      "code": "d2c811e1aab9"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "f8dde5c06bce",
+        "to": "228c0361180f"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-12-02",
+        "note": "NEED-022 was reworded into the pattern of a need (LANG-D011), with the meaning kept. Read against it, this requirement still refines it as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "NEED-022 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Runs inside a spec directory rely on finding it; scripts break if not."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN spottor runs inside the directory of a spec, spottor SHALL use that spec.",
+  "parents": [
+    {
+      "parent": "NEED-022",
+      "revision": "eb676e944a1b"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/store/repo.rs::<Repo>::spec_around",
+      "src/cli/env.rs::<Env>::specs"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/store.rs::a_run_inside_a_spec_uses_that_spec_though_the_repository_holds_two"
+      },
+      {
+        "class": "test",
+        "selector": "src/store/repo.rs::tests::the_spec_around_a_directory_is_found_no_higher_than_the_root"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "STORE-D010": {
+        "revision": "37e2873ccc72"
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  }
+}

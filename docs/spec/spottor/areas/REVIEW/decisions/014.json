@@ -1,0 +1,240 @@
+{
+  "title": "What a deferral can apply to",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A deferral puts one act off until a date or an event. This decides what it can be put on: a single item, a whole area, and a review that has come due. It sets how much an author writes to plan a wait, and what the record shows of reviews put off.",
+    "overview": "A **deferral** waits on one act (decide, build, review or refine) until a point brings it back (REVIEW-D008, REVIEW-D009). An **area** is a part of the spec with its own items, such as `MODEL` or `VIEW`. To **snooze** is to defer a review that is due.\n\nMost items can be deferred (REVIEW-D023), for as long as the author says (REVIEW-D024). F40 adds a case it does not cover: \"when one area is implemented, the design of another comes due\".\n\nIt touches where a deferral is stored, what a deferral holds back while it waits (REVIEW-D016), what happens when it comes back (REVIEW-D015), and the events that name an area, such as `STORE:built`.",
+    "detail": "**Scenarios.**\n- The build of the area `VIEW` waits until `STORE` is built. On items alone, that is one deferral for each of its 13 requirements. On the area, it is one.\n- An assumption's review point comes while the author works on another area. They put the review off two weeks.\n- The refinement of a need waits on a report about its users.\n\n**Hard cases.**\n- A requirement is added to an area whose build waits. With a deferral per item, it waits only if someone remembers to add one.\n- An item deferred on its own, inside an area deferred as a whole, holds two waits.\n- A review put off five times in a row. Unless each time is recorded, it looks like a review done once.\n- Without a snooze, the only way to clear a due review is to do it, or to move the grade's point, which records a review that did not happen.\n\n**toulmin 0.6.0** had no deferral of an item or an area. An assumption came back at a date, a spike or a need; every proposed item carried a date it came back at.",
+    "record": "F40 (2026-11-25, session 2, batch 4): good tooling for deferring work; nothing deferred may be forgotten. Batches 5 and 6 settled that most items can be deferred, always to a date or an event (REVIEW-D001).\n\nSession 2, batch 12, question 2 (2026-11-25) asked it, with three options: any item, each on its own; any item and an area as a whole; and also a due review, recorded as a snooze. nikessel answered questions 1 and 3 of that batch; this one went unanswered into the agent's draft spec as draft SG-GRND-08.",
+    "refs": [
+      {
+        "item": "REVIEW-D023",
+        "revision": "64932e138e5e"
+      },
+      {
+        "item": "REVIEW-D008",
+        "revision": "5e2c1572294a"
+      },
+      {
+        "item": "REVIEW-D016",
+        "revision": "9186872592c0"
+      },
+      {
+        "item": "REVIEW-D015",
+        "revision": "e6be5ebf66f4"
+      },
+      {
+        "item": "REVIEW-R016",
+        "revision": "9ffc8dddc286"
+      },
+      {
+        "item": "REVIEW-R017",
+        "revision": "fef6ae2f059b"
+      }
+    ],
+    "as_of": {
+      "revision": "f7b627ecd96c"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Deferrals of areas and of due reviews are on disk; dropping them makes users' deferrals invalid."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Besides an item on its own, what else can a deferral be put on?",
+  "options": {
+    "all": {
+      "summary": "A deferral can be put on any item, on an area as a whole, and on a review that is due, each one recorded.",
+      "gain": "One wait for a whole area, items added later included; a review put off again and again shows in the record.",
+      "cost": "Three targets to understand; an item can wait through its own deferral and its area's, so finding why it waits means looking in two places.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor defer VIEW --act build --until STORE:built --reason \"...\"\nspottor defer MODEL-A001 --act review --until 2026-12-15 --reason \"...\""
+        }
+      ]
+    },
+    "areas": {
+      "summary": "A deferral can be put on an item or an area; a due review is either done or its point moved, with no snooze.",
+      "gain": "One wait for a whole area; a due review stays due until it is read, so reviews are not put off lightly.",
+      "cost": "An author who cannot review yet has to move the grade's point, which records a review that did not happen, so putting it off leaves no trace.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor defer VIEW --act build --until STORE:built --reason \"...\"   # an area; no --act review"
+        }
+      ]
+    },
+    "items": {
+      "summary": "A deferral can be put on an item only; an area waits through a deferral on each of its items.",
+      "gain": "One place to look for why an item waits; one rule; nothing is deferred that does not name itself.",
+      "cost": "The wait of an area is written once per item and has to be added to each new item; a due review can only be done or its point moved.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "for r in VIEW-R001 ... VIEW-R013: spottor defer $r --act build --until STORE:built --reason \"...\""
+        }
+      ]
+    }
+  },
+  "ruling": "Any item, an area as a whole, and a due review can be deferred, and each deferral is recorded.",
+  "chosen": {
+    "key": "all",
+    "because": "A whole area often waits on another, and a review put off again and again then shows."
+  },
+  "rejected": {
+    "areas": "A snooze is the most common deferral, and without one a review put off would look like a review done.",
+    "items": "The wait of an area would then be written into each of its items."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "defer": "7533b6f3e388",
+      "deferral": "cc0435d8e814",
+      "due": "94e0121abe21",
+      "review": "c2a1ec96b178"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

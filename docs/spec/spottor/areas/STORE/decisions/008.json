@@ -1,0 +1,220 @@
+{
+  "title": "Whether spec files may be edited by hand",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Whether a person or an agent may change a spec file directly, in an editor or with a script, rather than through spottor's commands. Every git merge, rebase and resolved conflict already writes spec files without spottor, so the answer decides how spottor treats a file it did not write.",
+    "overview": "A write through a command records an **act**, a **mode** (how much the agent decided) and an author, and checks the result before it lands. A hand edit records none of these; git still records the commit.\n\nHand edits happen for ordinary reasons:\n- git merges two branches that changed the same spec, or a person resolves a conflict;\n- a person fixes a file that no longer reads;\n- an agent changes many files at once with a search and replace.\n\nWhat a hand edit can get wrong: the JSON syntax, the canonical form, a link kept on one side only, an id held twice, a field that does not exist.\n\nIt touches NEED-020 (a check never passes on a misread file), DIM-003 (malformed files), STORE-R004 and STORE-R005, and the record of modes that F45 compares (NEED-003).",
+    "detail": "**Scenario.** Two branches each amend `STORE-D005`. git merges them with a conflict in `decisions/005.json`. A person resolves it in an editor and commits. If hand edits were refused, spottor would have to tell this merge from any other edit, or refuse the merged spec.\n\n**Telling a tool's write from a hand edit.** It needs a mark only the tool makes, such as a hash of each file kept in a record. Any merge, rebase or checkout of an older file breaks the mark.\n\n**What checks can catch.** Text that does not parse, a value of the wrong shape, an unknown field, a file not in canonical form, an id held twice, a link with one side. They cannot catch a well-formed change to a statement that no command recorded: git's history is then the only record of who made it.\n\n**Comparable tools.** git lets a user edit `.git/config` by hand, and `git config` does the same through a command. Terraform asks that its state file never be edited by hand, and gives commands for every change.",
+    "record": "Draft SG-STOR-05, in the draft spec of 2026-11-25 (EV-006), proposed an answer as one that follows from rulings already made: malformed files are never loaded in part (DIM-003). The draft also had the guide still tell agents to write through spottor.",
+    "refs": [
+      {
+        "item": "NEED-020",
+        "revision": "c809e913f3b7"
+      },
+      {
+        "item": "DIM-003",
+        "revision": "8944524c046a"
+      },
+      {
+        "item": "STORE-R004",
+        "revision": "209b1e93bc7e"
+      },
+      {
+        "item": "STORE-R005",
+        "revision": "12334f2ed107"
+      },
+      {
+        "item": "NEED-003",
+        "revision": "4a6915c315f4"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "ff60af4aaabf"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Refusing hand edits would break merges and every program that writes spec files."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "May a person or an agent edit a spec file by hand, without the commands of spottor?",
+  "options": {
+    "allowed": {
+      "summary": "A spec file may be edited by hand, and `check` reports what an edit got wrong.",
+      "gain": "Merges, resolved conflicts and quick fixes need no tool; the files stay the interface that other programs read (NEED-021).",
+      "cost": "A hand edit records no mode or author, so the record of modes misses it; the checks have to catch every way an edit can break a file.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "$EDITOR docs/spec/areas/STORE/decisions/005.json && spottor check"
+        }
+      ]
+    },
+    "refuse": {
+      "summary": "spottor refuses a file it did not write, told by a mark that each of its writes leaves.",
+      "gain": "Every change has a write with its mode and author, so the record of modes is complete; nothing reaches the spec past the checks.",
+      "cost": "Each merge and resolved conflict would be refused, and a malformed file could not be fixed by hand; the mark is more state to keep.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: decisions/005.json was not written by spottor (its mark does not match)"
+        }
+      ]
+    }
+  },
+  "ruling": "A spec file may be edited by hand, and the check reports what a hand edit got wrong.",
+  "chosen": {
+    "key": "allowed",
+    "because": "A merge is a hand edit, and refusing them helps nobody."
+  },
+  "rejected": {
+    "refuse": "A merge is a hand edit, so each merge would then be refused."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec file": "fc2de8caafd1"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+  }
+}

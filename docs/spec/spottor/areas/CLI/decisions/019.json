@@ -1,0 +1,186 @@
+{
+  "title": "Where a path typed on the command line is read from",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "When spottor runs in a subdirectory and a user types a path, such as `--impl ../lib.rs::pick`, where that path is read from. spottor runs from any directory of a repository (STORE-D010), so one typed path can name two different files.",
+    "overview": "A **selector** names content that a requirement anchors: a directory, a file, a range of lines, a heading, or a Rust symbol, such as `src/cli/env.rs::here`. Selectors are stored relative to the repository root, so the spec reads the same from anywhere.\n\nA user types selectors to `anchor` (`--impl`, `--enforcer`, `--remove`). A shell completes a path from the current directory. `lint:NAME` names a lint in the root `Cargo.toml` and has no directory part.\n\nIt touches the spec found around the run (STORE-D010), NEED-022, and the guide on commands.",
+    "detail": "**Scenario.** In `src/cli/`, a user types `spottor anchor CLI-R019 --impl env.rs::here`, after the shell completed `env.rs`. Read from the current directory, it names `src/cli/env.rs`. Read from the root, it names `env.rs` at the root, which does not exist, or worse, another file that does.\n\n**Hard cases.**\n- `..` that leads above the root.\n- `--remove` of content that is gone: the path must be resolved by its text, since there is no file to look at.\n- Scripts and agents that pass paths from the root, whatever directory they run in.\n\n**Comparable tools.** Cargo reads `--manifest-path` and other path flags from the current directory. git reads a pathspec from the current directory, and one written `:/path` from the root.",
+    "record": "The question came up on 2026-11-26, when spottor was made to run from any directory of a repository (the answers on decision context, `options/decision-context-batch-1.md`). Part 3 of `context-writing.md` set out its two options with the other items of that change.",
+    "refs": [
+      {
+        "item": "STORE-D010",
+        "revision": "37e2873ccc72"
+      },
+      {
+        "item": "NEED-022",
+        "revision": "eb676e944a1b"
+      }
+    ],
+    "as_of": {
+      "revision": "46e705716fbc"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to major as if released (batch 4): Scripts in subdirectories pass paths read from there; reading them from the root breaks them."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where is a path typed on the command line read from?",
+  "options": {
+    "here": {
+      "summary": "From the directory where spottor runs, as Cargo does, and stored relative to the root.",
+      "gain": "A path the shell completed names the file the shell meant; it agrees with how Cargo and git read paths.",
+      "cost": "The same command line gives different selectors in different directories, so a script must run from a known place.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "cd src/cli && spottor anchor CLI-R019 --impl env.rs::here    # stored as src/cli/env.rs::here"
+        }
+      ]
+    },
+    "root": {
+      "summary": "From the root of the repository, wherever spottor runs.",
+      "gain": "A command line means the same in every directory; a selector is typed as it is stored.",
+      "cost": "A path the shell completed in a subdirectory names the wrong file, or none.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "cd src/cli && spottor anchor CLI-R019 --impl src/cli/env.rs::here"
+        }
+      ]
+    }
+  },
+  "ruling": "A path typed on the command line is read from the directory where spottor runs, and stored from the root of the repository.",
+  "chosen": {
+    "key": "here",
+    "because": "A path typed in a subdirectory then means what the shell means by it. nikessel asked that a typed path be read as Cargo reads it, wherever spottor runs."
+  },
+  "rejected": {
+    "root": "A path the shell completed in a subdirectory would name the wrong file."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

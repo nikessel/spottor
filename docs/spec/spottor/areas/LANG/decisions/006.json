@@ -1,0 +1,210 @@
+{
+  "title": "How a response that joins two acts is reported",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A requirement's **response** is what follows `SHALL`. One that joins two acts with \"and\" or \"or\" holds two claims, and a failing test does not say which broke. The question is how firmly spottor holds a response to one act.",
+    "overview": "It applies to the responses of requirements, and of needs: what follows \"to\" (LANG-D011). An **allow** is an entry on an item that names a diagnostic code and the reason it does not apply there.\n\nThe hard part: \"and\" and \"or\" do not always join acts. \"Each file and directory\", or \"read or written\", can name one aim. A check that reads words, not meaning, cannot tell these apart.\n\nA **warning** is reported and passes unless the configuration makes warnings fail; an **error** fails the check, and spottor refuses a write that adds one.\n\nIt touches LANG-R005, the allows on items, and NEED-017 (each statement reads one way).",
+    "detail": "**Scenario.** \"spottor SHALL refuse the write and name the errors it adds.\" One act or two? Split, it is two requirements, each with its own test. Kept, a test that fails on the second half shows as a failure of the whole.\n\n**What 0.6.0 did.** It warned on a joined response, and an item could carry an allow with its reason. Under it, 17 of this spec's needs carried such an allow.",
+    "record": "Draft SG-LANG-06 of the draft spec (EV-006, 2026-11-25) put it, as a rule of 0.6.0. No session asked it.",
+    "refs": [
+      {
+        "item": "LANG-R005",
+        "revision": "e8ddea53ec78"
+      },
+      {
+        "item": "LANG-D011",
+        "revision": "035aa842198b"
+      },
+      {
+        "item": "NEED-017",
+        "revision": "443f2a0ade79"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "6aefcf76114b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A configurable lint: dropping it loosens, and a stricter default can be set back in [lints]."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should spottor report a response that joins two acts?",
+  "options": {
+    "error": {
+      "summary": "A joined response is an error, and a write that adds one is refused.",
+      "gain": "No requirement holds two claims: each act gets its own statement and its own test.",
+      "cost": "A single aim that needs two words joined has to be split or reworded, with no way to record why.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: the response joins acts with \"and\""
+        }
+      ]
+    },
+    "warn": {
+      "summary": "A joined response is a warning, unless an allow on the item gives the reason.",
+      "gain": "The author is told, and can keep a joined aim with its reason on record.",
+      "cost": "A warning can be ignored where warnings pass, and an allow with a weak reason silences it for good.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"allow\": {\"L005\": \"The joined words name parts of one aim.\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "A response that joins acts is a warning, unless an allow on the item gives the reason.",
+  "chosen": {
+    "key": "warn",
+    "because": "Two acts in one requirement hide which one fails, so a joined response is reported, and an allow keeps a joined aim with its reason."
+  },
+  "rejected": {
+    "error": "Some single aims need two words joined."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
+}

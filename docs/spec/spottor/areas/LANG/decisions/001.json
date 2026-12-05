@@ -1,0 +1,208 @@
+{
+  "title": "Which terms the texts of an area read",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Which dictionary terms the texts of an area may use: its own, the spec's, and perhaps those of the areas it depends on. A **term** is a word or phrase whose one meaning a dictionary fixes, so this sets where a word's meaning is looked up, and whether one word can mean two things in one spec.",
+    "overview": "An **area** groups the items of one part of a spec under a code (`MODEL`, `LANG`) and lists the areas it **may depend on**: those whose items its own items may cite. A spec has one dictionary, and each area may have one of its own.\n\nThe case behind it (F38): in db2, nikessel's example, \"commit\" meant committing a transaction in the part modelled on Postgres, and creating and hashing objects in the part modelled on git. The git part depended on the Postgres part, and both defined the word.\n\nIt touches:\n- every check of a word (LANG-R001) and the error for a term of another area (LANG-R010);\n- the record of the terms an item uses, which looks each term up where the item reads it (LANG-D008);\n- where a term is defined: in the spec, in an area, or built in.",
+    "detail": "**Scenario.** Area `GIT` may depend on area `PG`, and both define `commit`. A requirement of `GIT` reads \"IF a commit fails, THEN ...\". Which definition does a reader take, and what does the check say?\n\n**Hard cases.**\n- A word that only `PG` defines, used in `GIT`: an error, a plain word, or a term `GIT` reads?\n- Moving a term from an area to the spec, or back, changes which texts may use it.\n- A word with one meaning in every area belongs in the spec; a word with two meanings needs a qualifier, such as \"Postgres commit\", on at least one side.\n- A spec-wide item, such as a need, sits in no area: it reads the spec's terms, and the question is which area terms, if any, it may use.\n\n**What 0.6.0 did.** An area read the terms of the areas it may depend on, and one word defined in two of them was reported as a clash. So two areas could define a word differently only if neither could depend on the other.\n\n**Comparable practice.** Domain-driven design gives each bounded context its own language, and translates at the boundary between two contexts rather than sharing words.",
+    "record": "F38 was raised in session 2, batch 3 (2026-11-24): areas stay, partly because each area has its own words, with db2's \"commit\" as the case. Where terms live, and how an area's definition relates to the spec's, was left to the session on language.\n\nAsides of 2026-11-25 added to it:\n- batch 5: an area names another area's word so the two are told apart, such as \"Postgres commit\", and may rename its own to \"git commit\". Ideally a word has one meaning in the spec; where it cannot, a word might have a base meaning and refinements for its contexts, perhaps held in the type system.\n- batch 6: qualifying is enforced on both sides. Within one area, if \"Postgres commit\" exists, bare \"commit\" may not stand for git's commit.\n- batch 9: a word goes in the spec's dictionary unless it needs more than one definition; an area defines a word only where it is ambiguous across areas.\n\nDraft SG-LANG-02 of the draft spec (EV-006, 2026-11-25) put the question.",
+    "refs": [
+      {
+        "item": "LANG-R010",
+        "revision": "792fddc501ed"
+      },
+      {
+        "item": "LANG-R001",
+        "revision": "6c6be6409725"
+      },
+      {
+        "item": "LANG-D008",
+        "revision": "d2177001ec18"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "242bcdfa56ae"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Letting an area read the terms of its dependencies only loosens; no statement must change."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:recommend:agent_first",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which terms may the text of an area use?",
+  "options": {
+    "inherit": {
+      "summary": "An area reads its own terms, the spec's, and those of every area it may depend on; one word defined in two of them is a clash.",
+      "gain": "A term defined once is usable wherever its area is depended on, with no copy; the list of dependencies says which words an area reads.",
+      "cost": "Two areas that both need a word, one depending on the other, cannot both define it, as in db2; an area's words reach into every area that depends on it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "GIT may depend on PG  ->  GIT reads GIT, PG and spec terms; \"commit\" in GIT and PG is a clash"
+        }
+      ]
+    },
+    "own": {
+      "summary": "An area reads its own terms and the spec's; depending on an area brings in none of its terms.",
+      "gain": "A term means one thing wherever it is read, and each area's words stay its own, as db2 needed.",
+      "cost": "A word defined only in an area it depends on cannot be used until this area defines it too, or the term moves to the spec; a shared meaning has to sit in the spec.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "\"commit\" in a GIT text reads GIT's definition, else the spec's; never PG's"
+        }
+      ]
+    },
+    "refine": {
+      "summary": "The spec holds a base meaning of a word, and each area a refinement of it, perhaps held in the type system.",
+      "gain": "One word keeps one core meaning across the spec, and each part says only how its use differs.",
+      "cost": "A further kind of definition, and a rule for how a refinement relates to its base; db2's two senses of \"commit\" share no core to refine.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spec: commit = make a change final;  PG: of a transaction;  GIT: of objects"
+        }
+      ]
+    }
+  },
+  "ruling": "An area reads its own terms and the terms of the spec, and a dependency on another area brings in none of its terms.",
+  "chosen": {
+    "key": "own",
+    "because": "A term means one thing where it is read, and a word that means two things is then qualified. The words of an area are meant to be read only within it (`F38`)."
+  },
+  "rejected": {
+    "inherit": "A word could then mean two things in one area. An area that relies on another does not take in its words, which the old tool did.",
+    "refine": "The two uses in the case behind it have no common core. A qualified word such as \"Postgres commit\" tells them apart with no other kind of definition."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "spec": "ccc01e7f959b",
+      "term": "0c8d54d63571"
+    }
+  }
+}

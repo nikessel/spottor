@@ -1,0 +1,194 @@
+{
+  "title": "A lock-in reads only as one of four kinds of release",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "A lock-in names the kind of release that can undo a choice (MODEL-D041), so only its four values read, and an old value such as `cheap` does not.",
+    "overview": "The values are `patch`, `minor`, `major` and `never`, in that order. A file that holds another value is malformed (S001) and does not load, and `--lock-in` takes only these four. The type is an enum of the four, so no other value can be held.",
+    "refs": [
+      {
+        "item": "MODEL-D041",
+        "revision": "f37a8acffd21"
+      },
+      {
+        "item": "MODEL-R015",
+        "revision": "ef8b5847f82e"
+      }
+    ],
+    "as_of": {
+      "revision": "46e632d24004",
+      "code": "4d0fb7ea4724"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "NEED-020 was reworded to name the owner where it named the author or a human (AUTO-D025), with the meaning kept. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Reading more values only loosens a refusal."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a lock-in names a value other than patch, minor, major and never, THEN spottor SHALL refuse to read it.",
+  "parents": [
+    {
+      "parent": "NEED-020",
+      "revision": "c809e913f3b7"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    "construction",
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::LockIn"
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "src/model/kinds.rs::LockIn"
+      },
+      {
+        "class": "test",
+        "selector": "src/model/kinds.rs::tests::a_lock_in_rating_reads_patch_minor_major_or_never"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MODEL-D041": {
+        "revision": "f37a8acffd21"
+      }
+    },
+    "terms": {
+      "lock-in": "5236adfba344",
+      "major": "7a66ddba491e",
+      "minor": "6a07990f251d",
+      "patch": "d8a2dc5f8e02",
+      "spottor": "582a21b00904"
+    }
+  }
+}

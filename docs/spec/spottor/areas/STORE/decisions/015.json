@@ -1,0 +1,143 @@
+{
+  "title": "How the format version is written and read",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "The form of the **format version**, the number a spec records for the shape of its files (STORE-D012), and which newer versions a build reads. spottor reads it before anything else, to tell whether it can read and write the spec.",
+    "overview": "spottor handles versions in two places: the releases of a product, which its spec will record, and the format version of the spec's own files. Every version is read by the `semver` crate, as one type, `semver::Version`.\n\nThe **caret range** of a version is what cargo matches for `^0.1.0` or `^1.2.0`: the version and every newer one equal to it through its first number that is not zero. So the range of `0.1.0` is `0.1.x` and that of `1.2.0` is `1.x.x`. A newer format version within the build's range only adds what an older build can skip: the spec is read, and never written (STORE-R014). One outside it is refused (STORE-R007). An older version is read as the build's own (STORE-Q005).\n\n**How the version moves before 1.0.0.** A change older builds cannot read moves the first number that is not zero, `0.1.0` to `0.2.0`; a change that only adds moves the patch number, `0.1.0` to `0.1.1`. `1.0.0` is kept for when spottor is first published.",
+    "record": "STORE-D014 took a semantic version whose patch number is always zero, written `1.0.0` (batch 4, W0), from nikessel's answer that the format version is a semantic version and \"just add the zero\". On 2026-12-03 nikessel objected: \"I don't think the format version should be 1.0. We're not done yet.\"\n\nThe main session then ruled for nikessel: the version is `0.1.0`, any form of a semantic version is read, and a build judges a newer one by cargo's caret rule; `1.0.0` waits for the first publication. How the version moves before 1.0.0 (above) was put to nikessel as option A, and nikessel took it on 2026-12-04: a change older builds cannot read moves the version up.\n\nThe spec's files moved from `1.0.0` to `0.1.0` with no migration step, since nothing is owed before spottor is first published (WONT-001).",
+    "refs": [
+      {
+        "item": "STORE-D014",
+        "revision": "224153ce4e3c"
+      },
+      {
+        "item": "STORE-D012",
+        "revision": "cccc8ee39523"
+      },
+      {
+        "item": "STORE-R007",
+        "revision": "63b6862dca23"
+      },
+      {
+        "item": "STORE-R014",
+        "revision": "d86f9ec399ee"
+      },
+      {
+        "item": "STORE-Q005",
+        "revision": "ef7625f5b36e"
+      },
+      {
+        "item": "WONT-001",
+        "revision": "0030ab4b7505"
+      }
+    ],
+    "as_of": {
+      "revision": "4b9447d06f07"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which form does the format version take, and which newer format version does a build of spottor read?",
+  "options": {
+    "caret-range": {
+      "summary": "The format version is a semantic version of any form, pre-release and build parts included, starting at `0.1.0`. A build reads a newer one only within its caret range, as cargo matches a dependency: a build of `0.1.0` reads `0.1.7` and refuses `0.2.0`.",
+      "gain": "One type of version and one rule for reading it, the rule every cargo user knows; a patch number counts the changes that only add; a version below 1.0.0 says the format is not settled.",
+      "cost": "Before 1.0.0 the caret range is one minor number wide, so every change older builds cannot read moves the minor number; spottor reads forms, as a pre-release, that it never writes."
+    },
+    "semver-zero-patch": {
+      "summary": "The format version becomes a semantic version too, as `1.0.0`, whose patch number is always zero; the type refuses any other.",
+      "gain": "One type of version in the code and in the files, and a format version reads like the version of a release.",
+      "cost": "A number that never moves, and every spec on disk migrates once, from `1.0` to `1.0.0`."
+    },
+    "two-part": {
+      "summary": "The format version keeps its own type of two numbers, `MAJOR.MINOR`, and every other version spottor handles is a semantic version.",
+      "gain": "The format version says only what it means: a format change that older builds read the same way needs no new number.",
+      "cost": "Two types of version in the code, against the answer that asked for one type everywhere."
+    }
+  },
+  "ruling": "A spec records its format version as any semantic version, and spottor reads a newer one only within the caret range of its own. Until spottor is first published, the version stays below 1.0.0.",
+  "chosen": {
+    "key": "caret-range",
+    "because": "It keeps one type of version and reads it by cargo's rule, and `0.1.0` says the format may still change before spottor is first published."
+  },
+  "rejected": {
+    "semver-zero-patch": "Its `1.0.0` says the format is done before spottor is first published, and it refuses some semantic versions by a rule of its own.",
+    "two-part": "It keeps a second type of version, where one type for every version was asked for."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "STORE-D012": {
+        "revision": "cccc8ee39523"
+      }
+    },
+    "terms": {
+      "caret range": "235a0e61c65c",
+      "semantic version": "f58ecdbc6934",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "date": "2027-02-25"
+      }
+    },
+    "why": "nikessel ruled a semantic version and objected to 1.0; reading any form by the caret rule, and how the version moves, are the main session's, pending nikessel."
+  }
+}

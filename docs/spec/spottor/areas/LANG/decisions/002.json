@@ -1,0 +1,254 @@
+{
+  "title": "Which words a statement may use",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "Which words spottor accepts in a statement and the other texts it checks word by word. It decides whether each word's meaning can be looked up, and so whether a reader reads each statement one way (NEED-017), and how much an author has to declare before writing.",
+    "overview": "A **statement** is the one main sentence of an item: the demand, the act or the claim it makes. Some other texts, such as a decision's ruling, may be checked the same way.\n\nThe words in play:\n- **terms**: words or phrases whose one meaning a dictionary of the spec or of an area fixes, each with its kind (noun, verb, adjective, proper noun, system) and its inflections;\n- **built-in words**: the function words of English (the, of, each), the keywords of the pattern (`SHALL`, `WHEN`), and a few built-in terms such as the kinds of item;\n- **plain words**: common words with no special meaning in the spec, kept in a **vocabulary** file that several specs of a repository may share.\n\nIt touches LANG-R001 (unknown words), which terms an area reads (LANG-D001), and every write, since spottor refuses a write that adds an error (CLI-R001).",
+    "detail": "**Scenario.** An agent writes \"IF the lock is stale, THEN spottor SHALL reclaim it.\" `reclaim` is in no list. With a closed list, the write stops until someone adds `reclaim` as a plain word or defines it as a term. With an open list it passes, and nothing asks whether \"stale\" means here what it means elsewhere.\n\n**Terms against plain words.** The line between them is the author's: a word with a meaning special to the spec is a term, any other word is plain. F26 made \"spec file\" and \"content file\" two terms after one need was misread. A kind and its inflections let one entry cover `report`, `reports`, `reported` and `reporting`.\n\n**Hard cases.**\n- A word used both plainly and in a special sense.\n- A shared vocabulary: a plain word added for one spec is accepted in every spec that reads the file.\n- The cost of entry: a spec moved from another tool meets every word it uses at once.\n\n**Comparable tools** (from memory, not checked). ASD Simplified Technical English keeps a dictionary of approved words, each with one meaning, and lets a project add its own technical names and verbs. Attempto Controlled English reads content words from a closed lexicon, with the function words built in.",
+    "record": "Session 1, batch 1, question 2 (2026-11-23) went through 0.6.0's groups of needs. For \"trust in the text\" it offered three paths: keep the language as it was, keep a lighter check with no dictionary of parts of speech, or drop the dictionary and check only the structure. nikessel asked to see the old needs one by one instead; the agent's notes on them kept \"a reader reads each statement one way\" as a need and left how far the language is checked to session 3. It became NEED-017.\n\nF15 (2026-11-23): the old need 001 said only that the tool reports drift, and \"drift\" was no term of the old dictionary, so what it meant sat in the title and the rationale.\n\nDraft SG-LANG-01 of the draft spec (EV-006, 2026-11-25) put the question.",
+    "refs": [
+      {
+        "item": "NEED-017",
+        "revision": "443f2a0ade79"
+      },
+      {
+        "item": "LANG-R001",
+        "revision": "6c6be6409725"
+      },
+      {
+        "item": "LANG-D001",
+        "revision": "242bcdfa56ae"
+      },
+      {
+        "item": "CLI-R001",
+        "revision": "55aa99278a05"
+      },
+      {
+        "item": "EV-006",
+        "revision": "31ec2adc70ab"
+      }
+    ],
+    "as_of": {
+      "revision": "bf118e35a889"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      },
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from major to minor as if released (batch 4): Accepting freer words only loosens the check; the dictionary and vocabulary stay readable."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which words may a statement use?",
+  "options": {
+    "both": {
+      "summary": "Every word is a term of a dictionary, a built-in word, or a plain word of the vocabulary; any other word is an error.",
+      "gain": "Each word with a special meaning has one definition to look up, and a word nobody declared is caught at the write.",
+      "cost": "An author adds each new plain word or term before the statement passes; two lists to keep, and the line between a term and a plain word is a judgment.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "dictionary.json: terms with kind and definition;  words.json: plain words"
+        },
+        {
+          "level": "detail",
+          "lang": "json",
+          "text": "// dictionary.json\n{\"spec file\": {\"kind\": {\"noun\": {\"plural\": \"spec files\"}}, \"definition\": \"A file of a spec ...\", \"status\": \"approved\"}}\n// words.json, shared by the specs of a repository\n{\"words\": [\"file\", \"files\", \"read\", \"reads\", \"...\"]}"
+        }
+      ]
+    },
+    "free": {
+      "summary": "Any English word is accepted; the check covers the pattern, the length and modal words only.",
+      "gain": "Nothing to declare: an author writes in their own words, and no list grows or goes stale.",
+      "cost": "A word with two meanings, or a special meaning nobody wrote down, goes unseen; the old need's \"drift\" would pass.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor SHALL reclaim a stale lock.   -> no word is looked up"
+        }
+      ]
+    },
+    "lighter": {
+      "summary": "One flat list of terms and plain words with no kinds of word: each form is listed as it is written.",
+      "gain": "One list, easy to read and to add to, with no grammar to learn.",
+      "cost": "Each inflection is its own entry, so one meaning is split over several, and a new definition has to find them all; a term is told from a plain word only by a mark.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"report\": \"term: ...\", \"reports\": \"term: ...\", \"reported\": \"term: ...\", \"file\": \"plain\"}"
+        }
+      ]
+    }
+  },
+  "ruling": "Each word of a statement is a term of a dictionary, a built-in word, or a plain word of the vocabulary of the repository.",
+  "chosen": {
+    "key": "both",
+    "because": "It did well in the old tool, and it keeps the meaning of each domain word in one place."
+  },
+  "rejected": {
+    "free": "A word that means two things would then go unseen.",
+    "lighter": "Kinds let each form of a term be written once with it, and the old tool showed that this works."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "dictionary": "5da8776f1383",
+      "statement": "c52391ab87fb",
+      "term": "0c8d54d63571",
+      "vocabulary": "520363bb9c8b"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
+}

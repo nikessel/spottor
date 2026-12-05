@@ -1,0 +1,54 @@
+{
+  "name": "Guidance",
+  "purpose": "The guides that the binary prints, and what they tell an agent or a person to do.",
+  "may_depend_on": [
+    "ANCHOR",
+    "AUTO",
+    "CLI",
+    "LANG",
+    "MODEL",
+    "PARSE",
+    "REL",
+    "REVIEW",
+    "STORE",
+    "VIEW"
+  ],
+  "risk": "low",
+  "conditions": {
+    "DIM-001": {
+      "excluded": "@no-files"
+    },
+    "DIM-002": {
+      "excluded": "@no-files"
+    },
+    "DIM-003": {
+      "excluded": "@no-files"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "setup",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ]
+}

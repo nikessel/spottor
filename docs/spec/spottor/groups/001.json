@@ -1,0 +1,113 @@
+{
+  "title": "The owner",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "The owner of a spec, who designs software with spottor; for this spec, nikessel. Every need of this spec serves it.",
+    "overview": "A **user group** is a set of people the product serves. A need links to each group it serves (MODEL-R013), and the link holds a grade: how sure the spec is that this group has this need (MODEL-R006). The grade is judged against the group: the owner's own word makes a need near certain for the owner, and says little about anyone else (F39).",
+    "record": "F39, raised by nikessel in session 2, batch 3 (2026-11-24). In batch 4 (2026-11-25) nikessel made user groups a kind, where the agent had suggested one statement of the user base for the whole spec. In batch 5 nikessel named two groups, with the grade on each link. The agent wrote both groups from draft SG-MODL-01.",
+    "refs": [
+      {
+        "item": "MODEL-R013",
+        "revision": "7d0fa2ae1544"
+      },
+      {
+        "item": "MODEL-R006",
+        "revision": "7875bd8c5a19"
+      },
+      {
+        "item": "MODEL-D031",
+        "revision": "8ace4d3a888a"
+      }
+    ],
+    "as_of": {
+      "revision": "d8fa5c4c8675"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "df221598b2e8",
+        "to": "d8fa5c4c8675"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "description": "The owner of a spec, who designs software with spottor: the person or the people who decide for it."
+}

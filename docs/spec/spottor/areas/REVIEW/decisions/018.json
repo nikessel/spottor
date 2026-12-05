@@ -1,0 +1,259 @@
+{
+  "title": "How due items weigh on a check",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "A due item asks for a review. This decides whether it fails a check, fails only the gate, warns, or only informs, and so whether review can stop other work. Too weak, and due items pile up unread (F40); too strong, and an agent working alone stops until the owner reviews.",
+    "overview": "An item is **due** when it is brought back for review. The **gate** is the check that has to pass before a push or in CI; spottor documents the hook rather than installing it (CLI-D013).\n\nEach diagnostic has a level, `allow`, `warn` or `deny`, which `[lints]` in the configuration sets by code, name or group (CLI-D006, F42). A check exits with 1 when something is at `deny` (CLI-D008).\n\nF43 asks that defaults lean to the strict side, since an agent absorbs much of the churn. F44 asks that an author working in one area not be pulled away by due items in others; when an author hears of them, what they block and which areas count are REVIEW-Q007 to REVIEW-Q009, deferred to 2027-01-25.\n\nIt touches REVIEW-R012 (due items in the tally), `check --due`, and `check --deny-warnings`.",
+    "detail": "**Scenario.** An agent works overnight at `autonomous` in the area `CLI`. At midnight the review point of an assumption in `MODEL` comes.\n- If due fails every check, each `check` the agent runs exits 1. The agent stops, or works around a red check, until the owner reviews.\n- If due fails only the gate, the agent's checks pass, but its push fails on a claim in another area.\n- If due warns, the agent goes on, and the warning and the tally show it; a project that wants a hard stop sets the level to `deny`.\n- If due only informs, nothing can stop on it, whatever the configuration says.\n\n**toulmin 0.6.0** had a third severity beside error and warning. A due finding held back no write, and no setting allowed it away. Only a strict check failed on it, and the pre-push gate was strict, so a push of work in one area failed on a claim due in any other.\n\n```toml\n[lints]\ndue-for-review = \"deny\"   # a project's own choice of level\n```",
+    "record": "F42 (2026-11-25, batch 7): one configuration for how strict each check is, like rustc's allow, warn and deny. F43 (2026-11-25): an agent running the tool absorbs much of the churn, so defaults lean strict. F44 (2026-11-25): due items pull an author out of the area they work on.\n\nSession 2, batch 8 (2026-11-25), question 2 asked what a due item blocks: any due item anywhere blocks the gate, as 0.6.0; only due items in the areas a change touches; nothing, due only informs; or the second, with anything overdue past a grace period blocking everywhere. nikessel put the whole batch off to 2027-01-25, with no research, until it is a real problem (REVIEW-Q001). Draft SG-GRND-13 of the agent's draft spec stated a level for due items, apart from the focus, as a proposal for nikessel to read.",
+    "refs": [
+      {
+        "item": "REVIEW-Q007",
+        "revision": "22deeba22687"
+      },
+      {
+        "item": "REVIEW-Q008",
+        "revision": "8bf21cac58fa"
+      },
+      {
+        "item": "CLI-D006",
+        "revision": "f9c02e6c21c0"
+      },
+      {
+        "item": "CLI-D008",
+        "revision": "51e7dd6c0d0c"
+      },
+      {
+        "item": "CLI-D013",
+        "revision": "5efe62f2e1f3"
+      },
+      {
+        "item": "REVIEW-R012",
+        "revision": "cc846896b957"
+      }
+    ],
+    "as_of": {
+      "revision": "e6cc88b7cbc8"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Lock-in re-rated from patch to minor as if released (batch 4): A configurable lint: a stricter default can be set back in [lints]."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a due item weigh on a check and on the gate?",
+  "options": {
+    "error": {
+      "summary": "A due item is an error, so every check fails until it is reviewed or deferred.",
+      "gain": "Nothing due can be overlooked; reviews happen as soon as they come, which F43's strict defaults favour.",
+      "cost": "Any due item anywhere stops all work, and an agent working alone is blocked until the owner reviews.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[R001]: MODEL-A001 is due for review ...   (exit 1)"
+        }
+      ]
+    },
+    "gate": {
+      "summary": "Due is a level of its own: it holds back no write, and only a strict check, such as the gate before a push, fails on it, as 0.6.0 had.",
+      "gain": "Daily work is never stopped, yet nothing due reaches the shared branch unreviewed.",
+      "cost": "A push of work in one area fails on a claim due in any other, which pulls the author away (F44); one more level to learn.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor check            # passes, lists due items\nspottor check --strict   # the gate: fails on any due item"
+        }
+      ]
+    },
+    "nothing": {
+      "summary": "A due item only informs: it is listed and counted, and no level makes it fail anything.",
+      "gain": "Review never blocks work, and nobody has to tune a level; the list is there for whoever reads it.",
+      "cost": "A review nobody does waits for good, and no project can make due items binding.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "note: 3 items due for review   (never a warning or an error)"
+        }
+      ]
+    },
+    "warn": {
+      "summary": "A due item is a warning by default, counted in the tally; the configuration can raise it so that it fails a check or the gate.",
+      "gain": "Work goes on while reviews wait; each project sets its own strictness in the same scheme as every other check.",
+      "cost": "By default nothing forces a review, so a project that never raises the level can let due items pile up.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints]\ndue-for-review = \"warn\"   # or \"deny\" to fail a check"
+        }
+      ]
+    }
+  },
+  "ruling": "A check reports each due item as a warning, and the configuration sets whether it fails a gate.",
+  "chosen": {
+    "key": "warn",
+    "because": "An agent on its own then goes on until the owner reviews."
+  },
+  "rejected": {
+    "error": "An agent on its own would then be blocked.",
+    "gate": "A due item anywhere fails the gate, so work in one area stops on a claim that came due in another.",
+    "nothing": "A due item would then only be shown, so a review nobody does would wait for good, and nothing deferred may be forgotten."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "reports": {
+      "EV-006": {
+        "revision": "31ec2adc70ab",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "due": "94e0121abe21"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
+  }
+}

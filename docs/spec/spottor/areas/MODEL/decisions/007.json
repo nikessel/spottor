@@ -1,0 +1,184 @@
+{
+  "title": "Which parent links carry a reason",
+  "status": {
+    "active": {
+      "since": "2026-11-25"
+    }
+  },
+  "context": {
+    "summary": "When a requirement may have several parents, some of its parent links may need to say why they exist. The question is which ones: every link, all links once there are two, every link but the first, or none by force.",
+    "overview": "A **parent link** ties a requirement to a need, non-goal or requirement it refines (MODEL-D006). A **reason** on the link says why the requirement answers to that parent too.\n\nThe practitioners in EV-004 warn of links that pile up with no stated purpose. A reason makes each extra link explain itself, but a reason on a link that needs none only repeats that the requirement refines its parent.\n\nWhat is at stake:\n- how many reasons an author writes: most requirements have one parent;\n- whether a missing reason can be written at all, or is caught later;\n- whether one parent places the requirement in the rendered tree.",
+    "detail": "**Shapes.**\n\n```rust\nstruct Parents { first: FirstParent, later: Vec<LaterParent> }\nstruct LaterParent { parent: ParentId, pin: Revision, reason: NonEmptyText }\n```\n\n```text\nspottor link MODEL-R002 NEED-016 --reason \"it also keeps the spec written right first time\"\n```\n\n**Hard cases.**\n- *Adding a second parent* when all links are equal: the first link, which had no reason, then needs one.\n- *Removing the first parent:* the next becomes first, and its reason may no longer be needed.\n- *A rendered tree:* with a first parent, each requirement shows once, under it, with its other parents as references.\n\n**Numbers.** All 246 requirements in 0.6.0's own spec had one parent, so a reason on every link means hundreds of reasons that say nothing new.",
+    "record": "After batch 1 allowed several parents, session 2, batch 2, question 1 (2026-11-24) asked which parent links carry a reason, with four options: every link, all equal with reasons once there are several, a home parent plus extra parents with reasons, and reasons optional. Question 2 of the same batch asked how requirements with several parents are reviewed. The facts were in briefing 2 and the research report (EV-004).",
+    "refs": [
+      {
+        "item": "EV-004",
+        "revision": "c9b609b02945"
+      },
+      {
+        "item": "MODEL-D006",
+        "revision": "0daee6f0599a"
+      },
+      {
+        "item": "MODEL-R002",
+        "revision": "ca82155c825f"
+      }
+    ],
+    "as_of": {
+      "revision": "cd8d0b90049f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-25",
+      "act": "created",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "status",
+      "mode": "before:options:owner_first",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "context",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which parent links of a requirement carry a reason?",
+  "options": {
+    "every": {
+      "summary": "Every parent link carries a reason, even the only one.",
+      "gain": "One rule for all links, and every link says why it exists.",
+      "cost": "Most requirements have one parent, and their reasons repeat that they refine it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"parents\": [{\"parent\": \"NEED-001\", \"reason\": \"it refines this need\"}]"
+        }
+      ]
+    },
+    "once-several": {
+      "summary": "All parents equal: no reason with one parent; with two or more, every parent link needs one.",
+      "gain": "No parent is special, and a single parent needs no text.",
+      "cost": "A rule checked at run time; adding a second parent forces a reason onto the first.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "2 parents -> both need a reason;  1 parent -> none"
+        }
+      ]
+    },
+    "optional": {
+      "summary": "Any parent link may carry a reason; a review lists the extra links that have none.",
+      "gain": "No order among parents and no forced text; an author adds a reason where it helps.",
+      "cost": "An extra parent can be written with no reason, which is the pile-up the practitioners warn of.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{\"parent\": \"NEED-008\", \"reason\": null}"
+        }
+      ]
+    },
+    "typed": {
+      "summary": "The first parent link needs no reason; each later one holds a reason that its type requires.",
+      "gain": "An extra parent without a reason cannot be written; the first parent places the requirement in the tree.",
+      "cost": "The first link is special, so removing it promotes the next, and the order of links carries meaning.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "\"parents\": [{\"parent\": \"NEED-001\"}, {\"parent\": \"NEED-008\", \"reason\": \"...\"}]"
+        }
+      ]
+    }
+  },
+  "ruling": "The first parent link needs no reason, and each later parent link holds its own reason, in its type.",
+  "chosen": {
+    "key": "typed",
+    "because": "An extra parent without a reason is then impossible to write. The agent put this option first."
+  },
+  "rejected": {
+    "every": "Most requirements have one parent, and a reason there would only repeat the link.",
+    "once-several": "It is a rule checked at run time, and adding a second parent forces a reason onto the first.",
+    "optional": "An extra parent can then be written with no reason."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "reports": {
+      "EV-004": {
+        "revision": "c9b609b02945",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "parent": "cca11c49e353"
+    }
+  }
+}

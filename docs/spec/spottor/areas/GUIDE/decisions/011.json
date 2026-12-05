@@ -1,0 +1,90 @@
+{
+  "title": "What the guides say of edits by hand",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "What the guides tell an agent and a person about changing the files of a spec without spottor. A hand edit skips the write record, the checks and the dry run, so the guides shape how much of the history of a spec can be trusted.",
+    "overview": "GUIDE-D009 has the guides say that an agent runs spottor, and that a person who writes by hand names the mode. AUTO-Q006 assumed that the setup would be a hand edit of `spec.json`.\n\nThe configuration, `spottor.toml`, lies outside the spec and holds settings for one or more specs in a repository: lint levels, the way to disagree, the activity settings.",
+    "detail": "**Scenario.** An agent needs a ceiling changed. If the guides say nothing, it may edit `area.json`, and the change shows in no write and is checked only at the next run.",
+    "record": "nikessel answered in batch 4 (2026-12-03), to the premise of AUTO-Q006, that spottor is not set up for edits by hand and never will be: the documentation says so (people can, but it is not what spottor is for), and the CLI changes the setup. Later in the same answer: the configuration is the exception, outside the spec and edited by hand.",
+    "refs": [
+      {
+        "item": "GUIDE-D009",
+        "revision": "59e3426737de"
+      },
+      {
+        "item": "AUTO-Q006",
+        "revision": "8260f2a1ff14"
+      },
+      {
+        "item": "AUTO-D027",
+        "revision": "8320d07eddd2"
+      }
+    ],
+    "as_of": {
+      "revision": "395191e6b34b"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "recommend:agent_first:own+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What should the guides say about edits by hand of the files of a spec?",
+  "options": {
+    "not-made": {
+      "summary": "The guides say that spottor is not made for edits by hand, though people can make them, and that the configuration is the exception, edited by hand.",
+      "gain": "One clear line for agents and people; the one file meant for hand edits is named.",
+      "cost": "A person who edits by hand anyway finds no help in the guides."
+    },
+    "silent": {
+      "summary": "The guides speak of the commands only, and say nothing of edits by hand.",
+      "gain": "Shorter guides; nothing suggests that a hand edit is a way at all.",
+      "cost": "An agent that cannot find a command edits the files, with nothing to stop it."
+    },
+    "skips": {
+      "summary": "The guides list what an edit by hand skips: the write record, the checks, the dry run.",
+      "gain": "A reader knows the cost of each hand edit, and may still make one.",
+      "cost": "It reads as a way with costs, where spottor is not made for it at all."
+    }
+  },
+  "ruling": "The guides say that spottor is not made for edits by hand, and that only the configuration is edited by hand.",
+  "chosen": {
+    "key": "not-made",
+    "because": "It states once what spottor is for, and names the one file that is edited by hand."
+  },
+  "rejected": {
+    "silent": "An agent that finds no command edits the files, unless the guides say not to.",
+    "skips": "It shows a hand edit as a way with costs, where spottor is not made for it."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}
