@@ -1,6 +1,10 @@
 //! Automation through the binary: modes and authors on writes, ceilings, the setup first, the
 //! activity commands, enforcement, the current spec and the reports.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;

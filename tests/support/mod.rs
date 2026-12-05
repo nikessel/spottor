@@ -1,5 +1,4 @@
 //! A real git repository with a spec and some content, for the anchor and parser tests.
-#![allow(dead_code)]
 
 use std::fs;
 use std::path::{Path, PathBuf};

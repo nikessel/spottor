@@ -1,6 +1,15 @@
 //! Each check of the item model: one case that triggers it, one that does not.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use fixtures::{Fixture, code, codes};

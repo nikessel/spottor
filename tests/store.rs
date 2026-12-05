@@ -1,7 +1,20 @@
 //! Storage: canonical form, malformed files, the version record, the spec a run uses.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use fixtures::{Fixture, codes};

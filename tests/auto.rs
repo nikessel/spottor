@@ -1,7 +1,16 @@
 //! Automation through the library: ceilings with risk, the default mode, items above a lowered
 //! ceiling, the reports, the code mode, the activity log and its checks.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use jiff::{SignedDuration, Timestamp};

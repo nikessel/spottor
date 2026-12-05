@@ -144,7 +144,6 @@ pub fn kind(last: &Version, next: &Version) -> Option<ReleaseKind> {
 
 #[cfg(test)]
 mod tests {
-    #![allow(clippy::unwrap_used)]
     use super::*;
 
     fn k(last: &str, next: &str) -> Option<ReleaseKind> {

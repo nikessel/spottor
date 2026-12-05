@@ -1,7 +1,16 @@
 //! The controlled language: each check on a fixture spec that triggers it and one that does not,
 //! and the commands `lint-text`, `term` and `word` through the binary.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use std::fs;
