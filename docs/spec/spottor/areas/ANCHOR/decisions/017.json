@@ -1,0 +1,150 @@
+{
+  "title": "Which files the scan for spec ids reads",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "Which files spottor reads when it looks for spec ids outside the spec (ANCHOR-D007). Reading too few lets an id in new code go unseen; reading every file makes each repository list its notes and drafts as exceptions.",
+    "overview": "A **content file** is any file of the repository outside the spec. The scan counts only ids the spec has given, as whole words; `[govern] ids_allowed` exempts paths, each with a reason. A **governed directory** is one listed in `[govern] dirs`, where every file must be governed by an item or excluded.\n\nToday spottor reads every file under a governed directory and every anchored file, whole. This decision narrows it to the comments of anchored files.",
+    "detail": "**Scenarios.**\n- A new Python file nobody has anchored yet holds `# implements STORE-R009`: unseen until someone anchors the file, then an error.\n- A changelog line \"fixes STORE-R009\": not read.\n- `src/review/text.rs` shows ids in help strings: not comments, so it passes without an exception.\n\n**Hard cases.**\n- **A file whose language spottor does not parse**, such as a shell script anchored by a requirement: the agent reads this decision as reading its whole text, since spottor cannot tell its comments apart. Open to nikessel's correction.\n- **An id appears the moment a file is anchored**, far from when it was written.\n\n**Effort.** `scan` in `src/anchor/govern.rs` stops reading unanchored files of governed directories for ids (the check that every such file is governed stays), and reads comments through the parsers; tests change with it.",
+    "record": "ANCHOR-Q001 (2026-11-26) put `anchored`, `code` and `every`, suggesting `code`. nikessel answered in batch 5 (2026-12-07): neither `code` nor `every`; spottor reads only the files it needs, never every file and note of a repository. A rule over every file belongs to a lint, but a lint cannot read comments, where ids mostly appear, so spottor reads the comments of the files the spec anchors, and nothing else. Whether a governed directory's unanchored files are still read was left open; the agent reads \"only the files it needs\" as anchored files only, which this decision records as option `comments`.",
+    "refs": [
+      {
+        "item": "ANCHOR-D007",
+        "revision": "9f3d9963cd18"
+      },
+      {
+        "item": "ANCHOR-R009",
+        "revision": "fe098992e29e"
+      },
+      {
+        "item": "ANCHOR-D006",
+        "revision": "401c33c3acf7"
+      },
+      {
+        "item": "ANCHOR-Q001",
+        "revision": "ccc98b9358aa"
+      }
+    ],
+    "as_of": {
+      "revision": "ba61395b4493"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which files does spottor read when it looks for spec ids outside the spec?",
+  "options": {
+    "anchored": {
+      "summary": "Governed directories and anchored files only, as the scan reads today: every file under a governed directory and every anchored file, whole.",
+      "gain": "No noise from notes and drafts; a team chooses how wide the rule reaches by governing directories.",
+      "cost": "Reads files no item anchors, and the whole text of each, so help texts and strings with example ids need exceptions.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF a governed or anchored content file holds a spec id, THEN spottor SHALL report an error."
+        }
+      ]
+    },
+    "code": {
+      "summary": "Code files anywhere, plus anchored files: every file of a type a parser reads as code, and anything anchored.",
+      "gain": "Catches ids in code comments across the repository without touching prose, as 0.6.0 did.",
+      "cost": "Scripts, YAML and SQL pass unless anchored; adding a parser widens the rule; help texts with example ids need exceptions.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "ids_allowed = { \"src/review/text.rs\" = \"Help messages show ids as examples.\" }"
+        }
+      ]
+    },
+    "comments": {
+      "summary": "The comments of anchored files only: the files live items anchor, and in each only its comments where spottor parses the file's language. Unanchored files under a governed directory are not read.",
+      "gain": "spottor reads only the files it already needs, and only where ids mostly appear; no note, draft or changelog needs an exception.",
+      "cost": "An id in a file nobody has anchored goes unseen until the file is anchored; an id in code outside comments, such as a string, passes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "IF a comment of an anchored content file holds a spec id, THEN spottor SHALL report an error."
+        }
+      ]
+    },
+    "every": {
+      "summary": "Every content file: all files outside the spec, minus `ids_allowed`.",
+      "gain": "The rule means what it says, and an id has no place to hide.",
+      "cost": "Every repository with notes, drafts or a changelog must list them with reasons before `check` passes; here at least 21 files at once.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "ids_allowed = { \"docs/drafts/**\" = \"Notes that discuss items.\" }"
+        }
+      ]
+    }
+  },
+  "ruling": "spottor looks for spec ids only in the comments of the files live items anchor, never in files the spec has not anchored.",
+  "chosen": {
+    "key": "comments",
+    "because": "spottor should read only the files it needs, and in code an id is most often written in a comment."
+  },
+  "rejected": {
+    "anchored": "A file no item anchors is a file spottor does not need to read for ids.",
+    "code": "It reads files across the repository that no item anchors, and spottor should read only the files it needs.",
+    "every": "A rule over every file of a repository belongs to a lint, not to spottor, and would need exceptions for every note."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "ANCHOR-D007": {
+        "revision": "9f3d9963cd18"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "id": "381722304d3d",
+      "live": "0c3973a5bfcd",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  },
+  "answers": "ANCHOR-Q001"
+}

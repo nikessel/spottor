@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Links run from the spec to the content, so a spec id written in a content file is an error that `check` reports.",
-    "overview": "Only ids the spec has given count (live, retired, tombstoned or unreadable items), as whole words, so `R003` alone or `NEED-999` passes. `[govern] ids_allowed` exempts paths, each with a reason. The scan reads governed directories and files that live requirements anchor, not every content file: which files it should read is an open question for nikessel. The error is C007.",
+    "overview": "Only ids the spec has given count (live, retired, tombstoned or unreadable items), as whole words, so `R003` alone or `NEED-999` passes. `[govern] ids_allowed` exempts paths, each with a reason. The scan reads only the comments of the files live items anchor (ANCHOR-D017); a file whose language spottor does not parse is read whole. Today's code still reads governed directories and whole files. The error is C007.",
     "refs": [
       {
         "item": "ANCHOR-D007",
@@ -16,13 +16,30 @@
       {
         "item": "NEED-014",
         "revision": "177ee6ae0af7"
+      },
+      {
+        "item": "ANCHOR-D017",
+        "revision": "ba61395b4493"
       }
     ],
     "as_of": {
-      "revision": "a5a872a99229",
+      "revision": "fe098992e29e",
       "code": "fda846aa39c9"
     }
   },
+  "deferrals": [
+    {
+      "act": "build",
+      "until": {
+        "event": {
+          "named": {
+            "name": "code-resumes"
+          }
+        }
+      },
+      "reason": "nikessel put off work on the code on 2026-12-07, and the spec goes first."
+    }
+  ],
   "review": {
     "rephrases": [
       {
@@ -241,9 +258,69 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "amended",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "linked",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "deferred",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "IF a content file holds a spec id, THEN spottor SHALL report an error.",
+  "statement": "IF a comment of an anchored content file holds a spec id, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-014",
@@ -284,9 +361,13 @@
     "decisions": {
       "ANCHOR-D007": {
         "revision": "9f3d9963cd18"
+      },
+      "ANCHOR-D017": {
+        "revision": "ba61395b4493"
       }
     },
     "terms": {
+      "anchor": "b7ac93b5cfea",
       "content file": "2daa65ef3047",
       "id": "381722304d3d",
       "spec": "ccc01e7f959b",
