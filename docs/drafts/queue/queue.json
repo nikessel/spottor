@@ -93,11 +93,11 @@
       "mode": "think",
       "why": "What a developer meets every day: the command set, the exit codes hooks depend on, and whether code may name spec ids.",
       "entries": [
-        { "id": "ANCHOR-D007", "why": "Whether a code file may name spec ids at all; today it is an error. Medium confidence, costly." },
-        { "id": "ANCHOR-Q001", "why": "Follows from the one above: which files the scan for ids reads." },
-        { "id": "CLI-D003", "why": "About twenty commands, one per act of an author: costly to change once people know them." },
-        { "id": "CLI-Q003", "why": "The exit codes are a contract with every hook and script that calls spottor." },
-        { "id": "VIEW-D006", "why": "The rule for which crates spottor may use; it also bears on gix and proptest in batch 1." }
+        { "id": "ANCHOR-D007", "why": "Whether a code file may name spec ids at all; today it is an error. Medium confidence, costly.", "answered": {"date": "2026-12-07", "text": "Ban, as ruled: an id in content goes stale when its item is reworded or replaced, and no check can see that."} },
+        { "id": "ANCHOR-Q001", "why": "Follows from the one above: which files the scan for ids reads.", "answered": {"date": "2026-12-07", "text": "Out of scope beyond what spottor needs: read only the comments of anchored files, never every file of a repository."} },
+        { "id": "CLI-D003", "why": "About twenty commands, one per act of an author: costly to change once people know them.", "answered": {"date": "2026-12-07", "text": "Groups, with subgroups where a group holds many commands; groups follow the model's concepts, and the modules follow the same tree."} },
+        { "id": "CLI-Q003", "why": "The exit codes are a contract with every hook and script that calls spottor.", "answered": {"date": "2026-12-07", "text": "fourth-code: a write the rules turn down exits 3."} },
+        { "id": "VIEW-D006", "why": "The rule for which crates spottor may use; it also bears on gix and proptest in batch 1.", "answered": {"date": "2026-12-07", "text": "\"Three\", because spottor should take a dependency whenever it helps; the third option shown is fewest, so put back to confirm free."} }
       ]
     },
     {
@@ -109,9 +109,21 @@
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 1, "title": "MODEL-Q003: the code took part of an answer",
           "why": "7db328c already refuses bad names on read; the rest of the question is still yours." },
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 2, "title": "When a prohibition held only by lints counts as built",
-          "why": "36 DEV requirements count as planned though every lint run proves them; ties to ANCHOR-Q002." },
+          "why": "36 DEV requirements count as planned though every lint run proves them; ties to ANCHOR-Q002.", "answered": {"date": "2026-12-07", "text": "C: a third state, held."} },
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the DEV area (batch 13)", "n": 3, "title": "Whether a first anchor makes a context due for review",
-          "why": "R005 fired on all 36 DEV requirements when first anchored, with no code changed." }
+          "why": "R005 fired on all 36 DEV requirements when first anchored, with no code changed.", "answered": {"date": "2026-12-07", "text": "B: no; the person anchoring has just read the code, so the first anchor marks the context current."} }
+      ]
+    },
+    {
+      "id": "B14",
+      "title": "Principles: a kind of item for rules followed again and again",
+      "mode": "think",
+      "why": "Your proposal of 2026-12-07, worked out: what a principle is, who cites it, and what moves now.",
+      "entries": [
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 1, "title": "Whether a principle is a kind of item", "why": "Adds a kind every author learns." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 2, "title": "Who may cite a principle", "why": "Sets what a citation on a need means." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 3, "title": "Where a principle sits, and what it applies to", "why": "Area or a scope field." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 4, "title": "What moves now", "why": "Which of your rulings change shape." }
       ]
     },
     {

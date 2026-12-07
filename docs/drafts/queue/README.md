@@ -899,6 +899,32 @@ area, and whether a change older builds cannot read moves the format version up 
 
 The 17 questions of the issue triage (`/root/spottor-build/triage/report.md`) were put again.
 
+## Batch 5: ids in code, the commands and the exit codes
+
+nikessel answered in the viewer's batch 5 view, in a chat message, on 2026-12-07.
+
+1. **ANCHOR-D007, ids in content files.** **Answer:** ban, as ruled. An id in a content file goes
+   stale: a requirement is reworded or replaced, or code stops applying to it, and the id stays.
+   A check of ids cannot see that, because the text around the id is outside the spec's control.
+   The decision's confidence moves from medium to nikessel's own.
+2. **ANCHOR-Q001, which files the scan reads.** **Answer:** neither `code` nor `every`: spottor
+   reads only the files it needs, never every file and note of a repository. A rule over every file
+   belongs to a lint, but a lint cannot read comments, where ids mostly appear. So spottor reads the
+   comments of the files the spec anchors, and nothing else. Whether a governed directory's
+   unanchored files are still read is open (they are today); the agent reads "only the files it
+   needs" as "anchored files only".
+3. **CLI-D003, how the commands are cut.** **Answer:** groups, against the ruling of about twenty
+   commands, with subgroups where a group holds many commands. The groups follow the general
+   concepts and abstractions of the model, and the modules of `src/cli` follow the same tree. The
+   agent proposes the tree before building it.
+4. **CLI-Q003, exit codes.** **Answer:** `fourth-code`. A write the rules turn down is a different
+   kind of failure, so it gets 3 (nothing was written); 0, 1 and 2 keep their meaning, and no spec
+   gives 2 for every command.
+5. **VIEW-D006, which crates spottor may use.** **Answer:** "three", with the reason that spottor
+   should take a dependency whenever it helps. The viewer's third option is `fewest`, which says the
+   opposite; the reason matches `free` (any crate that does the job well, with licences and
+   advisories checked). Put back to nikessel to confirm before it is applied.
+
 ## For nikessel to decide: the DEV area (batch 13)
 
 Three things the DEV area and its lint fixes (code/spottor 7db328c to 325c2a7, 2026-12-05) left
@@ -963,3 +989,93 @@ of yours.
    **Suggested:** A. The first anchor is when a context written ahead of the code meets the code,
    which is when it most often turns out wrong; one review per requirement is cheap.
    **Why you:** it sets how much review a spec written before its code costs you.
+
+**Answers (nikessel, 2026-12-07, in chat):**
+
+1. Not answered yet.
+2. **C:** a third state, "held".
+3. **B:** no. When code is first anchored, the person anchoring it has just read it against the
+   requirement, so the anchor itself is the review. The first anchor marks the context current;
+   later changes to the anchored code make it due as before.
+
+## For nikessel to decide: principles (batch 14)
+
+nikessel's proposal (2026-12-07, in chat): the development practices behind the lints, and the ways
+spottor phrases needs and requirements, are held as decisions, but they are not really decisions.
+They are principles, which requirements, guards and decisions cite, and which are grounded in
+research. The agent agrees, and puts the shape to nikessel here.
+
+**What tells them apart.** A decision answers one question once: it weighs options, turns some
+down, and its reason is the trade-off. A principle is a rule followed again and again: it turns
+nothing particular down, and its reason is its grounding (research, sources, experience).
+DEV-D004 "parse, don't validate" is a principle written as a decision. Its option `validate` is
+there only to fill the decision's shape. Many rules have no item at all: why a need is phrased as
+it is (LANG-D011 holds the shape spottor checks, not why it is a good shape), why a requirement
+names one response to one trigger, and "state what the product does, not what it avoids" (triage
+T18).
+
+**How the items would link** (arrows read as the label says):
+
+```text
+report / assumption --grounds--> principle
+principle --is cited by--> requirement --is anchored at--> lint row, fixture
+principle --is a reason for--> decision            (e.g. a LANG decision on what spottor checks)
+principle --is cited by--> guard of a non-goal
+```
+
+A principle cites only its grounds (reports, assumptions and terms), never the items that apply it.
+The chain DEV uses becomes: a practice is a principle; each rule a lint checks under it is a
+requirement that cites the principle. This replaces MODEL-D044 ("a practice is a decision").
+
+1. **Whether a principle is a kind of item.**
+
+   **Question:** how does the spec hold a rule followed again and again?
+   - A. **A new kind, principle** (ids like `DEV-P004`): a statement, a context, and grounds; no
+     options and no ruling. Cost: a format change (0.2.0 to 0.3.0); the model, `new`/`amend`, the
+     link checks, a dictionary word and the views learn a thirteenth kind (MODEL-D001 is amended).
+   - B. **A decision marked standing:** a flag on a decision, and the views show it apart. Cost:
+     little to build, but the shape stays wrong: options nobody weighed, and a ruling where grounds
+     belong.
+   - C. **As today** (MODEL-D044). Cost: the rules behind how a spec is written stay unnamed and
+     cannot be cited; the DEV decisions keep their filler options.
+
+   **Suggested:** A. **Why you:** it adds a kind of item to the model every spec author learns.
+
+2. **Who may cite a principle.**
+
+   **Question:** which kinds may cite a principle?
+   - A. **Requirements, guards and decisions.** Cost: a need that follows a principle (say, "needs
+     name a group of users") cannot say so; the guide rule says it instead.
+   - B. **Those, and needs.** Cost: a need comes from a stakeholder, not from a principle; a
+     citation there mixes why the need exists with how it is written.
+
+   **Suggested:** A. How a need is written is a rule of the guide, which a principle grounds; what
+   the need asks comes from its users. **Why you:** it sets what a citation on a need means.
+
+3. **Where a principle sits, and what it applies to.**
+
+   **Question:** how does a principle say whether it is about writing specs or writing code?
+   - A. **By its area:** code principles in DEV, spec-writing principles in LANG or GUIDE, and
+     principles for both in the spec as a whole (as decisions may, MODEL-D016). Cost: none new;
+     a reader learns the scope from the area.
+   - B. **A scope field** (`spec`, `code`, or both). Cost: a field and its check; it says again
+     what the area already says.
+
+   **Suggested:** A. **Why you:** it sets where your principles live.
+
+4. **What moves now.**
+
+   **Question:** which items become principles when the kind is built?
+   - A. **The DEV practices only:** DEV-D004 to D015 retire into DEV-P principles and their
+     requirements cite those instead. DEV-D001 to D003 (where lints live, where they run, how one is
+     set aside) stay decisions. Cost: the authoring principles stay unnamed for now.
+   - B. **The DEV practices, and the authoring principles:** as A, plus new principles drawn from
+     the research reports (how a need is phrased, how a requirement is phrased, saying what the
+     product does). The LANG and GUIDE decisions stay, and cite them as reasons. Cost: about 8 to
+     12 new items to write and ground, which needs the reports read again.
+   - C. **A full sweep** of all decisions for any that are really principles. Cost: the most
+     work, and every decision of yours moved needs your review.
+
+   **Suggested:** B. It names the principles that prompted the idea, and leaves the other
+   decisions alone until one is found to be a principle. **Why you:** it decides which of your
+   rulings change shape.
