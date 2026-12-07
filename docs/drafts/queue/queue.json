@@ -177,7 +177,7 @@
       "after": ["B02", "B03", "B04", "B05"],
       "why": "Open questions where the code and a ruling disagree. Each has a suggestion, and getting one wrong is cheap to fix.",
       "entries": [
-        { "id": "STORE-Q001" }, { "id": "STORE-Q002" }, { "id": "STORE-Q003" }, { "id": "STORE-Q004" }, { "id": "STORE-Q005" },
+        { "id": "STORE-Q001", "answered": { "date": "2026-12-07", "text": "git: just respect .gitignore. Applied as STORE-D017 with STORE-R025 to R027." } }, { "id": "STORE-Q002" }, { "id": "STORE-Q003" }, { "id": "STORE-Q004" }, { "id": "STORE-Q005" },
         { "id": "STORE-Q006" }, { "id": "MODEL-Q003" }, { "id": "MODEL-Q004" }, { "id": "REVIEW-Q006" }
       ]
     },
