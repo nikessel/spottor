@@ -1,15 +1,15 @@
 {
   "title": "Which directories the walk for specs skips",
   "status": {
-    "proposed": {
-      "since": "2026-11-26"
+    "active": {
+      "since": "2026-12-07"
     }
   },
   "context": {
-    "summary": "To find the specs below a directory, spottor walks the file system. What the walk skips decides how fast a run is in a repository with `node_modules`, whether copies of a spec in build output are checked, and whether a real spec is missed without a word.",
-    "overview": "A **spec** is a directory that holds `spec.json`. Since STORE-D010 the walk serves four cases: a run inside no spec covers the specs below it (STORE-R009); a run with none around or below looks for the repository's only spec from the root (STORE-R016); `--repo` covers every spec; and the message that counts the specs when none can be chosen.\n\nThe walk skips every directory whose name starts with a dot and every `target`, at any depth, and it stops at a spec's directory (`Repo::find_specs`). The search upward for the spec around a directory skips nothing, so a spec under `.config/` is used from inside it but never found from the root.\n\nContent files are listed through git; finding specs is a walk of its own.\n\n**Suggested:** git. It skips what the project already ignores, with no setup, and specs and content are then listed by one rule.\n\n**Why you:** it decides which specs spottor does not see, without a word, by a rule no requirement states.",
+    "summary": "Which directories spottor skips when it looks for specs below a directory: those git ignores. It decides how fast a run is beside `node_modules`, and which copies of a spec are checked.",
+    "overview": "A **spec** is a directory that holds `spec.json`. Since STORE-D010 the walk serves four cases: a run inside no spec covers the specs below it (STORE-R009); a run with none around or below looks for the repository's only spec from the root (STORE-R016); `--repo` covers every spec; and the message that counts the specs when none can be chosen.\n\nThe walk skips every directory whose name starts with a dot and every `target`, at any depth, and it stops at a spec's directory (`Repo::find_specs`). The search upward for the spec around a directory skips nothing, so a spec under `.config/` is used from inside it but never found from the root.\n\nContent files are listed through git; finding specs is a walk of its own.",
     "detail": "**Three effects.**\n- **Speed.** A JavaScript project's `node_modules` can hold tens of thousands of directories. Since STORE-R016, a run in `src/` of a repository with no spec below walks the whole repository, so every such run pays for them.\n- **Specs that are not specs.** A docs site that copies `docs/spec/` into `public/` or `dist/`; a vendored library that ships its own spec; a test fixture under `tests/fixtures/`. Each one found is checked and its errors reported, and a write from the root then needs `--spec`.\n- **Specs missed without a word.** A spec under `.config/`, the directory F19 allows for `spottor.toml`, or under any directory named `target`, is never found from the root.\n\n**A spec inside a spec.** The walk does not look below a spec, so a nested spec is checked only from inside it. Every option keeps that unless you say otherwise; whichever you pick, a requirement should state it.\n\n**Comparable tools.** ripgrep and fd skip hidden directories and honour `.gitignore` by default. Cargo walks up to find a manifest, and lists the members of a workspace by name or pattern rather than by searching.\n\n**Effort to change.** `git` and `list` change `find_specs` and its test; `list` adds a key to `[spec]`.",
-    "record": "The fidelity review after the build (2026-11-25, finding 32) found the rule in `find_specs`, called the choice of directories a ruling, and noted that the rule for a nested spec is stated nowhere. It went to `least-confident.md` and became the blind brief RV-RULE-07 (`docs/drafts/review/03-rulings-a.md`, 2026-11-26). Since then STORE-D010 has added the search upward and the fallback to the only spec, which widen where the walk runs. toulmin 0.6.0 had one spec for each repository and never walked down.",
+    "record": "The fidelity review after the build (2026-11-25, finding 32) found the rule in `find_specs`, called the choice of directories a ruling, and noted that the rule for a nested spec is stated nowhere. It went to `least-confident.md` and became the blind brief RV-RULE-07 (`docs/drafts/review/03-rulings-a.md`, 2026-11-26). Since then STORE-D010 has added the search upward and the fallback to the only spec, which widen where the walk runs. toulmin 0.6.0 had one spec for each repository and never walked down.\n\nnikessel answered in batch 6 (2026-12-07, in chat): `git`, \"just respect gitignore\". This decision answers STORE-Q001.",
     "refs": [
       {
         "item": "STORE-R009",
@@ -25,14 +25,26 @@
       }
     ],
     "as_of": {
-      "revision": "b8310145a4a4"
+      "revision": "0ef23e8c4e14"
     }
   },
   "writes": [
     {
-      "date": "2026-11-26",
+      "date": "2026-12-07",
       "act": "created",
-      "mode": "before:autonomous+delegated",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
@@ -80,5 +92,28 @@
         }
       ]
     }
-  }
+  },
+  "ruling": "When spottor looks for specs below a directory, it skips each directory git ignores; outside git, each hidden directory.",
+  "chosen": {
+    "key": "git",
+    "because": "The project already tells git which files are not its own; spottor should follow that, with no setting of its own."
+  },
+  "rejected": {
+    "fixed": "`node_modules` and build output are read on every run from the root, and a spec a build puts in them is checked as a spec.",
+    "list": "It asks the owner to name again, in the configuration of spottor, what git already ignores."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "STORE-D010": {
+        "revision": "37e2873ccc72"
+      }
+    },
+    "terms": {
+      "git": "339d6d987d32",
+      "spec": "ccc01e7f959b",
+      "spottor": "582a21b00904"
+    }
+  },
+  "answers": "STORE-Q001"
 }

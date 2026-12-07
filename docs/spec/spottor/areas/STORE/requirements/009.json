@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A run at the root of a repository with several specs covers them all, as Cargo covers a workspace.",
-    "overview": "Since STORE-D010 it holds where the run is inside no spec; inside a spec, only that spec counts (STORE-R015). With `--repo`, every spec of the repository counts. The walk stops at a spec's directory, so a spec inside another is found only from inside it, and it skips every directory whose name starts with a dot and every `target`, at any depth. No requirement states either rule, an open question.",
+    "overview": "Since STORE-D010 it holds where the run is inside no spec; inside a spec, only that spec counts (STORE-R015). With `--repo`, every spec of the repository counts. The walk ends at a spec's directory, so a spec inside another is found only from inside it (STORE-R027). It skips each directory git ignores (STORE-R025), and outside git each hidden directory (STORE-R026), as STORE-D017 rules.",
     "refs": [
       {
         "item": "STORE-D010",
@@ -20,6 +20,10 @@
       {
         "item": "STORE-R016",
         "revision": "7644e04d588e"
+      },
+      {
+        "item": "STORE-D017",
+        "revision": "0ef23e8c4e14"
       }
     ],
     "as_of": {
@@ -190,6 +194,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
       "author": {
         "agent": {
           "name": "claude",
