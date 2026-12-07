@@ -33,6 +33,14 @@
         "quote": "Against: a comment naming the requirement helps a reader without the tool."
       }
     ],
+    "reviews": [
+      {
+        "date": "2026-12-07",
+        "by": "nikessel",
+        "outcome": "agreed",
+        "note": "nikessel kept the ban (batch 5, 2026-12-07): an id in a content file goes stale when its requirement is reworded or replaced, or the code stops applying to it, and no check of ids sees that, since the text around the id is outside the spec's control."
+      }
+    ],
     "as_of": {
       "revision": "9f3d9963cd18"
     }
@@ -172,6 +180,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "reviewed",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "May a content file name spec items by their ids?",
@@ -241,9 +261,9 @@
   "on_behalf": {
     "of": "nikessel",
     "grade": {
-      "confidence": "medium",
+      "confidence": "high",
       "review": {
-        "date": "2027-01-25"
+        "date": "2027-06-07"
       }
     },
     "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."

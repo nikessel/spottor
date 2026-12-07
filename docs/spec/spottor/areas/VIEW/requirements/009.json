@@ -385,6 +385,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "linked",
+      "mode": "recommend:agent_first:other+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:other+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN a warm check runs in a repository of ten thousand files, spottor SHALL finish within one second.",
@@ -419,8 +443,8 @@
       "VIEW-D001": {
         "revision": "d23ef7406cae"
       },
-      "VIEW-D006": {
-        "revision": "d0a702bed380"
+      "VIEW-D010": {
+        "revision": "d650dae5f1aa"
       }
     },
     "terms": {

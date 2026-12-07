@@ -1,0 +1,92 @@
+{
+  "title": "Crates with no advisory",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "The check that VIEW-D010 asks for: spottor takes any crate that does what it is for well, and checks only the licences and the security advisories of its crates.",
+    "overview": "It is planned. cargo-deny, with a list of allowed licences, is the likely tool.",
+    "as_of": {
+      "revision": "846c66d903d5"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "build",
+      "until": {
+        "event": {
+          "named": {
+            "name": "code-resumes"
+          }
+        }
+      },
+      "reason": "nikessel put off work on the code on 2026-12-07, and the spec goes first."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "deferred",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL NOT depend on a crate with a security advisory.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "An advisory comes after the crate is chosen, so no type of the source can hold it."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "VIEW-D010": {
+        "revision": "d650dae5f1aa"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}
