@@ -923,7 +923,7 @@ nikessel answered in the viewer's batch 5 view, in a chat message, on 2026-12-07
 5. **VIEW-D006, which crates spottor may use.** **Answer:** "three", with the reason that spottor
    should take a dependency whenever it helps. The viewer's third option is `fewest`, which says the
    opposite; the reason matches `free` (any crate that does the job well, with licences and
-   advisories checked). Put back to nikessel to confirm before it is applied.
+   advisories checked). Put back to nikessel, who confirmed `free` the same day.
 
 ## For nikessel to decide: the DEV area (batch 13)
 

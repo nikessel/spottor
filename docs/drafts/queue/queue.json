@@ -97,7 +97,7 @@
         { "id": "ANCHOR-Q001", "why": "Follows from the one above: which files the scan for ids reads.", "answered": {"date": "2026-12-07", "text": "Out of scope beyond what spottor needs: read only the comments of anchored files, never every file of a repository."} },
         { "id": "CLI-D003", "why": "About twenty commands, one per act of an author: costly to change once people know them.", "answered": {"date": "2026-12-07", "text": "Groups, with subgroups where a group holds many commands; groups follow the model's concepts, and the modules follow the same tree."} },
         { "id": "CLI-Q003", "why": "The exit codes are a contract with every hook and script that calls spottor.", "answered": {"date": "2026-12-07", "text": "fourth-code: a write the rules turn down exits 3."} },
-        { "id": "VIEW-D006", "why": "The rule for which crates spottor may use; it also bears on gix and proptest in batch 1.", "answered": {"date": "2026-12-07", "text": "\"Three\", because spottor should take a dependency whenever it helps; the third option shown is fewest, so put back to confirm free."} }
+        { "id": "VIEW-D006", "why": "The rule for which crates spottor may use; it also bears on gix and proptest in batch 1.", "answered": {"date": "2026-12-07", "text": "free: any crate that does the job well, with only licences and security advisories checked."} }
       ]
     },
     {
