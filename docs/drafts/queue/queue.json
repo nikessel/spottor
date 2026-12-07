@@ -91,6 +91,7 @@
       "id": "B05",
       "title": "Ids in code, the commands and the exit codes",
       "mode": "think",
+      "applied": "2026-12-07",
       "why": "What a developer meets every day: the command set, the exit codes hooks depend on, and whether code may name spec ids.",
       "entries": [
         { "id": "ANCHOR-D007", "why": "Whether a code file may name spec ids at all; today it is an error. Medium confidence, costly.", "answered": {"date": "2026-12-07", "text": "Ban, as ruled: an id in content goes stale when its item is reworded or replaced, and no check can see that."} },
@@ -124,6 +125,18 @@
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 2, "title": "Who may cite a principle", "why": "Sets what a citation on a need means." },
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 3, "title": "Where a principle sits, and what it applies to", "why": "Area or a scope field." },
         { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: principles (batch 14)", "n": 4, "title": "What moves now", "why": "Which of your rulings change shape." }
+      ]
+    },
+    {
+      "id": "B15",
+      "title": "The command tree: groups for the 27 commands",
+      "mode": "think",
+      "why": "Your batch 5 answer on CLI-D003, worked out as a tree before it is built. The commands are what agents and hooks type every day.",
+      "entries": [
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the command tree (batch 15)", "n": 1, "title": "What stays at the top", "why": "Are check, show, which, guide and init exceptions to the groups?" },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the command tree (batch 15)", "n": 2, "title": "How the items are cut", "why": "One item group, a group per kind, or groups by what the act does." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the command tree (batch 15)", "n": 3, "title": "Where deferring and events go", "why": "A point group of two, or spread over item and release." },
+        { "doc": "drafts/queue/README.md", "heading": "For nikessel to decide: the command tree (batch 15)", "n": 4, "title": "The name of the language group", "why": "words, language or lang." }
       ]
     },
     {

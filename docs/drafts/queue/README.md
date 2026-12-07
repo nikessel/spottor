@@ -925,6 +925,22 @@ nikessel answered in the viewer's batch 5 view, in a chat message, on 2026-12-07
    opposite; the reason matches `free` (any crate that does the job well, with licences and
    advisories checked). Put back to nikessel, who confirmed `free` the same day.
 
+**Applied** to the spec on 2026-12-07 (code/spottor 9a5837d to 7cb22b9); code is deferred, so
+every new requirement waits to be built:
+- item 1: ANCHOR-D007 reviewed, confidence nikessel's own. Gap left: no command drops `on_behalf`
+  from a decision or rewords its why when its owner confirms it; the item still reads as taken for
+  them.
+- item 2: ANCHOR-D017 (the scan reads the comments of anchored files only) answers ANCHOR-Q001;
+  ANCHOR-R009 reworded to match. A file whose language spottor does not parse is read whole: the
+  agent's reading, open to correction.
+- item 3: put to nikessel as a tree, batch 15.
+- item 4: CLI-D025 (`fourth-code`) supersedes CLI-D008 and answers CLI-Q003; CLI-R006 and R007
+  relinked; new CLI-R025 (a refused write exits 3) and CLI-R026 (no spec exits 2).
+- item 5: VIEW-D010 (`free`) supersedes VIEW-D006, with VIEW-R018 and R019.
+- from batch 13: ANCHOR-D018, the term "held requirement" and ANCHOR-R031/R032 (requirements held
+  by enforcers alone are counted apart); REVIEW-D033 and REVIEW-R027 (a first anchor marks a
+  context current).
+
 ## For nikessel to decide: the DEV area (batch 13)
 
 Three things the DEV area and its lint fixes (code/spottor 7db328c to 325c2a7, 2026-12-05) left
@@ -1079,3 +1095,108 @@ requirement that cites the principle. This replaces MODEL-D044 ("a practice is a
    **Suggested:** B. It names the principles that prompted the idea, and leaves the other
    decisions alone until one is found to be a principle. **Why you:** it decides which of your
    rulings change shape.
+
+## For nikessel to decide: the command tree (batch 15)
+
+Batch 5 answered CLI-D003 with groups: the groups follow the concepts of the model, subgroups where
+a group holds many commands, and the modules of `src/cli` follow the same tree. The agent proposes
+the tree here before building it. This is a proposal, not a decision.
+
+**Today** (code/spottor 7cb22b9): 27 top-level commands, flat. Five take subcommands already:
+`new` (13 kinds), `amend` (`item`, `area`, `spec`), `term`, `word` and `release`.
+
+**Proposed tree** (left: the command as typed; right: the command it replaces today):
+
+```text
+spottor init                                 init
+spottor check                                check
+spottor show ID...                           show
+spottor which PATH[:LINE]                    which
+spottor guide [NAME]                         guide
+
+spottor spec   new DIR                       new spec
+               amend                         amend spec
+               fmt                           fmt
+               render                        render
+spottor area   new CODE                      new area
+               amend CODE                    amend area
+spottor item   new KIND                      new requirement, new decision, ... (11 kinds)
+               amend ID                      amend item
+               status ID STATE               status
+               review ID                     review
+               move ID TO                    move
+               link     add | remove         link, unlink
+               context  write | current      context
+                        options              options
+spottor anchor add ID                        anchor (without --reviewed)
+               review ID                     anchor --reviewed
+               parser allow EXT              allow-parser
+spottor words  term add | ...                term
+               word add | remove             word
+               lint TEXT                     lint-text
+spottor point  defer ID                      defer
+               fire EVENT                    fire
+spottor release record | plan | unplan | answer      release
+spottor activity on | off                    active
+                 stats on-behalf | active    stats
+```
+
+`new need`, `new group`, `new non-goal`, `new dimension` and `new check-in` are spec-wide kinds;
+they go under `item new` with the rest (the area flag is refused for them, as today). The module
+tree follows: `src/cli/commands/item/{new,amend,status,...}.rs`, `src/cli/commands/anchor/...`.
+
+1. **What stays at the top.**
+
+   **Question:** which commands sit outside every group?
+   - A. **None:** every command is in a group (`spottor spec check`, `spottor item show`). Cost:
+     the commands run most often, by agents and hooks, get one word longer; `check` in a hook
+     reads `spottor spec check`.
+   - B. **The daily ones that read:** `init`, `check`, `show`, `which` and `guide` stay at the
+     top, everything that writes sits in a group. Cost: five exceptions to the tree to learn; the
+     rule for them is "reads, and is used every day".
+   - C. **Groups only in `--help`:** keep the 27 flat commands and print them under group
+     headings. Cost: the modules cannot follow a tree the commands do not have; `--help` stays
+     long.
+
+   **Suggested:** B. Hooks and agents call `check`, `show` and `which` most, and none of them
+   belongs to one concept more than another. **Why you:** it is the first thing anyone types.
+
+2. **How the items are cut.**
+
+   **Question:** what does the group for items look like?
+   - A. **One `item` group** with the acts as commands (`item new requirement`, `item status`),
+     and two subgroups for links and context. Cost: `item` holds 8 entries, the biggest group.
+   - B. **A group per kind** (`spottor requirement new`, `spottor decision status`), as `gh pr
+     create`. Cost: 13 groups that repeat the same acts; an act that works on any kind (`status`,
+     `link`) is written 13 times or picks one group arbitrarily.
+   - C. **Split by what the act does:** `item` (new, amend, move), `lifecycle` (status, review),
+     `link`, `context`. Cost: four groups where an author thinks of one thing, the item.
+
+   **Suggested:** A. An act is the same for every kind, and the model names the thing it acts on
+   an item. **Why you:** it sets the shape of the commands used most.
+
+3. **Where deferring and events go.**
+
+   **Question:** where do `defer` (an act waits until a point) and `fire` (a named event, a kind
+   of point, happened) sit?
+   - A. **A `point` group** holding both, as above. Cost: a group of two.
+   - B. **`item defer`, and `fire` under `release`**, since a release is the other point that
+     brings deferred acts back. Cost: `fire` names an event, not a release, so it reads oddly
+     there; `defer` also defers an area's act, which `item` does not cover.
+   - C. **`item defer` and `area defer`, and `fire` at the top.** Cost: `fire` is a sixth
+     exception to the rule of question 1.
+
+   **Suggested:** A. The two are the two ends of one concept, and a reader looking for when
+   something comes back finds both. **Why you:** it names a group after a word of the model.
+
+4. **The name of the language group.**
+
+   **Question:** what is the group for the dictionary, the plain vocabulary and the lint of a
+   text called?
+   - A. **`words`.** Cost: "words" is also the name of the plain vocabulary's own entries
+     (`words word add` reads twice).
+   - B. **`language`**, the name of the area (LANG). Cost: longer to type.
+   - C. **`lang`.** Cost: an abbreviation, which the commands avoid elsewhere.
+
+   **Suggested:** B, so the command reads `spottor language word add`. **Why you:** it is a
+   name you will type.
