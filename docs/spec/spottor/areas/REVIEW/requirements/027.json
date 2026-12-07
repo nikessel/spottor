@@ -1,0 +1,95 @@
+{
+  "title": "A first anchor marks the context current",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "The person who anchors code has just read it against the requirement, so the anchor is the review, and no R005 follows from it (REVIEW-D033).",
+    "as_of": {
+      "revision": "52c36e18957e"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "build",
+      "until": {
+        "event": {
+          "named": {
+            "name": "code-resumes"
+          }
+        }
+      },
+      "reason": "nikessel put off work on the code on 2026-12-07, and the spec goes first."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "deferred",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN an author anchors a requirement to code that it was not anchored to, spottor SHALL mark its context current for that code.",
+  "parents": [
+    {
+      "parent": "NEED-012",
+      "revision": "dc797b672f7f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "REVIEW-D033": {
+        "revision": "5a97f728e93e"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "author": "bcff882fca72",
+      "code": "f61ccb9bc58e",
+      "context": "12064106e223",
+      "spottor": "582a21b00904"
+    }
+  }
+}

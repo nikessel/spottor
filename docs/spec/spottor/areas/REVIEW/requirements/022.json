@@ -21,6 +21,10 @@
       {
         "item": "REVIEW-R023",
         "revision": "5eac5d394cab"
+      },
+      {
+        "item": "REVIEW-D033",
+        "revision": "5a97f728e93e"
       }
     ],
     "as_of": {
@@ -194,6 +198,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "linked",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHEN an item is rephrased, its anchored code changes, or an item its context references changes, spottor SHALL report its context as due.",
@@ -229,6 +257,9 @@
     "decisions": {
       "REVIEW-D022": {
         "revision": "1ab6c1a4d52e"
+      },
+      "REVIEW-D033": {
+        "revision": "5a97f728e93e"
       }
     },
     "terms": {
