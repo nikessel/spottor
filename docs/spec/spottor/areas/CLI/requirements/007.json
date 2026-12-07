@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A script must tell a run that could not happen from a check that failed, to report the right fault or to retry.",
-    "overview": "Bad arguments (clap's own exit), a configuration error, a held lock, a failing git, no spec found: each ends with 2. So does a write refused for the errors it would add or for its mode, since every error a command returns goes through one path; whether that is right is the open question on exit codes. The enforcer covers one case only: `init` refused without the autonomy setup.",
+    "overview": "Bad arguments (clap's own exit), a configuration error, a held lock, a failing git, no spec found: each ends with 2. A write the rules turn down ends with 3 under CLI-D025 (CLI-R025), but today's code still gives it 2, since every error a command returns goes through one path. The enforcer covers one case only: `init` refused without the autonomy setup.",
     "as_of": {
       "revision": "d3f5849c53bb",
       "code": "58093244ad76"
@@ -215,6 +215,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "linked",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "unlinked",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a command is unable to run, THEN spottor SHALL exit with the status two.",
@@ -247,8 +283,8 @@
   },
   "cites": {
     "decisions": {
-      "CLI-D008": {
-        "revision": "51e7dd6c0d0c"
+      "CLI-D025": {
+        "revision": "270ebb8c08b8"
       }
     },
     "terms": {
