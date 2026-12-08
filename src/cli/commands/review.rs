@@ -29,7 +29,7 @@ pub struct ReviewArgs {
     /// The next review point of the item's grades: a date, a named event, or TARGET:WORD.
     #[arg(long, value_name = "POINT")]
     pub next: Option<String>,
-    /// A new grade: CONFIDENCE[/LIKELIHOOD][@POINT]; with no point, the configuration gives one.
+    /// A new grade: `CONFIDENCE[/LIKELIHOOD][@POINT]`; with no point, the configuration gives one.
     #[arg(long, value_name = "GRADE")]
     pub grade: Option<GradeText>,
     /// Re-pin only this link: an item id or a term.
