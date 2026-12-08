@@ -29,7 +29,7 @@
       },
       {
         "item": "EV-006",
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "quote": "The agent writes it unless a title reads wrong to you."
       }
     ],
@@ -46,6 +46,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from patch to minor as if released (batch 4): Not recording old ids changes later moves only; the records on disk stay readable."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -181,6 +185,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What does a move to another area or number do to an item's id?",
@@ -222,7 +250,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

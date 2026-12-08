@@ -8,7 +8,7 @@
   "context": {
     "summary": "What a developer does when a denied lint flags code that is right. Every lint of DEV is denied (PARSE-D014), so a hit fails the lint run until it is fixed or set aside.",
     "overview": "A **hit** is a place where a lint fires. Rust sets a lint aside at one item with `#[allow(LINT)]` or `#[expect(LINT)]`; an `expect` is itself flagged when the lint no longer fires there. Both take a `reason = \"..\"`.\n\nThree DEV requirements hold this decision: no `allow`, a reason on each `expect`, and no reason that is a placeholder.",
-    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, skim list) suggested fixing every hit, with an exception row and its reason in the rules file where the code is right, and no `#[allow]`. At about 14:30Z that day nikessel answered, through the coordinator of the agents: every hit is fixed in a period of fixes run without asking, and an allow needs a written reason at the site and is rare. The three repositories then denied `allow` itself, keeping `expect`. The agent wrote the decision for nikessel.",
+    "record": "The agent's plan of 2026-12-05 (skim list) suggested fixing every hit, with an exception row and its reason in the rules file where the code is right, and no `#[allow]`. At about 14:30Z that day nikessel answered: every hit is fixed in a period of fixes run without asking, and an allow needs a written reason at the site and is rare. The three repositories then denied `allow` itself, keeping `expect`. The agent wrote the decision for nikessel.",
     "refs": [
       {
         "item": "PARSE-D014",

@@ -8,7 +8,7 @@
   "context": {
     "summary": "How spottor's code converts a number to another type. The practice is that numbers convert without loss.",
     "overview": "One DEV requirement holds it, by the lint `lossy_as_conversion`.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
-    "record": "On 2026-12-05 nikessel asked, through the coordinator of the agents, for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; the coordinator approved it at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
     "as_of": {
       "revision": "e5cbb018e8d3"
     }

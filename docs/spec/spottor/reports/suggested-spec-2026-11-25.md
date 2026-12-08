@@ -1503,7 +1503,7 @@ without the tool), NEED-025 and NEED-026 (fast on every edit, fast on a large re
 
 spottor renders markdown and nothing else. 0.6.0's HTML, `serve` and TypeScript lenses (51
 requirements, 10 of 17 non-goals, Node at run time) are dropped. A browser viewer lives outside
-spottor, unspecced, reading the spec files (as `/root/spec-viewer` does now); one may be added to
+spottor, unspecced, reading the spec files (as a separate viewer did then); one may be added to
 spottor later.
 
 ### SG-VIEW-02. The rendered views are committed

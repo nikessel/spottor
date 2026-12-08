@@ -17,7 +17,7 @@
       },
       {
         "item": "EV-005",
-        "revision": "6b94bc838eec",
+        "revision": "9cf776c09773",
         "quote": "the mode is usually chosen by how hard the item is, so the comparison is confounded"
       },
       {
@@ -162,6 +162,18 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

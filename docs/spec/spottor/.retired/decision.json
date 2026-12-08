@@ -854,7 +854,7 @@
         }
       },
       "context": {
-        "overview": "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, as the coordinator advised. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
+        "overview": "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, on advice. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
       },
       "allow": {
         "R003": "The agent took it for nikessel with low confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."

@@ -1,6 +1,6 @@
 # Briefing 2: the item model
 
-Source: `lumi-docs/toulmin-internal` at `a3aba30` (toulmin 0.6.0): its `guide <kind>` texts, its
+Source: toulmin 0.6.0's private source at `a3aba30`: its `guide <kind>` texts, its
 `new` and `status` help, its model types under `src/model/`, and its own spec under
 `docs/spec/toulmin`. Comparable tools are described from their public documentation. Facts only;
 nothing here is a decision for spottor.

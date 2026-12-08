@@ -8,7 +8,7 @@
   "context": {
     "summary": "Where and when the lints that hold the DEV requirements run, since a denied lint fails only the run that loads it. spottor has no CI, and `cargo build` does not load dylint lints.",
     "overview": "`cargo dylint` builds the lint libraries on a nightly toolchain and runs them over the workspace; a denied lint that fires fails the run. A lint is an enforcer only while it is denied (PARSE-D014), and it holds the code only when some run loads it.\n\nIt touches every DEV requirement held by a dylint lint; the stock lints of rustc and clippy run in every `cargo clippy`.",
-    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, question 4) suggested a script run by hand before every push, and GitHub Actions before the first release. At about 14:30Z that day nikessel answered, through the coordinator of the agents: no CI, `lints/run.sh` run locally before every push. The agent wrote the decision for nikessel.",
+    "record": "The agent's plan of 2026-12-05 (question 4) suggested a script run by hand before every push, and GitHub Actions before the first release. At about 14:30Z that day nikessel answered: no CI, `lints/run.sh` run locally before every push. The agent wrote the decision for nikessel.",
     "refs": [
       {
         "item": "PARSE-D014",

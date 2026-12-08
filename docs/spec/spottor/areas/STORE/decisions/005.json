@@ -33,7 +33,7 @@
       },
       {
         "item": "EV-006",
-        "revision": "31ec2adc70ab"
+        "revision": "6cf03ed2d3cd"
       }
     ],
     "as_of": {
@@ -56,6 +56,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from never to major as if released (batch 4): Another layout moves every file of every spec and breaks programs that read paths; a migration repairs it."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -191,6 +195,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Where in the directory of a spec does the file of each item go?",
@@ -245,7 +273,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

@@ -8,7 +8,7 @@
   "context": {
     "summary": "A rule of how spottor's code is written holds only while something checks it. The lints of the area DEV check each rule on every lint run, before a push.",
     "overview": "spottor's code is written by agents and people over many sessions, so a rule kept only in mind is lost. A **practice** is a wide rule for how code is written, such as parse, don't validate; it is a decision of the area DEV (MODEL-D044). Each narrow shape of code that breaks it is a requirement of DEV, held by a lint that flags that shape. Every DEV requirement refines this need.\n\nThe need is the developer's, not a user's: someone who runs spottor sees the practices only as fewer bugs.",
-    "record": "On 2026-12-05 nikessel asked, through the coordinator of the agents, for an area of general practices of development held by lints (\"a lint is sort of like a test for future code\"), and named the area DEV and its user \"the developer\". The agent's plan of that day (`groovy-baking-lerdorf`, outside the repository) proposed this one need for the area, which nikessel left to the agent. The agent wrote it for nikessel, graded high until the review of 2027-01-25.",
+    "record": "On 2026-12-05 nikessel asked for an area of general practices of development held by lints (\"a lint is sort of like a test for future code\"), and named the area DEV and its user \"the developer\". The agent's plan of that day (outside the repository) proposed this one need for the area, which nikessel left to the agent. The agent wrote it for nikessel, graded high until the review of 2027-01-25.",
     "refs": [
       {
         "item": "MODEL-D044",

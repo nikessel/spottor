@@ -37,6 +37,10 @@
       {
         "date": "2026-12-03",
         "note": "The term `author` was defined again with the owner in place of a human, and an author as whoever made a write. Read against the new wording, this item says the same as before."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -148,6 +152,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Which events can a deferral or a review point wait on?",
@@ -202,7 +218,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

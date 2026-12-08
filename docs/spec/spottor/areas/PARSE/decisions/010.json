@@ -37,13 +37,21 @@
       },
       {
         "item": "EV-006",
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "quote": "The protocol adds about 0.3 ms per file; starting a process per file would cost about 5 times as much, so one per run."
       }
     ],
     "as_of": {
       "revision": "f21f5cbd50aa"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
+      }
+    ]
   },
   "writes": [
     {
@@ -117,6 +125,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Does spottor start a custom parser for each file, once for each run, or once for many runs?",
@@ -171,7 +203,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

@@ -8,7 +8,7 @@
   "context": {
     "summary": "Where the dylint lints that hold spottor's practices are kept, since morphstate and siglum use most of them too. The answer decides who changes a lint and how a change reaches spottor.",
     "overview": "A **dylint library** is a crate of lints that `cargo dylint` loads, outside rustc and clippy. The shared library is `dev_lints`, with the crates `lint-utils` and `fixture-harness`; `lints/shared/NOTICE` records the open source project, under MIT OR Apache-2.0, that parts of them were copied from.\n\nIt touches every DEV requirement held by a lint of `dev_lints`.",
-    "record": "The agent's plan of 2026-12-05 (`groovy-baking-lerdorf`, outside the repository, question 3) suggested spottor's repository now and a shared one once a second repository used a lint unchanged. At about 14:30Z that day nikessel answered, through the coordinator of the agents, that siglum owns a new shared repository of lints, moved between containers until it is on GitHub. The coordinator's approval of the list of lints (14:50Z) added that `lints/shared/` is a read-only copy of one commit, recorded in `lints/shared/VERSION`. The agent wrote the decision for nikessel.",
+    "record": "The agent's plan of 2026-12-05 (outside the repository, question 3) suggested spottor's repository now and a shared one once a second repository used a lint unchanged. At about 14:30Z that day nikessel answered that siglum owns a new shared repository of lints, moved between containers until it is on GitHub. The approval of the list of lints (14:50Z) added that `lints/shared/` is a read-only copy of one commit, recorded in `lints/shared/VERSION`. The agent wrote the decision for nikessel.",
     "as_of": {
       "revision": "f2cb4730c772"
     }

@@ -11,13 +11,21 @@
     "refs": [
       {
         "item": "EV-006",
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "quote": "This report is the evidence the decisions written from them cite."
       }
     ],
     "as_of": {
-      "revision": "31ec2adc70ab"
+      "revision": "6cf03ed2d3cd"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-08",
+        "note": "Reworded for the public repository: names of private tools and paths replaced by plain descriptions; no fact or finding changed."
+      }
+    ]
   },
   "writes": [
     {
@@ -43,6 +51,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "file": "suggested-spec-2026-11-25.md",
@@ -52,5 +84,5 @@
       "date": "2027-01-25"
     }
   },
-  "content": "5be20d3a3ae0"
+  "content": "74d483d16909"
 }

@@ -17,7 +17,7 @@
       },
       {
         "item": "EV-005",
-        "revision": "6b94bc838eec",
+        "revision": "9cf776c09773",
         "quote": "Between 10 and 56 min the gaps are spread out, with no natural break that separates \"thinking\" from \"away\"."
       },
       {
@@ -42,6 +42,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from patch to minor as if released (batch 4): Ending periods another way leaves the timeout key accepted and deprecated; users see different totals, nothing breaks."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -213,6 +217,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What ends a period that the owner forgot to toggle off?",
@@ -271,7 +299,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }
