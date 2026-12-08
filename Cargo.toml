@@ -4,6 +4,12 @@ version = "0.1.0"
 edition = "2024"
 description = "Keeps a software spec in a controlled language, checks it, and anchors it to the code."
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/nikessel/spottor"
+homepage = "https://github.com/nikessel/spottor"
+readme = "README.md"
+keywords = ["spec", "requirements", "traceability", "agents", "cli"]
+categories = ["development-tools", "command-line-utilities"]
+rust-version = "1.88"
 publish = false
 
 [lib]

@@ -31,7 +31,7 @@ spottor checks its own spec, in [`docs/spec/spottor`](docs/spec/spottor).
 
 ## Install and build
 
-With a Rust toolchain (1.85 or later):
+With a Rust toolchain (1.88 or later):
 
 ```sh
 cargo install --git https://github.com/nikessel/spottor spottor

@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "One-off converter of the spottor spec from toulmin 0.6.0's format to spottor's. Outside the product."
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/nikessel/spottor"
 publish = false
 
 [[bin]]
