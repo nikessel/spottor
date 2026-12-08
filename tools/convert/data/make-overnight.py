@@ -2,7 +2,7 @@
 
 Reads the driver's data (items.py: the source of each decision) and its state file (the id each
 decision and its interim assumption got). Run once; the converter reads only the JSON.
-Usage: python3 -I make-overnight.py /root/spottor-build > overnight.json
+Usage: python3 -I make-overnight.py <build-dir> > overnight.json
 """
 import json
 import sys

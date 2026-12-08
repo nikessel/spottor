@@ -185,10 +185,9 @@ fn a_warm_check_of_a_spec_of_500_items_takes_under_a_second() {
 }
 
 /// On demand only: run it by name with `cargo test --test speed
-/// a_warm_check_in_a_repository_of_10000_files -- --ignored` (in the ai-dev containers,
-/// `cargo remote --local test …`). Its CPU time (0.73 to 0.94 s in a debug build) varies from run
-/// to run and sits close to the limit, as git works alongside spottor, so in every test run it
-/// would be a flaky test.
+/// a_warm_check_in_a_repository_of_10000_files -- --ignored`. Its CPU time (0.73 to 0.94 s in a
+/// debug build) varies from run to run and sits close to the limit, as git works alongside
+/// spottor, so in every test run it would be a flaky test.
 #[test]
 #[ignore = "on demand: CPU time near the limit varies between runs; run by name"]
 #[expect(

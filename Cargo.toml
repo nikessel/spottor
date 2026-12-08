@@ -20,8 +20,9 @@ name = "spottor"
 path = "src/main.rs"
 
 [workspace]
-# lints/shared is a workspace of its own, on a nightly: see lints/run.sh.
-exclude = ["lints"]
+# lints/shared is a workspace of its own, on a nightly: see lints/run.sh. tools/convert is a
+# one-off with its own lock file.
+exclude = ["lints", "tools/convert"]
 
 [workspace.metadata.dylint]
 libraries = [{ path = "lints/shared/dev_lints" }]
