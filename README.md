@@ -7,26 +7,26 @@
     <a href="#install">Install</a> ·
     <a href="#get-started">Get started</a> ·
     <a href="#concepts">Concepts</a> ·
-    <a href="docs/spec/spottor">spottor's own spec</a>
+    <a href="docs/spec/spottor"><code>spottor</code>'s own spec</a>
   </p>
 </div>
 
-spottor is a command-line tool for keeping a software spec in your repository: the needs, the
+`spottor` is a command-line tool for keeping a software spec in your repository: the needs, the
 requirements, the decisions and why they were made, and the questions still open. Each item is a
-small JSON file, written in a controlled language that spottor can check. Each requirement is
-anchored to the code and tests that carry it out, so when that code changes, spottor tells you
+small JSON file, written in a controlled language that `spottor` can check. Each requirement is
+anchored to the code and tests that carry it out, so when that code changes, `spottor` tells you
 which requirements to look at again. And each write records who decided: you, or your agent on
 its own.
 
 It is meant to be run by a coding agent, such as Claude Code, working with you. The agent writes
 the spec; you make the decisions, and the record shows which were yours.
 
-> **Status: pre-release.** spottor is in active development and not yet on crates.io. Formats and
+> **Status: pre-release.** `spottor` is in active development and not yet on crates.io. Formats and
 > commands still change between versions.
 
 ## See it work
 
-spottor checks its own spec. Here a function that a requirement is anchored to has been changed,
+`spottor` checks its own spec. Here a function that a requirement is anchored to has been changed,
 and `spottor check` catches it:
 
 ```console
@@ -42,7 +42,7 @@ warning[C001]: ANCHOR-R004: the content of the anchor src/anchor/hash.rs::<Objec
 250 of 296 active requirements built (84%), 1 partly built, 45 planned
 ```
 
-Ask from the other side, from a file to the spec, and spottor lists what governs it:
+Ask from the other side, from a file to the spec, and `spottor` lists what governs it:
 
 ```console
 $ spottor which src/anchor/hash.rs
@@ -89,7 +89,7 @@ Writes:
 
 ## Is it for you?
 
-spottor is a bet that you will need to explain what your code does, why, and who decided. It pays
+`spottor` is a bet that you will need to explain what your code does, why, and who decided. It pays
 off on software that will be used and maintained, especially when much of it is written by an
 agent and you want to stay the one who understands it.
 
@@ -100,10 +100,10 @@ reference.
 ## How it compares
 
 - **spec-kit, OpenSpec and Kiro** help an agent plan a change from a spec, and then mostly leave
-  the spec behind. spottor keeps one spec for the whole product, and keeps it in step with the code
+  the spec behind. `spottor` keeps one spec for the whole product, and keeps it in step with the code
   after every change.
 - **Doorstop and StrictDoc** keep requirements as files with traceability, written by people.
-  spottor adds the controlled language, anchors into code that detect drift, and a record of what
+  `spottor` adds the controlled language, anchors into code that detect drift, and a record of what
   the agent decided and what you did.
 
 ## Install
@@ -126,7 +126,7 @@ furthest the agent may go on any write, from `facts_only` (every idea is yours) 
 spottor init --title "My project" --ceiling recommend --work recommend:owner_first
 ```
 
-Then hand spottor to your agent. Tell it who it is, and add a few lines to its instructions (for
+Then hand `spottor` to your agent. Tell it who it is, and add a few lines to its instructions (for
 Claude Code, `CLAUDE.md`):
 
 ```sh
@@ -175,12 +175,12 @@ area, a graph of what rests on what, or the open questions first.
 
 A spotter has two jobs. At the bench, a spotter doesn't lift the weight for you: you lift, and
 they step in only when it starts to go wrong. On a voyage, a spotter sees trouble early, while a
-course a few degrees off is still cheap to correct. spottor does both for code written with an
+course a few degrees off is still cheap to correct. `spottor` does both for code written with an
 agent. It is spelled with an o, as in navigator, and said like "spotter".
 
 ## Contributing
 
-spottor is pre-release and its design still moves, so please open an issue before a large pull
+`spottor` is pre-release and its design still moves, so please open an issue before a large pull
 request. Its own spec is in [`docs/spec/spottor`](docs/spec/spottor), and `spottor check
 --deny-warnings` must pass on it; `cargo test` and the lints in [`lints/`](lints) hold the rest.
 The design notes that the spec cites under `docs/drafts/` are on the
