@@ -118,6 +118,32 @@ Or build from a clone with `cargo build`.
 
 ## Get started
 
+### With Claude Code
+
+Paste this into Claude Code, or another coding agent, in the repository where you want a spec:
+
+```text
+Set up spottor (https://github.com/nikessel/spottor) in this repository and teach me to use it.
+
+1. Install it with `cargo install --git https://github.com/nikessel/spottor spottor`. If Rust
+   is missing or older than 1.88, tell me and ask before installing or updating it.
+2. Read `spottor guide` in full, and `spottor guide commands`. Then explain to me, briefly and
+   end to end, how spottor works: the kinds of item, the controlled language, anchors and drift,
+   reviews that come due, modes and autonomy, check-ins and releases. Use this repository as the
+   example where you can.
+3. Before you create the spec, ask me how much you may decide alone: show me the ceilings from
+   `facts_only` to `autonomous` and the working modes, with what each costs me, and let me choose.
+   Then run `spottor init` with my answer.
+4. Add a short section to CLAUDE.md saying this repository keeps its spec with spottor: read the
+   guides before writing an item, set SPOTTOR_AGENT to your NAME/MODEL, pass `--for <my name>`
+   and the `--mode` that says what I saw and how I answered on every write, and run
+   `spottor check` before each commit.
+5. Suggest where to start: the first needs if the project is new, or, for existing code, the
+   first areas and the requirements the code already meets. Then wait for me.
+```
+
+### By hand
+
 In a git repository, start a spec. `init` asks for the autonomy setup first: `--ceiling` is the
 furthest the agent may go on any write, from `facts_only` (every idea is yours) to `autonomous`;
 `--work` is how you want it to work below that.
