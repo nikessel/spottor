@@ -18,7 +18,7 @@ anchored to the code and tests that carry it out, so when that code changes, `sp
 which requirements to look at again. And each write records who decided: you, or your agent on
 its own.
 
-It is meant to be run by a coding agent, such as Claude Code, working with you. The agent writes
+It is meant to be run by a coding agent working with you. The agent writes
 the spec; you make the decisions, and the record shows which were yours.
 
 > **Status: pre-release.** `spottor` is in active development and not yet on crates.io. Formats and
@@ -118,9 +118,9 @@ Or build from a clone with `cargo build`.
 
 ## Get started
 
-### With Claude Code
+### With a coding agent
 
-Paste this into Claude Code, or another coding agent, in the repository where you want a spec:
+Paste this into your coding agent, in the repository where you want a spec:
 
 ```text
 Set up spottor (https://github.com/nikessel/spottor) in this repository and teach me to use it.
@@ -134,7 +134,7 @@ Set up spottor (https://github.com/nikessel/spottor) in this repository and teac
 3. Before you create the spec, ask me how much you may decide alone: show me the ceilings from
    `facts_only` to `autonomous` and the working modes, with what each costs me, and let me choose.
    Then run `spottor init` with my answer.
-4. Add a short section to CLAUDE.md saying this repository keeps its spec with spottor: read the
+4. Add a short section to your instructions file saying this repository keeps its spec with spottor: read the
    guides before writing an item, set SPOTTOR_AGENT to your NAME/MODEL, pass `--for <my name>`
    and the `--mode` that says what I saw and how I answered on every write, and run
    `spottor check` before each commit.
@@ -152,11 +152,10 @@ furthest the agent may go on any write, from `facts_only` (every idea is yours) 
 spottor init --title "My project" --ceiling recommend --work recommend:owner_first
 ```
 
-Then hand `spottor` to your agent. Tell it who it is, and add a few lines to its instructions (for
-Claude Code, `CLAUDE.md`):
+Then hand `spottor` to your agent. Tell it who it is, and add a few lines to its instructions file:
 
 ```sh
-export SPOTTOR_AGENT=claude/claude-opus-5-5   # NAME/MODEL of the agent that writes
+export SPOTTOR_AGENT=NAME/MODEL   # the agent that writes, and the model it runs on
 ```
 
 ```markdown
