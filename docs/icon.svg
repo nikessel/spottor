@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="spottor">
   <title>spottor</title>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#14304a"/>
-  <!-- the dial: off course on the left, on course on the right -->
-  <path d="M24 84 A40 40 0 0 1 64 44" fill="none" stroke="#e0a030" stroke-width="10" stroke-linecap="round"/>
-  <path d="M64 44 A40 40 0 0 1 104 84" fill="none" stroke="#3cb07a" stroke-width="10" stroke-linecap="round"/>
-  <!-- the needle, caught early, pointing at the mark -->
-  <line x1="64" y1="84" x2="88" y2="58" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="64" cy="84" r="8" fill="#f4f1ea"/>
-  <!-- the check mark below the hub -->
-  <path d="M50 102 L60 111 L78 95" fill="none" stroke="#3cb07a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0f2a40"/>
+  <!-- the course sailed so far: an s from the start point -->
+  <path d="M30 96 H76 A15 15 0 0 0 76 66 H58" fill="none" stroke="#f4f1ea" stroke-width="9" stroke-linecap="round"/>
+  <!-- the course ahead, as planned -->
+  <path d="M46 66 A15 15 0 0 1 52 36 H80" fill="none" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 12" opacity=".8"/>
+  <circle cx="30" cy="96" r="7" fill="#f4f1ea"/>
+  <!-- the mark it is meant to reach -->
+  <circle cx="96" cy="36" r="11" fill="none" stroke="#3cc48a" stroke-width="6"/>
+  <circle cx="96" cy="36" r="3.5" fill="#3cc48a"/>
 </svg>
