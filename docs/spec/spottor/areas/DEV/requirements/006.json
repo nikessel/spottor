@@ -1,0 +1,116 @@
+{
+  "title": "No error becomes a value unread",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A failed read that becomes an empty value is a failure that nobody learns of.",
+    "overview": "The lint `silent_error_fallback` flags `Result::unwrap_or(..)` and `Result::unwrap_or_default()`; `Result::unwrap_or_else(|_| ..)` whose closure ignores the error; and `Result::ok()` whose `Option` goes straight into `unwrap_or`, `unwrap_or_default` or `unwrap_or_else`. A bare `.ok()` feeding `and_then`, `map`, `filter` or `?` is not flagged, nor is anything on an `Option`.",
+    "as_of": {
+      "revision": "5b665ed65cd9",
+      "code": "6a6479dccc5e"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT turn the error of a `Result` into a value without reading it, as `unwrap_or` and `unwrap_or_default` do.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::silent_error_fallback"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::silent_error_fallback"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/silent_error_fallback/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D006": {
+        "revision": "91e2392d2819"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use crate::cli::output::{stderrln, stdout, stdoutln};
 use crate::diag::EXIT_DENIED;
 use crate::store::LockGuard;
 use crate::store::atomic::{remove, write_atomic};
@@ -14,6 +15,12 @@ use crate::write::diff::unified;
 pub struct RenderArgs {}
 
 /// Run `render`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without a spec, when the lock is held, when a spec's files or its
+/// views on disk cannot be read, or when a view cannot be written or removed. A spec that does not
+/// read gives an exit code instead.
 pub fn run(env: &Env, _args: RenderArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let _lock = if env.run == Run::Write {
@@ -28,19 +35,19 @@ pub fn run(env: &Env, _args: RenderArgs) -> Result<u8, CliError> {
         let loaded = match load(&dir, &shown)? {
             Outcome::Loaded(l) => l,
             Outcome::Unreadable(_) => {
-                eprintln!(
+                stderrln!(
                     "error: {} cannot be read; run `spottor check` for the reasons",
                     shown.display()
-                );
+                )?;
                 unreadable = true;
                 continue;
             }
         };
         if !loaded.unloaded.is_empty() {
-            eprintln!(
+            stderrln!(
                 "warning: {} has files that do not load; the views leave them out (run `spottor check`)",
                 shown.display()
-            );
+            )?;
         }
         let mut changes = view::changes(&Views::of(&loaded.spec), &view::written(&dir)?);
         let ignore = dir.join(IGNORE_FILE);
@@ -58,24 +65,24 @@ pub fn run(env: &Env, _args: RenderArgs) -> Result<u8, CliError> {
                 let text = |b: &Option<Vec<u8>>| {
                     b.as_ref().map(|b| String::from_utf8_lossy(b).into_owned())
                 };
-                print!(
+                stdout!(
                     "{}",
                     unified(
                         &path.display().to_string(),
                         text(&change.old).as_deref(),
                         text(&change.new).as_deref()
                     )
-                );
+                )?;
                 continue;
             }
             match &change.new {
                 Some(bytes) => {
                     write_atomic(&dir.join(&change.path), bytes)?;
-                    println!("rendered {}", path.display());
+                    stdoutln!("rendered {}", path.display())?;
                 }
                 None => {
                     remove(&dir.join(&change.path))?;
-                    println!("removed {}", path.display());
+                    stdoutln!("removed {}", path.display())?;
                 }
             }
         }

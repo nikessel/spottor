@@ -11,7 +11,7 @@
     "detail": "```markdown\n- **Refines:** [NEED-003](../needs.md#need-003) Later, one can tell what the agent wrote\n- **Rejected:** `dated`. Because: The views would change with the date, against VIEW-D005.\n```",
     "as_of": {
       "revision": "1ee1c5ad63e8",
-      "code": "8f52ba24d700"
+      "code": "276607f26239"
     }
   },
   "review": {
@@ -153,6 +153,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

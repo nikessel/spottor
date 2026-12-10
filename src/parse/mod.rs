@@ -134,6 +134,10 @@ fn config_err(message: String) -> ConfigError {
 
 impl ParserMap {
     /// Read `[parsers]` over the defaults.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::Section` when `[parsers]` or one of its entries is malformed.
     pub fn from_config(config: &Config) -> Result<ParserMap, ConfigError> {
         let mut map = ParserMap::default();
         let table: BTreeMap<String, toml::Value> =
@@ -196,7 +200,7 @@ fn parse_entry(ext: &str, v: &toml::Value) -> Result<Parser, ConfigError> {
                     .collect::<Result<Vec<_>, _>>()?,
                 _ => return Err(bad()),
             };
-            if command.is_empty() || command[0].is_empty() {
+            if command.first().is_none_or(String::is_empty) {
                 return Err(bad());
             }
             let timeout = match t.get("timeout_ms") {
@@ -256,10 +260,12 @@ pub enum ParseFailure {
         message: String,
     },
     /// The custom parser was stopped for this run.
-    #[error("the parser for .{ext} files was stopped after failing on several files in a row")]
+    #[error("the parser for .{ext} files was stopped {stop}")]
     Stopped {
         /// The extension.
         ext: String,
+        /// Why.
+        stop: custom::Stop,
     },
 }
 
@@ -299,6 +305,12 @@ impl<'a> Session<'a> {
     }
 
     /// The named parts of a file (path relative to the root), parsed once per content hash.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ParseFailure::NoParser` when the path has no parser, `ParseFailure::NotUtf8`
+    /// when the bytes are not UTF-8 text, and with the parser's own failure when it refuses or
+    /// cannot parse the file. A failure is memoised like the parts.
     pub fn parts(&self, rel: &str, bytes: &[u8]) -> Result<Rc<[Part]>, ParseFailure> {
         let id = self.format.blob(bytes);
         let parser = self.map.for_path(rel).clone();

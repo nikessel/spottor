@@ -93,14 +93,13 @@ pub struct EventNameError(String);
 
 impl EventName {
     /// Parse a name.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the name is empty or is not words of lower-case letters and digits joined by
+    /// single dashes.
     pub fn parse(s: &str) -> Result<EventName, EventNameError> {
-        let ok = !s.is_empty()
-            && s.split('-').all(|w| {
-                !w.is_empty()
-                    && w.bytes()
-                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
-            });
-        if ok {
+        if crate::model::text::is_key(s, &['-']) {
             Ok(EventName(s.to_owned()))
         } else {
             Err(EventNameError(s.to_owned()))
@@ -136,7 +135,7 @@ impl<'de> Deserialize<'de> for EventName {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NamedEvent {
     /// Where to look to know it happened.
-    pub how_you_will_know: String,
+    pub how_you_will_know: NonEmptyText,
     /// The date by which whatever waits on it comes back anyway.
     pub backstop: Date,
     /// When it was fired, once it is.

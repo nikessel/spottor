@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The format version is any semantic version (STORE-D015), so spottor reads every form one takes, and only the caret range decides whether a newer one loads.",
-    "overview": "`0.1.0`, `0.1.4`, `0.1.0-rc.1` and `0.1.0+build.5` all read as format versions; `1.0`, `1` and `v1.0.0` are not semantic versions, and `spec.json` is reported as malformed (S001). spottor itself writes `0.1.0`.",
+    "overview": "`0.1.0`, `0.1.4`, `0.1.0-rc.1` and `0.1.0+build.5` all read as format versions; `1.0`, `1` and `v1.0.0` are not semantic versions, and `spec.json` is reported as malformed (S001). spottor itself writes `0.2.0`, the version at which a guard may hold anchors (STORE-D016).",
     "refs": [
       {
         "item": "STORE-D015",
@@ -24,11 +24,15 @@
       {
         "item": "STORE-R019",
         "revision": "fa00082f9f32"
+      },
+      {
+        "item": "STORE-D016",
+        "revision": "e2caa0d35fd1"
       }
     ],
     "as_of": {
       "revision": "548a99b402b0",
-      "code": "b79eceb83ee8"
+      "code": "69ac693116d1"
     }
   },
   "writes": [
@@ -82,6 +86,54 @@
     },
     {
       "date": "2026-12-03",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
       "author": {

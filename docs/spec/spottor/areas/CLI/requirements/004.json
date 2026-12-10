@@ -10,7 +10,7 @@
     "overview": "Over `[output] limit` lines (200 by default), the output goes to `check-output.txt`, or `.jsonl` in JSON, in spottor's own directory (`.git/spottor/`, or `.spottor/` without git), and one line gives the totals, the line count and the path. Only `check` and `lint-text` apply the limit; `show`, `stats`, `which`, `guide` and the diff of a dry run print in full. The statement says any command; which commands it should cover is an open question.",
     "as_of": {
       "revision": "2064f249f739",
-      "code": "a48aa62fbc04"
+      "code": "4e436763a3c7"
     }
   },
   "review": {
@@ -184,6 +184,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

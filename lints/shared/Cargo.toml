@@ -1,0 +1,25 @@
+# dev-lints: dylint lints shared by nikessel's open-source Rust repos (spottor, morphstate, siglum).
+# Its own workspace on a pinned nightly (`rust-toolchain.toml`), because a dylint library links
+# rustc's private crates. The repos it lints stay on stable.
+[workspace]
+resolver = "3"
+members = ["dev_lints", "fixture-harness", "lint-utils"]
+exclude = ["vendor"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/nikessel/dev-lints"
+
+[workspace.dependencies]
+# clippy_utils from rust-lang/rust 77cf889bc178ddb44d6a1c78e5a820b5abb31d8d (src/tools/clippy), the
+# commit of the pinned nightly-2026-07-13: the published 0.1.99 is built for nightly-2026-07-09 and
+# does not compile on the pin. Re-vendor it whenever the pin moves (see vendor/README.md).
+clippy_utils = { path = "vendor/clippy_utils" }
+dylint_linting = "=6.4.0"
+fixture-harness = { path = "fixture-harness" }
+lint-utils = { path = "lint-utils" }
+serde = { version = "1.0", features = ["derive"] }
+
+[profile.release]
+debug = false

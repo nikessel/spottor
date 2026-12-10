@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use super::super::git::{Git, Snapshot};
 use super::super::output::print_diagnostics;
 use super::super::{CliError, Env};
+use crate::cli::output::{stderrln, stdoutln};
 use crate::diag::{Code, Ctx, Diagnostic, EXIT_DENIED, Floor, Level, Registry, Subject};
 use crate::model::Spec;
 use crate::model::spec::Resolution;
@@ -36,6 +37,13 @@ struct Base {
 }
 
 /// Run `check`.
+///
+/// # Errors
+///
+/// Fails outside a repository, without a spec, or when a spec's configuration does not read; with
+/// `CliError::Git` when `--base` names no commit or its tree cannot be copied out; with
+/// `CliError::Load` when a spec's files cannot be read; and with `CliError::Output` when the
+/// findings cannot be written. Findings themselves, and a failed `--fix`, give an exit code.
 pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let registry = Registry::standard();
@@ -61,11 +69,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             match super::anchor::fix_moved(env, &repo, &dir, &config) {
                 Ok(lines) => {
                     for line in lines {
-                        println!("fixed: {line}");
+                        stdoutln!("fixed: {line}")?;
                     }
                 }
                 Err(e) => {
-                    eprintln!("no anchor fixed in {}: {e}", shown.display());
+                    stderrln!("no anchor fixed in {}: {e}", shown.display())?;
                     failed = true;
                 }
             }
@@ -86,11 +94,11 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             diags.retain(|d| !old.contains(&d.key()));
             let hidden = before - diags.len();
             if hidden > 0 {
-                eprintln!(
+                stderrln!(
                     "{hidden} finding(s) in {} already at {} are not shown",
                     shown.display(),
                     b.rev
-                );
+                )?;
             }
         }
         if args.due {
@@ -115,8 +123,8 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
             && s.active > 0
         {
             match env.format {
-                super::super::OutputFormat::Human => println!("{}", s.summary()),
-                super::super::OutputFormat::Json => println!(
+                super::super::OutputFormat::Human => stdoutln!("{}", s.summary())?,
+                super::super::OutputFormat::Json => stdoutln!(
                     "{}",
                     serde_json::json!({
                         "built": s.built,
@@ -124,13 +132,13 @@ pub fn run(env: &Env, args: CheckArgs) -> Result<u8, CliError> {
                         "active": s.active,
                         "planned": s.planned(),
                     })
-                ),
+                )?,
             }
         }
         // The areas due a check-in, where the spec's setting says a note.
         if let (Some(spec), super::super::OutputFormat::Human) = (spec, env.format) {
             for note in crate::auto::checkin::notes(spec, false) {
-                println!("{note}");
+                stdoutln!("{note}")?;
             }
         }
         failed |= tally.errors > 0;

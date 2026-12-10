@@ -9,7 +9,7 @@
     "summary": "An enforcer naming a shared reason the spec lacks gives no reason at all, as after a typo. The check reports it, so a weaker enforcer always says why.",
     "as_of": {
       "revision": "0ff51d73516a",
-      "code": "a530bdc0028d"
+      "code": "e8df20ff02e7"
     }
   },
   "review": {
@@ -153,6 +153,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

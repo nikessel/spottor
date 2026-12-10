@@ -90,8 +90,7 @@ Numbers in section 3 were computed for this report from local files; the method 
 
 ## 3. What this setup already records
 
-**Claude Code transcripts** (`~/.claude/projects/-workspace/<id>.jsonl`, one JSON object per line;
-subagents in `<id>/subagents/agent-*.jsonl`). Fields seen in this project (format undocumented):
+**Agent session logs** (one JSON object per line, one file per conversation and per subagent). Fields seen in this project (format undocumented):
 
 - Every entry: `type`, `timestamp` (ISO 8601, UTC), `sessionId`, `uuid`, `parentUuid`, `gitBranch`.
 - Human prompt: `type: "user"`, `message.content` a string, `origin.kind: "human"`,
@@ -99,19 +98,19 @@ subagents in `<id>/subagents/agent-*.jsonl`). Fields seen in this project (forma
   `attachment.type: "queued_command"`. Tool output is also `type: "user"`, with `tool_result`
   content. Background-task results have `origin.kind: "task-notification"`.
 - Not from the human, though some carry `origin.kind: "human"`: `/clear`, `/effort` and
-  `/resume-from-handoff` sent by the dashboard during `peer-cli self clear`, "Context was cleared"
-  prompts, and `[from coordinator ...]` relays. They must be filtered by text.
+  `/resume-from-handoff` sent by the host's tools when a session is cleared, "Context was cleared"
+  prompts, and relayed messages from other agents. They must be filtered by text.
 - Agent: `type: "assistant"` (text, tool calls, `thinkingDurationMs`). A turn end is
   `type: "system", subtype: "turn_duration"` with `durationMs`. A `cost-state` entry (seen once
   in a conversation) holds `totalDuration`, `totalAPIDuration`, `totalToolDuration` and lines
   added and removed.
 - Nothing records keyboard or mouse input, which window has focus, or whether a prompt was dictated.
 
-**peer-cli observe** (no channel needed): `transcripts` lists every conversation with `first`/`last`
+**The agent host's session tools**: `transcripts` lists every conversation with `first`/`last`
 timestamps; `read-transcript --kind human --since ...` returns human entries marked `mid_turn` or
-`hands_free` (voice); `status` gives `recent_drivers` (time and kind: dashboard, coordinator), the
+`hands_free` (voice); `status` gives `recent_drivers` (time and kind of each driver), the
 zellij sessions with attached client counts, and the agent's current activity; `plan-history` gives
-plan change times; `read-screen` shows the screen. It covers every container on the host, so it can
+plan change times; `read-screen` shows the screen. They cover every session on the host, so it can
 show when the human was writing to other sessions. None of the 159 human messages in the fleet over
 these three days was marked `hands_free`, although this user dictates by speech-to-text.
 

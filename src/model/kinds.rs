@@ -7,6 +7,9 @@ use jiff::civil::Date;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Value, json};
 
+use crate::anchor::hash::ObjectId;
+use crate::anchor::selector::Target;
+
 use super::allow::Allows;
 use super::context::{ChoiceOption, Context};
 use super::grade::{Assessment, Grade};
@@ -18,6 +21,7 @@ use super::lock::Lock;
 use super::point::{Deferral, Point};
 use super::reviewlog::ReviewLog;
 use super::revision::Revision;
+use super::text::{EmptyText, NonEmptyText};
 
 /// The parts every kind holds: title, lifecycle, context, deferrals and the write history.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -205,9 +209,9 @@ pub struct NonGoal {
     /// The statement.
     pub statement: String,
     /// Guards: each a sentence naming what a builder would likely add unasked, which this
-    /// non-goal blocks (not part of the revision).
+    /// non-goal blocks, with what catches it (not part of the revision).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub guards: Vec<crate::model::text::NonEmptyText>,
+    pub guards: Vec<Guard>,
     /// The dictionary terms the statement uses, with their revisions.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub terms: TermPins,
@@ -223,6 +227,76 @@ impl Item for NonGoal {
     }
     fn terms_mut(&mut self) -> Option<&mut TermPins> {
         Some(&mut self.terms)
+    }
+}
+
+/// A guard of a non-goal: a sentence naming what a builder would likely add unasked, and the
+/// anchors of what catches it, such as a lint. Written as its sentence alone when nothing is
+/// anchored, as before format 0.2.0.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Guard {
+    /// The sentence.
+    pub text: crate::model::text::NonEmptyText,
+    /// The anchors of what catches the breach, each with its class.
+    pub enforcer: Vec<EnforcerAnchor>,
+}
+
+impl Guard {
+    /// A guard with nothing anchored.
+    pub fn new(text: crate::model::text::NonEmptyText) -> Guard {
+        Guard {
+            text,
+            enforcer: Vec::new(),
+        }
+    }
+
+    /// Every anchor, with its role.
+    pub fn all(&self) -> impl Iterator<Item = (Role, &Selector)> {
+        self.enforcer
+            .iter()
+            .map(|e| (Role::Enforcer(e.class), &e.selector))
+    }
+}
+
+/// The two forms a guard is written in.
+#[derive(Serialize, Deserialize)]
+#[serde(untagged)]
+enum GuardForm {
+    Text(crate::model::text::NonEmptyText),
+    Anchored(AnchoredGuard),
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AnchoredGuard {
+    text: crate::model::text::NonEmptyText,
+    #[serde(default)]
+    enforcer: Vec<EnforcerAnchor>,
+}
+
+impl Serialize for Guard {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        if self.enforcer.is_empty() {
+            self.text.serialize(s)
+        } else {
+            AnchoredGuard {
+                text: self.text.clone(),
+                enforcer: self.enforcer.clone(),
+            }
+            .serialize(s)
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for Guard {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        Ok(match GuardForm::deserialize(d)? {
+            GuardForm::Text(text) => Guard::new(text),
+            GuardForm::Anchored(g) => Guard {
+                text: g.text,
+                enforcer: g.enforcer,
+            },
+        })
     }
 }
 
@@ -401,8 +475,10 @@ impl Enforcer {
     }
 
     /// The reason, read as written: a sentence, or a shared reason by its key (`None` for
-    /// construction).
-    pub fn reason(&self) -> Option<crate::model::setup::Reason> {
+    /// construction), or the error when it starts with `@` and names no key.
+    pub fn reason(
+        &self,
+    ) -> Option<Result<crate::model::setup::Reason, crate::model::setup::ReasonKeyError>> {
         self.why_not_stronger()
             .map(crate::model::setup::Reason::read)
     }
@@ -418,10 +494,46 @@ impl Enforcer {
     }
 }
 
-/// A selector naming content (the content area defines its grammar).
+/// A selector naming content (the content area defines its grammar): never empty.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct Selector(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct Selector(String);
+
+impl Selector {
+    /// A selector, unless the text is empty or only white space.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is empty or only white space.
+    pub fn new(s: impl Into<String>) -> Result<Selector, EmptyText> {
+        NonEmptyText::new(s).map(|t| Selector(t.into()))
+    }
+
+    /// The selector as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+/// A parsed target prints a selector that is never empty: its path is not.
+impl From<&Target> for Selector {
+    fn from(t: &Target) -> Selector {
+        Selector(t.to_string())
+    }
+}
+
+impl TryFrom<String> for Selector {
+    type Error = EmptyText;
+    fn try_from(s: String) -> Result<Self, EmptyText> {
+        Selector::new(s)
+    }
+}
+
+impl From<Selector> for String {
+    fn from(s: Selector) -> String {
+        s.0
+    }
+}
 
 impl fmt::Display for Selector {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -444,7 +556,17 @@ impl ContentHash {
         &self.0
     }
 
+    /// The hash of a git object: the lower-case hex digits of its id, 40 for SHA-1 and 64 for
+    /// SHA-256, which are always a content hash.
+    pub fn of_object(id: &ObjectId) -> ContentHash {
+        ContentHash(id.hex())
+    }
+
     /// Parse a hash.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is not 12 to 64 lower-case hex digits.
     pub fn parse(s: &str) -> Result<ContentHash, ContentHashError> {
         let ok = (12..=64).contains(&s.len())
             && s.bytes()
@@ -614,10 +736,51 @@ impl Item for Requirement {
     }
 }
 
-/// A key naming an option of a decision or question: lower-case words joined by `-`.
+/// A key naming an option of a decision or question: lower-case words joined by `-` or `_`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct OptionKey(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct OptionKey(String);
+
+/// Why an option key does not parse.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "`{0}` is not an option key: words of lower-case letters and digits joined by single `-` or `_`, as `one-lock`"
+)]
+pub struct OptionKeyError(String);
+
+impl OptionKey {
+    /// Parse a key.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the key is not words of lower-case letters and digits joined by single `-` or
+    /// `_`.
+    pub fn parse(s: &str) -> Result<OptionKey, OptionKeyError> {
+        if crate::model::text::is_key(s, &['-', '_']) {
+            Ok(OptionKey(s.to_owned()))
+        } else {
+            Err(OptionKeyError(s.to_owned()))
+        }
+    }
+
+    /// The key as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl TryFrom<String> for OptionKey {
+    type Error = OptionKeyError;
+    fn try_from(s: String) -> Result<Self, OptionKeyError> {
+        OptionKey::parse(&s)
+    }
+}
+
+impl From<OptionKey> for String {
+    fn from(k: OptionKey) -> String {
+        k.0
+    }
+}
 
 impl fmt::Display for OptionKey {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -909,6 +1072,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn an_option_key_is_lower_case_words_joined_by_a_dash_or_an_underscore() {
+        for good in ["so", "one-lock", "in_preset", "v2"] {
+            assert_eq!(OptionKey::parse(good).unwrap().as_str(), good);
+        }
+        for bad in ["", "One", "a--b", "a-", "_a", "a b"] {
+            assert!(OptionKey::parse(bad).is_err(), "{bad:?} parsed");
+        }
+        assert!(serde_json::from_str::<OptionKey>("\"Bad\"").is_err());
+    }
+
+    #[test]
+    fn a_selector_is_never_blank() {
+        assert!(Selector::new(" ").is_err());
+        assert!(serde_json::from_str::<Selector>("\"\"").is_err());
+        assert_eq!(Selector::new("src/a.rs").unwrap().as_str(), "src/a.rs");
+    }
+
+    #[test]
     fn a_lock_in_rating_reads_patch_minor_major_or_never() {
         let read = |s: &str| serde_json::from_str::<LockIn>(&format!("\"{s}\""));
         let ratings: Vec<LockIn> = ["patch", "minor", "major", "never"]
@@ -918,6 +1099,32 @@ mod tests {
         assert!(ratings.windows(2).all(|w| w[0] < w[1]), "{ratings:?}");
         for old in ["cheap", "costly", "one_way"] {
             assert!(read(old).is_err(), "{old}");
+        }
+    }
+
+    #[test]
+    fn a_guard_is_written_as_its_sentence_until_it_holds_an_anchor() {
+        let plain: Guard = serde_json::from_str(r#""A builder adds a server.""#).unwrap();
+        assert!(plain.enforcer.is_empty());
+        assert_eq!(
+            serde_json::to_string(&plain).unwrap(),
+            r#""A builder adds a server.""#
+        );
+        let object = r#"{"text":"A builder adds a server.","enforcer":[{"class":"analysis","selector":"src/main.rs::lints::dev_lints::no_server"}]}"#;
+        let anchored: Guard = serde_json::from_str(object).unwrap();
+        assert_eq!(anchored.text, plain.text);
+        assert_eq!(anchored.enforcer.len(), 1);
+        assert_eq!(serde_json::to_string(&anchored).unwrap(), object);
+        // An object with no anchor reads, and is written as the sentence.
+        let bare: Guard = serde_json::from_str(r#"{"text":"A builder adds a server."}"#).unwrap();
+        assert_eq!(bare, plain);
+        for bad in [
+            r#""""#,
+            r#"{"text":"x","why":"y"}"#,
+            r#"{"enforcer":[]}"#,
+            "3",
+        ] {
+            assert!(serde_json::from_str::<Guard>(bad).is_err(), "{bad}");
         }
     }
 }

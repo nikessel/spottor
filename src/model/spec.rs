@@ -10,12 +10,12 @@ use super::activity::Activity;
 use super::dictionary::Dictionary;
 use super::grade::Assessment;
 use super::id::{
-    AreaCode, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, ItemId, NeedId, NonGoalId,
-    Number, QuestionId, ReportId, RequirementId, SpikeId,
+    AreaCode, AssumptionId, CheckInId, DecisionId, DimensionId, GroupId, IdError, ItemId, NeedId,
+    NonGoalId, Number, QuestionId, ReportId, RequirementId, SpikeId,
 };
 use super::kinds::{
     Assumption, CheckIn, CodeRecords, Core, Decision, Dimension, Group, Item, Need, NonGoal,
-    Question, Report, Requirement, Selector, Spike,
+    Question, Report, Requirement, Role, Selector, Spike,
 };
 use super::lifecycle::{Lifecycle, RetireCause};
 use super::revision::Revision;
@@ -250,6 +250,35 @@ impl Spec {
             .filter(move |(_, r)| r.anchors.names(sel))
     }
 
+    /// Every holder of anchors, live or retired: each requirement, then each guard of each
+    /// non-goal, with its anchors.
+    pub fn anchored(&self) -> impl Iterator<Item = Anchored<'_>> {
+        let reqs = self.requirements.iter().map(|(id, r)| Anchored {
+            holder: Holder::Requirement(id.clone()),
+            retired: r.core.status.is_retired(),
+            title: &r.core.title,
+            anchors: r.anchors.all().collect(),
+        });
+        let guards = self.non_goals.iter().flat_map(|(id, n)| {
+            n.guards.iter().enumerate().map(move |(i, g)| Anchored {
+                holder: Holder::Guard(*id, i + 1),
+                retired: n.core.status.is_retired(),
+                title: g.text.as_str(),
+                anchors: g.all().collect(),
+            })
+        });
+        reqs.chain(guards)
+    }
+
+    /// The holders, live or retired, whose anchors name a selector.
+    pub fn holders_naming<'a>(
+        &'a self,
+        sel: &'a Selector,
+    ) -> impl Iterator<Item = Anchored<'a>> + 'a {
+        self.anchored()
+            .filter(move |a| a.anchors.iter().any(|(_, s)| *s == sel))
+    }
+
     /// The item with this id, live or retired.
     pub fn item(&self, id: &ItemId) -> Option<ItemRef<'_>> {
         match id {
@@ -356,6 +385,10 @@ impl Spec {
     ///
     /// Counts live and retired items, tombstones (moved and erased ids) and unreadable files.
     /// Refuses while the kind's retired file does not read, since it holds given numbers.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `NumbersUnknown` when the retired file of the kind does not read.
     pub fn next_number(
         &self,
         kind: ItemKind,
@@ -378,4 +411,100 @@ impl Spec {
             .max();
         Ok(given.map_or(Number::FIRST, Number::next))
     }
+}
+
+/// What holds anchors: a requirement, or a guard of a non-goal, written `WONT-NNN/gN` (the
+/// guard's place among the non-goal's guards, from 1).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Holder {
+    /// A requirement.
+    Requirement(RequirementId),
+    /// A guard of a non-goal.
+    Guard(NonGoalId, usize),
+}
+
+impl Holder {
+    /// The item: the requirement, or the non-goal of the guard.
+    pub fn item(&self) -> ItemId {
+        match self {
+            Holder::Requirement(r) => ItemId::Requirement(r.clone()),
+            Holder::Guard(n, _) => ItemId::NonGoal(*n),
+        }
+    }
+
+    /// Parse a holder: a requirement id, or a non-goal id with `/gN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `HolderError::Id` when the text is no id, `GuardOf` for a guard of an item other
+    /// than a non-goal, `GuardPlace` for a guard whose place is not a number from 1, and
+    /// `HoldsNoAnchors` for an id other than a requirement.
+    pub fn parse(s: &str) -> Result<Holder, HolderError> {
+        if let Some((ng, n)) = s.split_once("/g") {
+            let id = match ItemId::parse(ng)? {
+                ItemId::NonGoal(id) => id,
+                other => return Err(HolderError::GuardOf(other)),
+            };
+            return match n.parse::<usize>() {
+                Ok(n) if n >= 1 => Ok(Holder::Guard(id, n)),
+                _ => Err(HolderError::GuardPlace {
+                    text: s.to_owned(),
+                    non_goal: id,
+                }),
+            };
+        }
+        match ItemId::parse(s)? {
+            ItemId::Requirement(r) => Ok(Holder::Requirement(r)),
+            other => Err(HolderError::HoldsNoAnchors(other)),
+        }
+    }
+}
+
+/// Why text names no holder of anchors.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum HolderError {
+    /// The text is no id.
+    #[error(transparent)]
+    Id(#[from] IdError),
+    /// A guard of an item other than a non-goal.
+    #[error("{0} is a {kind}; only a non-goal has guards", kind = .0.kind())]
+    GuardOf(ItemId),
+    /// A guard whose place is not a number from 1.
+    #[error(
+        "`{text}` names no guard: write the non-goal and the guard's place from 1, as `{non_goal}/g1`"
+    )]
+    GuardPlace {
+        /// The text as written.
+        text: String,
+        /// The non-goal it names.
+        non_goal: NonGoalId,
+    },
+    /// An item that holds no anchors.
+    #[error(
+        "{0} is a {kind}; only a requirement, or a guard of a non-goal (`WONT-nnn/gN`), has anchors",
+        kind = .0.kind()
+    )]
+    HoldsNoAnchors(ItemId),
+}
+
+impl std::fmt::Display for Holder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Holder::Requirement(r) => write!(f, "{r}"),
+            Holder::Guard(n, i) => write!(f, "{n}/g{i}"),
+        }
+    }
+}
+
+/// A holder of anchors in a spec, with its anchors.
+#[derive(Debug, Clone)]
+pub struct Anchored<'a> {
+    /// The holder.
+    pub holder: Holder,
+    /// Whether its item is retired.
+    pub retired: bool,
+    /// The requirement's title, or the guard's sentence.
+    pub title: &'a str,
+    /// Its anchors, with their roles.
+    pub anchors: Vec<(Role, &'a Selector)>,
 }

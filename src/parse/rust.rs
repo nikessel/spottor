@@ -51,6 +51,10 @@ impl<'a> Lines<'a> {
 }
 
 /// Every named part of a Rust file, outermost first.
+///
+/// # Errors
+///
+/// Fails when syn cannot parse the source as a Rust file; the error names the line.
 pub fn parts(src: &str) -> Result<Vec<Part>, RustError> {
     let file = syn::parse_file(src).map_err(|e| RustError {
         line: e.span().start().line,

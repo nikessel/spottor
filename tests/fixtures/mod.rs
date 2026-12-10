@@ -1,5 +1,4 @@
 //! Fixture specs for the integration tests, built by small helpers in a temporary repository.
-#![allow(dead_code)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -53,6 +52,11 @@ pub fn mode(s: &str) -> Mode {
 
 pub fn today() -> Date {
     Date::constant(2026, 11, 25)
+}
+
+/// The time a write in a test happens at: noon of [`today`], UTC.
+pub fn now() -> jiff::Timestamp {
+    "2026-11-25T12:00:00Z".parse().expect("a valid timestamp")
 }
 
 /// A repository in a temporary directory with one spec at `spec/`.
@@ -161,7 +165,12 @@ impl Fixture {
         let serves = groups
             .iter()
             .map(|g| {
-                let revision = self.spec.groups[g].revision();
+                let revision = self
+                    .spec
+                    .groups
+                    .get(g)
+                    .expect("a declared group")
+                    .revision();
                 (
                     *g,
                     GroupLink {
@@ -175,10 +184,8 @@ impl Fixture {
         let group = groups
             .first()
             .or(self.spec.groups.keys().next())
-            .map_or_else(
-                || "group 901".to_owned(),
-                |g| self.spec.groups[g].core.title.clone(),
-            );
+            .and_then(|g| self.spec.groups.get(g))
+            .map_or_else(|| "group 901".to_owned(), |g| g.core.title.clone());
         self.spec.needs.insert(
             id,
             Need {
@@ -241,15 +248,18 @@ impl Fixture {
             core: core(format!("decision {i}")),
             question: "Do we do it?".into(),
             options: BTreeMap::from([
-                (OptionKey("so".into()), option("So.")),
-                (OptionKey("otherwise".into()), option("Otherwise.")),
+                (OptionKey::parse("so").unwrap(), option("So.")),
+                (OptionKey::parse("otherwise").unwrap(), option("Otherwise.")),
             ]),
             ruling: "We do it so.".into(),
             chosen: Chosen {
-                key: OptionKey("so".into()),
+                key: OptionKey::parse("so").unwrap(),
                 because: "It does.".into(),
             },
-            rejected: BTreeMap::from([(OptionKey("otherwise".into()), "It does not.".into())]),
+            rejected: BTreeMap::from([(
+                OptionKey::parse("otherwise").unwrap(),
+                "It does not.".into(),
+            )]),
             lock_in: LockIn::Patch,
             locked: None,
             grounds: Citations::default(),
@@ -266,8 +276,8 @@ impl Fixture {
             core: core(format!("question {i}")),
             question: "Which way?".into(),
             options: BTreeMap::from([
-                (OptionKey("this".into()), option("This way.")),
-                (OptionKey("that".into()), option("That way.")),
+                (OptionKey::parse("this").unwrap(), option("This way.")),
+                (OptionKey::parse("that").unwrap(), option("That way.")),
             ]),
             answer: None,
         };

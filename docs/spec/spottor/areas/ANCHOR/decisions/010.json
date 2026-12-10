@@ -21,7 +21,7 @@
       },
       {
         "item": "ANCHOR-R017",
-        "revision": "9e52c0f9730e"
+        "revision": "7372d3fb6749"
       },
       {
         "item": "NEED-003",
@@ -109,6 +109,18 @@
       "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

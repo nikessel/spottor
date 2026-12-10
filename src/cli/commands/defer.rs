@@ -28,14 +28,26 @@ pub struct DeferArgs {
     pub declare: DeclareArgs,
 }
 
-fn parse_act_arg(s: &str) -> Result<Act, String> {
-    parse_act(s).ok_or_else(|| format!("`{s}` is not an act: decide, build, review or refine"))
+fn parse_act_arg(s: &str) -> Result<Act, NotAnAct> {
+    parse_act(s).ok_or_else(|| NotAnAct(s.to_owned()))
 }
 
+/// A name that is no act.
+#[derive(Debug, thiserror::Error)]
+#[error("`{0}` is not an act: decide, build, review or refine")]
+pub(crate) struct NotAnAct(String);
+
 /// Run `defer`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the target or the point does not parse, and as
+/// `review::write_change` does otherwise: the change refuses when the target does not exist, is
+/// retired or has no such act, the reason is not one sentence, the point does not fit, or the
+/// event to declare cannot be.
 pub fn run(env: &Env, args: DeferArgs) -> Result<u8, CliError> {
-    let target = parse_target(&args.target).map_err(|e| CliError::Usage(e.to_string()))?;
-    let until = parse_point(&args.until).map_err(|e| CliError::Usage(e.to_string()))?;
+    let target = parse_target(&args.target).map_err(CliError::usage)?;
+    let until = parse_point(&args.until).map_err(CliError::usage)?;
     let today = env.today;
     let describe = format!(
         "deferred {} of {} until {}",

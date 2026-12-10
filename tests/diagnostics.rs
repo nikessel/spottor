@@ -1,9 +1,22 @@
 //! A fixture for each diagnostic code: a spec, its configuration and its content, which `check`
 //! reports with that code. The match in [`arrange`] names every code and has no wildcard, so a new
 //! code does not compile until it has a fixture; the test runs each one through the binary.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use std::collections::BTreeMap;
@@ -42,10 +55,15 @@ fn base() -> Lab {
 /// output limit).
 fn reported(lab: &Lab) -> Vec<String> {
     let file = lab.root().join(".git/spottor/check-output.jsonl");
-    let _ = fs::remove_file(&file);
+    if file.exists() {
+        fs::remove_file(&file).unwrap();
+    }
     let o = lab.run(&["--format", "json", "check"]);
-    let out = fs::read_to_string(&file)
-        .unwrap_or_else(|_| String::from_utf8_lossy(&o.stdout).into_owned());
+    let out = if file.exists() {
+        fs::read_to_string(&file).unwrap()
+    } else {
+        String::from_utf8_lossy(&o.stdout).into_owned()
+    };
     out.lines()
         .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
         .filter_map(|v| v.get("code").and_then(|c| c.as_str()).map(str::to_owned))
@@ -54,7 +72,11 @@ fn reported(lab: &Lab) -> Vec<String> {
 
 /// The need the requirement refines.
 fn first(lab: &Lab) -> ParentId {
-    lab.fx.spec.requirements[&lab.req]
+    lab.fx
+        .spec
+        .requirements
+        .get(&lab.req)
+        .expect("the lab's requirement")
         .parents
         .first
         .parent
@@ -121,14 +143,14 @@ fn noun(plural: &str, definition: &str) -> Term {
 
 /// A statement using the spec-wide term `ledger`, recorded on the requirement.
 fn ledger(lab: &mut Lab) {
-    lab.fx
-        .spec
-        .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
-    lab.fx
-        .spec
-        .dictionary
-        .insert(TermName("book".into()), noun("books", "Where it is."));
+    lab.fx.spec.dictionary.insert(
+        TermName::parse("ledger").unwrap(),
+        noun("ledgers", "Where it is."),
+    );
+    lab.fx.spec.dictionary.insert(
+        TermName::parse("book").unwrap(),
+        noun("books", "Where it is."),
+    );
     let req = lab.req.clone();
     lab.fx.spec.requirements.get_mut(&req).unwrap().statement =
         "fixture SHALL do the ledgers.".into();
@@ -140,10 +162,10 @@ fn deprecate(lab: &mut Lab, replacement: &str) {
     lab.fx
         .spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .status = TermStatus::Deprecated {
-        replacement: TermName(replacement.into()),
+        replacement: TermName::parse(replacement).unwrap(),
     };
     lab.fx.save();
 }
@@ -240,7 +262,7 @@ fn arrange(wanted: Code) -> Lab {
         }
         Code::UngradedGroupLink => {
             let mut v: serde_json::Value = serde_json::from_str(&lab.fx.read("needs/901.json")).unwrap();
-            v["serves"]["GROUP-901"].as_object_mut().unwrap().remove("grade");
+            v.pointer_mut("/serves/GROUP-901").and_then(serde_json::Value::as_object_mut).unwrap().remove("grade");
             lab.fx.write_raw("needs/901.json", &serde_json::to_string_pretty(&v).unwrap());
         }
         Code::NeedWithoutGroup => {
@@ -398,14 +420,14 @@ fn arrange(wanted: Code) -> Lab {
         Code::DeprecatedTerm => deprecate(lab, "book"),
         Code::TermRedefined => {
             ledger(lab);
-            lab.fx.spec.dictionary.get_mut(&TermName("ledger".into())).unwrap().definition =
+            lab.fx.spec.dictionary.get_mut(&TermName::parse("ledger").unwrap()).unwrap().definition =
                 "Where it was.".into();
             lab.fx.save();
         }
         Code::TermOfAnotherArea => {
             lab.fx.area("OTHER", &[]);
             lab.fx.spec.areas.get_mut(&code("OTHER")).unwrap().dictionary
-                .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+                .insert(TermName::parse("ledger").unwrap(), noun("ledgers", "Where it is."));
             statement(lab, "fixture SHALL do the ledgers.");
         }
         Code::NormativeInProse => with_req(lab, |r| r.core.context.summary = "It MUST be so.".into()),
@@ -416,7 +438,7 @@ fn arrange(wanted: Code) -> Lab {
             lab.fx.save();
         }
         Code::UnrecordedTerm => {
-            lab.fx.spec.dictionary.insert(TermName("spike".into()), noun("spikes", "It is its own."));
+            lab.fx.spec.dictionary.insert(TermName::parse("spike").unwrap(), noun("spikes", "It is its own."));
             statement(lab, "fixture SHALL do each spike.");
         }
         Code::VocabularyUnreadable => {
@@ -569,7 +591,7 @@ fn arrange(wanted: Code) -> Lab {
             )
             .unwrap();
             with_req(lab, |r| {
-                r.anchors.implementation = vec![Selector("py/a.py::main".into())]
+                r.anchors.implementation = vec![Selector::new("py/a.py::main").unwrap()]
             });
         }
         Code::ParseCacheProblem => {

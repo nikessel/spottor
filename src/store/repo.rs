@@ -32,6 +32,8 @@ pub struct Repo {
     pub root: PathBuf,
     /// The git directory of this working tree, if it is a git repository.
     pub git_dir: Option<PathBuf>,
+    /// The user's configuration directory, as the CLI read it from the environment.
+    user_config: Option<PathBuf>,
 }
 
 fn io_err(path: &Path) -> impl FnOnce(io::Error) -> RepoError + '_ {
@@ -44,6 +46,11 @@ fn io_err(path: &Path) -> impl FnOnce(io::Error) -> RepoError + '_ {
 impl Repo {
     /// Find the repository at or above `start`: the nearest `.git`, else the nearest `spottor.toml`,
     /// else `start` itself without git.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when `start` cannot be made canonical (it does not exist, say),
+    /// and as [`Repo::find`] does.
     pub fn discover(start: &Path) -> Result<Repo, RepoError> {
         let start = fs::canonicalize(start).map_err(io_err(start))?;
         Ok(Self::find(&start)?.unwrap_or_else(|| Repo {
@@ -51,11 +58,17 @@ impl Repo {
             // plain directory is still checked.
             root: start.clone(),
             git_dir: None,
+            user_config: None,
         }))
     }
 
     /// The repository at or above `start` (canonical), or `None` when there is neither a `.git`
     /// nor a `spottor.toml` at or above it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when a `.git` file cannot be read, and `RepoError::BadGitFile`
+    /// when it does not start with `gitdir:`.
     pub fn find(start: &Path) -> Result<Option<Repo>, RepoError> {
         for dir in start.ancestors() {
             let dot_git = dir.join(".git");
@@ -63,6 +76,7 @@ impl Repo {
                 return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: Some(dot_git),
+                    user_config: None,
                 }));
             }
             if dot_git.is_file() {
@@ -76,6 +90,7 @@ impl Repo {
                 return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: Some(git_dir),
+                    user_config: None,
                 }));
             }
         }
@@ -84,10 +99,35 @@ impl Repo {
                 return Ok(Some(Repo {
                     root: dir.to_owned(),
                     git_dir: None,
+                    user_config: None,
                 }));
             }
         }
         Ok(None)
+    }
+
+    /// A repository without git at `root`, such as a commit's tree copied out of git, that reads
+    /// the user's configuration directory as `self` does.
+    pub fn without_git(&self, root: PathBuf) -> Repo {
+        Repo {
+            root,
+            git_dir: None,
+            user_config: self.user_config.clone(),
+        }
+    }
+
+    /// The repository, with the user's configuration directory (`$XDG_CONFIG_HOME` or
+    /// `~/.config`) the CLI read.
+    pub fn with_user_config(self, dir: Option<PathBuf>) -> Repo {
+        Repo {
+            user_config: dir,
+            ..self
+        }
+    }
+
+    /// The user's configuration directory; `None` where it is unknown.
+    pub fn user_config(&self) -> Option<&Path> {
+        self.user_config.as_deref()
     }
 
     /// spottor's own directory: `<git dir>/spottor`, or `.spottor` at the root without git.
@@ -115,7 +155,10 @@ impl Repo {
 
     /// A path relative to the root, for messages; unchanged when outside the root.
     pub fn relative<'a>(&self, path: &'a Path) -> &'a Path {
-        path.strip_prefix(&self.root).unwrap_or(path)
+        match path.strip_prefix(&self.root) {
+            Ok(inside) => inside,
+            Err(_) => path,
+        }
     }
 
     /// The spec whose directory holds `dir` (or is `dir`), looking no higher than the root.
@@ -127,6 +170,10 @@ impl Repo {
     }
 
     /// The specs at or below `under`: each directory holding `spec.json`, not looking inside a spec.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `RepoError::Io` when a directory or its entries cannot be read.
     pub fn find_specs(&self, under: &Path) -> Result<Vec<PathBuf>, RepoError> {
         let mut found = Vec::new();
         let mut stack = vec![under.to_owned()];

@@ -1,0 +1,2 @@
+[emptiness_refused_at_runtime]
+non_empty_types = ["nonempty::NonEmpty"]

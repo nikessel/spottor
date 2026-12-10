@@ -1,0 +1,101 @@
+{
+  "title": "A function that panics says when",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A caller learns from the docs what input would crash a run.",
+    "overview": "The lint `clippy::missing_panics_doc` flags a public function that can panic, through `panic!`, `unwrap`, `expect` or an assertion, and whose doc comment has no `# Panics` section.",
+    "as_of": {
+      "revision": "ed81ef3135e0",
+      "code": "132c96bc5a2e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL document under the heading `Panics` when each public function panics.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::missing_panics_doc"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D014": {
+        "revision": "12aaedd0bf09"
+      }
+    },
+    "terms": {
+      "panic": "b6c3b342b3de",
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

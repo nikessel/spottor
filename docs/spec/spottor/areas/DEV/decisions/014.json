@@ -1,0 +1,85 @@
+{
+  "title": "What the code documents",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Which of spottor's code is documented, and what its docs say. The practice is that the API is documented.",
+    "overview": "Three DEV requirements hold it, by the stock lints `missing_docs`, `missing_errors_doc` and `missing_panics_doc`.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "as_of": {
+      "revision": "12aaedd0bf09"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which of spottor's code carries doc comments, and what must they say?",
+  "options": {
+    "every-public-item": {
+      "summary": "Every public item of the library has a doc comment; a public function that returns a `Result` says when it fails under `# Errors`, and one that can panic says when under `# Panics`.",
+      "gain": "A reader learns how to call any public item, and how it fails, without reading its body.",
+      "cost": "Docs to write and keep current."
+    },
+    "where-unclear": {
+      "summary": "Doc comments only where the author thinks the item is unclear.",
+      "gain": "Fewer docs to keep.",
+      "cost": "Nothing says what is unclear, so the docs thin out."
+    }
+  },
+  "ruling": "Each public item of spottor's library is documented, with when a function fails and when it panics.",
+  "chosen": {
+    "key": "every-public-item",
+    "because": "The library is changed by agents who read its docs before its bodies."
+  },
+  "rejected": {
+    "where-unclear": "What is clear to its author is often not clear to the next reader."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "panic": "b6c3b342b3de",
+      "spottor": "582a21b00904"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "spottor's library is read by agents that change it, who learn how to call a function from its docs."
+  }
+}

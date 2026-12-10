@@ -1,0 +1,116 @@
+{
+  "title": "A reason says something",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A reason that says nothing passes the rule that a reason is given while defeating its point.",
+    "overview": "The lint `bogus_allow_reason` flags the `reason` of an `#[allow(..)]` or `#[expect(..)]`, also inside `cfg_attr`, that is empty; that, trimmed, lowercased and stripped of end marks, is a placeholder such as `todo`, `needed`, `false positive`, `ok` or `intentional`; or that names one of the attribute's own lints.",
+    "as_of": {
+      "revision": "bafb12f54a0f",
+      "code": "425b85f5072c"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT give an `allow` or an `expect` a reason that is empty, a placeholder or the name of its lint.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::bogus_allow_reason"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::bogus_allow_reason"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/bogus_allow_reason/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D003": {
+        "revision": "070be2b20e61"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

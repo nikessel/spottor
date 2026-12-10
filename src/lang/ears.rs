@@ -126,22 +126,22 @@ fn rank(k: Keyword) -> Option<u8> {
 
 /// The full stop that ends a one-sentence statement.
 fn sentence(tokens: &[Token<'_>]) -> Result<usize, ShapeError> {
-    let last = match tokens.last() {
-        Some(t) if t.is_punct('.') => tokens.len() - 1,
+    let body = match tokens.split_last() {
+        Some((t, body)) if t.is_punct('.') => body,
         _ => return Err(ShapeError::NoFullStop),
     };
-    if let Some(c) = tokens[..last].iter().find_map(|t| match t.kind {
+    if let Some(c) = body.iter().find_map(|t| match t.kind {
         TokenKind::Punct(c @ ('.' | '?' | '!' | ';')) => Some(c),
         _ => None,
     }) {
         return Err(ShapeError::NotOneSentence(c));
     }
-    Ok(last)
+    Ok(body.len())
 }
 
 /// The first clause keyword among `range`, if any.
 fn clause_in(tokens: &[Token<'_>], range: Range<usize>) -> Option<Keyword> {
-    tokens[range].iter().find_map(|t| match t.kind {
+    tokens.get(range)?.iter().find_map(|t| match t.kind {
         TokenKind::Keyword(k) if rank(k).is_some() => Some(k),
         _ => None,
     })
@@ -151,8 +151,11 @@ fn clause_in(tokens: &[Token<'_>], range: Range<usize>) -> Option<Keyword> {
 type Lead = (Vec<(Keyword, Range<usize>)>, Range<usize>);
 
 fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
-    let keys: Vec<(usize, Keyword)> = (0..pivot)
-        .filter_map(|i| match tokens[i].kind {
+    let keys: Vec<(usize, Keyword)> = tokens
+        .iter()
+        .take(pivot)
+        .enumerate()
+        .filter_map(|(i, t)| match t.kind {
             TokenKind::Keyword(k) if rank(k).is_some() => Some((i, k)),
             _ => None,
         })
@@ -183,7 +186,7 @@ fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
                     let comma = body
                         .clone()
                         .rev()
-                        .find(|&i| tokens[i].is_punct(','))
+                        .find(|&i| tokens.get(i).is_some_and(|t| t.is_punct(',')))
                         .ok_or(ShapeError::Unclosed(k.text()))?;
                     if comma == body.start {
                         return Err(ShapeError::EmptyClause(k.text()));
@@ -192,11 +195,12 @@ fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
                     subject = Some((comma + 1)..body.end);
                 } else {
                     let close = body.end.checked_sub(1).filter(|&c| c >= body.start);
+                    let comma = |c: usize| tokens.get(c).is_some_and(|t| t.is_punct(','));
                     match close {
-                        Some(c) if tokens[c].is_punct(',') && c > body.start => {
+                        Some(c) if comma(c) && c > body.start => {
                             clauses.push((k, body.start..c));
                         }
-                        Some(c) if tokens[c].is_punct(',') => {
+                        Some(c) if comma(c) => {
                             return Err(ShapeError::EmptyClause(k.text()));
                         }
                         Some(_) => return Err(ShapeError::Unclosed(k.text())),
@@ -213,10 +217,20 @@ fn lead(tokens: &[Token<'_>], pivot: usize) -> Result<Lead, ShapeError> {
 }
 
 /// Parse the skeleton of a statement.
+///
+/// # Errors
+///
+/// Fails with the `ShapeError` naming the first way the statement breaks the pattern: not one
+/// sentence ending in a full stop, no SHALL or more than one, nothing before or after it, a clause
+/// keyword after it, or clauses that are out of order, empty, unclosed or an IF without THEN.
 pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
     let last = sentence(tokens)?;
-    let shalls: Vec<usize> = (0..last)
-        .filter(|&i| tokens[i].is_keyword(Keyword::Shall))
+    let shalls: Vec<usize> = tokens
+        .iter()
+        .take(last)
+        .enumerate()
+        .filter(|(_, t)| t.is_keyword(Keyword::Shall))
+        .map(|(i, _)| i)
         .collect();
     let shall = match shalls.as_slice() {
         [] => return Err(ShapeError::NoShall),
@@ -247,14 +261,28 @@ pub fn parse(tokens: &[Token<'_>]) -> Result<Shape, ShapeError> {
 
 /// Parse the skeleton of a need. The verb is the first `need` or `needs` that the clauses
 /// before it allow, so a clause may name a need: `WHEN a need changes, an author needs ...`.
+///
+/// # Errors
+///
+/// Fails with `ShapeError::ShallInNeed` when the need holds SHALL, `ShapeError::NoNeed` when it has
+/// no `need` or `needs`, and otherwise with the `ShapeError` of the last verb tried: no user group,
+/// no `to`, nothing between or after them, a clause keyword after the verb, or clauses that break
+/// their order.
 pub fn parse_need(tokens: &[Token<'_>]) -> Result<NeedShape, ShapeError> {
     let last = sentence(tokens)?;
-    if tokens[..last].iter().any(|t| t.is_keyword(Keyword::Shall)) {
+    if tokens
+        .iter()
+        .take(last)
+        .any(|t| t.is_keyword(Keyword::Shall))
+    {
         return Err(ShapeError::ShallInNeed);
     }
-    let pivots = (0..last).filter(|&i| {
-        tokens[i].kind == TokenKind::Word && matches!(tokens[i].text, "need" | "needs")
-    });
+    let pivots = tokens
+        .iter()
+        .take(last)
+        .enumerate()
+        .filter(|(_, t)| t.kind == TokenKind::Word && matches!(t.text, "need" | "needs"))
+        .map(|(i, _)| i);
     let mut error = ShapeError::NoNeed;
     for pivot in pivots {
         match need_at(tokens, pivot, last) {
@@ -273,12 +301,18 @@ fn need_at(tokens: &[Token<'_>], pivot: usize, last: usize) -> Result<NeedShape,
     if let Some(k) = clause_in(tokens, (pivot + 1)..last) {
         return Err(ShapeError::ClauseInNeed(k.text()));
     }
-    let to = ((pivot + 1)..last)
-        .find(|&i| tokens[i].kind == TokenKind::Word && tokens[i].text == "to")
+    let to = tokens
+        .iter()
+        .enumerate()
+        .take(last)
+        .skip(pivot + 1)
+        .find(|(_, t)| t.kind == TokenKind::Word && t.text == "to")
+        .map(|(i, _)| i)
         .ok_or(ShapeError::NoTo)?;
     let negated = to > pivot + 1
-        && tokens[to - 1].kind == TokenKind::Word
-        && matches!(tokens[to - 1].text, "never" | "not");
+        && tokens
+            .get(to - 1)
+            .is_some_and(|t| t.kind == TokenKind::Word && matches!(t.text, "never" | "not"));
     let subject = (pivot + 1)..(to - usize::from(negated));
     if subject.is_empty() {
         return Err(ShapeError::NoNeedSubject);

@@ -70,7 +70,7 @@ pub struct Analysis<'a> {
 #[derive(Debug, Clone, Copy)]
 pub struct Limits {
     /// The most words in a statement, or in a sentence of a ruling.
-    pub word_limit: usize,
+    pub(crate) word_limit: usize,
 }
 
 struct Scan<'l, 'a, 't> {
@@ -156,22 +156,22 @@ impl<'a> Scan<'_, 'a, '_> {
 
     fn words(&mut self) {
         let mut i = 0;
-        while i < self.tokens.len() {
-            let t = self.tokens[i];
+        while let Some(t) = self.tokens.get(i) {
             i += match t.kind {
                 TokenKind::Word if self.pivot == Some(i) => 1,
-                TokenKind::Word => self.word(i),
+                TokenKind::Word => self.word(i, t.text),
                 _ => 1,
             };
         }
     }
 
-    /// Check the word at `i`, or the longest phrase of a term that starts there; returns how many
-    /// tokens it took.
-    fn word(&mut self, i: usize) -> usize {
-        let text = self.tokens[i].text;
-        let next: Vec<&str> = self.tokens[i + 1..]
+    /// Check the word `text` at `i`, or the longest phrase of a term that starts there; returns
+    /// how many tokens it took.
+    fn word(&mut self, i: usize, text: &str) -> usize {
+        let next: Vec<&str> = self
+            .tokens
             .iter()
+            .skip(i + 1)
             .take_while(|t| t.kind == TokenKind::Word)
             .map(|t| t.text)
             .collect();
@@ -298,7 +298,9 @@ impl<'a> Scan<'_, 'a, '_> {
     }
 
     fn stakeholder(&mut self, range: Range<usize>) {
-        let tokens = &self.tokens[range];
+        let Some(tokens) = self.tokens.get(range) else {
+            return;
+        };
         let words: Option<Vec<String>> = tokens
             .iter()
             .map(|t| {
@@ -326,7 +328,9 @@ impl<'a> Scan<'_, 'a, '_> {
     }
 
     fn subject(&mut self, range: Range<usize>) {
-        let tokens = &self.tokens[range];
+        let Some(tokens) = self.tokens.get(range) else {
+            return;
+        };
         let shown = tokens.iter().map(|t| t.text).collect::<Vec<_>>().join(" ");
         let mut words: Vec<String> = Vec::new();
         for t in tokens {
@@ -349,8 +353,10 @@ impl<'a> Scan<'_, 'a, '_> {
                     .zip(product)
                     .all(|(a, b)| a == b || uncapitalised(a).as_deref() == Some(b.as_str()))
         };
-        let the = words.first().is_some_and(|w| w == "the");
-        let rest = if the { &words[1..] } else { &words[..] };
+        let (the, rest) = match words.split_first() {
+            Some((first, rest)) if first == "the" => (true, rest),
+            _ => (false, words.as_slice()),
+        };
         let declared = if !the && is_product(rest) {
             Some(true)
         } else if the && self.lexicon.is_system(rest) {
@@ -388,7 +394,7 @@ impl<'a> Scan<'_, 'a, '_> {
 
     fn acts(&mut self, mut response: Range<usize>) {
         let joined = response.find_map(|i| {
-            let t = self.tokens[i];
+            let t = self.tokens.get(i)?;
             let joins = t.kind == TokenKind::Word
                 && !self.in_phrase.contains(&i)
                 && matches!(t.text, "and" | "or");

@@ -1,0 +1,100 @@
+{
+  "title": "No must-use value discarded by let",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "`let _ =` silences the warning a `#[must_use]` value gives, so an error in it is dropped.",
+    "overview": "The lint `clippy::let_underscore_must_use` flags `let _ = expr;` where `expr` is of a `#[must_use]` type, such as `Result`, or a call of a `#[must_use]` function. It is denied in `[lints.clippy]` of `Cargo.toml`.",
+    "as_of": {
+      "revision": "1901b859dcc7",
+      "code": "041453a85b1c"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT discard a `#[must_use]` value with `let _ =`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::let_underscore_must_use"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D006": {
+        "revision": "91e2392d2819"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

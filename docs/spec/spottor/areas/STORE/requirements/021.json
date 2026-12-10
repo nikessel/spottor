@@ -1,0 +1,125 @@
+{
+  "title": "A guard with anchors is read",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A guard that holds enforcer anchors is written as an object (STORE-D016), and spottor reads that form.",
+    "overview": "The object holds `text`, the guard's sentence, and `enforcer`, a list of anchors each with its `class` and `selector`, as in a requirement's `anchors.enforcer`.",
+    "refs": [
+      {
+        "item": "STORE-D016",
+        "revision": "e2caa0d35fd1"
+      }
+    ],
+    "as_of": {
+      "revision": "ba7abd65467c",
+      "code": "230f569190ab"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "deferred",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL read a guard written as an object that holds its text with its enforcer anchors.",
+  "parents": [
+    {
+      "parent": "NEED-011",
+      "revision": "646f9757b695"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/model/kinds.rs::<Guard as Deserialize<'de>>::deserialize",
+      "src/model/kinds.rs::GuardForm"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/model/kinds.rs::tests::a_guard_is_written_as_its_sentence_until_it_holds_an_anchor"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "STORE-D016": {
+        "revision": "e2caa0d35fd1"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "enforcer": "0634e4bf2df3",
+      "guard": "3a7474d5f1e7",
+      "spottor": "582a21b00904"
+    }
+  }
+}

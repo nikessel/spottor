@@ -53,7 +53,18 @@ struct Running {
 #[derive(Debug)]
 enum State {
     Running(Box<Running>),
-    Stopped,
+    Stopped(Stop),
+}
+
+/// Why a custom parser was stopped for the run.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum Stop {
+    /// It could not be started, or answered the hello wrongly.
+    #[error("after it failed to start")]
+    Start,
+    /// It failed on this many files in a row.
+    #[error("after failing on {0} files in a row")]
+    Failures(u32),
 }
 
 type Key = (PathBuf, CustomSpec);
@@ -90,6 +101,11 @@ fn fail(spec: &CustomSpec, message: impl Into<String>) -> ParseFailure {
 
 /// Refuses a parser the user has not allowed, or whose program changed since; checked before
 /// the cache too, so a cached answer of a changed program is never used.
+///
+/// # Errors
+///
+/// Fails with `ParseFailure::NotAllowed` when the parser is not allowed or its program changed
+/// since, and `ParseFailure::Custom` when the allow list cannot be read.
 pub fn ensure_allowed(repo: &Repo, spec: &CustomSpec) -> Result<(), ParseFailure> {
     let allowed = trust::is_allowed(repo, spec).map_err(|e| fail(spec, e.to_string()))?;
     if allowed {
@@ -103,6 +119,12 @@ pub fn ensure_allowed(repo: &Repo, spec: &CustomSpec) -> Result<(), ParseFailure
 }
 
 /// The named parts of a file, from its custom parser.
+///
+/// # Errors
+///
+/// Fails with `ParseFailure::NotAllowed` when the user has not allowed the parser,
+/// `ParseFailure::Stopped` when it was stopped earlier in this run, and `ParseFailure::Custom` when
+/// it cannot start, does not speak the protocol, or fails on this file.
 pub fn parts(
     repo: &Repo,
     spec: &CustomSpec,
@@ -116,16 +138,27 @@ pub fn parts(
         let state = match start(repo, spec) {
             Ok(r) => State::Running(Box::new(r)),
             Err(e) => {
-                parsers.insert(key, State::Stopped);
+                parsers.insert(key, State::Stopped(Stop::Start));
                 return Err(e);
             }
         };
         parsers.insert(key.clone(), state);
     }
-    let Some(State::Running(r)) = parsers.get_mut(&key) else {
-        return Err(ParseFailure::Stopped {
-            ext: spec.ext.clone(),
-        });
+    let r = match parsers.get_mut(&key) {
+        Some(State::Running(r)) => r,
+        Some(State::Stopped(stop)) => {
+            return Err(ParseFailure::Stopped {
+                ext: spec.ext.clone(),
+                stop: *stop,
+            });
+        }
+        // Never: it was inserted above.
+        None => {
+            return Err(ParseFailure::Stopped {
+                ext: spec.ext.clone(),
+                stop: Stop::Start,
+            });
+        }
     };
     match ask(r, spec, rel, text) {
         Ok(parts) => {
@@ -134,26 +167,37 @@ pub fn parts(
         }
         Err(e) => {
             r.failures_in_a_row += 1;
-            if r.failures_in_a_row >= FAILURES_TO_STOP {
-                // Stopping a parser that is already gone has nothing left to report.
-                let _ = r.child.kill();
-                let _ = r.child.wait();
-                parsers.insert(key, State::Stopped);
+            let failures = r.failures_in_a_row;
+            if failures >= FAILURES_TO_STOP {
+                stop(&mut r.child);
+                parsers.insert(key, State::Stopped(Stop::Failures(failures)));
             }
             Err(e)
         }
     }
 }
 
+/// Stop a parser for good: kill it and reap it.
+#[expect(
+    clippy::let_underscore_must_use,
+    reason = "a parser being stopped already failed, and one that is already gone has nothing left to report"
+)]
+fn stop(child: &mut Child) {
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
 fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
-    let program = &spec.command[0];
+    let Some((program, args)) = spec.command.split_first() else {
+        return Err(fail(spec, "no command to start"));
+    };
     let resolved = if program.contains('/') {
         repo.root.join(program)
     } else {
         PathBuf::from(program)
     };
     let mut child = Command::new(resolved)
-        .args(&spec.command[1..])
+        .args(args)
         .current_dir(&repo.root)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -190,15 +234,18 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
     std::thread::spawn(move || {
         let mut kept = Vec::new();
         let mut buf = [0u8; 1024];
-        while let Ok(n) = stderr.read(&mut buf) {
-            if n == 0 {
-                break;
-            }
-            kept.extend_from_slice(&buf[..n]);
+        while let Ok(n) = stderr.read(&mut buf)
+            && let Some(read) = buf.get(..n)
+            && !read.is_empty()
+        {
+            kept.extend_from_slice(read);
             let over = kept.len().saturating_sub(STDERR_KEPT);
             kept.drain(..over);
         }
-        // Nobody listens once the run is over.
+        #[expect(
+            clippy::let_underscore_must_use,
+            reason = "once the run is over nobody listens for what the parser said"
+        )]
         let _ = said_tx.send(String::from_utf8_lossy(&kept).trim().to_owned());
     });
     let mut r = Running {
@@ -213,10 +260,9 @@ fn start(repo: &Repo, spec: &CustomSpec) -> Result<Running, ParseFailure> {
     let line = receive(&r, spec)?;
     let hello: serde_json::Value =
         serde_json::from_str(&line).map_err(|e| fail(spec, format!("a malformed hello: {e}")))?;
-    if hello["hello"]["protocol"] != json!(PROTOCOL) {
+    if hello.pointer("/hello/protocol") != Some(&json!(PROTOCOL)) {
         // A parser that speaks another protocol never answers right; stop it now.
-        let _ = r.child.kill();
-        let _ = r.child.wait();
+        stop(&mut r.child);
         return Err(fail(
             spec,
             format!("the parser answered hello with {hello}, not protocol {PROTOCOL}"),
@@ -239,13 +285,17 @@ fn receive(r: &Running, spec: &CustomSpec) -> Result<String, ParseFailure> {
             format!("no answer within {} ms", spec.timeout.as_millis()),
         )),
         Err(RecvTimeoutError::Disconnected) => {
-            let said = r.said.recv_timeout(STDERR_WAIT).unwrap_or_default();
+            // What the parser said on stderr, if it said anything in time.
+            let said = r
+                .said
+                .recv_timeout(STDERR_WAIT)
+                .ok()
+                .filter(|s| !s.is_empty());
             Err(fail(
                 spec,
-                if said.is_empty() {
-                    "the parser exited".to_owned()
-                } else {
-                    format!("the parser exited, saying: {said}")
+                match said {
+                    None => "the parser exited".to_owned(),
+                    Some(said) => format!("the parser exited, saying: {said}"),
                 },
             ))
         }

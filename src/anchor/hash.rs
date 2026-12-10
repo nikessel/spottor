@@ -101,7 +101,9 @@ impl ObjectId {
             _ => return None,
         };
         let mut bytes = [0u8; 32];
-        bytes[..raw.len()].copy_from_slice(raw);
+        for (b, r) in bytes.iter_mut().zip(raw) {
+            *b = *r;
+        }
         Some(ObjectId { format, bytes })
     }
 
@@ -112,7 +114,10 @@ impl ObjectId {
 
     /// The raw bytes: 20 for SHA-1, 32 for SHA-256.
     pub fn bytes(&self) -> &[u8] {
-        &self.bytes[..self.format.size()]
+        match self.format {
+            Format::Sha1 => &self.bytes[..20],
+            Format::Sha256 => &self.bytes,
+        }
     }
 
     /// Lower-case hex digits: 40 for SHA-1, 64 for SHA-256.
@@ -138,12 +143,7 @@ impl ObjectId {
 
     /// The id as a reviewed hash for the spec.
     pub fn content_hash(&self) -> ContentHash {
-        match ContentHash::parse(&self.hex()) {
-            Ok(h) => h,
-            // Forty or sixty-four lower-case hex digits are always a content hash (12 to 64 of
-            // them).
-            Err(_) => unreachable!("an object id's hex digits form a content hash"),
-        }
+        ContentHash::of_object(self)
     }
 }
 

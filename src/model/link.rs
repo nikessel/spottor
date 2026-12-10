@@ -32,10 +32,60 @@ impl Pin {
     }
 }
 
-/// The term of a dictionary, as cited: lower-case words.
+/// The term of a dictionary, as cited: words one space apart, each a letter followed by letters,
+/// digits, `-` and `_` (`ledger`, `lock-in`, `check in`).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct TermName(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct TermName(String);
+
+/// Why a term name does not parse.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("`{0}` is not a term name: words of letters, digits and inner hyphens, one space apart")]
+pub struct TermNameError(String);
+
+impl TermName {
+    /// Parse a name.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the name is empty, or a word in it does not start with a letter or holds
+    /// something other than letters, digits, `-` and `_`.
+    pub fn parse(s: &str) -> Result<TermName, TermNameError> {
+        let word = |w: &str| {
+            w.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+                && w.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        };
+        if s.split(' ').all(word) {
+            Ok(TermName(s.to_owned()))
+        } else {
+            Err(TermNameError(s.to_owned()))
+        }
+    }
+
+    /// A name spottor itself defines, such as a built-in term; a test parses each.
+    pub(crate) fn known(name: &'static str) -> TermName {
+        TermName(name.to_owned())
+    }
+
+    /// The name as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl TryFrom<String> for TermName {
+    type Error = TermNameError;
+    fn try_from(s: String) -> Result<Self, TermNameError> {
+        TermName::parse(&s)
+    }
+}
+
+impl From<TermName> for String {
+    fn from(t: TermName) -> String {
+        t.0
+    }
+}
 
 impl fmt::Display for TermName {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -100,6 +150,11 @@ pub enum ParentId {
 
 impl ParentId {
     /// Parse an id of one of the three kinds.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and as
+    /// `ItemId::parse` does when it is no id.
     pub fn parse(s: &str) -> Result<ParentId, IdError> {
         match ItemId::parse(s)? {
             ItemId::Need(n) => Ok(ParentId::Need(n)),
@@ -236,7 +291,7 @@ pub enum ParentsError {
     },
     /// A first parent with a reason (not canonical: the first needs none).
     #[error("the first parent ({0}) holds a reason; only later parents hold one")]
-    FirstHasReason(String),
+    FirstHasReason(ParentId),
 }
 
 impl TryFrom<Vec<RawParent>> for Parents {
@@ -245,7 +300,7 @@ impl TryFrom<Vec<RawParent>> for Parents {
         let mut it = raw.into_iter();
         let first = it.next().ok_or(ParentsError::Empty)?;
         if first.reason.is_some() {
-            return Err(ParentsError::FirstHasReason(first.parent.to_string()));
+            return Err(ParentsError::FirstHasReason(first.parent));
         }
         let later = it
             .enumerate()
@@ -335,6 +390,22 @@ pub fn group_links_without_grade(value: &serde_json::Value) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_term_name_is_words_that_start_with_a_letter_one_space_apart() {
+        for good in [
+            "ledger",
+            "check-in",
+            "must_use",
+            "JSON Schema",
+            "PhantomData",
+        ] {
+            assert_eq!(TermName::parse(good).unwrap().as_str(), good);
+        }
+        for bad in ["", "9lives", "two  spaces", " lead", "a.b"] {
+            assert!(TermName::parse(bad).is_err(), "{bad:?} parsed");
+        }
+    }
 
     fn rev() -> &'static str {
         "0123456789ab"

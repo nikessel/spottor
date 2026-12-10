@@ -10,7 +10,7 @@
     "overview": "With no `.git` at or above the directory, a `spottor.toml` marks the root; with neither, the directory itself stands in as the root. spottor's own files (the lock, long output) then live in `.spottor/` at the root instead of `.git/spottor/`. Content is hashed in-process with git's algorithm, so no git is needed to check.",
     "as_of": {
       "revision": "81c2f072540d",
-      "code": "f67d3c6ef23e"
+      "code": "48ca4b80f431"
     }
   },
   "review": {
@@ -152,6 +152,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

@@ -76,6 +76,10 @@ pub fn area_path(code: &AreaCode) -> PathBuf {
 
 /// The areas a spec in `dir` holds: each directory of `areas/` named by a code and holding
 /// `area.json`.
+///
+/// # Errors
+///
+/// Fails when `areas/` or one of its entries cannot be read.
 pub fn held_areas(dir: &Path) -> io::Result<BTreeSet<AreaCode>> {
     let areas = dir.join(AREAS_DIR);
     if !areas.is_dir() {

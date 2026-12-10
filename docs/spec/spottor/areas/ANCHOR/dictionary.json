@@ -1,1 +1,11 @@
-{}
+{
+  "held requirement": {
+    "kind": {
+      "noun": {
+        "plural": "held requirements"
+      }
+    },
+    "definition": "A requirement that forbids an act and holds only enforcer anchors, so that its enforcers keep it true while no code implements it.",
+    "status": "approved"
+  }
+}

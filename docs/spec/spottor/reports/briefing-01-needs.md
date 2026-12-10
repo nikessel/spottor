@@ -1,6 +1,6 @@
 # Briefing 1: needs, users, non-goals, systems
 
-Source: `lumi-docs/toulmin-internal` at `a3aba30` (toulmin 0.6.0), its README and its own spec
+Source: toulmin 0.6.0's private source at `a3aba30`, its README and its own spec
 under `docs/spec/toulmin`. Facts only; nothing here is a decision for the new tool.
 
 ## What the old tool says it is

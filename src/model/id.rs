@@ -11,17 +11,14 @@ use super::ItemKind;
 /// Why a text is not an id.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum IdError {
-    /// The text has no `-` between its prefix and its number.
-    #[error("`{0}` is not an id: expected PREFIX-NNN or AREA-XNNN")]
-    Shape(String),
-    /// The number part is missing, not decimal, or zero.
-    #[error("`{0}` has no valid number: ids count from 001")]
-    Number(String),
-    /// The area code breaks the area code grammar.
-    #[error(
-        "`{0}` is not an area code: 1 to 6 capital letters or digits, starting with a letter, and not NEED, WONT, DIM, GROUP or EV"
-    )]
-    AreaCode(String),
+    /// The text breaks the grammar of ids.
+    #[error("`{text}` {why}")]
+    Malformed {
+        /// The text as written.
+        text: String,
+        /// Where it breaks the grammar.
+        why: IdFault,
+    },
     /// A valid id, but of another kind than the one expected here.
     #[error("`{id}` is a {found} id, expected a {expected} id")]
     WrongKind {
@@ -32,6 +29,32 @@ pub enum IdError {
         /// The kind the place needs.
         expected: &'static str,
     },
+}
+
+/// Where a text breaks the grammar of ids.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum IdFault {
+    /// The text has no `-` between its prefix and its number.
+    #[error("is not an id: expected PREFIX-NNN or AREA-XNNN")]
+    Shape,
+    /// The number part is missing, not decimal, or zero.
+    #[error("has no valid number: ids count from 001")]
+    Number,
+    /// The area code breaks the area code grammar.
+    #[error(
+        "is not an area code: 1 to 6 capital letters or digits, starting with a letter, and not NEED, WONT, DIM, GROUP or EV"
+    )]
+    AreaCode,
+}
+
+impl IdFault {
+    /// This fault in `text`.
+    fn at(self, text: &str) -> IdError {
+        IdError::Malformed {
+            text: text.to_owned(),
+            why: self,
+        }
+    }
 }
 
 /// The number of an item, counting from 1, shown with at least three digits.
@@ -58,16 +81,21 @@ impl Number {
     }
 
     /// Parse the digits of an id (at least three, no sign).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdFault::Number` when the digits are fewer than three, padded past three, not
+    /// all digits, zero, or too large for a number.
     pub fn parse(digits: &str, whole: &str) -> Result<Number, IdError> {
         let padded_too_far = digits.len() > 3 && digits.starts_with('0');
         if digits.len() < 3 || padded_too_far || !digits.bytes().all(|b| b.is_ascii_digit()) {
-            return Err(IdError::Number(whole.to_owned()));
+            return Err(IdFault::Number.at(whole));
         }
         digits
             .parse::<u32>()
             .ok()
             .and_then(Number::new)
-            .ok_or_else(|| IdError::Number(whole.to_owned()))
+            .ok_or_else(|| IdFault::Number.at(whole))
     }
 }
 
@@ -86,12 +114,17 @@ pub struct AreaCode(String);
 
 impl AreaCode {
     /// Parse an area code.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdFault::AreaCode` when the code does not start with a capital, holds anything
+    /// but capitals and digits, is longer than six, or is the prefix of a spec-wide id.
     pub fn parse(s: &str) -> Result<AreaCode, IdError> {
         let mut chars = s.chars();
         let first_ok = chars.next().is_some_and(|c| c.is_ascii_uppercase());
         let rest_ok = chars.all(|c| c.is_ascii_uppercase() || c.is_ascii_digit());
         if !first_ok || !rest_ok || s.len() > 6 || SPEC_PREFIXES.contains(&s) {
-            return Err(IdError::AreaCode(s.to_owned()));
+            return Err(IdFault::AreaCode.at(s));
         }
         Ok(AreaCode(s.to_owned()))
     }
@@ -255,10 +288,13 @@ impl<K: SpecScoped> SpecId<K> {
     }
 
     /// Parse `PREFIX-NNN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and otherwise with
+    /// `IdFault::Shape`, `IdFault::AreaCode` or `IdFault::Number` when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (prefix, digits) = s
-            .split_once('-')
-            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (prefix, digits) = s.split_once('-').ok_or_else(|| IdFault::Shape.at(s))?;
         if prefix != K::PREFIX {
             return Err(wrong_kind(s, K::KIND));
         }
@@ -301,12 +337,15 @@ impl<K: AreaScoped> AreaId<K> {
     }
 
     /// Parse `AREA-XNNN`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and otherwise with
+    /// `IdFault::Shape`, `IdFault::AreaCode` or `IdFault::Number` when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (area, rest) = s
-            .rsplit_once('-')
-            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (area, rest) = s.rsplit_once('-').ok_or_else(|| IdFault::Shape.at(s))?;
         let mut chars = rest.chars();
-        let letter = chars.next().ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let letter = chars.next().ok_or_else(|| IdFault::Shape.at(s))?;
         if letter != K::LETTER {
             return Err(wrong_kind(s, K::KIND));
         }
@@ -366,6 +405,11 @@ pub enum ReportId {
 
 impl ReportId {
     /// Parse either form.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdError::WrongKind` when the text is an id of another kind, and as
+    /// `ItemId::parse` does when it is no id.
     pub fn parse(s: &str) -> Result<Self, IdError> {
         match ItemId::parse(s)? {
             ItemId::Report(r) => Ok(r),
@@ -432,10 +476,14 @@ pub enum ItemId {
 
 impl ItemId {
     /// Parse any id.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `IdFault::Shape` when the text has no `-` or no known kind letter,
+    /// `IdFault::AreaCode` when its prefix is no area code, and `IdFault::Number` when its digits
+    /// are no number.
     pub fn parse(s: &str) -> Result<Self, IdError> {
-        let (prefix, rest) = s
-            .rsplit_once('-')
-            .ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let (prefix, rest) = s.rsplit_once('-').ok_or_else(|| IdFault::Shape.at(s))?;
         let spec = |n: fn(Number) -> ItemId| Number::parse(rest, s).map(n);
         match prefix {
             "NEED" => return spec(|n| ItemId::Need(SpecId::new(n))),
@@ -448,7 +496,7 @@ impl ItemId {
         }
         let area = AreaCode::parse(prefix)?;
         let mut chars = rest.chars();
-        let letter = chars.next().ok_or_else(|| IdError::Shape(s.to_owned()))?;
+        let letter = chars.next().ok_or_else(|| IdFault::Shape.at(s))?;
         let n = Number::parse(chars.as_str(), s)?;
         Ok(match letter {
             'R' => ItemId::Requirement(AreaId::new(area, n)),
@@ -457,7 +505,7 @@ impl ItemId {
             'A' => ItemId::Assumption(AreaId::new(area, n)),
             'S' => ItemId::Spike(AreaId::new(area, n)),
             'E' => ItemId::Report(ReportId::Area(AreaId::new(area, n))),
-            _ => return Err(IdError::Shape(s.to_owned())),
+            _ => return Err(IdFault::Shape.at(s)),
         })
     }
 

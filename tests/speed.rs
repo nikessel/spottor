@@ -7,13 +7,25 @@
 //! `/proc` (so these tests run on Linux only), not wall-clock time: on a shared build machine,
 //! other builds stretched a 0.6 s check past the limit, so a wall-clock limit made the tests
 //! flaky. Run with `--nocapture` to see the times.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use std::fs;
-use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 use std::process::Command;
 use std::sync::OnceLock;
@@ -30,17 +42,21 @@ const LIMIT: Duration = Duration::from_secs(1);
 fn five_hundred_items() -> Fixture {
     let mut f = Fixture::new();
     let groups: Vec<_> = (1..=5).map(|i| f.group(i)).collect();
+    // Need `i` serves group `i % 5`; requirement `i` of area `a` refines need `(a * 30 + i) % 45`
+    // and cites decision `i % 15`: each list taken in turn from its second entry.
     let needs: Vec<_> = (1..=45)
-        .map(|i| f.need(i, &[groups[(i as usize) % groups.len()]]))
+        .zip(groups.iter().cycle().skip(1))
+        .map(|(i, g)| f.need(i, &[*g]))
         .collect();
+    let mut needs_in_turn = needs.iter().cycle().skip(1);
     for a in 0..10u32 {
         let code = format!("AREA{a}");
         f.area(&code, &[]);
         let decisions: Vec<_> = (1..=15).map(|i| f.decision(&code, i)).collect();
-        for i in 1..=30u32 {
-            let need = needs[((a * 30 + i) as usize) % needs.len()];
-            let r = f.requirement(&code, i, ParentId::Need(need), &[]);
-            f.cite(&r, &decisions[(i as usize) % decisions.len()]);
+        let cited = (1..=30u32).zip(decisions.iter().cycle().skip(1));
+        for ((i, d), need) in cited.zip(needs_in_turn.by_ref()) {
+            let r = f.requirement(&code, i, ParentId::Need(*need), &[]);
+            f.cite(&r, d);
         }
     }
     assert_eq!(f.spec.items().count(), 500);
@@ -93,57 +109,59 @@ fn governed(root: &Path) {
 
 /// Run spottor in `dir` and return its exit status and the CPU time it used: its own and that of
 /// the processes it waited for (git). Its output goes to files, so a full pipe never stops it.
+///
+/// A shell runs it and, once it has waited for it, prints the shell's own `/proc/<pid>/stat`. The
+/// shell's cutime and cstime then hold just spottor's user and system time, its own and its
+/// waited-for children's. CPU time, not wall-clock time, so that other work on a shared machine
+/// does not count against the check.
 fn run(dir: &Path, args: &[&str]) -> (std::process::ExitStatus, Duration) {
-    let (out, err) = (tempfile::tempfile().unwrap(), tempfile::tempfile().unwrap());
-    let mut child = Command::new(env!("CARGO_BIN_EXE_spottor"))
+    let files = tempfile::tempdir().unwrap();
+    let (out, err) = (files.path().join("out"), files.path().join("err"));
+    let o = Command::new("sh")
+        .args([
+            "-c",
+            r#""$@" >"$OUT" 2>"$ERR"; s=$?; cat /proc/$$/stat; exit $s"#,
+            "sh",
+            env!("CARGO_BIN_EXE_spottor"),
+        ])
         .args(args)
         .args(["--date", "2026-11-25"])
         .current_dir(dir)
+        .env("OUT", &out)
+        .env("ERR", &err)
         .env_remove("SPOTTOR_AGENT")
         .env("NO_COLOR", "1")
-        .stdout(out.try_clone().unwrap())
-        .stderr(err.try_clone().unwrap())
-        .spawn()
+        .output()
         .expect("run spottor");
-    let took = cpu_time_at_exit(child.id());
-    let status = child.wait().unwrap();
-    assert!(status.success(), "{}{}", read(out), read(err));
-    (status, took)
+    let (out, err) = (
+        fs::read_to_string(out).unwrap(),
+        fs::read_to_string(err).unwrap(),
+    );
+    assert!(o.status.success(), "{out}{err}");
+    (
+        o.status,
+        children_cpu_time(&String::from_utf8(o.stdout).unwrap()),
+    )
 }
 
-fn read(mut f: fs::File) -> String {
-    let mut s = String::new();
-    f.seek(SeekFrom::Start(0)).unwrap();
-    f.read_to_string(&mut s).unwrap();
-    s
+/// The CPU time of the waited-for children in a `/proc/<pid>/stat` line: cutime and cstime.
+fn children_cpu_time(stat: &str) -> Duration {
+    // The command name is in parentheses and may hold spaces; the fields follow the last ')'.
+    let fields: Vec<&str> = stat[stat.rfind(')').unwrap() + 1..]
+        .split_whitespace()
+        .collect();
+    // cutime and cstime: fields 16 and 17 of the file, 13 and 14 here.
+    let ticks: u64 = fields
+        .get(13..15)
+        .expect("the CPU times")
+        .iter()
+        .map(|f| f.parse::<u64>().unwrap())
+        .sum();
+    Duration::from_secs(ticks) / clock_ticks_per_second()
 }
 
-/// Wait until process `pid` has exited, without reaping it, and read the CPU time it used from
-/// `/proc/<pid>/stat`: user and system time, its own and its waited-for children's. A process
-/// that has exited but is not yet reaped keeps these counts. CPU time, not wall-clock time, so
-/// that other work on a shared machine does not count against the check.
-fn cpu_time_at_exit(pid: u32) -> Duration {
-    let path = format!("/proc/{pid}/stat");
-    loop {
-        let stat = fs::read_to_string(&path).unwrap();
-        // The command name is in parentheses and may hold spaces; the fields follow the last ')'.
-        let fields: Vec<&str> = stat[stat.rfind(')').unwrap() + 1..]
-            .split_whitespace()
-            .collect();
-        if fields[0] == "Z" {
-            // utime, stime, cutime and cstime: fields 14 to 17 of the file, 11 to 14 here.
-            let ticks: u64 = fields[11..15]
-                .iter()
-                .map(|f| f.parse::<u64>().unwrap())
-                .sum();
-            return Duration::from_secs_f64(ticks as f64 / clock_ticks_per_second() as f64);
-        }
-        std::thread::sleep(Duration::from_millis(1));
-    }
-}
-
-fn clock_ticks_per_second() -> u64 {
-    static TICKS: OnceLock<u64> = OnceLock::new();
+fn clock_ticks_per_second() -> u32 {
+    static TICKS: OnceLock<u32> = OnceLock::new();
     *TICKS.get_or_init(|| {
         let o = Command::new("getconf").arg("CLK_TCK").output().unwrap();
         String::from_utf8(o.stdout).unwrap().trim().parse().unwrap()
@@ -163,17 +181,19 @@ fn warm_check(root: &Path) -> Duration {
 fn a_warm_check_of_a_spec_of_500_items_takes_under_a_second() {
     let f = five_hundred_items();
     let took = warm_check(&f.root());
-    eprintln!("warm check, 500 items: {took:?} of CPU time");
     assert!(took < LIMIT, "{took:?}");
 }
 
 /// On demand only: run it by name with `cargo test --test speed
-/// a_warm_check_in_a_repository_of_10000_files -- --ignored` (in the ai-dev containers,
-/// `cargo remote --local test …`). Its CPU time (0.73 to 0.94 s in a debug build) varies from run
-/// to run and sits close to the limit, as git works alongside spottor, so in every test run it
-/// would be a flaky test.
+/// a_warm_check_in_a_repository_of_10000_files -- --ignored`. Its CPU time (0.73 to 0.94 s in a
+/// debug build) varies from run to run and sits close to the limit, as git works alongside
+/// spottor, so in every test run it would be a flaky test.
 #[test]
 #[ignore = "on demand: CPU time near the limit varies between runs; run by name"]
+#[expect(
+    clippy::print_stderr,
+    reason = "this test is run on demand, to see the time it measured"
+)]
 fn a_warm_check_in_a_repository_of_10000_files_takes_under_a_second() {
     let f = five_hundred_items();
     ten_thousand_files(&f.root());

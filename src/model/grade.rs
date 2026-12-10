@@ -215,18 +215,41 @@ impl fmt::Display for Assessment {
 /// Why a command-line grade does not parse.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum GradeTextError {
-    /// Unknown confidence word.
-    #[error("`{0}` is not a confidence: very_low, low, medium, high or very_high")]
-    Confidence(String),
-    /// Unknown likelihood word.
-    #[error("`{0}` is not an IPCC likelihood word (for example likely, very_likely)")]
-    Likelihood(String),
+    /// A word that is not a confidence or not a likelihood.
+    #[error("`{word}` {why}")]
+    Word {
+        /// The word as written.
+        word: String,
+        /// What it should have been.
+        why: GradeWord,
+    },
     /// Likelihood at too low a confidence.
     #[error(transparent)]
     BelowHigh(#[from] LikelihoodBelowHigh),
     /// The review point is missing or wrong.
     #[error("a grade needs its review point after `@`, as `high/likely@2027-01-25`")]
     Point,
+}
+
+/// Which word of a command-line grade is not one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum GradeWord {
+    /// Unknown confidence word.
+    #[error("is not a confidence: very_low, low, medium, high or very_high")]
+    Confidence,
+    /// Unknown likelihood word.
+    #[error("is not an IPCC likelihood word (for example likely, very_likely)")]
+    Likelihood,
+}
+
+impl GradeWord {
+    /// This word, not one.
+    fn at(self, word: &str) -> GradeTextError {
+        GradeTextError::Word {
+            word: word.to_owned(),
+            why: self,
+        }
+    }
 }
 
 impl FromStr for Assessment {
@@ -237,10 +260,9 @@ impl FromStr for Assessment {
             Some((c, l)) => (c, Some(l)),
             None => (s, None),
         };
-        let confidence =
-            Confidence::parse(c).ok_or_else(|| GradeTextError::Confidence(c.to_owned()))?;
+        let confidence = Confidence::parse(c).ok_or_else(|| GradeWord::Confidence.at(c))?;
         let likelihood = l
-            .map(|l| Likelihood::parse(l).ok_or_else(|| GradeTextError::Likelihood(l.to_owned())))
+            .map(|l| Likelihood::parse(l).ok_or_else(|| GradeWord::Likelihood.at(l)))
             .transpose()?;
         Ok(RawAssessment {
             confidence,

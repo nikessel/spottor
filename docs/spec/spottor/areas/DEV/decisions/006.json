@@ -1,0 +1,84 @@
+{
+  "title": "What code does with an error it gets",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "What spottor's code may do with an error a call returns. The practice is no silent fallback.",
+    "overview": "Three DEV requirements hold it, each by a lint: no error of a `Result` is turned into a value without being read; no `#[must_use]` value is discarded with `let _ =`; and no `#[must_use]` value is left unused.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "as_of": {
+      "revision": "91e2392d2819"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When a call fails, what may the calling code do with the error?",
+  "options": {
+    "default": {
+      "summary": "Fall back to a default, with `unwrap_or_default` or `.ok()`, where a default seems harmless.",
+      "gain": "Shorter code.",
+      "cost": "A failed read becomes an empty value, and nobody learns that something went wrong."
+    },
+    "pass-or-handle": {
+      "summary": "Pass it on with `?`, match on it, or turn it into an error of the caller's type. A fallback to a default only where the failure has a documented meaning, set aside with an `expect` that says so.",
+      "gain": "Every failure reaches someone who reports it or acts on it.",
+      "cost": "More error paths written out."
+    }
+  },
+  "ruling": "Code passes on or handles each error it gets, and never replaces it with a default without a word.",
+  "chosen": {
+    "key": "pass-or-handle",
+    "because": "A failure that nobody learns of turns into a wrong answer later, far from its cause."
+  },
+  "rejected": {
+    "default": "What seems harmless where it is written hides the failure from everyone after."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "nikessel asked for practices that keep bugs visible, and an error dropped without a word is the bug nobody sees."
+  }
+}

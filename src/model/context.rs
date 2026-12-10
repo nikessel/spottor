@@ -234,6 +234,13 @@ pub fn code_pin(spec: &Spec, item: ItemRef<'_>) -> Option<Revision> {
         .filter_map(|(_, s)| spec.code.get(s))
         .map(|c| c.hash.as_str())
         .collect();
+    #[cfg_attr(
+        dylint_lib = "dev_lints",
+        expect(
+            emptiness_refused_at_runtime,
+            reason = "no pin is the answer for an item with no recorded code, not a refusal of input"
+        )
+    )]
     if hashes.is_empty() {
         return None;
     }

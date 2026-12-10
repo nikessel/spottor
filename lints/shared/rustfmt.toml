@@ -1,0 +1,3 @@
+# The edition and style the git-add hook formats with (it runs rustfmt on staged files).
+edition = "2024"
+style_edition = "2024"

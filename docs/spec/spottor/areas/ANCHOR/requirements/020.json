@@ -9,7 +9,7 @@
     "summary": "A shared reason is written once in the spec and named by many enforcers. Amend adds it in the write that first names it, with no hand edit.",
     "as_of": {
       "revision": "ace21f64b82c",
-      "code": "04a0ec0dc001"
+      "code": "1eaec1775128"
     }
   },
   "review": {
@@ -141,6 +141,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

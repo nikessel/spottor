@@ -1,0 +1,86 @@
+{
+  "title": "Whether the code may hold unsafe code",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Whether spottor's code may use `unsafe`. The practice is no unsafe code.",
+    "overview": "One DEV requirement holds it, by the lint `unsafe_code` of rustc, set to forbid.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "as_of": {
+      "revision": "659ddc11747a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "May spottor's code hold `unsafe` blocks, functions or `impl` blocks?",
+  "options": {
+    "deny": {
+      "summary": "`unsafe_code = \"deny\"`, with an `expect` and its reason where `unsafe` is needed.",
+      "gain": "One place could use `unsafe` without changing the decision.",
+      "cost": "An `expect` is enough to bring `unsafe` in."
+    },
+    "forbid": {
+      "summary": "`unsafe_code = \"forbid\"`: no `unsafe` anywhere, and no attribute can lower the level.",
+      "gain": "The compiler checks every line for the rules of memory.",
+      "cost": "A need for `unsafe` would first change this decision."
+    }
+  },
+  "ruling": "spottor's code holds no unsafe code, and the lint `unsafe_code` is forbidden, so no attribute can set it aside.",
+  "chosen": {
+    "key": "forbid",
+    "because": "spottor reads and writes files and text, which safe Rust does well."
+  },
+  "rejected": {
+    "deny": "Nothing needs it, so the stronger level costs nothing."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e",
+      "spottor": "582a21b00904",
+      "unsafe code": "dcbbcc931ce4"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "Nothing spottor does needs `unsafe`, and the forbid level was already set."
+  }
+}

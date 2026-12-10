@@ -1,4 +1,5 @@
-//! From a file to its items: the requirements whose anchors govern a file or one of its lines, and
+//! From a file to its items: the requirements and guards whose anchors govern a file or one of its
+//! lines, and
 //! for a file none governs, the items that govern the files beside it.
 
 use std::collections::BTreeSet;
@@ -7,21 +8,21 @@ use super::content::ContentError;
 use super::resolve::{ResolveError, Resolver};
 use super::selector::{RelPath, Target};
 use crate::model::Spec;
-use crate::model::id::RequirementId;
 use crate::model::kinds::Role;
+use crate::model::spec::Holder;
 
 /// One anchor that governs a file.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Governing {
-    /// The requirement.
-    pub item: RequirementId,
+    /// The requirement or guard.
+    pub item: Holder,
     /// What the anchor does for it.
     pub role: Role,
     /// The selector.
     pub selector: String,
     /// The lines it covers in the file, when it covers part of it.
     pub lines: Option<(usize, usize)>,
-    /// The requirement's title.
+    /// The requirement's title, or the guard's sentence.
     pub title: String,
 }
 
@@ -44,12 +45,12 @@ pub enum Which {
 /// Every anchor of the spec that governs `file` (any line), with the lines it covers.
 fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governing>, ContentError> {
     let mut out = Vec::new();
-    for (id, req) in &spec.requirements {
-        if req.core.status.is_retired() {
+    for h in spec.anchored() {
+        if h.retired {
             continue;
         }
-        for (role, a) in req.anchors.all() {
-            let Ok(t) = Target::parse(&a.0) else {
+        for (role, a) in h.anchors {
+            let Ok(t) = Target::parse(a.as_str()) else {
                 continue;
             };
             let covers = match &t {
@@ -70,11 +71,11 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
                 }
             };
             out.push(Governing {
-                item: id.clone(),
+                item: h.holder.clone(),
                 role,
-                selector: a.0.clone(),
+                selector: a.as_str().to_owned(),
                 lines,
-                title: req.core.title.clone(),
+                title: h.title.to_owned(),
             });
         }
     }
@@ -83,6 +84,11 @@ fn governing(spec: &Spec, res: &Resolver<'_>, file: &str) -> Result<Vec<Governin
 }
 
 /// The items that govern `file` (and `line`, when given), else those of its neighbours.
+///
+/// # Errors
+///
+/// Fails with the `ContentError` of a working tree whose files cannot be listed, read or hashed; an
+/// anchor that resolves to nothing still governs its file.
 pub fn which(
     spec: &Spec,
     res: &Resolver<'_>,

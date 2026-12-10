@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Any content may be governed (NEED-015), so an anchor can select a directory, a file, a range of lines, or a named part of a file, whatever the file holds.",
-    "overview": "An **anchor** points a requirement at the content it implements or enforces. Only a requirement holds anchors: `spottor anchor` refuses any other kind, so \"an item\" claims more than holds. A file or directory whose name holds `#` or `:` cannot be anchored whole or by lines, since the selector reads those characters as a heading or a range; a named part of such a file works. Both gaps are an open question for nikessel. Selectors also reach lint settings in `Cargo.toml` (`lint:NAME`).",
+    "overview": "An **anchor** points a requirement at the content it implements or enforces; a guard of a non-goal holds enforcer anchors too (ANCHOR-R027). `spottor anchor` refuses any other kind, so \"an item\" claims more than holds. A file or directory whose name holds `#` or `:` cannot be anchored whole or by lines, since the selector reads those characters as a heading or a range; a named part of such a file works. Both gaps are an open question for nikessel. Selectors also reach lint levels: `lint:NAME` in `Cargo.toml`, and a dylint lint in a crate root (PARSE-R013).",
     "refs": [
       {
         "item": "ANCHOR-D013",
@@ -20,7 +20,7 @@
     ],
     "as_of": {
       "revision": "007477a36e9f",
-      "code": "624b891552de"
+      "code": "dbca7959fc01"
     }
   },
   "review": {
@@ -342,6 +342,66 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

@@ -1,0 +1,7 @@
+[restricted_use]
+rules = [
+    { id = "clock", paths = ["std::time::Instant::now", "std::time::SystemTime::now", "std::time::Instant::elapsed"], allowed_in = ["crate::watchdog"], reason = "time is read only by the watchdog" },
+    { id = "instant", paths = ["std::time::Instant"], allowed_in = ["crate::watchdog", "crate::timing"], reason = "instants stay in the timing code" },
+    { id = "net", paths = ["std::net::*"], allowed_in = ["crate::transport"], reason = "only the transport touches the network" },
+    { id = "spawn", paths = ["std::thread::spawn"], allowed_in = ["crate::runtime", "crate::absent"], reason = "threads are started by the runtime" },
+]

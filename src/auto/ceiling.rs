@@ -145,16 +145,45 @@ pub fn work_refused(
     kind: Option<ItemKind>,
     area: Option<&AreaCode>,
     work: WorkMode,
-) -> Option<String> {
+) -> Option<WorkAboveCeiling> {
     let ceiling = setup_limits(spec, kind, area).resolved.ceiling;
-    (work.rung() > ceiling).then(|| {
-        format!(
-            "the working mode {work} is above the ceiling {} in force in {}, so no write could take it; name a working mode at or below the ceiling, or ask the owner whether to raise the ceiling",
-            ceiling.as_str(),
-            Scope { area, kind }
-        )
+    (work.rung() > ceiling).then(|| WorkAboveCeiling {
+        work,
+        ceiling,
+        area: area.cloned(),
+        kind,
     })
 }
+
+/// A working mode above the ceiling in force in its scope, which no write could take.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WorkAboveCeiling {
+    /// The working mode named.
+    pub work: WorkMode,
+    /// The ceiling in force.
+    pub ceiling: Rung,
+    /// The area of the scope, or none for the spec.
+    pub area: Option<AreaCode>,
+    /// The kind of the scope, or none for the whole.
+    pub kind: Option<ItemKind>,
+}
+
+impl fmt::Display for WorkAboveCeiling {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "the working mode {} is above the ceiling {} in force in {}, so no write could take it; name a working mode at or below the ceiling, or ask the owner whether to raise the ceiling",
+            self.work,
+            self.ceiling.as_str(),
+            Scope {
+                area: self.area.as_ref(),
+                kind: self.kind
+            }
+        )
+    }
+}
+
+impl std::error::Error for WorkAboveCeiling {}
 
 /// A scope of the setup: the spec or an area, the whole of it or one kind of item in it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

@@ -1,0 +1,120 @@
+{
+  "title": "Emptiness is refused by a type, not at run time",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "`NonEmptyText` exists, so code that needs text takes it, and the check happens once, where the value is built.",
+    "overview": "The lint `emptiness_refused_at_runtime` flags an `if x.is_empty()` on a `String`, `str`, `Vec` or slice whose block refuses the value: it holds `return Err(..)`, `return None` or `panic!`. It flags nothing unless `dylint.toml` names a type that cannot be empty: spottor names `spottor::model::text::NonEmptyText`. An early exit with an answer, a negated check and other collections are not flagged. Where text is built from outside input, an `expect` gives the reason.",
+    "as_of": {
+      "revision": "b2216d00fc84",
+      "code": "45a08b98bb2c"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT refuse an empty text, vector or slice at run time in an `if` on `is_empty`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::emptiness_refused_at_runtime"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::emptiness_refused_at_runtime"
+      },
+      {
+        "class": "analysis",
+        "selector": "dylint.toml:4-5"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/emptiness_refused_at_runtime/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D004": {
+        "revision": "2770a4b854d5"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

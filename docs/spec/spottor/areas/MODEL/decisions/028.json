@@ -29,7 +29,7 @@
       },
       {
         "item": "EV-005",
-        "revision": "6b94bc838eec"
+        "revision": "9cf776c09773"
       }
     ],
     "as_of": {
@@ -89,6 +89,18 @@
       "date": "2026-11-26",
       "act": "amended",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

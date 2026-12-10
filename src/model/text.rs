@@ -19,6 +19,10 @@ pub struct EmptyText;
 
 impl NonEmptyText {
     /// The text, unless it is empty or only white space.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text is empty or only white space.
     pub fn new(s: impl Into<String>) -> Result<NonEmptyText, EmptyText> {
         let s = s.into();
         if s.trim().is_empty() {
@@ -65,6 +69,16 @@ impl fmt::Display for NonEmptyText {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
     }
+}
+
+/// Whether `s` is a key: words of lower-case letters and digits, each joined to the next by one
+/// of `joins` (`second-user`, `no_files`).
+pub(crate) fn is_key(s: &str, joins: &[char]) -> bool {
+    s.split(joins).all(|w| {
+        !w.is_empty()
+            && w.bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    })
 }
 
 #[cfg(test)]

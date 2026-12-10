@@ -6,7 +6,7 @@ use super::content::{ContentError, Worktree};
 use super::hash::ObjectId;
 use super::selector::{RelPath, Target, slugify};
 use crate::model::kinds::ContentHash;
-use crate::parse::cargo::{CargoError, Lint, LintLevel, lint_level};
+use crate::parse::cargo::{CargoError, Lint, LintLevel, dylint_level, lint_level};
 use crate::parse::{ParseFailure, Part, PartKind, Session};
 
 /// What a selector selects now.
@@ -40,10 +40,13 @@ pub enum Selection {
 pub enum ResolveError {
     /// The file or directory is not there.
     #[error("{0} does not exist")]
-    Missing(String),
+    Missing(RelPath),
+    /// The directory is not there.
+    #[error("{0}/ does not exist")]
+    MissingDir(RelPath),
     /// A directory where a file was named.
     #[error("{0} is a directory; select it as `{0}/`")]
-    IsDir(String),
+    IsDir(RelPath),
     /// The range runs past the end of the file.
     #[error("{file} has {lines} lines; the range runs past its end")]
     PastEnd {
@@ -86,10 +89,10 @@ pub enum ResolveError {
         /// Why.
         failure: ParseFailure,
     },
-    /// The lint is not in the manifest.
+    /// The manifest, or the crate root for a dylint lint, sets no level for the lint.
     #[error("{file} sets no level for the lint {lint}")]
     NoLint {
-        /// The manifest.
+        /// The manifest or crate root.
         file: String,
         /// The lint.
         lint: String,
@@ -187,8 +190,9 @@ pub fn sections(text: &str) -> Vec<Section> {
         let n = seen.entry(base.clone()).or_insert(0);
         let slug = if *n == 0 { base } else { format!("{base}-{n}") };
         *n += 1;
-        let last = heads[k + 1..]
+        let last = heads
             .iter()
+            .skip(k + 1)
             .find(|(_, l, _)| l <= level)
             .map_or(lines.len(), |(next, _, _)| next - 1);
         out.push(Section {
@@ -225,18 +229,19 @@ fn simplify(s: &str) -> String {
 fn impl_key(seg: &str) -> Option<(String, Option<String>)> {
     let inner = seg.strip_prefix('<')?.strip_suffix('>')?;
     let mut depth = 0;
-    let bytes = inner.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
+    for (i, b) in inner.bytes().enumerate() {
+        match b {
             b'<' => depth += 1,
             b'>' => depth -= 1,
-            b' ' if depth == 0 && inner[i..].starts_with(" as ") => {
-                return Some((inner[..i].to_owned(), Some(inner[i + 4..].to_owned())));
+            b' ' if depth == 0 => {
+                if let Some((ty, rest)) = inner.split_at_checked(i)
+                    && let Some(tr) = rest.strip_prefix(" as ")
+                {
+                    return Some((ty.to_owned(), Some(tr.to_owned())));
+                }
             }
             _ => {}
         }
-        i += 1;
     }
     Some((inner.to_owned(), None))
 }
@@ -274,6 +279,11 @@ fn seg_match(want: &str, have: &str) -> Option<SegMatch> {
 }
 
 /// The part a written path names: exactly, else through impl blocks (an inherent impl first).
+///
+/// # Errors
+///
+/// Fails with `ResolveError::NoPart` when no part matches the path, and with
+/// `ResolveError::Ambiguous` when several match it equally well.
 pub fn find_part<'p>(
     parts: &'p [Part],
     want: &[String],
@@ -362,9 +372,9 @@ impl<'a> Resolver<'a> {
     fn exists(&self, file: &RelPath) -> Result<(), ResolveError> {
         if !self.wt.is_file(file.as_str())? {
             return Err(if self.wt.is_dir(file.as_str())? {
-                ResolveError::IsDir(file.to_string())
+                ResolveError::IsDir(file.clone())
             } else {
-                ResolveError::Missing(file.to_string())
+                ResolveError::Missing(file.clone())
             });
         }
         Ok(())
@@ -400,6 +410,13 @@ impl<'a> Resolver<'a> {
     }
 
     /// What a selector selects now.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ResolveError::Missing`, `MissingDir` or `IsDir` when the path is not there as
+    /// named; with `PastEnd`, `NoHeading`, `NoPart`, `Ambiguous` or `NoLint` when the file holds no
+    /// such selection; with `Unreadable` or `Manifest` when the file does not parse; and with
+    /// `Content` when the working tree cannot be listed, read or hashed.
     pub fn select(&self, t: &Target) -> Result<Selected, ResolveError> {
         let blob = |bytes: Vec<u8>, lines| Selected {
             id: self.wt.format().blob(&bytes),
@@ -411,7 +428,7 @@ impl<'a> Resolver<'a> {
         match t {
             Target::Dir(d) => {
                 if !self.wt.is_dir(d.as_str())? {
-                    return Err(ResolveError::Missing(format!("{d}/")));
+                    return Err(ResolveError::MissingDir(d.clone()));
                 }
                 let (id, trees) = self.wt.dir_tree(d)?;
                 Ok(Selected {
@@ -435,16 +452,13 @@ impl<'a> Resolver<'a> {
             Target::Lines { file, first, last } => {
                 let bytes = self.read_file(file)?;
                 let lines = split_lines(&bytes);
-                if *last > lines.len() {
+                let Some(range) = first.checked_sub(1).and_then(|f| lines.get(f..*last)) else {
                     return Err(ResolveError::PastEnd {
                         file: file.to_string(),
                         lines: lines.len(),
                     });
-                }
-                Ok(blob(
-                    lines[first - 1..*last].concat(),
-                    Some((*first, *last)),
-                ))
+                };
+                Ok(blob(range.concat(), Some((*first, *last))))
             }
             Target::Heading { file, slug } => {
                 let bytes = self.read_file(file)?;
@@ -458,10 +472,12 @@ impl<'a> Resolver<'a> {
                         slug: slug.clone(),
                     })?;
                 let lines = split_lines(&bytes);
-                Ok(blob(
-                    lines[s.first - 1..s.last].concat(),
-                    Some((s.first, s.last)),
-                ))
+                let range = s.first.checked_sub(1).and_then(|f| lines.get(f..s.last));
+                let range = range.ok_or_else(|| ResolveError::PastEnd {
+                    file: file.to_string(),
+                    lines: lines.len(),
+                })?;
+                Ok(blob(range.concat(), Some((s.first, s.last))))
             }
             Target::Part { file, path } => {
                 if let Some(lint) = (file.file_name() == "Cargo.toml")
@@ -484,6 +500,25 @@ impl<'a> Resolver<'a> {
                     return Ok(s);
                 }
                 let parts = self.parts(file)?;
+                // `lints::LIB::NAME` in a Rust file is a lint of a dylint library, set in the
+                // crate root, unless an item has that very path.
+                if let Some(lint) = (file.as_str().ends_with(".rs"))
+                    .then(|| Lint::dylint_from_path(path))
+                    .flatten()
+                    .filter(|_| !parts.iter().any(|p| p.path == *path))
+                {
+                    let bytes = self.read_file(file)?;
+                    let level =
+                        dylint_level(&String::from_utf8_lossy(&bytes), &lint).ok_or_else(|| {
+                            ResolveError::NoLint {
+                                file: file.to_string(),
+                                lint: lint.to_string(),
+                            }
+                        })?;
+                    let mut s = blob(lint.text(level).into_bytes(), None);
+                    s.lint = Some((lint, level));
+                    return Ok(s);
+                }
                 let p = find_part(&parts, path, file.as_str())?;
                 let mut s = blob(
                     p.text.clone().into_bytes(),
@@ -495,14 +530,28 @@ impl<'a> Resolver<'a> {
         }
     }
 
+    /// Whether a part selector names a lint rather than a part: a lint of the manifest's
+    /// `[lints]`, or `lints::LIB::NAME` in a Rust file where no item has that path.
+    fn names_lint(&self, file: &RelPath, path: &[String]) -> Result<bool, ResolveError> {
+        if file.file_name() == "Cargo.toml" {
+            return Ok(path.first().is_some_and(|p| p == "lints"));
+        }
+        if !file.as_str().ends_with(".rs") || Lint::dylint_from_path(path).is_none() {
+            return Ok(false);
+        }
+        Ok(!self.parts(file)?.iter().any(|p| p.path == path))
+    }
+
     /// The canonical selector of what a selector selects now (a part's full path, a heading's
     /// slug), so the spec holds one spelling.
+    ///
+    /// # Errors
+    ///
+    /// Fails, for a part selector, as `Resolver::select` does when the file is not there, does not
+    /// parse, or has no single part with the path.
     pub fn canonical(&self, t: &Target) -> Result<Target, ResolveError> {
         match t {
-            Target::Part { file, path }
-                if !(file.file_name() == "Cargo.toml"
-                    && path.first().is_some_and(|p| p == "lints")) =>
-            {
+            Target::Part { file, path } if !self.names_lint(file, path)? => {
                 let parts = self.parts(file)?;
                 let p = find_part(&parts, path, file.as_str())?;
                 Ok(Target::Part {
@@ -528,6 +577,11 @@ impl<'a> Resolver<'a> {
 
     /// Search for reviewed content that its selector no longer selects: in the same file, or in
     /// the file git saw it renamed to.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ResolveError::Content` when the working tree cannot be listed, read or hashed,
+    /// or git cannot give its renames; a file that does not parse is searched no further.
     pub fn relocate(&self, t: &Target, reviewed: &ContentHash) -> Result<Relocation, ResolveError> {
         let file = t.path();
         let here = if self.wt.is_file(file.as_str())? {
@@ -552,7 +606,11 @@ impl<'a> Resolver<'a> {
                 let lines = split_lines(&bytes);
                 let len = last - first + 1;
                 (0..lines.len().saturating_sub(len - 1))
-                    .filter(|&i| self.hashes_to(&lines[i..i + len].concat(), reviewed))
+                    .filter(|&i| {
+                        lines
+                            .get(i..i + len)
+                            .is_some_and(|range| self.hashes_to(&range.concat(), reviewed))
+                    })
                     .map(|i| Target::Lines {
                         file: here.clone(),
                         first: i + 1,
@@ -566,7 +624,12 @@ impl<'a> Resolver<'a> {
                 let lines = split_lines(&bytes);
                 sections(&text)
                     .into_iter()
-                    .filter(|s| self.hashes_to(&lines[s.first - 1..s.last].concat(), reviewed))
+                    .filter(|s| {
+                        s.first
+                            .checked_sub(1)
+                            .and_then(|f| lines.get(f..s.last))
+                            .is_some_and(|range| self.hashes_to(&range.concat(), reviewed))
+                    })
                     .map(|s| Target::Heading {
                         file: here.clone(),
                         slug: s.slug,

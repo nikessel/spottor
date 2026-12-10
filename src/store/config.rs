@@ -89,7 +89,7 @@ pub struct SpecSection {
 pub struct OutputSection {
     /// Output longer than this many lines goes to a file.
     #[serde(default = "default_limit")]
-    pub limit: usize,
+    pub(crate) limit: usize,
 }
 
 fn default_limit() -> usize {
@@ -126,6 +126,14 @@ pub struct Config {
 
 impl Config {
     /// The configuration for `dir`: the root file, then each `spottor.toml` on the way down.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::TwoRootFiles` when both root files exist,
+    /// `ConfigError::OutsideRepo` when `dir` is not inside the repository, `ConfigError::Io` or
+    /// `ConfigError::Toml` when a file cannot be read or is not TOML, `ConfigError::UnknownSection`
+    /// for a section spottor does not know, and `ConfigError::Section` or `ConfigError::Lints` when
+    /// a known section is malformed.
     pub fn load(repo: &Repo, dir: &Path) -> Result<Config, ConfigError> {
         let mut files = Vec::new();
         let at_root = repo.root.join(CONFIG_FILE);
@@ -195,6 +203,10 @@ impl Config {
     }
 
     /// A section, typed; `None` when no file sets it. Other areas read their sections here.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ConfigError::Section` when the section does not have the shape of `T`.
     pub fn section<T: DeserializeOwned>(&self, name: &str) -> Result<Option<T>, ConfigError> {
         self.table
             .get(name)

@@ -10,7 +10,7 @@
     "overview": "`views/dictionary.md` lists the terms of the spec and then those of each area, each with its kind (noun, verb with its forms, ...) and its definition.",
     "as_of": {
       "revision": "3b94542b114f",
-      "code": "3b3ba0eb4f91"
+      "code": "7ae7946c1f2c"
     }
   },
   "review": {
@@ -152,6 +152,30 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

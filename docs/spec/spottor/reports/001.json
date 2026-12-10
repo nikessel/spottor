@@ -15,8 +15,16 @@
       }
     ],
     "as_of": {
-      "revision": "bd531c8351d1"
+      "revision": "f1417f048211"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-08",
+        "note": "Reworded for the public repository: names of private tools and paths replaced by plain descriptions; no fact or finding changed."
+      }
+    ]
   },
   "writes": [
     {
@@ -52,6 +60,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "file": "briefing-01-needs.md",
@@ -61,5 +93,5 @@
       "date": "2027-01-25"
     }
   },
-  "content": "3657294cb18d"
+  "content": "e2bdfeb9c33c"
 }

@@ -1,9 +1,22 @@
 //! Parsers: the parser for each extension, bytes by default, Rust symbols by path, what never
 //! drifts, unparsable files, tests and lints, and custom parsers (trust, once per run, cut-off,
 //! protocol).
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared support"
+)]
 mod support;
 
 use std::fs;
@@ -62,7 +75,7 @@ fn a_rust_symbol_is_found_by_its_path_within_the_file() {
         let o = lab.anchor(&["--impl", written]);
         assert!(o.status.success(), "{written}: {}", text(&o));
         let req = lab.requirement();
-        assert_eq!(req.anchors.implementation.last().unwrap().0, stored);
+        assert_eq!(req.anchors.implementation.last().unwrap().as_str(), stored);
     }
     let o = lab.anchor(&["--impl", "src/lib.rs::Foo::shrink"]);
     assert!(
@@ -82,30 +95,46 @@ fn a_formatter_run_is_never_drift() {
         "--impl",
         "src/lib.rs::<Foo>::new",
     ]);
-    let squashed = LIB
-        .replace(
-            "    match x {\n        Some(v) => v,\n        None => 0,\n    }",
-            "    match x { Some(v) => { v } None => 0 }",
-        )
-        .replace(
-            "        Foo { size: 0 }\n",
-            "        Foo {\n            size: 0,\n        }\n",
-        );
+    let squashed = squashed_lib();
     lab.write("src/lib.rs", &squashed);
     assert_eq!(lab.content_diags(), vec![]);
-    // A real rustfmt run, where rustfmt is installed.
-    if std::process::Command::new("rustfmt")
+}
+
+/// `LIB` written the way no formatter leaves it.
+fn squashed_lib() -> String {
+    LIB.replace(
+        "    match x {\n        Some(v) => v,\n        None => 0,\n    }",
+        "    match x { Some(v) => { v } None => 0 }",
+    )
+    .replace(
+        "        Foo { size: 0 }\n",
+        "        Foo {\n            size: 0,\n        }\n",
+    )
+}
+
+/// A real rustfmt run: rustfmt comes with the toolchain this repository is formatted with.
+#[test]
+fn a_rustfmt_run_is_never_drift() {
+    let lab = lab();
+    lab.anchor(&[
+        "--impl",
+        "src/lib.rs::pick",
+        "--impl",
+        "src/lib.rs::<Foo>::new",
+    ]);
+    let squashed = squashed_lib();
+    lab.write("src/lib.rs", &squashed);
+    let status = std::process::Command::new("rustfmt")
         .args(["--edition", "2024"])
         .arg(lab.root().join("src/lib.rs"))
         .status()
-        .is_ok_and(|s| s.success())
-    {
-        assert_ne!(
-            fs::read_to_string(lab.root().join("src/lib.rs")).unwrap(),
-            squashed
-        );
-        assert_eq!(lab.content_diags(), vec![]);
-    }
+        .expect("rustfmt runs (`rustup component add rustfmt`)");
+    assert!(status.success(), "{status}");
+    assert_ne!(
+        fs::read_to_string(lab.root().join("src/lib.rs")).unwrap(),
+        squashed
+    );
+    assert_eq!(lab.content_diags(), vec![]);
 }
 
 #[test]
@@ -365,7 +394,7 @@ fn a_custom_parser_that_fails_on_several_files_in_a_row_is_stopped() {
     let o = lab.run_env(&["check"], &[("PARSER_LOG", &log)]);
     let out = text(&o);
     assert!(
-        out.contains("was stopped after failing on several files in a row"),
+        out.contains("was stopped after failing on 3 files in a row"),
         "{out}"
     );
     let reads = fs::read_to_string(format!("{log}.in"))
@@ -394,7 +423,7 @@ fn a_custom_parser_is_spoken_to_in_lines_of_json() {
     assert_eq!(lines[1]["read"]["path"], "py/a.py");
     assert_eq!(lines[1]["read"]["text"], "def main():\n    return 'a'\n");
     let req = lab.requirement();
-    assert_eq!(req.anchors.implementation[0].0, "py/a.py::main");
+    assert_eq!(req.anchors.implementation[0].as_str(), "py/a.py::main");
     // The part's hash is the blob of its tokens, one per line.
     assert!(
         lab.record("py/a.py::main")
@@ -407,4 +436,91 @@ fn a_custom_parser_is_spoken_to_in_lines_of_json() {
                     .hex()[..12]
             )
     );
+}
+
+/// A crate root that sets the levels of two lints of a dylint library.
+const MAIN: &str = r#"//! A binary.
+#![cfg_attr(dylint_lib = "dev_lints", deny(string_error))]
+#![cfg_attr(dylint_lib = "dev_lints", warn(branch_in_test))]
+
+fn main() {}
+"#;
+
+#[test]
+fn a_dylint_lint_enforcer_the_crate_root_does_not_deny_is_an_error() {
+    let lab = lab();
+    lab.write("src/main.rs", MAIN);
+    lab.commit();
+    let why = "A lint is analysis.";
+    let o = lab.anchor(&[
+        "--enforcer",
+        "analysis:src/main.rs::lints::dev_lints::branch_in_test",
+        "--why",
+        why,
+    ]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(
+        text(&o).contains("is set to warn in src/main.rs"),
+        "{}",
+        text(&o)
+    );
+    let o = lab.anchor(&[
+        "--enforcer",
+        "analysis:src/main.rs::lints::dev_lints::string_error",
+        "--why",
+        why,
+    ]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert_eq!(lab.content_diags(), vec![]);
+    assert!(
+        lab.record("src/main.rs::lints::dev_lints::string_error")
+            .is_some()
+    );
+
+    // Lowered to a warning: not an enforcer any more, and the help says how to deny it.
+    lab.write(
+        "src/main.rs",
+        &MAIN.replace("deny(string_error)", "warn(string_error)"),
+    );
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::LintNotDenied), "{d:#?}");
+    let denied = d.iter().find(|x| x.code == Code::LintNotDenied).unwrap();
+    assert!(
+        denied.help.as_deref().is_some_and(
+            |h| h.contains("#![cfg_attr(dylint_lib = \"dev_lints\", deny(string_error))]")
+        ),
+        "{denied:#?}"
+    );
+
+    // Gone from the crate root: no level, so no enforcer.
+    lab.write(
+        "src/main.rs",
+        &MAIN.replace("deny(string_error)", "deny(other)"),
+    );
+    let d = lab.content_diags();
+    assert!(codes(&d).contains(&Code::LintNotDenied), "{d:#?}");
+}
+
+#[test]
+fn an_item_at_a_lint_path_is_the_item_not_the_lint() {
+    let lab = lab();
+    let with_mod = |root: &str| {
+        format!(
+            "{root}\nmod lints {{\n    mod dev_lints {{\n        fn string_error() {{}}\n    }}\n}}\n"
+        )
+    };
+    lab.write("src/main.rs", &with_mod(MAIN));
+    lab.commit();
+    let o = lab.anchor(&["--impl", "src/main.rs::lints::dev_lints::string_error"]);
+    assert!(o.status.success(), "{}", text(&o));
+    assert!(
+        lab.record("src/main.rs::lints::dev_lints::string_error")
+            .is_some()
+    );
+    // The function's tokens are hashed, not the lint's level, so lowering the level is no drift.
+    lab.write(
+        "src/main.rs",
+        &with_mod(&MAIN.replace("deny(string_error)", "warn(string_error)")),
+    );
+    assert_eq!(lab.content_diags(), vec![]);
 }

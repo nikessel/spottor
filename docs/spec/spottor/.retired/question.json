@@ -1,5 +1,117 @@
 {
   "items": {
+    "ANCHOR-Q001": {
+      "title": "Which files the scan for spec ids reads",
+      "status": {
+        "retired": {
+          "since": "2026-12-07",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "A spec id written in a content file is an error (ANCHOR-D007, ANCHOR-R009), but spottor reads only some files for ids. Which files it reads sets what the rule costs: read too few and an id in new code goes unseen; read every file and every repository's notes and drafts must be listed as exceptions.",
+        "overview": "A **content file** is any file of the repository outside the spec (F26). The scan counts only ids the spec has given (live, retired or moved), as whole words. `[govern] ids_allowed` lists paths that may hold ids, each with a reason. A **governed directory** is one listed in `[govern] dirs`, where every file must be governed by an item or excluded.\n\nspottor reads the files under governed directories and every file a live requirement anchors, skipping the spec and `ids_allowed`. In this repository no directory is governed, so only anchored files are read. Outside them, 18 drafts under `docs/drafts/`, two data files under `tools/convert/` and `src/review/text.rs` (help examples) hold given ids and pass.\n\n**Suggested:** code. It catches ids in unanchored code, as 0.6.0 did, and leaves notes and drafts alone; here it needs one exception, for `src/review/text.rs`.\n\n**Why you:** it sets how far a rule about your repository reaches, and which of your files must carry exceptions.",
+        "detail": "**Scenarios.**\n- A new Python file nobody has anchored yet holds `# implements STORE-R009`. This is the case the rule exists for.\n- A changelog line \"fixes STORE-R009\": the same case in a document, and useful to its reader.\n- `docs/drafts/least-confident.md` names 65 ids while items are discussed.\n\n**Hard cases.**\n- **Code files with no parser**, such as shell scripts, YAML or SQL: under `code` they pass unless anchored.\n- **Adding a parser** for a language widens the scan under `code` at once.\n- **Under `anchored`**, an id in a file appears as an error the moment someone anchors the file, far from when it was written.\n\n**Effort.** Each option changes `scan` in `src/anchor/govern.rs` and a test, plus new `ids_allowed` entries in this repository's `spottor.toml` for `every` (at least 21 files) or `code` (one).",
+        "record": "Found by the fidelity review after the build (2026-11-25): the decision says any content file, but the scan reads only governed directories and anchored files. The reviewers left it to nikessel as RV-RULE-03 (`docs/drafts/review/03-rulings-a.md`), since reading every file would need exceptions only nikessel should choose. toulmin 0.6.0 scanned every file its Rust profile read, anywhere, except folders listed as id examples, and did not read markdown. Checked against the code on 2026-11-26: the finding holds; the counts of files are this repository's.",
+        "refs": [
+          {
+            "item": "ANCHOR-D007",
+            "revision": "9f3d9963cd18"
+          },
+          {
+            "item": "ANCHOR-R009",
+            "revision": "a5a872a99229"
+          },
+          {
+            "item": "ANCHOR-D006",
+            "revision": "401c33c3acf7"
+          }
+        ],
+        "as_of": {
+          "revision": "2582930ae97f"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "linked",
+          "mode": "recommend:agent_first:other",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "status",
+          "mode": "recommend:agent_first:other",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Which files does spottor read when it looks for spec ids outside the spec?",
+      "options": {
+        "anchored": {
+          "summary": "Governed directories and anchored files only: the files the spec has claimed. ANCHOR-R009 is reworded to say so.",
+          "gain": "No noise from notes and drafts; a team chooses how wide the rule reaches by governing directories.",
+          "cost": "Where nothing is governed, an unanchored file is never read, so an id in new code goes unseen until someone anchors the file.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "IF a governed or anchored content file holds a spec id, THEN spottor SHALL report an error."
+            }
+          ]
+        },
+        "code": {
+          "summary": "Code files anywhere, plus anchored files: every file of a type a parser reads as code (`.rs`, and each extension with a custom parser), and anything anchored.",
+          "gain": "Catches ids in code comments across the repository without touching prose, as 0.6.0 did.",
+          "cost": "Scripts, YAML and SQL pass unless anchored; adding a parser widens the rule; help texts with example ids need exceptions.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "ids_allowed = { \"src/review/text.rs\" = \"Help messages show ids as examples.\" }"
+            }
+          ]
+        },
+        "every": {
+          "summary": "Every content file: all files outside the spec, minus `ids_allowed`.",
+          "gain": "The rule means what it says, and an id has no place to hide.",
+          "cost": "Every repository with notes, drafts or a changelog must list them with reasons before `check` passes; here at least 21 files at once; a changelog naming a fix's requirement is an error.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "ids_allowed = { \"docs/drafts/**\" = \"Notes that discuss items.\", \"tools/convert/data/**\" = \"Data of the converter.\" }"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "ANCHOR-D017"
+      }
+    },
     "AUTO-Q001": {
       "title": "Where a write of unknown mode stands against a ceiling",
       "status": {
@@ -367,6 +479,146 @@
       },
       "answer": {
         "decision": "AUTO-D027"
+      }
+    },
+    "CLI-Q003": {
+      "title": "The exit code when a command refuses, or finds no spec",
+      "status": {
+        "retired": {
+          "since": "2026-12-07",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "CLI-D008 gives three exit codes: 0 when nothing denies, 1 when something denies, 2 when the command could not run. It places none of three cases: a write the rules refuse, a spec that does not read under `render` or `fmt`, and no spec at all. A script acts on the code, so a misplaced case gives the wrong advice.",
+        "overview": "What spottor does, run against the binary on 2026-11-26:\n- every error a command returns goes through one path that exits 2, including a write refused for the errors it would add or for a mode above its ceiling (the highest rung a write may take);\n- `render` and `fmt` print \"cannot be read\" and exit 1 on a spec that does not parse, as `check` would;\n- with no spec found, `check`, `render` and every write stop with a usage error (2), while `fmt` finds nothing to format and exits 0.\n\nNo guide states the codes.\n\n**Suggested:** refusal-is-1. 1 then always means \"the spec or the change is wrong, read the errors\", and 2 \"fix the setup\", so a retry on 2 never repeats a refusal.\n\n**Why you:** the codes are a contract with every hook and script that calls spottor, yours included, and no owner has reviewed the decision they rest on.",
+        "detail": "**Scenarios.**\n- `spottor new need --title Fast --statement \"The user gets a report.\"` is refused, since the statement follows no requirement pattern, and nothing is written. It exits 2, so a script that retries on 2, expecting a held lock, retries it for ever.\n- A pre-commit hook reads 1 as \"show the spec's errors\" and 2 as \"check the install\". A refused write under 2 gets the second advice.\n- `spottor fmt --check` in a directory with no spec passes, while `spottor check` there fails.\n\n**Comparable tools.** ESLint gives 0, 1 for errors found, and 2 for a bad configuration or a crash. git exits 1 when a push is rejected and 128 on a fatal error. toulmin 0.6.0 ended a refused edit and a failed run alike with 1.\n\n**Effort.** Small: the mapping in `report_error`, two commands, and the tests that assert 2 for a refusal.",
+        "record": "Found by the fidelity review after the build (2026-11-25, finding 34): the decision does not say which code a refused write gives, and `fmt` and `render` differ when there is no spec. The reviewers left it to nikessel as RV-RULE-08 (`docs/drafts/review/04-rulings-b.md`). Checked against the code on 2026-11-26: the finding holds as written.",
+        "refs": [
+          {
+            "item": "CLI-D008",
+            "revision": "51e7dd6c0d0c"
+          },
+          {
+            "item": "CLI-R006",
+            "revision": "59bba48d20f4"
+          },
+          {
+            "item": "CLI-R007",
+            "revision": "d3f5849c53bb"
+          },
+          {
+            "item": "CLI-D004",
+            "revision": "dec8a1c83783"
+          }
+        ],
+        "as_of": {
+          "revision": "ff86cfe3ffd7"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "linked",
+          "mode": "recommend:agent_first:other",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "status",
+          "mode": "recommend:agent_first:other",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Which exit code should a command give when it refuses a write, meets a spec that does not read, or finds no spec?",
+      "options": {
+        "by-command": {
+          "summary": "By the kind of command: writes exit 2 on any refusal; `render` and `fmt` follow `check` on a spec that does not read (1); with no spec, `check` and `render` exit 2 and `fmt` exits 0.",
+          "gain": "Each command that reads agrees with what `check` says of the same spec; `fmt` with nothing to do is no error; no code to change.",
+          "cost": "No single rule: one unreadable spec gives 1 under `render` and 2 under `new`, and a hook's author learns the codes command by command.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "new (refused) 2 | render (spec does not read) 1 | fmt (no spec) 0 | check (no spec) 2"
+            }
+          ]
+        },
+        "fourth-code": {
+          "summary": "A fourth code, 3, for a write the rules turned down, meaning nothing was written; 0, 1 and 2 keep their meaning, and no spec gives 2 for every command.",
+          "gain": "A script tells all four cases apart, and can retry on 2 without repeating a refusal.",
+          "cost": "A fourth code to document and test, beyond the three that CLI-D008 chose; most tools stop at two or three, so a hook's author must look it up.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "new (refused) 3 | check (errors) 1 | no spec 2"
+            }
+          ]
+        },
+        "refusal-is-1": {
+          "summary": "A refusal by the rules exits 1: a write that adds errors or exceeds its ceiling, and `render` or `fmt` on a spec that does not read. 2 means the run could not start or finish: bad arguments, a held lock, a failing git, or no spec.",
+          "gain": "1 always means \"read the errors\", and 2 \"fix the setup\", as git gives 1 for a rejected push.",
+          "cost": "A script cannot tell \"check found errors\" from \"my write was refused\"; the write path must sort refusals from failures of input and output; `fmt` with no spec starts to fail.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "new (refused) 1 | render (spec does not read) 1 | fmt (no spec) 2 | held lock 2"
+            }
+          ]
+        },
+        "refusal-is-2": {
+          "summary": "A command that did not do what it was asked exits 2: a refused write, `render` or `fmt` on a spec that does not read, `fmt` with no spec. 1 is kept for commands whose job is to judge: `check`, `lint-text` and the `--check` forms.",
+          "gain": "1 means only \"a check ran and found something\"; one rule for every command.",
+          "cost": "A refused write, which needs the author to fix their text, looks like a broken install or a held lock, and a retry on 2 repeats it.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "new (refused) 2 | render (spec does not read) 2 | fmt (no spec) 2 | check (errors) 1"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "CLI-D025"
       }
     },
     "MODEL-Q001": {
@@ -787,6 +1039,118 @@
             }
           ]
         }
+      }
+    },
+    "STORE-Q001": {
+      "title": "Which directories the walk for specs skips",
+      "status": {
+        "retired": {
+          "since": "2026-12-07",
+          "cause": "answered"
+        }
+      },
+      "context": {
+        "summary": "To find the specs below a directory, spottor walks the file system. What the walk skips decides how fast a run is in a repository with `node_modules`, whether copies of a spec in build output are checked, and whether a real spec is missed without a word.",
+        "overview": "A **spec** is a directory that holds `spec.json`. Since STORE-D010 the walk serves four cases: a run inside no spec covers the specs below it (STORE-R009); a run with none around or below looks for the repository's only spec from the root (STORE-R016); `--repo` covers every spec; and the message that counts the specs when none can be chosen.\n\nThe walk skips every directory whose name starts with a dot and every `target`, at any depth, and it stops at a spec's directory (`Repo::find_specs`). The search upward for the spec around a directory skips nothing, so a spec under `.config/` is used from inside it but never found from the root.\n\nContent files are listed through git; finding specs is a walk of its own.\n\n**Suggested:** git. It skips what the project already ignores, with no setup, and specs and content are then listed by one rule.\n\n**Why you:** it decides which specs spottor does not see, without a word, by a rule no requirement states.",
+        "detail": "**Three effects.**\n- **Speed.** A JavaScript project's `node_modules` can hold tens of thousands of directories. Since STORE-R016, a run in `src/` of a repository with no spec below walks the whole repository, so every such run pays for them.\n- **Specs that are not specs.** A docs site that copies `docs/spec/` into `public/` or `dist/`; a vendored library that ships its own spec; a test fixture under `tests/fixtures/`. Each one found is checked and its errors reported, and a write from the root then needs `--spec`.\n- **Specs missed without a word.** A spec under `.config/`, the directory F19 allows for `spottor.toml`, or under any directory named `target`, is never found from the root.\n\n**A spec inside a spec.** The walk does not look below a spec, so a nested spec is checked only from inside it. Every option keeps that unless you say otherwise; whichever you pick, a requirement should state it.\n\n**Comparable tools.** ripgrep and fd skip hidden directories and honour `.gitignore` by default. Cargo walks up to find a manifest, and lists the members of a workspace by name or pattern rather than by searching.\n\n**Effort to change.** `git` and `list` change `find_specs` and its test; `list` adds a key to `[spec]`.",
+        "record": "The fidelity review after the build (2026-11-25, finding 32) found the rule in `find_specs`, called the choice of directories a ruling, and noted that the rule for a nested spec is stated nowhere. It went to `least-confident.md` and became the blind brief RV-RULE-07 (`docs/drafts/review/03-rulings-a.md`, 2026-11-26). Since then STORE-D010 has added the search upward and the fallback to the only spec, which widen where the walk runs. toulmin 0.6.0 had one spec for each repository and never walked down.",
+        "refs": [
+          {
+            "item": "STORE-R009",
+            "revision": "89232764b4f1"
+          },
+          {
+            "item": "STORE-R016",
+            "revision": "7644e04d588e"
+          },
+          {
+            "item": "STORE-D010",
+            "revision": "37e2873ccc72"
+          }
+        ],
+        "as_of": {
+          "revision": "b8310145a4a4"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "linked",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "status",
+          "mode": "recommend:agent_first:took",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "Which directories does spottor skip when it looks for specs below a directory?",
+      "options": {
+        "fixed": {
+          "summary": "Skip every directory whose name starts with a dot and every `target`, at any depth, with no setting.",
+          "gain": "No setting and no git call; fast, and it fits the layout of Rust projects.",
+          "cost": "`node_modules`, `dist` and `vendor` are walked and searched; a spec under `.config/` or any `target` is never found from the root, and nothing says so.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "rust",
+              "text": "let skip = name.starts_with('.') || name == \"target\";"
+            }
+          ]
+        },
+        "git": {
+          "summary": "Walk only what git would list: tracked files, and untracked files that are not ignored; outside git, a fixed list.",
+          "gain": "`node_modules`, build output and anything else the project ignores are skipped with no setup; a spec copied into ignored output is not found.",
+          "cost": "A spec someone ignored is invisible; a tracked vendored spec is still found; each run asks git, and there are two rules, inside git and outside.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "text",
+              "text": "git ls-files --cached --others --exclude-standard -- '*spec.json' "
+            }
+          ]
+        },
+        "list": {
+          "summary": "Skip dot directories, `target` and `node_modules` by default, and read more names to skip from `[spec]` in the configuration.",
+          "gain": "Explicit; a team adds `vendor` or `dist` once, and the rule reads the same with git or without it.",
+          "cost": "One more setting; an unusual build directory is walked until someone names it; a nearer configuration cannot change a walk that starts before it is found.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[spec]\nskip = [\"dist\", \"vendor\"]   # added to \".*\", \"target\", \"node_modules\""
+            }
+          ]
+        }
+      },
+      "answer": {
+        "decision": "STORE-D017"
       }
     },
     "STORE-Q004": {

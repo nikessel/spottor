@@ -3,6 +3,7 @@
 
 use super::super::env::Run;
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::diag::Registry;
 use crate::lang::{Scope, resolve};
 use crate::model::Spec;
@@ -55,7 +56,11 @@ pub struct Inflections {
 
 impl Inflections {
     /// The kind with these inflections; a flag the kind does not have is refused.
-    pub fn kind(&self, kind: KindArg) -> Result<TermKind, String> {
+    ///
+    /// # Errors
+    ///
+    /// Fails, naming the flag, when an inflection is given that a term of the kind does not have.
+    pub fn kind(&self, kind: KindArg) -> Result<TermKind, InflectionError> {
         let given: Vec<(&str, bool)> = vec![
             ("--plural", self.plural.is_some()),
             ("--third", self.third.is_some()),
@@ -72,16 +77,15 @@ impl Inflections {
             KindArg::ProperNoun | KindArg::System => &[],
         };
         if let Some((flag, _)) = given.iter().find(|(f, set)| *set && !allowed.contains(f)) {
-            return Err(format!("{flag} is no inflection of a term of this kind"));
+            return Err(InflectionError::NotOfKind(flag));
         }
         Ok(match kind {
             KindArg::Noun => TermKind::Noun {
                 plural: self.plural.clone(),
             },
             KindArg::Verb => {
-                let need = |v: &Option<String>, flag: &str| {
-                    v.clone()
-                        .ok_or_else(|| format!("a verb gives all four forms; {flag} is missing"))
+                let need = |v: &Option<String>, flag: &'static str| {
+                    v.clone().ok_or(InflectionError::VerbForm(flag))
                 };
                 TermKind::Verb {
                     third: need(&self.third, "--third")?,
@@ -173,8 +177,44 @@ pub struct TermArgs {
     pub command: TermCommand,
 }
 
-fn refuse(msg: String) -> ChangeError {
-    ChangeError::Refused(msg)
+/// An inflection that does not fit the kind of a term.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum InflectionError {
+    /// A flag of an inflection the kind does not have.
+    #[error("{0} is no inflection of a term of this kind")]
+    NotOfKind(&'static str),
+    /// A form of a verb that is missing, by its flag.
+    #[error("a verb gives all four forms; {0} is missing")]
+    VerbForm(&'static str),
+}
+
+/// Why a write to a dictionary is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum TermRefusal {
+    /// A term not in the dictionary, of the spec or of an area.
+    #[error("`{0}` is not in {place}; add it with `spottor term add`", place = place(.1.as_ref()))]
+    NotThere(TermName, Option<AreaCode>),
+    /// A term to add that is there already.
+    #[error(
+        "`{0}` is already in this dictionary; give it a new definition with `spottor term define`"
+    )]
+    There(TermName),
+    /// A definition the term has already.
+    #[error("`{0}` already has this definition")]
+    SameDefinition(TermName),
+    /// A term to replace itself.
+    #[error("`{0}` cannot replace itself")]
+    ReplacesItself(TermName),
+    /// A replacement no reader of the dictionary knows.
+    #[error("`{0}` is no term this dictionary's readers know; add it first")]
+    UnknownReplacement(TermName),
+}
+
+/// The dictionary of area `area`, or the spec's, in words.
+fn place(area: Option<&AreaCode>) -> String {
+    area.map_or("the spec's dictionary".to_owned(), |a| {
+        format!("the dictionary of area {a}")
+    })
 }
 
 /// The dictionary a term goes in, and what a write to it touches.
@@ -205,41 +245,37 @@ fn existing<'d>(
     name: &TermName,
     area: Option<&AreaCode>,
 ) -> Result<&'d mut Term, ChangeError> {
-    let place = area.map_or("the spec's dictionary".to_owned(), |a| {
-        format!("the dictionary of area {a}")
-    });
-    dictionary.get_mut(name).ok_or_else(|| {
-        refuse(format!(
-            "`{name}` is not in {place}; add it with `spottor term add`"
-        ))
-    })
+    dictionary
+        .get_mut(name)
+        .ok_or_else(|| ChangeError::refused(TermRefusal::NotThere(name.clone(), area.cloned())))
 }
 
 fn valid_name(name: &str) -> Result<TermName, ChangeError> {
-    let words: Vec<&str> = name.split(' ').collect();
-    let ok = !name.is_empty()
-        && words.iter().all(|w| {
-            w.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
-                && w.chars()
-                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
-        });
-    if ok {
-        Ok(TermName(name.to_owned()))
-    } else {
-        Err(refuse(format!(
-            "`{name}` is not a term name: words of letters, digits and inner hyphens, one space apart"
-        )))
-    }
+    TermName::parse(name).map_err(ChangeError::refused)
 }
 
 /// Run `term`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, with `ChangeError::NoSuchArea` when `--area` names no area,
+/// and with `ChangeError::Refused` when the name is malformed, the term is already there (`add`)
+/// or not there, the definition is unchanged, an inflection does not fit the kind, or the
+/// replacement is the term itself or unknown.
 pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
     let repo = env.repo()?;
     let dir = env.one_spec(&repo)?;
     let config = env.config(&repo, &dir)?;
     let registry = Registry::standard();
     let writer = env.writer(&repo)?;
-    let tx = Transaction::open(&repo, &dir, &config, &registry, env.run == Run::DryRun)?;
+    let tx = Transaction::open(
+        &repo,
+        &dir,
+        &config,
+        &registry,
+        env.run == Run::DryRun,
+        env.now,
+    )?;
     let mut done = String::new();
     let changed = tx.apply(&writer, |spec| match &args.command {
         TermCommand::Add {
@@ -250,12 +286,10 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             area,
         } => {
             let name = valid_name(name)?;
-            let kind = inflections.kind(*kind).map_err(refuse)?;
+            let kind = inflections.kind(*kind).map_err(ChangeError::refused)?;
             let (dict, touch) = dictionary(spec, area.as_ref())?;
             if dict.contains_key(&name) {
-                return Err(refuse(format!(
-                    "`{name}` is already in this dictionary; give it a new definition with `spottor term define`"
-                )));
+                return Err(ChangeError::refused(TermRefusal::There(name)));
             }
             dict.insert(
                 name.clone(),
@@ -273,14 +307,15 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             definition,
             area,
         } => {
-            let name = TermName(name.clone());
+            let name = valid_name(name)?;
             let (dict, touch) = dictionary(spec, area.as_ref())?;
             let term = existing(dict, &name, area.as_ref())?;
             if term.definition == *definition {
-                return Err(refuse(format!("`{name}` already has this definition")));
+                return Err(ChangeError::refused(TermRefusal::SameDefinition(name)));
             }
             term.definition = definition.clone();
-            done = format!("gave `{name}` a new definition; each item that uses it is due for review");
+            done =
+                format!("gave `{name}` a new definition; each item that uses it is due for review");
             Ok(vec![touch])
         }
         TermCommand::Inflect {
@@ -288,10 +323,12 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             inflections,
             area,
         } => {
-            let name = TermName(name.clone());
+            let name = valid_name(name)?;
             let (dict, touch) = dictionary(spec, area.as_ref())?;
             let term = existing(dict, &name, area.as_ref())?;
-            term.kind = inflections.kind(kind_arg(&term.kind)).map_err(refuse)?;
+            term.kind = inflections
+                .kind(kind_arg(&term.kind))
+                .map_err(ChangeError::refused)?;
             done = format!("set the inflections of `{name}`");
             Ok(vec![touch])
         }
@@ -300,18 +337,18 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
             replacement,
             area,
         } => {
-            let name = TermName(name.clone());
-            let replacement = TermName(replacement.clone());
+            let name = valid_name(name)?;
+            let replacement = valid_name(replacement)?;
             if replacement == name {
-                return Err(refuse(format!("`{name}` cannot replace itself")));
+                return Err(ChangeError::refused(TermRefusal::ReplacesItself(name)));
             }
             let scope = match area {
                 Some(a) => Scope::Area(a),
                 None => Scope::Spec,
             };
             if resolve(spec, scope, &replacement).is_none() {
-                return Err(refuse(format!(
-                    "`{replacement}` is no term this dictionary's readers know; add it first"
+                return Err(ChangeError::refused(TermRefusal::UnknownReplacement(
+                    replacement,
                 )));
             }
             let (dict, touch) = dictionary(spec, area.as_ref())?;
@@ -324,13 +361,13 @@ pub fn run(env: &Env, args: TermArgs) -> Result<u8, CliError> {
         }
     })?;
     let written = changed.check(env.today)?.commit()?;
-    super::super::output::print_notes(&written.notes);
+    super::super::output::print_notes(&written.notes)?;
     match env.run {
-        Run::DryRun => print!("{}", written.diff),
+        Run::DryRun => stdout!("{}", written.diff)?,
         Run::Write => {
-            println!("{done}");
+            stdoutln!("{done}")?;
             for f in written.files {
-                println!("  wrote {}", f.display());
+                stdoutln!("  wrote {}", f.display())?;
             }
         }
     }

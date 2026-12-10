@@ -41,6 +41,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from never to major as if released (batch 4): Another form of id would break users' tools that read ids; ids given stay valid, so not never."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -128,6 +132,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Should ids be made so that two branches never give the same one, or follow in order, with a new id given on a merge?",
@@ -161,7 +177,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

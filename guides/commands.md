@@ -179,5 +179,10 @@ of each such command; `spottor guide <kind>` gives the rules of each kind.
   The mode belongs to the code, once for all the requirements that name it: anchoring code that
   already has a record keeps its mode, so declare one only when you know how that code was
   written. Alone, `--code-mode` sets the mode of all the code the requirement names.
+- Anchor a guard of a non-goal as `WONT-NNN/gN` (`N` counting from 1) to what fails when a builder
+  adds what it names; it takes `--enforcer`, `--remove`, `--review` and `--code-mode` only.
+- A lint enforcer holds only while its lint is denied or forbidden: in the manifest's `[lints]`
+  (`lint:clippy::NAME`), or, for a dylint lint, by a deny line in the crate root,
+  `#![cfg_attr(dylint_lib = "LIB", deny(NAME))]`, anchored as `FILE::lints::LIB::NAME`.
 - Type a selector as the shell sees it: a path is read from the directory where spottor runs, so
   a path the shell completed names the same file.

@@ -1,0 +1,122 @@
+{
+  "title": "How a spec holds a practice that lints keep",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "How a spec holds a **practice**: a broad rule for how code is written, such as parse, don't validate, that lints check in part. A practice is too broad to check as it is said, and the lints that keep it each check something narrow.",
+    "overview": "A **lint** is a check of the code that a build or a lint run applies; denied, it fails the build. A practice says what good code is like; a lint flags one shape of code that breaks it, such as a function returning `Result<_, String>`.\n\nThe question is where each sits in the spec:\n- MODEL-D008 asks that every requirement, a parent included, be precise and checkable.\n- MODEL-D002 holds that a rule goes into the types where they can hold it, which is stronger than any check.\n- A requirement lists its enforcers by class (ANCHOR-D005): `construction`, `analysis`, `test`, `inspection`.\n\nIt touches every area of practices that spottor's spec, and those of the specs that follow it, will hold.",
+    "detail": "**Scenario.** The practice \"errors stay typed\" is kept by two lints: one flags a function that returns `Result<_, String>`, another flags code that branches on an error's message text. Each flags a narrow, exact shape, configured by a list of allowed sites.\n\n**Hard cases.**\n- *A rule a type can hold.* A newtype with a private field and a refusing constructor makes a bad value impossible to build, so no lint is needed for it.\n- *Configuration.* A lint that reads a list of exceptions flags less than its name says; what it flags depends on the list.\n- *A rule no lint can check.* Some of a practice is judgement, such as where the edge of the program is.\n- *The lint and its fixture.* A lint is code too, and its fixture test shows that it fires where it should and stays silent elsewhere.\n\n**Comparable tools.** Coding standards such as MISRA C pair each rule with whether a tool can decide it; lint catalogues such as clippy's name one shape per lint.",
+    "record": "On 2026-12-05 nikessel asked for an area of general practices of development in spottor's spec, each held by lints (\"a lint is sort of like a test for future code\"), with generic lints and lints of spottor's own. morphstate and siglum plan the same area. The agent's plan of that day (outside the repository) put this question first, since every item of the area depends on it.",
+    "refs": [
+      {
+        "item": "MODEL-D008",
+        "revision": "6746ff45eefb"
+      },
+      {
+        "item": "MODEL-D002",
+        "revision": "cdff7ca07641"
+      }
+    ],
+    "as_of": {
+      "revision": "2d72e75c4b18"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does a spec hold a practice, such as `parse, don't validate`, that lints keep?",
+  "options": {
+    "broad-parent": {
+      "summary": "The practice is a broad parent requirement, and each lint rule a precise requirement that refines it.",
+      "gain": "The parent links the spec already has show which rules make up each practice, with no new kind of link.",
+      "cost": "The parent is a heading in the form of a sentence that no check can hold, and a requirement has no place for why the practice holds or what it turned down.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "DEV-R001  spottor's code keeps its errors typed.          (parent)\n  DEV-R007  refines DEV-R001: no `Result<_, String>` ...    (child)"
+        }
+      ]
+    },
+    "decision-and-rules": {
+      "summary": "The practice is a decision: its ruling, why, and the ways rejected. Each rule a lint checks under it is a requirement that cites the decision and states exactly what the lint flags, its configuration included. Its enforcers are `analysis` at the lint and `test` at the lint's fixture; where a type makes the breach impossible, `construction` instead.",
+      "gain": "Every requirement is precise and can be checked, as MODEL-D008 asks at every level; the decision keeps why the practice holds and what it turned down; a change to a lint or its fixture drifts its anchor.",
+      "cost": "A decision and one requirement per lint rule: many items for one practice; a part of the practice that no lint checks yet holds only as a ruling.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "DEV-D003  Errors stay typed                      (decision: the practice)\nDEV-R007  cites DEV-D003; no function outside a clap value parser returns `Result<_, String>`\n          enforcers: analysis at the lint, test at the lint's fixture"
+        }
+      ]
+    },
+    "one-requirement": {
+      "summary": "The practice is one requirement, such as \"spottor's code parses each outside value once, at the edge\", enforced by every lint that checks a part of it.",
+      "gain": "One item per practice, worded as people say it; the practice and all its lints are read in one place.",
+      "cost": "No lint checks the whole statement, so it is never shown to hold in full; its enforcer list mixes lints that each hold a different rule, and a lint dropped from it goes unnoticed.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "DEV-R001  spottor's code parses each outside value once, at the edge.\n          enforcers: analysis at six lints, test at their fixtures"
+        }
+      ]
+    },
+    "outside-the-spec": {
+      "summary": "Practices are written in a guide or a README beside the lints, and the lints run with no item in the spec.",
+      "gain": "Nothing to write in the spec; the lints still stop the build.",
+      "cost": "No item says which rule a lint holds or why; a lint dropped or set to warn goes unseen by `check`, and a reader of the spec never learns the practice."
+    }
+  },
+  "ruling": "A practice is a decision, and each rule a lint checks under it is a requirement that cites it and states what the lint flags.",
+  "chosen": {
+    "key": "decision-and-rules",
+    "because": "Each rule is then precise and checked against the code, and the practice keeps its reasons and the ways it turned down in one item."
+  },
+  "rejected": {
+    "broad-parent": "A wide parent is what MODEL-D008 turned down, and a requirement has no place for the ways rejected.",
+    "one-requirement": "A statement as wide as a practice cannot be checked, so it is never built in full (MODEL-D008).",
+    "outside-the-spec": "Nothing would then say which rule a lint holds, and `check` could not see a lint taken out or set to warn."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "MODEL-D002": {
+        "revision": "cdff7ca07641"
+      },
+      "MODEL-D008": {
+        "revision": "6746ff45eefb"
+      }
+    },
+    "terms": {
+      "cite": "365950c154d5",
+      "practice": "fa86a8a99637"
+    }
+  }
+}

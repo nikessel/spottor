@@ -20,7 +20,7 @@ use crate::model::point::{Act, DeferTarget, Event, EventName, Point, StateReache
 #[error(
     "`{0}` is not a point: write a date (2027-01-25), a named event (second-user), or TARGET:WORD (MODEL-A001:high, MODEL-R001:active, EV-001:written, MODEL:built, MODEL-R001:build-back)"
 )]
-pub struct PointTextError(pub String);
+pub struct PointTextError(pub(crate) String);
 
 /// Parse an act word.
 pub fn parse_act(s: &str) -> Option<Act> {
@@ -48,9 +48,13 @@ fn parse_state(s: &str) -> Option<StateReached> {
 /// Why a deferral target does not parse.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error("`{0}` is neither an item id (MODEL-R001, NEED-001) nor an area code (MODEL)")]
-pub struct TargetTextError(pub String);
+pub struct TargetTextError(pub(crate) String);
 
 /// Parse a deferral target: an item id, else an area code.
+///
+/// # Errors
+///
+/// Fails when the text is neither an item id nor, when it has no `-`, an area code.
 pub fn parse_target(s: &str) -> Result<DeferTarget, TargetTextError> {
     match ItemId::parse(s) {
         Ok(id) => Ok(DeferTarget::Item(id)),
@@ -62,6 +66,12 @@ pub fn parse_target(s: &str) -> Result<DeferTarget, TargetTextError> {
 }
 
 /// Parse a point.
+///
+/// # Errors
+///
+/// Fails when the text is not a date, an event name, or `TARGET:WORD` with a word the target can
+/// reach (`ACT-back`, `built` for an area, `written` for a report, a state or a confidence for an
+/// item).
 pub fn parse_point(s: &str) -> Result<Point, PointTextError> {
     let err = || PointTextError(s.to_owned());
     if s.as_bytes().first().is_some_and(u8::is_ascii_digit) {
@@ -128,6 +138,11 @@ impl FromStr for GradeText {
 impl GradeText {
     /// The grade, with the point the configuration gives an item of `kind` at this confidence
     /// when the text names none.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text names no point and the configured wait from today is past the last date
+    /// spottor can hold.
     pub fn resolve(
         &self,
         review: &ReviewSection,

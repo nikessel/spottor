@@ -14,7 +14,26 @@ use super::point::{Deferral, NamedEvents};
 use super::policy::Policies;
 
 /// The format version this build writes and reads.
-pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 1, 0));
+pub const FORMAT_VERSION: FormatVersion = FormatVersion(semver::Version::new(0, 2, 0));
+
+/// The first format version with a guard that holds anchors (a guard written as an object).
+pub const GUARD_ANCHORS: FormatVersion = FormatVersion(semver::Version::new(0, 2, 0));
+
+/// The oldest format version that holds everything in a spec: a write raises the spec's
+/// recorded version to it, and never lowers it, so a build too old for what was written refuses
+/// the spec instead of misreading it.
+pub fn format_needed(spec: &crate::model::Spec) -> FormatVersion {
+    let anchored_guard = spec
+        .non_goals
+        .values()
+        .flat_map(|n| &n.guards)
+        .any(|g| !g.enforcer.is_empty());
+    if anchored_guard {
+        GUARD_ANCHORS
+    } else {
+        FormatVersion(semver::Version::new(0, 1, 0))
+    }
+}
 
 /// A format version: a semantic version of any form, pre-release and build parts included.
 ///
@@ -197,10 +216,51 @@ pub struct Subjects {
     pub systems: Vec<String>,
 }
 
-/// The key of a shared reason, cited as `@key`.
+/// The key of a shared reason, cited as `@key`: lower-case words joined by `-` or `_`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct ReasonKey(pub String);
+#[serde(try_from = "String", into = "String")]
+pub struct ReasonKey(String);
+
+/// Why a reason key does not parse.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error(
+    "`{0}` is not a reason key: words of lower-case letters and digits joined by single `-` or `_`, as `no-files`"
+)]
+pub struct ReasonKeyError(String);
+
+impl ReasonKey {
+    /// Parse a key.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the key is not words of lower-case letters and digits joined by single `-` or
+    /// `_`.
+    pub fn parse(s: &str) -> Result<ReasonKey, ReasonKeyError> {
+        if crate::model::text::is_key(s, &['-', '_']) {
+            Ok(ReasonKey(s.to_owned()))
+        } else {
+            Err(ReasonKeyError(s.to_owned()))
+        }
+    }
+
+    /// The key as text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl TryFrom<String> for ReasonKey {
+    type Error = ReasonKeyError;
+    fn try_from(s: String) -> Result<Self, ReasonKeyError> {
+        ReasonKey::parse(&s)
+    }
+}
+
+impl From<ReasonKey> for String {
+    fn from(k: ReasonKey) -> String {
+        k.0
+    }
+}
 
 /// A reason: shared (`@key`, defined once in `spec.json`) or written out.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -214,7 +274,7 @@ pub enum Reason {
 impl Serialize for Reason {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         match self {
-            Reason::Shared(k) => s.collect_str(&format_args!("@{}", k.0)),
+            Reason::Shared(k) => s.collect_str(&format_args!("@{}", k.as_str())),
             Reason::Text(t) => s.serialize_str(t),
         }
     }
@@ -222,17 +282,21 @@ impl Serialize for Reason {
 
 impl Reason {
     /// Read a reason as written: `@key` names a shared reason, anything else is the text itself.
-    pub fn read(s: &str) -> Reason {
+    ///
+    /// # Errors
+    ///
+    /// Fails when the text starts with `@` and the rest is not a reason key.
+    pub fn read(s: &str) -> Result<Reason, ReasonKeyError> {
         match s.strip_prefix('@') {
-            Some(k) => Reason::Shared(ReasonKey(k.to_owned())),
-            None => Reason::Text(s.to_owned()),
+            Some(k) => ReasonKey::parse(k).map(Reason::Shared),
+            None => Ok(Reason::Text(s.to_owned())),
         }
     }
 }
 
 impl<'de> Deserialize<'de> for Reason {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        Ok(Reason::read(&String::deserialize(d)?))
+        Reason::read(&String::deserialize(d)?).map_err(serde::de::Error::custom)
     }
 }
 
@@ -491,6 +555,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_reason_starting_with_at_names_a_key_and_any_other_is_text() {
+        assert_eq!(
+            Reason::read("@no-files"),
+            Ok(Reason::Shared(ReasonKey::parse("no-files").unwrap()))
+        );
+        assert_eq!(
+            Reason::read("It reads no files."),
+            Ok(Reason::Text("It reads no files.".to_owned()))
+        );
+        assert!(Reason::read("@No files").is_err());
+    }
+
+    #[test]
     fn the_strictest_ceiling_holds() {
         let mut spec = AutonomySetup {
             ceiling: Rung::Autonomous,
@@ -523,7 +600,7 @@ mod tests {
 
     #[test]
     fn a_format_version_is_any_semantic_version() {
-        assert_eq!("0.1.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
+        assert_eq!("0.2.0".parse::<FormatVersion>().unwrap(), FORMAT_VERSION);
         for good in ["0.1.3", "0.1.0-rc.1", "1.0.0+build.5", "2.3.4-alpha.1+b"] {
             assert_eq!(good.parse::<FormatVersion>().unwrap().to_string(), good);
         }
@@ -557,7 +634,12 @@ mod tests {
                 "{build} reads {file}"
             );
         }
-        assert_eq!(FORMAT_VERSION.caret_range(), "0.1.x");
+        assert_eq!(FORMAT_VERSION.caret_range(), "0.2.x");
+        // A 0.1.x build refuses a spec this build writes, rather than misread a guard.
+        assert_eq!(
+            FORMAT_VERSION.compatibility_with(&v("0.1.0")),
+            NewerOutOfRange
+        );
         assert_eq!(v("1.2.0").caret_range(), "1.x.x");
         assert_eq!(v("0.0.3").caret_range(), "0.0.3");
     }
@@ -569,7 +651,7 @@ mod tests {
         };
         assert_eq!(
             serde_json::to_string(&record).unwrap(),
-            r#"{"version":"0.1.0"}"#
+            r#"{"version":"0.2.0"}"#
         );
     }
 

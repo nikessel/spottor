@@ -66,10 +66,12 @@ pub enum AutoError {
     #[error("a time out of range: {0}")]
     Time(#[from] jiff::Error),
     /// Toggle off with no open period.
-    #[error("{owner} is not active; toggle on with `spottor active on`")]
+    #[error("{owner} is not active at {at}; toggle on with `spottor active on`")]
     NotActive {
         /// The owner.
         owner: String,
+        /// The time asked about, after which timeouts were applied.
+        at: jiff::Timestamp,
     },
     /// Only an owner toggles their own activity.
     #[error(
@@ -112,8 +114,21 @@ pub struct TxState {
 }
 
 impl TxState {
-    /// On opening a write: read `[activity]` and refuse a write to another spec where configured.
-    pub fn open(repo: &Repo, dir: &Path, config: &Config) -> Result<TxState, AutoError> {
+    /// On opening a write at `now`: read `[activity]` and refuse a write to another spec where
+    /// configured.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `AutoError::Config` when `[activity]` does not read, with `AutoError::OtherSpec`
+    /// when the write goes to another spec than the current one and that is refused, with
+    /// `AutoError::Io` when the current-spec file cannot be read, and with `AutoError::Time` when
+    /// `now` is out of range.
+    pub fn open(
+        repo: &Repo,
+        dir: &Path,
+        config: &Config,
+        now: Timestamp,
+    ) -> Result<TxState, AutoError> {
         let settings = ActivitySection::of(config)?;
         let other = activity::other_than_current(repo, dir)?;
         if let (Some(current), OtherSpec::Refuse) = (&other, settings.other_spec) {
@@ -126,20 +141,21 @@ impl TxState {
             settings,
             repo: repo.clone(),
             dir: dir.to_owned(),
-            now: activity::now()?,
+            now: activity::to_the_second(now)?,
             other,
             owner: None,
             notes: Vec::new(),
         })
     }
 
-    /// Set the time the write happens at (the clock by default).
-    pub fn at(&mut self, now: Timestamp) {
-        self.now = now;
-    }
-
     /// After the change is made in memory: hold writes needing an owner to an active one, where
     /// the configuration enforces it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `AutoError::NoOwnerActive` when the write needs an owner, none is active, and
+    /// the configuration refuses it; and with `AutoError::MalformedLog` or `AutoError::Io` when an
+    /// activity log it reads does not parse or cannot be read.
     pub fn applied(
         &mut self,
         before: &Spec,

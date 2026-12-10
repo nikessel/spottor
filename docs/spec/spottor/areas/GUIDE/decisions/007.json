@@ -29,12 +29,20 @@
       },
       {
         "item": "EV-006",
-        "revision": "31ec2adc70ab"
+        "revision": "6cf03ed2d3cd"
       }
     ],
     "as_of": {
       "revision": "4618c35e67d2"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
+      }
+    ]
   },
   "writes": [
     {
@@ -96,6 +104,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "Should the method guide give principles to reason from, or a list of cases to follow?",
@@ -137,7 +169,7 @@
   "grounds": {
     "reports": {
       "EV-006": {
-        "revision": "31ec2adc70ab",
+        "revision": "6cf03ed2d3cd",
         "grade": {
           "confidence": "medium"
         }

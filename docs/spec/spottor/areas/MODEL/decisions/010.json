@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "EV-003",
-        "revision": "8fce09504e69"
+        "revision": "41300e820585"
       },
       {
         "item": "MODEL-R003",
@@ -37,6 +37,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from major to patch as if released (batch 4): The graph crate is invisible to users."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Only wording changed in the cited item (names of private tools and paths replaced for the public repository); nothing here depends on it."
       }
     ]
   },
@@ -144,6 +148,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What code holds the graph of items and links?",
@@ -185,7 +213,7 @@
   "grounds": {
     "reports": {
       "EV-003": {
-        "revision": "8fce09504e69",
+        "revision": "41300e820585",
         "grade": {
           "confidence": "high"
         }

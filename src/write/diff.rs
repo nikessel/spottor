@@ -1,7 +1,5 @@
 //! A unified diff of two texts, for `--dry-run`.
 
-use std::fmt::Write as _;
-
 const CONTEXT: usize = 3;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -11,31 +9,58 @@ enum Op {
     Add,
 }
 
+/// The longest-common-subsequence table of two line lists.
+struct Lcs(Vec<Vec<usize>>);
+
+impl Lcs {
+    fn new(a: &[&str], b: &[&str]) -> Self {
+        let mut below = vec![0usize; b.len() + 1];
+        let mut rows = Vec::with_capacity(a.len() + 1);
+        for x in a.iter().rev() {
+            let mut row = vec![0usize; b.len() + 1];
+            let mut right = 0;
+            let next = below.iter().zip(below.iter().skip(1));
+            for ((cell, y), (down, diag)) in row.iter_mut().zip(b).zip(next).rev() {
+                right = if x == y { diag + 1 } else { (*down).max(right) };
+                *cell = right;
+            }
+            rows.push(std::mem::replace(&mut below, row));
+        }
+        rows.push(below);
+        rows.reverse();
+        Self(rows)
+    }
+
+    /// The common-subsequence length of `a[i..]` and `b[j..]`; 0 past the end of either.
+    fn at(&self, i: usize, j: usize) -> usize {
+        self.0
+            .get(i)
+            .and_then(|row| row.get(j))
+            .copied()
+            .unwrap_or(0)
+    }
+}
+
 /// The line-by-line edit script from `a` to `b` (longest common subsequence).
 fn script<'a>(a: &[&'a str], b: &[&'a str]) -> Vec<(Op, &'a str)> {
-    let (n, m) = (a.len(), b.len());
-    let mut lcs = vec![vec![0usize; m + 1]; n + 1];
-    for i in (0..n).rev() {
-        for j in (0..m).rev() {
-            lcs[i][j] = if a[i] == b[j] {
-                lcs[i + 1][j + 1] + 1
-            } else {
-                lcs[i + 1][j].max(lcs[i][j + 1])
-            };
-        }
-    }
+    let lcs = Lcs::new(a, b);
     let (mut i, mut j, mut out) = (0, 0, Vec::new());
-    while i < n || j < m {
-        if i < n && j < m && a[i] == b[j] {
-            out.push((Op::Same, a[i]));
-            i += 1;
-            j += 1;
-        } else if i < n && (j == m || lcs[i + 1][j] >= lcs[i][j + 1]) {
-            out.push((Op::Del, a[i]));
-            i += 1;
-        } else {
-            out.push((Op::Add, b[j]));
-            j += 1;
+    loop {
+        match (a.get(i), b.get(j)) {
+            (Some(x), Some(y)) if x == y => {
+                out.push((Op::Same, *x));
+                i += 1;
+                j += 1;
+            }
+            (Some(x), y) if y.is_none() || lcs.at(i + 1, j) >= lcs.at(i, j + 1) => {
+                out.push((Op::Del, *x));
+                i += 1;
+            }
+            (_, Some(y)) => {
+                out.push((Op::Add, *y));
+                j += 1;
+            }
+            (_, None) => break,
         }
     }
     out
@@ -60,23 +85,23 @@ pub fn unified(path: &str, old: Option<&str>, new: Option<&str>) -> String {
     } else {
         "/dev/null".to_owned()
     };
-    let _ = writeln!(out, "--- {from}\n+++ {to}");
-    let changed: Vec<usize> = ops
+    out.push_str(&format!("--- {from}\n+++ {to}\n"));
+    // Changed lines whose context would touch or overlap share one hunk.
+    let mut hunks: Vec<(usize, usize)> = Vec::new();
+    for (c, _) in ops
         .iter()
         .enumerate()
         .filter(|(_, (op, _))| *op != Op::Same)
-        .map(|(i, _)| i)
-        .collect();
-    let mut k = 0;
-    while k < changed.len() {
-        let start = changed[k].saturating_sub(CONTEXT);
-        let mut end = (changed[k] + CONTEXT + 1).min(ops.len());
-        while k + 1 < changed.len() && changed[k + 1] <= end + CONTEXT {
-            k += 1;
-            end = (changed[k] + CONTEXT + 1).min(ops.len());
+    {
+        let end = (c + CONTEXT + 1).min(ops.len());
+        match hunks.last_mut() {
+            Some((_, last)) if c <= *last + CONTEXT => *last = end,
+            _ => hunks.push((c.saturating_sub(CONTEXT), end)),
         }
+    }
+    for (start, end) in hunks {
         let (mut a_line, mut b_line) = (1, 1);
-        for (op, _) in &ops[..start] {
+        for (op, _) in ops.iter().take(start) {
             match op {
                 Op::Same => {
                     a_line += 1;
@@ -86,21 +111,20 @@ pub fn unified(path: &str, old: Option<&str>, new: Option<&str>) -> String {
                 Op::Add => b_line += 1,
             }
         }
-        let hunk = &ops[start..end];
-        let a_len = hunk.iter().filter(|(op, _)| *op != Op::Add).count();
-        let b_len = hunk.iter().filter(|(op, _)| *op != Op::Del).count();
+        let hunk = ops.iter().take(end).skip(start);
+        let a_len = hunk.clone().filter(|(op, _)| *op != Op::Add).count();
+        let b_len = hunk.clone().filter(|(op, _)| *op != Op::Del).count();
         let a_start = if a_len == 0 { a_line - 1 } else { a_line };
         let b_start = if b_len == 0 { b_line - 1 } else { b_line };
-        let _ = writeln!(out, "@@ -{a_start},{a_len} +{b_start},{b_len} @@");
+        out.push_str(&format!("@@ -{a_start},{a_len} +{b_start},{b_len} @@\n"));
         for (op, line) in hunk {
             let sign = match op {
                 Op::Same => ' ',
                 Op::Del => '-',
                 Op::Add => '+',
             };
-            let _ = writeln!(out, "{sign}{line}");
+            out.push_str(&format!("{sign}{line}\n"));
         }
-        k += 1;
     }
     out
 }

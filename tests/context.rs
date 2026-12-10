@@ -1,6 +1,11 @@
 //! Context end to end: writing it and the options, recording a person's review, when the owner last
 //! saw an item, and how `show` and the views print it.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;
@@ -494,8 +499,13 @@ fn an_item_only_an_agent_wrote_alone_was_never_seen() {
 /// Set the setup's entry for writes of context.
 fn context_setup(dir: &Path, entry: Value) {
     let path = dir.join("spec/spec.json");
-    let mut spec: Value = serde_json::from_str(&read(dir, "spec/spec.json")).unwrap();
-    spec["autonomy"]["context"] = entry;
+    let mut spec: serde_json::Map<String, Value> =
+        serde_json::from_str(&read(dir, "spec/spec.json")).unwrap();
+    spec.entry("autonomy")
+        .or_insert_with(|| Value::Object(serde_json::Map::new()))
+        .as_object_mut()
+        .expect("the autonomy setup is an object")
+        .insert("context".to_owned(), entry);
     fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
 }
 

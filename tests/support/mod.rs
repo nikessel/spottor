@@ -1,5 +1,4 @@
 //! A real git repository with a spec and some content, for the anchor and parser tests.
-#![allow(dead_code)]
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -7,8 +6,8 @@ use std::process::{Command, Output};
 
 use crate::fixtures::{Fixture, today};
 use spottor::diag::{Code, Diagnostic};
-use spottor::model::id::RequirementId;
-use spottor::model::kinds::{CodeRecord, Requirement, Selector};
+use spottor::model::id::{NonGoalId, RequirementId, SpecId};
+use spottor::model::kinds::{CodeRecord, Guard, NonGoal, Requirement, Selector};
 use spottor::model::lifecycle::Lifecycle;
 use spottor::model::link::ParentId;
 
@@ -114,7 +113,12 @@ impl Lab {
 
     /// Add another active requirement under the same need, before any command has run.
     pub fn another(&mut self, i: u32) -> RequirementId {
-        let need = self.fx.spec.requirements[&self.req]
+        let need = self
+            .fx
+            .spec
+            .requirements
+            .get(&self.req)
+            .expect("the lab's requirement")
             .parents
             .first
             .parent
@@ -129,6 +133,38 @@ impl Lab {
             .status = Lifecycle::Active { since: today() };
         self.fx.save();
         id
+    }
+
+    /// Add an active non-goal with one guard, before any command has run.
+    pub fn non_goal(&mut self, i: u32) -> NonGoalId {
+        let id = SpecId::new(crate::fixtures::n(i));
+        let mut core = crate::fixtures::core(format!("non-goal {i}"));
+        core.status = Lifecycle::Active { since: today() };
+        self.fx.spec.non_goals.insert(
+            id,
+            NonGoal {
+                core,
+                // Words the fixture's vocabulary knows, so the check stays clean.
+                statement: "fixture needs to do it.".into(),
+                guards: vec![Guard::new(
+                    "A builder adds a server.".parse().expect("text"),
+                )],
+                terms: std::collections::BTreeMap::new(),
+            },
+        );
+        self.fx.save();
+        id
+    }
+
+    /// The non-goal as on disk.
+    pub fn non_goal_of(&self, id: &NonGoalId) -> NonGoal {
+        self.fx
+            .loaded()
+            .spec
+            .non_goals
+            .get(id)
+            .expect("non-goal")
+            .clone()
     }
 
     /// Run `anchor` on a requirement.
@@ -154,7 +190,7 @@ impl Lab {
             .loaded()
             .spec
             .code
-            .get(&Selector(sel.to_owned()))
+            .get(&Selector::new(sel).unwrap())
             .cloned()
     }
 

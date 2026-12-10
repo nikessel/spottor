@@ -31,6 +31,11 @@ pub enum VocabularyError {
 }
 
 /// Read the vocabulary file at `path`.
+///
+/// # Errors
+///
+/// Fails with `VocabularyError::Read` when the file cannot be read, and with
+/// `VocabularyError::Parse` when it is not `{"words": [...]}`.
 pub fn read(path: &Path) -> Result<Vocabulary, VocabularyError> {
     let text = std::fs::read_to_string(path).map_err(|source| VocabularyError::Read {
         path: path.to_owned(),
@@ -43,11 +48,20 @@ pub fn read(path: &Path) -> Result<Vocabulary, VocabularyError> {
 }
 
 /// The vocabulary the configuration names: `None` when it names none.
+///
+/// # Errors
+///
+/// Fails as `read` does on the file the configuration names.
 pub fn load(config: &Config) -> Result<Option<Vocabulary>, VocabularyError> {
     config.vocabulary_file().map(|p| read(&p)).transpose()
 }
 
 /// The canonical text of a vocabulary.
+///
+/// # Errors
+///
+/// Fails when serde_json cannot write the vocabulary as JSON, which a set of words never makes it
+/// do.
 pub fn render(vocabulary: &Vocabulary) -> Result<String, CanonicalError> {
     to_canonical(vocabulary)
 }

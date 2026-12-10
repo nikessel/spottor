@@ -1,5 +1,9 @@
 //! The binary: init's autonomy setup, new items end to end, check's exit codes, fmt, --dry-run.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;
@@ -107,7 +111,7 @@ fn init_needs_a_ceiling_and_a_working_mode() {
         spec["autonomy"],
         serde_json::json!({"ceiling": "autonomous", "work": "recommend:agent_first"})
     );
-    assert_eq!(spec["format"]["version"], "0.1.0");
+    assert_eq!(spec["format"]["version"], "0.2.0");
 }
 
 #[test]
@@ -526,4 +530,20 @@ fn a_new_area_starts_with_its_setup() {
     );
     // The write that creates it is held to the spec's ceiling, not to the one it sets.
     assert_eq!(area["writes"][0]["mode"], "autonomous");
+}
+
+#[test]
+fn output_to_a_closed_pipe_ends_quietly() {
+    let d = repo();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_spottor"))
+        .arg("guide")
+        .current_dir(d.path())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("run spottor");
+    // The reader closes the pipe before spottor writes, as `spottor guide | head -0` does.
+    drop(child.stdout.take());
+    let o = child.wait_with_output().unwrap();
+    assert!(o.stderr.is_empty(), "{}", text(&o));
 }

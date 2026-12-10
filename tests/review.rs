@@ -1,7 +1,16 @@
 //! Review: due items and their causes, events and backstops, deferrals, weak grounds, and the
 //! review, defer and fire commands end to end.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use std::fs;
@@ -17,6 +26,7 @@ use spottor::model::id::{AreaId, AssumptionId, DecisionId, ItemId, RequirementId
 use spottor::model::kinds::{Assumption, Verdict};
 use spottor::model::link::{ParentId, TermName};
 use spottor::model::point::{Act, DeferTarget, Deferral, Event, EventName, NamedEvent, Point};
+use spottor::model::text::NonEmptyText;
 use spottor::review::deferral::{Holder, deferred};
 use spottor::review::points::Clock;
 use spottor::store::Config;
@@ -119,7 +129,7 @@ fn named(fx: &mut Fixture, name: &str, backstop: &str, fired: Option<&str>) -> P
     fx.spec.file.events.insert(
         name.clone(),
         NamedEvent {
-            how_you_will_know: "A user opens an issue.".into(),
+            how_you_will_know: NonEmptyText::new("A user opens an issue.").unwrap(),
             backstop: date(backstop),
             fired: fired.map(date),
         },
@@ -151,7 +161,7 @@ fn a_changed_citation_makes_the_citing_item_due() {
 #[test]
 fn a_changed_term_makes_each_item_using_it_due() {
     let (mut fx, ids) = base();
-    let term = TermName("backstop".into());
+    let term = TermName::parse("backstop").unwrap();
     let mut t = Term {
         kind: TermKind::Noun { plural: None },
         definition: "A date by which a wait ends.".into(),

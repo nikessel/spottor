@@ -9,15 +9,16 @@ use crate::review::change;
 #[derive(Debug, clap::Args)]
 pub struct FireArgs {
     /// The named event, as declared in spec.json.
-    #[arg(value_parser = parse_name)]
+    #[arg(value_parser = EventName::parse)]
     pub event: EventName,
 }
 
-fn parse_name(s: &str) -> Result<EventName, String> {
-    EventName::parse(s).map_err(|e| e.to_string())
-}
-
 /// Run `fire`.
+///
+/// # Errors
+///
+/// Fails as `review::write_change` does, the change refusing when the event is not declared or
+/// has already fired.
 pub fn run(env: &Env, args: FireArgs) -> Result<u8, CliError> {
     let today = env.today;
     let describe = format!("fired `{}` on {today}", args.event);

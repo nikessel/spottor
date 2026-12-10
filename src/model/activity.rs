@@ -118,6 +118,10 @@ fn later_version(a: Period, b: Period) -> Period {
 
 impl ActivityLog {
     /// Read the log: one JSON object per line; blank lines are skipped.
+    ///
+    /// # Errors
+    ///
+    /// Fails with a `LogError` naming the first line that is not an entry.
     pub fn parse(text: &str) -> Result<ActivityLog, LogError> {
         let mut log = ActivityLog::default();
         for (i, line) in text.lines().enumerate() {
@@ -155,6 +159,11 @@ impl ActivityLog {
     }
 
     /// The log as written: periods by start, each line one JSON object.
+    ///
+    /// # Errors
+    ///
+    /// Fails when serde_json cannot write a period as JSON, which its plain fields never make it
+    /// do.
     pub fn render(&self) -> Result<String, serde_json::Error> {
         let mut entries: Vec<(Timestamp, Entry)> = self
             .periods

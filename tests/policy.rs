@@ -1,7 +1,16 @@
 //! Risk policies: what a level of risk asks of the items it reaches, set by each spec with
 //! `amend spec --policy`, and nothing where the spec sets none.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use std::fs;
@@ -12,7 +21,7 @@ use serde_json::{Value, json};
 use spottor::auto::ceiling::{CeilingSource, limits};
 use spottor::diag::{Code, Diagnostic};
 use spottor::model::history::{Author, Mode, Rung, WorkMode, WriteAct, WriteRecord};
-use spottor::model::id::{AreaId, ItemId};
+use spottor::model::id::{AreaId, AssumptionId, ItemId};
 use spottor::model::kinds::{Assumption, OnBehalf, Risk, Verdict};
 use spottor::model::link::ParentId;
 use spottor::write::Touch;
@@ -83,7 +92,7 @@ fn repo() -> tempfile::TempDir {
     );
     // The words of the test items are no concern here.
     let config = p.join("spottor.toml");
-    let mut c = fs::read_to_string(&config).unwrap_or_default();
+    let mut c = fs::read_to_string(&config).unwrap();
     c.push_str("\n[lints]\nlang = \"allow\"\n");
     fs::write(config, c).unwrap();
     for (area, risk) in [("CORE", "high"), ("MISC", "low")] {
@@ -131,11 +140,11 @@ fn levels(dir: &Path, code: &str) -> Vec<(String, String)> {
     String::from_utf8_lossy(&o.stdout)
         .lines()
         .filter_map(|l| serde_json::from_str::<Value>(l).ok())
-        .filter(|v| v["code"] == code)
+        .filter(|v| v.get("code").is_some_and(|c| *c == code))
         .map(|v| {
             (
-                v["subject"].as_str().unwrap().to_owned(),
-                v["level"].as_str().unwrap().to_owned(),
+                v.get("subject").and_then(Value::as_str).unwrap().to_owned(),
+                v.get("level").and_then(Value::as_str).unwrap().to_owned(),
             )
         })
         .collect()
@@ -400,8 +409,9 @@ fn the_method_guide_prints_the_policies() {
 /// them, so the spec is read the way `check` reads it.
 fn with_policies(f: &Fixture, policies: Value) -> Vec<Diagnostic> {
     let path = f.spec_dir().join("spec.json");
-    let mut spec: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
-    spec["policies"] = policies;
+    let mut spec: serde_json::Map<String, Value> =
+        serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    spec.insert("policies".to_owned(), policies);
     fs::write(&path, serde_json::to_string_pretty(&spec).unwrap() + "\n").unwrap();
     f.check()
 }
@@ -413,7 +423,7 @@ fn fixture(risk: Risk) -> Fixture {
     f
 }
 
-fn assumption_graded(f: &mut Fixture, grade: &str) -> ItemId {
+fn assumption_graded(f: &mut Fixture, grade: &str) -> AssumptionId {
     let id = AreaId::new(code("CORE"), n(1));
     f.spec.assumptions.insert(
         id.clone(),
@@ -425,7 +435,7 @@ fn assumption_graded(f: &mut Fixture, grade: &str) -> ItemId {
             verdict: Verdict::Open,
         },
     );
-    ItemId::Assumption(id)
+    id
 }
 
 #[test]
@@ -451,12 +461,9 @@ fn a_decision_on_weak_grounds_under_a_policy_is_an_error() {
         ),
     ] {
         let mut f = fixture(risk);
-        let ground = assumption_graded(&mut f, grade);
-        let pin = f.pin(&ground);
+        let a = assumption_graded(&mut f, grade);
+        let pin = f.pin(&ItemId::Assumption(a.clone()));
         let d = f.decision("CORE", 1);
-        let ItemId::Assumption(a) = ground else {
-            unreachable!()
-        };
         f.spec
             .decisions
             .get_mut(&d)
@@ -471,15 +478,16 @@ fn a_decision_on_weak_grounds_under_a_policy_is_an_error() {
             .filter(|d| d.code == Code::GroundsBelowPolicy)
             .collect();
         assert_eq!(!hits.is_empty(), found, "{grade} {risk:?}: {found_now:?}");
-        if found {
-            assert!(hits[0].message.contains("CORE-A001"), "{}", hits[0].message);
-        }
+        assert!(
+            hits.iter().all(|h| h.message.contains("CORE-A001")),
+            "{hits:?}"
+        );
     }
 }
 
 #[test]
 fn a_decision_for_the_owner_under_a_policy_is_an_error() {
-    for (risk, found) in [(Risk::High, true), (Risk::Medium, false)] {
+    for (risk, want) in [(Risk::High, vec!["CORE-D001"]), (Risk::Medium, vec![])] {
         let mut f = fixture(risk);
         let d = f.decision("CORE", 1);
         let own = f.decision("CORE", 2);
@@ -500,7 +508,6 @@ fn a_decision_for_the_owner_under_a_policy_is_an_error() {
             .filter(|x| x.code == Code::DecidedForOwner)
             .map(|x| x.subject.to_string())
             .collect();
-        let want = if found { vec![d.to_string()] } else { vec![] };
         assert_eq!(subjects, want, "{risk:?}");
         assert!(!subjects.contains(&own.to_string()));
     }
@@ -591,7 +598,7 @@ fn an_item_comes_due_when_its_policy_interval_passes() {
     let every = json!({"high": {"review_every": "8w"}});
     // Last written 2026-09-01: more than 8 weeks before 2026-11-25.
     let mut f = fixture(Risk::High);
-    let a = assumption_graded(&mut f, "medium@2027-06-01");
+    let a = ItemId::Assumption(assumption_graded(&mut f, "medium@2027-06-01"));
     written(&mut f, &a, &[("2026-09-01", WriteAct::Created)]);
     f.save();
     let found = due(&f, every.clone());

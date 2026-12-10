@@ -5,6 +5,7 @@ mod levels;
 mod registry;
 mod render;
 
+pub(crate) use code::did_you_mean;
 pub use code::{Code, Floor, Group};
 pub use levels::{LevelError, Levels};
 pub use registry::{CheckPass, Ctx, Registry};

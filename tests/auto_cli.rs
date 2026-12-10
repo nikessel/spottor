@@ -1,6 +1,10 @@
 //! Automation through the binary: modes and authors on writes, ceilings, the setup first, the
 //! activity commands, enforcement, the current spec and the reports.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;
@@ -287,20 +291,23 @@ fn a_write_of_unknown_mode_under_a_lower_ceiling_is_a_warning_the_levels_can_ref
 
 #[test]
 fn no_item_is_created_before_the_setup_holds_a_ceiling_and_a_working_mode() {
-    for (field, missing) in [
-        ("autonomy", "autonomy"),
-        ("work", "work"),
-        ("ceiling", "ceiling"),
+    // Each field removed from the object at its JSON pointer.
+    for (at, missing) in [
+        ("", "autonomy"),
+        ("/autonomy", "work"),
+        ("/autonomy", "ceiling"),
     ] {
         let d = repo();
         init(d.path(), "spec", "recommend");
         let path = d.path().join("spec/spec.json");
         let mut spec = json(&path);
-        if field == "autonomy" {
-            spec.as_object_mut().unwrap().remove("autonomy");
-        } else {
-            spec["autonomy"].as_object_mut().unwrap().remove(field);
-        }
+        let removed = spec
+            .pointer_mut(at)
+            .unwrap()
+            .as_object_mut()
+            .unwrap()
+            .remove(missing);
+        assert!(removed.is_some(), "{at}/{missing} was in the setup");
         fs::write(&path, serde_json::to_string_pretty(&spec).unwrap()).unwrap();
         let o = new_group(d.path(), &[]);
         assert_eq!(o.status.code(), Some(2), "{}", text(&o));

@@ -1,0 +1,84 @@
+{
+  "title": "What a test checks",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "What shape a test of spottor takes, since tests are the enforcers of most of the spec. The practice is that tests prove one thing.",
+    "overview": "Four DEV requirements hold it, each by a lint: an ignored test gives its reason, a test asserts, a test does not branch, and a test does not sleep or read the real clock.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044). The test of speed measures the time of a child process, reaped by `sh`, instead of reading the clock; the hashing tests set explicit file times instead of sleeping.",
+    "as_of": {
+      "revision": "ebfc8b32bdec"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What shape must a test of spottor take?",
+  "options": {
+    "free": {
+      "summary": "Tests take whatever shape their author likes.",
+      "gain": "Nothing to learn.",
+      "cost": "A branch that skips the check passes without a word, and a sleeping test is slow and flaky."
+    },
+    "one-path": {
+      "summary": "A test asserts; its body does not branch, except where every other path panics; it neither sleeps nor reads the real clock; an `#[ignore]` gives its reason. A case table is written with `rstest`.",
+      "gain": "A test checks the same thing on every run, fast, and the reason an ignored test waits is shown.",
+      "cost": "Tests split into cases where one test would branch."
+    }
+  },
+  "ruling": "A test checks one case on one path: it asserts, does not branch, sleep or read the clock, and an ignored test says why.",
+  "chosen": {
+    "key": "one-path",
+    "because": "A test that branches or sleeps checks a different thing, or nothing, on some runs."
+  },
+  "rejected": {
+    "free": "A test enforces a requirement only if it checks the same thing every time."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "test": "9f230da938a1"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "Tests are the enforcers of most of the spec's requirements, and a test that may skip its check enforces nothing."
+  }
+}

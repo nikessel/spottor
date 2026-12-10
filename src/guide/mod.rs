@@ -168,6 +168,10 @@ pub struct Ways {
 }
 
 /// The ways to disagree the configuration sets.
+///
+/// # Errors
+///
+/// Fails with `ConfigError::Section` when `[guide]` does not have the shape of `GuideSection`.
 pub fn disagree_of(config: &Config) -> Result<Ways, ConfigError> {
     let section: GuideSection = config.section("guide")?.unwrap_or_default();
     let (spec, source) = match section.disagree {

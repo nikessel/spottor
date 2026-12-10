@@ -72,6 +72,11 @@ impl Cache {
     }
 
     /// The parts cached for a file, if any.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CacheError::Unreadable` when the entry exists but cannot be read or decoded; an
+    /// absent entry is `Ok(None)`.
     pub fn get(&self, id: ObjectId) -> Result<Option<Vec<Part>>, CacheError> {
         let path = self.path(id);
         let bytes = match fs::read(&path) {
@@ -93,6 +98,11 @@ impl Cache {
     }
 
     /// Keep the parts of a file.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CacheError::Encode` when the parts cannot be encoded, and `CacheError::Write`
+    /// when the entry cannot be written.
     pub fn put(&self, id: ObjectId, parts: &[Part]) -> Result<(), CacheError> {
         let bytes = serde_json::to_vec(parts)?;
         write_atomic(&self.path(id), &bytes)?;

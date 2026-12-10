@@ -1,0 +1,116 @@
+{
+  "title": "No hashed collection in output",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A hashed collection changes order from run to run, so the same value would write different bytes.",
+    "overview": "The lint `unordered_in_output` flags a field holding a `HashMap` or a `HashSet`, also inside the generic arguments of another type, in a struct or enum of the crate that implements `serde::Serialize` or `std::fmt::Display`. For `Serialize` alone, a field marked `#[serde(skip)]`, `skip_serializing`, `serialize_with` or `with` is not flagged.",
+    "as_of": {
+      "revision": "03867e728271",
+      "code": "70ac7598e063"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT give a `HashMap` or a `HashSet` field to a type that implements `Serialize` or `Display`.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::unordered_in_output"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::unordered_in_output"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/unordered_in_output/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D010": {
+        "revision": "220fc9205d72"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7"
+    }
+  }
+}

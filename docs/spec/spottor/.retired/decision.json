@@ -854,7 +854,7 @@
         }
       },
       "context": {
-        "overview": "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, as the coordinator advised. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
+        "overview": "Session 8, batch 1, question 4: the agent first chose the trailer and changed to this, on advice. Decided by the agent for nikessel on 2026-11-25, confidence low; draft SG-AUTO-02."
       },
       "allow": {
         "R003": "The agent took it for nikessel with low confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
@@ -1932,7 +1932,7 @@
         "summary": "Which **mode** (how much the agent decided) and **ceiling** (the highest rung allowed) apply when someone writes the context of an item: the explanation of what it is and why. Every item gets a context written in full, so this rule decides who writes most of the words in a spec.",
         "overview": "Every item holds a **context** (MODEL-D035): what it is, why it exists, what was weighed, in levels from a summary to the record. It explains the item but is no part of what the item means, so writing it changes no revision and brings no citer back for review.\n\nThe **setup** gives each kind of item a default mode and a ceiling (AUTO-D010). When this was asked, this spec's default was `options:human_first`: the agent offers, the human chooses. If context followed the same mode, each context would be offered by the agent and chosen by the human.\n\nWhatever rule applies, writes of context show up in any report of cost by mode (AUTO-D021), in the count that triggers a check-in (AUTO-D020), and in when a human last saw an item (REVIEW-D031). Each of these has to decide whether a write of context counts.",
         "detail": "**Scenarios.**\n- A spec at `options:human_first` for every kind, with 300 items. The agent is asked to write their context. Under the kind's mode, each of 300 contexts waits for the human to choose among drafts.\n- A project where the human wants to write the explanation of every decision themselves, because writing it is how they think it through.\n- An agent rewrites the context of a decision the human ruled. Is that a choice of its own, or a clerical act?\n\n**What context shapes.** It changes nothing an item says, but it shapes what a human reads before deciding: a decision's levels are shown blind, before its answer (VIEW-D007). A context that leans toward one option leans the human with it, whoever wrote it.\n\n**Layering.** A setting for context could sit at the spec, at each area, or at each kind, as the item's own setup does.",
-        "record": "It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.",
+        "record": "It came up on 2026-11-26 in round 1 of the design of context (`docs/drafts/context-writing.md`, branch `drafts`), once it was settled that every item gets its context written in full, whoever took part in it. Part 3 of that draft set out the options.",
         "refs": [
           {
             "item": "MODEL-D035",
@@ -2876,6 +2876,204 @@
           }
         },
         "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
+    "CLI-D008": {
+      "title": "What a command's exit code says",
+      "status": {
+        "retired": {
+          "since": "2026-12-07",
+          "cause": {
+            "superseded_by": "CLI-D025"
+          }
+        }
+      },
+      "context": {
+        "summary": "Which exit code a spottor command ends with, for hooks, CI steps and scripts to read. The split decides whether a script can tell \"the spec has errors, show them\" from \"spottor could not run, check the setup\".",
+        "overview": "Every command ends with an exit code. A **deny-level** diagnostic is an error that fails a check (CLI-D006). Most callers of spottor are scripts: a pre-push hook, a CI step, an agent's tool call. They act on the code before they read any text.\n\nThe clear cases: `check` that finds an error; bad arguments, a held write lock (one write at a time), or a failed git call.\n\nIt touches the gate in hooks and CI (CLI-D013), the guide on commands, and every test that asserts a code.",
+        "detail": "**Scenario.** A pre-commit hook runs `spottor check`. On one result it says \"fix the spec, see above\"; on another, \"spottor is broken, check the install\". A script that retries while the lock is held must not retry a result that will never change.\n\n**Comparable tools.**\n- ESLint: 0 for no errors, 1 for errors found, 2 for a bad configuration or a crash.\n- grep: 0 when it finds a line, 1 when it finds none, 2 on an error.\n- git: 1 for many failures, 128 for a fatal error.\n- toulmin 0.6.0: a failed check and a failed run both ended with 1.\n\n**Cases any split must place:** a write the rules turn down, a spec that does not parse under a command that must read it, and no spec at all.",
+        "record": "Draft SG-CLI-06 (2026-11-25), in the auto group of EV-006. No session batch asked it, and no finding of nikessel's bears on it.",
+        "refs": [
+          {
+            "item": "CLI-D006",
+            "revision": "f9c02e6c21c0"
+          },
+          {
+            "item": "CLI-D013",
+            "revision": "5efe62f2e1f3"
+          },
+          {
+            "item": "EV-006",
+            "revision": "31ec2adc70ab",
+            "quote": "The agent writes it unless a title reads wrong to you."
+          }
+        ],
+        "as_of": {
+          "revision": "51e7dd6c0d0c"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-03",
+            "note": "Lock-in re-rated from patch to major as if released (batch 4): Hooks and CI read the exit codes; two codes cannot keep three meanings."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "status",
+          "mode": "recommend:agent_first:other",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "What does the exit code of a spottor command say?",
+      "options": {
+        "three": {
+          "summary": "Three codes: 0 when nothing denies, 1 when something denies, 2 when the command could not run.",
+          "gain": "A hook tells a failed check from a broken run, as users of ESLint and grep expect.",
+          "cost": "Every way to fail must be sorted into 1 or 2, and some cases sit between; a third code to document and test.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "sh",
+              "text": "spottor check; echo $?    # 0 clean, 1 denied, 2 could not run"
+            }
+          ]
+        },
+        "two": {
+          "summary": "Two codes: 0 for success, 1 for any failure, as toulmin 0.6.0 had in practice.",
+          "gain": "Nothing to sort: anything that is not a success is 1; the simplest contract for a script.",
+          "cost": "A hook cannot tell a spec with errors from a broken install or a held lock, so it gives the wrong advice for one of them.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "sh",
+              "text": "spottor check || echo \"failed: errors in the spec, or spottor did not run\""
+            }
+          ]
+        }
+      },
+      "ruling": "A command exits with 0 when nothing denies, 1 when something denies, and 2 when it is unable to run.",
+      "chosen": {
+        "key": "three",
+        "because": "A hook then tells a failed check from a broken run."
+      },
+      "rejected": {
+        "two": "A hook could not tell the two apart."
+      },
+      "lock_in": "major",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with high confidence that nikessel agrees (F47)."
       }
     },
     "GUIDE-D002": {
@@ -5646,7 +5844,7 @@
         "summary": "An item the agent took without a human stays that way until a person reviews it. This decides how that review is held in the item, so that the viewer, `show` and a later study of the agent's choices can all tell what a person has seen and what they said.",
         "overview": "When an agent decides for a human, it writes `on_behalf`: whom it acted for, and a grade of how sure it is that the human would agree (F47). The choices it is least sure of can then be found and reviewed first.\n\nEvery item holds a **context**: why it exists and what was weighed, kept outside its meaning (MODEL-D023). Every item also moves through one **lifecycle**: proposed, active, later, retired (MODEL-D003).\n\nA person's **review** here is their feedback on an item: they agreed with it, or asked for a change, and said something about it.\n\nIt touches when a human last saw an item (REVIEW-D021), what a decision shows first (VIEW-D007), and NEED-003: whether the agent's confidence matched what the human found.",
         "detail": "**Scenario.** The agent took AUTO-D009 overnight, graded low. nikessel reads it and changes the choice.\n- A review entry: the item gains `{date, by: nikessel, outcome: changed, note}`, and `on_behalf` keeps its low grade, so a later count can ask how many low-graded choices were changed.\n- Clear: `on_behalf` is removed, and the item reads as if a human had taken it.\n- Status: the item moves to a state such as `reviewed`, beside `active`.\n- Owner: the item's author becomes nikessel, and the agent's version stays in the history of writes.\n\n**Hard cases.**\n- A review that agrees and changes nothing.\n- The agent changes the item again after the review (REVIEW-D020).\n- Requirements and needs carry no `on_behalf`, yet a person can review them too.\n- A decision reviewed, then superseded: where does the review go?",
-        "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and wrote: \"If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision\". Decision-context batch 1 followed the same day. Its question 1 asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. Its question 4 asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back.\n\nRounds 1 to 3 of the design of context (`docs/drafts/context-writing.md`, branch `spec/foundation`, 2026-11-26) followed. Part 3 of that draft set out three ways to hold the review.",
+        "record": "On 2026-11-26 nikessel read the blind brief RV-AUTO-D009 and wrote: \"If something has been decided without a human, then we should enforce that a lot of context is added in order to bring the human up to speed when reviewing that decision\". Decision-context batch 1 followed the same day. Its question 1 asked what counts as decided without a human, with four options: a decision with `on_behalf`; any decision first written at `autonomous` or `recommend`; any decision an agent wrote; or the first, for every kind. Its question 4 asked what happens to the context once a human has reviewed it: it stays, with the human's ruling beside it; the author becomes the human, the agent's version kept in the history; or it may be cut back.\n\nRounds 1 to 3 of the design of context (`docs/drafts/context-writing.md`, branch `drafts`, 2026-11-26) followed. Part 3 of that draft set out three ways to hold the review.",
         "refs": [
           {
             "item": "MODEL-D023",
@@ -6606,6 +6804,262 @@
         "terms": {
           "spec": "ccc01e7f959b",
           "view": "b7ff42c75f24"
+        }
+      },
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "medium",
+          "review": {
+            "date": "2027-01-25"
+          }
+        },
+        "why": "The agent took this decision for nikessel on the night of 2026-11-25, with medium confidence that nikessel agrees (F47)."
+      }
+    },
+    "VIEW-D006": {
+      "title": "Which crates spottor may depend on",
+      "status": {
+        "retired": {
+          "since": "2026-12-07",
+          "cause": {
+            "superseded_by": "VIEW-D010"
+          }
+        }
+      },
+      "context": {
+        "summary": "What rule governs the crates spottor is built from. Each crate is code its author neither wrote nor reviewed, while too strict a rule makes spottor write hard things itself, with bugs of its own; speed pulls toward more crates.",
+        "overview": "A **crate** is a Rust library, usually from crates.io. A crate spottor names in `Cargo.toml` is a direct dependency; the crates those pull in make the dependency tree, all compiled into the binary.\n\nEach crate adds build time, binary size, licences to check, upgrades to follow, and supply-chain risk: a compromised release reaches every user.\n\nAlready set by other items:\n- no network access (WONT-002);\n- markdown views with no server (VIEW-D002), so nothing needs an async runtime;\n- Rust read with syn; tree-sitter was set aside because it needs a dependency written in another language (PARSE-D005);\n- petgraph for the graph of items (MODEL-D010), accepted with the note that a dependency rule would count it.\n\nIt touches the speed requirements (VIEW-R009), how spottor reads git, and every later feature that a crate would make cheap.",
+        "detail": "**Scenario.** A builder wants a faster cold check and adds rayon, for parallel hashing, and gix, to read git's index in the process rather than run the `git` program. Does that need a decision, a review, or nothing?\n\n**Reading git.** Anchors use git's hashes (F28). spottor can get them from a git library, from the `git` program (one `git cat-file --batch` serves many objects, but git must be installed), or by computing them itself from SHA-1. Each choice moves crates in or out.\n\n**toulmin 0.6.0** used gix (a full git library), rayon, tokio and hyper for its server, and a crate from a private git repository for its lenses. Its lockfile lists 263 packages.\n\n**Enforcing a list.** cargo-deny can fail a build when a crate outside a list, or with a known advisory, enters the tree. Crates deep in the tree change on routine updates, so a list of every crate needs edits at each upgrade; a list of direct crates does not.",
+        "record": "SG-VIEW-06 in the draft spec of 2026-11-25 (EV-006) listed serde and serde_json, toml, clap, petgraph, low-level gix crates (gix-hash, gix-object, gix-index, gix-status), syn, blake3 for revisions and thiserror; no async runtime, no network crates, no C dependencies; a new dependency is a decision.\n\nEarlier facts: F28 (nikessel, 2026-11-23 and 24) asked for git's hashes through \"gix, low-level crates only\", not the whole gix set. Session 2, batch 2, question 5 (2026-11-24) accepted petgraph, with the final call left to the dependency rule of plan session 12. The overnight run reached the topic first. The blind brief RV-VIEW-D006 laid out the four rules below.",
+        "refs": [
+          {
+            "item": "WONT-002",
+            "revision": "dc87b5a626b1"
+          },
+          {
+            "item": "VIEW-D002",
+            "revision": "7b5671f5356f"
+          },
+          {
+            "item": "PARSE-D005",
+            "revision": "86ba75948bdd"
+          },
+          {
+            "item": "MODEL-D010",
+            "revision": "d927c64e8101"
+          },
+          {
+            "item": "VIEW-R009",
+            "revision": "c05312fa9130"
+          },
+          {
+            "item": "EV-006",
+            "revision": "31ec2adc70ab"
+          }
+        ],
+        "as_of": {
+          "revision": "d0a702bed380"
+        }
+      },
+      "allow": {
+        "R003": "The agent took it for nikessel with medium confidence, so its grounds are weak until nikessel reviews it; it is on the list of the least sure decisions."
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-11-25",
+            "note": "The definitions of the terms it uses were reworded so that no text is copied from toulmin 0.6.0; their meaning is unchanged, so the item reads as before."
+          },
+          {
+            "date": "2026-12-03",
+            "note": "Lock-in re-rated from major to patch as if released (batch 4): Which crates spottor depends on is invisible to users."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-25",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "context",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-07",
+          "act": "status",
+          "mode": "recommend:agent_first:other+discussed",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "question": "What rule governs which crates spottor depends on?",
+      "options": {
+        "allowlist": {
+          "summary": "A written list of allowed crates, enforced: a check over `Cargo.lock`, or cargo-deny's list, fails when any other crate appears, even deep in the tree.",
+          "gain": "The rule cannot drift unseen; each new crate is a visible choice.",
+          "cost": "Crates deep in the tree change on routine updates and have to be listed each time; friction on every upgrade; one more file to keep.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "# deny.toml\n[bans]\nallow = [{ name = \"serde\" }, { name = \"clap\" }, ...]"
+            }
+          ]
+        },
+        "budget": {
+          "summary": "A short list of direct crates and three bans (no async runtime, no network crate, no code in another language); a new crate is a decision, judged in review.",
+          "gain": "Light: the bans catch the costly cases and leave room inside them; each new direct crate gets a reason on the record.",
+          "cost": "No check enforces it, so drift shows only when someone looks; \"short\" is not defined.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[dependencies]   # each line a decision\nblake3 = { version = \"1.8\", default-features = false, features = [\"std\", \"pure\"] }"
+            }
+          ]
+        },
+        "fewest": {
+          "summary": "The fewest possible: serde, serde_json and clap, with the rest written by hand (a TOML subset, git's hashes, dates).",
+          "gain": "The smallest tree, easy to audit, and a fast build.",
+          "cost": "A hand-written TOML or date parser is a source of bugs; syn cannot be avoided for Rust; time goes to plumbing instead of the product.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "[dependencies]\nserde = \"1\"\nserde_json = \"1\"\nclap = \"4\""
+            }
+          ]
+        },
+        "free": {
+          "summary": "Any crate that does the job well, with only licences and security advisories checked, for example by cargo-deny.",
+          "gain": "Features come fastest; the best tools (rayon, gix, a diff crate, a file walker) are at hand.",
+          "cost": "The tree grows (0.6.0 reached 263 packages); builds slow; more code nobody on the project knows; C code can arrive through a crate's own dependencies.",
+          "shapes": [
+            {
+              "level": "summary",
+              "lang": "toml",
+              "text": "# deny.toml: licences and advisories only\n[advisories]\nyanked = \"deny\""
+            }
+          ]
+        }
+      },
+      "ruling": "The product depends on a short list of crates, with no async runtime, no network crate and no code in another language.",
+      "chosen": {
+        "key": "budget",
+        "because": "Each crate is code that the author does not know."
+      },
+      "rejected": {
+        "allowlist": "Crates lower in the tree change with each new version, so an enforced list would need edits at each upgrade.",
+        "fewest": "Parsers of TOML and dates written by hand would be a source of bugs, and time would go to small parts rather than the product.",
+        "free": "The build would grow and slow down."
+      },
+      "lock_in": "patch",
+      "grounds": {
+        "reports": {
+          "EV-006": {
+            "revision": "31ec2adc70ab",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "terms": {
+          "code": "f61ccb9bc58e"
         }
       },
       "on_behalf": {

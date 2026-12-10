@@ -382,7 +382,7 @@ impl<'a> Clock<'a> {
         }
         if let Some(at) = path.iter().position(|p| p == e) {
             if cycle.is_none() {
-                *cycle = Some(path[at..].to_vec());
+                *cycle = Some(path.iter().skip(at).cloned().collect());
             }
             return false;
         }

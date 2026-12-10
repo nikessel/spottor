@@ -8,11 +8,11 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact};
+use super::apply::{Done, current, transact};
 use crate::model::Spec;
 use crate::model::context::{ContextLevel, ContextRef, as_of_now};
 use crate::model::history::WriteAct;
-use crate::model::id::ItemId;
+use crate::model::id::{IdError, ItemId};
 use crate::model::spec::Resolution;
 use crate::write::{ChangeError, Touch};
 
@@ -87,16 +87,15 @@ pub struct RefEntry {
 
 impl ContextFile {
     /// Read a context file.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `CliError::Usage` when the file cannot be read or is not a context file.
     pub fn read(path: &Path) -> Result<ContextFile, CliError> {
         let text = fs::read_to_string(path)
-            .map_err(|e| CliError::Usage(format!("cannot read {}: {e}", path.display())))?;
-        toml::from_str(&text).map_err(|e| {
-            CliError::Usage(format!(
-                "{} is not a context file: {}",
-                path.display(),
-                e.message()
-            ))
-        })
+            .map_err(|e| CliError::usage(ContextUsage::Read(path.to_owned(), e)))?;
+        toml::from_str(&text)
+            .map_err(|e| CliError::usage(ContextUsage::NotContext(path.to_owned(), e)))
     }
 
     /// The file as an edit that replaces the whole context.
@@ -129,6 +128,12 @@ pub struct ContextEdit {
 
 /// Apply an edit to the context of an item, then pin every reference and the item's revision and
 /// code as they are now: the context explains them as of this write.
+///
+/// # Errors
+///
+/// Fails with `ChangeError::NoSuchItem` when the item, or an item a new reference names, does not
+/// exist, and with `ChangeError::Refused` when the item is retired, a reference to remove is not
+/// there, a quote is empty, or a reference names an erased item.
 pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<(), ChangeError> {
     let missing = || ChangeError::NoSuchItem(id.clone());
     let old = spec
@@ -151,8 +156,9 @@ pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<
     }
     for target in &edit.remove {
         if !wanted.iter().any(|(t, _)| t == target) {
-            return Err(refuse(format!(
-                "the context of {id} holds no reference to {target}"
+            return Err(ChangeError::refused(ContextRefusal::NoReference(
+                id.clone(),
+                target.clone(),
             )));
         }
         wanted.retain(|(t, _)| t != target);
@@ -177,7 +183,7 @@ pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<
             },
         };
         if quote.as_deref().is_some_and(|q| q.trim().is_empty()) {
-            return Err(refuse(format!("the quote of {now} is empty")));
+            return Err(ChangeError::refused(ContextRefusal::EmptyQuote(now)));
         }
         refs.push(ContextRef {
             item: now,
@@ -188,9 +194,7 @@ pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<
     let as_of = as_of_now(spec, spec.item(id).ok_or_else(missing)?);
     let core = spec.core_mut(id).ok_or_else(missing)?;
     if core.status.is_retired() {
-        return Err(refuse(format!(
-            "{id} is retired; its context is kept as it was"
-        )));
+        return Err(ChangeError::refused(ContextRefusal::Retired(id.clone())));
     }
     for (level, text) in edit.levels {
         *core.context.level_mut(level) = text.trim().to_owned();
@@ -203,12 +207,17 @@ pub fn write_context(spec: &mut Spec, id: &ItemId, edit: ContextEdit) -> Result<
 fn quoted(s: &str) -> Result<(ItemId, Option<String>), CliError> {
     let (id, text) = s
         .split_once('=')
-        .ok_or_else(|| CliError::Usage(format!("`{s}`: write a quote as ID=TEXT")))?;
-    let id = ItemId::parse(id.trim()).map_err(|e| CliError::Usage(e.to_string()))?;
+        .ok_or_else(|| CliError::usage(ContextUsage::NotQuote(s.to_owned())))?;
+    let id = ItemId::parse(id.trim()).map_err(|e| CliError::usage(ContextUsage::Id(e)))?;
     Ok((id, Some(text.to_owned())))
 }
 
 /// Run `context`.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when the context file does not read or a quote is not ID=TEXT,
+/// and as `apply::transact` and `write_context` do otherwise.
 pub fn run(env: &Env, a: ContextArgs) -> Result<u8, CliError> {
     let mut edit = match &a.file {
         Some(p) => ContextFile::read(p)?.into_edit(),
@@ -242,4 +251,35 @@ pub fn run(env: &Env, a: ContextArgs) -> Result<u8, CliError> {
             said: format!("{said} the context of {id}"),
         })
     })
+}
+
+/// What `context` cannot run with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum ContextUsage {
+    /// The file cannot be read.
+    #[error("cannot read {path}: {1}", path = .0.display())]
+    Read(PathBuf, std::io::Error),
+    /// The file is not a context file.
+    #[error("{path} is not a context file: {message}", path = .0.display(), message = .1.message())]
+    NotContext(PathBuf, toml::de::Error),
+    /// A quote not written as ID=TEXT.
+    #[error("`{0}`: write a quote as ID=TEXT")]
+    NotQuote(String),
+    /// The id of a quote does not parse.
+    #[error(transparent)]
+    Id(IdError),
+}
+
+/// Why a write of context is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum ContextRefusal {
+    /// A reference to remove that the context does not hold.
+    #[error("the context of {0} holds no reference to {1}")]
+    NoReference(ItemId, ItemId),
+    /// A quote of blanks.
+    #[error("the quote of {0} is empty")]
+    EmptyQuote(ItemId),
+    /// The context of a retired item.
+    #[error("{0} is retired; its context is kept as it was")]
+    Retired(ItemId),
 }

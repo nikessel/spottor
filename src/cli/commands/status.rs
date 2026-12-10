@@ -4,7 +4,7 @@
 use std::str::FromStr;
 
 use super::super::{CliError, Env};
-use super::apply::{Done, current, refuse, transact};
+use super::apply::{Done, current, transact};
 use crate::model::Spec;
 use crate::model::history::WriteAct;
 use crate::model::id::ItemId;
@@ -72,6 +72,12 @@ pub struct StatusArgs {
 }
 
 /// Run `status`.
+///
+/// # Errors
+///
+/// Fails as `apply::transact` does, the change refusing when the item does not exist, is retired
+/// or is in that state already, or when the cause is missing, given without `retired`, or does not
+/// fit the item.
 pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
     let today = env.today;
     transact(env, |spec| {
@@ -84,7 +90,7 @@ pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
                 let cause = a
                     .cause
                     .clone()
-                    .ok_or_else(|| refuse("a retired item holds its cause: add --cause CAUSE"))?;
+                    .ok_or_else(|| ChangeError::refused(StatusRefusal::NoCause))?;
                 check_cause(spec, &id, &cause.0)?;
                 Lifecycle::Retired {
                     since: today,
@@ -93,7 +99,7 @@ pub fn run(env: &Env, a: StatusArgs) -> Result<u8, CliError> {
             }
         };
         if a.cause.is_some() && a.state != State::Retired {
-            return Err(refuse("--cause goes with the state `retired`"));
+            return Err(ChangeError::refused(StatusRefusal::CauseNotRetired));
         }
         set(spec, &id, next)
     })
@@ -108,12 +114,13 @@ fn set(spec: &mut Spec, id: &ItemId, next: Lifecycle) -> Result<Done, ChangeErro
         .core_mut(id)
         .ok_or_else(|| ChangeError::NoSuchItem(id.clone()))?;
     if core.status.is_retired() {
-        return Err(refuse(format!(
-            "{id} is retired, and a retired item does not come back; create a new item instead"
-        )));
+        return Err(ChangeError::refused(StatusRefusal::Retired(id.clone())));
     }
     if same_state(&core.status, &next) {
-        return Err(refuse(format!("{id} is {} already", name(&next))));
+        return Err(ChangeError::refused(StatusRefusal::Already(
+            id.clone(),
+            name(&next),
+        )));
     }
     let said = format!("{id} is {} now", name(&next));
     core.status = next;
@@ -135,18 +142,13 @@ fn name(l: &Lifecycle) -> &'static str {
 /// A cause fits the kind it retires: answered a question, finished a spike, refuted an
 /// assumption; a superseding item exists and is in force.
 fn check_cause(spec: &Spec, id: &ItemId, cause: &RetireCause) -> Result<(), ChangeError> {
-    let fits = |ok: bool, what: &str| {
+    let fits = |ok: bool, what: &'static str| {
         if ok {
             Ok(())
         } else {
-            Err(refuse(format!(
-                "{id} is a {}; the cause `{what}` is for {}",
-                id.kind(),
-                match what {
-                    "answered" => "a question",
-                    "finished" => "a spike",
-                    _ => "an assumption",
-                }
+            Err(ChangeError::refused(StatusRefusal::CauseUnfit(
+                id.clone(),
+                what,
             )))
         }
     };
@@ -156,9 +158,7 @@ fn check_cause(spec: &Spec, id: &ItemId, cause: &RetireCause) -> Result<(), Chan
             if let ItemId::Question(q) = id
                 && spec.questions.get(q).is_some_and(|q| q.answer.is_none())
             {
-                return Err(refuse(format!(
-                    "{id} has no answer yet: link the decision that answers it first"
-                )));
+                return Err(ChangeError::refused(StatusRefusal::Unanswered(id.clone())));
             }
             Ok(())
         }
@@ -166,16 +166,60 @@ fn check_cause(spec: &Spec, id: &ItemId, cause: &RetireCause) -> Result<(), Chan
         RetireCause::Refuted => fits(matches!(id, ItemId::Assumption(_)), "refuted"),
         RetireCause::SupersededBy(by) => {
             if by == id {
-                return Err(refuse(format!("{id} cannot supersede itself")));
+                return Err(ChangeError::refused(StatusRefusal::SupersedesItself(
+                    id.clone(),
+                )));
             }
             match spec.item(by) {
                 None => Err(ChangeError::NoSuchItem(by.clone())),
-                Some(i) if i.core().status.is_retired() => Err(refuse(format!(
-                    "{by} is retired; name the item in force that replaces {id}"
-                ))),
+                Some(i) if i.core().status.is_retired() => Err(ChangeError::refused(
+                    StatusRefusal::RetiredReplacement(by.clone(), id.clone()),
+                )),
                 Some(_) => Ok(()),
             }
         }
         RetireCause::Deleted | RetireCause::Abandoned | RetireCause::Other(_) => Ok(()),
     }
+}
+
+/// The kind a retire cause is for, in words.
+fn cause_is_for(what: &str) -> &'static str {
+    match what {
+        "answered" => "a question",
+        "finished" => "a spike",
+        _ => "an assumption",
+    }
+}
+
+/// Why a change of state is refused.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum StatusRefusal {
+    /// A retire with no cause.
+    #[error("a retired item holds its cause: add --cause CAUSE")]
+    NoCause,
+    /// A cause with a state other than retired.
+    #[error("--cause goes with the state `retired`")]
+    CauseNotRetired,
+    /// A change of state of a retired item.
+    #[error("{0} is retired, and a retired item does not come back; create a new item instead")]
+    Retired(ItemId),
+    /// The state the item is in already.
+    #[error("{0} is {1} already")]
+    Already(ItemId, &'static str),
+    /// A cause for another kind of item.
+    #[error(
+        "{0} is a {kind}; the cause `{1}` is for {is_for}",
+        kind = .0.kind(),
+        is_for = cause_is_for(.1)
+    )]
+    CauseUnfit(ItemId, &'static str),
+    /// `answered` for a question with no answer.
+    #[error("{0} has no answer yet: link the decision that answers it first")]
+    Unanswered(ItemId),
+    /// An item superseded by itself.
+    #[error("{0} cannot supersede itself")]
+    SupersedesItself(ItemId),
+    /// A replacement that is retired.
+    #[error("{0} is retired; name the item in force that replaces {1}")]
+    RetiredReplacement(ItemId, ItemId),
 }

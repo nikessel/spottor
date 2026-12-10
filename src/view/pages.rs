@@ -270,7 +270,7 @@ impl<'a> Page<'a> {
         for (k, o) in options {
             self.line(format!(
                 "- **Option** {}: {}",
-                code(&k.0),
+                code(k.as_str()),
                 inline(&o.summary)
             ));
             if !o.gain.is_empty() {
@@ -307,7 +307,7 @@ impl<'a> Page<'a> {
             self.line(format!("- **{name}:** {}", self.ids(items)));
         }
         if !c.terms.is_empty() {
-            let terms: Vec<String> = c.terms.keys().map(|t| code(&t.0)).collect();
+            let terms: Vec<String> = c.terms.keys().map(|t| code(t.as_str())).collect();
             self.line(format!("- **Terms:** {}", terms.join(", ")));
         }
     }
@@ -353,8 +353,8 @@ fn grade(p: &Page<'_>, g: &Grade) -> String {
 /// A selector, with the mode of its code when asked for and recorded.
 fn selector(spec: &Spec, s: &Selector, mode: bool) -> String {
     match spec.code.get(s) {
-        Some(r) if mode => format!("{} ({})", code(&s.0), inline(&r.mode.to_string())),
-        _ => code(&s.0),
+        Some(r) if mode => format!("{} ({})", code(s.as_str()), inline(&r.mode.to_string())),
+        _ => code(s.as_str()),
     }
 }
 
@@ -591,13 +591,14 @@ fn index(spec: &Spec) -> String {
     p.line("|---|---|---|---|---|---|");
     let mut counts: BTreeMap<ItemKind, [usize; 4]> = BTreeMap::new();
     for (id, item) in spec.items() {
+        let [proposed, active, later, retired] = counts.entry(id.kind()).or_insert([0; 4]);
         let slot = match item.core().status {
-            Lifecycle::Proposed { .. } => 0,
-            Lifecycle::Active { .. } => 1,
-            Lifecycle::Later { .. } => 2,
-            Lifecycle::Retired { .. } => 3,
+            Lifecycle::Proposed { .. } => proposed,
+            Lifecycle::Active { .. } => active,
+            Lifecycle::Later { .. } => later,
+            Lifecycle::Retired { .. } => retired,
         };
-        counts.entry(id.kind()).or_insert([0; 4])[slot] += 1;
+        *slot += 1;
     }
     for kind in ItemKind::ALL {
         let c = counts.get(&kind).copied().unwrap_or([0; 4]);
@@ -761,6 +762,24 @@ fn non_goal(p: &mut Page<'_>, id: &ItemId, n: &NonGoal, rev: &Graph) {
     p.item_heading("###", id, &n.core);
     p.quote(&n.statement);
     p.core_facts(&n.core);
+    if !n.guards.is_empty() {
+        p.line("- **Guards:**");
+    }
+    for (i, g) in n.guards.iter().enumerate() {
+        let enforced = if g.enforcer.is_empty() {
+            String::new()
+        } else {
+            format!(
+                " Enforced by: {}.",
+                enforcer_anchors(p.spec, &g.enforcer, true)
+            )
+        };
+        p.line(format!(
+            "  - **{id}/g{}:** {}{enforced}",
+            i + 1,
+            inline(g.text.as_str())
+        ));
+    }
     p.refined(id, rev);
     p.context(&n.core);
     p.reviews(&n.core);
@@ -938,7 +957,7 @@ fn reason(spec: &Spec, r: &crate::model::setup::Reason) -> String {
         crate::model::setup::Reason::Text(t) => t.clone(),
         crate::model::setup::Reason::Shared(k) => match spec.file.reasons.get(k) {
             Some(t) => t.clone(),
-            None => format!("@{} (no such shared reason)", k.0),
+            None => format!("@{} (no such shared reason)", k.as_str()),
         },
     }
 }
@@ -961,9 +980,10 @@ fn requirement(p: &mut Page<'_>, id: &ItemId, r: &Requirement, rev: &Graph) {
         .iter()
         .map(|e| {
             let class = text::enforcer_class(e);
-            inline(&match e.reason() {
-                Some(r) => format!("{class} ({})", reason(p.spec, &r)),
-                None => class.to_owned(),
+            inline(&match (e.reason(), e.why_not_stronger()) {
+                (Some(Ok(r)), _) => format!("{class} ({})", reason(p.spec, &r)),
+                (_, Some(text)) => format!("{class} ({text})"),
+                (_, None) => class.to_owned(),
             })
         })
         .collect();
@@ -1028,11 +1048,14 @@ fn decision(p: &mut Page<'_>, id: &ItemId, d: &Decision) {
     } else {
         format!(" Because: {}", inline(&d.chosen.because))
     };
-    p.line(format!("- **Chosen:** {}.{because}", code(&d.chosen.key.0)));
+    p.line(format!(
+        "- **Chosen:** {}.{because}",
+        code(d.chosen.key.as_str())
+    ));
     for (k, r) in &d.rejected {
         p.line(format!(
             "- **Rejected:** {}. Because: {}",
-            code(&k.0),
+            code(k.as_str()),
             inline(r)
         ));
     }
@@ -1321,7 +1344,7 @@ fn decisions(spec: &Spec) -> String {
                 "| {} | {} | {} | {} | {behalf} |",
                 p.label(&ItemId::Decision(id.clone())),
                 inline(&d.ruling),
-                text::code(&d.chosen.key.0),
+                text::code(d.chosen.key.as_str()),
                 text::state(&d.core.status),
             );
             p.line(row);
@@ -1379,13 +1402,13 @@ fn terms(p: &mut Page<'_>, d: &Dictionary) {
         let status = match &t.status {
             TermStatus::Approved => "approved".to_owned(),
             TermStatus::Deprecated { replacement } => {
-                format!("deprecated: use {}", code(&replacement.0))
+                format!("deprecated: use {}", code(replacement.as_str()))
             }
         };
         p.line(format!(
             "| <a id=\"term-{}\"></a>{} | {} | {} | {status} |",
-            name.0.replace(' ', "-"),
-            code(&name.0),
+            name.as_str().replace(' ', "-"),
+            code(name.as_str()),
             term_kind(&t.kind),
             inline(&t.definition)
         ));

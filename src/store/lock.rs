@@ -49,6 +49,12 @@ pub struct LockGuard {
 
 impl LockGuard {
     /// Take the lock at `path`, refusing at once if it exists.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `LockError::Held` when a live process holds the lock, `LockError::Stale` when the
+    /// process the lock names is gone, and `LockError::Io` when the lock cannot be created, written
+    /// or read.
     pub fn acquire(path: &Path) -> Result<LockGuard, LockError> {
         let io_err = |source| LockError::Io {
             path: path.to_owned(),
@@ -96,13 +102,10 @@ impl LockGuard {
 
 impl Drop for LockGuard {
     fn drop(&mut self) {
-        // Nothing can be reported from a drop; a lock left behind is reported as stale next run.
-        if let Err(e) = fs::remove_file(&self.path) {
-            eprintln!(
-                "warning: could not remove the write lock {}: {e}",
-                self.path.display()
-            );
-        }
+        // Nothing can be reported from a drop, and the store prints nothing: a lock left behind is
+        // reported as stale next run, with how to remove it.
+        let removed = fs::remove_file(&self.path);
+        drop(removed);
     }
 }
 

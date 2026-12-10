@@ -1,6 +1,7 @@
 //! `guide`: print the method guide, or the guide of a kind. Needs no repository.
 
 use super::super::{CliError, Env};
+use crate::cli::output::stdout;
 use crate::guide::{self, Topic};
 use crate::model::Spec;
 use crate::store::layout;
@@ -16,6 +17,12 @@ pub struct GuideArgs {
 }
 
 /// Run `guide`.
+///
+/// # Errors
+///
+/// For the method guide, fails when the repository or the specs in it cannot be searched, when
+/// `--spec` names no directory, when the configuration or its `[guide]` does not read, or when the
+/// areas of the one spec cannot be listed. The other topics do not fail.
 pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
     let text = match args.topic.unwrap_or(Topic::Method) {
         Topic::Method => {
@@ -57,6 +64,6 @@ pub fn run(env: &Env, args: GuideArgs) -> Result<u8, CliError> {
         }
         other => other.text().to_owned(),
     };
-    print!("{text}");
+    stdout!("{text}")?;
     Ok(0)
 }

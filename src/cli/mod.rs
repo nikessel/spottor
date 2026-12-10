@@ -158,9 +158,9 @@ pub enum CliError {
     /// An item cannot be shown.
     #[error(transparent)]
     Show(#[from] crate::view::show::ShowError),
-    /// Bad usage that clap cannot catch.
-    #[error("{0}")]
-    Usage(String),
+    /// Bad usage that clap cannot catch, as the type of the command that finds it.
+    #[error(transparent)]
+    Usage(Box<dyn std::error::Error + Send + Sync>),
     /// An anchor command failed.
     #[error(transparent)]
     Anchor(#[from] crate::anchor::AnchorError),
@@ -172,7 +172,31 @@ pub enum CliError {
     Output(#[from] std::io::Error),
 }
 
+/// A spec a command reads that cannot be read.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum Unreadable {
+    /// The spec of the run.
+    #[error("the spec cannot be read; run `spottor check` for the reasons")]
+    Spec,
+    /// The spec in this directory, as shown.
+    #[error("{path} cannot be read; run `spottor check` for the reasons", path = .0.display())]
+    At(std::path::PathBuf),
+}
+
+impl CliError {
+    /// Bad usage, typed by the command that finds it.
+    pub fn usage(e: impl std::error::Error + Send + Sync + 'static) -> CliError {
+        CliError::Usage(Box::new(e))
+    }
+}
+
 /// Run a parsed command line; returns the exit code.
+///
+/// # Errors
+///
+/// Fails with the `CliError` of the command when it cannot run: bad usage, a repository,
+/// configuration, spec or git that cannot be read, a refused or failed write, or output that cannot
+/// be written.
 pub fn run(cli: Cli) -> Result<u8, CliError> {
     let env = Env::from_cli(&cli)?;
     match cli.command {
@@ -205,11 +229,11 @@ pub fn run(cli: Cli) -> Result<u8, CliError> {
     }
 }
 
-/// Print an error the way the binary does, and give its exit code.
+/// Print an error the way the binary does, and give its exit code. Standard output closed by its
+/// reader is not reported.
 pub fn report_error(e: &CliError, format: OutputFormat) -> u8 {
-    if let CliError::Tx(TxError::Refused(new)) = e {
-        output::print_refusal(new, format);
+    if !output::is_closed_pipe(e) {
+        output::print_last_error(e, format);
     }
-    eprintln!("error: {e}");
     EXIT_CANNOT_RUN
 }

@@ -1,0 +1,84 @@
+{
+  "title": "Which code writes files",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Which part of spottor's code may write to the file system. The practice is one door for writes.",
+    "overview": "One DEV requirement holds it, by a row of the lint `restricted_use`.\n\nA **practice** is a wide rule for how code is written; it is held as a decision, and each narrow shape of code that breaks it is a requirement that cites it, held by a lint (MODEL-D044). The **source** is the Rust code of spottor's library, its binary and its tests, which the lints read.",
+    "record": "On 2026-12-05 nikessel asked for an area of practices of development held by lints, and at about 14:30Z said to act alone until every hit of the lints was fixed in spottor, morphstate and siglum. The agents of the three repositories agreed one list of lints, each with the rule it holds and why; it was approved at 14:50Z, on the condition that each lint hold a DEV requirement that cites its DEV decision. The agent wrote this decision for nikessel, as a practice is a decision (MODEL-D044).",
+    "as_of": {
+      "revision": "032d0258cf58"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which of spottor's code may create, change or remove files?",
+  "options": {
+    "anywhere": {
+      "summary": "Any module writes the files it needs.",
+      "gain": "No detour through the store.",
+      "cost": "A write outside the store skips its lock and its atomic rename, so a cut run or a second run can break a file."
+    },
+    "store-only": {
+      "summary": "Only `store`, which writes each file atomically and under the lock of the spec; other code asks the store, scratch files included. Tests write their own fixtures.",
+      "gain": "Every write is atomic and locked, and a cut run leaves no half-written file.",
+      "cost": "Other modules go through the store even for a scratch file."
+    }
+  },
+  "ruling": "Only the module `store` creates, writes, renames or removes files; tests may write their own files.",
+  "chosen": {
+    "key": "store-only",
+    "because": "The guarantees of `store` hold only if it is the one door."
+  },
+  "rejected": {
+    "anywhere": "One write outside `store` undoes the guarantees it gives."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "test": "9f230da938a1"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "review": {
+        "date": "2027-01-25"
+      }
+    },
+    "why": "The store's atomic writes under its lock, which nikessel chose, hold only if nothing else writes."
+  }
+}

@@ -1,0 +1,2 @@
+[non_absolute_path_in_quote]
+allowed_roots = ["::core", "::alloc", "::std"]

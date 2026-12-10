@@ -1,6 +1,10 @@
 //! Locks: the owner's record that users rely on a decision or a requirement as it is, by hand with
 //! a reason (or by a release's review); taking one off loosens a limit on the agent.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    reason = "test helpers fail loudly"
+)]
 
 use std::fs;
 use std::path::Path;
@@ -75,7 +79,7 @@ fn repo() -> tempfile::TempDir {
     );
     // The words of the test items are no concern here.
     let config = p.join("spottor.toml");
-    let mut c = fs::read_to_string(&config).unwrap_or_default();
+    let mut c = fs::read_to_string(&config).unwrap();
     c.push_str("\n[lints]\nlang = \"allow\"\n");
     fs::write(config, c).unwrap();
     for args in [
@@ -161,7 +165,10 @@ fn json_file(dir: &Path, rel: &str) -> Value {
 fn revision(dir: &Path, id: &str) -> String {
     let o = ok(dir, &["--format", "json", "show", id]);
     let v: Value = serde_json::from_str(&o).unwrap();
-    v["revision"].as_str().unwrap().to_owned()
+    v.get("revision")
+        .and_then(Value::as_str)
+        .unwrap()
+        .to_owned()
 }
 
 fn last_write(item: &Value) -> &Value {

@@ -85,8 +85,9 @@ pub fn aim(spec: &Spec, id: &ItemId, rating: LockIn) -> Option<Version> {
             .iter()
             .rposition(|w| matches!(w.act, WriteAct::Locked | WriteAct::Released))
             .map_or(0, |i| i + 1);
-        writes[since..]
+        writes
             .iter()
+            .skip(since)
             .filter_map(|w| w.release.as_ref())
             .filter(|v| can_carry(v))
             .max()
@@ -96,21 +97,47 @@ pub fn aim(spec: &Spec, id: &ItemId, rating: LockIn) -> Option<Version> {
 }
 
 /// Why the aim a write names cannot take a change to a locked item, if it cannot.
-pub fn aim_refused(spec: &Spec, id: &ItemId, rating: LockIn, at: &Version) -> Option<String> {
+pub fn aim_refused(spec: &Spec, id: &ItemId, rating: LockIn, at: &Version) -> Option<AimRefusal> {
     let releases = &spec.file.releases;
     if !releases.planned.contains(at) {
-        return Some(format!(
-            "{at} is not a planned release; plan it first with `spottor release plan {at}`"
-        ));
+        return Some(AimRefusal::NotPlanned(at.clone()));
     }
     match releases.kind_of(at) {
         Some(k) if k.carries(rating) => None,
-        Some(k) => Some(format!(
-            "{id} is rated {}, and {at} is a {k} release, which cannot carry its change",
-            lock_in(rating)
-        )),
-        None => Some(format!("{at} is no next release of the last one done")),
+        Some(k) => Some(AimRefusal::CannotCarry {
+            id: id.clone(),
+            rating,
+            at: at.clone(),
+            kind: k,
+        }),
+        None => Some(AimRefusal::NotNext(at.clone())),
     }
+}
+
+/// Why a write's aim cannot take its change to a locked item.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum AimRefusal {
+    /// The release is not planned.
+    #[error("{0} is not a planned release; plan it first with `spottor release plan {0}`")]
+    NotPlanned(Version),
+    /// The release's kind cannot carry a change of the item's rating.
+    #[error(
+        "{id} is rated {rated}, and {at} is a {kind} release, which cannot carry its change",
+        rated = lock_in(*.rating)
+    )]
+    CannotCarry {
+        /// The locked item.
+        id: ItemId,
+        /// Its rating.
+        rating: LockIn,
+        /// The release named.
+        at: Version,
+        /// Its kind.
+        kind: ReleaseKind,
+    },
+    /// The version follows no release done.
+    #[error("{0} is no next release of the last one done")]
+    NotNext(Version),
 }
 
 /// One change a release cannot ship, and why.
@@ -140,6 +167,12 @@ impl Refusal {
 /// pre-release or build part, one that is not the next patch, minor or major of the last release
 /// done, or a changed locked item that it cannot carry or whose change waits for a later
 /// planned release. The first release takes any version, and has no kind.
+///
+/// # Errors
+///
+/// Fails with every refusal at once: one of the version when it has a pre-release or build part or
+/// is not a next release, else one per changed locked item the release cannot carry or whose change
+/// is aimed at a later planned release.
 pub fn check(spec: &Spec, version: &Version) -> Result<Option<ReleaseKind>, Vec<Refusal>> {
     if !is_plain(version) {
         return Err(vec![Refusal::version(format!(
@@ -206,6 +239,12 @@ pub enum ShipError {
 /// the planned releases at or below it, pin the lock of each changed locked item it ships at the
 /// item's revision now (a retired one loses its lock), and start the review of the items it
 /// ships that are not locked.
+///
+/// # Errors
+///
+/// Fails with `ShipError::Refused` when [`check`] refuses the release, and `ShipError::Numbers`
+/// when it starts a review but the file of retired check-ins does not read, so the next check-in
+/// number is unknown.
 pub fn ship(
     spec: &mut Spec,
     version: &Version,

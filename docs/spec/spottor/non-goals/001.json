@@ -20,7 +20,7 @@
       },
       {
         "item": "EV-001",
-        "revision": "bd531c8351d1",
+        "revision": "f1417f048211",
         "quote": "The non-goal \"no support for old files\" sits beside schema shims for files written before modes and causes existed."
       }
     ],
@@ -99,6 +99,18 @@
       "date": "2026-12-03",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "delegated",
       "author": {
         "agent": {
           "name": "claude",

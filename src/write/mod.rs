@@ -46,9 +46,24 @@ pub enum ChangeError {
     /// The next id of a kind is unknown.
     #[error(transparent)]
     NumbersUnknown(#[from] crate::model::spec::NumbersUnknown),
-    /// Anything else the change refuses, in words.
-    #[error("{0}")]
-    Refused(String),
+    /// Anything else the change refuses, as the type of the module that refuses it.
+    #[error(transparent)]
+    Refused(Box<dyn std::error::Error + Send + Sync>),
+}
+
+/// Why a write refuses its change as a whole.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum WriteRefusal {
+    /// `--release` names a release, and the write changes no locked item.
+    #[error("--release {0} aims a change to a locked item, and this write changes none")]
+    AimsNothing(semver::Version),
+}
+
+impl ChangeError {
+    /// A refusal, typed by the module that refuses.
+    pub fn refused(e: impl std::error::Error + Send + Sync + 'static) -> ChangeError {
+        ChangeError::Refused(Box::new(e))
+    }
 }
 
 /// Who writes, and at which mode.
@@ -216,13 +231,22 @@ fn run_checks(spec: &Spec, base: &Base<'_>, today: Date) -> Vec<Diagnostic> {
 }
 
 impl<'a> Transaction<'a, Opened> {
-    /// Load the spec in `dir` for a write.
+    /// Load the spec in `dir` for a write that happens at `now` (for the activity log).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Lock` when the lock is held or stale (not on a dry run),
+    /// `TxError::Load` or `TxError::Unreadable` when the spec cannot be read,
+    /// `TxError::NewerFormat` when it is in a newer format this build would drop parts of,
+    /// `TxError::Render` when it cannot be rendered, and `TxError::Auto` when automation refuses a
+    /// write to this spec.
     pub fn open(
         repo: &Repo,
         dir: &Path,
         config: &'a Config,
         registry: &'a Registry,
         dry_run: bool,
+        now: jiff::Timestamp,
     ) -> Result<Self, TxError> {
         let access = if dry_run {
             Access::DryRun
@@ -238,7 +262,7 @@ impl<'a> Transaction<'a, Opened> {
             return Err(TxError::NewerFormat(v));
         }
         let before = render(&loaded.spec)?;
-        let auto = crate::auto::TxState::open(repo, dir, config)?;
+        let auto = crate::auto::TxState::open(repo, dir, config, now)?;
         Ok(Transaction {
             base: Base {
                 repo: repo.clone(),
@@ -260,15 +284,17 @@ impl<'a> Transaction<'a, Opened> {
         &self.base.loaded.spec
     }
 
-    /// Set the time of the write, for the activity log (the clock by default).
-    pub fn at(mut self, now: jiff::Timestamp) -> Self {
-        self.base.auto.at(now);
-        self
-    }
-
     /// Apply a change in memory, then record a write (date, act, mode, author) on everything it
     /// touched. A change that loosens a limit on the agent is refused unless the writer may
     /// loosen; then each limit loosened gets a write of its own, with the act `loosened`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Change` when the change refuses (or `--release` aims at no locked item,
+    /// or at a release that cannot take the change), `TxError::Loosens` when it loosens a limit
+    /// without `--loosen`, `TxError::AboveCeiling` or `TxError::OldMode` when the mode of a write
+    /// is above its ceiling or that of an old record, and `TxError::Auto` when automation refuses
+    /// it.
     pub fn apply(
         mut self,
         writer: &Writer,
@@ -277,6 +303,10 @@ impl<'a> Transaction<'a, Opened> {
         let before = &self.base.loaded.spec;
         let mut spec = before.clone();
         let mut touched = change(&mut spec)?;
+        let needed = crate::model::setup::format_needed(&spec);
+        if spec.file.format.version < needed {
+            spec.file.format.version = needed;
+        }
         let loosened = crate::auto::loosen::loosenings(before, &spec);
         if !loosened.is_empty() && !writer.loosen {
             return Err(TxError::Loosens(loosened));
@@ -311,10 +341,7 @@ impl<'a> Transaction<'a, Opened> {
         if let Some(v) = &writer.release
             && aimed == 0
         {
-            return Err(ChangeError::Refused(format!(
-                "--release {v} aims a change to a locked item, and this write changes none"
-            ))
-            .into());
+            return Err(ChangeError::refused(WriteRefusal::AimsNothing(v.clone())).into());
         }
         for ((scope, work, mode), targets) in departures {
             self.base.auto.note(format!(
@@ -438,7 +465,7 @@ fn aim(
     }
     match named {
         Some(v) => match crate::rel::aim_refused(after, id, rating, v) {
-            Some(why) => Err(ChangeError::Refused(why)),
+            Some(why) => Err(ChangeError::refused(why)),
             None => Ok(Some(v.clone())),
         },
         None => Ok(crate::rel::aim(after, id, rating)),
@@ -453,6 +480,12 @@ impl<'a> Transaction<'a, Changed> {
 
     /// Run the checks before and after; refuse if the change adds an error (by code and subject:
     /// a second error with the code and subject of one there before is added too).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Refused` when the change adds an error, `TxError::Render` when the spec
+    /// cannot be rendered, and `TxError::Unloaded` when the change would alter a file that did not
+    /// load.
     pub fn check(mut self, today: Date) -> Result<Transaction<'a, Checked>, TxError> {
         let base = &self.base;
         // The errors before are counted under the limits after: an error that only a policy or a
@@ -569,6 +602,11 @@ impl Transaction<'_, Checked> {
     }
 
     /// Write every changed file atomically (or, on a dry run, only report the diff).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `TxError::Write` when a file cannot be written or removed; the files written
+    /// before it stay written.
     pub fn commit(self) -> Result<Written, TxError> {
         let diff = self.diff();
         let changes = self.changes();

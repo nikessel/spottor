@@ -1,22 +1,26 @@
 {
-  "title": "A record no requirement names",
+  "title": "A record no requirement or guard names",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "summary": "A code record that no requirement names governs nothing, yet would still be counted and kept in step; `check` reports it.",
-    "overview": "A retired requirement counts as naming its records, so they stay with it. `spottor anchor --remove` drops a record once no requirement names it, so the error comes from hand edits. It is C012.",
+    "summary": "A code record that no requirement and no guard names governs nothing, yet would still be counted and kept in step; `check` reports it.",
+    "overview": "A retired requirement counts as naming its records, so they stay with it. An enforcer anchor of a guard names its record as a requirement's anchor does (MODEL-D045). `spottor anchor --remove` drops a record once nothing names it, so the error comes from hand edits. It is C012.",
     "refs": [
       {
         "item": "ANCHOR-D010",
         "revision": "a593816e0ad4"
+      },
+      {
+        "item": "MODEL-D045",
+        "revision": "1eb0132b5e8a"
       }
     ],
     "as_of": {
-      "revision": "9e52c0f9730e",
-      "code": "e6196ed63b85"
+      "revision": "7372d3fb6749",
+      "code": "bd8e15cc35e5"
     }
   },
   "review": {
@@ -38,6 +42,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from patch to minor as if released (batch 4): Dropping the error loosens a check."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "Built with guard anchors, dylint levels and format 0.2.0; anchored to the code and its tests, which pass."
       }
     ]
   },
@@ -209,9 +217,177 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "deferred",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "IF no requirement names a code record, THEN spottor SHALL report an error.",
+  "statement": "IF neither a requirement nor a guard names a code record, THEN spottor SHALL report an error.",
   "parents": [
     {
       "parent": "NEED-012",
@@ -247,10 +423,14 @@
     "decisions": {
       "ANCHOR-D010": {
         "revision": "a593816e0ad4"
+      },
+      "MODEL-D045": {
+        "revision": "1eb0132b5e8a"
       }
     },
     "terms": {
       "code record": "1371422e877e",
+      "guard": "3a7474d5f1e7",
       "spottor": "582a21b00904"
     }
   }

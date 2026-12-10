@@ -1,0 +1,94 @@
+{
+  "title": "A requirement held by enforcers alone",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "A prohibition has no code that implements it, so its enforcers are all that holds it; it is counted as held, not planned (ANCHOR-D018).",
+    "as_of": {
+      "revision": "b0d5d97e9375"
+    }
+  },
+  "deferrals": [
+    {
+      "act": "build",
+      "until": {
+        "event": {
+          "named": {
+            "name": "code-resumes"
+          }
+        }
+      },
+      "reason": "nikessel put off work on the code on 2026-12-07, and the spec goes first."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "deferred",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF an active requirement forbids an act and holds only enforcer anchors, THEN spottor SHALL count it as a held requirement.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "a81c25a68a51"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "ANCHOR-D018": {
+        "revision": "bb04b7fc7896"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "enforcer": "0634e4bf2df3",
+      "held requirement": "b8b37eba76a0",
+      "spottor": "582a21b00904"
+    }
+  }
+}

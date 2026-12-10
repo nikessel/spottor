@@ -110,6 +110,18 @@ pub fn object_format(repo: &Repo) -> Format {
     Format::Sha1
 }
 
+/// The bytes of a file outside the working tree, or none where it is not there.
+fn read_if_there(path: &Path) -> Result<Vec<u8>, ContentError> {
+    match fs::read(path) {
+        Ok(bytes) => Ok(bytes),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Vec::new()),
+        Err(source) => Err(ContentError::Io {
+            path: path.display().to_string(),
+            source,
+        }),
+    }
+}
+
 fn mode_of(meta: &fs::Metadata) -> EntryMode {
     if meta.file_type().is_symlink() {
         return EntryMode::Symlink;
@@ -239,19 +251,21 @@ impl<'a> Worktree<'a> {
                 ],
             )?;
             parts.push(config);
-            let mut extra: Vec<PathBuf> = Vec::new();
-            if let Some(common) = self.repo.common_dir() {
-                extra.push(common.join("info").join("attributes"));
-            }
-            let home = std::env::var_os("HOME").map(PathBuf::from);
-            let xdg = std::env::var_os("XDG_CONFIG_HOME")
-                .map(PathBuf::from)
-                .or_else(|| home.as_ref().map(|h| h.join(".config")));
-            if let Some(x) = xdg {
-                extra.push(x.join("git").join("attributes"));
-            }
+            // The repository's own attributes file and the user's: a file that is not there, or a
+            // user's directory that is unknown, counts as empty.
+            let extra = [
+                self.repo
+                    .common_dir()
+                    .map(|c| c.join("info").join("attributes")),
+                self.repo
+                    .user_config()
+                    .map(|x| x.join("git").join("attributes")),
+            ];
             for p in extra {
-                parts.push(fs::read(&p).unwrap_or_default());
+                parts.push(match p {
+                    Some(p) => read_if_there(&p)?,
+                    None => Vec::new(),
+                });
             }
             for f in self.files()? {
                 if f == ".gitattributes" || f.ends_with("/.gitattributes") {
@@ -309,6 +323,11 @@ impl<'a> Worktree<'a> {
     /// The blob id of a file as git would store it: its bytes after git's filters (line
     /// endings, `ident`, a working-tree encoding, a filter driver such as Git LFS), in the
     /// repository's object format. A symlink's blob is its target.
+    ///
+    /// # Errors
+    ///
+    /// Fails as `Worktree::blobs` does, and with `ContentError::Git` when git names no id for the
+    /// file.
     pub fn blob(&self, rel: &str) -> Result<ObjectId, ContentError> {
         let ids = self.blobs(&[rel])?;
         ids.into_iter().next().ok_or_else(|| ContentError::Git {
@@ -319,12 +338,18 @@ impl<'a> Worktree<'a> {
 
     /// The blob ids of files, as [`Worktree::blob`]; a file that looks as it did when hashed is
     /// not read, and the rest go to git together.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Io` when a file cannot be read, with `ContentError::NoGit` when
+    /// git is needed and absent, and with `ContentError::Git` when git fails on the repository,
+    /// fails to hash, or names no id for a file.
     pub fn blobs(&self, rels: &[&str]) -> Result<Vec<ObjectId>, ContentError> {
         self.usable()?;
         let mut h = self.hashes()?;
         let mut out: Vec<Option<ObjectId>> = vec![None; rels.len()];
-        let mut stale: Vec<(usize, Stat)> = Vec::new();
-        for (i, rel) in rels.iter().enumerate() {
+        let mut stale: Vec<(&mut Option<ObjectId>, &str, Stat)> = Vec::new();
+        for (slot, rel) in out.iter_mut().zip(rels) {
             let meta = fs::symlink_metadata(self.repo.root.join(rel)).map_err(|source| {
                 ContentError::Io {
                     path: (*rel).to_owned(),
@@ -337,23 +362,23 @@ impl<'a> Worktree<'a> {
                 if h.own.entries.remove(*rel).is_some() {
                     h.changed = true;
                 }
-                out[i] = Some(id);
+                *slot = Some(id);
             } else if let Some(id) = h.own.fresh(rel, &stat) {
-                out[i] = Some(id);
+                *slot = Some(id);
             } else {
-                stale.push((i, stat));
+                stale.push((slot, rel, stat));
             }
         }
         let paths: Vec<(&str, bool)> = stale
             .iter()
-            .map(|(i, stat)| (rels[*i], stat.mode == EntryMode::Symlink.bits()))
+            .map(|(_, rel, stat)| (*rel, stat.mode == EntryMode::Symlink.bits()))
             .collect();
         let ids = self.hash_files(&paths)?;
-        for ((i, stat), id) in stale.into_iter().zip(ids) {
+        for ((slot, rel, stat), id) in stale.into_iter().zip(ids) {
             // The stat taken before hashing: a file changed meanwhile looks changed next time.
-            h.own.entries.insert(rels[i].to_owned(), Entry { stat, id });
+            h.own.entries.insert(rel.to_owned(), Entry { stat, id });
             h.changed = true;
-            out[i] = Some(id);
+            *slot = Some(id);
         }
         out.into_iter()
             .zip(rels)
@@ -370,37 +395,40 @@ impl<'a> Worktree<'a> {
     /// symlink by its target.
     fn hash_files(&self, paths: &[(&str, bool)]) -> Result<Vec<ObjectId>, ContentError> {
         let mut out: Vec<Option<ObjectId>> = vec![None; paths.len()];
-        let mut by_git: Vec<usize> = Vec::new();
-        for (i, (rel, symlink)) in paths.iter().enumerate() {
+        let mut by_git: Vec<(&mut Option<ObjectId>, &str)> = Vec::new();
+        for (slot, (rel, symlink)) in out.iter_mut().zip(paths) {
             if *symlink || self.lister == Lister::Walk {
-                out[i] = Some(self.format.blob(&self.read(rel)?));
+                *slot = Some(self.format.blob(&self.read(rel)?));
             } else {
-                by_git.push(i);
+                by_git.push((slot, rel));
             }
         }
         // `--stdin-paths` reads one path a line and unquotes one that starts with a quote; any
         // other path is hashed on its own.
-        let (batch, single): (Vec<usize>, Vec<usize>) = by_git
+        let (batch, single): (Vec<_>, Vec<_>) = by_git
             .into_iter()
-            .partition(|i| !paths[*i].0.contains('\n') && !paths[*i].0.starts_with('"'));
+            .partition(|(_, rel)| !rel.contains('\n') && !rel.starts_with('"'));
         if !batch.is_empty() {
-            let input: String = batch.iter().map(|i| format!("{}\n", paths[*i].0)).collect();
+            let input: String = batch.iter().map(|(_, rel)| format!("{rel}\n")).collect();
             let raw = git_output(
                 &self.repo.root,
                 &["hash-object", "--stdin-paths"],
                 Some(input.as_bytes()),
             )?;
             let ids: Vec<&str> = std::str::from_utf8(&raw)
-                .unwrap_or_default()
+                .map_err(|_| ContentError::Git {
+                    args: "hash-object --stdin-paths".into(),
+                    message: "gave output that is not UTF-8".into(),
+                })?
                 .lines()
                 .collect();
-            for (n, i) in batch.iter().enumerate() {
-                out[*i] = ids.get(n).and_then(|h| ObjectId::parse(h));
+            for (n, (slot, _)) in batch.into_iter().enumerate() {
+                *slot = ids.get(n).and_then(|h| ObjectId::parse(h));
             }
         }
-        for i in single {
-            let raw = git_output(&self.repo.root, &["hash-object", "--", paths[i].0], None)?;
-            out[i] = ObjectId::parse(String::from_utf8_lossy(&raw).trim());
+        for (slot, rel) in single {
+            let raw = git_output(&self.repo.root, &["hash-object", "--", rel], None)?;
+            *slot = ObjectId::parse(String::from_utf8_lossy(&raw).trim());
         }
         out.into_iter()
             .zip(paths)
@@ -415,6 +443,11 @@ impl<'a> Worktree<'a> {
 
     /// A file's content as git would store it: its bytes, unless git's filters change them,
     /// then the blob git makes of it (written into git's object store to be read back).
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Io` when the file cannot be read, and with `ContentError::Git` or
+    /// `ContentError::NoGit` when git is needed to hash, write or read the blob and cannot.
     pub fn content(&self, rel: &str) -> Result<Vec<u8>, ContentError> {
         let bytes = self.read(rel)?;
         if self.lister == Lister::Walk {
@@ -470,6 +503,11 @@ impl<'a> Worktree<'a> {
     }
 
     /// Every content file, relative to the root, sorted.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Git` when git fails on the repository or cannot list its files,
+    /// and with `ContentError::Io` when a directory of the walk cannot be read.
     pub fn files(&self) -> Result<&[String], ContentError> {
         if let Some(f) = self.files.get() {
             return Ok(f);
@@ -541,6 +579,10 @@ impl<'a> Worktree<'a> {
     }
 
     /// The files at or below a directory.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the files cannot be listed, as `Worktree::files` does.
     pub fn files_under(&self, dir: &str) -> Result<Vec<&str>, ContentError> {
         Ok(self
             .files()?
@@ -553,6 +595,10 @@ impl<'a> Worktree<'a> {
     }
 
     /// Whether a path is a content file.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the files cannot be listed, as `Worktree::files` does.
     pub fn is_file(&self, rel: &str) -> Result<bool, ContentError> {
         Ok(self
             .files()?
@@ -561,11 +607,19 @@ impl<'a> Worktree<'a> {
     }
 
     /// Whether a path is a directory holding content.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the files cannot be listed, as `Worktree::files` does.
     pub fn is_dir(&self, rel: &str) -> Result<bool, ContentError> {
         Ok(!self.files_under(rel)?.is_empty())
     }
 
     /// The bytes of a file.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Io` when the file, or the target of a symlink, cannot be read.
     pub fn read(&self, rel: &str) -> Result<Vec<u8>, ContentError> {
         let p = self.repo.root.join(rel);
         let meta = fs::symlink_metadata(&p).map_err(|source| ContentError::Io {
@@ -594,6 +648,11 @@ impl<'a> Worktree<'a> {
 
     /// Git's tree id of a directory, as its content is now; with every tree object it is made
     /// of, so they can be written into git.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the files under the directory cannot be listed, read or hashed, as
+    /// `Worktree::files` and `Worktree::blobs` do.
     pub fn dir_tree(&self, dir: &RelPath) -> Result<(ObjectId, Vec<Vec<u8>>), ContentError> {
         #[derive(Default)]
         struct Node {
@@ -641,6 +700,11 @@ impl<'a> Worktree<'a> {
     }
 
     /// Write content into git's object store, so a later drift can show the diff from it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Git` when git fails on the repository or does not write the
+    /// object, and with `ContentError::NoGit` when there is no git binary to run.
     pub fn store(&self, kind: &str, bytes: &[u8]) -> Result<(), ContentError> {
         if !self.has_git() {
             return Ok(());
@@ -680,6 +744,11 @@ impl<'a> Worktree<'a> {
     }
 
     /// A blob git holds, by a full or abbreviated id; `None` when git does not hold it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Git` when git fails on the repository, or fails to look the blob
+    /// up or read it, and with `ContentError::NoGit` when there is no git binary to run.
     pub fn held_blob(&self, hex: &str) -> Result<Option<Vec<u8>>, ContentError> {
         if !self.has_git() || !self.holds(&format!("{hex}^{{blob}}"))? {
             return Ok(None);
@@ -688,6 +757,11 @@ impl<'a> Worktree<'a> {
     }
 
     /// The files of a tree git holds, with their blob ids; `None` when git does not hold it.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Git` when git fails on the repository, or fails to look the tree
+    /// up or list it, and with `ContentError::NoGit` when there is no git binary to run.
     pub fn held_tree(&self, hex: &str) -> Result<Option<BTreeMap<String, String>>, ContentError> {
         let spec = format!("{hex}^{{tree}}");
         if !self.has_git() || !self.holds(&spec)? {
@@ -707,6 +781,11 @@ impl<'a> Worktree<'a> {
     }
 
     /// Exact renames git knows, staged or in recent commits: old path to new path.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `ContentError::Git` when git fails on the repository, or fails to diff the index
+    /// or read the log, and with `ContentError::NoGit` when there is no git binary to run.
     pub fn renames(&self) -> Result<BTreeMap<String, String>, ContentError> {
         let mut out = BTreeMap::new();
         if !self.has_git() {

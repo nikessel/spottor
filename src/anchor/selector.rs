@@ -11,12 +11,19 @@
 
 use std::fmt;
 
+use crate::model::text::NonEmptyText;
+
 /// A path relative to the repository root, written with `/`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct RelPath(String);
 
 impl RelPath {
     /// Parse a relative path: no leading `/`, no `.` or `..` and no empty component.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `SelectorFault::BadPath` when the path is empty, starts with `/`, holds a `\`, or
+    /// has an empty, `.` or `..` component.
     pub fn parse(s: &str) -> Result<RelPath, SelectorError> {
         let ok = !s.is_empty()
             && !s.starts_with('/')
@@ -25,7 +32,7 @@ impl RelPath {
         if ok {
             Ok(RelPath(s.to_owned()))
         } else {
-            Err(SelectorError::BadPath(s.to_owned()))
+            Err(SelectorFault::BadPath.at(s))
         }
     }
 
@@ -37,9 +44,9 @@ impl RelPath {
     /// Whether `other` is this path or lies below it.
     pub fn contains(&self, other: &str) -> bool {
         other == self.0
-            || (other.len() > self.0.len()
-                && other.starts_with(&self.0)
-                && other.as_bytes()[self.0.len()] == b'/')
+            || other
+                .strip_prefix(self.0.as_str())
+                .is_some_and(|rest| rest.starts_with('/'))
     }
 
     /// The parent directory, if any.
@@ -91,24 +98,44 @@ pub enum Target {
     },
 }
 
-/// Why a selector does not parse.
+/// Why a selector does not parse: the text, and what is wrong with it.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum SelectorError {
+#[error("`{text}` {why}")]
+pub struct SelectorError {
+    /// The text that does not parse.
+    pub text: String,
+    /// What is wrong with it.
+    pub why: SelectorFault,
+}
+
+/// What is wrong with a selector's text.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum SelectorFault {
     /// A bad path.
-    #[error("`{0}` is not a path relative to the repository root (no leading `/`, no `.` or `..`)")]
-    BadPath(String),
+    #[error("is not a path relative to the repository root (no leading `/`, no `.` or `..`)")]
+    BadPath,
     /// A bad line range.
-    #[error("`{0}` is not a line range: write `FILE:FIRST-LAST` with 1 <= FIRST <= LAST")]
-    BadLines(String),
+    #[error("is not a line range: write `FILE:FIRST-LAST` with 1 <= FIRST <= LAST")]
+    BadLines,
     /// An empty part of a named path.
-    #[error("`{0}` has an empty name in its path; write `FILE::outer::inner`")]
-    BadPart(String),
+    #[error("has an empty name in its path; write `FILE::outer::inner`")]
+    BadPart,
     /// An empty heading.
-    #[error("`{0}` names no heading after `#`")]
-    BadHeading(String),
+    #[error("names no heading after `#`")]
+    BadHeading,
     /// A typed path that leads out of the repository.
-    #[error("`{0}` leads outside the repository root")]
-    LeavesRoot(String),
+    #[error("leads outside the repository root")]
+    LeavesRoot,
+}
+
+impl SelectorFault {
+    /// This fault in `text`.
+    fn at(self, text: &str) -> SelectorError {
+        SelectorError {
+            text: text.to_owned(),
+            why: self,
+        }
+    }
 }
 
 /// Split a part path at `::` outside angle brackets (`<Foo as fmt::Display>::fmt`).
@@ -164,10 +191,15 @@ fn split_path(s: &str) -> (&str, &str) {
 /// A selector typed in `base`, a directory relative to the root (`""` at the root), written
 /// relative to the root: its path joined to `base`, with `.` and `..` resolved by their text alone,
 /// so that it can name content that is gone.
+///
+/// # Errors
+///
+/// Fails with `SelectorFault::BadPath` when the path is absolute, and with
+/// `SelectorFault::LeavesRoot` when its `..` climb above the root.
 pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
     let (path, rest) = split_path(s);
     if path.starts_with('/') {
-        return Err(SelectorError::BadPath(path.to_owned()));
+        return Err(SelectorFault::BadPath.at(path));
     }
     let mut parts: Vec<&str> = base.split('/').filter(|c| !c.is_empty()).collect();
     for c in path.split('/') {
@@ -175,7 +207,7 @@ pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
             "" | "." => {}
             ".." => {
                 if parts.pop().is_none() {
-                    return Err(SelectorError::LeavesRoot(s.to_owned()));
+                    return Err(SelectorFault::LeavesRoot.at(s));
                 }
             }
             c => parts.push(c),
@@ -186,11 +218,17 @@ pub fn rebase(s: &str, base: &str) -> Result<String, SelectorError> {
 
 impl Target {
     /// Parse a selector.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `SelectorFault::BadPart`, `BadHeading` or `BadLines` when the part path, the slug
+    /// or the line range is malformed, and with `SelectorFault::BadPath` when the path is not a
+    /// relative path.
     pub fn parse(s: &str) -> Result<Target, SelectorError> {
         if let Some((file, rest)) = s.split_once("::") {
             let path = split_part_path(rest);
             if path.iter().any(String::is_empty) {
-                return Err(SelectorError::BadPart(s.to_owned()));
+                return Err(SelectorFault::BadPart.at(s));
             }
             return Ok(Target::Part {
                 file: RelPath::parse(file)?,
@@ -198,17 +236,14 @@ impl Target {
             });
         }
         if let Some((file, slug)) = s.rsplit_once('#') {
-            if slug.is_empty() {
-                return Err(SelectorError::BadHeading(s.to_owned()));
-            }
+            let slug = NonEmptyText::new(slug).map_err(|_| SelectorFault::BadHeading.at(s))?;
             return Ok(Target::Heading {
                 file: RelPath::parse(file)?,
-                slug: slug.to_owned(),
+                slug: slug.into(),
             });
         }
         if let Some((file, range)) = s.rsplit_once(':') {
-            let (first, last) =
-                parse_lines(range).ok_or_else(|| SelectorError::BadLines(s.to_owned()))?;
+            let (first, last) = parse_lines(range).ok_or_else(|| SelectorFault::BadLines.at(s))?;
             return Ok(Target::Lines {
                 file: RelPath::parse(file)?,
                 first,
@@ -315,7 +350,7 @@ mod tests {
         }
         assert_eq!(
             rebase("../../x.rs", "src"),
-            Err(SelectorError::LeavesRoot("../../x.rs".into()))
+            Err(SelectorFault::LeavesRoot.at("../../x.rs"))
         );
         assert!(rebase("/abs.rs", "src").is_err());
     }

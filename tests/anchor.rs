@@ -1,11 +1,21 @@
 //! Governed content: anchors of every kind, git's hashes, drift and its diff, moves and their fix,
 //! governed directories, spec ids in content, `which`, and the built share.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 mod support;
 
 use std::fs;
+use std::path::{Path, PathBuf};
 
 use spottor::anchor::resolve::split_lines;
 use spottor::anchor::{resolver, selector::Target};
@@ -50,7 +60,7 @@ fn an_item_is_anchored_to_a_directory_a_file_lines_a_heading_and_a_symbol() {
         .anchors
         .implementation
         .iter()
-        .map(|a| a.0.as_str())
+        .map(|a| a.as_str())
         .collect();
     assert_eq!(
         sels,
@@ -220,7 +230,7 @@ fn a_range_found_once_elsewhere_is_moved_and_fix_records_the_new_place() {
         text(&o)
     );
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/lib.rs:28-33"
     );
     assert!(lab.record("src/lib.rs:28-33").is_some());
@@ -241,7 +251,7 @@ fn fix_moves_the_anchors_of_one_spec_when_another_does_not_read() {
     assert!(out.contains("moved to src/lib.rs:28-33"), "{out}");
     assert!(out.contains("no anchor fixed in aaa"), "{out}");
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/lib.rs:28-33"
     );
 }
@@ -509,7 +519,7 @@ fn a_weaker_enforcer_may_name_a_shared_reason_the_spec_holds() {
     assert!(found[0].message.contains("`@runs`"), "{}", found[0].message);
     let mut fx = lab.fx.loaded().spec;
     fx.file.reasons.insert(
-        ReasonKey("runs".into()),
+        ReasonKey::parse("runs").unwrap(),
         "It shows only when it runs.".into(),
     );
     lab.fx.spec = fx;
@@ -560,7 +570,7 @@ fn amend_rewords_an_enforcers_reason_and_adds_the_shared_reason_it_names() {
         loaded
             .file
             .reasons
-            .get(&ReasonKey("runs".into()))
+            .get(&ReasonKey::parse("runs").unwrap())
             .map(String::as_str),
         Some("It shows only when it runs.")
     );
@@ -725,7 +735,7 @@ fn code_that_two_requirements_anchor_has_one_record() {
     assert!(code["src/util/more.rs"]["hash"].is_string(), "{code}");
     // The requirements name the code by its selector alone.
     assert_eq!(
-        lab.requirement().anchors.implementation[0].0,
+        lab.requirement().anchors.implementation[0].as_str(),
         "src/util/more.rs"
     );
     assert_eq!(lab.content_diags(), vec![]);
@@ -870,22 +880,31 @@ fn content_of_a_repository_git_fails_on_is_an_error_not_a_walk() {
     assert!(codes(&d).contains(&Code::ContentUnreadable), "{d:#?}");
 }
 
-#[test]
-fn an_unreadable_parse_cache_entry_is_built_again() {
-    let lab = lab_with_content();
-    lab.anchor(&["--impl", "src/lib.rs::pick"]);
-    let mut entries = Vec::new();
-    let mut dirs = vec![lab.root().join(".git")];
+/// The files at any depth under `dir`.
+fn files_under(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    let mut dirs = vec![dir.to_path_buf()];
     while let Some(d) = dirs.pop() {
         for e in fs::read_dir(d).unwrap() {
             let p = e.unwrap().path();
             if p.is_dir() {
                 dirs.push(p);
-            } else if p.to_string_lossy().contains("cache/parse/") {
-                entries.push(p);
+            } else {
+                files.push(p);
             }
         }
     }
+    files
+}
+
+#[test]
+fn an_unreadable_parse_cache_entry_is_built_again() {
+    let lab = lab_with_content();
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    let entries: Vec<PathBuf> = files_under(&lab.root().join(".git"))
+        .into_iter()
+        .filter(|p| p.to_string_lossy().contains("cache/parse/"))
+        .collect();
     assert!(!entries.is_empty(), "the anchor left a cache entry");
     for p in &entries {
         fs::write(p, "{ broken").unwrap();
@@ -916,7 +935,7 @@ fn a_selector_typed_in_a_subdirectory_is_read_from_there() {
         .anchors
         .implementation
         .iter()
-        .map(|a| a.0.clone())
+        .map(|a| a.as_str().to_owned())
         .collect();
     assert_eq!(sels, ["src/lib.rs::pick", "src/util/more.rs"]);
     // Removing reads the path by its text alone, so content that is gone is still named.
@@ -1059,4 +1078,182 @@ fn show_and_the_views_say_what_is_not_built() {
     lab.ok(&["anchor", &id, "--built"]);
     let out = lab.ok(&["show", &id]);
     assert!(out.contains("Built: yes"), "{out}");
+}
+
+#[test]
+fn a_guard_holds_enforcer_anchors_that_check_reads_as_a_requirements() {
+    let mut lab = lab_with_content();
+    // A spec written before guards held anchors.
+    lab.fx.spec.file.format.version = "0.1.0".parse().unwrap();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    // A write that 0.1.0 can hold keeps the version.
+    assert!(lab.fx.read("spec.json").contains("\"version\": \"0.1.0\""));
+    let out = lab.ok(&[
+        "anchor",
+        &guard,
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(
+        out.contains(&format!(
+            "{guard}: enforced (test) by src/lib.rs::tests::grows"
+        )),
+        "{out}"
+    );
+    let g = &lab.non_goal_of(&ng).guards[0];
+    assert_eq!(g.enforcer.len(), 1);
+    assert_eq!(g.enforcer[0].class, EnforcerClass::Test);
+    assert!(lab.record("src/lib.rs::tests::grows").is_some());
+    // The record is named, by the guard; nothing else is wrong.
+    assert_eq!(lab.content_diags(), vec![]);
+    // A guard with an anchor needs format 0.2.0, which the write recorded.
+    let spec_json = lab.fx.read("spec.json");
+    assert!(spec_json.contains("\"version\": \"0.2.0\""), "{spec_json}");
+
+    // Its anchor drifts, and is reported against the guard.
+    lab.write(
+        "src/lib.rs",
+        &LIB.replace(
+            "assert_eq!(f.size, 1);",
+            "assert_eq!(f.size, 1);\n        f.grow();",
+        ),
+    );
+    let d = lab.with(&[Code::AnchorDrift]);
+    assert_eq!(d.len(), 1, "{d:#?}");
+    assert!(
+        d[0].message.starts_with(&format!("{guard}: ")),
+        "{}",
+        d[0].message
+    );
+    lab.ok(&["anchor", &guard, "--review"]);
+    assert_eq!(lab.with(&[Code::AnchorDrift]), vec![]);
+
+    // `which` names the guard among what governs the file.
+    let out = lab.ok(&["which", "src/lib.rs"]);
+    assert!(out.contains(&guard), "{out}");
+
+    // Removing its last anchor drops the record and writes the guard as a sentence again.
+    let out = lab.ok(&["anchor", &guard, "--remove", "src/lib.rs::tests::grows"]);
+    assert!(
+        out.contains("dropped the record of src/lib.rs::tests::grows"),
+        "{out}"
+    );
+    let file = lab.fx.read(&format!("non-goals/{:03}.json", 1));
+    assert!(
+        file.contains("\"guards\": [\n    \"A builder adds a server.\"\n  ]"),
+        "{file}"
+    );
+}
+
+#[test]
+fn a_guard_takes_only_what_enforces_it() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    for args in [
+        vec!["--impl", "src/lib.rs::pick"],
+        vec!["--enforcer", "test:src/lib.rs::tests::grows", "--why", "w"],
+        vec!["--unbuilt", "all of it"],
+    ] {
+        let mut all = vec!["anchor", guard.as_str()];
+        all.extend(args);
+        let o = lab.run(&all);
+        assert_eq!(o.status.code(), Some(2), "{all:?}: {}", text(&o));
+        assert!(text(&o).contains("for a requirement"), "{}", text(&o));
+    }
+    let o = lab.run(&[
+        "anchor",
+        &format!("{ng}/g2"),
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(!o.status.success());
+    assert!(text(&o).contains("has 1 guards"), "{}", text(&o));
+    let o = lab.run(&[
+        "anchor",
+        &ng.to_string(),
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    assert!(!o.status.success());
+    assert!(
+        text(&o).contains("only a requirement, or a guard"),
+        "{}",
+        text(&o)
+    );
+}
+
+#[test]
+fn check_fix_moves_a_guards_anchor() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    lab.anchor(&["--impl", "src/lib.rs::pick"]);
+    lab.ok(&["anchor", &guard, "--enforcer", "analysis:src/util/more.rs"]);
+    lab.commit();
+    git(
+        &lab.root(),
+        &["mv", "src/util/more.rs", "src/util/moved.rs"],
+    );
+    lab.commit();
+    let out = lab.ok(&["check", "--fix"]);
+    assert!(
+        out.contains(&format!(
+            "{guard}: the anchor src/util/more.rs moved to src/util/moved.rs"
+        )),
+        "{out}"
+    );
+    let g = &lab.non_goal_of(&ng).guards[0];
+    assert_eq!(g.enforcer[0].selector.as_str(), "src/util/moved.rs");
+}
+
+#[test]
+fn show_and_the_views_list_each_guard_with_its_enforcers() {
+    let mut lab = lab_with_content();
+    let ng = lab.non_goal(1);
+    let guard = format!("{ng}/g1");
+    let out = lab.ok(&["show", &ng.to_string()]);
+    assert!(
+        out.contains(&format!(
+            "Guards:\n  {guard} A builder adds a server.\n    enforced by nothing anchored"
+        )),
+        "{out}"
+    );
+    lab.ok(&["render"]);
+    let views = lab.fx.spec_dir().join("views");
+    let needs = fs::read_to_string(views.join("needs.md")).unwrap();
+    assert!(
+        needs.contains(&format!("- **{guard}:** A builder adds a server.\n")),
+        "{needs}"
+    );
+    lab.ok(&[
+        "anchor",
+        &guard,
+        "--enforcer",
+        "test:src/lib.rs::tests::grows",
+    ]);
+    let out = lab.ok(&["show", &ng.to_string()]);
+    assert!(
+        out.contains(&format!(
+            "  {guard} A builder adds a server.\n    enforced by test: src/lib.rs::tests::grows"
+        )),
+        "{out}"
+    );
+    let json: serde_json::Value =
+        serde_json::from_str(&lab.ok(&["--format", "json", "show", &ng.to_string()])).unwrap();
+    assert_eq!(json["guards"][0]["id"], guard.as_str(), "{json}");
+    assert_eq!(
+        json["guards"][0]["enforcers"][0], "test: src/lib.rs::tests::grows",
+        "{json}"
+    );
+    lab.ok(&["render"]);
+    let needs = fs::read_to_string(views.join("needs.md")).unwrap();
+    assert!(
+        needs.contains(&format!(
+            "- **{guard}:** A builder adds a server. Enforced by: test: "
+        )),
+        "{needs}"
+    );
 }

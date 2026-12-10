@@ -1,0 +1,122 @@
+{
+  "title": "What a guard of a non-goal may hold",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "What a **guard** of a non-goal may hold besides its sentence. A guard names something a builder would likely add unasked; some of these a lint can catch, such as a use of the network, and the question is where that lint is anchored.",
+    "overview": "A **non-goal** (`WONT-NNN`) says what the product will not do, and its **guards** each name an addition a builder would likely make unasked (MODEL-R016). A guard is a sentence, and nothing holds it but review.\n\nMODEL-D044 makes each rule a lint checks a precise requirement under a decision. Some lints block exactly what a guard names: WONT-002 says spottor reaches no network, and a lint can forbid `std::net` and every crate that speaks to the network.\n\nIt touches the anchor command, the checks of anchors, `which`, the records of code, the views and the format of a non-goal.",
+    "detail": "**Scenario.** WONT-002's one guard reads: \"A builder lets spottor check links, look for updates or fetch data over the network.\" A lint that forbids `std::net` and a list of network crates fails the build when a builder does it.\n\n**Hard cases.**\n- *A guard no lint can catch*, such as a feature a builder adds; most guards are of this kind.\n- *Naming a guard.* Guards are a list of sentences with no id each; a name by place moves when a guard is put in before another.\n- *Which classes fit.* A guard names a breach, not a behaviour, so nothing implements it; only what fails on the breach fits.\n- *Older builds.* A guard that holds more than a sentence is a new shape in the files (STORE-D015 rules how the format version moves).",
+    "record": "On 2026-12-05 the agent's plan for an area of practices held by lints (outside the repository) listed, among the points it would settle unless nikessel objected, that a non-goal's guard may gain an anchored lint, named `WONT-NNN/gN`, with a guard that has none still allowed. The worked example was WONT-002 and a lint that forbids `std::net`.",
+    "refs": [
+      {
+        "item": "MODEL-D044",
+        "revision": "2d72e75c4b18"
+      },
+      {
+        "item": "MODEL-R016",
+        "revision": "ea90ad4fc43e"
+      },
+      {
+        "item": "WONT-002",
+        "revision": "dc87b5a626b1"
+      },
+      {
+        "item": "STORE-D015",
+        "revision": "4b9447d06f07"
+      }
+    ],
+    "as_of": {
+      "revision": "1eb0132b5e8a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "May a guard of a non-goal hold anchors at what fails when a builder adds what it names, such as a lint that forbids `std::net`?",
+  "options": {
+    "any-item": {
+      "summary": "Any item may hold anchors, as the widest option of ANCHOR-Q004 asks, so guards hold them with the rest.",
+      "gain": "A decision or a need can point at the code it bears on, and guards need no rule of their own.",
+      "cost": "Drift, `which`, code records and the views handle anchors on every kind, for kinds that no one has asked to anchor; it answers an open question on the way."
+    },
+    "enforcer-anchors": {
+      "summary": "A guard may hold enforcer anchors, each with its class, and is named `WONT-NNN/gN` by its place in the list, from 1. A guard with none stays allowed.",
+      "gain": "The lint sits beside the sentence it keeps; `check` reports it when it drifts, is lost or stops denying; the non-goal needs no second item.",
+      "cost": "A guard's place becomes part of its name, so a guard put in before it renames it; guards gain a second form on disk, which older builds cannot read; every check of anchors reaches guards too.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor anchor WONT-002/g1 --enforcer analysis:src/main.rs::lints::spottor_lints::no_network"
+        }
+      ]
+    },
+    "required": {
+      "summary": "Every guard must hold an enforcer anchor, and a guard with none is an error.",
+      "gain": "Every guard is held by the build or a test, so no non-goal rests on a sentence alone.",
+      "cost": "Many additions that a builder might make, such as a feature, have no lint that can catch them; such a non-goal could not be written."
+    },
+    "sentence": {
+      "summary": "A guard stays a sentence. What fails when a builder adds what it names is anchored by a requirement that refines the non-goal, stated in the negative.",
+      "gain": "Non-goals and the format do not change; the requirement states what its lint flags, as MODEL-D044 asks of every lint rule.",
+      "cost": "Each addition a lint blocks is said twice, as a guard and as a requirement in the negative, and the two are kept in step by hand; a requirement that only repeats a guard adds an item to review.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "WONT-002  guard: A builder lets spottor ... fetch data over the network.\nDEV-R0xx  refines WONT-002: no module of spottor names `std::net`   (analysis at the lint)"
+        }
+      ]
+    }
+  },
+  "ruling": "A guard may hold enforcer anchors at what fails when a builder adds what it names, and a guard with none stays allowed.",
+  "chosen": {
+    "key": "enforcer-anchors",
+    "because": "The lint is then anchored with the sentence it keeps, and a guard no lint can hold stays as it is."
+  },
+  "rejected": {
+    "any-item": "It gives anchors to every kind when only guards were asked for, and ANCHOR-Q004 is still open.",
+    "required": "Many guards name something that no lint can find, such as a command a builder adds.",
+    "sentence": "The lint would be anchored on a second item that repeats the guard, and the two could drift apart."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "builder": "b33a06d6eefd",
+      "enforcer": "0634e4bf2df3",
+      "guard": "3a7474d5f1e7"
+    }
+  }
+}

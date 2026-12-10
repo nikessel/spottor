@@ -1,0 +1,108 @@
+{
+  "title": "No indexing outside tests",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "An index out of range crashes the run; `get` returns an `Option` the code must handle.",
+    "overview": "The lint `clippy::indexing_slicing` flags indexing and slicing with `[]` that can panic, such as `v[i]` and `s[a..b]` on a slice, an array or a `Vec`; an index into an array that the compiler knows is in range is not flagged. `clippy.toml` lets tests do it (`allow-indexing-slicing-in-tests = true`), so the lint flags it only outside a `#[test]` function and a `#[cfg(test)]` module.",
+    "as_of": {
+      "revision": "9c81fc940c78",
+      "code": "7ee1ef5f941e"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT index or slice a value with `[]` outside its tests.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::indexing_slicing"
+      },
+      {
+        "class": "analysis",
+        "selector": "clippy.toml:4"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D007": {
+        "revision": "3b0ae27e3427"
+      }
+    },
+    "terms": {
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}

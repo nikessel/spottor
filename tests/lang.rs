@@ -1,7 +1,16 @@
 //! The controlled language: each check on a fixture spec that triggers it and one that does not,
 //! and the commands `lint-text`, `term` and `word` through the binary.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use std::fs;
@@ -83,7 +92,7 @@ fn a_word_in_no_dictionary_and_no_vocabulary_is_an_error() {
     assert_eq!(lang_codes(&f), vec![]);
     vocabulary(&f, &[]);
     f.spec.dictionary.insert(
-        TermName("frob".into()),
+        TermName::parse("frob").unwrap(),
         Term {
             kind: TermKind::Verb {
                 third: "frobs".into(),
@@ -99,8 +108,8 @@ fn a_word_in_no_dictionary_and_no_vocabulary_is_an_error() {
     f.spec.requirements.get_mut(&id).unwrap().statement =
         "WHEN fixture frobs it, fixture SHALL do it.".into();
     f.spec.requirements.get_mut(&id).unwrap().cites.terms = [(
-        TermName("frob".into()),
-        f.spec.dictionary[&TermName("frob".into())].revision(),
+        TermName::parse("frob").unwrap(),
+        f.spec.dictionary[&TermName::parse("frob").unwrap()].revision(),
     )]
     .into();
     assert_eq!(lang_codes(&f), vec![]);
@@ -272,7 +281,7 @@ fn a_subject_the_spec_does_not_declare_is_an_error() {
         .unwrap()
         .dictionary
         .insert(
-            TermName("index".into()),
+            TermName::parse("index").unwrap(),
             Term {
                 kind: TermKind::System,
                 definition: "The one that does it.".into(),
@@ -281,8 +290,8 @@ fn a_subject_the_spec_does_not_declare_is_an_error() {
         );
     let pins = &mut f.spec.requirements.get_mut(&r).unwrap().cites.terms;
     pins.insert(
-        TermName("index".into()),
-        f.spec.areas[&code("CORE")].dictionary[&TermName("index".into())].revision(),
+        TermName::parse("index").unwrap(),
+        f.spec.areas[&code("CORE")].dictionary[&TermName::parse("index").unwrap()].revision(),
     );
     f.spec.requirements.get_mut(&r).unwrap().statement = "the index SHALL do it.".into();
     assert_eq!(lang_codes(&f), vec![]);
@@ -332,7 +341,10 @@ fn a_response_that_joins_two_acts_is_a_warning_unless_the_item_allows_it() {
         .unwrap()
         .core
         .allow
-        .insert(Code::JoinedActs, "The two are one aim.".into())
+        .insert(
+            Code::JoinedActs,
+            spottor::model::text::NonEmptyText::new("The two are one aim.").unwrap(),
+        )
         .unwrap();
     assert_eq!(lang_codes(&f), vec![]);
     // A need's response, what follows `to`, is held to one act as well.
@@ -378,7 +390,10 @@ fn a_term_only_another_area_defines_is_an_error() {
         .get_mut(&code("OTHER"))
         .unwrap()
         .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+        .insert(
+            TermName::parse("ledger").unwrap(),
+            noun("ledgers", "Where it is."),
+        );
     let r = requirement(&mut f, need, "fixture SHALL do the ledgers.");
     let found = lang(&f);
     assert_eq!(
@@ -394,9 +409,9 @@ fn a_term_only_another_area_defines_is_an_error() {
         .get_mut(&code("CORE"))
         .unwrap()
         .dictionary
-        .insert(TermName("ledger".into()), mine);
+        .insert(TermName::parse("ledger").unwrap(), mine);
     f.spec.requirements.get_mut(&r).unwrap().cites.terms =
-        [(TermName("ledger".into()), rev)].into();
+        [(TermName::parse("ledger").unwrap(), rev)].into();
     assert_eq!(lang_codes(&f), vec![]);
 }
 
@@ -430,11 +445,13 @@ fn a_spec_may_define_a_built_in_term_again() {
     // The spec's own definition is the one its statements read, and record.
     let own = noun("spikes", "It is its own.");
     let rev = own.revision();
-    f.spec.dictionary.insert(TermName("spike".into()), own);
+    f.spec
+        .dictionary
+        .insert(TermName::parse("spike").unwrap(), own);
     assert_eq!(lang_codes(&f), vec![Code::UnrecordedTerm]);
     assert_eq!(
         spottor::lang::used_terms(&f.spec, &ItemId::Requirement(r.clone())),
-        Some([(TermName("spike".into()), rev)].into())
+        Some([(TermName::parse("spike").unwrap(), rev)].into())
     );
     spottor::lang::record_terms(&mut f.spec, &ItemId::Requirement(r));
     assert_eq!(lang_codes(&f), vec![]);
@@ -443,22 +460,23 @@ fn a_spec_may_define_a_built_in_term_again() {
 #[test]
 fn a_new_definition_makes_each_item_using_the_term_due() {
     let (mut f, need) = base();
-    f.spec
-        .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    f.spec.dictionary.insert(
+        TermName::parse("ledger").unwrap(),
+        noun("ledgers", "Where it is."),
+    );
     let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
-    let id = ItemId::Requirement(r);
+    let id = ItemId::Requirement(r.clone());
     spottor::lang::record_terms(&mut f.spec, &id);
     assert_eq!(lang_codes(&f), vec![]);
     assert_eq!(spottor::lang::stale_terms(&f.spec, &id), vec![]);
     f.spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .definition = "Where it was.".into();
     let stale = spottor::lang::stale_terms(&f.spec, &id);
     assert_eq!(stale.len(), 1);
-    assert_eq!(stale[0].name, TermName("ledger".into()));
+    assert_eq!(stale[0].name, TermName::parse("ledger").unwrap());
     let found = lang(&f);
     assert_eq!(
         found.iter().map(|d| d.code).collect::<Vec<_>>(),
@@ -466,12 +484,9 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
     );
     assert_eq!(found[0].subject, Subject::Item(id.clone()));
     // A deferred review holds the warning back.
-    let ItemId::Requirement(r) = &id else {
-        unreachable!()
-    };
     f.spec
         .requirements
-        .get_mut(r)
+        .get_mut(&r)
         .unwrap()
         .core
         .deferrals
@@ -486,9 +501,10 @@ fn a_new_definition_makes_each_item_using_the_term_due() {
 #[test]
 fn a_new_definition_leaves_a_retired_item_alone() {
     let (mut f, need) = base();
-    f.spec
-        .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    f.spec.dictionary.insert(
+        TermName::parse("ledger").unwrap(),
+        noun("ledgers", "Where it is."),
+    );
     let r = requirement(&mut f, need, "fixture SHALL do the ledger.");
     let id = ItemId::Requirement(r.clone());
     spottor::lang::record_terms(&mut f.spec, &id);
@@ -499,7 +515,7 @@ fn a_new_definition_leaves_a_retired_item_alone() {
         };
     f.spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .definition = "Where it was.".into();
     // No review can be recorded on a retired item, so nothing is due.
@@ -509,12 +525,14 @@ fn a_new_definition_leaves_a_retired_item_alone() {
 #[test]
 fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
     let (mut f, need) = base();
-    f.spec
-        .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
-    f.spec
-        .dictionary
-        .insert(TermName("book".into()), noun("books", "Where it is."));
+    f.spec.dictionary.insert(
+        TermName::parse("ledger").unwrap(),
+        noun("ledgers", "Where it is."),
+    );
+    f.spec.dictionary.insert(
+        TermName::parse("book").unwrap(),
+        noun("books", "Where it is."),
+    );
     let r = requirement(&mut f, need, "fixture SHALL do the ledgers.");
     spottor::lang::record_terms(&mut f.spec, &ItemId::Requirement(r.clone()));
     f.spec
@@ -527,10 +545,10 @@ fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
     assert_eq!(lang_codes(&f), vec![]);
     f.spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .status = TermStatus::Deprecated {
-        replacement: TermName("book".into()),
+        replacement: TermName::parse("book").unwrap(),
     };
     let found = lang(&f);
     // In the statement and in the prose; the definition did not change, so nothing is due.
@@ -542,10 +560,10 @@ fn a_deprecated_term_in_use_is_a_warning_that_names_its_replacement() {
     // A replacement that is no term is an error of the dictionary.
     f.spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .status = TermStatus::Deprecated {
-        replacement: TermName("tome".into()),
+        replacement: TermName::parse("tome").unwrap(),
     };
     assert!(lang_codes(&f).contains(&Code::UnknownReplacement));
 }
@@ -902,9 +920,10 @@ fn word_adds_and_removes_plain_words_and_refuses_a_removal_still_in_use() {
 fn a_new_definition_makes_a_need_using_the_term_due() {
     use spottor::review::due::{Cause, Cited, Dueable, due};
     let (mut f, need) = base();
-    f.spec
-        .dictionary
-        .insert(TermName("ledger".into()), noun("ledgers", "Where it is."));
+    f.spec.dictionary.insert(
+        TermName::parse("ledger").unwrap(),
+        noun("ledgers", "Where it is."),
+    );
     f.spec.needs.get_mut(&need).unwrap().statement = "Each user keeps a ledger.".into();
     let id = ItemId::Need(need);
     spottor::lang::record_terms(&mut f.spec, &id);
@@ -919,13 +938,13 @@ fn a_new_definition_makes_a_need_using_the_term_due() {
     assert_eq!(due_now(&f), Vec::<Vec<Cause>>::new());
     f.spec
         .dictionary
-        .get_mut(&TermName("ledger".into()))
+        .get_mut(&TermName::parse("ledger").unwrap())
         .unwrap()
         .definition = "Where it was.".into();
     assert_eq!(
         due_now(&f),
         vec![vec![Cause::Changed {
-            target: Cited::Term(TermName("ledger".into())),
+            target: Cited::Term(TermName::parse("ledger").unwrap()),
             rephrased: false,
         }]]
     );

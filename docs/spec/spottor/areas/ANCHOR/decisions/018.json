@@ -1,0 +1,133 @@
+{
+  "title": "How a requirement held only by enforcers is counted",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "How spottor counts a requirement that says what the code must not do and is held only by enforcers, such as a lint. No code implements a prohibition, so today it counts as planned though every run of its enforcer proves it.",
+    "overview": "A requirement is **built** once it has an implementation anchor, and **planned** while it has none (ANCHOR-D012). Each of the 36 requirements of the DEV area forbids an act and holds only enforcer anchors: the deny line at the crate root, the row of the lint's configuration, and the lint's fixture. A guard of a non-goal has the same shape (MODEL-D045).\n\nIt bears on what done means for a requirement (ANCHOR-Q002).",
+    "detail": "**Scenario.** DEV-R005 forbids a panic in library code; a lint denies it, with a fixture that proves the lint fires. `check` counts DEV-R005 as planned, beside requirements nobody has started.\n\n**Hard cases.**\n- **A prohibition with code that implements it**, such as a refusal path: it has an implementation anchor and counts as built, as before.\n- **A requirement held by enforcers that does not forbid an act**: it stays planned; enforcers alone do not build what a requirement asks to be done.\n\n**Effort.** A rule in the anchor checks and the count, a term, and the views; built when the work on the code resumes.",
+    "record": "Found while the DEV area was anchored (code/spottor 7db328c to 325c2a7, 2026-12-05) and put to nikessel as batch 13, point 2, suggesting `held`. nikessel answered `held` in chat on 2026-12-07.",
+    "refs": [
+      {
+        "item": "ANCHOR-D012",
+        "revision": "edc0508112df"
+      },
+      {
+        "item": "MODEL-D045",
+        "revision": "1eb0132b5e8a"
+      },
+      {
+        "item": "ANCHOR-Q002",
+        "revision": "505815659e27"
+      },
+      {
+        "item": "ANCHOR-R013",
+        "revision": "32d029a35d7f"
+      }
+    ],
+    "as_of": {
+      "revision": "bb04b7fc7896"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How should spottor count a requirement that forbids an act and is held by enforcers alone?",
+  "options": {
+    "config-anchor": {
+      "summary": "Anchor the implementation at the deny line of the crate root or the row of the lint's configuration.",
+      "gain": "No change to spottor; the requirement counts as built at once.",
+      "cost": "An anchor that says implemented here points at a line of configuration, which bends what an implementation anchor means.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "implementation: src/lib.rs (deny line)"
+        }
+      ]
+    },
+    "held": {
+      "summary": "A third state, held: a requirement whose statement forbids an act and whose anchors are all enforcer anchors is counted apart from built and planned.",
+      "gain": "It says what is true: nothing is built, and the rule holds; a reader tells a rule a lint holds from one not started.",
+      "cost": "A rule in the anchor checks, a term in the dictionary, and the views and counts learn a third state.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "249 of 290 active requirements built, 36 held, 4 planned"
+        }
+      ]
+    },
+    "planned": {
+      "summary": "Leave it planned, as `check` counts it today.",
+      "gain": "No change to spottor.",
+      "cost": "The count of built understates the spec by 36 here, and a reader cannot tell held by a lint from not started.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "249 of 286 active requirements built, 36 planned"
+        }
+      ]
+    }
+  },
+  "ruling": "A requirement that forbids an act and holds only enforcer anchors is held, and is counted apart from built and planned requirements.",
+  "chosen": {
+    "key": "held",
+    "because": "Nothing is built for such a requirement, yet its enforcers show on every run that it holds."
+  },
+  "rejected": {
+    "config-anchor": "An implementation anchor would then point at a line of configuration, and a count of built would no longer say what code exists.",
+    "planned": "A reader could not tell a rule a lint holds from one with no work done on it."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "ANCHOR-D012": {
+        "revision": "edc0508112df"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "enforcer": "0634e4bf2df3"
+    }
+  }
+}

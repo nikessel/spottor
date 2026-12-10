@@ -1,0 +1,102 @@
+{
+  "title": "Whether a first anchor makes a context due",
+  "status": {
+    "active": {
+      "since": "2026-12-07"
+    }
+  },
+  "context": {
+    "summary": "Whether anchoring a requirement to code for the first time makes its context due for another look. A context written before the code meets the code then, but the person anchoring has just read both.",
+    "overview": "REVIEW-R022 makes a context due when its item is rephrased, its anchored code changes, or an item it refers to changes (R005 `context-due`). The code part follows the hashes in `code.json`. Today a new anchor counts as a change, so every requirement anchored after its context was written comes back once.",
+    "detail": "**Scenario.** The 36 requirements of the DEV area were written, then anchored to the lints that hold them. R005 fired on all 36 though no code changed: the anchors were new. The agent marked each context reviewed by hand.\n\n**Hard cases.**\n- **A second anchor added later** to a requirement already anchored: the new code is first anchored too, so it marks the context current for that code, while other reasons stay due.\n- **Anchored code that changes after the anchor**: due, as before.",
+    "record": "Found while the DEV area was anchored (code/spottor 325c2a7, 2026-12-05) and put to nikessel as batch 13, point 3, suggesting `due`. nikessel answered no in chat on 2026-12-07: when code is first anchored, the person anchoring has just read it against the requirement, so the anchor itself is the review.",
+    "refs": [
+      {
+        "item": "REVIEW-R022",
+        "revision": "1878336eca5d"
+      },
+      {
+        "item": "REVIEW-D022",
+        "revision": "1ab6c1a4d52e"
+      }
+    ],
+    "as_of": {
+      "revision": "5a97f728e93e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-07",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does a first anchor count as a change of the anchored code that makes a context due?",
+  "options": {
+    "current": {
+      "summary": "No: the first anchor of code marks the context current for that code; only a later change to code it was already anchored to makes the context due.",
+      "gain": "A spec written before its code asks for no review at each anchor; the review falls where the person anchoring has just read the code.",
+      "cost": "A context written before the code is compared with that code only by the person who anchors it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "spottor anchor DEV-R005 ... -> context of DEV-R005 current"
+        }
+      ]
+    },
+    "due": {
+      "summary": "Yes, as now: a first anchor counts as a change of the anchored code, and the context is due.",
+      "gain": "A context written ahead of the code is read again the moment it meets the code, which is when it most often turns out wrong.",
+      "cost": "Every requirement written before its code asks for one review it rarely needs; 36 here at once.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error[R005]: the context of DEV-R005 is due for another look: its anchored code changed"
+        }
+      ]
+    }
+  },
+  "ruling": "The first anchor of code marks the context of its requirement current for that code; only a later change to anchored code makes it due.",
+  "chosen": {
+    "key": "current",
+    "because": "The person who anchors code has just read it against the requirement, so the anchor itself is the review."
+  },
+  "rejected": {
+    "due": "The person anchoring has just done that review, so a second one asks for work already done."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "REVIEW-D022": {
+        "revision": "1ab6c1a4d52e"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "code": "f61ccb9bc58e",
+      "context": "12064106e223",
+      "due": "94e0121abe21"
+    }
+  }
+}

@@ -275,11 +275,72 @@ impl Code {
             .copied()
             .find(|c| c.id() == key || c.name() == key)
     }
+
+    /// The code id or name (and group name, with `groups`) nearest a key that names none, when
+    /// one is close enough to be what was meant: at most a third of the key's length of edits
+    /// away, and at least one.
+    pub fn nearest(key: &str, groups: bool) -> Option<&'static str> {
+        let codes = Code::ALL.iter().flat_map(|c| [c.id(), c.name()]);
+        let groups = Group::ALL.iter().filter(|_| groups).map(|g| g.name());
+        let most = (key.chars().count() / 3).max(1);
+        codes
+            .chain(groups)
+            .map(|n| (edits(key, n), n))
+            .filter(|(d, _)| *d <= most)
+            .min()
+            .map(|(_, n)| n)
+    }
+}
+
+/// `; did you mean `NEAREST`?` when there is a nearest key, else nothing.
+pub(crate) fn did_you_mean(nearest: Option<&str>) -> String {
+    nearest.map_or_else(String::new, |n| format!("; did you mean `{n}`?"))
+}
+
+/// The edits (insert, delete or replace one character) that turn `a` into `b`.
+fn edits(a: &str, b: &str) -> usize {
+    let b: Vec<char> = b.chars().collect();
+    let mut row: Vec<usize> = (0..=b.len()).collect();
+    for (i, ca) in a.chars().enumerate() {
+        let mut diagonal = i;
+        let mut left = i + 1;
+        let mut next = Vec::with_capacity(row.len());
+        next.push(left);
+        for (cb, up) in b.iter().zip(row.iter().skip(1)) {
+            left = (diagonal + usize::from(ca != *cb))
+                .min(up + 1)
+                .min(left + 1);
+            diagonal = *up;
+            next.push(left);
+        }
+        row = next;
+    }
+    row.last().copied().unwrap_or(b.len())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn edits_count_inserts_deletes_and_replacements() {
+        assert_eq!(edits("", ""), 0);
+        assert_eq!(edits("abc", ""), 3);
+        assert_eq!(edits("", "abc"), 3);
+        assert_eq!(edits("kitten", "sitting"), 3);
+        assert_eq!(edits("flaw", "lawn"), 2);
+    }
+
+    #[test]
+    fn a_near_miss_names_the_key_meant() {
+        assert_eq!(
+            Code::nearest("malformed-fiel", false),
+            Some(Code::MalformedFile.name())
+        );
+        assert_eq!(Code::nearest("strickt", true), Some("strict"));
+        assert_eq!(Code::nearest("strickt", false), None);
+        assert_eq!(Code::nearest("nope", true), None);
+    }
 
     #[test]
     fn ids_and_names_are_unique() {

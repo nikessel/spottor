@@ -1,7 +1,16 @@
 //! Automation through the library: ceilings with risk, the default mode, items above a lowered
 //! ceiling, the reports, the code mode, the activity log and its checks.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] // test helpers fail loudly
+#![expect(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "test helpers fail loudly"
+)]
 
+#[expect(
+    dead_code,
+    reason = "each test crate uses only some of the shared fixtures"
+)]
 mod fixtures;
 
 use jiff::{SignedDuration, Timestamp};
@@ -26,7 +35,7 @@ use spottor::store::Config;
 use spottor::store::load::Outcome;
 use spottor::write::{Touch, Transaction, TxError, Writer};
 
-use fixtures::{Fixture, code, codes, mode, n, today};
+use fixtures::{Fixture, code, codes, mode, n, now, today};
 
 fn person(mode: Option<Mode>) -> Writer {
     Writer {
@@ -97,7 +106,7 @@ fn open(f: &Fixture) -> (Config, Registry) {
 /// Amend CORE-R001 at a mode, through the transaction.
 fn amend_requirement(f: &Fixture, mode: Mode) -> Result<(), TxError> {
     let (config, registry) = open(f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false)?;
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now())?;
     tx.apply(&person(Some(mode)), |spec| {
         let id = req();
         spec.requirements.get_mut(&id).unwrap().core.title = "Renamed".into();
@@ -124,7 +133,7 @@ fn a_write_naming_no_mode_records_autonomous_whatever_the_working_mode() {
     );
     f.save();
     let (config, registry) = open(&f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     let d: ItemId = "CORE-D001".parse().unwrap();
     let dd = d.clone();
     tx.apply(&person(None), move |spec| {
@@ -145,8 +154,9 @@ fn a_write_naming_no_mode_records_autonomous_whatever_the_working_mode() {
 fn load_with_autonomy(file: &str, autonomy: serde_json::Value) -> Vec<Diagnostic> {
     let f = fixture();
     f.save();
-    let mut v: serde_json::Value = serde_json::from_str(&f.read(file)).unwrap();
-    v["autonomy"] = autonomy;
+    let mut v: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(&f.read(file)).unwrap();
+    v.insert("autonomy".to_owned(), autonomy);
     f.write_raw(file, &serde_json::to_string_pretty(&v).unwrap());
     let d = match f.outcome() {
         Outcome::Loaded(l) => l.diagnostics,
@@ -292,7 +302,7 @@ fn an_item_written_above_a_lowered_ceiling_is_reported_until_reviewed() {
 
     // Lowering the ceiling is a write like any other: reported, not refused.
     let (config, registry) = open(&f);
-    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false).unwrap();
+    let tx = Transaction::open(&f.repo(), &f.spec_dir(), &config, &registry, false, now()).unwrap();
     tx.apply(&person(Some(mode("facts_only"))), |spec| {
         spec.file.autonomy.ceiling = Rung::Recommend;
         Ok(vec![Touch::Setup(WriteAct::Setup)])
@@ -368,7 +378,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     f.spec.requirements.get_mut(&req()).unwrap().risk = Risk::High;
     f.save();
     let w = person(None);
-    let sel = |s: &str| Selector(s.into());
+    let sel = |s: &str| Selector::new(s).unwrap();
     let hash = ContentHash::parse("0123456789ab").unwrap();
     let name = |spec: &mut Spec, s: &str| {
         let r = spec.requirements.get_mut(&req()).unwrap();
@@ -378,7 +388,7 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     let declared = mode("recommend:agent_first:took");
     let r = record_code(
         &mut f.spec,
-        &req(),
+        &ItemId::Requirement(req()),
         &sel("src/a.rs"),
         hash.clone(),
         Some(&declared),
@@ -394,11 +404,18 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     );
     let mut spec = f.loaded().spec;
     // Linking again without a mode keeps the record's; declaring one changes it.
-    let r = record_code(&mut spec, &req(), &sel("src/a.rs"), hash.clone(), None, &w);
+    let r = record_code(
+        &mut spec,
+        &ItemId::Requirement(req()),
+        &sel("src/a.rs"),
+        hash.clone(),
+        None,
+        &w,
+    );
     assert_eq!(r, Recorded::Kept(mode("recommend:agent_first:took")));
     let r = record_code(
         &mut spec,
-        &req(),
+        &ItemId::Requirement(req()),
         &sel("src/a.rs"),
         hash.clone(),
         Some(&Mode::Autonomous),
@@ -409,14 +426,21 @@ fn the_code_mode_is_recorded_and_held_to_the_ceiling() {
     assert!(err.to_string().contains("above the ceiling"), "{err}");
     // New code with no mode declared: the setup's default.
     name(&mut spec, "src/b.rs");
-    let r = record_code(&mut spec, &req(), &sel("src/b.rs"), hash, None, &w);
+    let r = record_code(
+        &mut spec,
+        &ItemId::Requirement(req()),
+        &sel("src/b.rs"),
+        hash,
+        None,
+        &w,
+    );
     assert_eq!(r, Recorded::New(Mode::Autonomous));
 }
 
 #[test]
 fn code_of_unknown_mode_under_a_lower_ceiling_is_reported_on_its_requirement() {
     let mut f = fixture();
-    let sel = Selector("src/a.rs".into());
+    let sel = Selector::new("src/a.rs").unwrap();
     let r = f.spec.requirements.get_mut(&req()).unwrap();
     r.anchors.implementation.push(sel.clone());
     let record = CodeRecord {

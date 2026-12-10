@@ -86,6 +86,13 @@ macro_rules! move_entry {
 }
 
 /// Give the item `old` the id `new`: move it, rewrite every mention, and keep or release `old`.
+///
+/// # Errors
+///
+/// Fails with `RenameError::KindChanged` when the two ids are of different kinds,
+/// `RenameError::NoSuchItem` when no item holds `old`, `RenameError::Taken` when `new` was ever
+/// given, and `RenameError::Rewrite` when an item, area or the setup no longer reads back once its
+/// mentions are rewritten.
 pub fn rename(
     spec: &mut Spec,
     old: &ItemId,

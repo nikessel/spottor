@@ -1,0 +1,23 @@
+[package]
+name = "dev_lints"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+clippy_utils.workspace = true
+# `constituent`: each lint module's declaration macro emits a plain `register_lints`, and `lib.rs`
+# exports the one `register_lints` that calls them all.
+dylint_linting = { workspace = true, features = ["constituent"] }
+lint-utils.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+fixture-harness.workspace = true
+
+[package.metadata.rust-analyzer]
+rustc_private = true

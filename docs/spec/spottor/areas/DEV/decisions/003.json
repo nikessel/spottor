@@ -1,0 +1,89 @@
+{
+  "title": "How a lint is set aside where the code is right",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "What a developer does when a denied lint flags code that is right. Every lint of DEV is denied (PARSE-D014), so a hit fails the lint run until it is fixed or set aside.",
+    "overview": "A **hit** is a place where a lint fires. Rust sets a lint aside at one item with `#[allow(LINT)]` or `#[expect(LINT)]`; an `expect` is itself flagged when the lint no longer fires there. Both take a `reason = \"..\"`.\n\nThree DEV requirements hold this decision: no `allow`, a reason on each `expect`, and no reason that is a placeholder.",
+    "record": "The agent's plan of 2026-12-05 (skim list) suggested fixing every hit, with an exception row and its reason in the rules file where the code is right, and no `#[allow]`. At about 14:30Z that day nikessel answered: every hit is fixed in a period of fixes run without asking, and an allow needs a written reason at the site and is rare. The three repositories then denied `allow` itself, keeping `expect`. The agent wrote the decision for nikessel.",
+    "refs": [
+      {
+        "item": "PARSE-D014",
+        "revision": "0c94251dbba7"
+      }
+    ],
+    "as_of": {
+      "revision": "070be2b20e61"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "recommend:agent_first:other",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "When a lint flags code that is right, how is the lint set aside at that place?",
+  "options": {
+    "allow-with-reason": {
+      "summary": "`#[allow(LINT, reason = \"..\")]` at the site.",
+      "gain": "The attribute every Rust developer knows.",
+      "cost": "An `allow` that sets nothing aside any more stays forever."
+    },
+    "exception-rows": {
+      "summary": "An exception row with its reason in a rules file beside the lints, and no attribute in the code.",
+      "gain": "The code holds no lint attributes, and every exception is in one list.",
+      "cost": "The reason is far from the code it excuses, and only lints that read the file honour it, which clippy's do not."
+    },
+    "expect-with-reason": {
+      "summary": "Every hit is fixed by default. Where the code is right, `#[expect(LINT, reason = \"..\")]` on the item sets the lint aside, with a reason that says why the code is right. `allow` is denied, a reason is required, and a reason that is a placeholder is flagged. It is rare.",
+      "gain": "The reason sits at the code it excuses, where a reader sees it; an `expect` that no longer sets anything aside fails, so a stale one goes.",
+      "cost": "Attributes in the code; a reason can still be weak in ways no lint can judge."
+    }
+  },
+  "ruling": "Each hit of a lint is fixed; where the code is right, an `expect` with a reason sets it aside, and `allow` is denied.",
+  "chosen": {
+    "key": "expect-with-reason",
+    "because": "nikessel chose it: a reason belongs where the code is read, and the stock lints of clippy read no file of exceptions."
+  },
+  "rejected": {
+    "allow-with-reason": "An `expect` does the same and fails once it waives nothing, which an `allow` never does.",
+    "exception-rows": "The lints of clippy cannot read the file, so a second way would still be needed for them."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      },
+      "PARSE-D014": {
+        "revision": "0c94251dbba7"
+      }
+    },
+    "terms": {
+      "code": "f61ccb9bc58e"
+    }
+  }
+}

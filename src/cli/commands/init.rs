@@ -2,12 +2,15 @@
 //! setup; `init` where it runs, `new spec` in a named directory.
 
 use std::collections::BTreeMap;
+use std::ffi::OsStr;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 use super::super::env::Run;
 use super::super::git::{Git, GitError};
 use super::super::{CliError, Env};
+use crate::cli::output::{stdout, stdoutln};
 use crate::model::Spec;
 use crate::model::history::{Mode, Rung, WorkMode, WriteAct, WriteRecord};
 use crate::model::setup::{
@@ -60,11 +63,22 @@ const SETUP_HELP: &str = "a new spec needs the autonomy setup before anything el
 recommend:owner_first, recommend:agent_first or autonomous";
 
 /// Run `init`: the spec in the directory where it runs.
+///
+/// # Errors
+///
+/// Fails with `CliError::Usage` when `--ceiling` or `--work` is missing, the working mode is above
+/// the ceiling, or the directory holds a spec or lies inside one. Fails too when the repository
+/// cannot be searched, git cannot be asked for the main branch, the author cannot be named, the
+/// lock is held, or a file cannot be written.
 pub fn run(env: &Env, args: InitArgs) -> Result<u8, CliError> {
     create(env, env.cwd.clone(), args.spec)
 }
 
 /// Run `new spec`: the spec in the directory named.
+///
+/// # Errors
+///
+/// Fails as `run` does.
 pub fn run_new(env: &Env, args: NewSpecArgs) -> Result<u8, CliError> {
     let dir = if args.dir.is_absolute() {
         args.dir
@@ -77,42 +91,28 @@ pub fn run_new(env: &Env, args: NewSpecArgs) -> Result<u8, CliError> {
 /// Create a spec in `dir`, which must neither hold a spec nor lie inside one.
 fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     let (Some(ceiling), Some(work)) = (args.ceiling, args.work) else {
-        return Err(CliError::Usage(SETUP_HELP.to_owned()));
+        return Err(CliError::usage(InitUsage::NoSetup));
     };
     if work.rung() > ceiling {
-        return Err(CliError::Usage(format!(
-            "the working mode {work} is above the ceiling {}, so no write could take it; name a working mode at or below the ceiling",
-            ceiling.as_str()
-        )));
+        return Err(CliError::usage(InitUsage::WorkAboveCeiling(work, ceiling)));
     }
-    let start = fs::canonicalize(&env.cwd).unwrap_or_else(|_| env.cwd.clone());
-    let repo = match Repo::find(&start)? {
-        Some(r) => r,
-        None => Repo {
-            root: env.cwd.clone(),
-            git_dir: None,
-        },
-    };
+    let repo = env.repo_at(&env.cwd)?;
     let held = |d: &Path| d.join(crate::store::repo::SPEC_FILE).is_file();
     let around = dir
         .ancestors()
         .filter(|d| d.starts_with(&repo.root) || *d == dir)
         .find(|d| held(d));
     if let Some(spec) = around {
-        return Err(CliError::Usage(if spec == dir {
-            format!("{} already holds a spec", shown(&repo, &dir))
+        return Err(CliError::usage(if spec == dir {
+            InitUsage::HoldsSpec(shown(&repo, &dir))
         } else {
-            format!(
-                "{} is inside the spec in {}; a spec cannot hold another",
-                shown(&repo, &dir),
-                shown(&repo, spec)
-            )
+            InitUsage::InsideSpec(shown(&repo, &dir), shown(&repo, spec))
         }));
     }
-    fs::create_dir_all(&dir)?;
-    let dir = fs::canonicalize(&dir)?;
+    // The directory is made by the first write into it, under the lock; a dry run makes none.
+    let dir = canonical_to_be(&dir)?;
     let repo = match Repo::find(&dir)? {
-        Some(r) => r,
+        Some(r) => r.with_user_config(repo.user_config().map(Path::to_owned)),
         None => repo,
     };
     let writer = env.writer(&repo)?;
@@ -168,14 +168,14 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     ));
     if env.run == Run::DryRun {
         for (p, b) in &files {
-            print!(
+            stdout!(
                 "{}",
                 unified(
                     &repo.relative(p).display().to_string(),
                     None,
                     Some(&String::from_utf8_lossy(b))
                 )
-            );
+            )?;
         }
         return Ok(0);
     }
@@ -183,14 +183,54 @@ fn create(env: &Env, dir: PathBuf, args: SpecArgs) -> Result<u8, CliError> {
     for (p, b) in &files {
         write_atomic(p, b)?;
     }
-    println!("created the spec in {}", shown(&repo, &dir));
-    println!(
+    stdoutln!("created the spec in {}", shown(&repo, &dir))?;
+    stdoutln!(
         "ids are final only once merged into `{main}` (set `main_branch` in [spec] of {CONFIG_FILE} to change it); a merge that brings two items with one id conflicts in git, and `spottor check` reports any id held twice"
-    );
+    )?;
     Ok(0)
 }
 
+/// `dir` made canonical, where its last parts may not exist yet: the nearest ancestor that exists
+/// is resolved, and the parts below it are kept as they are.
+fn canonical_to_be(dir: &Path) -> io::Result<PathBuf> {
+    let mut below: Vec<&OsStr> = Vec::new();
+    let mut at = dir;
+    loop {
+        match fs::canonicalize(at) {
+            Ok(found) => return Ok(below.iter().rev().fold(found, |p, part| p.join(part))),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => match (at.file_name(), at.parent()) {
+                (Some(part), Some(parent)) => {
+                    below.push(part);
+                    at = parent;
+                }
+                _ => return Err(e),
+            },
+            Err(e) => return Err(e),
+        }
+    }
+}
+
 /// A directory as messages name it: relative to the root, `.` for the root itself.
+/// What `init` cannot create a spec with.
+#[derive(Debug, thiserror::Error)]
+pub(crate) enum InitUsage {
+    /// No ceiling or no working mode.
+    #[error("{SETUP_HELP}")]
+    NoSetup,
+    /// A working mode above the ceiling.
+    #[error(
+        "the working mode {0} is above the ceiling {rung}, so no write could take it; name a working mode at or below the ceiling",
+        rung = .1.as_str()
+    )]
+    WorkAboveCeiling(WorkMode, Rung),
+    /// A directory that holds a spec, as shown.
+    #[error("{0} already holds a spec")]
+    HoldsSpec(String),
+    /// A directory inside a spec, and that spec's directory, as shown.
+    #[error("{0} is inside the spec in {1}; a spec cannot hold another")]
+    InsideSpec(String, String),
+}
+
 fn shown(repo: &Repo, dir: &Path) -> String {
     match repo.relative(dir) {
         p if p.as_os_str().is_empty() => ".".to_owned(),

@@ -1,0 +1,5 @@
+[restricted_use]
+rules = [
+    { id = "fs-writes", paths = ["std::fs::write"], allowed_in = ["crate::store"], reason = "only the store writes files", tests = "skip" },
+    { id = "clock", paths = ["std::time::Instant::now"], allowed_in = ["crate::watchdog"], reason = "time is read only by the watchdog" },
+]

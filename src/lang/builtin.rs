@@ -355,7 +355,7 @@ pub fn terms() -> &'static Dictionary {
             ("likelihood", "likelihoods", "How probable a claim is, on the scale of the IPCC, given only at high confidence."),
         ];
         defs.into_iter()
-            .map(|(name, plural, def)| (TermName(name.to_owned()), noun(plural, def)))
+            .map(|(name, plural, def)| (TermName::known(name), noun(plural, def)))
             .collect::<BTreeMap<_, _>>()
     })
 }
@@ -368,9 +368,16 @@ mod tests {
     fn the_kinds_of_item_are_built_in_terms() {
         for kind in crate::model::ItemKind::ALL {
             assert!(
-                terms().contains_key(&TermName(kind.name().to_owned())),
+                terms().contains_key(&TermName::parse(kind.name()).unwrap()),
                 "{kind}"
             );
+        }
+    }
+
+    #[test]
+    fn each_built_in_term_name_parses() {
+        for name in terms().keys() {
+            assert_eq!(TermName::parse(name.as_str()).as_ref(), Ok(name));
         }
     }
 }

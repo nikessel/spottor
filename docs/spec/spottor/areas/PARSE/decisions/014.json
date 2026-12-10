@@ -1,0 +1,134 @@
+{
+  "title": "Whether a lint set to warn can enforce where every run denies warnings",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Whether a lint that only warns can hold a requirement when the run that gates a push turns every warning into an error. It settles what a lint of a dylint library, which cargo's `[lints]` cannot set, must be set to before it counts.",
+    "overview": "A lint at `deny` or `forbid` fails the build; at `warn` it prints and the build passes. PARSE-D009 and PARSE-R008 count a lint as an enforcer only when the manifest denies it.\n\nA **dylint library** is a crate of lints that `cargo dylint` loads, outside rustc and clippy. Its lints are set to a level where they are declared, in a crate root, or by flags such as `-D warnings` in the command that runs them.\n\nIt touches every lint that MODEL-D044 makes the enforcer of a requirement, and the libraries of lints that spottor, morphstate and siglum share.",
+    "detail": "**Scenario.** A lint `string_error` flags a function that returns `Result<_, String>`. It is declared at warn and runs in a script that passes `-D warnings`. A developer runs `cargo dylint` by hand without the flag: the build passes with the warning printed.\n\n**Comparable tools.** Another of nikessel's repositories declares its lints at warn and fails its lint run with `-D warnings`. clippy's lints default to warn, and projects deny them in the manifest or in CI flags.",
+    "record": "The agent's plan of 2026-12-05 for an area of practices held by lints (outside the repository) asked nikessel where a dylint lint's level is set and whether an enforcing lint has to deny. siglum had asked the same, so the answer holds for the three repositories. This decision holds the second half; PARSE-D015 holds where the level is read.",
+    "refs": [
+      {
+        "item": "PARSE-D009",
+        "revision": "fd3c1907a159"
+      },
+      {
+        "item": "PARSE-R008",
+        "revision": "23fb0cf96846"
+      },
+      {
+        "item": "MODEL-D044",
+        "revision": "2d72e75c4b18"
+      },
+      {
+        "item": "PARSE-D015",
+        "revision": "36b81ded76e0"
+      }
+    ],
+    "as_of": {
+      "revision": "0c94251dbba7"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where every run of the lints treats a warning as an error, may a lint set to warn count as an enforcer?",
+  "options": {
+    "deny": {
+      "summary": "A lint enforcer must be set to deny or forbid where spottor reads its level, as PARSE-R008 asks of the manifest, and a lint of a dylint library too. A lint set to warn is no enforcer, however the lints are run.",
+      "gain": "An enforcer fails the build wherever the code is built, by any command; spottor checks the level from a file of the repository and trusts nothing about a run.",
+      "cost": "Every lint library and crate root sets its enforcing lints to deny, unlike another of nikessel's repositories, whose lints warn and whose run of them denies warnings; a lint still being tried out cannot be an enforcer until it is denied.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#![cfg_attr(dylint_lib = \"dev_lints\", deny(string_error))]   // an enforcer\n#![cfg_attr(dylint_lib = \"dev_lints\", warn(string_error))]   // not an enforcer"
+        }
+      ]
+    },
+    "warn-gate": {
+      "summary": "A lint set to warn counts where `spottor.toml` declares that the run of the lints denies warnings (`-D warnings`), as another of nikessel's repositories runs its lints.",
+      "gain": "Lints warn in an everyday build and fail only in the run that gates a push; lint libraries written to warn need no change.",
+      "cost": "spottor trusts a setting about a run it never sees; a build without the flag passes while the lint fires, so the enforcer can be ignored.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints]\nrun_denies_warnings = true   # lets a lint at warn count as an enforcer"
+        }
+      ]
+    }
+  },
+  "ruling": "A lint set to warn never counts as an enforcer, even where every run of the lints denies warnings.",
+  "chosen": {
+    "key": "deny",
+    "because": "Code the lint flags then fails every build, and spottor can check that from the repository's own files."
+  },
+  "rejected": {
+    "warn-gate": "An enforcer that a run can ignore does not enforce."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "decisions": {
+      "MODEL-D044": {
+        "revision": "2d72e75c4b18"
+      },
+      "PARSE-D009": {
+        "revision": "fd3c1907a159"
+      }
+    },
+    "terms": {
+      "enforcer": "0634e4bf2df3"
+    }
+  }
+}

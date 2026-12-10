@@ -1,0 +1,118 @@
+{
+  "title": "A test does not branch",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A test that branches checks a different thing on each path, and the path that skips the check passes without a word.",
+    "overview": "The lint `branch_in_test` flags `if`, `if let`, `match` and `let .. else` in the body of a test, nested blocks included. Not flagged: code in a closure, a nested item or a macro call; shapes where every path but one panics, as `let P = e else { panic!(..) };`; and `#[rstest]` `#[case(..)]` tables.",
+    "as_of": {
+      "revision": "d6f00eb730b2",
+      "code": "dd808f84851a"
+    }
+  },
+  "allow": {
+    "L005": "@one-shape"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The source SHALL NOT branch with `if`, `match` or `let else` in the body of a test, except where every other path panics.",
+  "parents": [
+    {
+      "parent": "NEED-033",
+      "revision": "92dfbbd72805"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    },
+    {
+      "test": {
+        "why_not_stronger": "@lint-fixture"
+      }
+    }
+  ],
+  "anchors": {
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::branch_in_test"
+      },
+      {
+        "class": "analysis",
+        "selector": "src/main.rs::lints::dev_lints::branch_in_test"
+      },
+      {
+        "class": "test",
+        "selector": "lints/shared/dev_lints/ui/branch_in_test/"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D013": {
+        "revision": "ebfc8b32bdec"
+      }
+    },
+    "terms": {
+      "panic": "b6c3b342b3de",
+      "source": "4431d9e2a8d7",
+      "test": "9f230da938a1"
+    }
+  }
+}
