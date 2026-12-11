@@ -223,6 +223,10 @@
     "hash": "cf4a934d2f435fa3961cf5fb69c4edc6766a8beb",
     "mode": "before:autonomous"
   },
+  "guides/method.md#typescript-and-javascript": {
+    "hash": "71370553472b4607d840bd661525cd3f47812182",
+    "mode": "options:agent_first:picked"
+  },
   "guides/method.md#when-spottor-pays-off": {
     "hash": "73e5f6b58457ce1246b6c6430f1ddf5a94d3edf5",
     "mode": "autonomous"
@@ -324,7 +328,7 @@
     "mode": "delegated"
   },
   "spottor.example.toml": {
-    "hash": "e91d38348cb1ca85f1c6db39c1ce1c3e33530bfd",
+    "hash": "a76f56e095b486bc98ac4e4e9f7ea83753c5e53e",
     "mode": "autonomous"
   },
   "src/anchor/checks.rs::anchors": {
@@ -2131,6 +2135,66 @@
     "hash": "2d308be992a7449e0563745124c14bfdea5b8747",
     "mode": "before:autonomous"
   },
+  "src/parse/ecma.rs::<Walker<'_,'_>>::declaration": {
+    "hash": "96f4b0acfd4cb2b639c52f57998247dcd3b09723",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::<Walker<'_,'_>>::statements": {
+    "hash": "ea0678b9aadc6b0671b47479d67157e8456d23dc",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::<Walker<'_,'_>>::test_name": {
+    "hash": "f2e4e09ffdcc2d5abcc31dd10e9de1e759d7bde7",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::<Walker<'_,'_>>::test_statement": {
+    "hash": "a30748d60953ae15c915c2d1a815cb3a555212d8",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::<Walker<'_,'_>>::variables": {
+    "hash": "291b58d8fd066d7a38e58e8cb9f44dc36544c7b8",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::Dialect": {
+    "hash": "3ed63c568637e52598d8438e3b06d07e26d5ee34",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::EcmaError": {
+    "hash": "0b5b40a8ec0e560ab0480fb222c1e68915a23324",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::clean_object": {
+    "hash": "f08b1ed4d7dde1643918eb69ec5839a9cf020fc6",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::fixed": {
+    "hash": "f7f0e402c2e921bb96269a9598e4a1cbeea1aba3",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::jsx_children": {
+    "hash": "8b9177eb75e22801ab46fd297bd6476d1811a781",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::jsx_text": {
+    "hash": "c91b2801ba25d2cfa7bba7169e81804ba2af6098",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::parts": {
+    "hash": "39853d7df452d8c5d9daf9d750d797993b7b2333",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::test_call": {
+    "hash": "0dfd3d92e562ecc6755b995d5c1450bd1fa16726",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/ecma.rs::unwrap_inner_chains": {
+    "hash": "b11c33f87e249e9c8a7b2303744975dbeb2770ad",
+    "mode": "options:agent_first:picked"
+  },
+  "src/parse/mod.rs::<ParserMap as Default>::default": {
+    "hash": "720cbdd42bca4109cce6a76d130f95861687694a",
+    "mode": "options:agent_first:picked"
+  },
   "src/parse/mod.rs::<ParserMap>::for_path": {
     "hash": "a7fcfc3a725ce4545255f2cbcc0728c06a5f781a",
     "mode": "before:autonomous"
@@ -2142,6 +2206,10 @@
   "src/parse/mod.rs::<Session<'a>>::parts": {
     "hash": "c0e7e0d6c4b2065c2c92073dbf843c297b901d68",
     "mode": "before:autonomous"
+  },
+  "src/parse/mod.rs::ECMA_EXTENSIONS": {
+    "hash": "c862bf9c9ffe77af584a30d29be254e19bfb9321",
+    "mode": "options:agent_first:picked"
   },
   "src/parse/rust.rs::is_test": {
     "hash": "8ccc78c145dc1902cfd339b2a257845fb3efccc4",
@@ -4102,6 +4170,50 @@
   "tests/transaction.rs::an_error_already_there_does_not_block_another_write": {
     "hash": "68fff6dcc8cfdc8154f6aba6c5e2e38a7aa5cc95",
     "mode": "autonomous"
+  },
+  "tests/typescript.rs::a_call_of_it_or_test_is_a_test": {
+    "hash": "b6a1b19eff1efa8e8878bb854ec92cf87a2900f7",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_change_to_jsx_or_template_text_is_drift": {
+    "hash": "4780035f48dfb29e7568bc32f8ea206facdccb35",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_comment_change_in_typescript_is_never_drift": {
+    "hash": "d1052999a9f9ffc3f04b60d84003aa486136b306",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_prettier_run_is_never_drift": {
+    "hash": "2a50e291322af96caf91b911cafb881e15ed3b38",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_test_call_is_named_by_the_describe_calls_around_it": {
+    "hash": "e10eaf1ac0408a24eea0a07b1bbac6ba3155d0c3",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_test_name_that_is_not_a_plain_string_is_named_as_written": {
+    "hash": "1905ca53c2338ec6c973ca9787f31c8e9cdec7ef",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_type_change_is_drift": {
+    "hash": "7ed04519a2252a4b8bd13a0e180f213183221d3b",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_typescript_file_that_does_not_parse_makes_its_anchors_unreadable": {
+    "hash": "c6c044878052dbc0c94c19efd4deac336813cc6e",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::a_typescript_part_is_found_by_its_path_within_the_file": {
+    "hash": "5756b4b8b100a364ab3c60b2c99968b43710cceb",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::the_fixed_form_is_unchanged": {
+    "hash": "30a62bcf1f8d850d59d7a0cb249c54e7c49837cb",
+    "mode": "options:agent_first:picked"
+  },
+  "tests/typescript.rs::typescript_and_javascript_are_read_by_default": {
+    "hash": "066e8b416f4805c79c7b804d797110e71f55a48d",
+    "mode": "options:agent_first:picked"
   },
   "tests/view.rs::a_committed_view_that_differs_is_an_error": {
     "hash": "2284f25e42ace13cd3bdd408fe057c55659d3f29",

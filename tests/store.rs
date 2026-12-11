@@ -1,10 +1,4 @@
 //! Storage: canonical form, malformed files, the version record, the spec a run uses.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

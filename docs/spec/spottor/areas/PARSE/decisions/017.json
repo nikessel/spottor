@@ -9,7 +9,7 @@
     "summary": "The built-in parser for TypeScript and JavaScript needs a library that turns a file into its syntax tree, so that spottor can find a named part and the form its hash covers. The choice sets how much of the languages is understood, what a file with a syntax error gives, and what spottor depends on.",
     "overview": "PARSE-D005 chose syn for Rust: pure Rust, the whole language, and a file with an error gives no parts until it is fixed (PARSE-R006). nikessel ruled on 2026-12-07 that spottor may take any crate that does the job well.",
     "detail": "**Correctness.** As of October 2026 oxc passes 47,455 of 47,455 tests of test262, 2,239 of 2,239 of Babel's, and 9,661 of 9,669 of TypeScript's. Where it differs from other tools it is stricter, so a file it refuses is reported unreadable, never misread.\n\n**Upgrades.** oxc is at 0.x and breaks its API about each week: in late 2026 it split object methods into a node of their own, dropped a field from numeric literals, and added a node for an empty slot in an array pattern. None of these changes what source means. spottor writes the form it hashes itself, by the names of the standard tree, so such a change stops the build and is fixed in code, and a test that pins the digests of sample files fails if any digest moves.",
-    "record": "Asked on 2026-12-11 in chat, with oxc, swc and tree-sitter as options and no recommendation, at nikessel's request. nikessel chose oxc if it is solid, fast and small, and asked whether its breaking changes are to the API or to the digests; the agent checked oxc's change log and conformance figures, and found the first.",
+    "record": "2026-12-11: oxc 0.162 taken, as this decision's option names it; it needs Rust 1.98, so spottor's MSRV rose from 1.88 to 1.98. nikessel: spottor is a binary, not a library, so its Rust version binds only those who build it to install it, never anyone's own code.",
     "refs": [
       {
         "item": "PARSE-D005",
@@ -41,6 +41,54 @@
       "date": "2026-12-11",
       "act": "status",
       "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

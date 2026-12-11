@@ -8,7 +8,8 @@
   "context": {
     "summary": "Types state a contract between parts, so a change to them is brought back for review though the JavaScript that runs is the same.",
     "as_of": {
-      "revision": "8385c1db0ede"
+      "revision": "8385c1db0ede",
+      "code": "f904dc3a0e9f"
     }
   },
   "writes": [
@@ -35,6 +36,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a change to a part of a TypeScript file only changes its types, THEN spottor SHALL report drift.",
@@ -53,6 +78,17 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::clean_object"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_type_change_is_drift"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D019": {

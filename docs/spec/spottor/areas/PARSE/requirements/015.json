@@ -9,7 +9,8 @@
     "summary": "A named part keeps its selector through edits elsewhere in its file, so TypeScript and JavaScript code is anchored by its path within the file, as Rust code is (PARSE-R003).",
     "overview": "Declarations have a path, and each `const`, `let` or `var` whose scope is a file or a namespace (PARSE-D020).",
     "as_of": {
-      "revision": "6f0771e60997"
+      "revision": "6f0771e60997",
+      "code": "1a62a4a969c2"
     }
   },
   "allow": {
@@ -63,6 +64,54 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "reviewed",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL locate a named part of a TypeScript or JavaScript file by its path within the file.",
@@ -81,6 +130,20 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::parts",
+      "src/parse/ecma.rs::<Walker<'_,'_>>::statements",
+      "src/parse/ecma.rs::<Walker<'_,'_>>::declaration",
+      "src/parse/ecma.rs::<Walker<'_,'_>>::variables"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_typescript_part_is_found_by_its_path_within_the_file"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D017": {

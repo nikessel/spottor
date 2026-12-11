@@ -1,12 +1,6 @@
 //! Parsers: the parser for each extension, bytes by default, Rust symbols by path, what never
 //! drifts, unparsable files, tests and lints, and custom parsers (trust, once per run, cut-off,
 //! protocol).
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

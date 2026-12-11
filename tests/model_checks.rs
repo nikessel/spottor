@@ -1,10 +1,4 @@
 //! Each check of the item model: one case that triggers it, one that does not.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

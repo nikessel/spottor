@@ -9,7 +9,8 @@
     "summary": "TypeScript and JavaScript files are parsed without any configuration, as Rust files are.",
     "overview": "The extensions are `ts`, `tsx`, `mts`, `cts`, `js`, `jsx`, `mjs` and `cjs`; JSX is accepted in `.js` files too (PARSE-D023).",
     "as_of": {
-      "revision": "be69541edc2d"
+      "revision": "be69541edc2d",
+      "code": "7a46c5496a3b"
     }
   },
   "writes": [
@@ -60,6 +61,54 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE the configuration maps no parser to an extension of TypeScript or JavaScript, spottor SHALL read its files with the built-in TypeScript parser.",
@@ -78,6 +127,20 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/mod.rs::<ParserMap as Default>::default",
+      "src/parse/mod.rs::ECMA_EXTENSIONS",
+      "src/parse/ecma.rs::Dialect",
+      "guides/method.md#typescript-and-javascript"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::typescript_and_javascript_are_read_by_default"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D016": {
