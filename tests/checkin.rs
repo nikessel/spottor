@@ -1,11 +1,6 @@
 //! Check-ins: items that record what the owner understood of the items they cover, at their
 //! revisions; the setting in the spec that says which areas they cover, when one is due and what
 //! due does.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers fail loudly"
-)]
 
 use std::fs;
 use std::path::Path;

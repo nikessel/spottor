@@ -1,11 +1,5 @@
 //! Risk policies: what a level of risk asks of the items it reaches, set by each spec with
 //! `amend spec --policy`, and nothing where the spec sets none.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

@@ -1,10 +1,4 @@
 //! The write transaction: refusing a new error, dry runs, write records, ceilings, the lock.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

@@ -15,3 +15,7 @@ All notable changes to spottor are written here. The format follows
   of JSX and template text is.
 - A call of `it` or `test` in such a file is a test enforcer, named by the `describe` calls
   around it.
+
+### Changed
+
+- Building spottor needs Rust 1.98 or later (was 1.88), for the TypeScript parser.

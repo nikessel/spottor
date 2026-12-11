@@ -10,7 +10,7 @@
     "overview": "Declarations have a path, and each `const`, `let` or `var` whose scope is a file or a namespace (PARSE-D020).",
     "as_of": {
       "revision": "6f0771e60997",
-      "code": "b258a79248ea"
+      "code": "1a62a4a969c2"
     }
   },
   "allow": {
@@ -68,6 +68,30 @@
     {
       "date": "2026-12-11",
       "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "reviewed",
       "mode": "options:agent_first:picked",
       "author": {
         "agent": {

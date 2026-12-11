@@ -1,12 +1,6 @@
 //! The built-in TypeScript and JavaScript parser: parts by path, what never drifts and what
 //! does, files that do not parse, tests and their names, the default extensions, and the fixed
 //! form across upgrades of oxc.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

@@ -108,7 +108,7 @@ reference.
 
 ## Install
 
-You need Rust 1.88 or later.
+You need Rust 1.98 or later.
 
 ```sh
 cargo install --git https://github.com/nikessel/spottor spottor
@@ -126,7 +126,7 @@ Paste this into your coding agent, in the repository where you want a spec:
 Set up spottor (https://github.com/nikessel/spottor) in this repository and teach me to use it.
 
 1. Install it with `cargo install --git https://github.com/nikessel/spottor spottor`. If Rust
-   is missing or older than 1.88, tell me and ask before installing or updating it.
+   is missing or older than 1.98, tell me and ask before installing or updating it.
 2. Read `spottor guide` in full, and `spottor guide commands`. Then explain to me, briefly and
    end to end, how spottor works: the kinds of item, the controlled language, anchors and drift,
    reviews that come due, modes and autonomy, check-ins and releases. Use this repository as the

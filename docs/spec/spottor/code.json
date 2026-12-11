@@ -2180,7 +2180,7 @@
     "mode": "options:agent_first:picked"
   },
   "src/parse/ecma.rs::parts": {
-    "hash": "8a184a9bcc23ef1d986dd3abace2935f29329e2e",
+    "hash": "39853d7df452d8c5d9daf9d750d797993b7b2333",
     "mode": "options:agent_first:picked"
   },
   "src/parse/ecma.rs::test_call": {

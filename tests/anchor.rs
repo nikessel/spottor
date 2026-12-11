@@ -1,11 +1,5 @@
 //! Governed content: anchors of every kind, git's hashes, drift and its diff, moves and their fix,
 //! governed directories, spec ids in content, `which`, and the built share.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

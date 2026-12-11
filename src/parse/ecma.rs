@@ -125,27 +125,29 @@ pub fn parts(src: &str, dialect: Dialect) -> Result<Vec<Part>, EcmaError> {
         .with_options(options)
         .parse();
     let lines = Lines::new(src);
-    if let Some(e) = parsed.errors.first() {
+    if let Some(e) = parsed.diagnostics.errors().next() {
         let offset = e
             .labels
-            .as_ref()
-            .and_then(|l| l.first())
-            .map_or(0, |l| l.offset());
+            .first()
+            .and_then(|l| usize::try_from(l.offset()).ok())
+            .unwrap_or(0);
         return Err(EcmaError {
             line: lines.line(offset),
             message: e.to_string(),
         });
     }
-    if parsed.panicked {
+    if parsed.fatal_error {
         return Err(EcmaError {
             line: 1,
             message: "the parser gave up".into(),
         });
     }
     let tree: Value =
-        serde_json::from_str(&parsed.program.to_estree_ts_json(false)).map_err(|e| EcmaError {
-            line: 1,
-            message: format!("the syntax tree did not read back: {e}"),
+        serde_json::from_str(&parsed.program.to_estree_json(true, false)).map_err(|e| {
+            EcmaError {
+                line: 1,
+                message: format!("the syntax tree did not read back: {e}"),
+            }
         })?;
     let mut out = Vec::new();
     let mut w = Walker {

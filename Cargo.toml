@@ -9,7 +9,7 @@ homepage = "https://github.com/nikessel/spottor"
 readme = "README.md"
 keywords = ["spec", "requirements", "traceability", "agents", "cli"]
 categories = ["development-tools", "command-line-utilities"]
-rust-version = "1.88"
+rust-version = "1.98"
 publish = false
 
 [lib]
@@ -31,10 +31,10 @@ libraries = [{ path = "lints/shared/dev_lints" }]
 blake3 = { version = "1.8", default-features = false, features = ["std", "pure"] }
 clap = { version = "4.6", features = ["derive"] }
 jiff = { version = "0.2", default-features = false, features = ["std", "serde"] }
-oxc_allocator = "0.96"
-oxc_ast = { version = "0.96", features = ["serialize"] }
-oxc_parser = { version = "0.96", default-features = false }
-oxc_span = "0.96"
+oxc_allocator = "0.162"
+oxc_ast = { version = "0.162", features = ["serialize"] }
+oxc_parser = { version = "0.162", default-features = false }
+oxc_span = "0.162"
 petgraph = { version = "0.8", default-features = false }
 proc-macro2 = { version = "1", default-features = false, features = ["span-locations"] }
 semver = { version = "1", features = ["serde"] }

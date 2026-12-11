@@ -1,12 +1,6 @@
 //! A fixture for each diagnostic code: a spec, its configuration and its content, which `check`
 //! reports with that code. The match in [`arrange`] names every code and has no wildcard, so a new
 //! code does not compile until it has a fixture; the test runs each one through the binary.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

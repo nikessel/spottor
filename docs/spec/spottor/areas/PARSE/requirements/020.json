@@ -9,7 +9,7 @@
     "summary": "A file that does not parse has no parts to compare, so its anchors are reported, never taken as unchanged or as drifted, as in Rust (PARSE-R006).",
     "as_of": {
       "revision": "555f63995d17",
-      "code": "1ac32a71b519"
+      "code": "9b27809160a8"
     }
   },
   "writes": [
@@ -40,6 +40,30 @@
     {
       "date": "2026-12-11",
       "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "reviewed",
       "mode": "options:agent_first:picked",
       "author": {
         "agent": {

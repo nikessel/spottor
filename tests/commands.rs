@@ -1,11 +1,5 @@
 //! The writing commands end to end: new for every kind, amend, link, unlink, status, move, and
 //! the commands that read history from git (check --base, move --collisions).
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 use std::fs;
 use std::path::Path;

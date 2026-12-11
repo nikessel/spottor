@@ -1,11 +1,5 @@
 //! Automation through the library: ceilings with risk, the default mode, items above a lowered
 //! ceiling, the reports, the code mode, the activity log and its checks.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,

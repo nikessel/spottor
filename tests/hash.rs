@@ -1,11 +1,5 @@
 //! Hashes as git would store them: in a SHA-256 repository, after git's filters, and kept in
 //! spottor's own index in git's index format, so a file that looks unchanged is not read again.
-#![expect(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    reason = "test helpers fail loudly"
-)]
 
 #[expect(
     dead_code,
