@@ -8,7 +8,8 @@
   "context": {
     "summary": "A file that does not parse has no parts to compare, so its anchors are reported, never taken as unchanged or as drifted, as in Rust (PARSE-R006).",
     "as_of": {
-      "revision": "555f63995d17"
+      "revision": "555f63995d17",
+      "code": "1ac32a71b519"
     }
   },
   "writes": [
@@ -35,6 +36,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a TypeScript or JavaScript file does not parse, THEN spottor SHALL report its anchors as unreadable.",
@@ -53,6 +78,18 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::parts",
+      "src/parse/ecma.rs::EcmaError"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_typescript_file_that_does_not_parse_makes_its_anchors_unreadable"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D017": {

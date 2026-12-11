@@ -9,7 +9,8 @@
     "summary": "Text in JSX and in template literals is what a user sees, so a change to it is drift.",
     "overview": "Whitespace in JSX text is collapsed first. A template literal whose tag Prettier formats as another language (`css`, `graphql`, `html`, `markdown` and the like) is left out, since Prettier changes its text (PARSE-D018).",
     "as_of": {
-      "revision": "40504a174830"
+      "revision": "40504a174830",
+      "code": "ff46d417c5de"
     }
   },
   "writes": [
@@ -60,6 +61,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a change to a part of a TypeScript or JavaScript file changes JSX text or template text, THEN spottor SHALL report drift.",
@@ -78,6 +103,19 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::clean_object",
+      "src/parse/ecma.rs::jsx_children",
+      "src/parse/ecma.rs::jsx_text"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_change_to_jsx_or_template_text_is_drift"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D018": {

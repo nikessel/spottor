@@ -8,7 +8,8 @@
   "context": {
     "summary": "A Prettier run changes no behaviour, so it should bring no anchor back for review, as a `cargo fmt` run does not (PARSE-R004).",
     "as_of": {
-      "revision": "c2e43e0999ec"
+      "revision": "c2e43e0999ec",
+      "code": "66632c0dfed3"
     }
   },
   "writes": [
@@ -35,6 +36,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a change to a part of a TypeScript or JavaScript file only changes what Prettier changes, THEN spottor SHALL report no drift.",
@@ -53,6 +78,23 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::fixed",
+      "src/parse/ecma.rs::clean_object",
+      "src/parse/ecma.rs::unwrap_inner_chains"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_prettier_run_is_never_drift"
+      },
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::the_fixed_form_is_unchanged"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D018": {

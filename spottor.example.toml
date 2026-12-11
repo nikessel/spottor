@@ -102,10 +102,19 @@ exclude = {}
 ids_allowed = {}
 
 [parsers]
-# The parser of each file extension: "bytes", { builtin = "rust" }, or a program allowed with
-# `spottor allow-parser EXT`, as { custom = ["tools/parser", "--fast"], timeout_ms = 10000 }.
+# The parser of each file extension: "bytes", { builtin = "rust" }, { builtin = "typescript" }, or
+# a program allowed with `spottor allow-parser EXT`, as
+# { custom = ["tools/parser", "--fast"], timeout_ms = 10000 }.
 # An extension not named is read as bytes.
 rs = { builtin = "rust" }
+ts = { builtin = "typescript" }
+tsx = { builtin = "typescript" }
+mts = { builtin = "typescript" }
+cts = { builtin = "typescript" }
+js = { builtin = "typescript" }
+jsx = { builtin = "typescript" }
+mjs = { builtin = "typescript" }
+cjs = { builtin = "typescript" }
 
 [activity]
 # An open period ends this long after the last toggle on: Nm, Nh or "off".

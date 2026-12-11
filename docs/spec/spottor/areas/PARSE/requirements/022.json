@@ -8,7 +8,8 @@
   "context": {
     "summary": "A test call has no declared name, so its path is built from the names it is given, such as `tests/lock.test.ts::Lock::acquires twice`.",
     "as_of": {
-      "revision": "0ad57ebdef1a"
+      "revision": "0ad57ebdef1a",
+      "code": "d31c40b42ccc"
     }
   },
   "allow": {
@@ -38,6 +39,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "linked",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL name a test call of a TypeScript or JavaScript file by the names of the `describe` calls around it, then its own name.",
@@ -56,6 +81,17 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      "src/parse/ecma.rs::<Walker<'_,'_>>::test_statement"
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/typescript.rs::a_test_call_is_named_by_the_describe_calls_around_it"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "PARSE-D021": {

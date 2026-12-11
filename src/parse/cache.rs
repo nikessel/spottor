@@ -13,6 +13,8 @@ use crate::store::atomic::{WriteError, write_atomic};
 
 /// The version of the Rust parser's fixed form; a change to it must change this.
 const RUST_FORM: &str = "rust-1";
+/// The form of the TypeScript parser's text; a change to it (or to its ESTree input) is a new form.
+const ECMA_FORM: &str = "ecma-1";
 
 /// Why the cache could not be used.
 #[derive(Debug, thiserror::Error)]
@@ -38,6 +40,7 @@ pub fn parser_key(parser: &Parser) -> String {
     match parser {
         Parser::Bytes => "bytes".into(),
         Parser::Builtin(Builtin::Rust) => RUST_FORM.into(),
+        Parser::Builtin(Builtin::Ecma(d)) => format!("{ECMA_FORM}-{}", d.name()),
         Parser::Custom(c) => {
             let id = Format::Sha1.blob(c.command.join("\0").as_bytes()).hex();
             format!("custom-{}-{}", c.ext, &id[..12])

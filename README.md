@@ -77,8 +77,8 @@ Writes:
   requirement says one testable thing. `spottor lint-text` checks a single sentence.
 - **Anchors requirements to code.** Each requirement names what implements it and what enforces
   it (a test, a lint, a type, an inspection): a directory, a file, a line range, a markdown
-  heading or a Rust symbol. In Rust code, reformatting and comments don't count as change; code
-  does.
+  heading, or a Rust, TypeScript or JavaScript symbol. In that code, reformatting and comments
+  don't count as change; code does.
 - **Brings reviews back when they are due.** Items pin the revisions of what they cite. When a
   cited item or anchored code changes, `spottor check` says what to look at again.
 - **Records who decided.** Every write records its mode: whether you chose, picked from options,

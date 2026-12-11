@@ -1,13 +1,15 @@
 //! Parsers: how each content file is read (area PARSE).
 //!
 //! The configuration's `[parsers]` maps a file extension to a parser: `"bytes"` (the default for
-//! every extension but `rs`), `{ builtin = "rust" }` (the default for `rs`), or
+//! every extension but those below), `{ builtin = "rust" }` (the default for `rs`),
+//! `{ builtin = "typescript" }` (the default for the extensions of TypeScript and JavaScript), or
 //! `{ custom = "program" }` (a program spoken to over JSON lines, see [`custom`]). A parser finds
 //! the named parts of a file; a file read as bytes has none, only lines and headings.
 
 pub mod cache;
 pub mod cargo;
 pub mod custom;
+pub mod ecma;
 pub mod rust;
 pub mod tokens;
 pub mod trust;
@@ -84,7 +86,12 @@ impl Part {
 pub enum Builtin {
     /// Rust, read with syn.
     Rust,
+    /// TypeScript or JavaScript, read with oxc in the dialect of the file's extension.
+    Ecma(ecma::Dialect),
 }
+
+/// The extensions read by the built-in TypeScript parser by default.
+pub const ECMA_EXTENSIONS: [&str; 8] = ["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"];
 
 /// A custom parser as the configuration names it.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -119,9 +126,14 @@ pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(10);
 
 impl Default for ParserMap {
     fn default() -> Self {
-        ParserMap {
-            by_ext: BTreeMap::from([("rs".to_owned(), Parser::Builtin(Builtin::Rust))]),
+        let mut by_ext = BTreeMap::from([("rs".to_owned(), Parser::Builtin(Builtin::Rust))]);
+        for ext in ECMA_EXTENSIONS {
+            by_ext.insert(
+                ext.to_owned(),
+                Parser::Builtin(Builtin::Ecma(ecma::Dialect::of_ext(ext))),
+            );
         }
+        ParserMap { by_ext }
     }
 }
 
@@ -175,7 +187,7 @@ impl ParserMap {
 fn parse_entry(ext: &str, v: &toml::Value) -> Result<Parser, ConfigError> {
     let bad = || {
         config_err(format!(
-            "`{ext}` must be \"bytes\", {{ builtin = \"rust\" }} or {{ custom = \"program\" }}"
+            "`{ext}` must be \"bytes\", {{ builtin = \"rust\" }}, {{ builtin = \"typescript\" }} or {{ custom = \"program\" }}"
         ))
     };
     match v {
@@ -187,8 +199,11 @@ fn parse_entry(ext: &str, v: &toml::Value) -> Result<Parser, ConfigError> {
                 }
                 return match b.as_str() {
                     Some("rust") => Ok(Parser::Builtin(Builtin::Rust)),
+                    Some("typescript") => {
+                        Ok(Parser::Builtin(Builtin::Ecma(ecma::Dialect::of_ext(ext))))
+                    }
                     _ => Err(config_err(format!(
-                        "`{ext}`: the only built-in parser is \"rust\""
+                        "`{ext}`: the built-in parsers are \"rust\" and \"typescript\""
                     ))),
                 };
             }
@@ -241,6 +256,9 @@ pub enum ParseFailure {
     /// syn could not parse it.
     #[error("the file does not parse as Rust: {0}")]
     Rust(#[from] rust::RustError),
+    /// oxc could not parse it.
+    #[error("the file does not parse as TypeScript or JavaScript: {0}")]
+    Ecma(#[from] ecma::EcmaError),
     /// The custom parser is not allowed by this user.
     #[error(
         "the parser `{command}` for .{ext} files has not been allowed; read it, then run `spottor allow-parser {ext}`"
@@ -373,6 +391,7 @@ impl<'a> Session<'a> {
         let parts = match parser {
             Parser::Bytes => return Err(ParseFailure::NoParser),
             Parser::Builtin(Builtin::Rust) => rust::parts(text)?,
+            Parser::Builtin(Builtin::Ecma(dialect)) => ecma::parts(text, *dialect)?,
             Parser::Custom(spec) => custom::parts(self.repo, spec, rel, text)?,
         };
         if let Err(e) = cache.put(id, &parts) {

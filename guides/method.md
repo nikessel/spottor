@@ -259,6 +259,28 @@ lays content out differently makes the anchors drift. Where no formatter fits, m
 the file type in `[parsers]`: anchors then name parts and are hashed as the parser reads them.
 The Rust parser built in hashes tokens, so a change of layout alone does not drift a Rust part.
 
+## TypeScript and JavaScript
+
+spottor reads `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs` and `.cjs` files with its
+TypeScript parser, `{ builtin = "typescript" }`, unless `[parsers]` maps another. A part is named
+by its path within the file: a function, class, interface, type, enum or namespace, a member of a
+class or an enum, a `const`, `let` or `var` at the top of the file or of a namespace, and the
+default export as `default`, as `src/lock.ts::Lock::acquire` or `src/config.ts::DEFAULTS`.
+
+A part drifts when its code changes, and types count as code: a changed parameter type drifts,
+though the JavaScript that runs is the same. So does text a user sees, in JSX and in template
+literals. What Prettier changes does not drift a part (layout, quotes, semicolons, parentheses),
+and neither do comments. The text of a template literal tagged `css`, `graphql`, `html` or
+`markdown` is left out, since Prettier formats it as that language.
+
+A call of `it` or `test`, with modifiers such as `.only`, `.skip` and `.each`, is a test, named
+by the `describe` calls around it and then its own name, as
+`tests/lock.test.ts::Lock::acquires twice`. A name that is not a plain string is taken as written, since spottor does not run the
+tests: `` it(`handles ${kind}`) `` is named `handles ${kind}`, and a name given to `.each` keeps its
+placeholders, such as `adds %i`.
+
+A file that does not parse makes its anchors unreadable, never unchanged or drifted.
+
 ## Reading the spec
 
 `spottor render` writes markdown views beside the spec, in `views/`: an index with counts and what
