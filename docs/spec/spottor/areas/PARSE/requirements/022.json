@@ -1,0 +1,70 @@
+{
+  "title": "The path of a test call",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "A test call has no declared name, so its path is built from the names it is given, such as `tests/lock.test.ts::Lock::acquires twice`.",
+    "as_of": {
+      "revision": "0ad57ebdef1a"
+    }
+  },
+  "allow": {
+    "L005": "@joined-objects"
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL name a test call of a TypeScript or JavaScript file by the names of the `describe` calls around it, then its own name.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "PARSE-D021": {
+        "revision": "8d457968d6b4"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904",
+      "test": "9f230da938a1"
+    }
+  }
+}

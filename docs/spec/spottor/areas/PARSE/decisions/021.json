@@ -1,0 +1,106 @@
+{
+  "title": "What a TypeScript or JavaScript part must be to count as a test enforcer",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "What a part of a TypeScript or JavaScript file must be to count as a test enforcer. In Rust a test is a function with an attribute; in TypeScript and JavaScript a test is a call that takes a name and a function.",
+    "overview": "PARSE-D008 counts a Rust part as a test when it is a function with an attribute whose last segment is `test`. The test tools of TypeScript and JavaScript write `describe(name, fn)` round `it(name, fn)` or `test(name, fn)`. The selector already allows spaces in a name after `::`.",
+    "record": "Asked on 2026-12-11 in chat, with no recommendation. nikessel chose `calls`.",
+    "refs": [
+      {
+        "item": "PARSE-D008",
+        "revision": "2a6f2d15cee1"
+      },
+      {
+        "item": "PARSE-D004",
+        "revision": "15b69c347f3c"
+      }
+    ],
+    "as_of": {
+      "revision": "8d457968d6b4"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What can be a test enforcer in a TypeScript or JavaScript file?",
+  "options": {
+    "calls": {
+      "summary": "A call of `it` or `test` (with `.only`, `.skip`, `.each` and the like) is a part, with a path made of the names of the `describe` calls round it and its own name; such a part counts as a test.",
+      "gain": "A test is anchored on its own, as in Rust; it works for Jest, Vitest, Mocha, `node:test` and Bun, which all write tests this way.",
+      "cost": "Names are free text, so a path holds spaces; renaming a test breaks its anchor.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "describe(\"Lock\", () => { it(\"acquires twice\", ...) })\n→ tests/lock.test.ts::Lock::acquires twice"
+        }
+      ]
+    },
+    "files": {
+      "summary": "A whole file whose name follows a test convention (`*.test.ts`, `*.spec.js`, `__tests__/`) counts as a test.",
+      "gain": "Simple, with no parsing of calls.",
+      "cost": "Coarse; and PARSE-D004 keeps spottor free of logic of its own about which files hold tests.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "tests/lock.test.ts   # a test enforcer, whole"
+        }
+      ]
+    },
+    "refuse": {
+      "summary": "No named test enforcer in TypeScript or JavaScript; files and ranges are taken as they are, as `refuse` in PARSE-Q001 would do for a custom parser.",
+      "gain": "spottor claims nothing it cannot back, and no rule about calls is needed.",
+      "cost": "TypeScript and JavaScript get a weaker support than Rust; a range round a helper still passes as a test.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: tests/lock.test.ts::Lock is not a test"
+        }
+      ]
+    }
+  },
+  "ruling": "A call of `it` or `test` is a part, named by its name within the `describe` calls it is in, and is a test.",
+  "chosen": {
+    "key": "calls",
+    "because": "A TypeScript test is then anchored on its own, as a Rust test is, with no setup."
+  },
+  "rejected": {
+    "files": "A whole file is too wide an enforcer, and it goes against PARSE-D004.",
+    "refuse": "TypeScript tests would then be weaker enforcers than Rust tests."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "test": "9f230da938a1"
+    }
+  }
+}

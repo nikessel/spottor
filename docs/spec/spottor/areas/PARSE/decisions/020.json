@@ -1,0 +1,102 @@
+{
+  "title": "Which parts of a TypeScript or JavaScript file have a path",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "Which parts of a TypeScript or JavaScript file a selector can name, so that a requirement can be anchored to a function, a class or a type rather than to lines.",
+    "overview": "PARSE-R003 locates a Rust part by its path within the file. In every option, the overloads of one function are one part, as Rust's items of one path are; a getter and a setter of one name are one part; a default export is named `default`.",
+    "record": "Asked on 2026-12-11 in chat, with no recommendation. nikessel chose `top`.",
+    "refs": [
+      {
+        "item": "PARSE-R003",
+        "revision": "364e40ec41d3"
+      }
+    ],
+    "as_of": {
+      "revision": "fe13db66760a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which parts of a TypeScript or JavaScript file have a path?",
+  "options": {
+    "declarations": {
+      "summary": "Declarations alone; a `const`, `let` or `var` has no path.",
+      "gain": "Fewer parts, each of a kind that is clearly a unit.",
+      "cost": "A function written as an arrow function bound to a `const` can be anchored only by its lines.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lock.ts:13-25   // export const acquire = ..."
+        }
+      ]
+    },
+    "nested": {
+      "summary": "As `top`, and functions declared inside functions too (`src/a.ts::outer::inner`).",
+      "gain": "A helper inside a function can be anchored on its own.",
+      "cost": "Many more parts and longer paths; Rust names no item inside a function either.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lock.ts::acquire::retry"
+        }
+      ]
+    },
+    "top": {
+      "summary": "Declarations (functions, classes with their methods and fields, interfaces, type aliases, enums with their members, namespaces), and each `const`, `let` or `var` at the top of a file or a namespace, whatever is bound to it.",
+      "gain": "`export const f = () => ...`, a common way to write a function, can be anchored by name.",
+      "cost": "An anchor on a large object bound to a `const` drifts on each edit to it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/lock.ts::acquire        // export const acquire = async (...) => { ... }\nsrc/lock.ts::Lock::release  // a method"
+        }
+      ]
+    }
+  },
+  "ruling": "A path names each declaration in a TypeScript or JavaScript file, and each `const`, `let` or `var` whose scope is a file or a namespace.",
+  "chosen": {
+    "key": "top",
+    "because": "It covers functions written as arrow functions bound to a name, which are common in TypeScript."
+  },
+  "rejected": {
+    "declarations": "Functions written as arrow functions bound to a name are too common to leave out.",
+    "nested": "It names more than an anchor needs, and Rust names nothing inside a function."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "scope": "b9a7a12f7f64"
+    }
+  }
+}

@@ -39,6 +39,7 @@
   "reasons": {
     "actor-unknown": "Who acts there does not matter to the need.",
     "handled-by-store": "The area STORE handles this dimension for this area.",
+    "joined-objects": "The `or` joins the things that one act applies to, not two acts.",
     "lint": "No type can keep code from being written this way; a lint reads the code, flags it, and fails the lint run.",
     "lint-fixture": "The test runs the lint on a fixture that breaks the rule and on its clean twin; the lint, not the test, holds the code.",
     "no-files": "The area reads and writes no files. Writes, locks and parsing belong to the area that stores the spec, which answers this dimension once it exists; until then the area is outside it.",

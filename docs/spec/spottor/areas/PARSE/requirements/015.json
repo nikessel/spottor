@@ -1,0 +1,97 @@
+{
+  "title": "A TypeScript or JavaScript part by its path",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "A named part keeps its selector through edits elsewhere in its file, so TypeScript and JavaScript code is anchored by its path within the file, as Rust code is (PARSE-R003).",
+    "overview": "Declarations have a path, and each `const`, `let` or `var` whose scope is a file or a namespace (PARSE-D020).",
+    "as_of": {
+      "revision": "6f0771e60997"
+    }
+  },
+  "allow": {
+    "L005": "@joined-objects"
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL locate a named part of a TypeScript or JavaScript file by its path within the file.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "PARSE-D017": {
+        "revision": "c31ac94265f3"
+      },
+      "PARSE-D020": {
+        "revision": "fe13db66760a"
+      }
+    },
+    "terms": {
+      "spottor": "582a21b00904"
+    }
+  }
+}

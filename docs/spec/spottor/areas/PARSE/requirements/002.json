@@ -50,6 +50,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from patch to major as if released (batch 4): Refusing or skipping unmapped files would break anchors to them in users' specs."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "PARSE-D012 now speaks of built-in parsers in general; the statement still holds."
       }
     ]
   },
@@ -269,6 +273,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each content file with no mapped parser as bytes.",
@@ -305,7 +333,7 @@
         "revision": "030cff6049bd"
       },
       "PARSE-D012": {
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       }
     },
     "terms": {

@@ -6,13 +6,13 @@
     }
   },
   "context": {
-    "summary": "Each file type is read by the parser its users chose, so a spec can govern named parts in any language, with Rust read out of the box.",
-    "overview": "The key is the extension after the last dot, as written: `rs` and `RS` are two keys, and a file with no extension, such as a `Makefile`, is read as bytes. `rs` reads with the built-in Rust parser unless the configuration maps it to something else. An entry that is not `\"bytes\"`, `{ builtin = \"rust\" }` or `{ custom = ... }` is an error in the configuration. The parse cache is keyed by the parser, and for a custom parser by its program files, so a changed parser reads each file again.",
+    "summary": "Each file type is read by the parser its users chose, so a spec can govern named parts in any language, with Rust, TypeScript and JavaScript built in.",
+    "overview": "The key is the extension after the last dot, as written: `rs` and `RS` are two keys, and a file with no extension is read as bytes. `rs` reads with the built-in Rust parser and TypeScript and JavaScript with the built-in TypeScript parser (PARSE-R024), unless the configuration maps them to something else. An entry that is not `\"bytes\"`, `{ builtin = \"rust\" }`, `{ builtin = \"typescript\" }` or `{ custom = ... }` is an error in the configuration. The parse cache is keyed by the parser, and for a custom parser by its program files, so a changed parser reads each file again.",
     "detail": "```toml\n[parsers]\nrs  = { builtin = \"rust\" }                                              # the default\npy  = { custom = [\"tools/spottor-python\", \"--fast\"], timeout_ms = 5000 }\ntxt = \"bytes\"                                                           # also the default\n```",
     "refs": [
       {
         "item": "PARSE-D012",
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       },
       {
         "item": "PARSE-D013",
@@ -43,6 +43,10 @@
       {
         "date": "2026-12-03",
         "note": "Lock-in re-rated from patch to major as if released (batch 4): Users' [parsers] entries map extensions (PARSE-D013)."
+      },
+      {
+        "date": "2026-12-11",
+        "note": "PARSE-D012 now speaks of built-in parsers in general; the statement still holds."
       }
     ]
   },
@@ -214,6 +218,66 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL read each content file with the parser that the configuration maps to its extension.",
@@ -251,7 +315,7 @@
   "cites": {
     "decisions": {
       "PARSE-D012": {
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       },
       "PARSE-D013": {
         "revision": "0acc3cf804a1"

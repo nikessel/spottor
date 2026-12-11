@@ -13,7 +13,7 @@
     "refs": [
       {
         "item": "PARSE-D012",
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       },
       {
         "item": "PARSE-D011",
@@ -177,6 +177,18 @@
       "date": "2026-12-08",
       "act": "reviewed",
       "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

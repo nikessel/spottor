@@ -1,0 +1,129 @@
+{
+  "title": "What change to a TypeScript or JavaScript part counts as drift",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "When a change to an anchored TypeScript or JavaScript part counts as drift. Too wide, and each Prettier run brings reviews nobody needs; too narrow, and a change in behaviour passes unseen.",
+    "overview": "PARSE-D002 made Rust drift on its tokens, leaving out comments, lint levels and what rustfmt adds or removes. Prettier is the usual formatter of TypeScript and JavaScript, and it rewrites more than rustfmt: quote style, semicolons, trailing commas, brackets round a lone arrow parameter, and quotes round object keys.\n\nEach time Prettier formats, it checks that the new code parses to the same syntax tree, leaving out a short list of differences it allows itself (`src/language-js/massage-ast/` in its repository): comments, positions and the raw text of literals; empty statements; whether a key has quotes; the order of regex flags; the case of a BigInt; the text of JSX; and the text of template literals.",
+    "detail": "**Upgrades.** The fixed form gets a version, as Rust's does in the cache (`RUST_FORM`). A change to Prettier's list that spottor takes changes the form, and every TypeScript and JavaScript anchor drifts once. In 2026 Prettier made three minor releases, with small changes to how it formats JavaScript and TypeScript, and about eleven commits touched its list.",
+    "record": "Asked on 2026-12-11 in chat, first with four options (tokens, rules, a fixed form printed by the parser library, bytes). nikessel leaned to a mix of the rules and the printer, with no rules made up by spottor, and asked for research and for how often Prettier changes. The agent found Prettier's list and asked again with `prettier`, `narrowed` and `rules`; nikessel chose `narrowed`, since a changed error text or component text must drift.",
+    "refs": [
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      }
+    ],
+    "as_of": {
+      "revision": "deb054d394f9"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What change to a TypeScript or JavaScript part counts as drift?",
+  "options": {
+    "bytes": {
+      "summary": "Any change to the part's bytes.",
+      "gain": "The simplest rule; nothing is imitated and no change goes unseen.",
+      "cost": "A formatter run, a reworded comment or a moved blank line drifts every anchor in the file.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(bytes of src/lock.ts, lines 13-25)"
+        }
+      ]
+    },
+    "narrowed": {
+      "summary": "As `prettier`, with two rules narrowed: text of JSX counts with its spaces collapsed, and a template literal counts unless it is a tag Prettier formats as another language (`css`, `gql`, `graphql`, `html`, `md`, `markdown`, or a tag that is a member or a call).",
+      "gain": "Prettier's list for all the rest, and a change to what users read still drifts.",
+      "cost": "Two rules of spottor's own, to keep in step if Prettier changes how it treats JSX text or templates.",
+      "shapes": [
+        {
+          "level": "detail",
+          "lang": "tsx",
+          "text": "// these two give one hash\nconst a = <p>Lock  held</p>; const m = `lock ${id} held`\nconst a = (\n  <p>Lock held</p>\n);\nconst m = `lock ${id} held`;"
+        }
+      ]
+    },
+    "prettier": {
+      "summary": "The syntax tree, written by spottor in a fixed form, with the differences Prettier allows itself (its list `massage-ast`) left out, exactly as Prettier states them.",
+      "gain": "No rule of spottor's own: Prettier checks each format it makes against this list, so what the list leaves out is what a Prettier run can change. Quotes, semicolons, commas, brackets and layout are not in the tree at all.",
+      "cost": "Prettier's list leaves out all text of JSX and every template literal, since it wraps them; a changed error message in a template string, or the text a component shows, never drifts.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(fixed_form(tree - comments - positions - raw text - what massage-ast drops))"
+        }
+      ]
+    },
+    "rules": {
+      "summary": "Tokens without comments, with each rewrite Prettier makes undone by a rule of spottor's own, as the fixed form of Rust undoes rustfmt (PARSE-D002).",
+      "gain": "The same kind of form as Rust's; strings compared by their value, optional semicolons and trailing commas dropped.",
+      "cost": "spottor keeps its own list of what Prettier rewrites, and a rewrite it misses drifts.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(fixed_text(tokens - comments - Prettier's rewrites, by spottor's rules))"
+        }
+      ]
+    },
+    "tokens": {
+      "summary": "A change to the part's tokens, leaving out comments.",
+      "gain": "The simplest form: nothing about any formatter is imitated.",
+      "cost": "A Prettier run drifts every anchor it touches, since Prettier changes quotes, semicolons, trailing commas and the brackets round a lone arrow parameter.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "hash = blob_id(tokens - comments)"
+        }
+      ]
+    }
+  },
+  "ruling": "A TypeScript or JavaScript part has drift when its syntax tree changes beyond what Prettier lets change, with text of JSX and templates counted.",
+  "chosen": {
+    "key": "narrowed",
+    "because": "It keeps Prettier's own list, and still counts a change to the text of an error or of a component."
+  },
+  "rejected": {
+    "bytes": "A formatter run would drift every anchor, as PARSE-D002 found for Rust.",
+    "prettier": "A change to the text of an error, or to the text a component shows, must drift.",
+    "rules": "spottor would make up and keep its own list of what Prettier rewrites, where Prettier keeps one.",
+    "tokens": "A formatter run would bring back reviews nobody needs."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "drift": "26a260be7b4d"
+    }
+  }
+}

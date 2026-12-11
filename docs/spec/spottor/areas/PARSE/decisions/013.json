@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "How the configuration says which parser reads which file: by the file's extension, or by a pattern of paths. It sets how a repository with two kinds of file under one extension is read, and how short the configuration stays.",
-    "overview": "A **parser** reads one type of file and gives its named parts; spottor has one built in for Rust and runs a program a user names for any other language (PARSE-D012). A file with no parser is read as bytes.\n\nSomething has to pick the parser of each file:\n- an **extension**, such as `py`, mapped once for the whole repository;\n- a **pattern of paths**, such as `tools/**/*.py`, which can give two directories of the same extension two parsers.\n\nIt touches the `[parsers]` section of the configuration, which becomes a public format once parsers exist, and the requirements on reading each file (PARSE-R001, PARSE-R002).",
+    "overview": "A **parser** reads one type of file and gives its named parts; spottor has parsers built in for Rust, TypeScript and JavaScript (PARSE-D016) and runs a program a user names for any other language (PARSE-D012). A file with no parser is read as bytes.\n\nSomething has to pick the parser of each file:\n- an **extension**, such as `py`, mapped once for the whole repository;\n- a **pattern of paths**, such as `tools/**/*.py`, which can give two directories of the same extension two parsers.\n\nIt touches the `[parsers]` section of the configuration, which becomes a public format once parsers exist, and the requirements on reading each file (PARSE-R001, PARSE-R002).",
     "detail": "**Shapes.**\n\n```toml\n[parsers]                     # by extension\nrs = { builtin = \"rust\" }\npy = { custom = [\"tools/parse-py\"] }\n\n[[parsers]]                   # by pattern\npaths = \"tools/**/*.py\"\ncustom = [\"tools/parse-py\"]\n```\n\n**Hard cases.**\n- **One extension, two languages:** `.h` holds C or C++; `.md` holds plain markdown or a dialect with its own parts.\n- **A file with no extension**, such as `Makefile` or a script with a shebang line.\n- **Patterns that overlap:** with patterns, two rules can match one file, and an order or a priority has to settle it.\n\n**Comparable tools.** Editors pick a grammar by extension, with a pattern or a first line as an override; `.gitattributes` maps patterns of paths to filters and diff drivers.",
     "record": "The agent proposed the map by extension in draft SG-RUST-06 (2026-11-25), as part of how a further language is added, and it was kept with that ruling. No pattern of paths was put to nikessel as an option; the area writers named it as a hard case of the map on 2026-11-26.\n\nIt was first ruled together with how spottor reads the parts of files, as PARSE-D001, and split from it on 2026-11-27 at nikessel's request (batch 1 of the queue).",
     "refs": [
@@ -17,7 +17,7 @@
       },
       {
         "item": "PARSE-D012",
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       },
       {
         "item": "PARSE-R001",
@@ -69,6 +69,18 @@
       "date": "2026-12-08",
       "act": "reviewed",
       "mode": "delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

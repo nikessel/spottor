@@ -1,0 +1,95 @@
+{
+  "title": "TypeScript and JavaScript by default",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "TypeScript and JavaScript files are parsed without any configuration, as Rust files are.",
+    "overview": "The extensions are `ts`, `tsx`, `mts`, `cts`, `js`, `jsx`, `mjs` and `cjs`; JSX is accepted in `.js` files too (PARSE-D023).",
+    "as_of": {
+      "revision": "be69541edc2d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE the configuration maps no parser to an extension of TypeScript or JavaScript, spottor SHALL read its files with the built-in TypeScript parser.",
+  "parents": [
+    {
+      "parent": "NEED-015",
+      "revision": "e69184f7a897"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "PARSE-D016": {
+        "revision": "16b5da28b7b7"
+      },
+      "PARSE-D023": {
+        "revision": "a9798ba17c58"
+      }
+    },
+    "terms": {
+      "parser": "ccc5ee768bcc",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Whether a change to a TypeScript type is drift",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "Whether a change to a type in TypeScript, which changes nothing when the code runs, counts as drift of the part it is in.",
+    "overview": "TypeScript adds types to JavaScript, and its compiler erases them; the code that runs is the same. PARSE-D002 keeps Rust's types in the hash, but Rust's types change what the code does.",
+    "record": "Asked on 2026-12-11 in chat, with no recommendation. nikessel chose `count`: a change to a type changes the contract of the code.",
+    "refs": [
+      {
+        "item": "PARSE-D002",
+        "revision": "6c46d0a4ab01"
+      }
+    ],
+    "as_of": {
+      "revision": "e33776746521"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Does a change that only touches TypeScript types count as drift?",
+  "options": {
+    "count": {
+      "summary": "Yes: types are part of the tree that is hashed.",
+      "gain": "A type states what a function promises its callers, so a changed promise comes back for review.",
+      "cost": "Widening a type for a caller drifts the anchor, though the code runs as before.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "ts",
+          "text": "function acquire(tries: number): Lock        // these two give\nfunction acquire(tries: number | bigint): Lock   // two hashes"
+        }
+      ]
+    },
+    "erase": {
+      "summary": "No: types are left out before hashing, as a compiler erases them; interfaces and type aliases are still parts with their own hashes.",
+      "gain": "Drift means that the code runs otherwise, as for Rust; an anchor on an interface still drifts when the interface changes.",
+      "cost": "A changed type that matters, such as `string | null` becoming `string`, goes unseen in the anchor of the function.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "ts",
+          "text": "function acquire(tries: number): Lock   // hashed as  function acquire(tries)"
+        }
+      ]
+    }
+  },
+  "ruling": "A change to a type in a TypeScript part is drift.",
+  "chosen": {
+    "key": "count",
+    "because": "A change to a type changes the contract of the code."
+  },
+  "rejected": {
+    "erase": "A change to a type changes the contract of the code, and must drift."
+  },
+  "lock_in": "major",
+  "grounds": {
+    "terms": {
+      "drift": "26a260be7b4d"
+    }
+  }
+}
