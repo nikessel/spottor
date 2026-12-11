@@ -1,0 +1,83 @@
+{
+  "title": "What path a test gets whose name is not a plain string",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "What path a test call gets when its name is a template literal, a format string of `.each`, or a variable. It decides whether tables of tests can be anchored one by one.",
+    "overview": "PARSE-D021 names a test call by its name and the names of the `describe` calls round it. Two test calls of one path in one file are one part, as Rust's items of one path are.",
+    "record": "Asked on 2026-12-11 in chat, with no recommendation. nikessel chose `written`, with the limit stated in the documentation.",
+    "as_of": {
+      "revision": "d3a5d3fc1d1d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What path does a test get whose name is not a plain string?",
+  "options": {
+    "none": {
+      "summary": "No path: such a test can be anchored only by its file or its lines.",
+      "gain": "A path is always a name the test runner prints.",
+      "cost": "Tables of tests cannot be test enforcers one by one.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "tests/add.test.ts:10-14"
+        }
+      ]
+    },
+    "written": {
+      "summary": "The name as it is written in the source: the text of a template literal with its `${...}` kept, the format string of `.each`, or the expression of a name held in a variable.",
+      "gain": "Every test call has a path, including tables of tests, which are common in TypeScript.",
+      "cost": "The path shows the template, not the names the test runner prints; this is a limit the documentation states.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "it.each(table)(\"adds %i\", ...)   → tests/add.test.ts::adds %i\nit(`handles ${kind}`, ...)        → tests/add.test.ts::handles ${kind}"
+        }
+      ]
+    }
+  },
+  "ruling": "A test call whose name is not a plain string is named by its name as written in the source.",
+  "chosen": {
+    "key": "written",
+    "because": "Tables of tests would otherwise have no named test enforcer."
+  },
+  "rejected": {
+    "none": "It leaves tables of tests without a named enforcer."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "test": "9f230da938a1"
+    }
+  }
+}

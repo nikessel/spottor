@@ -1,0 +1,67 @@
+{
+  "title": "A TypeScript or JavaScript file that does not parse",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "A file that does not parse has no parts to compare, so its anchors are reported, never taken as unchanged or as drifted, as in Rust (PARSE-R006).",
+    "as_of": {
+      "revision": "555f63995d17"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a TypeScript or JavaScript file does not parse, THEN spottor SHALL report its anchors as unreadable.",
+  "parents": [
+    {
+      "parent": "NEED-020",
+      "revision": "c809e913f3b7"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "minor",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "PARSE-D017": {
+        "revision": "c31ac94265f3"
+      }
+    },
+    "terms": {
+      "anchor": "b7ac93b5cfea",
+      "spottor": "582a21b00904"
+    }
+  }
+}

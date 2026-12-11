@@ -1,0 +1,108 @@
+{
+  "title": "What reads TypeScript and JavaScript files",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "The built-in parser for TypeScript and JavaScript needs a library that turns a file into its syntax tree, so that spottor can find a named part and the form its hash covers. The choice sets how much of the languages is understood, what a file with a syntax error gives, and what spottor depends on.",
+    "overview": "PARSE-D005 chose syn for Rust: pure Rust, the whole language, and a file with an error gives no parts until it is fixed (PARSE-R006). nikessel ruled on 2026-12-07 that spottor may take any crate that does the job well.",
+    "detail": "**Correctness.** As of October 2026 oxc passes 47,455 of 47,455 tests of test262, 2,239 of 2,239 of Babel's, and 9,661 of 9,669 of TypeScript's. Where it differs from other tools it is stricter, so a file it refuses is reported unreadable, never misread.\n\n**Upgrades.** oxc is at 0.x and breaks its API about each week: in late 2026 it split object methods into a node of their own, dropped a field from numeric literals, and added a node for an empty slot in an array pattern. None of these changes what source means. spottor writes the form it hashes itself, by the names of the standard tree, so such a change stops the build and is fixed in code, and a test that pins the digests of sample files fails if any digest moves.",
+    "record": "Asked on 2026-12-11 in chat, with oxc, swc and tree-sitter as options and no recommendation, at nikessel's request. nikessel chose oxc if it is solid, fast and small, and asked whether its breaking changes are to the API or to the digests; the agent checked oxc's change log and conformance figures, and found the first.",
+    "refs": [
+      {
+        "item": "PARSE-D005",
+        "revision": "86ba75948bdd"
+      },
+      {
+        "item": "PARSE-R006",
+        "revision": "1d0b6e3f1780"
+      }
+    ],
+    "as_of": {
+      "revision": "c31ac94265f3"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked+discussed",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What does spottor use to read a TypeScript or JavaScript file?",
+  "options": {
+    "oxc": {
+      "summary": "oxc (`oxc_parser`), a Rust crate that parses TypeScript, JavaScript, JSX and TSX with one parser, run once per file and cached by content hash.",
+      "gain": "Pure Rust and very fast; it passes all of test262 and of Babel's tests, and 9,661 of TypeScript's 9,669; about 16 small crates, most of them its own.",
+      "cost": "A new breaking version of its API each week (0.162 on 2026-12-07), so each upgrade changes code; it refuses some TypeScript that other tools let through.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "oxc_parser = \"0.162\""
+        }
+      ]
+    },
+    "swc": {
+      "summary": "swc (`swc_ecma_parser`), the Rust crate Next.js and Deno parse with, run once per file and cached by content hash.",
+      "gain": "Pure Rust and mature, with many users; reads TypeScript, JavaScript and JSX.",
+      "cost": "A heavier tree of dependencies, and frequent major versions.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "swc_ecma_parser = \"*\""
+        }
+      ]
+    },
+    "tree-sitter": {
+      "summary": "tree-sitter with its TypeScript and JavaScript grammars, run once per file and cached by content hash.",
+      "gain": "It keeps going past a syntax error, so a file in the middle of an edit still gives its other parts; editors use it for many languages.",
+      "cost": "A dependency written in C, which PARSE-D005 avoided for Rust; a looser tree, read through queries; a file with a syntax error would give parts in TypeScript and none in Rust.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "(function_declaration name: (identifier) @name)   ; a query that finds functions"
+        }
+      ]
+    }
+  },
+  "ruling": "The built-in TypeScript and JavaScript parser reads each file with oxc, once for each run, cached by content hash.",
+  "chosen": {
+    "key": "oxc",
+    "because": "It passes the tests of the languages and is small. An upgrade that breaks its API costs code, not digests, since spottor writes the form it hashes."
+  },
+  "rejected": {
+    "swc": "It costs more to build and to keep up than oxc, and spottor needs nothing more that it does.",
+    "tree-sitter": "It needs a dependency written in C, and it reads a file with errors otherwise than Rust is read."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "content": "89683d3d6729",
+      "parser": "ccc5ee768bcc"
+    }
+  }
+}

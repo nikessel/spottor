@@ -57,7 +57,7 @@
       }
     ],
     "as_of": {
-      "revision": "8a13a2b93ebc"
+      "revision": "f45b93f0aa0f"
     }
   },
   "review": {
@@ -180,6 +180,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "amended",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How does spottor find the named parts of a file in each language?",
@@ -205,7 +229,7 @@
       "cost": "A dependency written in C; a grammar a user adds is a compiled library loaded at run time, or WebAssembly with a heavier runtime; a generic grammar knows less of a language's tests than its own tools."
     }
   },
-  "ruling": "A file is read as bytes, by the parser built into spottor for Rust, or by a custom program that the configuration names.",
+  "ruling": "A file is read as bytes, by a parser built into spottor, or by a custom program that the configuration names.",
   "chosen": {
     "key": "map",
     "because": "The product then reads any language, and reads Rust well."

@@ -1,0 +1,67 @@
+{
+  "title": "Comments never drift in TypeScript or JavaScript",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "Comments change no behaviour, so editing them brings no anchor back for review, as in Rust (PARSE-R005).",
+    "as_of": {
+      "revision": "46fca24a39a0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "IF a change to a part of a TypeScript or JavaScript file only changes its comments, THEN spottor SHALL report no drift.",
+  "parents": [
+    {
+      "parent": "NEED-012",
+      "revision": "dc797b672f7f"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "@runtime-files"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "PARSE-D018": {
+        "revision": "deb054d394f9"
+      }
+    },
+    "terms": {
+      "drift": "26a260be7b4d",
+      "spottor": "582a21b00904"
+    }
+  }
+}

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The owner needs to govern documents and other files, not only code. A requirement may be met by a privacy policy kept in the repository rather than by code.",
-    "overview": "Code comes first. An anchor selects a directory, a file, some lines or a named part of a file (ANCHOR-D013). A parser for each file type finds the named parts: bytes by default, Rust built in, and a custom program for any other type (PARSE-D012). Links are not anchored (F21), and none would be fetched (WONT-002).",
+    "overview": "Code comes first. An anchor selects a directory, a file, some lines or a named part of a file (ANCHOR-D013). A parser for each file type finds the named parts: bytes by default, Rust, TypeScript and JavaScript built in, and a custom program for any other type (PARSE-D012). Links are not anchored (F21), and none would be fetched (WONT-002).",
     "record": "Session 1, question 1 (2026-11-23), nikessel: \"In principle an anchor can point to any file, documents included, but the first use is code\". F14, widened the same day with the privacy policy example. It became N16 of the needs draft, from toulmin 0.6.0's need 010 (any language through a profile).",
     "refs": [
       {
@@ -16,7 +16,7 @@
       },
       {
         "item": "PARSE-D012",
-        "revision": "8a13a2b93ebc"
+        "revision": "f45b93f0aa0f"
       },
       {
         "item": "WONT-002",
@@ -150,6 +150,18 @@
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

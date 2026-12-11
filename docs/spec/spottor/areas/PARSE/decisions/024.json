@@ -1,0 +1,106 @@
+{
+  "title": "Whether a rule of ESLint can be a lint enforcer",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "Whether a rule of ESLint, the usual linter of TypeScript and JavaScript, can enforce a requirement, as a lint denied in Cargo's manifest does for Rust.",
+    "overview": "PARSE-D009 counts a lint as an enforcer when the manifest denies it, and PARSE-D015 reads the level of a dylint lint from a crate root. ESLint's configuration (`eslint.config.js`) is code, so spottor could read it only by running it.",
+    "record": "Asked on 2026-12-11 in chat, with no recommendation. nikessel chose `no`, for now.",
+    "refs": [
+      {
+        "item": "PARSE-D009",
+        "revision": "fd3c1907a159"
+      },
+      {
+        "item": "PARSE-D015",
+        "revision": "36b81ded76e0"
+      }
+    ],
+    "as_of": {
+      "revision": "69ea3baa8e4c"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "options:agent_first:picked",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Can a rule of ESLint be a lint enforcer?",
+  "options": {
+    "json": {
+      "summary": "Read the rules from a JSON configuration (`.eslintrc.json`) alone.",
+      "gain": "No run of Node.",
+      "cost": "The flat configuration, ESLint's default now, is code and is not read.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "json",
+          "text": "{ \"rules\": { \"no-console\": \"error\" } }"
+        }
+      ]
+    },
+    "no": {
+      "summary": "Not for now: no rule of ESLint counts as a lint enforcer.",
+      "gain": "No run of Node or ESLint, and nothing to keep up.",
+      "cost": "TypeScript and JavaScript have no lint enforcer; a requirement that a lint holds is enforced by a test or by inspection.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "lint:eslint::no-console   # not a lint enforcer"
+        }
+      ]
+    },
+    "print-config": {
+      "summary": "Run `eslint --print-config FILE` and count a rule set to `\"error\"` there.",
+      "gain": "Reads every form of configuration ESLint does.",
+      "cost": "spottor runs Node and ESLint, which must be installed, on each check.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "eslint --print-config src/lock.ts | jq '.rules[\"no-console\"]'"
+        }
+      ]
+    }
+  },
+  "ruling": "No rule of ESLint counts as a lint enforcer.",
+  "chosen": {
+    "key": "no",
+    "because": "The first users do not need it, and each other option costs a dependency or misses the configuration most projects have."
+  },
+  "rejected": {
+    "json": "It misses the configuration most projects have.",
+    "print-config": "It makes spottor run Node."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "enforcer": "0634e4bf2df3"
+    }
+  }
+}

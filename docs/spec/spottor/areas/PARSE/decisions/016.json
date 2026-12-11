@@ -1,0 +1,102 @@
+{
+  "title": "Which languages spottor reads with a parser of its own",
+  "status": {
+    "active": {
+      "since": "2026-12-11"
+    }
+  },
+  "context": {
+    "summary": "Which languages spottor reads part by part with a parser of its own, rather than as bytes or through a custom program. It sets which projects can anchor a function or a test with no setup.",
+    "overview": "PARSE-D012 lets a file be read as bytes, by a parser built into spottor, or by a custom program. Until now Rust was the only built-in language. TypeScript and JavaScript share one grammar, TypeScript adding types to JavaScript, so one parser reads both.",
+    "record": "nikessel asked for it on 2026-12-11 (in chat), as the first change after spottor was made public: a colleague who works in TypeScript wants to try spottor, and the support is to match Rust's, with comments left out of what drifts.",
+    "refs": [
+      {
+        "item": "PARSE-D012",
+        "revision": "f45b93f0aa0f"
+      }
+    ],
+    "as_of": {
+      "revision": "16b5da28b7b7"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-11",
+      "act": "created",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "status",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which languages does spottor read part by part with a parser of its own?",
+  "options": {
+    "ecma": {
+      "summary": "Rust, TypeScript and JavaScript, each read part by part by a parser built into spottor.",
+      "gain": "A TypeScript or JavaScript project anchors functions, classes and tests with no setup, as a Rust project does.",
+      "cost": "A second built-in parser to keep up, with its own dependency and its own rules for drift and tests.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "src/store/lock.ts::Lock::acquire"
+        }
+      ]
+    },
+    "rust": {
+      "summary": "Rust alone, as now; TypeScript and JavaScript are read as bytes, or by a custom parser a user writes.",
+      "gain": "Nothing to build or keep up; spottor stays one language deep, and the custom protocol covers the rest.",
+      "cost": "A TypeScript user anchors by file or by lines, or writes and keeps a parser of their own before spottor is any use to them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[parsers]\nts = { custom = [\"tools/parse-ts\"] }   # written by the user"
+        }
+      ]
+    }
+  },
+  "ruling": "spottor reads Rust, TypeScript and JavaScript part by part with parsers built into it.",
+  "chosen": {
+    "key": "ecma",
+    "because": "TypeScript and JavaScript are among the most used languages, and a first user works in TypeScript."
+  },
+  "rejected": {
+    "rust": "A first user works in TypeScript, and a custom parser is too much to ask before they have used spottor once."
+  },
+  "lock_in": "minor",
+  "grounds": {
+    "terms": {
+      "parser": "ccc5ee768bcc",
+      "spottor": "582a21b00904"
+    }
+  }
+}
