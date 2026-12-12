@@ -114,7 +114,15 @@ reference.
 
 ## Install
 
-You need Rust 1.98 or later.
+Each [release](https://github.com/nikessel/spottor/releases) carries binaries for Linux, macOS
+and Windows. With [cargo binstall](https://github.com/cargo-bins/cargo-binstall):
+
+```sh
+cargo binstall spottor
+```
+
+The release page also has an installer for a shell and one for PowerShell. To build from source
+instead, you need Rust 1.98 or later:
 
 ```sh
 cargo install spottor
@@ -209,6 +217,21 @@ A spotter has two jobs. At the bench, a spotter doesn't lift the weight for you:
 they step in only when it starts to go wrong. On a voyage, a spotter sees trouble early, while a
 course a few degrees off is still cheap to correct. `spottor` does both for code written with an
 agent. It is spelled with an o, as in navigator, and said like "spotter".
+
+## Hooks for your agent
+
+`spottor` installs no hooks of its own. Your agent's hooks can run the check, so that the agent
+sees the problems before it hands the work back. Most coding agents can run a command when they end
+a turn; in Claude Code, for example, a `Stop` hook in `.claude/settings.json` does it:
+
+```json
+{ "hooks": { "Stop": [ { "hooks": [
+  { "type": "command", "command": "spottor check >&2 || exit 2" }
+] } ] } }
+```
+
+Exit code 2 hands the problems back to the agent and keeps it working. Leave out `|| exit 2` to
+only show them. How strict to be is your project's choice, and it can change as the project does.
 
 ## Contributing
 
