@@ -1,0 +1,30 @@
+{
+  "GitHub Actions": {
+    "kind": "proper_noun",
+    "definition": "GitHub's service that runs the workflows of a repository on events such as a pushed tag.",
+    "status": "approved"
+  },
+  "binary": {
+    "kind": {
+      "noun": {
+        "plural": "binaries"
+      }
+    },
+    "definition": "spottor built for one target, as a program that runs with no build by the user.",
+    "status": "approved"
+  },
+  "dist": {
+    "kind": "proper_noun",
+    "definition": "The tool, published as `cargo-dist` by axo, that generates a workflow to build and publish the binaries of a Rust project's releases.",
+    "status": "approved"
+  },
+  "workflow": {
+    "kind": {
+      "noun": {
+        "plural": "workflows"
+      }
+    },
+    "definition": "A file under `.github/workflows/` that GitHub runs on its own machines, on the events it names.",
+    "status": "approved"
+  }
+}

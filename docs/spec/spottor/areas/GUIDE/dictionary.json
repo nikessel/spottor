@@ -1,1 +1,7 @@
-{}
+{
+  "Claude Code": {
+    "kind": "proper_noun",
+    "definition": "The agent from Anthropic that writes code, and runs the hooks that a project sets in `.claude/settings.json`.",
+    "status": "approved"
+  }
+}

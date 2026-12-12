@@ -1,0 +1,80 @@
+{
+  "title": "Each release ships binaries",
+  "status": {
+    "proposed": {
+      "since": "2026-12-12"
+    }
+  },
+  "context": {
+    "summary": "Each release of spottor that a version tag marks ships ready binaries for the three common systems, so a user can run spottor without building it.",
+    "overview": "The workflow of DIST-D001 builds them when the tag is pushed and attaches one archive per target to the GitHub release of the tag, beside installers for a shell and for PowerShell.",
+    "detail": "**Targets.** The agent's pick, which nikessel agreed to on 2026-12-12: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin` and `x86_64-pc-windows-msvc`. A Linux build against musl, which runs on any Linux, and Windows on ARM are left out until someone asks.\n\n**Hard case.** A target that fails to build fails the run, and the release has no binary for it until the run is fixed and run again.",
+    "record": "On 2026-12-12 nikessel took the agent's recommendation of prebuilt binaries for Linux, macOS and Windows, installable with `cargo binstall` (NEED-034, DIST-D001).",
+    "refs": [
+      {
+        "item": "DIST-D001",
+        "revision": "75ed27b8bf77"
+      }
+    ],
+    "as_of": {
+      "revision": "b7c37ee7ce7f"
+    }
+  },
+  "allow": {
+    "L005": "@joined-objects"
+  },
+  "writes": [
+    {
+      "date": "2026-12-12",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "context",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "spottor SHALL ship a binary for Linux, macOS and Windows with each release that a version tag marks.",
+  "parents": [
+    {
+      "parent": "NEED-034",
+      "revision": "1a90086ef7f3"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "major",
+  "enforcers": [
+    {
+      "inspection": {
+        "why_not_stronger": "The workflow runs only on GitHub when a tag is pushed, so no run in the repository can build a release; the developer checks the archives of each release."
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "DIST-D001": {
+        "revision": "75ed27b8bf77"
+      }
+    },
+    "terms": {
+      "binary": "06888698f4ef",
+      "release": "a589ff5aca47",
+      "spottor": "582a21b00904"
+    }
+  }
+}

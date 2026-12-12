@@ -1,0 +1,95 @@
+{
+  "title": "How the binaries of a release are built",
+  "status": {
+    "proposed": {
+      "since": "2026-12-12"
+    }
+  },
+  "context": {
+    "summary": "Each release of spottor ships binaries for Linux, macOS and Windows, built by a workflow that dist generates and that runs only on a version tag. It is spottor's first CI, and it does not run on pull requests.",
+    "overview": "**dist** (published as `cargo-dist`, by axo) reads a project's `Cargo.toml` and generates a GitHub Actions workflow that builds the binaries of a tagged release for each target and attaches them to the GitHub release. **cargo binstall** installs a crate from such archives instead of building it, and finds dist's archives by their names once `repository` in `Cargo.toml` points at the repository.\n\nGitHub Actions' standard runners are free for public repositories. The workflow runs on version tags only: nikessel put off CI for pull requests on 2026-12-10, and the lints still run by hand (DEV-D002).\n\nIt touches `Cargo.toml` (dist's settings), `.github/workflows/`, and the guide's steps for a release.",
+    "detail": "**Scenario.** The developer records release 0.2.0 (`spottor release 0.2.0`), tags the commit `v0.2.0` and pushes the tag. The workflow builds each target, creates the GitHub release and attaches an archive per target with installers. `cargo binstall spottor` then fetches the archive for the user's system.\n\n**Hard cases.**\n- A target that fails to build fails the release run; the crate on crates.io is published apart, by hand, so the two can differ until the run is fixed.\n- A tag pushed without a release record still builds; the record is the developer's step, as the method guide says.",
+    "record": "On 2026-12-12, after 0.1.0 was published on crates.io, the agent put two options to nikessel: (a) a dist workflow, CI on tags only; (b) a build by hand per release. It recommended (a); nikessel took it. The option of crates.io only, which is what there was, is recorded here as the third option weighed.",
+    "refs": [
+      {
+        "item": "DEV-D002",
+        "revision": "9f6117f9850d"
+      },
+      {
+        "item": "NEED-034",
+        "revision": "1a90086ef7f3"
+      }
+    ],
+    "as_of": {
+      "revision": "75ed27b8bf77"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-12",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How are the binaries of each release built and published?",
+  "options": {
+    "by-hand": {
+      "summary": "The developer builds each target on machines or cross toolchains of their own, and uploads the archives to the GitHub release.",
+      "gain": "No CI and no workflow to keep.",
+      "cost": "Every release needs a macOS and a Windows build somewhere; steps by hand drift, and a release can ship with a target missing."
+    },
+    "crates-only": {
+      "summary": "As now: spottor ships only on crates.io, and users run `cargo install spottor`.",
+      "gain": "Nothing to build or keep.",
+      "cost": "Every user needs a Rust toolchain at 1.98 or later and minutes of build time (NEED-034)."
+    },
+    "dist-workflow": {
+      "summary": "dist (cargo-dist) generates a GitHub Actions workflow that runs only when a version tag is pushed: it builds spottor for each target on GitHub's runners and attaches the archives to the GitHub release of that tag.",
+      "gain": "Each tag gets the same build for every target with no step by hand; cargo binstall finds the archives by their names; dist also writes shell and PowerShell installers.",
+      "cost": "spottor's first CI, with a generated workflow to regenerate when dist is upgraded; a build fails only after the tag is pushed."
+    }
+  },
+  "ruling": "A workflow that dist generates runs on GitHub Actions only when a version tag is pushed, and builds the binaries of that release.",
+  "chosen": {
+    "key": "dist-workflow",
+    "because": "It builds every target the same way on each tag, at no cost to a public repository, and adds no CI to pull requests."
+  },
+  "rejected": {
+    "by-hand": "macOS and Windows builds need machines the developer does not keep, and each release would repeat the steps by hand.",
+    "crates-only": "It leaves out every user without a recent Rust toolchain."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "DEV-D002": {
+        "revision": "9f6117f9850d"
+      }
+    },
+    "terms": {
+      "GitHub Actions": "5ff89b1939dc",
+      "binary": "06888698f4ef",
+      "dist": "8fbefe17c69d",
+      "release": "a589ff5aca47",
+      "workflow": "0e0c0244598d"
+    }
+  }
+}
