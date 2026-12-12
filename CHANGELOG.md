@@ -6,6 +6,13 @@ All notable changes to spottor are written here. The format follows
 
 ## Unreleased
 
+### Added
+
+- Each release tagged with its version ships binaries for Linux (x86_64 and aarch64, glibc),
+  macOS (x86_64 and aarch64) and Windows (x86_64), with installers for a shell and for PowerShell,
+  built by a dist workflow on GitHub Actions. `cargo binstall spottor` installs them.
+- The readme shows how an agent's hook, such as a Claude Code `Stop` hook, can run `spottor check`.
+
 ## 0.1.0 - 2026-12-12
 
 The first release on crates.io.

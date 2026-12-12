@@ -1,7 +1,7 @@
 {
   "title": "How the binaries of a release are built",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-12-12"
     }
   },
@@ -40,6 +40,18 @@
     {
       "date": "2026-12-12",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "status",
       "mode": "autonomous",
       "author": {
         "agent": {

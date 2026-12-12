@@ -1,4 +1,20 @@
 {
+  ".github/workflows/release.yml": {
+    "hash": "5b832a6da79694f76093be03ec8a9f8844b44bef",
+    "mode": "autonomous"
+  },
+  "Cargo.toml:104-106": {
+    "hash": "c39dc5fc7be67e5522c64c7b6c553e279f679058",
+    "mode": "autonomous"
+  },
+  "Cargo.toml:39-54": {
+    "hash": "03eb587ca2f68350486d1ac9b55aa294c1a89a6d",
+    "mode": "autonomous"
+  },
+  "Cargo.toml:7": {
+    "hash": "7524c6454ec621998ee56f92e3ce7ae4ff93a0bc",
+    "mode": "autonomous"
+  },
   "Cargo.toml::lints::clippy::allow_attributes": {
     "hash": "de6c5729ef1d490c5ad34823463d8073ab1b42a6",
     "mode": "delegated"
