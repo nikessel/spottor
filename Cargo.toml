@@ -2,15 +2,22 @@
 name = "spottor"
 version = "0.1.0"
 edition = "2024"
-description = "Keeps a software spec in a controlled language, checks it, and anchors it to the code."
+description = "Keeps a software spec in a controlled language beside the code, checks it, and anchors each requirement to the code and tests that carry it out."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/nikessel/spottor"
-homepage = "https://github.com/nikessel/spottor"
 readme = "README.md"
-keywords = ["spec", "requirements", "traceability", "agents", "cli"]
+keywords = ["spec", "requirements", "traceability", "spec-driven", "coding-agents"]
 categories = ["development-tools", "command-line-utilities"]
 rust-version = "1.98"
-publish = false
+include = [
+    "/src",
+    "/guides",
+    "/CHANGELOG.md",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+    "/README.md",
+    "/spottor.example.toml",
+]
 
 [lib]
 path = "src/lib.rs"
