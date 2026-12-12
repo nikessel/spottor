@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <svg x="110" y="190" width="260" height="260" viewBox="0 0 128 128">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#0f2a40"/>
+    <path d="M30 96 H76 A15 15 0 0 0 76 66 H58" fill="none" stroke="#f4f1ea" stroke-width="9" stroke-linecap="round"/>
+    <path d="M46 66 A15 15 0 0 1 52 36 H80" fill="none" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 12" opacity=".8"/>
+    <circle cx="30" cy="96" r="7" fill="#f4f1ea"/>
+    <circle cx="96" cy="36" r="11" fill="none" stroke="#3cc48a" stroke-width="6"/>
+    <circle cx="96" cy="36" r="3.5" fill="#3cc48a"/>
+  </svg>
+  <text x="430" y="300" font-family="Adwaita Mono" font-size="104" font-weight="bold" fill="#f4f1ea">spottor</text>
+  <text font-family="Adwaita Sans" font-size="38" fill="#c9d1d9">
+    <tspan x="434" y="380">A spec your coding agent keeps beside</tspan>
+    <tspan x="434" y="430">the code, checked, and tied to the code</tspan>
+    <tspan x="434" y="480">that carries it out.</tspan>
+  </text>
+  <text x="434" y="560" font-family="Adwaita Mono" font-size="28" fill="#3cc48a">github.com/nikessel/spottor</text>
+</svg>

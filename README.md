@@ -11,15 +11,21 @@
   </p>
 </div>
 
-`spottor` is a command-line tool for keeping a software spec in your repository: the needs, the
-requirements, the decisions and why they were made, and the questions still open. Each item is a
+`spottor` is a command-line tool for keeping a software spec in your repository, and keeping it
+true as the code changes: the needs, the requirements, the decisions and why they were made, and
+the questions still open. Each item is a
 small JSON file, written in a controlled language that `spottor` can check. Each requirement is
 anchored to the code and tests that carry it out, so when that code changes, `spottor` tells you
 which requirements to look at again. And each write records who decided: you, or your agent on
 its own.
 
-It is meant to be run by a coding agent working with you. The agent writes
-the spec; you make the decisions, and the record shows which were yours.
+It is meant to be run by a coding agent working with you, such as Claude Code, Codex, Cursor or
+any other agent that can run commands. The agent writes the spec; you make the decisions, and the
+record shows which were yours.
+
+Reach for it when an agent writes much of your code and you want to keep knowing what it does and
+why: spec-driven development that lasts past the first change, requirements traceability from each
+requirement to its code and tests, and a warning when spec and code drift apart.
 
 > **Status: pre-release.** `spottor` is in active development and not yet on crates.io. Formats and
 > commands still change between versions.
