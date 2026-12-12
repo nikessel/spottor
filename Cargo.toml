@@ -34,6 +34,25 @@ exclude = ["lints", "tools/convert"]
 [workspace.metadata.dylint]
 libraries = [{ path = "lints/shared/dev_lints" }]
 
+# The settings of dist (cargo-dist), which generates .github/workflows/release.yml: run `dist
+# generate` after changing them.
+[workspace.metadata.dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+# Builds run on a version tag only, never on a pull request.
+pr-run-mode = "skip"
+installers = ["shell", "powershell"]
+targets = [
+    "aarch64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+install-path = "CARGO_HOME"
+hosting = "github"
+install-updater = false
+
 [dependencies]
 blake3 = { version = "1.8", default-features = false, features = ["std", "pure"] }
 clap = { version = "4.6", features = ["derive"] }
@@ -80,3 +99,8 @@ allow_attributes_without_reason = "deny"
 let_underscore_must_use = "deny"
 missing_errors_doc = "deny"
 missing_panics_doc = "deny"
+
+# The profile that dist builds the release binaries with.
+[profile.dist]
+inherits = "release"
+lto = "thin"

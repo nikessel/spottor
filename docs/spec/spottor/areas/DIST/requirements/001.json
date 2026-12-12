@@ -1,7 +1,7 @@
 {
   "title": "Each release ships binaries",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-12-12"
     }
   },
@@ -17,7 +17,8 @@
       }
     ],
     "as_of": {
-      "revision": "b7c37ee7ce7f"
+      "revision": "b7c37ee7ce7f",
+      "code": "8f61298f7581"
     }
   },
   "allow": {
@@ -47,6 +48,42 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "spottor SHALL ship a binary for Linux, macOS and Windows with each release that a version tag marks.",
@@ -65,6 +102,19 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      ".github/workflows/release.yml",
+      "Cargo.toml:39-54",
+      "Cargo.toml:104-106"
+    ],
+    "enforcer": [
+      {
+        "class": "inspection",
+        "selector": ".github/workflows/release.yml"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "DIST-D001": {
