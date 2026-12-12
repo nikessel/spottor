@@ -66,7 +66,7 @@ fn every_lint_is_declared_deny_registered_and_has_fixtures() {
     let lib = read(&src.join("lib.rs"));
     let ui_dirs: BTreeSet<String> = stems(&manifest_dir().join("ui"), true)
         .into_iter()
-        .filter(|name| name != "aux")
+        .filter(|name| name != "auxiliary")
         .collect();
     let mut problems = Vec::new();
     let mut lints = BTreeSet::new();

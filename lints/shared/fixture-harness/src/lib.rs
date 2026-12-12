@@ -8,9 +8,10 @@
 //! lines of the driver's diagnostics with the markers.
 //!
 //! A fixture that needs another crate names it in a header line, `//@ aux: <crate>`; the harness
-//! compiles `ui/aux/<crate>.rs` as an rlib and passes it with `--extern`. Aux crates stand in for
-//! the real ones (`syn`, `quote`, `serde`) with just the paths the lints match. Aux crates are
-//! built in header order, each linked against the ones before it; an aux source with a
+//! compiles `ui/auxiliary/<crate>.rs` as an rlib and passes it with `--extern` (not `ui/aux/`: `aux`
+//! is a reserved file name on Windows, where git cannot check it out). Aux crates stand in for the
+//! real ones (`syn`, `quote`, `serde`) with just the paths the lints match. Aux crates are built in
+//! header order, each linked against the ones before it; an aux source with a
 //! `//@ proc-macro` line is built as a proc-macro crate (the mock of an attribute macro such as
 //! `#[rstest]`).
 //!

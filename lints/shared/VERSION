@@ -1,3 +1,7 @@
 dev-lints f4d72ac5d9030e67505583fde30dbc149eebdd21
 A read-only copy of that commit of nikessel/dev-lints. Do not edit here: change dev-lints and copy
 a new commit over this directory, all of it.
+
+One change here, until dev-lints carries it (2026-12-12): `dev_lints/ui/aux/` is renamed
+`dev_lints/ui/auxiliary/`, with the three places that name it, since `aux` is a reserved file name
+on Windows and the release build there could not check the repository out.
