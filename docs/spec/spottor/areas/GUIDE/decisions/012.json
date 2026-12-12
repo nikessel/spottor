@@ -1,0 +1,74 @@
+{
+  "title": "Where the docs show an agent's hook",
+  "status": {
+    "proposed": {
+      "since": "2026-12-12"
+    }
+  },
+  "context": {
+    "summary": "spottor installs no hooks (CLI-D013), so the docs show how to add one. This decides where the docs show a hook of the agent's own that runs `spottor check` when the agent ends its turn.",
+    "overview": "In Claude Code, a **Stop hook** is a command in `.claude/settings.json` that runs when the agent ends its turn; an exit code of 2 hands what it wrote to stderr back to the agent, which keeps working. Other agents have hooks of their own. How strict a gate is stays the project's choice: leaving out `|| exit 2` only shows the problems.",
+    "record": "On 2026-12-12 the agent proposed the hook while comparing spottor with other tools (RQML's Claude Code plugin holds the agent to `rqml check`), and recommended the method guide. nikessel answered their own way: documentation, not something for every agent's context, and not tied to Claude Code, at the end of the readme.",
+    "refs": [
+      {
+        "item": "CLI-D013",
+        "revision": "5efe62f2e1f3"
+      }
+    ],
+    "as_of": {
+      "revision": "25bd11c173f0"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-12",
+      "act": "created",
+      "mode": "recommend:agent_first:own",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where do the docs show how an agent's own hook can run `spottor check`?",
+  "options": {
+    "method-guide": {
+      "summary": "The section \"Hooks and CI\" of the method guide shows a Claude Code `Stop` hook, after the CI step.",
+      "gain": "Every agent that reads the method guide learns the hook.",
+      "cost": "It puts documentation for setting up a project into the context of every agent that reads the guide, and ties the guide to one agent."
+    },
+    "none": {
+      "summary": "As now: the docs show a pre-push hook and a CI step only.",
+      "gain": "Nothing more to write or keep.",
+      "cost": "A project that wants its agent held to the check works out the hook itself."
+    },
+    "readme": {
+      "summary": "A section at the end of the readme shows how an agent's hook can run `spottor check`, with Claude Code's `Stop` hook as one example, and leaves how strict to be to the project.",
+      "gain": "A person setting up spottor finds it where they read about installing it, and no agent's context grows.",
+      "cost": "An agent that reads only the guides does not learn of it."
+    }
+  },
+  "ruling": "The readme ends with how an agent's hook can run `spottor check`, with a Claude Code `Stop` hook as an example; the guides leave it out.",
+  "chosen": {
+    "key": "readme",
+    "because": "It helps a person set up a project; an agent at work does not need it."
+  },
+  "rejected": {
+    "method-guide": "The hook is set up once per project, by a person; an agent at work on a spec does not need it in its context.",
+    "none": "A gate at the end of the turn finds a problem first, and it costs a few lines to show."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "CLI-D013": {
+        "revision": "5efe62f2e1f3"
+      }
+    },
+    "terms": {
+      "Claude Code": "18ebf1ecc025"
+    }
+  }
+}

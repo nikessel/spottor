@@ -1,0 +1,57 @@
+{
+  "title": "spottor installs without a build",
+  "status": {
+    "proposed": {
+      "since": "2026-12-12"
+    }
+  },
+  "context": {
+    "summary": "A user who wants spottor should not need a Rust toolchain and minutes of build first. Each release ships ready binaries, so installing takes seconds on the common systems.",
+    "overview": "Until 0.1.0, the only way to install spottor was `cargo install spottor`, which builds it from source: it needs Rust at the version spottor asks for (1.98 or later) and minutes of build time. Many who would try a tool for their coding agent have no Rust toolchain, or an older one. The requirements of the area DIST say what each release ships and how it is installed.",
+    "record": "On 2026-12-12, after nikessel published spottor 0.1.0 on crates.io, the agent proposed prebuilt binaries before the launch posts, and nikessel agreed (\"binaries yes\"). The agent wrote the need for nikessel, graded medium until the review of 2027-01-25: no user has asked for it yet.",
+    "as_of": {
+      "revision": "1a90086ef7f3"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-12",
+      "act": "created",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The open source users need spottor to let them install it without building it from source.",
+  "serves": {
+    "GROUP-002": {
+      "revision": "0744a3d3e4a7",
+      "grade": {
+        "confidence": "medium",
+        "review": {
+          "date": "2027-01-25"
+        }
+      }
+    }
+  },
+  "terms": {
+    "spottor": "582a21b00904"
+  }
+}
