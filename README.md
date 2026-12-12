@@ -27,8 +27,8 @@ Reach for it when an agent writes much of your code and you want to keep knowing
 why: spec-driven development that lasts past the first change, requirements traceability from each
 requirement to its code and tests, and a warning when spec and code drift apart.
 
-> **Status: pre-release.** `spottor` is in active development and not yet on crates.io. Formats and
-> commands still change between versions.
+> **Status: early.** `spottor` is in active development. Formats and commands still change between
+> versions.
 
 ## See it work
 
@@ -117,10 +117,11 @@ reference.
 You need Rust 1.98 or later.
 
 ```sh
-cargo install --git https://github.com/nikessel/spottor spottor
+cargo install spottor
 ```
 
-Or build from a clone with `cargo build`.
+Or install the latest unreleased version with
+`cargo install --git https://github.com/nikessel/spottor spottor`.
 
 ## Get started
 
@@ -131,8 +132,8 @@ Paste this into your coding agent, in the repository where you want a spec:
 ```text
 Set up spottor (https://github.com/nikessel/spottor) in this repository and teach me to use it.
 
-1. Install it with `cargo install --git https://github.com/nikessel/spottor spottor`. If Rust
-   is missing or older than 1.98, tell me and ask before installing or updating it.
+1. Install it with `cargo install spottor`. If Rust is missing or older than 1.98, tell me and
+   ask before installing or updating it.
 2. Read `spottor guide` in full, and `spottor guide commands`. Then explain to me, briefly and
    end to end, how spottor works: the kinds of item, the controlled language, anchors and drift,
    reviews that come due, modes and autonomy, check-ins and releases. Use this repository as the

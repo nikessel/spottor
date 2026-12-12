@@ -6,6 +6,10 @@ All notable changes to spottor are written here. The format follows
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-12
+
+The first release on crates.io.
+
 ### Added
 
 - TypeScript and JavaScript are read part by part with no setup: `.ts`, `.tsx`, `.mts`, `.cts`,
