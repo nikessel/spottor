@@ -130,7 +130,7 @@ impl FixtureRun {
         let aux_dir = fixture
             .parent()
             .and_then(Path::parent)
-            .map(|ui| ui.join("aux"))
+            .map(|ui| ui.join("auxiliary"))
             .unwrap_or_else(|| panic!("{} is not in ui/<lint>/", fixture.display()));
         let mut built: Vec<(String, PathBuf)> = Vec::new();
         for name in aux_names(source) {

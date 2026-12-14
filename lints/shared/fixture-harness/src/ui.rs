@@ -6,9 +6,9 @@ use crate::stack::Stack;
 use std::path::{Path, PathBuf};
 
 /// The directory of shared aux crates, skipped as a lint.
-const AUX_DIR: &str = "aux";
+const AUX_DIR: &str = "auxiliary";
 
-/// The lint directories under `ui`, sorted: every subdirectory but `aux`.
+/// The lint directories under `ui`, sorted: every subdirectory but `auxiliary`.
 ///
 /// # Panics
 /// If `ui` cannot be read.
